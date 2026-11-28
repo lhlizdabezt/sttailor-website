@@ -654,7 +654,7 @@ export const showcaseEntries = [
     labels: ["Purple floral silk satin shirt and shorts", "Bộ sơ mi và quần short lụa satin hoa tím"],
     title: "Purple Floral Silk Satin Shirt and Shorts | S.T Tailor",
     description: "See a purple floral shirt and matching shorts in mulberry silk satin. Consider print placement, sleeve width and shorts length at a fitting.",
-    summary: ["Purple flowers and gold-toned spots run across this short-sleeve shirt and matching shorts, photographed separately to show how the print falls on each piece.", "Hoa tím và đốm tông vàng trải trên sơ mi tay ngắn và quần short đồng bộ. Ảnh chụp hai món cạnh nhau để thấy bố cục họa tiết trên từng món."],
+    summary: ["Purple flowers and gold-toned spots run across this short-sleeve shirt and matching shorts. Shown side by side on hangers, the pieces reveal how the print falls on each garment.", "Hoa tím và đốm tông vàng trải trên sơ mi tay ngắn và quần short đồng bộ. Hai món được treo cạnh nhau để thấy bố cục họa tiết trên từng món."],
     image: photoSource("mulberry-satin-silk-purple-shirt-and-shorts"),
     imageAlt: "Purple floral silk satin shirt and matching shorts on wooden hangers | Sơ mi và quần short lụa satin hoa tím đồng bộ trên hai móc gỗ"
   },
