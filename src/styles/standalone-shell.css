@@ -461,12 +461,13 @@ html body .st-tripadvisor__card {
   }
 }
 html body .st-tripadvisor__card--visit { background: #faeddc; }
+html body .st-tripadvisor__card--reviews { container: st-reviews / inline-size; }
 html body .st-tripadvisor__card h3 { margin: 0; color: #352116; font: 500 clamp(23px, 2.05vw, 30px)/1.2 var(--st-wordmark); }
 html body #main-content .st-tripadvisor__card h3 > span[lang="vi"] { display: block; margin-top: 4px; color: #624330; -webkit-text-fill-color: #624330; font: 500 16px/1.4 var(--st-vietnamese) !important; }
 html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: #4e3527; font: 400 16px/1.6 var(--st-vietnamese); }
 html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; }
 html body .st-tripadvisor__embed {
-  --st-review-preview-height: 282px;
+  --st-review-preview-height: 285px;
   display: grid;
   align-self: start;
   min-width: 0;
@@ -524,6 +525,12 @@ html body .st-tripadvisor__frame {
 }
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__frame { visibility: visible; }
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__embed-link { visibility: hidden; }
+@container st-reviews (max-width: 411px) {
+  html body .st-tripadvisor__embed { --st-review-preview-height: 338px; }
+}
+@container st-reviews (max-width: 270px) {
+  html body .st-tripadvisor__embed { --st-review-preview-height: 376px; }
+}
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 15px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
 html body .st-tripadvisor__link span[lang="vi"] { color: #624330 !important; -webkit-text-fill-color: #624330 !important; }
@@ -1927,7 +1934,6 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
   html body .st-tripadvisor__entrance img { height: clamp(170px, 54vw, 220px); }
 }
 @media (max-width: 360px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 356px; }
   html body .st-tripadvisor__actions { grid-template-columns: minmax(0, 1fr); }
 }
 /* Focused payment band and compact, bilingual client-care pages. */
