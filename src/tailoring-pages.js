@@ -90,6 +90,16 @@ export const tailoringPages = [
     imageAlt: "A dark fabric swatch being reviewed over cloth books during a tailoring consultation | Mẫu vải tối màu được xem trên các sổ vải trong buổi tư vấn may đo"
   },
   {
+    route: "/cham-soc-khach-hang/doi-chieu-thanh-toan/",
+    source: "GuidePaymentFollowUp.html",
+    labels: ["Checking a tailoring payment", "Đối chiếu thanh toán đơn may"],
+    title: "Check a Pending, Duplicate or Refunded Payment | S.T Tailor",
+    description: "Check a pending card payment, trace a bank transfer or follow up on a duplicate payment or refund for an S.T Tailor order.",
+    descriptionVi: "Xem cách kiểm tra giao dịch thẻ đang chờ, đối chiếu khoản chuyển khoản, báo thanh toán trùng hoặc theo dõi tiền hoàn cho đơn may tại S.T Tailor.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and clothing display at the S.T Tailor showroom | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/",
     source: "GuideOrderChanges.html",
     labels: ["Changing the details of a tailoring order", "Thay đổi chi tiết đơn may"],

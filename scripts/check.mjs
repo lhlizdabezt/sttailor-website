@@ -445,12 +445,14 @@ else for (const useIdle of [true, false]) {
   if (inserted.length !== 1 || !inserted[0].src.endsWith("id=GTM-TQSDB6XT") || !browserWindow.dataLayer.includes(earlyEvent)) failures.push(`GTM loses an early event or duplicates its container with idle support ${useIdle}.`);
 }
 // Exercise the built loader with the edge-injected script present before load
-// or arriving before idle. Each page must keep one gateway script/config only.
+// or arriving before idle. Reuse the gateway's timestamp command when present.
 const analyticsInline = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .find((match) => match[1].includes('g.src="/n31x/"'))?.[1];
 if (!analyticsInline) failures.push("Built analytics loader is missing.");
 else for (const injectedAt of ["none", "before-load", "before-idle"]) {
   const scripts = injectedAt === "before-load" ? [{ src: "https://sttailor.com/n31x/" }] : [];
+  const existingTimestamp = new Date(0);
+  const dataLayer = injectedAt === "before-load" ? [["js", existingTimestamp]] : [];
   const scheduled = [];
   const browserWindow = { requestIdleCallback: (callback) => scheduled.push(callback) };
   const browserDocument = {
@@ -462,13 +464,15 @@ else for (const injectedAt of ["none", "before-load", "before-idle"]) {
     window: browserWindow,
     document: browserDocument,
     location: { origin: "https://sttailor.com" },
-    dataLayer: browserWindow.dataLayer = [],
+    dataLayer: browserWindow.dataLayer = dataLayer,
     setTimeout: (callback) => scheduled.push(callback),
     clearTimeout: () => {}
   });
   if (injectedAt === "before-idle") scripts.push({ src: "https://sttailor.com/n31x/?edge=1" });
   scheduled.forEach((callback) => { callback(); callback(); });
-  if (scripts.length !== 1 || browserWindow.dataLayer.filter((item) => item[0] === "config").length !== 1) failures.push(`Analytics gateway is missing or duplicated with injection ${injectedAt}.`);
+  const timestamps = dataLayer.filter((item) => item[0] === "js");
+  if (scripts.length !== 1 || dataLayer.filter((item) => item[0] === "config").length !== 1 || timestamps.length !== 1 ||
+      (injectedAt === "before-load" && timestamps[0][1] !== existingTimestamp)) failures.push(`Analytics gateway initialization is missing or duplicated with injection ${injectedAt}.`);
 }
 const builtSiteScript = readFileSync(path.join(dist, "scripts", "site.js"), "utf8");
 const privacyHtml = readFileSync(path.join(dist, "chinh-sach-bao-mat", "index.html"), "utf8");

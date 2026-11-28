@@ -98,7 +98,7 @@ const metaPixelNoScript = `<noscript><img height="1" width="1" style="display:no
 const analyticsTags = `<script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
-gtag("js",new Date());
+if(!window.dataLayer.some(entry=>entry?.[0]==="js"))gtag("js",new Date());
 gtag("config","G-BQDKE20XR0");
 (function(c,l,a){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)}})(window,document,"clarity");
 (() => {
@@ -858,7 +858,9 @@ function transformGallery(html) {
   <div class="st-gallery-film__copy">
     <p class="st-gallery-film__kicker">FITTING NOTES <span lang="vi">/ GHI CHÉP BUỔI THỬ ĐỒ</span></p>
     <h3 id="st-gallery-film-title">A fitting in motion<span lang="vi">Thử phom qua chuyển động</span></h3>
-    <p id="st-gallery-film-description">${galleryFilm.description}<span lang="vi">Khách hàng xem lại đường nét và độ chuyển động của chân váy đen dài trong buổi thử đồ tại S.T Tailor, TP. Hồ Chí Minh.</span></p>
+  </div>
+  ${bilingualProse(`<p id="st-gallery-film-description">${galleryFilm.description}<span lang="vi">Khách hàng xem lại đường nét và độ chuyển động của chân váy đen dài trong buổi thử đồ tại S.T Tailor, TP. Hồ Chí Minh.</span></p>`)}
+  <div class="st-gallery-film__actions">
     <a class="st-gallery-film__link" href="/lien-he/">Arrange a fitting <span lang="vi">/ Đặt lịch thử đồ</span></a>
     <a class="st-gallery-film__link" href="${fittingFilmRoute}">Open the film page <span lang="vi">/ Mở trang xem phim</span></a>
   </div>

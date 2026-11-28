@@ -746,6 +746,39 @@ export const showcaseEntries = [
     image: photoSource("navy-single-breasted-suit-cuff"),
     imageAlt: "A client in a navy suit lifts one forearm and reaches across to his cuff | Khách mặc suit navy nâng một cẳng tay và đưa tay còn lại về phía măng sét"
   },
+  {
+    route: "/san-pham/ao-khoac-xam-lot-hoa-van/",
+    section: "suits-and-jackets",
+    source: "ShowcaseGreyTonalLiningJacket.html",
+    labels: ["Grey jacket with tonal patterned lining", "Áo khoác xám lót hoa văn đồng tông"],
+    title: "Grey Tailored Jacket With Tonal Patterned Lining | S.T Tailor",
+    description: "See a grey tailored jacket in S.T Tailor’s archive, with a white shirt and gold pocket square outside and a tonal patterned lining inside.",
+    summary: ["A grey jacket over a white shirt with a gold pocket square. The inside view shows a silver-grey scroll pattern, an inside pocket and a plain facing.", "Áo khoác xám phối sơ mi trắng và khăn túi ngực vàng. Ảnh mặt trong cho thấy hoa văn uốn lượn xám bạc, túi trong và phần nẹp trơn."],
+    image: "/media/2026/09/st-tailor-archive-grey-double-breasted-suit.jpg",
+    imageAlt: "Grey tailored jacket on a dress form with a white shirt and a gold pocket square | Áo khoác xám trên ma-nơ-canh phối sơ mi trắng và khăn túi ngực vàng"
+  },
+  {
+    route: "/du-an/thu-tui-trong-ao-khoac/",
+    section: "fittings",
+    source: "ShowcaseInsidePocketFitting.html",
+    labels: ["Fitting the inside pockets of a jacket", "Thử túi trong áo khoác may đo"],
+    title: "How to Fit Inside Jacket Pockets | S.T Tailor",
+    description: "Compare two finished S.T Tailor jacket interiors and see how to place an inside pocket for a phone or cardholder without pulling the jacket front.",
+    summary: ["Two finished jacket interiors show how pocket height, opening and closure can vary. Use the items you carry to check access and drape at the fitting.", "Hai mặt trong áo khoác đã hoàn thiện cho thấy vị trí, miệng túi và cách đóng túi có thể khác nhau. Hãy mang theo vật dụng thường dùng để thử thao tác và quan sát dáng áo."],
+    image: photoSource("inside-pocket-with-gold-patterned-trim"),
+    imageAlt: "Fingers opening a dark jacket’s inside pocket at its gold-patterned edge | Ngón tay mở túi trong áo khoác tối màu ở mép viền hoa văn vàng"
+  },
+  {
+    route: "/du-an/thu-lai-quan-voi-giay/",
+    section: "fittings",
+    source: "ShowcaseTrouserAndShoeFitting.html",
+    labels: ["Fitting trouser hems with your shoes", "Thử lai quần tây với giày"],
+    title: "Fitting Trouser Hems With Dress Shoes and Trainers | S.T Tailor",
+    description: "Compare trouser hems above lace-ups and trainers in three S.T Tailor photographs, and see what to test before asking the tailor to finish the hem.",
+    summary: ["A turned-up hem above brown lace-ups, a navy suit in profile and Niña Campos’s light trainers show how trouser hems meet shoes in three finished looks.", "Lai lật trên giày buộc dây nâu, ảnh suit navy chụp nghiêng và giày thể thao sáng của Niña Campos cho thấy lai quần tiếp giáp giày ra sao trong ba cách phối."],
+    image: "/media/2026/09/st-tailor-archive-founder-one.jpeg",
+    imageAlt: "A measuring tape beside turned-up trousers and brown leather lace-ups | Thước dây cạnh quần lai lật và đôi giày da nâu buộc dây"
+  },
   ...photoStoryPages
 ];
 

@@ -3,7 +3,7 @@
 // The build and live checks reject executable inline scripts outside this list.
 export const inlineScriptHashes = [
   "4dW+cVwcFHTMQrjBeza2ePFKJj8K/diE424cmFrylvA=",
-  "okTkfL6AlDmTktyaJgsNpObHViHjl3sIy2OJnuW+ltw=",
+  "mdvH1vor6Dla4d2yspQQvxWVGgLgzBKHYWz4CgxP3BU=",
   "yU1/2lX6VdSM1Kp45Hd8q1UXs7KJGTfkHlbmkbpHiS8=",
   "n8EGvd+f0qUCWGy8Y7UVeKDrBiP6td4UjWKroJeastE="
 ];
