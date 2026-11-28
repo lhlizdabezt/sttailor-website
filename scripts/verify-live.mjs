@@ -506,10 +506,16 @@ expect(missingHtml.includes("Back to Home"), "404 page has no Back to Home actio
 expect(missing.headers.get("x-robots-tag")?.includes("noindex"), "404 response is not marked noindex");
 expect(missingHtml.includes('<meta name="robots" content="noindex, follow">') && !missingHtml.includes('<link rel="canonical"'), "404 HTML has conflicting index or canonical signals");
 
-for (const asset of ["/styles/site.css", "/scripts/site.js", "/scripts/tripadvisor.js"]) {
+for (const asset of ["/styles/site.css", "/scripts/site.js", "/scripts/tripadvisor.js", "/build-manifest.json", "/image-manifest.json"]) {
   const alias = await fetchWithRetry(`${origin}${asset}`, { method: "HEAD" });
   expect(alias.status === 200 && alias.headers.get("cache-control") === revalidate, `Stable asset alias ${asset} does not revalidate before reuse`);
+  if (asset.endsWith(".json")) expect(alias.headers.get("x-robots-tag") === "noindex", `${asset} does not exclude its build diagnostics from search`);
 }
+const health = await fetchWithRetry(`${origin}/healthz`);
+expect(health.status === 200 && health.headers.get("cache-control") === "no-store" && health.headers.get("x-robots-tag") === "noindex",
+  "Production readiness must remain reachable, uncached and excluded from search");
+await health.body?.cancel();
+
 for (const asset of ["/styles/page-000000000000.css", "/scripts/site-000000000000.js", "/media/sttailor-missing-test.webp"]) {
   const miss = await fetchWithRetry(`${origin}${asset}`, { method: "HEAD" });
   expect(miss.status === 404 && miss.headers.get("cache-control") === "no-store", `Asset miss ${asset} can enter the browser cache`);

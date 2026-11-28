@@ -209,6 +209,27 @@ test("only fingerprinted asset paths are immutable and errors cannot enter the b
   }
 });
 
+test("operational endpoints stay accessible without appearing in search", async () => {
+  const readiness = await worker.fetch(new Request("https://sttailor.com/healthz"), env);
+  assert.equal(readiness.status, 200);
+  assert.equal(readiness.headers.get("Cache-Control"), "no-store");
+  assert.equal(readiness.headers.get("X-Robots-Tag"), "noindex");
+  assert.equal((await readiness.json()).ok, true);
+
+  const healthHead = await worker.fetch(new Request("https://sttailor.com/healthz", { method: "HEAD" }), env);
+  assert.equal(healthHead.body, null);
+
+  const jsonEnv = { ASSETS: { fetch: async () => new Response(null, {
+    status: 304, headers: { "Content-Type": "application/json", ETag: '"manifest-revision"' }
+  }) } };
+  for (const asset of ["/build-manifest.json", "/image-manifest.json"]) {
+    const response = await worker.fetch(new Request(`https://sttailor.com${asset}`, { headers: { "If-None-Match": '"manifest-revision"' } }), jsonEnv);
+    assert.equal(response.status, 304, asset);
+    assert.equal(response.headers.get("Cache-Control"), "public, max-age=0, must-revalidate", asset);
+    assert.equal(response.headers.get("X-Robots-Tag"), "noindex", asset);
+  }
+});
+
 test("unmatched retired products retain a true 404 instead of a homepage redirect", async () => {
   const response = await worker.fetch(new Request("https://sttailor.com/product/diamond-necklace/"), env);
   assert.equal(response.status, 404);

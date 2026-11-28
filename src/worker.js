@@ -44,7 +44,8 @@ const archiveMedia = {
 const staticPrefixes = ["/media/", "/icons/", "/styles/", "/scripts/", "/fonts/"];
 const discoveryFiles = new Set(["/robots.txt", "/sitemap.xml", "/llms.txt"]);
 const hourlyFiles = new Set(["/.well-known/security.txt", "/site.webmanifest", `/${indexNowKeyFile}`]);
-const staticFiles = new Set([...discoveryFiles, ...hourlyFiles, "/build-manifest.json", "/image-manifest.json"]);
+const buildManifests = new Set(["/build-manifest.json", "/image-manifest.json"]);
+const staticFiles = new Set([...discoveryFiles, ...hourlyFiles, ...buildManifests]);
 const immutableAssets = [
   /^\/styles\/(?:page|site)-[a-f0-9]{12}\.css$/,
   /^\/scripts\/(?:site|tripadvisor)-[a-f0-9]{12}\.js$/,
@@ -89,7 +90,7 @@ function securityHeaders(response, pathname = "/") {
     headers.set("Content-Security-Policy", contentSecurityPolicy(pathname));
     headers.set("X-Robots-Tag", isCanonical ? "index, follow, max-image-preview:large" : "noindex, follow");
   }
-  if (cacheable && publicPhotoArchives.has(pathname)) {
+  if (cacheable && (buildManifests.has(pathname) || publicPhotoArchives.has(pathname))) {
     headers.set("X-Robots-Tag", "noindex");
   }
   if (response.status >= 400) {
@@ -97,7 +98,7 @@ function securityHeaders(response, pathname = "/") {
   } else if (cacheable) {
     if (pathname === tripadvisorEmbedPath) {
       headers.set("Cache-Control", `${revalidate}, no-transform`);
-    } else if (isHtml || discoveryFiles.has(pathname)) {
+    } else if (isHtml || discoveryFiles.has(pathname) || buildManifests.has(pathname)) {
       headers.set("Cache-Control", revalidate);
     } else if (immutableAssets.some((pattern) => pattern.test(pathname))) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
@@ -136,7 +137,9 @@ export default {
     const requestHost = (request.headers.get("host") || url.hostname).split(":", 1)[0].toLowerCase();
 
     if (pathname === "/healthz") {
-      return Response.json({ ok: true, site: "S.T Tailor", runtime: "Cloudflare Workers" });
+      const headers = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+      const body = request.method === "HEAD" ? null : JSON.stringify({ ok: true, site: "S.T Tailor", runtime: "Cloudflare Workers" });
+      return securityHeaders(new Response(body, { headers }), pathname);
     }
     if (pathname === "/wp-login.php" || pathname.startsWith("/wp-admin")) {
       // WordPress was retired. Treat legacy administration endpoints as real,
