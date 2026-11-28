@@ -625,6 +625,28 @@ export const showcaseEntries = [
     image: "/media/2026/10/st-tailor-red-waistcoat-bouquet-back.jpg",
     imageAlt: "Back of a red patterned waistcoat worn with a white shirt and a bouquet over one shoulder | Mặt sau áo ghi-lê đỏ họa tiết phối sơ mi trắng, khách mang bó hoa trên vai"
   },
+  {
+    route: "/san-pham/bo-lua-satin-hoa-tim/",
+    section: "shirts-and-trousers",
+    source: "ShowcasePurpleSilkSatinSet.html",
+    labels: ["Purple floral silk satin jacket and trousers", "Áo khoác và quần lụa satin hoa tím"],
+    title: "Purple Floral Silk Satin Jacket and Trousers | S.T Tailor",
+    description: "See a zip-front jacket and matching trousers in purple floral mulberry silk satin. Explore the print, the solid purple layer and what to bring to a fitting.",
+    summary: ["A zip-front jacket and matching trousers in 100% mulberry silk satin, with large purple flowers and gold-toned spots. A solid purple shirt is visible at the opening.", "Áo khoác khóa kéo và quần đồng bộ bằng lụa satin 100% tơ tằm dâu, với hoa tím khổ lớn và đốm tông vàng. Sơ mi tím trơn hiện rõ giữa hai vạt áo."],
+    image: photoSource("mulberry-satin-silk-purple-jacket-and-trousers"),
+    imageAlt: "Purple floral silk satin zip jacket and matching trousers over a solid purple shirt | Áo khoác khóa kéo và quần lụa satin hoa tím phối sơ mi tím trơn"
+  },
+  {
+    route: "/du-an/thu-than-sau-ao-suit/",
+    section: "fittings",
+    source: "ShowcaseJacketBackFitting.html",
+    labels: ["Checking a suit from behind", "Kiểm tra phom suit từ phía sau"],
+    title: "Checking a Suit From Behind | S.T Tailor Fitting Study",
+    description: "Compare rear views of deep green, silver-grey and navy suits at S.T Tailor. See how the collar, jacket hem and trousers sit from behind.",
+    summary: ["Three S.T Tailor photographs show how the collar, hem and trousers read from behind, from a deep green showroom fitting to a finished navy formal look.", "Ba bức ảnh của S.T Tailor ghi lại chân cổ áo, đường lai và dáng quần nhìn từ phía sau, từ buổi thử suit xanh lá đậm đến bộ lễ phục navy hoàn thiện."],
+    image: photoSource("deep-green-suit-fitting-back"),
+    imageAlt: "Rear view of a client in a deep green suit facing the showroom mirror | Khách mặc suit xanh lá đậm, nhìn từ phía sau khi đứng trước gương"
+  },
   ...photoStoryPages
 ];
 
