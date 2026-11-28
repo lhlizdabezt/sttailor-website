@@ -1010,7 +1010,8 @@ function transformAbout(html) {
     <p id="st-tripadvisor-link-note" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </div>
 </section>`;
-  html = html.replace('<section class="st-lux-business st-motion st-motion-1">', `${showcaseHubLinks()}\n${tripadvisor}\n<section class="st-lux-business st-motion st-motion-1">`);
+  html = html.replace(/<section class="st-lux-business st-motion st-motion-1"[^>]*>/,
+    (section) => `${showcaseHubLinks()}\n${tripadvisor}\n${section}`);
   return replaceVisibleAtelier(html);
 }
 

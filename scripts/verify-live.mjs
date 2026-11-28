@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -197,6 +198,13 @@ expect((tagManagerScriptBody.match(/ymcn0kdqo0/g) ?? []).length === 1, "Publishe
 expect(!tagManagerScriptBody.includes("G-BQDKE20XR0") && !tagManagerScriptBody.includes("GT-M3SPT65W"), "Published GTM container would duplicate the first-party GA4 tag");
 expect((tagManagerScriptBody.match(/2294442874726399/g) ?? []).length === 1 && tagManagerScriptBody.includes("connect.facebook.net/en_US/fbevents.js"), "Published GTM container must contain the approved Meta Pixel exactly once");
 expect(tagManagerScriptBody.includes('"arg1":"^(gtm|gtag)\\\\."'), "Published GTM must exclude internal gtm/gtag events from Meta custom-event tracking");
+try {
+  for (const failure of metaEventIdFailures(parseGtmResource(tagManagerScriptBody), "2294442874726399")) {
+    expect(false, failure);
+  }
+} catch {
+  expect(false, "Could not inspect the published GTM resource for CSP-compatible Meta event IDs");
+}
 
 const icon = await fetchWithRetry(`${origin}/icons/simple-instagram-e4405f.svg`);
 expect(icon.status === 200 && icon.headers.get("content-type")?.includes("image/svg+xml"), "First-party social icons are unavailable");
