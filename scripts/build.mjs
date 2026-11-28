@@ -630,7 +630,7 @@ const galleryAltText = {
   "st-tailor-client-womens-fitting.jpg": "Side view of a client fitting dark wide-leg trousers with a draped ivory top in the showroom | Góc bên khách thử quần ống rộng tối màu cùng áo màu ngà có nếp rủ tại showroom",
   "st-tailor-archive-womens-suit-window.jpg": "White women's suit on a mannequin by the window | Suit nữ trắng trên mannequin cạnh cửa sổ",
   "st-tailor-gallery-womenswear-window-frame.jpg": "Floral womenswear displayed in the showroom window | Trang phục nữ họa tiết hoa trưng bày tại cửa sổ showroom",
-  "st-tailor-gallery-blush-silk-floral-dress.jpg": "Blush silk dress with floral embroidery | Đầm lụa hồng phấn thêu hoa",
+  "st-tailor-gallery-blush-silk-floral-dress.jpg": "Blush silk dress with embroidered leaves | Đầm lụa hồng phấn thêu lá",
   "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg": "Magenta floral wrap dress beside a navy suit on showroom mannequins | Trang phục nữ hoa hồng tím bên cạnh suit xanh navy trên mannequin tại showroom",
   "st-tailor-magenta-floral-wrap-dress-full-length.jpg": "Full-length magenta floral wrap dress with tied waist | Trang phục nữ hoa hồng tím toàn thân với đai buộc eo",
   "st-tailor-magenta-floral-wrap-dress-detail.jpg": "Magenta and violet floral pattern and wrap-front dress detail | Họa tiết hoa hồng tím và chi tiết thân trước kiểu quấn",
@@ -924,7 +924,7 @@ function transformAbout(html) {
     <div class="st-cloth-heritage__gallery">
       <figure class="st-motion st-motion-1"><img src="/media/2026/09/fabric-focus-cloth-books.jpg" alt="Selection of tailoring cloth books at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor" loading="lazy" decoding="async"><figcaption><b>British cloth</b><span lang="vi">Vải Anh tuyển chọn</span><small>Structure, resilience and a composed finish.<span lang="vi">Cấu trúc rõ nét, bền dáng và vẻ hoàn thiện điềm đạm.</span></small></figcaption></figure>
       <figure class="st-motion st-motion-2"><img src="/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg" alt="Vitale Barberis Canonico cloth books at S.T Tailor | Sổ mẫu vải Vitale Barberis Canonico tại S.T Tailor" loading="lazy" decoding="async"><figcaption><b>Italian cloth</b><span lang="vi">Vải Ý tinh tế</span><small>Supple handle, refined colour and an elegant drape, including Vitale Barberis Canonico selections.<span lang="vi">Mềm tay, màu sắc tinh tế và độ rũ thanh lịch, trong đó có các lựa chọn Vitale Barberis Canonico.</span></small></figcaption></figure>
-      <figure class="st-motion st-motion-3"><img src="/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg" alt="Floral embroidery on blush silk formalwear | Họa tiết thêu hoa trên lễ phục lụa hồng phấn" loading="lazy" decoding="async"><figcaption><b>Vietnamese silk</b><span lang="vi">Lụa tơ tằm Việt Nam</span><small>Light, lustre and graceful movement for ceremonial and personal pieces.<span lang="vi">Ánh sắc, độ nhẹ và chuyển động mềm mại cho lễ phục cùng thiết kế riêng.</span></small></figcaption></figure>
+      <figure class="st-motion st-motion-3"><img src="/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg" alt="Leaf embroidery on blush silk formalwear | Họa tiết lá thêu trên lễ phục lụa hồng phấn" loading="lazy" decoding="async"><figcaption><b>Vietnamese silk</b><span lang="vi">Lụa tơ tằm Việt Nam</span><small>Light, lustre and graceful movement for ceremonial and personal pieces.<span lang="vi">Ánh sắc, độ nhẹ và chuyển động mềm mại cho lễ phục cùng thiết kế riêng.</span></small></figcaption></figure>
     </div>
   </div>
 </section>`;
@@ -1268,7 +1268,15 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const isCollection = showcaseHub || ["/gallery/", "/cam-nang-may-do/", clientCareHubRoute].includes(route);
   const pageType = route === "/gioi-thieu/" ? "AboutPage" : route === "/lien-he/" ? "ContactPage" : isCollection ? "CollectionPage" : "WebPage";
   const alternateName = pageLabels.get(route)[1];
-  const webPage = { "@type": pageType, "@id": `${canonical}#webpage`, url: canonical, name: title, alternateName, description, isPartOf: { "@id": "https://sttailor.com/#website" }, about: { "@id": "https://sttailor.com/#business" }, primaryImageOfPage: { "@type": "ImageObject", url: `https://sttailor.com${shareImage}`, caption: shareImageAlt }, inLanguage: ["en", "vi"], dateModified: lastModified };
+  const shareMetadata = imageManifest[shareImage.slice("/media/".length)];
+  const primaryImageUrl = `https://sttailor.com${shareImage}`;
+  const primaryImageOfPage = {
+    "@type": "ImageObject", url: primaryImageUrl, contentUrl: primaryImageUrl, caption: shareImageAlt,
+    width: { "@type": "QuantitativeValue", value: shareMetadata.width, unitText: "px" },
+    height: { "@type": "QuantitativeValue", value: shareMetadata.height, unitText: "px" }
+  };
+  const webPage = { "@type": pageType, "@id": `${canonical}#webpage`, url: canonical, name: title, alternateName, description, isPartOf: { "@id": "https://sttailor.com/#website" }, about: { "@id": business["@id"] }, primaryImageOfPage, inLanguage: ["en", "vi"], dateModified: lastModified };
+  if (pageType === "AboutPage" || pageType === "ContactPage") webPage.mainEntity = { "@id": business["@id"] };
   const graph = [
     business,
     { "@type": "WebSite", "@id": "https://sttailor.com/#website", url: "https://sttailor.com/", name: "S.T Tailor", alternateName: ["S.T Tailor HCMC", "S.T Tailor Ho Chi Minh City"], inLanguage: ["en", "vi"], publisher: { "@id": "https://sttailor.com/#business" } },
@@ -1372,7 +1380,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const safeTitle = xmlEscape(title);
   const safeDescription = xmlEscape(description);
   const safeImageAlt = xmlEscape(shareImageAlt);
-  const shareMetadata = imageManifest[shareImage.slice("/media/".length)];
   const sharePreview = shareMetadata.share;
   const shareImageUrl = `https://sttailor.com${sharePreview.src}`;
   const shareDimensions = `<meta property="og:image:width" content="${sharePreview.width}"><meta property="og:image:height" content="${sharePreview.height}">`;

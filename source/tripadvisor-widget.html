@@ -18,24 +18,49 @@
     .st-tripadvisor__fallback:hover { background: #eed9bd; }
     .st-tripadvisor__widget a:focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
     #TA_selfserveprop383 #CDSWIDSSP { width: 100% !important; margin: 0 !important; border: 0 !important; background: transparent !important; }
-    #TA_selfserveprop383 .widSSPData { padding: 0 !important; background: transparent !important; }
+    #TA_selfserveprop383 .widSSPData {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+      gap: 14px 10px;
+      padding: 0 !important;
+      background: transparent !important;
+    }
     #TA_selfserveprop383 .widSSPClickWrap { display: none !important; }
-    #TA_selfserveprop383 .widSSPBranding { height: auto !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
-    #TA_selfserveprop383 .widSSPBranding :is(dl, dt) { height: auto !important; overflow: visible !important; }
+    #TA_selfserveprop383 .widSSPBranding { width: max-content !important; height: auto !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
+    #TA_selfserveprop383 .widSSPBranding :is(dl, dt) { float: none !important; width: auto !important; height: auto !important; overflow: visible !important; }
     #TA_selfserveprop383 .widSSPBranding img.logo { display: block; max-inline-size: 100%; object-fit: contain; }
     #TA_selfserveprop383 :is(dl, dd, ul) { margin: 0 !important; }
-    #TA_selfserveprop383 .widSSPComponent { margin: 9px 0 !important; padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPComponent { min-width: 0; margin: 0 !important; padding: 0 !important; }
+    #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll) { grid-column: 1 / -1; }
     #TA_selfserveprop383 .widSSPH18 { font: 650 16px/1.4 system-ui, sans-serif !important; }
-    #TA_selfserveprop383 .widSSPH11 { color: #624330 !important; font: 650 14px/1.45 system-ui, sans-serif !important; }
-    #TA_selfserveprop383 .widSSPBullet { display: grid; gap: 6px; padding: 0 !important; }
-    #TA_selfserveprop383 .widSSPBullet li { margin: 0 !important; padding: 6px 8px !important; border-inline-start: 2px solid #b58866 !important; background: #f7ebdb !important; list-style: none; }
-    #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: #352116 !important; font: 400 15px/1.5 system-ui, sans-serif !important; }
-    #TA_selfserveprop383 .widSSPAll { padding-top: 6px !important; }
+    #TA_selfserveprop383 .widSSPH11 {
+      display: grid;
+      gap: 2px;
+      margin-block: 0 8px !important;
+      color: #352116 !important;
+      font: 650 16px/1.35 system-ui, sans-serif !important;
+    }
+    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: #624330; font-size: 14px; font-weight: 500; }
+    #TA_selfserveprop383 .widSSPBullet { display: grid; grid-auto-rows: 1fr; gap: 8px; padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPBullet li {
+      display: grid;
+      align-content: center;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 10px 12px !important;
+      border: 1px solid #c7a889 !important;
+      border-inline-start: 2px solid #966448 !important;
+      background: #f7ebdb !important;
+      list-style: none;
+    }
+    #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: #352116 !important; font: 400 16px/1.45 system-ui, sans-serif !important; }
+    #TA_selfserveprop383 .widSSPAll { padding: 0 !important; }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap) {
       box-sizing: border-box;
       display: inline-flex !important;
       max-width: 100%;
-      min-height: 32px;
+      min-height: 44px;
       align-items: center;
       padding: 3px 8px;
       border: 1px solid #815c40;
@@ -45,8 +70,16 @@
       overflow-wrap: anywhere;
     }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap):hover { background: #f2e2cb; }
-    #TA_selfserveprop383 #CDSWIDSSP .widSSPBranding a,
-    #TA_selfserveprop383 #CDSWIDSSP #allreviews { min-height: 44px; padding-inline: 12px; font: 600 15px/1.35 system-ui, sans-serif !important; }
+    #TA_selfserveprop383 #CDSWIDSSP #allreviews {
+      display: inline-grid !important;
+      gap: 2px;
+      padding: 6px 12px;
+      font: 600 15px/1.3 system-ui, sans-serif !important;
+    }
+    #TA_selfserveprop383 #allreviews [lang="vi"] { color: #624330; font-size: 14px; font-weight: 500; }
+    @media (min-width: 410px) {
+      #TA_selfserveprop383 .widSSPBullet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (forced-colors: active) and (prefers-color-scheme: dark) {
       .st-tripadvisor__widget img { forced-color-adjust: none; background: #fffaf4 !important; }
     }

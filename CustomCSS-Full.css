@@ -12728,6 +12728,18 @@ html body .st-tripadvisor__actions { display: grid; grid-template-columns: repea
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 15px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
 html body .st-tripadvisor__link span[lang="vi"] { color: #624330 !important; -webkit-text-fill-color: #624330 !important; }
 html body .st-tripadvisor__link:hover { background: #f2e2cb !important; }
+html body #main-content .st-tripadvisor__actions > .st-tripadvisor__link:not(.st-tripadvisor__link--outline) {
+  background: #4c3021 !important;
+  color: #fff7eb !important;
+  -webkit-text-fill-color: #fff7eb !important;
+}
+html body #main-content .st-tripadvisor__actions > .st-tripadvisor__link:not(.st-tripadvisor__link--outline) [lang="vi"] {
+  color: #f3d9bd !important;
+  -webkit-text-fill-color: #f3d9bd !important;
+}
+html body #main-content .st-tripadvisor__actions > .st-tripadvisor__link:not(.st-tripadvisor__link--outline):is(:hover, :focus-visible) {
+  background: #65402d !important;
+}
 html body .st-tripadvisor__link--outline { border-color: var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; }
 html body .st-tripadvisor__link--outline span[lang="vi"] { color: #624330 !important; -webkit-text-fill-color: #624330 !important; }
 html body .st-tripadvisor__link--outline:hover { background: #f2e2cb !important; }
@@ -14115,7 +14127,8 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
   html body .st-tripadvisor__entrance img { height: clamp(170px, 54vw, 220px); }
 }
 @media (max-width: 360px) {
-  html body .st-tripadvisor__link { padding-inline: 6px !important; font-size: 14px !important; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 356px; }
+  html body .st-tripadvisor__actions { grid-template-columns: minmax(0, 1fr); }
 }
 /* Focused payment band and compact, bilingual client-care pages. */
 html body .st-payment-page--focused .st-payment-methods { padding-top: clamp(48px, 6vw, 80px) !important; }

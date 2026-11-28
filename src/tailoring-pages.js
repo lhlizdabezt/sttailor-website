@@ -160,6 +160,16 @@ export const tailoringPages = [
     imageAlt: "A client and tailor hold a garment bag at S.T Tailor | Khách và thợ may cầm túi đựng trang phục tại S.T Tailor"
   },
   {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/",
+    source: "GuideDeliveryIssue.html",
+    labels: ["Reporting a problem on delivery", "Báo vấn đề khi nhận trang phục"],
+    title: "Report a Problem With a Tailoring Delivery | S.T Tailor",
+    description: "Find out what to do if part of your S.T Tailor order is missing, the parcel arrives damaged or the garment differs from your order.",
+    descriptionVi: "Xem cách liên hệ S.T Tailor khi đơn may thiếu món, kiện hàng bị hư hỏng hoặc trang phục nhận được khác với đơn đã thống nhất.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and client hold a garment bag at the S.T Tailor showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/mang-suit-khi-di-xa/",
     source: "GuidePackingSuit.html",
     labels: ["Travelling with a suit", "Mang suit khi đi xa"],
@@ -310,6 +320,16 @@ export const tailoringPages = [
     imageAlt: "Client in a silver-grey three-piece suit with a light blue shirt and straw hat | Khách mặc suit ba mảnh xám bạc cùng sơ mi xanh nhạt và mũ cói"
   },
   {
+    route: "/cam-nang-may-do/thu-ao-ghi-le/",
+    source: "GuideWaistcoatFit.html",
+    labels: ["Checking a waistcoat at your fitting", "Kiểm tra phom áo ghi-lê khi thử"],
+    title: "How to Check the Fit of a Tailored Waistcoat | S.T Tailor",
+    description: "Check a tailored waistcoat over your own shirt and trousers. See how to assess the front length, armholes and the fit under your jacket.",
+    descriptionVi: "Thử áo ghi-lê may đo cùng sơ mi và quần tây của bạn. Xem cách kiểm tra chiều dài vạt, vòng nách và độ vừa khi mặc thêm áo khoác.",
+    image: "/media/2026/11/st-tailor-silver-grey-waistcoat-client-arms-bent.webp",
+    imageAlt: "Client bends both arms while trying a silver-grey S.T Tailor waistcoat | Khách gập hai tay khi thử áo ghi-lê xám bạc của S.T Tailor"
+  },
+  {
     route: "/cam-nang-may-do/trang-phuc-black-tie/",
     source: "GuideBlackTie.html",
     labels: ["Black tie and black tie optional", "Trang phục black tie và black tie optional"],
@@ -347,7 +367,7 @@ export const tailoringPages = [
     description: "Visit S.T Tailor in Ho Chi Minh City to compare Vietnamese silk for áo dài, dresses and separates. Consider drape, lining, colour and care before cutting.",
     descriptionVi: "Xem các mẫu lụa tơ tằm Việt Nam để may áo dài, đầm hoặc trang phục rời tại S.T Tailor. Cân nhắc độ rủ, lớp lót, màu và cách bảo quản trước khi cắt vải.",
     image: "/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
-    imageAlt: "Detail of a blush floral silk dress at S.T Tailor | Chi tiết váy lụa hồng phấn họa tiết hoa tại S.T Tailor"
+    imageAlt: "Blush silk dress with embroidered leaves at S.T Tailor | Đầm lụa hồng phấn thêu lá tại S.T Tailor"
   },
   {
     route: "/chon-vai-may-do/lua-satin-to-tam/",

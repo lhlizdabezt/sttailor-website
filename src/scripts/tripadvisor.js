@@ -27,6 +27,22 @@ window.addEventListener("message", (event) => {
 
 // The vendor can populate its anchor attributes in separate asynchronous steps.
 function updateWidget() {
+  // Tripadvisor uses definition-list tags to lay out its two branding links.
+  for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) :is(dl, dt)")) {
+    wrapper.setAttribute("role", "presentation");
+  }
+  const reviewHeading = reviewSnippets.querySelector(".widSSPReviews > .widSSPH11");
+  const action = reviewSnippets.querySelector("#allreviews[href]");
+  for (const [element, translation] of [
+    [reviewHeading, "Đánh giá gần đây của khách"],
+    [action, "Đọc đánh giá trên Tripadvisor"]
+  ]) {
+    if (!element || element.querySelector('[lang="vi"]')) continue;
+    const vietnamese = document.createElement("span");
+    vietnamese.lang = "vi";
+    vietnamese.textContent = translation;
+    element.append(" ", vietnamese);
+  }
   for (const link of reviewSnippets.querySelectorAll("a")) {
     // Keep only official links and use direct navigation within the sandbox.
     if (link.origin !== listingOrigin || link.username || link.password) link.href = listing;
@@ -36,15 +52,11 @@ function updateWidget() {
     if (link.getAttribute("aria-describedby") !== "st-tripadvisor-new-tab") {
       link.setAttribute("aria-describedby", "st-tripadvisor-new-tab");
     }
-    if (link.id === "allreviews" && !link.hasAttribute("aria-label")) {
-      link.setAttribute("aria-label", "Read reviews of S.T Tailor on Tripadvisor");
-    }
     if (link.href === `${listingOrigin}/` && !link.textContent.trim() && !link.hasAttribute("aria-label")) {
       link.setAttribute("aria-label", "Tripadvisor homepage / Trang chủ Tripadvisor");
     }
   }
   const logo = reviewSnippets.querySelector("#CDSWIDSSP img");
-  const action = reviewSnippets.querySelector("#allreviews[href]");
   const review = reviewSnippets.querySelector(".widSSPQuote");
   const ready = Boolean(logo?.complete && logo.naturalWidth && action?.origin === listingOrigin && review?.textContent.trim());
   const focused = document.activeElement;

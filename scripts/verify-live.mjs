@@ -128,6 +128,28 @@ for (const route of routes) {
   const pageSchema = schemaGraph.find((entity) => entity["@id"] === `${origin}${route}#webpage`);
   expect(pageSchema?.url === `${origin}${route}` && pageSchema.inLanguage?.includes("en") && pageSchema.inLanguage.includes("vi"), `${route} has inconsistent bilingual WebPage schema`);
   pageDates.set(route, pageSchema?.dateModified);
+  const primaryPhoto = pageSchema?.primaryImageOfPage;
+  expect(primaryPhoto?.["@type"] === "ImageObject" && primaryPhoto.url?.startsWith(`${origin}/media/`) &&
+    primaryPhoto.contentUrl === primaryPhoto.url && / (?:\||\/) /.test(primaryPhoto.caption ?? "") &&
+    [primaryPhoto.width, primaryPhoto.height].every((size) =>
+      size?.["@type"] === "QuantitativeValue" && size.unitText === "px" && Number.isInteger(size.value) && size.value > 0),
+  `${route} is missing the dimensions or bilingual caption of the primary image`);
+  const breadcrumb = schemaGraph.find((entity) => entity["@type"] === "BreadcrumbList");
+  const breadcrumbHtml = pageHtml.match(/<nav class="st-breadcrumb"[\s\S]*?<\/nav>/)?.[0];
+  if (route === "/") {
+    expect(!breadcrumb && !breadcrumbHtml, "The home page must start the breadcrumb hierarchy");
+  } else {
+    const trail = [...(breadcrumbHtml ?? "").matchAll(/href="([^"]+)"/g)].map(([, href]) => href).concat(route);
+    const entries = breadcrumb?.itemListElement;
+    expect(breadcrumbHtml?.includes('aria-current="page"') && entries?.length === trail.length &&
+      pageSchema?.breadcrumb?.["@id"] === breadcrumb["@id"] &&
+      entries.every((entry, index) => entry["@type"] === "ListItem" && entry.position === index + 1 && entry.name &&
+        entry.item === `${origin}${trail[index]}`),
+    `${route} publishes different visible and structured breadcrumb trails`);
+  }
+  if (route === "/gioi-thieu/" || route === "/lien-he/") {
+    expect(pageSchema?.mainEntity?.["@id"] === `${origin}/#business`, `${route} does not identify the showroom as its main entity`);
+  }
   for (const failure of businessProfileFailures(footer, schemaGraph)) failures.push(`${failure}: ${route}`);
   const mapFrames = [...pageHtml.replace(/<template\b[\s\S]*?<\/template>/gi, "").matchAll(/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\/embed\?[^>]*><\/iframe>/g)];
   const mapInFooter = mapFrames.some(([frame]) => footer.includes(frame));

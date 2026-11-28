@@ -169,6 +169,13 @@ for (const route of expectedRoutes) {
       pageReferences.some((reference) => reference && !schemaEntities.has(reference["@id"]))) {
     failures.push(`The bilingual page schema contains conflicting or unresolved references: ${route}`);
   }
+  const primaryPhoto = pageSchema?.primaryImageOfPage;
+  if (primaryPhoto?.["@type"] !== "ImageObject" || !primaryPhoto.url?.startsWith("https://sttailor.com/media/") ||
+      primaryPhoto.contentUrl !== primaryPhoto.url || !/ (?:\||\/) /.test(primaryPhoto.caption ?? "") ||
+      ![primaryPhoto.width, primaryPhoto.height].every((size) =>
+        size?.["@type"] === "QuantitativeValue" && size.unitText === "px" && Number.isInteger(size.value) && size.value > 0)) {
+    failures.push(`The page schema needs a bilingual primary photo and valid dimensions: ${route}`);
+  }
   if (schemaGraph.some((entity) => entity["@type"] === "Article" && entity.alternativeHeadline !== pageSchema?.alternateName)) {
     failures.push(`Article schema is missing its Vietnamese title: ${route}`);
   }
@@ -226,6 +233,9 @@ for (const route of expectedRoutes) {
     }
   }
   const businessSchema = schemaGraph.find((item) => Array.isArray(item["@type"]) && item["@type"].includes("LocalBusiness"));
+  if (["AboutPage", "ContactPage"].includes(pageSchema?.["@type"]) && pageSchema?.mainEntity?.["@id"] !== businessSchema?.["@id"]) {
+    failures.push(`The About or Contact page schema must identify the showroom: ${route}`);
+  }
   if (businessSchema?.hasOfferCatalog?.["@type"] !== "OfferCatalog" || businessSchema?.makesOffer) failures.push(`LocalBusiness service catalog uses the wrong Schema.org property: ${route}`);
   const catalogItems = businessSchema?.hasOfferCatalog?.itemListElement ?? [];
   const catalogUrls = new Set(catalogItems.map(({ itemOffered }) => itemOffered?.url));

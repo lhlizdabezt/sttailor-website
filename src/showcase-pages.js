@@ -130,12 +130,12 @@ export const showcaseEntries = [
     route: "/san-pham/dam-lua-hong-phan-theu-hoa/",
     section: "womenswear",
     source: "ShowcaseSilkDress.html",
-    labels: ["Blush floral silk dress", "Đầm lụa hồng phấn thêu hoa"],
-    title: "Blush Floral Silk Dress by S.T Tailor",
-    description: "See a finished blush silk dress from S.T Tailor with a round neckline, short sleeves and floral embroidery that follows the silhouette.",
-    summary: ["Blush silk with warm floral embroidery, a round neckline and short sleeves.", "Lụa hồng phấn thêu hoa sắc ấm, phối cổ tròn và tay ngắn."],
+    labels: ["Embroidered silk dress in the archive", "Ảnh lưu trữ đầm lụa thêu lá"],
+    title: "Embroidered Silk Dress in the Archive | S.T Tailor",
+    description: "See S.T Tailor’s archive photograph of a blush silk dress with short sleeves, a round neckline and autumn-toned leaf embroidery.",
+    summary: ["An archive photograph of blush silk, showing warm leaf embroidery, a round neckline and short sleeves.", "Ảnh lưu trữ của đầm lụa hồng phấn, với lá thêu sắc ấm, cổ tròn và tay ngắn."],
     image: "/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
-    imageAlt: "Blush silk dress with coral and gold floral embroidery and short sleeves | Đầm lụa hồng phấn tay ngắn, thêu hoa tông cam san hô và vàng"
+    imageAlt: "Blush silk dress with gold and rust leaf embroidery and short sleeves | Đầm lụa hồng phấn tay ngắn, thêu lá sắc vàng và nâu gạch"
   },
   {
     route: "/san-pham/suit-nu-trang/",
