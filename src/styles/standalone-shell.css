@@ -2375,6 +2375,8 @@ html body .st-gallery-series__head p {
   background: #fffdf9;
 }
 .st-gallery-series__grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; background: #eee1d1; }
+/* Keep the original branding at the edges of the silk portraits in view. */
+html body #trang-phuc-lua-satin-hoa-tiet .st-gallery-series__grid img { object-fit: contain !important; }
 html body .st-gallery-series__grid figcaption {
   padding: clamp(9px, 1.45vw, 16px);
   background-color: #fffdf9;
