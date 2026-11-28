@@ -331,7 +331,8 @@ expect(!/^Disallow:\s*\S+/mi.test(robotsText), "robots.txt must not block a publ
 const publicAssets = readdirSync(dist, { recursive: true })
   .filter((file) => /^(media|icons|fonts|styles|scripts)[\\/]/.test(file) && statSync(path.join(dist, file)).isFile())
   .map((file) => `/${file.replaceAll("\\", "/")}`);
-publicAssets.push("/build-manifest.json", "/image-manifest.json", "/n31x/");
+const operationalManifests = ["/build-manifest.json", "/image-manifest.json"];
+publicAssets.push(...operationalManifests, "/n31x/");
 let assetCursor = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (assetCursor < publicAssets.length) {
@@ -356,7 +357,11 @@ await Promise.all(Array.from({ length: 6 }, async () => {
         expect(Buffer.from(await response.arrayBuffer()).equals(releasePhoto), `Source photo ${asset} differs from the release file`);
         continue;
       }
-      expect(!/\b(?:noindex|none|noimageindex)\b/i.test(robotsTag), `Public asset ${asset} has an indexing restriction`);
+      if (operationalManifests.includes(asset)) {
+        expect(robotsTag === "noindex", `Operational manifest ${asset} must be excluded from search`);
+      } else {
+        expect(!/\b(?:noindex|none|noimageindex)\b/i.test(robotsTag), `Public asset ${asset} has an indexing restriction`);
+      }
       if (/-share-[a-f0-9]{12}\.jpg$/.test(asset)) {
         expect(response.headers.get("content-type")?.includes("image/jpeg") && response.headers.get("cache-control")?.includes("immutable"), `Social preview ${asset} must serve as a cacheable JPEG`);
       }
@@ -506,10 +511,9 @@ expect(missingHtml.includes("Back to Home"), "404 page has no Back to Home actio
 expect(missing.headers.get("x-robots-tag")?.includes("noindex"), "404 response is not marked noindex");
 expect(missingHtml.includes('<meta name="robots" content="noindex, follow">') && !missingHtml.includes('<link rel="canonical"'), "404 HTML has conflicting index or canonical signals");
 
-for (const asset of ["/styles/site.css", "/scripts/site.js", "/scripts/tripadvisor.js", "/build-manifest.json", "/image-manifest.json"]) {
+for (const asset of ["/styles/site.css", "/scripts/site.js", "/scripts/tripadvisor.js", ...operationalManifests]) {
   const alias = await fetchWithRetry(`${origin}${asset}`, { method: "HEAD" });
   expect(alias.status === 200 && alias.headers.get("cache-control") === revalidate, `Stable asset alias ${asset} does not revalidate before reuse`);
-  if (asset.endsWith(".json")) expect(alias.headers.get("x-robots-tag") === "noindex", `${asset} does not exclude its build diagnostics from search`);
 }
 const health = await fetchWithRetry(`${origin}/healthz`);
 expect(health.status === 200 && health.headers.get("cache-control") === "no-store" && health.headers.get("x-robots-tag") === "noindex",
