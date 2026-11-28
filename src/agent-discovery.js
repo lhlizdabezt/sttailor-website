@@ -1,0 +1,23 @@
+export const contentSignal = "search=yes, ai-input=yes";
+
+export function markdownAssetPath(pathname) {
+  return `/__markdown${pathname}index.md`;
+}
+
+export function prefersMarkdown(accept) {
+  let markdown = 0;
+  let html;
+  let text;
+  let any = 0;
+  for (const entry of (accept || "").split(",")) {
+    const [type, ...parameters] = entry.trim().toLowerCase().split(/\s*;\s*/);
+    const qualityParameter = parameters.find((parameter) => /^q\s*=/.test(parameter));
+    const quality = qualityParameter === undefined ? 1 : Number(qualityParameter.split("=")[1]);
+    if (!Number.isFinite(quality) || quality < 0 || quality > 1) continue;
+    if (type === "text/markdown") markdown = Math.max(markdown, quality);
+    if (type === "text/html") html = Math.max(html ?? 0, quality);
+    if (type === "text/*") text = Math.max(text ?? 0, quality);
+    if (type === "*/*") any = Math.max(any, quality);
+  }
+  return markdown > 0 && markdown >= (html ?? text ?? any);
+}

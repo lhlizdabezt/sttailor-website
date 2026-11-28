@@ -14,6 +14,8 @@ import { photoCollections, photoSource } from "../src/photo-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { markdownAssetPath } from "../src/agent-discovery.js";
+import { pageMarkdown } from "./page-markdown.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // The approved WordPress layout remains the baseline; current page refinements
@@ -983,7 +985,7 @@ function transformAbout(html) {
       <div class="st-tripadvisor__embed">
         <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
           <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
-          <span class="st-tripadvisor__embed-caption">Read reviews on Tripadvisor<span lang="vi">Đọc đánh giá trên Tripadvisor</span></span>
+          <span class="st-tripadvisor__embed-caption">Open S.T Tailor’s Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
         </a>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
@@ -1276,8 +1278,10 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const alternateName = pageLabels.get(route)[1];
   const shareMetadata = imageManifest[shareImage.slice("/media/".length)];
   const primaryImageUrl = `https://sttailor.com${shareImage}`;
+  const [imageName, imageNameVi] = shareImageAlt.split(/ (?:\||\/) /, 2);
   const primaryImageOfPage = {
-    "@type": "ImageObject", url: primaryImageUrl, contentUrl: primaryImageUrl, caption: shareImageAlt,
+    "@type": "ImageObject", "@id": `${canonical}#primaryimage`, url: primaryImageUrl, contentUrl: primaryImageUrl,
+    name: imageName, alternateName: imageNameVi, caption: shareImageAlt, representativeOfPage: true,
     width: { "@type": "QuantitativeValue", value: shareMetadata.width, unitText: "px" },
     height: { "@type": "QuantitativeValue", value: shareMetadata.height, unitText: "px" }
   };
@@ -1492,7 +1496,14 @@ function assertGalleryHasNoDuplicates() {
   const refs = [...gallery.matchAll(/<img\b[^>]*\bsrc="\/media\/([^\"]+)"[^>]*>/gi)]
     .map((match) => match[1])
     .filter((asset) => !/(?:logo-sttailor|LinkedInLogo)/i.test(asset));
-  if (new Set(refs).size !== refs.length) throw new Error("Gallery source contains duplicate image references. Build stopped to preserve the no-duplicate gallery rule.");
+  const photosByDigest = new Map();
+  for (const asset of refs) {
+    const digest = createHash("sha256").update(readFileSync(path.join(sourceMedia, asset))).digest("hex");
+    if (photosByDigest.has(digest)) {
+      throw new Error(`Gallery photos have identical contents: ${photosByDigest.get(digest)} and ${asset}`);
+    }
+    photosByDigest.set(digest, asset);
+  }
 }
 
 const assets = collectAssetPaths();
@@ -1649,6 +1660,10 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const pageHtml = readFileSync(pagePath, "utf8");
   const imageLocations = new Set([shareImage]);
   const main = pageHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  const canonicalMarkdownPath = path.join(dist, markdownAssetPath(route).slice(1));
+  const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description });
+  mkdirSync(path.dirname(canonicalMarkdownPath), { recursive: true });
+  writeFileSync(canonicalMarkdownPath, markdown, "utf8");
   for (const src of imagePaths(main)) {
     if (!/(?:logo-sttailor|LinkedInLogo|chu-ky-)/i.test(src)) imageLocations.add(src);
   }
@@ -1656,7 +1671,7 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   if (route === fittingFilmRoute) indexedAssets.push(galleryFilm.src, galleryFilm.poster);
   const schema = JSON.parse(pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
   // Publication dates and the shared shell can change without a change to this page's content.
-  const pageContent = JSON.stringify({ title, description, shareImageAlt, main, schema, media: indexedAssets.map(indexedAssetSignature) },
+  const pageContent = JSON.stringify({ markdown, shareImageAlt, schema, media: indexedAssets.map(indexedAssetSignature) },
     (key, value) => key === "dateModified" ? undefined : value);
   indexNowPageSignatures[route] = createHash("sha256").update(pageContent).digest("hex");
   if (imageLocations.size > 1000) throw new Error(`${route} exceeds the sitemap limit of 1,000 images per page.`);
@@ -1721,6 +1736,10 @@ Services include bespoke and made-to-measure suits, shirts, formalwear, womenswe
 S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉnh sửa trang phục. Nhà may giới thiệu vải châu Âu, trong đó có Vitale Barberis Canonico, cùng lụa tơ tằm Việt Nam. Các trang bên dưới có nội dung tiếng Anh và tiếng Việt.
 
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
+
+Request the text/markdown media type from a page URL below to read its main content in Markdown.
+
+Yêu cầu kiểu nội dung text/markdown khi truy cập một đường dẫn bên dưới để đọc nội dung chính của trang ở định dạng Markdown.
 
 ${llmsSections}
 

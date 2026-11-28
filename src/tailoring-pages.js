@@ -80,6 +80,26 @@ export const tailoringPages = [
     imageAlt: "Consultation desk and clothing display at the S.T Tailor showroom | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
   },
   {
+    route: "/cham-soc-khach-hang/dat-may-lam-qua/",
+    source: "GuideTailoringGift.html",
+    labels: ["Giving a tailoring commission", "Đặt may trang phục làm quà"],
+    title: "Bespoke Tailoring as a Gift in Ho Chi Minh City | S.T Tailor",
+    description: "Plan a bespoke garment as a gift. Explore how to set a budget, arrange the recipient’s consultation and allow time for fittings at S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Chuẩn bị một món quà may đo riêng. Xem cách dự trù ngân sách, sắp lịch tư vấn cho người nhận và dành thời gian thử đồ tại S.T Tailor ở TP. Hồ Chí Minh.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and tailoring display at S.T Tailor | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/thu-do-khi-ngoi/",
+    source: "GuideSeatedFittings.html",
+    labels: ["Fitting clothes you wear seated", "Thử trang phục khi ngồi"],
+    title: "Seated Fittings for Suits, Jackets and Trousers | S.T Tailor",
+    description: "Prepare for a seated fitting at S.T Tailor. Test jacket reach, trouser rise and hem length in the positions in which you will wear the clothes.",
+    descriptionVi: "Chuẩn bị buổi thử đồ khi ngồi tại S.T Tailor. Kiểm tra độ thoải mái khi đưa tay, độ cao cạp và lai quần trong những tư thế mặc thực tế.",
+    image: "/media/2026/11/st-tailor-plum-blazer-seated.webp",
+    imageAlt: "A client seated in a plum blazer, patterned shirt and light trousers | Khách ngồi trong blazer màu mận, sơ mi họa tiết và quần sáng"
+  },
+  {
     route: "/cham-soc-khach-hang/thanh-toan-tu-nuoc-ngoai/",
     source: "GuideInternationalPayment.html",
     labels: ["Paying for a tailoring order from overseas", "Thanh toán đơn may từ nước ngoài"],

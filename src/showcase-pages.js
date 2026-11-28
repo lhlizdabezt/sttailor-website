@@ -160,6 +160,17 @@ export const showcaseEntries = [
     imageAlt: "Long magenta floral wrap dress with a side tie, displayed beside a navy suit | Đầm quấn dài họa tiết hoa tông hồng tím, buộc nơ bên eo, trưng bày cạnh suit xanh navy"
   },
   {
+    route: "/san-pham/ao-khoac-jacquard/",
+    section: "suits-and-jackets",
+    source: "ShowcaseWovenEveningJackets.html",
+    labels: ["Jacquard and brocade evening jackets", "Áo khoác dự tiệc jacquard và gấm"],
+    title: "Jacquard and Brocade Evening Jackets | S.T Tailor",
+    description: "Compare a floral jacquard, a dark textured dinner jacket and silver-blue brocade from S.T Tailor. See how woven pattern, sheen and seam placement shape an evening jacket.",
+    summary: ["Three evening jackets from S.T Tailor show what changes with pattern scale, sheen and seam placement. Compare floral jacquard, dark textured cloth and silver-blue brocade before choosing fabric for a commission.", "Ba mẫu áo khoác dự tiệc của S.T Tailor cho thấy cách khổ họa tiết, độ ánh và vị trí đường ráp ảnh hưởng đến dáng áo. So sánh jacquard hoa, vải tối dệt vân và gấm xanh bạc trước khi chọn vải đặt may."],
+    image: "/media/2026/09/st-tailor-floral-dinner-jacket-showroom.png",
+    imageAlt: "Magenta and violet floral jacquard evening jacket with a shawl lapel on a tailoring form | Áo khoác dự tiệc jacquard hoa hồng tím với ve sam trên ma-nơ-canh"
+  },
+  {
     route: "/san-pham/ao-khoac-jacquard-hoa/",
     section: "suits-and-jackets",
     source: "ShowcaseFloralJacquardJacket.html",
@@ -690,6 +701,17 @@ export const showcaseEntries = [
     summary: ["The pale cloth takes on colour under the stage lights. Compare the performance photograph with a staircase portrait, then see how to test swatches at your own venue.", "Vải sáng bắt màu dưới đèn sân khấu. So sánh ảnh biểu diễn với chân dung bên cầu thang và xem cách thử mẫu vải tại nơi bạn sẽ biểu diễn."],
     image: photoSource("nina-campos-light-suit-on-stage"),
     imageAlt: "Niña Campos holding a microphone as green and violet light falls across her pale suit | Niña Campos cầm micro khi ánh đèn xanh lục và tím chiếu lên bộ suit sáng"
+  },
+  {
+    route: "/du-an/nina-campos/thu-do-voi-micro/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposMicrophoneFitting.html",
+    labels: ["A stage fitting with a microphone", "Thử trang phục sân khấu với micro"],
+    title: "Stage Fittings With a Microphone | Niña Campos & S.T Tailor",
+    description: "Use a performance photograph from S.T Tailor’s Niña Campos collaboration to plan a stage fitting with a handheld microphone, clip-on mic or bodypack.",
+    summary: ["In a performance photograph, Niña Campos holds a handheld microphone in the pale suit made for her by S.T Tailor. The image gives performers a starting point for checking sleeve reach, clip placement and pocket access with their own equipment.", "Trong một ảnh biểu diễn, Niña Campos cầm micro khi mặc bộ suit sáng màu do S.T Tailor may riêng. Từ góc nhìn đó, người biểu diễn có thể chuẩn bị thử độ thoải mái khi đưa tay, vị trí cài micro và cách dùng túi với thiết bị của mình."],
+    image: photoSource(ninaCover),
+    imageAlt: ninaCoverAlt.join(" | ")
   },
   {
     route: "/san-pham/suit-ba-manh-xam-bac/ao-khoac/",

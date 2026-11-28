@@ -61,7 +61,7 @@ def fingerprinted_variant(data: bytes, relative: Path, output_root: Path) -> str
     return public_path(fingerprinted)
 
 
-def build_variant(image: Image.Image, source_relative: Path, width: int, output_root: Path, *, avif_quality: int | None = None, cache_immutable: bool = False) -> str:
+def build_variant(image: Image.Image, source_relative: Path, width: int, output_root: Path, *, avif_quality: int | None = None) -> str:
     height = round(image.height * width / image.width)
     stem = source_relative.stem.lower()
     compact = width <= 672 and stem in GALLERY_COMPACT_THUMBNAILS
@@ -75,26 +75,17 @@ def build_variant(image: Image.Image, source_relative: Path, width: int, output_
     variant.thumbnail((width, height), Image.Resampling.LANCZOS)
     if variant.mode not in {"RGB", "RGBA"}:
         variant = variant.convert("RGBA" if "A" in variant.getbands() else "RGB")
+    encoded = BytesIO()
     if avif_quality is not None:
-        encoded = BytesIO()
         variant.save(encoded, "AVIF", quality=avif_quality, speed=5)
-        return fingerprinted_variant(encoded.getvalue(), target_relative, output_root)
-    if stem in BRAND_MARK_STEMS:
+    elif stem in BRAND_MARK_STEMS:
         # Lossless WebP preserves the resized crest's colors and transparency.
-        encoded = BytesIO()
         variant.save(encoded, "WEBP", lossless=True, exact=True, method=6)
-        return fingerprinted_variant(encoded.getvalue(), target_relative, output_root)
-    # Preserve the original uploads as the visual fallback while making the
-    # above-the-fold hero materially smaller. The q78 content setting keeps
-    # fabric texture and tailoring detail legible; the logo gets a little more
-    # headroom for fine lettering.
-    quality = 68 if compact else (74 if "background-hero" in stem else (84 if "logo" in stem else 78))
-    if cache_immutable:
-        encoded = BytesIO()
+    else:
+        # The q78 body images retain fabric texture while saving transfer bytes.
+        quality = 68 if compact else (74 if "background-hero" in stem else (84 if "logo" in stem else 78))
         variant.save(encoded, "WEBP", quality=quality, method=6)
-        return fingerprinted_variant(encoded.getvalue(), target_relative, output_root)
-    variant.save(target, "WEBP", quality=quality, method=6)
-    return public_path(target_relative)
+    return fingerprinted_variant(encoded.getvalue(), target_relative, output_root)
 
 
 def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> dict[str, str]:
@@ -108,7 +99,7 @@ def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> 
     # detail for the full cover while reducing the first mobile transfer.
     width = min(width, 860)
     return {
-        "portrait": build_variant(crop, name, width, output_root, cache_immutable=True),
+        "portrait": build_variant(crop, name, width, output_root),
         "portrait_avif": build_variant(crop, name, width, output_root, avif_quality=55),
     }
 
@@ -162,12 +153,12 @@ def main() -> int:
                 is_cover = relative.as_posix() in {HOME_HERO, GALLERY_HERO}
                 for candidate in responsive_widths:
                     if candidate < width:
-                        variants.append({"src": build_variant(image, relative, candidate, responsive_root, cache_immutable=is_cover), "width": candidate})
+                        variants.append({"src": build_variant(image, relative, candidate, responsive_root), "width": candidate})
                 # Compare the rendered pixels after applying the stored orientation.
                 decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
                 entry = {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": variants}
                 if is_cover:
-                    variants.append({"src": build_variant(image, relative, width, responsive_root, cache_immutable=True), "width": width})
+                    variants.append({"src": build_variant(image, relative, width, responsive_root), "width": width})
                 if relative.as_posix() == HOME_HERO:
                     entry.update(build_mobile_hero(image, relative, responsive_root))
                 if relative.as_posix() in home_cards:

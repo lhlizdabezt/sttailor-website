@@ -54,7 +54,7 @@ console.log(JSON.stringify({
   // A forbidden endpoint is an unverified area, not an empty successful result.
   coverage: Object.fromEntries(entries.map(([key, { ok, status, errorCodes }]) => [key, { ok, status, errorCodes }])),
   dns,
-  settings: Object.fromEntries(["always_use_https", "tls_1_3", "http3", "0rtt", "early_hints", "brotli", "browser_cache_ttl", "min_tls_version", "rocket_loader", "cache_level", "security_level"].map((key) => [key, settings[key]])),
+  settings: Object.fromEntries(["always_use_https", "tls_1_3", "http3", "0rtt", "early_hints", "brotli", "browser_cache_ttl", "min_tls_version", "rocket_loader", "cache_level", "security_level", "content_converter"].map((key) => [key, settings[key]])),
   dnssec: report.dnssec.ok ? { status: report.dnssec.result?.status, ds: report.dnssec.result?.ds } : null,
   certificates,
   workerRoutes: routeRules,

@@ -7,6 +7,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -174,6 +175,46 @@ test("bilingual HTML and llms.txt declare UTF-8 on GET, HEAD and cache revalidat
     assert.equal(cached.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
     assert.equal(cached.body, null);
   }
+});
+
+test("canonical pages negotiate separate, cache-safe HTML and Markdown representations", async () => {
+  const route = "/du-an/nina-campos/";
+  const url = `https://sttailor.com${route}`;
+  const heading = "Niña Campos · Trang phục sân khấu";
+  const textEnv = { ASSETS: { fetch: async (request) => {
+    const { pathname } = new URL(request.url);
+    assert.ok([route, markdownAssetPath(route), "/not-found"].includes(pathname));
+    const isMarkdown = pathname === markdownAssetPath(route);
+    const etag = isMarkdown ? '"markdown"' : '"html"';
+    const validates = request.headers.get("If-None-Match") === etag;
+    const body = isMarkdown ? `# ${heading}` : `<h1>${heading}</h1>`;
+    return new Response(validates || request.method === "HEAD" ? null : body, {
+      status: validates ? 304 : 200,
+      headers: { "Content-Type": isMarkdown ? "application/octet-stream" : "text/html", ETag: etag, Vary: "Accept-Encoding" }
+    });
+  } } };
+  for (const [accept, type] of [
+    [null, "text/html"], ["*/*", "text/html"], ["text/html, text/markdown;q=0.2", "text/html"],
+    ["text/markdown;q=0, */*", "text/html"], ["text/markdown", "text/markdown"],
+    ["TEXT/MARKDOWN; q=0.8, text/html; q=0.5, */*", "text/markdown"]
+  ]) {
+    const varied = await worker.fetch(new Request(url, { headers: accept ? { Accept: accept } : {} }), textEnv);
+    assert.equal(varied.status, 200, accept);
+    assert.equal(varied.headers.get("Content-Type"), `${type}; charset=utf-8`, accept);
+    assert.equal(varied.headers.get("Vary"), "Accept-Encoding, Accept", accept);
+    assert.equal(varied.headers.get("Content-Signal"), contentSignal, accept);
+    assert.equal(await varied.text(), type === "text/markdown" ? `# ${heading}` : `<h1>${heading}</h1>`, accept);
+  }
+  const htmlConditional = await worker.fetch(new Request(url, { headers: { Accept: "text/markdown", "If-None-Match": '"html"' } }), textEnv);
+  assert.equal(htmlConditional.status, 200);
+  const markdownConditional = await worker.fetch(new Request(url, { headers: { Accept: "text/markdown", "If-None-Match": '"markdown"' } }), textEnv);
+  assert.equal(markdownConditional.status, 304);
+  const head = await worker.fetch(new Request(url, { method: "HEAD", headers: { Accept: "text/markdown" } }), textEnv);
+  assert.equal(head.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+  assert.equal(head.body, null);
+  const directAsset = await worker.fetch(new Request(new URL(markdownAssetPath(route), url)), textEnv);
+  assert.equal(directAsset.status, 404);
+  assert.equal(directAsset.headers.get("X-Robots-Tag"), "noindex, follow");
 });
 
 test("only fingerprinted asset paths are immutable and errors cannot enter the browser cache", async () => {

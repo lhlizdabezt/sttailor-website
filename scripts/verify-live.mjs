@@ -8,6 +8,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
+import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -93,6 +94,8 @@ for (const route of routes) {
   expect(pageHtml.includes('<link rel="describedby" href="/llms.txt" type="text/plain">'), `${route} does not advertise its bilingual discovery guide`);
   expect(response.headers.get("content-type")?.toLowerCase() === "text/html; charset=utf-8", `${route} does not declare UTF-8 HTML`);
   expect(response.headers.get("content-language") === "en, vi", `${route} does not declare both audience languages`);
+  expect(response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)), `${route} does not separate HTML and Markdown caches`);
+  expect(response.headers.get("content-signal") === contentSignal, `${route} has incorrect search and AI input usage signals`);
   expect(response.headers.get("cache-control") === revalidate, `${route} does not revalidate its HTML before reuse`);
   expect((pageHtml.match(/<main\b/gi) ?? []).length === 1 && (pageHtml.match(/<\/main>/gi) ?? []).length === 1, `${route} must have exactly one main landmark`);
   expect(pageHtml.includes('<noscript><img height="1" width="1" style="display:none" alt="" aria-hidden="true" src="https://www.facebook.com/tr?id=2294442874726399&amp;ev=PageView&amp;noscript=1"></noscript>') && !/\bfbq\s*\(/.test(pageHtml), `${route} must use GTM Meta Pixel with its static noscript fallback only`);
@@ -460,6 +463,17 @@ const crawlerAgents = new Map([
 ]);
 const crawlerRoutes = ["/", "/gallery/", "/lien-he/", "/du-an/nina-campos/", "/san-pham/suit-xam-nhat-ve-chu-k/", "/cam-nang-may-do/"];
 const discoveryResources = [["/robots.txt", robotsText], ["/sitemap.xml", sitemapText], ["/llms.txt", llmsText]];
+for (const route of crawlerRoutes) {
+  const expected = utf8.decode(readFileSync(path.join(dist, markdownAssetPath(route).slice(1))));
+  const response = await fetchWithRetry(`${origin}${route}`, { redirect: "manual", headers: { Accept: "text/markdown" } });
+  const markdown = await readUtf8(response, `Markdown ${route}`);
+  expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
+    response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
+    response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)) &&
+    response.headers.get("cache-control") === revalidate && markdown === expected, `${route} does not publish the expected bilingual Markdown`);
+}
+const agentEndpoint = pages.get("/").match(/<meta\s+name="agent:endpoint"\s+content="([^"]+)"/i)?.[1];
+console.log(`Cloudflare Search for Agents endpoint ${agentEndpoint?.startsWith(`${origin}/.well-known/search`) ? "advertised by Cloudflare" : "not detected in the homepage HTML"}.`);
 await Promise.all(Array.from(crawlerAgents, async ([agent, userAgent]) => {
   const options = { redirect: "manual", headers: { "User-Agent": userAgent, "Cache-Control": "no-cache" } };
   for (const route of crawlerRoutes) {
@@ -534,7 +548,7 @@ for (const asset of ["/styles/page-000000000000.css", "/scripts/site-00000000000
   expect(miss.status === 404 && miss.headers.get("cache-control") === "no-store", `Asset miss ${asset} can enter the browser cache`);
 }
 
-for (const internalPath of ["/404.html", "/404", "/not-found.html", "/not-found", "/_headers"]) {
+for (const internalPath of ["/404.html", "/404", "/not-found.html", "/not-found", "/_headers", markdownAssetPath("/")]) {
   const response = await fetchWithRetry(`${origin}${internalPath}`, { redirect: "manual" });
   const html = await response.text();
   expect(response.status === 404 && !response.headers.has("location") && response.headers.get("x-robots-tag") === "noindex, follow" && html.includes("Back to Home"), `Internal build path ${internalPath} is not a true, non-indexable 404`);

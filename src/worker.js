@@ -3,6 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
+import { contentSignal, markdownAssetPath, prefersMarkdown } from "./agent-discovery.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
@@ -63,7 +64,7 @@ function isPhotoArchivePath(pathname, url) {
   }
 }
 
-function securityHeaders(response, pathname = "/") {
+function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -76,14 +77,19 @@ function securityHeaders(response, pathname = "/") {
     headers.set("Content-Language", "en, vi");
   }
   const contentType = headers.get("Content-Type") || "";
-  const isHtml = routes.has(pathname) || pathname.endsWith(".html") || pathname === "/not-found" || contentType.includes("text/html");
+  const isCanonical = routes.has(pathname) && cacheable;
+  const isHtml = !markdown && (routes.has(pathname) || pathname.endsWith(".html") || pathname === "/not-found" || contentType.includes("text/html"));
   const revalidate = "public, max-age=0, must-revalidate";
+  if (isCanonical) {
+    const format = markdown ? "text/markdown" : "text/html";
+    headers.set("Content-Type", `${format}; charset=utf-8`);
+    headers.set("Content-Language", "en, vi");
+    headers.set("Content-Signal", contentSignal);
+    const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
+    if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
+  }
+  if (markdown && isCanonical) headers.set("X-Robots-Tag", "index, follow, max-image-preview:large");
   if (isHtml) {
-    const isCanonical = routes.has(pathname) && cacheable;
-    if (isCanonical) {
-      headers.set("Content-Type", "text/html; charset=utf-8");
-      headers.set("Content-Language", "en, vi");
-    }
     // Keep per-page Early Hints outside the limited static asset rule table.
     const stylesheet = isCanonical && buildManifest.routeStyles[pathname];
     if (stylesheet) headers.set("Link", `<${stylesheet.href}>; rel=preload; as=style`);
@@ -98,7 +104,7 @@ function securityHeaders(response, pathname = "/") {
   } else if (cacheable) {
     if (pathname === tripadvisorEmbedPath) {
       headers.set("Cache-Control", `${revalidate}, no-transform`);
-    } else if (isHtml || discoveryFiles.has(pathname) || buildManifests.has(pathname)) {
+    } else if (isCanonical || isHtml || discoveryFiles.has(pathname) || buildManifests.has(pathname)) {
       headers.set("Cache-Control", revalidate);
     } else if (immutableAssets.some((pattern) => pattern.test(pathname))) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
@@ -195,6 +201,10 @@ export default {
     }
     if (!publicPhotoArchives.has(pathname) && isPhotoArchivePath(pathname, url)) {
       return notFound(request, env, url);
+    }
+    if (routes.has(pathname) && prefersMarkdown(request.headers.get("Accept"))) {
+      const asset = await env.ASSETS.fetch(new Request(new URL(markdownAssetPath(pathname), url), request));
+      if (asset.ok || asset.status === 304) return securityHeaders(asset, pathname, { markdown: true });
     }
     if (routes.has(pathname) || pathname === tripadvisorEmbedPath || staticFiles.has(pathname) || staticPrefixes.some((prefix) => pathname.startsWith(prefix))) {
       return securityHeaders(await env.ASSETS.fetch(request), pathname);

@@ -12,6 +12,7 @@ import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { markdownAssetPath } from "../src/agent-discovery.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(root, "source", "wordpress");
@@ -666,9 +667,7 @@ for (const image of Object.values(imageManifest)) {
   for (const src of [image.portrait_avif, image.portrait, ...(image.mobile_avif ?? []).map(({ src }) => src), ...(image.responsive_avif ?? []).map(({ src }) => src)]) {
     if (src) modernImagePaths.add(src);
   }
-  for (const { src } of image.responsive) {
-    if (/-[a-f0-9]{12}\.webp$/.test(src)) modernImagePaths.add(src);
-  }
+  for (const { src } of image.responsive) modernImagePaths.add(src);
 }
 for (const src of modernImagePaths) {
   const file = path.join(dist, src.slice(1));
@@ -766,6 +765,14 @@ for (const [asset, expectedHash] of publicPhotoArchives) {
 if (!assetHeaders.includes("Strict-Transport-Security: max-age=15552000")) failures.push("Production HSTS must remain the conservative six-month policy.");
 for (const staticFile of ["robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", indexNowKeyFile]) {
   if (!existsSync(path.join(dist, staticFile))) failures.push(`Missing production discovery file: ${staticFile}`);
+}
+for (const route of expectedRoutes) {
+  const markdownFile = path.join(dist, markdownAssetPath(route).slice(1));
+  const markdown = existsSync(markdownFile) ? utf8.decode(readFileSync(markdownFile)) : "";
+  if (!markdown.includes(`\ncanonical: "https://sttailor.com${route}"\nlanguages: ["en","vi"]\n`) || !/^# \S/m.test(markdown) ||
+      markdown !== markdown.normalize("NFC") || /\uFFFD|<script\b|<iframe\b|\]\(\/?__markdown\b/i.test(markdown)) {
+    failures.push(`Missing or invalid bilingual Markdown representation: ${route}`);
+  }
 }
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
