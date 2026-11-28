@@ -8,12 +8,15 @@ if (reviewFrame) {
   let reviewsReady = false;
   let reviewHeight = 0;
   const updateReviewVisibility = () => {
-    // Let keyboard users finish with the fallback before revealing the reviews.
-    if (reviewsReady && document.activeElement === fallback) return;
+    // Let keyboard users finish with the active control before switching views.
+    const outgoing = reviewsReady ? fallback : reviewFrame;
+    if (document.activeElement === outgoing) return;
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
   };
-  fallback?.addEventListener("blur", () => requestAnimationFrame(updateReviewVisibility));
+  for (const item of [fallback, reviewFrame]) {
+    item?.addEventListener("blur", () => requestAnimationFrame(updateReviewVisibility));
+  }
   window.addEventListener("message", (event) => {
     if (event.source !== reviewFrame.contentWindow || event.origin !== "null") return;
     const status = event.data;

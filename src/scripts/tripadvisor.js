@@ -6,6 +6,14 @@ const listingOrigin = new URL(listing).origin;
 let previousReady;
 let previousHeight;
 
+function addVietnameseLabel(element, translation) {
+  if (!element || element.querySelector('[lang="vi"]')) return;
+  const vietnamese = document.createElement("span");
+  vietnamese.lang = "vi";
+  vietnamese.textContent = translation;
+  element.append(" ", vietnamese);
+}
+
 function shareReviewStatus(force = false) {
   if (window.parent === window) return;
   const ready = widget.hasAttribute("data-ready");
@@ -33,15 +41,13 @@ function updateWidget() {
   }
   const reviewHeading = reviewSnippets.querySelector(".widSSPReviews > .widSSPH11");
   const action = reviewSnippets.querySelector("#allreviews[href]");
-  for (const [element, translation] of [
-    [reviewHeading, "Đánh giá gần đây của khách"],
-    [action, "Đọc đánh giá trên Tripadvisor"]
-  ]) {
-    if (!element || element.querySelector('[lang="vi"]')) continue;
-    const vietnamese = document.createElement("span");
-    vietnamese.lang = "vi";
-    vietnamese.textContent = translation;
-    element.append(" ", vietnamese);
+  addVietnameseLabel(reviewHeading, "Đánh giá gần đây của khách");
+  if (action) {
+    if (!action.querySelector('[lang="vi"]')) {
+      action.textContent = "Read reviews on Tripadvisor";
+      addVietnameseLabel(action, "Đọc đánh giá trên Tripadvisor");
+    }
+    if (action.hasAttribute("aria-label")) action.removeAttribute("aria-label");
   }
   for (const link of reviewSnippets.querySelectorAll("a")) {
     // Keep only official links and use direct navigation within the sandbox.
@@ -56,7 +62,7 @@ function updateWidget() {
       link.setAttribute("aria-label", "Tripadvisor homepage / Trang chủ Tripadvisor");
     }
   }
-  const logo = reviewSnippets.querySelector("#CDSWIDSSP img");
+  const logo = reviewSnippets.querySelector("#CDSWIDSSP img.logo");
   const review = reviewSnippets.querySelector(".widSSPQuote");
   const ready = Boolean(logo?.complete && logo.naturalWidth && action?.origin === listingOrigin && review?.textContent.trim());
   const focused = document.activeElement;
@@ -72,7 +78,7 @@ reviewSnippets.addEventListener("error", updateWidget, true);
 new MutationObserver(updateWidget).observe(reviewSnippets, {
   childList: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "src", "onclick"],
+  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label"],
 });
 // New review excerpts or reflow at a narrower width can change the preview size.
 new ResizeObserver(() => shareReviewStatus()).observe(reviewSnippets);

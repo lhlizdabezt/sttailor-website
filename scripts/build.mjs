@@ -968,17 +968,17 @@ function transformAbout(html) {
         <p class="st-lux-eyebrow">TRIPADVISOR</p>
         <h2 id="st-tripadvisor-title">Reviews from our clients<span lang="vi">Đánh giá của khách hàng</span></h2>
       </div>
-      <p>Read about other clients’ visits before your first fitting. If you’ve visited us, you can share your own experience on Tripadvisor.<span lang="vi">Trước buổi thử đồ đầu tiên, bạn có thể tham khảo trải nghiệm của những khách đã ghé nhà may. Nếu đã đến S.T Tailor, bạn cũng có thể chia sẻ trải nghiệm của mình trên Tripadvisor.</span></p>
+      <p>See how other clients found their fittings and visits to the showroom. If you’ve been to S.T Tailor, you’re welcome to share your experience on Tripadvisor.<span lang="vi">Xem khách hàng chia sẻ gì về buổi thử đồ và lần ghé nhà may. Nếu đã đến S.T Tailor, bạn có thể kể lại trải nghiệm của mình trên Tripadvisor.</span></p>
     </header>
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Read recent comments about fittings and showroom visits. Tripadvisor has the full reviews and visitor photos.<span lang="vi">Đọc những chia sẻ gần đây về các buổi thử đồ và trải nghiệm ghé nhà may. Bạn có thể xem bài đánh giá đầy đủ và ảnh của khách trên Tripadvisor.</span></p>
+          <p>See recent excerpts here, then visit Tripadvisor for the full reviews and photos shared by clients.<span lang="vi">Xem trích đoạn đánh giá gần đây tại đây. Bài đánh giá đầy đủ và ảnh do khách chia sẻ có trên Tripadvisor.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
         <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
           <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
-          <span class="st-tripadvisor__embed-caption">View on Tripadvisor<span lang="vi">Xem trên Tripadvisor</span></span>
+          <span class="st-tripadvisor__embed-caption">Open our Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
         </a>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
