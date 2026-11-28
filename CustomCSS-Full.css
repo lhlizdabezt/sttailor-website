@@ -12598,7 +12598,7 @@ html body .st-service-page .st-bespoke-process__actions a:focus-visible { backgr
 /* About: a visual cloth triptych grounded in the actual S.T Tailor archive. */
 html body .st-cloth-heritage { padding: clamp(72px, 9vw, 126px) 0 !important; background: #f4e5d0 !important; color: #342017 !important; }
 html body .st-cloth-heritage__head { display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; gap: 18px clamp(34px, 7vw, 108px) !important; margin: 0 0 clamp(38px, 5vw, 64px) !important; align-items: end !important; }
-html body .st-cloth-heritage__head .st-lux-eyebrow { grid-column: 1 / -1 !important; margin: 0 !important; color: #874921 !important; -webkit-text-fill-color: #874921 !important; font-size: 14px !important; letter-spacing: .13em !important; }
+html body .st-cloth-heritage__head .st-lux-eyebrow { grid-column: 1 / -1 !important; margin: 0 !important; color: #874921 !important; -webkit-text-fill-color: #874921 !important; font-size: var(--st-eyebrow-size) !important; letter-spacing: .13em !important; }
 html body .st-cloth-heritage__head h2 { margin: 0 !important; color: #2e1a12 !important; -webkit-text-fill-color: #2e1a12 !important; font-family: var(--st-wordmark) !important; font-size: clamp(42px, 5.6vw, 76px) !important; font-weight: 500 !important; line-height: .93 !important; }
 html body .st-cloth-heritage__head h2 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #7c4328 !important; -webkit-text-fill-color: #7c4328 !important; font-size: .46em !important; line-height: 1.12 !important; }
 html body .st-cloth-heritage__head > p { max-width: 580px !important; margin: 0 !important; color: #5e3b29 !important; -webkit-text-fill-color: #5e3b29 !important; font: 400 clamp(16px, 1.45vw, 20px)/1.7 var(--st-vietnamese) !important; }
@@ -12613,11 +12613,6 @@ html body .st-cloth-heritage__gallery figcaption > span[lang="vi"] { margin-top:
 html body .st-cloth-heritage__gallery figcaption small { margin-top: 15px !important; color: #e8d7c8 !important; -webkit-text-fill-color: #e8d7c8 !important; font: 400 14px/1.55 var(--st-vietnamese) !important; }
 html body .st-cloth-heritage__gallery figcaption small span[lang="vi"] { display: block !important; margin-top: 6px !important; color: #d1b293 !important; -webkit-text-fill-color: #d1b293 !important; }
 
-/* Give the three cloth notes a full row before their bilingual titles become cramped. */
-@media (max-width: 1160px) {
-  html body .st-lux-page.st-lux-about .st-lux-provenance__grid { grid-template-columns: minmax(0, 1fr) !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__intro { max-width: 690px !important; }
-}
 html body .st-lux-page.st-lux-about .st-lux-provenance__cloth h3 { overflow-wrap: anywhere; }
 
 /* The reviews lead. The adjacent visit information answers the next practical question. */
@@ -12667,7 +12662,7 @@ html body #main-content .st-tripadvisor__card h3 > span[lang="vi"] { display: bl
 html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: #4e3527; font: 400 16px/1.6 var(--st-vietnamese); }
 html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; }
 html body .st-tripadvisor__embed {
-  --st-review-preview-height: 285px;
+  --st-review-preview-height: 266px;
   display: grid;
   align-self: start;
   min-width: 0;
@@ -12726,10 +12721,7 @@ html body .st-tripadvisor__frame {
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__frame { visibility: visible; }
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__embed-link { visibility: hidden; }
 @container st-reviews (max-width: 411px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 338px; }
-}
-@container st-reviews (max-width: 270px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 376px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 306px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 15px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
@@ -13368,7 +13360,7 @@ html body .st-guide-page { --guide-ink: #321c13; --guide-brown: #60331f; --guide
 html body .st-guide-shell { width: min(1160px, calc(100% - 48px)) !important; margin-inline: auto !important; }
 html body .st-guide-hero { position: relative !important; padding: clamp(58px, 8vw, 108px) 0 !important; overflow: hidden !important; background: var(--guide-tan) !important; }
 html body .st-guide-hero::before { content: "" !important; position: absolute !important; inset: 18px !important; border: 1px solid rgba(96, 51, 31, .24) !important; pointer-events: none !important; }
-html body .st-guide-hero__grid { position: relative !important; display: grid !important; grid-template-columns: minmax(0, .88fr) minmax(360px, .72fr) !important; align-items: center !important; gap: clamp(42px, 7vw, 92px) !important; }
+html body .st-guide-hero__grid { position: relative !important; display: grid !important; grid-template-columns: minmax(0, 1.22fr) minmax(360px, 1fr) !important; align-items: center !important; gap: clamp(42px, 7vw, 92px) !important; }
 html body .st-guide-hero__copy { max-width: 680px !important; }
 html body .st-guide-kicker { margin: 0 0 18px !important; color: #78462b !important; font: 750 12px/1.35 var(--st-vietnamese) !important; letter-spacing: .14em !important; text-transform: uppercase !important; }
 html body .st-guide-hero h1 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(46px, 6vw, 82px)/.94 var(--st-wordmark) !important; letter-spacing: -.025em !important; }
@@ -13440,8 +13432,8 @@ html body .st-guide-hero__intro {
 }
 html body .st-guide-bilingual {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 html body .st-guide-bilingual > p {
   margin: 0 !important;
@@ -13450,12 +13442,6 @@ html body .st-guide-bilingual > p {
   overflow-wrap: anywhere;
 }
 html body .st-guide-bilingual > p[lang="vi"] { color: #68432e !important; }
-@media (min-width: 861px) {
-  html body .st-guide-bilingual > p[lang="vi"] {
-    border-inline-start: 1px solid rgba(96, 51, 31, .32);
-    padding-inline-start: clamp(16px, 2.2vw, 32px);
-  }
-}
 html body .st-guide-next { display: flex !important; margin-top: 22px !important; gap: 12px !important; justify-content: space-between !important; }
 html body .st-guide-next a,
 html body .st-guide-cta a { display: inline-flex !important; min-height: 50px !important; padding: 13px 18px !important; align-items: center !important; justify-content: center !important; gap: 7px !important; flex-wrap: wrap !important; border: 1px solid #f3d2a4 !important; font: 650 14px/1.4 var(--st-vietnamese) !important; letter-spacing: .045em !important; text-align: center !important; text-decoration: none !important; }
@@ -13524,7 +13510,6 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__visit p > a + a { margin-top
   html body .st-guide-hero__media { min-height: min(118vw, 620px) !important; }
   html body .st-guide-article--bilingual .st-guide-hero__grid { grid-template-areas: "title" "lead" "photo"; }
   html body .st-guide-article--bilingual .st-guide-hero__media { min-height: clamp(250px, 85vw, 470px) !important; }
-  html body .st-guide-bilingual { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   html body .st-guide-index__grid { grid-template-columns: 1fr !important; }
   html body .st-guide-index__grid > a { min-height: 0 !important; }
   html body .st-guide-next,
@@ -14155,7 +14140,6 @@ html body .st-client-care__header h1 { margin: 0 0 20px !important; color: #3521
 html body .st-client-care__header h1 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #70432b !important; font: 500 .5em/1.25 var(--st-vietnamese) !important; }
 html body .st-client-care__header > p:last-child { margin: 0 !important; color: #473127 !important; font: 400 16px/1.65 var(--st-vietnamese) !important; }
 html body .st-client-care__header > p:last-child span { display: block !important; margin-top: 8px !important; color: #674c3d !important; }
-html body .st-client-care .st-info-kicker { font-size: 14px !important; }
 html body .st-client-care .st-info-body { padding: 32px 0 64px !important; }
 html body .st-client-care .st-info-section { padding: 28px 0 !important; gap: 24px !important; grid-template-columns: minmax(0, 1fr) !important; }
 html body .st-client-care .st-info-section h2 { font-size: clamp(27px, 2.6vw, 36px) !important; font-weight: 500 !important; line-height: 1.15 !important; }
@@ -14795,14 +14779,22 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview .st-footer-v7__m
   }
 }
 
-/* Bilingual prose fills its content track, with parallel languages on wide screens. */
+/* Give each language the full editorial content track at every viewport. */
 html body #main-content .st-prose-pair {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 1.1vw, 16px);
   width: 100% !important;
   max-width: none !important;
+  text-align: start !important;
+  text-wrap: wrap !important;
 }
-html body #main-content .st-prose-pair > [lang="en"] {
+html body #main-content .st-prose-pair > :is([lang="en"], [lang="vi"]) {
   display: block;
   margin: 0 !important;
+  min-width: 0;
+}
+html body #main-content .st-prose-pair > [lang="en"] {
   color: inherit !important;
   -webkit-text-fill-color: inherit !important;
   font: inherit !important;
@@ -14841,6 +14833,16 @@ html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lu
 }
 html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-actions {
   margin-block-start: 22px !important;
+}
+html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__grid, .st-about-discovery__shell) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  row-gap: clamp(24px, 3vw, 44px) !important;
+}
+html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__intro, .st-about-discovery__head) { max-width: none !important; }
+html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__signature {
+  padding: 16px 0 0 !important;
+  border: 0 !important;
+  border-block-start: 1px solid #bd926c !important;
 }
 html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__note, .st-lux-person-description) {
   font-size: 16px !important;
@@ -14907,20 +14909,6 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
   border: 0 !important;
 }
 @media (min-width: 861px) {
-  html body #main-content .st-prose-pair {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 3.2vw, 48px);
-    align-items: start;
-    text-align: start !important;
-    text-wrap: wrap !important;
-  }
-  html body #main-content .st-prose-pair > [lang="vi"] {
-    margin: 0 !important;
-    padding-inline-start: clamp(16px, 2vw, 28px);
-    border-inline-start: 1px solid currentColor;
-    text-align: start !important;
-  }
   html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) { align-items: center !important; }
   html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) .st-guide-hero__media:not(.st-suit-fit .st-guide-hero__media) {
     min-height: clamp(300px, 33vw, 460px) !important;
@@ -14947,30 +14935,6 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
   html body #main-content .st-gallery-series__head > .st-gallery-series__link { grid-area: 1 / 2; }
   html body #main-content .st-showcase__details { grid-template-columns: minmax(0, 1fr); gap: clamp(14px, 2vw, 28px); }
   html body #main-content .st-showcase__section > p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; }
-  html body #main-content .st-showcase__section:has(> p:not([lang="vi"])):has(> p[lang="vi"]) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(24px, 3.2vw, 48px);
-    align-items: start;
-  }
-  html body #main-content .st-showcase__section:has(> p:not([lang="vi"])):has(> p[lang="vi"]) > :is(:not(p), .st-prose-pair) {
-    grid-column: 1 / -1;
-  }
-  html body #main-content .st-showcase__section:has(> p:not([lang="vi"])) > p[lang="vi"] {
-    color: var(--showcase-muted);
-    padding-inline-start: clamp(16px, 2vw, 28px);
-    border-inline-start: 1px solid currentColor;
-  }
-  html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__grid, .st-about-discovery__shell) {
-    grid-template-columns: minmax(0, 1fr) !important;
-    row-gap: clamp(24px, 3vw, 44px) !important;
-  }
-  html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__intro, .st-about-discovery__head) { max-width: none !important; }
-  html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__signature {
-    padding: 16px 0 0 !important;
-    border: 0 !important;
-    border-block-start: 1px solid #bd926c !important;
-  }
   html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__cloth-list,
   html body #main-content .st-lux-page.st-lux-about .st-about-discovery__links { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__cloth { min-height: 180px !important; justify-content: start !important; }
@@ -15025,29 +14989,12 @@ html body #main-content #st-pricing-v5.stpr-ledger .stpr-card h2 > [lang="vi"] {
 }
 html body #main-content .st-lux-page.st-lux-about .st-about-atelier-panel__note { max-width: none !important; }
 
-html body #main-content .st-guide-bilingual:not(:has(> [lang="en"]):has(> [lang="vi"])),
-html body #main-content .st-guide-bilingual[data-long-prose] {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+html body #main-content .st-showcase__section > .st-prose-pair + .st-prose-pair {
+  margin-block-start: 24px;
 }
 html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
-  padding: 12px 0 0;
-  border-inline-start: 0;
+  padding-block-start: 12px;
   border-block-start: 1px solid #ddc4a9;
-}
-html body #main-content .st-guide-bilingual:not(:has(> [lang="en"])) > p[lang="vi"] {
-  padding-inline-start: 0;
-  border-inline-start: 0;
-}
-@media (min-width: 861px) and (max-width: 1079px) {
-  html body #main-content :is(.st-prose-pair, .st-guide-bilingual) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  html body #main-content :is(.st-prose-pair, .st-guide-bilingual) > [lang="vi"] {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
 }
 @media (min-width: 781px) {
   html body #main-content .st-service-page--folio .st-service-commission-map__catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -15060,7 +15007,7 @@ html body #main-content .st-guide-bilingual:not(:has(> [lang="en"])) > p[lang="v
   html body #main-content .st-service-page--folio .st-service-commission-map__catalogue h2 > span[lang="vi"] { font-size: 16px !important; }
 }
 
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-cta__lead) a:any-link {
+html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead) a:any-link {
   display: inline-block;
   max-inline-size: 100%;
   padding: 0 .18em;
@@ -15072,7 +15019,7 @@ html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showca
   text-underline-offset: .15em;
   overflow-wrap: anywhere;
 }
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-cta__lead) a:focus-visible {
+html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead) a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }

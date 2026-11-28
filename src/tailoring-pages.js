@@ -90,6 +90,46 @@ export const tailoringPages = [
     imageAlt: "A dark fabric swatch being reviewed over cloth books during a tailoring consultation | Mẫu vải tối màu được xem trên các sổ vải trong buổi tư vấn may đo"
   },
   {
+    route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/",
+    source: "GuideOrderChanges.html",
+    labels: ["Changing the details of a tailoring order", "Thay đổi chi tiết đơn may"],
+    title: "Change Cloth or Design on a Tailoring Order | S.T Tailor",
+    description: "Want to change the cloth, pocket style or number of pieces after ordering? See what S.T Tailor can check before cutting, at a fitting and before collection.",
+    descriptionVi: "Muốn đổi vải, kiểu túi hoặc số món sau khi đặt may? Xem những chi tiết S.T Tailor có thể kiểm tra trước khi cắt vải, lúc thử đồ và trước khi nhận.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "A hand comparing dark cloth swatches at the S.T Tailor showroom | So sánh các mẫu vải tối màu tại nhà may S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/tam-dung-hoac-huy-don/",
+    source: "GuidePauseOrCancelOrder.html",
+    labels: ["Pausing or cancelling a tailoring order", "Tạm dừng hoặc hủy đơn may"],
+    title: "Pause or Cancel a Tailoring Order | S.T Tailor",
+    description: "Find out what to send when a tailoring order needs to pause or end, and how S.T Tailor reviews progress, paid amounts and any remaining costs.",
+    descriptionVi: "Xem thông tin cần gửi khi muốn tạm dừng hoặc hủy đơn may, cùng cách S.T Tailor đối chiếu tiến độ, số tiền đã trả và chi phí phát sinh.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk at the S.T Tailor showroom | Bàn tư vấn tại showroom S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/nho-nguoi-nhan-trang-phuc/",
+    source: "GuideCollectOnBehalf.html",
+    labels: ["Having someone collect your garment", "Nhờ người khác nhận trang phục"],
+    title: "Have Someone Collect Your Garment | S.T Tailor",
+    description: "Arrange showroom collection with a friend or relative. Share who will collect, check the order contents and plan to try the garment on afterward.",
+    descriptionVi: "Sắp xếp để người thân hoặc bạn bè nhận trang phục tại nhà may. Báo tên người nhận, kiểm tra đủ món và thử lại khi cầm đồ.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and client holding a garment bag at the S.T Tailor showroom | Thợ may và khách cầm túi đựng trang phục tại showroom S.T Tailor"
+  },
+  {
+    route: "/cam-nang-may-do/thu-suit-nu-voi-ao-trong/",
+    source: "GuideWomensSuitLayers.html",
+    labels: ["Fitting a women’s suit with different tops", "Thử suit nữ với các kiểu áo mặc trong"],
+    title: "Fit a Women’s Suit With Blouses or Tops | S.T Tailor",
+    description: "Bring your intended tops to a women’s suit fitting in Ho Chi Minh City. Check the neckline, shoulder movement and trouser rise with each layer.",
+    descriptionVi: "Mang áo dự định phối đến buổi thử suit nữ tại TP. Hồ Chí Minh. Kiểm tra đường cổ, độ thoải mái ở vai và cạp quần với từng lớp áo.",
+    image: "/media/2026/09/st-tailor-client-womens-white-suit.jpg",
+    imageAlt: "Client wearing a white women’s suit over a pink top on a palm-lined promenade | Khách mặc suit nữ trắng phối áo hồng trên lối đi có hàng cọ"
+  },
+  {
     route: "/cham-soc-khach-hang/doi-lich-thu-do/",
     source: "GuideRescheduleFitting.html",
     labels: ["Changing a fitting or collection date", "Đổi lịch thử hoặc nhận trang phục"],

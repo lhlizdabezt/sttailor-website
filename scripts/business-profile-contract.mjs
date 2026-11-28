@@ -4,7 +4,8 @@ const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 const followHosts = ["www.facebook.com", "www.instagram.com", "wa.me", "zalo.me", "www.linkedin.com", "www.youtube.com", "www.tiktok.com", "www.pinterest.com", "www.threads.com", "www.tripadvisor.com"];
 
 export function hasContactIntroduction(html) {
-  return /<header class="st-contact-details-heading">\s*<h1\b[^>]*>[\s\S]+?<p class="st-contact-summary st-prose-pair"><span lang="en">[^<]+<\/span><span lang="vi">[^<]+<\/span><\/p>\s*<\/header>\s*<div class="st-contact-info">/.test(html);
+  const summary = /<header class="st-contact-details-heading">\s*<h1\b[^>]*>.*?<p class="st-contact-summary st-prose-pair">(.*?)<\/p>\s*<\/header>\s*<div class="st-contact-info">/s.exec(html)?.[1];
+  return /^<span lang="en">.+?<\/span><span lang="vi">.+?<\/span>$/s.test(summary ?? "");
 }
 
 export function businessProfileFailures(footer, schemaGraph) {

@@ -37,12 +37,13 @@ window.addEventListener("message", (event) => {
 function updateWidget() {
   // Tripadvisor uses definition-list tags to lay out its two branding links.
   for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) :is(dl, dt)")) {
-    wrapper.setAttribute("role", "presentation");
+    if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
   const reviewHeading = reviewSnippets.querySelector(".widSSPReviews > .widSSPH11");
   const action = reviewSnippets.querySelector("#allreviews[href]");
   addVietnameseLabel(reviewHeading, "Đánh giá gần đây của khách");
   if (action) {
+    if (action.href !== listing) action.href = listing;
     if (!action.querySelector('[lang="vi"]')) {
       action.textContent = "Read reviews on Tripadvisor";
       addVietnameseLabel(action, "Đọc đánh giá trên Tripadvisor");
@@ -63,8 +64,8 @@ function updateWidget() {
     }
   }
   const logo = reviewSnippets.querySelector("#CDSWIDSSP img.logo");
-  const review = reviewSnippets.querySelector(".widSSPQuote");
-  const ready = Boolean(logo?.complete && logo.naturalWidth && action?.origin === listingOrigin && review?.textContent.trim());
+  const hasReviews = [...reviewSnippets.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim());
+  const ready = Boolean(logo?.complete && logo.naturalWidth && action?.href === listing && hasReviews);
   const focused = document.activeElement;
   if ((ready && focused === fallback) || (!ready && reviewSnippets.contains(focused))) return;
   widget.toggleAttribute("data-ready", ready);
@@ -81,6 +82,6 @@ new MutationObserver(updateWidget).observe(reviewSnippets, {
   attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label"],
 });
 // New review excerpts or reflow at a narrower width can change the preview size.
-new ResizeObserver(() => shareReviewStatus()).observe(reviewSnippets);
+if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(reviewSnippets);
 window.addEventListener("resize", () => shareReviewStatus());
 updateWidget();

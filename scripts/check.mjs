@@ -177,8 +177,18 @@ for (const route of expectedRoutes) {
         size?.["@type"] === "QuantitativeValue" && size.unitText === "px" && Number.isInteger(size.value) && size.value > 0)) {
     failures.push(`The page schema needs a bilingual primary photo and valid dimensions: ${route}`);
   }
+  const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
+  const openGraphType = mainEntity?.["@type"] === "Article" ? "article" : mainEntity?.["@type"] === "VideoObject" ? "video.other" : "website";
+  if (!html.includes(`<meta property="og:type" content="${openGraphType}">`) ||
+      (openGraphType === "article" && (!html.includes(`<meta property="article:modified_time" content="${pageSchema.dateModified}">`) || !/<meta property="article:section" content="[^"]+">/.test(html)))) {
+    failures.push(`Social preview metadata differs from the page's primary entity: ${route}`);
+  }
   if (schemaGraph.some((entity) => entity["@type"] === "Article" && entity.alternativeHeadline !== pageSchema?.alternateName)) {
     failures.push(`Article schema is missing its Vietnamese title: ${route}`);
+  }
+  if (route.startsWith(ninaCampos.route) && (mainEntity?.about?.["@type"] !== "Person" ||
+      mainEntity.about["@id"] !== `https://sttailor.com${ninaCampos.route}#person` || mainEntity.about.name !== "Niña Campos")) {
+    failures.push(`The commission article must use the same singer entity across its project pages: ${route}`);
   }
   if (route === clientCareHubRoute) {
     const list = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
@@ -203,7 +213,10 @@ for (const route of expectedRoutes) {
   } else {
     const trail = [...(breadcrumbHtml ?? "").matchAll(/href="([^"]+)"/g)].map((match) => match[1]).concat(route);
     const schemaTrail = breadcrumb?.itemListElement.map(({ item }) => item);
-    if (!breadcrumbHtml?.includes('aria-current="page"') || JSON.stringify(schemaTrail) !== JSON.stringify(trail.map((href) => `https://sttailor.com${href}`))) {
+    const visibleTranslations = [...(breadcrumbHtml ?? "").matchAll(/<span lang="vi">([^<]+)<\/span>/g)].map((match) => match[1]);
+    const schemaTranslations = breadcrumb?.itemListElement.map((item) => item.alternateName);
+    if (!breadcrumbHtml?.includes('aria-current="page"') || JSON.stringify(schemaTrail) !== JSON.stringify(trail.map((href) => `https://sttailor.com${href}`)) ||
+        JSON.stringify(schemaTranslations) !== JSON.stringify(visibleTranslations)) {
       failures.push(`The visible breadcrumb and structured data differ: ${route}`);
     }
     const knownAncestors = expectedRoutes.filter((ancestor) => ancestor !== route && route.startsWith(ancestor)).sort((a, b) => a.length - b.length);
@@ -256,7 +269,7 @@ for (const route of expectedRoutes) {
   if ((businessSchema?.sameAs ?? []).filter((url) => url === tripadvisorUrl).length !== 1) failures.push(`Official Tripadvisor listing is missing or duplicated in LocalBusiness schema: ${route}`);
   const widgets = [...html.matchAll(/<iframe\b[^>]*>/g)].filter(([tag]) => tag.includes(`src="${tripadvisorEmbedPath}"`));
   if (html.includes("www.jscache.com/wejs") || widgets.length !== Number(route === "/gioi-thieu/")) failures.push(`Tripadvisor widget placement or isolation is incorrect: ${route}`);
-  if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !html.includes(`class="st-tripadvisor__link" href="${tripadvisorUrl}"`) || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, read and write review links, and showroom map link.");
+  if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes('class="st-tripadvisor__link" href="/gallery/#album-fitting"') || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, write-review action, fitting album and showroom map.");
   if (route === "/gioi-thieu/" && !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`)) failures.push("The Tripadvisor panel needs a direct listing link while the official reviews are unavailable.");
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
   if (businessSchema?.currenciesAccepted !== "VND") failures.push(`LocalBusiness currency must match the payment page: ${route}`);

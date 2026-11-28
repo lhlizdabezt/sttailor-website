@@ -9,6 +9,7 @@ import { tripadvisorEmbedPath } from "../src/security-policy.js";
 import { clientCareHubRoute, clientCarePage } from "../src/client-care-pages.js";
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
+import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
@@ -421,8 +422,7 @@ function layoutEditorialCopy(html) {
       return opening + copy.replace(intro, "") + closing + prose + "\n      ";
     });
   }
-  // Keep the usual bilingual comparison for short descriptions and give long
-  // guide paragraphs a wider reading measure.
+  // Add a visual divider between the languages in longer guide passages.
   const guidePair = /(<div class="st-guide-bilingual")>([\s\S]*?)<\/div>/g;
   const languageParagraph = /<p lang="(?:en|vi)">([\s\S]*?)<\/p>/g;
   return html.replace(guidePair, (block, opening, paragraphs) => {
@@ -976,17 +976,17 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>See recent excerpts here, then visit Tripadvisor for the full reviews and photos shared by clients.<span lang="vi">Xem trích đoạn đánh giá gần đây tại đây. Bài đánh giá đầy đủ và ảnh do khách chia sẻ có trên Tripadvisor.</span></p>
+          <p>Tripadvisor shows recent review excerpts in the language each client used. Open the listing to read the full reviews and see photos shared by clients.<span lang="vi">Tripadvisor hiển thị trích đoạn gần đây bằng ngôn ngữ mà khách dùng khi viết. Mở trang đánh giá để đọc toàn bộ nội dung và xem ảnh khách chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
         <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
           <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
-          <span class="st-tripadvisor__embed-caption">Open our Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
+          <span class="st-tripadvisor__embed-caption">Read reviews on Tripadvisor<span lang="vi">Đọc đánh giá trên Tripadvisor</span></span>
         </a>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
       <div class="st-tripadvisor__actions">
-        <a class="st-tripadvisor__link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read reviews on Tripadvisor</span><span lang="vi">Đọc đánh giá trên Tripadvisor</span></a>
+        <a class="st-tripadvisor__link" href="/gallery/#album-fitting"><span>See fitting photos</span><span lang="vi">Xem ảnh thử đồ</span></a>
         <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Write a Tripadvisor review</span><span lang="vi">Viết đánh giá trên Tripadvisor</span></a>
       </div>
     </article>
@@ -1361,8 +1361,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": listId };
   } else if (showcasePage) {
     const articleId = `${canonical}#article`;
-    const about = route === "/du-an/nina-campos/"
-      ? { "@type": "Person", name: "Niña Campos", jobTitle: "Singer" }
+    const about = route.startsWith(ninaCampos.route)
+      ? { "@type": "Person", "@id": `https://sttailor.com${ninaCampos.route}#person`, name: "Niña Campos", jobTitle: "Singer" }
       : { "@type": "Thing", name: showcasePage.labels[0], alternateName: showcasePage.labels[1] };
     graph.push({
       "@type": "Article", "@id": articleId, headline: showcasePage.labels[0], alternativeHeadline: alternateName, description,
@@ -1374,8 +1374,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const trail = breadcrumbTrail(route);
   if (trail.length) {
-    const itemListElement = trail.map(({ href, english }, index) => ({
-      "@type": "ListItem", position: index + 1, name: english, item: `https://sttailor.com${href}`
+    const itemListElement = trail.map(({ href, english, vietnamese }, index) => ({
+      "@type": "ListItem", position: index + 1, name: english, alternateName: vietnamese, item: `https://sttailor.com${href}`
     }));
     webPage.breadcrumb = { "@id": `${canonical}#breadcrumb` };
     graph.push({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement });
@@ -1398,12 +1398,19 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     heroPreload = `<link rel="preload" as="image" href="${galleryFilm.poster}" fetchpriority="high">`;
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
-  const openGraphVideo = isWatchPage
-    ? `<meta property="og:video" content="https://sttailor.com${galleryFilm.src}"><meta property="og:video:type" content="video/mp4">`
-    : "";
+  // Use the same primary entity for social previews and search markup.
+  const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
+  const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";
+  let openGraphDetails = "";
+  if (isWatchPage) {
+    openGraphDetails = `<meta property="og:video" content="https://sttailor.com${galleryFilm.src}"><meta property="og:video:type" content="video/mp4">`;
+  } else if (openGraphType === "article") {
+    const section = trail[1];
+    openGraphDetails = `<meta property="article:modified_time" content="${lastModified}"><meta property="article:section" content="${xmlEscape(section.english)}">`;
+  }
   const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 88px" });
   const siteFooter = enrichImageAttributes(footer(sourceFile === "Error.html" ? null : route), { responsiveSizes: "160px" });
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225"><link rel="canonical" href="${canonical}"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${isWatchPage ? "video.other" : "website"}">${openGraphVideo}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225"><link rel="canonical" href="${canonical}"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
 }
 
 function collectAssetPaths() {

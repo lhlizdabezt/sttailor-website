@@ -7,7 +7,7 @@
   <title>S.T Tailor on Tripadvisor</title>
   <style>
     body { margin: 0; color: #352116; font: 400 15px/1.45 system-ui, sans-serif; }
-    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-items: center; padding: 12px clamp(12px, 4vw, 22px); }
+    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-items: center; padding: clamp(10px, 3vw, 16px); }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
     #TA_selfserveprop383 { visibility: hidden; }
     [data-ready] #TA_selfserveprop383 { visibility: visible; }
@@ -22,12 +22,12 @@
       display: grid;
       grid-template-columns: max-content minmax(0, 1fr);
       align-items: center;
-      gap: 14px 10px;
+      gap: 10px;
       padding: 0 !important;
       background: transparent !important;
     }
     #TA_selfserveprop383 .widSSPClickWrap { display: none !important; }
-    #TA_selfserveprop383 .widSSPBranding { width: max-content !important; height: auto !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
+    #TA_selfserveprop383 .widSSPBranding { width: max-content !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
     #TA_selfserveprop383 .widSSPBranding :is(dl, dt) { float: none !important; width: auto !important; height: auto !important; overflow: visible !important; }
     #TA_selfserveprop383 .widSSPBranding img.logo { display: block; max-inline-size: 100%; object-fit: contain; }
     #TA_selfserveprop383 :is(dl, dd, ul) { margin: 0 !important; }
@@ -39,6 +39,7 @@
       display: grid;
       gap: 2px;
       margin-block: 0 8px !important;
+      padding: 0 !important;
       color: #352116 !important;
       font: 650 16px/1.35 system-ui, sans-serif !important;
     }
@@ -49,14 +50,15 @@
       align-content: center;
       min-width: 0;
       margin: 0 !important;
-      padding: 10px 12px !important;
+      padding: 9px 11px !important;
       border: 1px solid #c7a889 !important;
       border-inline-start: 2px solid #966448 !important;
       background: #f7ebdb !important;
       list-style: none;
     }
     #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: #352116 !important; font: 400 16px/1.45 system-ui, sans-serif !important; }
-    #TA_selfserveprop383 .widSSPAll { padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPAll { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPAll .widSSPReadReview { float: none !important; width: 100% !important; padding: 0 !important; }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap) {
       box-sizing: border-box;
       display: inline-flex !important;
@@ -73,17 +75,20 @@
     }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap):hover { background: #f2e2cb; }
     #TA_selfserveprop383 #CDSWIDSSP #allreviews {
-      display: inline-grid !important;
-      gap: 2px;
-      min-inline-size: 44px;
-      padding: 6px 12px;
+      display: grid !important;
+      width: 100% !important;
+      justify-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      background: #f7ebdb;
+      text-align: center;
       font: 600 15px/1.3 system-ui, sans-serif !important;
     }
-    #TA_selfserveprop383 #allreviews [lang="vi"] { color: #624330; font-size: 14px; font-weight: 500; }
+    #TA_selfserveprop383 #allreviews [lang="vi"] { color: #624330; font-size: 15px; font-weight: 500; }
     @media (min-width: 410px) {
       #TA_selfserveprop383 .widSSPBullet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 250px) {
+    @media (max-width: 245px) {
       #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }
     }
     @media (forced-colors: active) {

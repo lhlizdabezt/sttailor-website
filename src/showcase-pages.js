@@ -670,6 +670,39 @@ export const showcaseEntries = [
     imageAlt: "Niña Campos in pale pleated trousers, light trainers and an open jacket | Niña Campos mặc quần sáng xếp ly, giày thể thao sáng và áo khoác mở vạt"
   },
   {
+    route: "/du-an/nina-campos/ao-khoac-san-khau/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposStageJacket.html",
+    labels: ["The jacket in Niña Campos’s stage suit", "Áo khoác trong bộ suit sân khấu của Niña Campos"],
+    title: "Niña Campos’s Tailored Stage Jacket | S.T Tailor",
+    description: "See the pale jacket S.T Tailor made for singer Niña Campos over a dark top, as photographed close up and from the audience.",
+    summary: ["A close portrait shows the pale jacket open over a dark top. The audience view shows which parts of the outfit remain distinct under coloured stage lighting.", "Ảnh cận cho thấy áo khoác sáng màu mở vạt ngoài áo tối. Ảnh từ phía khán giả cho thấy những phần nào của bộ đồ vẫn rõ dưới ánh đèn màu."],
+    image: photoSource("nina-campos-light-lapel-group-portrait"),
+    imageAlt: "Niña Campos in a pale open jacket over a dark top in a close group portrait | Niña Campos mặc áo khoác sáng mở vạt ngoài áo tối trong ảnh nhóm chụp cận"
+  },
+  {
+    route: "/du-an/nina-campos/mau-vai-duoi-den-san-khau/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposStageLighting.html",
+    labels: ["Niña Campos’s suit under stage lighting", "Bộ suit của Niña Campos dưới đèn sân khấu"],
+    title: "Niña Campos’s Suit Under Stage Lighting | S.T Tailor",
+    description: "Compare Niña Campos’s pale suit on stage and by the staircase. See how to test cloth against a stage backdrop and photograph swatches under the same lighting.",
+    summary: ["The pale cloth takes on colour under the stage lights. Compare the performance photograph with a staircase portrait, then see how to test swatches at your own venue.", "Vải sáng bắt màu dưới đèn sân khấu. So sánh ảnh biểu diễn với chân dung bên cầu thang và xem cách thử mẫu vải tại nơi bạn sẽ biểu diễn."],
+    image: photoSource("nina-campos-light-suit-on-stage"),
+    imageAlt: "Niña Campos holding a microphone as green and violet light falls across her pale suit | Niña Campos cầm micro khi ánh đèn xanh lục và tím chiếu lên bộ suit sáng"
+  },
+  {
+    route: "/san-pham/suit-ba-manh-xam-bac/ao-khoac/",
+    section: "suits-and-jackets",
+    source: "ShowcaseSilverGreySuitJacket.html",
+    labels: ["Jacket from the silver-grey three-piece suit", "Áo khoác trong bộ suit ba mảnh xám bạc"],
+    title: "Silver-Grey Three-Piece Suit Jacket | S.T Tailor",
+    description: "See the silver-grey notch-lapel jacket worn with its waistcoat and trousers, and see how to check the button stance, sleeve and waistcoat at a fitting.",
+    summary: ["Worn over the matching waistcoat, the jacket frames a pale blue shirt. Front and rear views show how the hem, sleeve and jacket opening sit on the body.", "Áo khoác mặc ngoài ghi-lê đồng bộ, để lộ sơ mi xanh nhạt ở thân trước. Ảnh trước và sau cho thấy lai, tay áo và khoảng mở giữa hai vạt khi mặc."],
+    image: photoSource("silver-grey-three-piece-front"),
+    imageAlt: "Silver-grey notch-lapel jacket worn over a matching waistcoat and a pale blue shirt | Áo khoác xám bạc ve chữ K mặc ngoài ghi-lê đồng bộ và sơ mi xanh nhạt"
+  },
+  {
     route: "/du-an/thu-than-sau-ao-suit/",
     section: "fittings",
     source: "ShowcaseJacketBackFitting.html",
@@ -679,6 +712,39 @@ export const showcaseEntries = [
     summary: ["Three S.T Tailor photographs show how the collar, hem and trousers read from behind, from a deep green showroom fitting to a finished navy formal look.", "Ba bức ảnh của S.T Tailor ghi lại chân cổ áo, đường lai và dáng quần nhìn từ phía sau, từ buổi thử suit xanh lá đậm đến bộ lễ phục navy hoàn thiện."],
     image: photoSource("deep-green-suit-fitting-back"),
     imageAlt: "Rear view of a client in a deep green suit facing the showroom mirror | Khách mặc suit xanh lá đậm, nhìn từ phía sau khi đứng trước gương"
+  },
+  {
+    route: "/san-pham/quan-tay-xam-bac/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseSilverGreyTrousers.html",
+    labels: ["Silver-grey suit trousers", "Quần tây xám bạc"],
+    title: "Silver-Grey Trousers From a Three-Piece Suit | S.T Tailor",
+    description: "See the pressed crease and drape of S.T Tailor’s silver-grey trousers up close and on the wearer with the matching jacket and waistcoat.",
+    summary: ["The crease in these silver-grey trousers catches the light along the front of the leg. A close-up of the cloth and two photographs of the client wearing the three-piece suit show the same trousers at different scales.", "Đường ly ép nổi rõ trên nền vải xám bạc ở thân trước ống quần. Ảnh cận chất vải và hai ảnh khách mặc bộ suit ba mảnh cho thấy dáng quần từ từng nếp vải đến tổng thể."],
+    image: photoSource("silver-grey-three-piece-trouser-drape"),
+    imageAlt: "Close-up of a silver-grey trouser leg with a pressed crease and shallow folds | Cận cảnh ống quần xám bạc với đường ly ép và những nếp gấp nhẹ"
+  },
+  {
+    route: "/du-an/phoi-khan-tui-nguc/",
+    section: "craft-and-style",
+    source: "ShowcasePocketSquareFitting.html",
+    labels: ["Pocket squares at the fitting", "Phối khăn túi ngực khi thử suit"],
+    title: "Pocket Squares at a Suit Fitting | S.T Tailor",
+    description: "Compare a low white fold with a gold pocket square on navy and grey jackets. See how S.T Tailor adjusts the fold with the shirt and tie in place.",
+    summary: ["A client’s white pocket square shows as a narrow strip beside his striped tie. In the showroom, a gold square opens into points against a dark jacket. The photographs show how much a few centimetres of cloth can change the front of a suit.", "Khách phối một đường khăn trắng mảnh với cà vạt sọc. Trong ảnh tại nhà may, khăn vàng xếp thành những chóp nhỏ trên nền áo tối. Chỉ cần thay đổi phần khăn lộ ra trên miệng túi, diện mạo bộ suit đã khác."],
+    image: photoSource("placing-a-gold-pocket-square"),
+    imageAlt: "A hand adjusting the gold edge of a pocket square in a grey jacket’s breast pocket | Bàn tay chỉnh mép khăn vàng ở túi ngực áo khoác xám"
+  },
+  {
+    route: "/du-an/thu-mang-set-voi-tay-ao-khoac/",
+    section: "fittings",
+    source: "ShowcaseCuffsAtFitting.html",
+    labels: ["Fitting shirt cuffs with a jacket", "Thử măng sét sơ mi với tay áo khoác"],
+    title: "Fit Shirt Cuffs With a Suit Jacket | S.T Tailor",
+    description: "See how to check shirt cuffs and suit sleeves together, then fit them with a watch or cufflinks before the tailor finishes the jacket sleeves.",
+    summary: ["A navy-suit portrait shows the cuffs with an arm bent. Bring your shirt, jacket and any wrist accessories to see how the sleeves sit both at rest and in motion.", "Ảnh mặc suit navy cho thấy măng sét khi gập tay. Hãy mang sơ mi, áo khoác và phụ kiện cổ tay để kiểm tra dáng tay áo khi đứng yên và lúc cử động."],
+    image: photoSource("navy-single-breasted-suit-cuff"),
+    imageAlt: "A client in a navy suit lifts one forearm and reaches across to his cuff | Khách mặc suit navy nâng một cẳng tay và đưa tay còn lại về phía măng sét"
   },
   ...photoStoryPages
 ];
