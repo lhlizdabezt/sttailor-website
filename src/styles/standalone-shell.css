@@ -2646,7 +2646,7 @@ html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__n
   line-height: inherit !important;
 }
 html body #main-content .st-gallery-hero--index .st-gallery-hero__grid {
-  grid-template-areas: "heading" "lead" "image";
+  grid-template-areas: "heading" "image" "lead";
   grid-template-columns: minmax(0, 1fr) !important;
 }
 html body .st-gallery-hero--index .st-gallery-hero__copy { grid-area: heading; }
@@ -2663,6 +2663,10 @@ html body #main-content :is(.st-lux-page.st-lux-about .st-about-hero__details .s
   -webkit-text-fill-color: inherit !important;
 }
 html body #main-content .st-gallery-hero__summary > p > [lang="vi"] { display: block; margin-block-start: 8px; }
+@media (max-width: 899px) {
+  html body #main-content .st-gallery-hero--index .st-gallery-hero__copy { padding-block: 8px 0 !important; }
+  html body #main-content .st-gallery-hero__summary { padding-block-start: 12px; border-block-start: 1px solid #a6724e; }
+}
 html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) {
   grid-template-areas: "title photo" "lead lead";
   row-gap: clamp(22px, 3vw, 42px) !important;
@@ -2851,7 +2855,7 @@ html body #main-content .st-guide-bilingual:not(:has(> [lang="en"])) > p[lang="v
   html body #main-content .st-service-page--folio .st-service-commission-map__catalogue h2 > span[lang="vi"] { font-size: 16px !important; }
 }
 
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p) a:any-link {
+html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-cta__lead) a:any-link {
   display: inline-block;
   max-inline-size: 100%;
   padding: 0 .18em;
@@ -2863,7 +2867,7 @@ html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showca
   text-underline-offset: .15em;
   overflow-wrap: anywhere;
 }
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p) a:focus-visible {
+html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-cta__lead) a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }

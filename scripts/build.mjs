@@ -138,7 +138,7 @@ const routes = [
   ["/cam-nang-may-do/", "GuideHub.html", "Tailoring Guide in HCMC | S.T Tailor", "Read practical bilingual guidance from S.T Tailor on choosing cloth, fittings, alterations and caring for tailored garments in Ho Chi Minh City.", "/media/2026/09/fabric-focus-swatch-books.jpg", "Tailoring cloth swatches at S.T Tailor | Mẫu vải may đo tại S.T Tailor"],
   ["/chon-vai-may-do/", "GuideCloth.html", "How to Choose Suit Fabric in HCMC | S.T Tailor", "Choose suit and formalwear cloth by occasion, climate, drape and care with practical bilingual guidance from S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg", "Vitale Barberis Canonico cloth books at S.T Tailor | Sổ mẫu vải Vitale Barberis Canonico tại S.T Tailor"],
   ["/quy-trinh-thu-do/", "GuideFitting.html", "Bespoke Fitting Process in HCMC | S.T Tailor", "Understand consultation, measurement, fittings, refinement and handover for a bespoke garment at S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-measurement-session.jpg", "Tailor measuring a client during a fitting at S.T Tailor | Thợ may lấy số đo khách trong buổi thử đồ tại S.T Tailor"],
-  ["/chinh-sua-trang-phuc/", "GuideAlterations.html", "Clothing Alterations in HCMC | S.T Tailor Guide", "Learn what S.T Tailor assesses before altering trouser hems, waists, jacket sleeves and garment repairs in central Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-trouser-interior-detail.jpg", "Tailored trouser interior and seam finishing at S.T Tailor | Mặt trong quần tây may đo và đường hoàn thiện tại S.T Tailor"],
+  ["/chinh-sua-trang-phuc/", "GuideAlterations.html", "Clothing Alterations in HCMC | S.T Tailor Guide", "Learn what S.T Tailor assesses before altering trouser hems, waists, jacket sleeves and garment repairs in central Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-duk-9926.jpg", "Dark tailored trousers folded to show the inside waistband | Quần tây tối màu gấp để thấy mặt trong cạp quần"],
   ["/bao-quan-giat-la/", "GuideCare.html", "Suit Care & Garment Cleaning Guide | S.T Tailor", "Learn how to air, brush, wash, press, store and pack tailored garments. Find out when to use a professional cleaner or ask S.T Tailor for a minor repair.", "/media/2026/09/st-tailor-gallery-jacket-lining-mannequin.jpg", "Tailored jacket lining and construction at S.T Tailor | Lớp lót và kết cấu áo khoác may đo tại S.T Tailor"],
   [clientCareHubRoute, "ClientCare.html", "Client Care for Bespoke Orders | S.T Tailor", "Find out how to pay for, collect, care for or raise a concern about a tailored garment from S.T Tailor in Ho Chi Minh City.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom for garment collection and aftercare | Showroom S.T Tailor, nơi nhận và chăm sóc trang phục"],
   ["/doi-tra-hoan-tien/", "Returns.html", "Returns & Refunds for Tailored Garments | S.T Tailor", "Read S.T Tailor's bilingual returns and refunds policy for made-to-measure garments, alterations, order concerns, cancellations and refunds.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Cloth books for tailoring orders at S.T Tailor | Sổ mẫu vải dùng khi đặt may tại S.T Tailor"],
@@ -198,8 +198,11 @@ function breadcrumbTrail(route) {
   if (guideRoutes.some(([guideRoute]) => guideRoute === route)) trail.push("/cam-nang-may-do/");
   if (policyRoutes.includes(route)) trail.push(clientCareHubRoute);
   if (route === fittingFilmRoute) trail.push("/gallery/");
-  const parent = route.replace(/[^/]+\/$/, "");
-  if (pageLabels.has(parent) && !trail.includes(parent)) trail.push(parent);
+  let ancestor = "/";
+  for (const segment of route.slice(1, -1).split("/").slice(0, -1)) {
+    ancestor += `${segment}/`;
+    if (pageLabels.has(ancestor) && !trail.includes(ancestor)) trail.push(ancestor);
+  }
   trail.push(route);
   return trail.map((href) => {
     const [english, vietnamese] = pageLabels.get(href);
@@ -662,7 +665,7 @@ const galleryAltText = {
   "fabric-focus-cloth-books.jpg": "Tailoring cloth books and grey swatches | Sách vải may đo và các mẫu vải xám",
   "st-tailor-suiting-fabric-swatches.jpeg": "Suiting fabric swatches in neutral tones | Mẫu vải suit tông trung tính",
   "st-tailor-client-fabric-consultation.jpg": "Client reviewing cloth samples during a consultation | Khách hàng xem mẫu vải trong buổi tư vấn",
-  "st-tailor-gallery-trouser-interior-detail.jpg": "Tailored trouser interior with seam finishing | Mặt trong quần may đo với đường hoàn thiện",
+  "st-tailor-gallery-trouser-interior-detail.jpg": "Vitale Barberis Canonico cloth with gold-lettered selvedges | Vải Vitale Barberis Canonico với chữ dệt màu vàng ở biên vải",
   "st-tailor-archive-jacket-lining-one.jpg": "Grey jacket lining with yellow seam tape | Lớp lót áo khoác xám với viền chỉ vàng",
   "st-tailor-archive-jacket-lining-two.jpg": "Grey jacket lining and inner label detail | Chi tiết lớp lót và nhãn bên trong áo khoác xám",
   "st-tailor-gallery-canonico-cloth-books.jpg": "Vitale Barberis Canonico cloth books at S.T Tailor | Sách vải Vitale Barberis Canonico tại S.T Tailor",

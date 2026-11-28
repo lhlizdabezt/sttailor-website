@@ -19,6 +19,7 @@ const dist = path.join(root, "dist");
 const manifest = JSON.parse(readFileSync(path.join(dist, "build-manifest.json"), "utf8"));
 const failures = [];
 const expectedRoutes = ["/", "/gioi-thieu/", "/dich-vu/", "/gallery/", "/phim-thu-do/", "/bang-gia/", "/phuong-thuc-thanh-toan/", "/lien-he/", "/cam-nang-may-do/", "/chon-vai-may-do/", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/", "/bao-quan-giat-la/", clientCareHubRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/", ...[...tailoringPages, ...showcasePages].map(({ route }) => route)];
+const contextualLinks = new Map(expectedRoutes.map((route) => [route, new Set()]));
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const pageTitles = new Set();
 const pageDescriptions = new Set();
@@ -205,14 +206,19 @@ for (const route of expectedRoutes) {
     if (!breadcrumbHtml?.includes('aria-current="page"') || JSON.stringify(schemaTrail) !== JSON.stringify(trail.map((href) => `https://sttailor.com${href}`))) {
       failures.push(`The visible breadcrumb and structured data differ: ${route}`);
     }
+    const knownAncestors = expectedRoutes.filter((ancestor) => ancestor !== route && route.startsWith(ancestor)).sort((a, b) => a.length - b.length);
+    if (JSON.stringify(trail.filter((href) => knownAncestors.includes(href))) !== JSON.stringify(knownAncestors)) {
+      failures.push(`Breadcrumbs must include every published parent in order: ${route}`);
+    }
     const showcasePage = showcasePages.find((page) => page.route === route);
     const showcaseHub = showcaseHubs.find((page) => page.route === route);
     if (tailoringPages.some((page) => page.route === route) || (showcasePage && !showcaseHub)) {
-      const parent = `/${route.split("/")[1]}/`;
-      const parentHtml = readFileSync(path.join(dist, parent.slice(1), "index.html"), "utf8").split("</main>")[0];
+      const parent = route.replace(/[^/]+\/$/, "");
+      const parentFile = path.join(dist, parent.slice(1), "index.html");
+      const parentMain = existsSync(parentFile) ? utf8.decode(readFileSync(parentFile)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] : null;
       const pageEntity = schemaGraph.find((entity) => entity["@id"]?.endsWith("#webpage"))?.mainEntity?.["@id"];
       const schemaType = parent === "/dich-vu/" ? "Service" : "Article";
-      if (trail.at(-2) !== parent || !parentHtml.includes(`href="${route}"`) || !schemaGraph.some((entity) => entity["@id"] === pageEntity && entity["@type"] === schemaType)) {
+      if (trail.at(-2) !== parent || !parentMain?.includes(`href="${route}"`) || !schemaGraph.some((entity) => entity["@id"] === pageEntity && entity["@type"] === schemaType)) {
         failures.push(`Nested page lacks a parent link, matching breadcrumb or ${schemaType} schema: ${route}`);
       }
     }
@@ -277,6 +283,11 @@ for (const route of expectedRoutes) {
   const primaryNav = html.match(/<nav id="primary-navigation"[\s\S]*?<\/nav>/)?.[0] ?? "";
   const primaryLinks = [...primaryNav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   if (JSON.stringify(primaryLinks) !== JSON.stringify(["/gioi-thieu/", "/dich-vu/", "/gallery/", "/bang-gia/", "/lien-he/"])) failures.push(`Header must keep its five main destinations: ${route}`);
+  const contextualMarkup = mainContent.replace(breadcrumbHtml ?? "", "") + (route === "/" ? primaryNav : "");
+  for (const [, href] of contextualMarkup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+    const target = new URL(href, `https://sttailor.com${route}`);
+    if (target.origin === "https://sttailor.com" && contextualLinks.has(target.pathname)) contextualLinks.get(route).add(target.pathname);
+  }
   if (footer.includes('st-footer-sections') || /Browse sections|Xem các mục/i.test(footer) || /href="[^"]*#/.test(footer)) failures.push(`Footer must contain canonical page links without anchor shortcuts: ${route}`);
   if (html.includes("\uFFFD") || !html.includes('<meta charset="utf-8">')) failures.push(`Page has invalid Unicode or lacks UTF-8: ${route}`);
   if ((footer.match(/href="https:\/\/www\.tripadvisor\.com\/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City\.html"/g) ?? []).length !== 1 || footer.includes("st-footer-v7__tripadvisor") || footer.includes("socialButtonRate") || footer.includes("Rate us on Tripadvisor")) failures.push(`Footer Tripadvisor link is missing, duplicated, or still includes the removed rate widget: ${route}`);
@@ -332,6 +343,13 @@ for (const route of expectedRoutes) {
 }
 if (pageTitles.size !== expectedRoutes.length) failures.push("Every public route must have a unique SEO title.");
 if (pageDescriptions.size !== expectedRoutes.length) failures.push("Every public route must have a unique meta description.");
+const reachable = new Set(["/"]);
+for (const route of reachable) {
+  for (const target of contextualLinks.get(route)) reachable.add(target);
+}
+for (const route of expectedRoutes) {
+  if (!reachable.has(route)) failures.push(`No main-content or header link path from the homepage: ${route}`);
+}
 
 const missingPage = readFileSync(path.join(dist, "404.html"), "utf8");
 if (!missingPage.includes(`<link rel="stylesheet" href="${fingerprints.get("/styles/site.css")}">`)) failures.push("The error page must load its fingerprinted fallback stylesheet.");

@@ -637,6 +637,39 @@ export const showcaseEntries = [
     imageAlt: "Purple floral silk satin zip jacket and matching trousers over a solid purple shirt | Áo khoác khóa kéo và quần lụa satin hoa tím phối sơ mi tím trơn"
   },
   {
+    route: "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tiet-ran/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseSerpentSilkSatinSet.html",
+    labels: ["Serpent-print silk satin shirt and shorts", "Bộ sơ mi và quần short lụa satin họa tiết rắn"],
+    title: "Serpent-Print Silk Satin Shirt and Shorts | S.T Tailor",
+    description: "See a dark mulberry silk satin shirt and shorts with a gold-toned serpent print. Compare motif placement, the open collar and the gathered waistband.",
+    summary: ["A short-sleeve shirt and shorts in 100% mulberry silk satin. Gold-toned serpents curve across the dark cloth, with a gathered waistband visible below the shirt.", "Sơ mi tay ngắn và quần short bằng lụa satin 100% tơ tằm dâu. Họa tiết rắn tông vàng uốn trên nền tối, với phần cạp nhún hiện rõ dưới áo."],
+    image: photoSource("mulberry-satin-silk-serpent-shirt-and-shorts"),
+    imageAlt: "Dark silk satin shirt and gathered-waist shorts with a gold serpent print | Sơ mi và quần short cạp nhún lụa satin nền tối, họa tiết rắn vàng"
+  },
+  {
+    route: "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/",
+    section: "shirts-and-trousers",
+    source: "ShowcasePurpleFloralSilkSatinShortSet.html",
+    labels: ["Purple floral silk satin shirt and shorts", "Bộ sơ mi và quần short lụa satin hoa tím"],
+    title: "Purple Floral Silk Satin Shirt and Shorts | S.T Tailor",
+    description: "See a purple floral shirt and matching shorts in mulberry silk satin. Consider print placement, sleeve width and shorts length at a fitting.",
+    summary: ["Purple flowers and gold-toned spots run across this short-sleeve shirt and matching shorts, photographed separately to show how the print falls on each piece.", "Hoa tím và đốm tông vàng trải trên sơ mi tay ngắn và quần short đồng bộ. Ảnh chụp hai món cạnh nhau để thấy bố cục họa tiết trên từng món."],
+    image: photoSource("mulberry-satin-silk-purple-shirt-and-shorts"),
+    imageAlt: "Purple floral silk satin shirt and matching shorts on wooden hangers | Sơ mi và quần short lụa satin hoa tím đồng bộ trên hai móc gỗ"
+  },
+  {
+    route: "/du-an/nina-campos/quan-xep-ly/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposPleatedTrousers.html",
+    labels: ["Pleated trousers in Niña Campos’s stage suit", "Quần xếp ly trong bộ suit sân khấu của Niña Campos"],
+    title: "Pleated Trousers in Niña Campos’s Stage Suit | S.T Tailor",
+    description: "Compare the pale front-pleated trousers S.T Tailor made for Niña Campos in full-length portraits and in wear on stage with light trainers.",
+    summary: ["Full-length portraits show the high waist, front pleats and light trainers in Niña Campos’s two-piece suit. The stage photograph gives a second view of the trouser line under coloured light.", "Ảnh chân dung toàn thân cho thấy cạp cao, ly trước và giày thể thao sáng màu trong bộ suit hai mảnh của Niña Campos. Ảnh sân khấu cho thêm một góc nhìn về dáng quần dưới ánh đèn màu."],
+    image: "/media/2026/09/st-tailor-gallery-singer-feedback-two.jpg",
+    imageAlt: "Niña Campos in pale pleated trousers, light trainers and an open jacket | Niña Campos mặc quần sáng xếp ly, giày thể thao sáng và áo khoác mở vạt"
+  },
+  {
     route: "/du-an/thu-than-sau-ao-suit/",
     section: "fittings",
     source: "ShowcaseJacketBackFitting.html",
