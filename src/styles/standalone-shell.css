@@ -1313,8 +1313,8 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__visit p > a + a { margin-top
   html body .st-guide-next.st-guide-next--checklists { grid-template-columns: minmax(0, 1fr); }
 }
 
-html body .st-guide--lining .st-guide-hero__media { background: #f4e8d8 !important; }
-html body .st-guide--lining .st-guide-hero__media img { object-fit: contain !important; }
+html body :is(.st-guide--lining .st-guide-hero__media, .st-guide-hero__media--contain) { background: #f4e8d8 !important; }
+html body :is(.st-guide--lining .st-guide-hero__media, .st-guide-hero__media--contain) img { object-fit: contain !important; }
 @media (max-width: 860px) {
   html body .st-guide--lining .st-guide-hero { padding-block: 30px !important; }
   html body .st-guide--lining .st-guide-hero__grid { grid-template-areas: "heading" "lining" "intro"; gap: 20px !important; }

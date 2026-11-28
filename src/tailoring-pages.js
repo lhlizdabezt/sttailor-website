@@ -348,5 +348,15 @@ export const tailoringPages = [
     descriptionVi: "Xem các mẫu lụa tơ tằm Việt Nam để may áo dài, đầm hoặc trang phục rời tại S.T Tailor. Cân nhắc độ rủ, lớp lót, màu và cách bảo quản trước khi cắt vải.",
     image: "/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
     imageAlt: "Detail of a blush floral silk dress at S.T Tailor | Chi tiết váy lụa hồng phấn họa tiết hoa tại S.T Tailor"
+  },
+  {
+    route: "/chon-vai-may-do/lua-satin-to-tam/",
+    source: "GuideMulberrySilkSatin.html",
+    labels: ["Choosing mulberry silk satin", "Chọn lụa satin tơ tằm"],
+    title: "Choosing Mulberry Silk Satin for Tailoring | S.T Tailor",
+    description: "Learn how mulberry silk satin catches the light, how to place a large print and what to ask about care before ordering a tailored garment.",
+    descriptionVi: "Tìm hiểu cách lụa satin tơ tằm bắt sáng, cách đặt họa tiết khổ lớn và những câu hỏi về bảo quản trước khi đặt may.",
+    image: "/media/2026/11/st-tailor-mulberry-satin-silk-purple-shirt-and-shorts.webp",
+    imageAlt: "Purple floral mulberry silk satin short-sleeve shirt and matching shorts with gold-toned spots on two wooden hangers | Sơ mi tay ngắn lụa satin tơ tằm họa tiết hoa tím phối đốm vàng, treo cạnh quần short đồng bộ trên hai móc gỗ"
   }
 ];

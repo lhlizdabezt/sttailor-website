@@ -294,7 +294,7 @@ function transformShowcase(page, html) {
   if (page.photoCollection) {
     html = html.replace("<!-- SHOWCASE_COLLECTION -->", photoCollectionSection(page.photoCollection, {
       heroImage: image,
-      heading: ["On stage and in portraits", "Ảnh sân khấu và chân dung"]
+      heading: page.photoCollectionHeading
     }));
   }
   return html.replace("<!-- SHOWCASE_HERO -->", `<header class="st-showcase__hero">

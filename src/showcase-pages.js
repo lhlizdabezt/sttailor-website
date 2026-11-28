@@ -1,7 +1,9 @@
 import { photoSource, photoStoryPages } from "./photo-stories.js";
 import { ninaCampos } from "./commission-stories.js";
+import { sandPatchPocketJacket } from "./garment-collections.js";
 
 const [ninaCover, ...ninaCoverAlt] = ninaCampos.photos[0];
+const [sandJacketCover, ...sandJacketCoverAlt] = sandPatchPocketJacket.photos[0];
 
 export const showcaseHubs = [
   {
@@ -300,7 +302,8 @@ export const showcaseEntries = [
     summary: ninaCampos.summary,
     image: photoSource(ninaCover),
     imageAlt: ninaCoverAlt.join(" | "),
-    photoCollection: ninaCampos
+    photoCollection: ninaCampos,
+    photoCollectionHeading: ["On stage and in portraits", "Ảnh sân khấu và chân dung"]
   },
   {
     route: "/du-an/trang-phuc-san-khau/",
@@ -468,15 +471,16 @@ export const showcaseEntries = [
     imageAlt: "Pale pink shirt with fine vertical stripes, an open point collar and pale buttons | Sơ mi hồng nhạt sọc dọc mảnh, cổ nhọn mở và hàng khuy sáng màu"
   },
   {
-    route: "/san-pham/ao-khoac-mau-cat-tui-dap/",
+    route: sandPatchPocketJacket.route,
     section: "suits-and-jackets",
     source: "ShowcaseSandPatchPocketJacket.html",
-    labels: ["Sand jacket with a patch pocket", "Áo khoác màu cát có túi đắp"],
-    title: "Sand Jacket with a Rounded Patch Pocket | S.T Tailor",
-    description: "Examine the rounded patch pocket, contoured stitching and dark cuff buttons of a sand-coloured S.T Tailor jacket.",
-    summary: ["A rounded patch pocket follows the line of the jacket front. The close-up shows the stitching around the pocket and the dark buttons on the neighbouring sleeve.", "Túi đắp bo tròn chạy theo đường nét thân trước áo. Ảnh cận cho thấy đường chỉ quanh túi và hàng khuy tối trên tay áo bên cạnh."],
-    image: "/media/2026/11/st-tailor-sand-jacket-rounded-patch-pocket.webp",
-    imageAlt: "Sand-coloured tailored jacket showing a rounded patch pocket and dark cuff buttons | Áo khoác may đo màu cát với túi đắp bo tròn và khuy tay áo tối màu"
+    labels: ["Sand notch-lapel jacket with patch pockets", "Áo khoác màu cát ve chữ K, túi đắp"],
+    title: "Sand Notch-Lapel Jacket with Patch Pockets | S.T Tailor",
+    description: "See a sand-coloured S.T Tailor jacket from the front and both sides. The photographs show its notch lapels, rounded patch pockets and dark cuff buttons.",
+    summary: ["A sand-coloured jacket with notch lapels, rounded patch pockets and a dark front button. See the full jacket over a white shirt, then look closer at the pocket stitching and cuff buttons.", "Áo khoác màu cát với ve chữ K, túi đắp bo tròn và khuy trước tối màu. Xem tổng thể áo phối sơ mi trắng, rồi quan sát gần đường chỉ túi và khuy tay."],
+    image: photoSource(sandJacketCover),
+    imageAlt: sandJacketCoverAlt.join(" | "),
+    photoCollection: sandPatchPocketJacket
   },
   {
     route: "/san-pham/ao-khoac-navy-ve-chu-k/",

@@ -1,4 +1,37 @@
+const silkSatinSets = "/san-pham/trang-phuc-lua-satin-hoa-tiet/";
+
+export const sandPatchPocketJacket = {
+  id: "ao-khoac-mau-cat-tui-dap",
+  route: "/san-pham/ao-khoac-mau-cat-tui-dap/",
+  album: "suits",
+  labels: ["The sand jacket from different angles", "Các góc nhìn áo khoác màu cát"],
+  summary: ["Seven views show the notch lapels, dark front button and rounded patch pockets of a sand-coloured jacket worn over a white shirt on the form.", "Bảy góc ảnh cho thấy ve chữ K, khuy trước tối màu và túi đắp bo tròn của áo khoác màu cát phối sơ mi trắng trên ma-nơ-canh."],
+  photos: [
+    ["sand-patch-pocket-jacket-03", "Straight-on view of a sand jacket with balanced notch lapels, a dark front button and two rounded patch pockets.", "Mặt trước áo khoác màu cát với hai ve chữ K cân đối, khuy tối màu và hai túi đắp bo tròn."],
+    ["sand-patch-pocket-jacket-01", "Three-quarter view of the sand jacket against a textured wall, with the near patch pocket and white shirt cuff visible.", "Góc nghiêng áo khoác màu cát trước tường có vân, thấy túi đắp phía gần máy và măng sét sơ mi trắng."],
+    ["sand-patch-pocket-jacket-02", "Slightly more front-facing view of the sand jacket, showing the lapel opening and shadow below the near pocket.", "Góc áo khoác màu cát gần chính diện hơn, thấy khoảng mở giữa hai ve và bóng dưới túi phía gần máy."],
+    ["sand-patch-pocket-jacket-04", "Close three-quarter view from the opposite side, showing the near sleeve, dark cuff buttons and curved jacket fronts.", "Góc nghiêng cận từ phía đối diện, thấy tay áo phía gần máy, khuy tay tối màu và đường cong hai vạt áo."],
+    ["sand-patch-pocket-jacket-05", "Wider view of the sand jacket on its stand, showing the slope of the shoulder and the lower curve of the patch pocket.", "Góc rộng áo khoác màu cát trên giá, thấy độ xuôi vai và đường cong đáy túi đắp."],
+    ["sand-patch-pocket-jacket-06", "Wider three-quarter view with more of the stand and lit wall, and the white shirt cuffs visible below the sleeves.", "Góc nghiêng rộng cho thấy thêm phần giá và tường được chiếu sáng, với cổ tay sơ mi trắng lộ dưới tay áo khoác."],
+    ["sand-patch-pocket-jacket-07", "Tighter view of the sand jacket, centred on the notch lapels, front button and lower edges of the patch pockets.", "Góc chụp cận áo khoác màu cát, tập trung vào ve chữ K, khuy trước và mép dưới túi đắp."],
+    ["/media/2026/11/st-tailor-sand-jacket-rounded-patch-pocket.webp", "Close-up of the sand jacket’s rounded patch pocket and dark cuff buttons beside a white shirt cuff.", "Cận túi đắp bo tròn và khuy tay tối màu của áo khoác màu cát cạnh măng sét sơ mi trắng."]
+  ]
+};
+
 export const garmentCollections = [
+  sandPatchPocketJacket,
+  {
+    id: "trang-phuc-lua-satin-hoa-tiet",
+    route: silkSatinSets,
+    album: "shirts-trousers",
+    labels: ["Patterned mulberry silk satin sets", "Các bộ lụa satin tơ tằm họa tiết"],
+    summary: ["Three looks in 100% mulberry silk satin. A dark serpent motif and a purple floral print with gold-toned spots are shown as coordinated shirts, shorts, a jacket and trousers.", "Ba cách phối bằng lụa satin 100% tơ tằm dâu. Họa tiết rắn trên nền tối và hoa tím phối đốm vàng được thể hiện qua sơ mi, quần short, áo khoác và quần dài đồng bộ."],
+    photos: [
+      ["mulberry-satin-silk-serpent-shirt-and-shorts", "Dark mulberry silk satin shirt and shorts with a gold-toned serpent motif, shown together on a hanger.", "Sơ mi và quần short lụa satin tơ tằm nền tối với họa tiết rắn tông vàng, treo thành bộ."],
+      ["mulberry-satin-silk-purple-shirt-and-shorts", "Purple floral mulberry silk satin short-sleeve shirt and matching shorts with gold-toned spots on two wooden hangers.", "Sơ mi tay ngắn lụa satin tơ tằm họa tiết hoa tím phối đốm vàng, treo cạnh quần short đồng bộ trên hai móc gỗ."],
+      ["mulberry-satin-silk-purple-jacket-and-trousers", "Purple floral mulberry silk satin zip jacket and matching trousers, layered over a solid purple shirt on a form.", "Áo khoác khóa kéo lụa satin tơ tằm hoa tím và quần dài đồng bộ, phối sơ mi tím trơn trên ma-nơ-canh."]
+    ]
+  },
   {
     id: "chi-tiet-ve-va-lop-lot",
     route: "/du-an/chi-tiet-ve-va-lop-lot/",
@@ -192,6 +225,17 @@ const shirtDetails = "/du-an/chi-tiet-so-mi-may-do/";
 const suitService = "/dich-vu/suit-may-do/";
 
 export const garmentStories = [
+  {
+    route: silkSatinSets, section: "shirts-and-trousers",
+    title: "Patterned Mulberry Silk Satin Sets | S.T Tailor",
+    description: "Compare three looks in 100% mulberry silk satin, from a gold serpent-print shirt and shorts to purple floral separates shown with shorts or trousers.",
+    details: [
+      ["A gold-toned serpent on a dark ground", "Họa tiết rắn tông vàng trên nền tối", "The darkest look pairs a short-sleeve shirt with matching shorts. The serpent motif curves across the shirt front and appears again on the shorts. At a consultation, look at how a motif this large falls across the opening of the shirt and the front of the shorts. Try the shirt alone over plain trousers if you want the print to stand out against a quieter layer.", "Bộ tối màu nhất gồm sơ mi tay ngắn và quần short đồng bộ. Họa tiết rắn uốn qua thân trước áo rồi lặp lại trên quần. Khi tư vấn, hãy xem họa tiết khổ lớn nằm thế nào qua đường mở thân trước áo và mặt trước quần. Nếu muốn làm nổi họa tiết trên nền dịu hơn, hãy thử phối riêng sơ mi với quần trơn."],
+      ["Two ways to wear the purple floral print", "Hai cách mặc họa tiết hoa tím", "The purple print combines oversized flowers with warm gold-toned spots. In the first look, an open-collar shirt is shown with matching shorts. The second pairs a zip-front jacket with trousers over a plain purple shirt. Compare how much of the print you want to see across the torso and legs. A solid shirt or trousers can set off a single patterned piece.", "Họa tiết tím kết hợp những bông hoa khổ lớn với các đốm tông vàng ấm. Cách phối đầu tiên dùng sơ mi cổ mở và quần short đồng bộ. Cách thứ hai phối áo khoác khóa kéo và quần dài cùng họa tiết bên ngoài sơ mi tím trơn. Hãy cân nhắc mức độ phủ họa tiết trên thân và chân. Sơ mi hoặc quần trơn có thể làm nổi bật một món họa tiết."],
+      ["Bring the fabric into the light", "Quan sát mặt lụa dưới ánh sáng", "The three looks use satin woven from 100% mulberry silk. The smooth face catches the light along folds and sleeves, shifting how the dark and bright areas read. To plan a similar outfit, handle the swatch, compare it in daylight and under indoor lighting, and discuss care for the completed pieces.", "Ba cách phối sử dụng lụa satin dệt từ 100% tơ tằm dâu. Mặt lụa mịn bắt sáng dọc các nếp vải và tay áo, làm thay đổi sắc độ vùng sáng tối. Nếu định may bộ tương tự, hãy sờ mẫu vải, so sánh dưới ánh sáng tự nhiên và đèn trong nhà, rồi trao đổi cách bảo quản từng món sau khi may."]
+    ],
+    related: ["/chon-vai-may-do/lua-satin-to-tam/", "/chon-vai-may-do/lua-viet-nam/", "/dich-vu/so-mi-may-do/", "/bao-quan-giat-la/"]
+  },
   {
     route: "/du-an/chi-tiet-ve-va-lop-lot/",
     section: "craft-and-style",
