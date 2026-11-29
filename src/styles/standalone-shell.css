@@ -2178,6 +2178,11 @@ html body #main-content :is(.st-error-404__button, .st-error-404__paths a > span
 html body #main-content .st-error-404__paths a small[lang="vi"] {
   font-size: var(--st-control-translation-size) !important;
 }
+@media (min-width: 761px) and (max-width: 900px) {
+  html body #main-content .st-error-404__paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map {
   border: 1px solid var(--st-control-outline) !important;
 }
