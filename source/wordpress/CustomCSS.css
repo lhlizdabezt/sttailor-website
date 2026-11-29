@@ -7178,13 +7178,13 @@ html body #st-pricing-v5.stpr-ledger .stpr-next-card > p:not(.stpr-eyebrow) {
   margin:19px 0 0 !important;
   color:var(--stpr-copy) !important;
   -webkit-text-fill-color:var(--stpr-copy) !important;
-  font-size:14px !important;
+  font-size:16px !important;
   line-height:1.76 !important;
 }
 html body #st-pricing-v5.stpr-ledger .stpr-next-card > p:not(.stpr-eyebrow) [lang="vi"] {
   color:#75462d !important;
   -webkit-text-fill-color:#75462d !important;
-  font-size:13px !important;
+  font-size:15px !important;
 }
 html body #st-pricing-v5.stpr-ledger .stpr-next-card--gallery > p:not(.stpr-eyebrow) {
   color:#fff0dc !important;

@@ -605,12 +605,7 @@ function transformServices(html) {
 
 function transformPricing(html) {
   html = removeElementByClass(html, "header", "stpr-hero")
-    .replace(/<h2 id="stpr-priceboard-title">([\s\S]*?)<\/h2>/, '<h1 id="stpr-priceboard-title">$1</h1>')
-    .replace("THE ATELIER GALLERY <span lang=\"vi\">THƯ VIỆN ATELIER</span>", "PRIVATE CONSULTATION <span lang=\"vi\">TƯ VẤN VÀ BÁO GIÁ</span>")
-    .replace("See the references behind each commission.<span lang=\"vi\">Khám phá cảm hứng phía sau mỗi đơn may.</span>", "Let us prepare your quotation.<span lang=\"vi\">Nhận tư vấn và báo giá.</span>")
-    .replace("Explore tailoring, cloth and finished work before a conversation.<span lang=\"vi\">Khám phá may đo, chất liệu và sản phẩm hoàn thiện trước khi trao đổi.</span>", "Discuss cloth, design and timing with S.T Tailor before your order is confirmed.<span lang=\"vi\">Trao đổi chất liệu, thiết kế và thời gian cùng S.T Tailor trước khi xác nhận đơn hàng.</span>")
-    .replace(/href="https:\/\/sttailor\.com\/gallery\/"/, 'href="/lien-he/"')
-    .replace(/EXPLORE THE GALLERY[\s\S]*?<\/a>/, 'BOOK A CONSULTATION <span lang="vi">ĐẶT LỊCH TƯ VẤN</span></a>');
+    .replace(/<h2 id="stpr-priceboard-title">([\s\S]*?)<\/h2>/, '<h1 id="stpr-priceboard-title">$1</h1>');
   html = removeElementByClass(html, "section", "stpr-notes");
   html = removeElementByClass(html, "section", "stpr-cta");
   const gallerySuite = `

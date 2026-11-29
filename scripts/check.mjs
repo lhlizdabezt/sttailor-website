@@ -603,6 +603,9 @@ for (const removedPricingHero of ["stpr-hero", "BESPOKE PRICING", "BẢNG GIÁ M
   if (pricing.includes(removedPricingHero)) failures.push(`Removed Pricing hero content remains: ${removedPricingHero}`);
 }
 if ((pricing.match(/<h1\b/g) ?? []).length !== 1) failures.push("Pricing must contain exactly one primary H1 heading.");
+if (!/<a\b[^>]*href="\/lien-he\/"[^>]*>\s*BOOK A CONSULTATION\b/.test(pricing)) {
+  failures.push("Pricing’s consultation CTA must link to Contact.");
+}
 for (const pricingGalleryFeature of ["st-pricing-gallery-suite", 'href="/gallery/"', "st-tailor-gallery-canonico-cloth-books.jpg", "st-tailor-gallery-shoulder-lapel-detail.jpg", "VIEW THE GALLERY"]) {
   if (!pricing.includes(pricingGalleryFeature)) failures.push(`Pricing visual Gallery route is missing: ${pricingGalleryFeature}`);
 }
