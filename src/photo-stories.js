@@ -21,8 +21,27 @@ const lightGreyNotchSuit = "/san-pham/suit-xam-nhat-ve-chu-k/";
 const whiteStandCollarShirt = "/san-pham/so-mi-trang-co-dung/";
 const lilacPatternedBlouse = "/san-pham/ao-tim-nhat-hoa-tiet/";
 const tealSetFitting = "/du-an/thu-trang-phuc-xanh-co-vit/";
+const thaiGreyJacket = "/du-an/ao-khoac-xam-cua-anh-thai/";
 
 export const photoCollections = [
+  {
+    id: "anh-thai-ao-khoac-xam", route: thaiGreyJacket, album: "appointments",
+    labels: ["Thái’s grey jacket", "Áo khoác xám của anh Thái"],
+    summary: ["Thái, a Vietnamese client based in Germany, wears a textured grey jacket over a black roll-neck. Three showroom photographs show the jacket from the front and side, standing and seated.", "Anh Thái, một khách hàng người Việt sinh sống tại Đức, phối áo khoác xám có vân với áo cổ lọ đen. Ba ảnh tại nhà may ghi lại góc chính diện và góc nghiêng khi anh đứng và ngồi."],
+    photos: [
+      ["thai-grey-jacket-seated", "Thái seated in a textured grey notch-lapel jacket and black roll-neck, with one foot on the stool rung.", "Anh Thái ngồi mặc áo khoác xám có vân, ve chữ K và áo cổ lọ đen, một chân đặt trên thanh ngang của ghế."],
+      ["thai-grey-jacket-standing-profile", "Full-length side view of Thái in a grey jacket, dark cuffed trousers and black lace-up shoes.", "Góc nghiêng toàn thân anh Thái mặc áo khoác xám, quần tối màu lai lật và giày đen buộc dây."],
+      ["thai-grey-jacket-three-quarter", "Thái looks down in an open grey jacket, with sleeve buttons and a front trouser pleat visible.", "Anh Thái nhìn xuống khi mặc áo khoác xám mở vạt, để lộ hàng khuy tay áo và ly trước của quần."]
+    ]
+  },
+  {
+    id: "mau-vai-xam-va-xanh-navy", route: thaiGreyJacket, album: "cloth",
+    labels: ["Grey and navy cloth swatches", "Mẫu vải xám và xanh navy"],
+    summary: ["Open cloth books show shades from pale grey to charcoal and navy. Compare the samples side by side to see their undertones and texture.", "Các sổ mẫu mở ra với nhiều sắc độ, từ xám nhạt đến xám than và xanh navy. Đặt các mẫu cạnh nhau để thấy rõ sắc độ và bề mặt vải."],
+    photos: [
+      ["grey-and-navy-cloth-books", "Overhead view of open cloth books with grey, navy and charcoal swatches on a wooden table.", "Góc nhìn từ trên xuống các sổ mẫu vải mở trên bàn gỗ, với mẫu màu xám, xanh navy và xám than."]
+    ]
+  },
   ...rawPhotoCollections,
   ...novemberPhotoCollections,
   {
@@ -221,6 +240,17 @@ export const photoCollections = [
 ];
 
 const stories = [
+  {
+    route: thaiGreyJacket, section: "client-work",
+    title: "Thái’s Tailored Grey Jacket in Ho Chi Minh City | S.T Tailor",
+    description: "See how Thái, a Vietnamese client based in Germany, wears a textured grey jacket with a black roll-neck in three S.T Tailor showroom photographs.",
+    details: [
+      ["Grey over black", "Áo khoác xám phối cổ lọ đen", "The grey cloth has enough texture to stand out against the plain black roll-neck. In the seated portrait, the open jacket frames the knit while the notch lapels keep a clean line across the chest. Dark pleated trousers and black lace-ups carry the same restrained palette through to the hem.", "Vải xám có vân nổi rõ trên nền áo cổ lọ đen trơn. Trong ảnh ngồi, hai vạt áo mở ôm lấy phần áo len bên trong, còn ve chữ K giữ đường nét gọn ở ngực. Quần tối màu có ly trước và giày đen buộc dây tiếp nối bảng màu trầm đến tận lai quần."],
+      ["What the side views show", "Chi tiết nhìn từ góc nghiêng", "The full-length profile shows where the jacket ends and how the trouser turn-ups sit above the shoes. In the other standing photograph, the bend of the arm brings the sleeve buttons into view. If you usually wear a jacket over knitwear, bring that layer to your fitting and check how the sleeves and fronts settle after you sit, stand and reach.", "Ảnh nghiêng toàn thân cho thấy vị trí lai áo khoác và cách lai lật của quần nằm trên giày. Trong ảnh đứng còn lại, tay hơi gập nên thấy rõ hàng khuy tay áo. Nếu thường mặc áo khoác ngoài đồ len, hãy mang lớp áo đó đến buổi thử và xem tay áo, hai vạt áo trở về vị trí ra sao sau khi ngồi, đứng và với tay."],
+      ["Compare cloth with the layers you wear", "So màu vải với lớp áo bạn thường mặc", 'The swatch photograph gives a separate view of cool greys, charcoal and navy. At a consultation, hold the samples beside the knit or shirt you plan to wear and view them together in daylight and under indoor lights. If you will be in Ho Chi Minh City for a short stay, our <a href="/cam-nang-may-do/thu-do-khi-du-lich/">travel fitting guide</a> explains what to share before you arrive.', 'Ảnh sổ vải ghi riêng các sắc xám lạnh, xám than và xanh navy. Trong buổi tư vấn, hãy đặt mẫu vải cạnh áo len hoặc sơ mi bạn định phối rồi xem dưới ánh sáng tự nhiên và ánh đèn trong nhà. Nếu chỉ ở TP. Hồ Chí Minh trong thời gian ngắn, <a href="/cam-nang-may-do/thu-do-khi-du-lich/">cẩm nang thử đồ khi đi xa</a> gợi ý những thông tin nên gửi trước khi đến.']
+    ],
+    related: ["/dich-vu/ao-khoac-may-do/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/"]
+  },
   {
     route: whiteStandCollarShirt, section: "shirts-and-trousers",
     title: "White Stand-Collar Shirt | S.T Tailor",
