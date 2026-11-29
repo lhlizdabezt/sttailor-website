@@ -1290,6 +1290,7 @@ html body .st-guide-article__body > section > .st-guide-kicker { margin: 0 0 -8p
 html body .st-guide-article__body > section h2 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(32px, 4vw, 52px)/1.1 var(--st-wordmark) !important; }
 html body .st-guide-article__body > section h2 span[lang="vi"] { display: block !important; margin-top: 11px !important; color: #75452c !important; font-size: max(16px, .48em) !important; line-height: 1.2 !important; }
 html body .st-guide-article__body > section p a:any-link,
+html body .st-guide-hero__intro a:any-link,
 html body :is(.st-payment-methods__note, .st-payment-card) a:any-link {
   display: inline-block;
   max-inline-size: 100%;
@@ -1302,10 +1303,12 @@ html body :is(.st-payment-methods__note, .st-payment-card) a:any-link {
   overflow-wrap: anywhere;
 }
 html body .st-guide-article__body > section p a:is(:hover, :focus-visible, :active),
+html body .st-guide-hero__intro a:is(:hover, :focus-visible, :active),
 html body :is(.st-payment-methods__note, .st-payment-card) a:is(:hover, :focus-visible, :active) {
   background: #f0dfca;
   color: #392116 !important;
 }
+html body .st-guide-hero__intro a:focus-visible { outline: 2px solid #764225 !important; outline-offset: 2px; }
 html body .st-guide-article--bilingual .st-guide-hero__grid {
   grid-template-areas: "title photo" "lead lead";
   row-gap: clamp(22px, 4vw, 55px) !important;

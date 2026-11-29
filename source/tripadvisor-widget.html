@@ -103,7 +103,7 @@
     #TA_selfserveprop383 #CDSWIDSSP #allreviews:is(:hover, :focus-visible) { background: #65402d; }
     #TA_selfserveprop383 #allreviews [lang="vi"] { color: #f3d9bd; font: 500 15px/1.35 var(--review-copy); }
     @media (min-width: 410px) {
-      #TA_selfserveprop383 .widSSPBullet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #TA_selfserveprop383 .widSSPBullet:has(> li:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 245px) {
       #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }

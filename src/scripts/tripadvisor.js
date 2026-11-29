@@ -53,6 +53,9 @@ function updateWidget() {
   }
   const reviewList = reviewSnippets.querySelector(".widSSPReviews .widSSPBullet");
   if (reviewTitle && reviewList) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
+  for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
+    if (quote.getAttribute("role") !== "blockquote") quote.setAttribute("role", "blockquote");
+  }
   const action = reviewSnippets.querySelector("#allreviews[href]");
   if (action) {
     if (action.href !== listing) action.href = listing;

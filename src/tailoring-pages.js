@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/kiem-tra-sau-khi-nhan/",
+    source: "GuideInspectDeliveredGarment.html",
+    labels: ["Checking a delivered garment at home", "Kiểm tra trang phục giao tận nơi"],
+    title: "How to Check a Delivered Tailored Garment | S.T Tailor",
+    description: "Unpack and inspect a tailored garment delivered by courier. Check the finish and fit at home before pressing, cleaning or wearing it to an event.",
+    descriptionVi: "Mở kiện và kiểm tra trang phục may đo được giao tận nơi. Xem đường may và độ vừa tại nhà trước khi là, giặt hoặc mặc đi sự kiện.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and a client holding a garment bag at the showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may"
+  },
+  {
+    route: "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/",
+    source: "GuideStagewearBetweenShows.html",
+    labels: ["Caring for stagewear between shows", "Bảo quản trang phục giữa các buổi diễn"],
+    title: "How to Care for Tailored Stagewear Between Shows | S.T Tailor",
+    description: "Air, inspect and pack tailored stage clothes after a performance. Know when to ask your tailor about pressing, loose fastenings or cleaning a mark.",
+    descriptionVi: "Hong, kiểm tra và xếp trang phục may đo sau buổi diễn. Biết khi nào nên hỏi thợ may về cách là, khuy bị lỏng hoặc cách xử lý vết bẩn.",
+    image: "/media/2026/11/st-tailor-nina-campos-light-suit-on-stage.webp",
+    imageAlt: "Niña Campos holding a microphone in a pale suit under blue and red stage lighting | Niña Campos cầm micro trong bộ suit sáng màu dưới ánh đèn sân khấu xanh và đỏ"
+  },
+  {
     route: "/cham-soc-khach-hang/luu-thong-tin-don-may/",
     source: "GuideKeepingOrderDetails.html",
     labels: ["Keeping a record of your tailoring order", "Lưu thông tin đơn may"],

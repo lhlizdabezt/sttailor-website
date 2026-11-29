@@ -723,7 +723,6 @@ for (const image of galleryContentImages) {
   if (!/\bsrcset="[^\"]+\.webp \d+w/i.test(image[0])) failures.push(`Gallery image is missing responsive WebP candidates: ${image[1]}`);
   if (/\bloading="lazy"/i.test(image[0]) && !/\bsizes="auto, /i.test(image[0])) failures.push(`Lazy Gallery image must use its rendered width with a fallback size: ${image[1]}`);
 }
-if (!gallery.includes('"@type":"ItemList"') || !gallery.includes(`"numberOfItems":${galleryContentImages.length}`)) failures.push("Gallery image structured data is missing or incomplete.");
 const galleryStoryHeaders = [...gallery.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];
 if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span><span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {
   failures.push("Every Gallery story introduction must place its English and Vietnamese copy in the full-width prose row.");
@@ -738,11 +737,13 @@ for (const [asset, minimum, maximum] of [[filmPath, 100_000, 8_000_000], [poster
   if (!existsSync(file) || statSync(file).size < minimum || statSync(file).size > maximum) failures.push(`Gallery film asset is missing or outside its delivery budget: ${asset}`);
 }
 const galleryGraph = JSON.parse(gallery.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
-const galleryPhotoItems = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images")?.itemListElement ?? [];
-if (galleryPhotoItems.length !== galleryContentImages.length || galleryPhotoItems.some(({ position, item }, index) => {
+const galleryImageList = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images");
+const galleryPhotoItems = galleryImageList?.itemListElement ?? [];
+if (galleryImageList?.["@type"] !== "ItemList" || galleryImageList.numberOfItems !== galleryContentImages.length ||
+    galleryPhotoItems.length !== galleryContentImages.length || galleryPhotoItems.some((item, index) => {
   const [tag, src] = galleryContentImages[index];
   const [altEn, altVi] = (tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "").split(" | ", 2);
-  return position !== index + 1 || item?.["@type"] !== "ImageObject" || item.contentUrl !== `https://sttailor.com${src}` ||
+  return item?.["@type"] !== "ImageObject" || item.contentUrl !== `https://sttailor.com${src}` ||
     !item.name?.trim() || !item.alternateName?.trim() ||
     item.name.replace(/[&<>"']/g, " ") !== altEn?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ") ||
     item.alternateName.replace(/[&<>"']/g, " ") !== altVi?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ");

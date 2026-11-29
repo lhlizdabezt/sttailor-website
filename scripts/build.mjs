@@ -1373,15 +1373,11 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
       alternateName: "Thư viện hình ảnh S.T Tailor",
       description: "Bespoke tailoring, cloth, fittings, clients and showroom photographs. | Hình ảnh may đo, chất liệu, buổi thử đồ, khách hàng và showroom.",
       numberOfItems: galleryPhotos.length,
-      itemListElement: galleryPhotos.map(([tag, src], index) => {
+      itemListElement: galleryPhotos.map(([tag, src]) => {
         const alt = tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "";
         const [name, alternateName] = xmlUnescape(alt).split(" | ", 2);
         if (!name || !alternateName) throw new Error(`Missing a bilingual Gallery image description for ${src}`);
-        return {
-          "@type": "ListItem",
-          position: index + 1,
-          item: { "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`, name, alternateName }
-        };
+        return { "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`, name, alternateName };
       })
     });
     webPage.mainEntity = { "@id": `${canonical}#images` };
