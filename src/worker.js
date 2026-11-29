@@ -1,6 +1,6 @@
 import buildManifest from "../dist/build-manifest.json" with { type: "json" };
 import { indexNowKeyFile } from "./indexnow.js";
-import { contentSecurityPolicy, tripadvisorEmbedPath } from "./security-policy.js";
+import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
 import { contentSignal, discoveryGuideLink, markdownAssetPath, prefersMarkdown } from "./agent-discovery.js";
@@ -74,7 +74,7 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("X-Frame-Options", "SAMEORIGIN");
-  headers.set("Strict-Transport-Security", "max-age=15552000");
+  headers.set("Strict-Transport-Security", strictTransportSecurity);
   const cacheable = response.ok || response.status === 304;
   const discoveryType = discoveryTypes.get(pathname);
   if (discoveryType && cacheable) headers.set("Content-Type", `${discoveryType}; charset=utf-8`);

@@ -12,7 +12,8 @@ const collections = [
       ["tailoring-vest-sign-from-below", "Daylight close-up of the hanging waistcoat-shaped tailoring sign seen from below.", "Cận cảnh ban ngày của bảng hiệu hình áo ghi-lê nhìn từ dưới lên."],
       ["projecting-tailoring-crest", "Side view of the projecting tailoring sign and its bracket on the exterior wall.", "Góc nghiêng bảng hiệu may đo và giá đỡ gắn trên tường ngoài."],
       ["daylight-showroom-building-from-across-street", "The first-floor showroom balcony and street-level windows seen from across Lê Thánh Tôn.", "Ban công tầng một và các cửa kính tầng trệt nhìn từ phía đối diện đường Lê Thánh Tôn."],
-      ["tailoring-lettering-on-wooden-slats", "S.T Tailor lettering across the slatted first-floor facade seen from pavement level.", "Dòng chữ S.T Tailor trên mặt tiền nan gỗ tầng một nhìn từ vỉa hè."]
+      ["tailoring-lettering-on-wooden-slats", "S.T Tailor lettering across the slatted first-floor facade seen from pavement level.", "Dòng chữ S.T Tailor trên mặt tiền nan gỗ tầng một nhìn từ vỉa hè."],
+      ["le-thanh-ton-pavement-tailoring-sign-at-night", "The bespoke tailoring sign and waistcoat emblem above the lit Lê Thánh Tôn pavement at night.", "Bảng hiệu may đo và biểu tượng ghi-lê phía trên vỉa hè Lê Thánh Tôn lúc lên đèn."]
     ],
     details: [
       ["Find the first-floor showroom", "Nhận ra nhà may ở tầng một", "Look for the tailoring lettering across the slatted frontage above the street-level shops. The projecting signs are easier to see from the pavement. Use the entrance photos on Contact to locate the stairs after you reach 258 Lê Thánh Tôn.", "Hãy tìm dòng chữ may đo trên mặt tiền nan gỗ phía trên các cửa hàng tầng trệt. Biển hiệu nhô ra dễ thấy hơn khi đứng trên vỉa hè. Khi đến số 258 Lê Thánh Tôn, xem ảnh lối vào ở trang Liên hệ để tìm cầu thang."]
@@ -30,7 +31,8 @@ const collections = [
       ["rail-of-jackets-along-textured-wall", "Tailored jackets on two levels along the textured showroom wall.", "Áo khoác may đo treo trên hai tầng giá dọc theo tường vân nổi."],
       ["showroom-aisle-toward-curtains-and-chair", "View along the garment rail towards the curtain and chair in the showroom.", "Góc dọc giá treo trang phục hướng về rèm và ghế trong nhà may."],
       ["rust-and-neutral-tailored-garments", "A rust-coloured garment beside pale jackets on the showroom rail.", "Trang phục màu đỏ gạch cạnh các áo khoác sáng trên giá trưng bày."],
-      ["evening-and-ivory-jackets-on-forms", "Ivory and dark evening jackets on forms beside a pair of brown shoes.", "Áo khoác trắng ngà và áo lễ phục tối trên ma-nơ-canh cạnh đôi giày nâu."]
+      ["evening-and-ivory-jackets-on-forms", "Ivory and dark evening jackets on forms beside a pair of brown shoes.", "Áo khoác trắng ngà và áo lễ phục tối trên ma-nơ-canh cạnh đôi giày nâu."],
+      ["showroom-waistcoat-emblem-and-gold-lettering", "The black waistcoat emblem and gold S.T Tailor lettering mounted on a showroom wall.", "Biểu tượng ghi-lê đen và dòng chữ S.T Tailor màu vàng gắn trên tường nhà may."]
     ],
     details: [
       ["Compare the whole outfit", "Đối chiếu tổng thể trang phục", "A jacket on a form lets you compare the lapel and shoulder alongside the shirt. Looking from farther away brings in the trouser line and the balance of the whole outfit. Bring the footwear you plan to use if you also want to check the length of your trousers.", "Áo khoác trên ma-nơ-canh giúp nhìn ve và đường vai cùng với sơ mi. Lùi lại một chút để quan sát đường quần và sự cân đối của cả bộ. Nếu muốn kiểm tra chiều dài quần, hãy mang đôi giày dự định sử dụng."]
@@ -44,7 +46,8 @@ const collections = [
     description: "Browse cloth books and a woven swatch, then see how to compare shirt collars at a fitting in the S.T Tailor showroom.",
     photos: [
       ["suiting-cloth-books-on-recessed-shelf", "Rows of cloth sample books in different colours on the recessed shelf.", "Các sách mẫu vải nhiều màu đặt liền nhau trên kệ âm."],
-      ["woven-cloth-sample-and-book-covers", "Fabric books alongside an open blue sample card and a roll of light cloth.", "Sách mẫu vải đặt cạnh thẻ mẫu xanh đang mở và cuộn vải sáng."]
+      ["woven-cloth-sample-and-book-covers", "Fabric books alongside an open blue sample card and a roll of light cloth.", "Sách mẫu vải đặt cạnh thẻ mẫu xanh đang mở và cuộn vải sáng."],
+      ["fabric-focus-collection-archive-cover", "S.T Tailor Fabric Focus cover introducing a featured cloth collection.", "Bìa Fabric Focus của S.T Tailor với dòng chữ Giới thiệu một dòng vải nổi bật."]
     ],
     details: [
       ["Compare cloth and collar together", "So sánh vải và cổ áo cùng nhau", "Hold a swatch next to your intended jacket or shirt, then look at both in daylight. When choosing a shirt collar, place the example under the jacket lapels and check the space around the neck with the intended tie or an open top button.", "Đặt mẫu vải cạnh áo khoác hoặc sơ mi dự định phối rồi quan sát cả hai dưới ánh sáng ban ngày. Khi chọn cổ sơ mi, đặt mẫu dưới ve áo khoác và xem khoảng trống quanh cổ khi đeo cà vạt hoặc mở khuy trên cùng."]
@@ -105,6 +108,7 @@ const collections = [
       ["navy-blazer-fitting-hand-in-trouser-pocket", "Standing client in a navy blazer and grey trousers with one hand in a pocket.", "Khách đứng trong blazer navy và quần xám, một tay đặt trong túi quần."],
       ["navy-blazer-fitting-waist-and-lower-sleeve", "Closer view of the navy blazer at the waist with grey trousers and a relaxed sleeve.", "Góc cận blazer navy ở eo cùng quần xám, tay áo ở tư thế thả lỏng."],
       ["navy-blazer-fitting-shoulder-in-profile", "Client turns in a navy blazer to check sleeve and shoulder from the side.", "Khách xoay người trong blazer navy để quan sát tay và vai áo từ bên hông."],
+      ["navy-blazer-fitting-forward-reach", "Side view of a client reaching forward to check sleeve movement in a navy blazer.", "Góc nghiêng khách đưa tay ra trước để thử độ thoải mái của tay blazer navy."],
       ["navy-blazer-seated-with-cloth-at-table", "Client in a navy blazer leans towards cloth samples on a small showroom table.", "Khách mặc blazer navy nghiêng người xem mẫu vải trên bàn nhỏ tại nhà may."],
       ["plum-blazer-open-collar-front-portrait", "Client standing in a plum blazer over a patterned open-collar shirt.", "Khách đứng trong blazer màu mận phối sơ mi họa tiết mở cổ."],
       ["plum-blazer-full-length-cuff-check", "Full-length photograph of a client checking the sleeve of a plum blazer with pale trousers.", "Ảnh toàn thân khách kiểm tra tay blazer màu mận khi phối quần sáng."],

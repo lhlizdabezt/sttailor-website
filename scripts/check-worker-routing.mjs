@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import worker from "../src/worker.js";
-import { tripadvisorEmbedPath } from "../src/security-policy.js";
+import wwwWorker from "../src/www-redirect.js";
+import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
@@ -267,7 +268,15 @@ test("only fingerprinted asset paths are immutable and errors cannot enter the b
     assert.equal(response.status, status, asset);
     assert.equal(response.headers.get("Cache-Control"), cacheControl, asset);
     assert.equal(response.headers.get("ETag"), '"fixture"', asset);
+    assert.equal(response.headers.get("Strict-Transport-Security"), strictTransportSecurity, asset);
   }
+});
+
+test("the www redirect applies one-year host-only HSTS", async () => {
+  const response = await wwwWorker.fetch(new Request("https://www.sttailor.com/gallery/?utm_source=test"));
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("Location"), "https://sttailor.com/gallery/?utm_source=test");
+  assert.equal(response.headers.get("Strict-Transport-Security"), "max-age=31536000");
 });
 
 test("operational endpoints stay accessible without appearing in search", async () => {

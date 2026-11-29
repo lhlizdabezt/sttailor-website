@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
-import { inlineScriptHashes, tripadvisorEmbedPath } from "../src/security-policy.js";
+import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
@@ -774,7 +774,7 @@ for (const [asset, expectedHash] of publicPhotoArchives) {
     failures.push(`The published archive is missing or differs from the approved bytes: ${asset}`);
   }
 }
-if (!assetHeaders.includes("Strict-Transport-Security: max-age=15552000")) failures.push("Production HSTS must remain the conservative six-month policy.");
+if (strictTransportSecurity !== "max-age=31536000" || !assetHeaders.includes(`Strict-Transport-Security: ${strictTransportSecurity}\n`)) failures.push("Production HSTS must use the one-year host-only policy.");
 for (const staticFile of ["robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", indexNowKeyFile]) {
   if (!existsSync(path.join(dist, staticFile))) failures.push(`Missing production discovery file: ${staticFile}`);
 }
@@ -885,7 +885,7 @@ if (!worker.includes('new URL("/not-found", url)')) failures.push("404 worker fa
 for (const header of ["Strict-Transport-Security", "Content-Security-Policy", "X-Robots-Tag", "max-age=31536000, immutable", "max-age=604800"]) {
   if (!worker.includes(header)) failures.push(`Worker production header/cache rule is missing: ${header}`);
 }
-if (!worker.includes('"max-age=15552000"')) failures.push("Worker HSTS policy is not the conservative six-month duration.");
+if (!worker.includes('headers.set("Strict-Transport-Security", strictTransportSecurity)')) failures.push("Apex Worker does not apply the shared HSTS policy.");
 const siteScript = readFileSync(path.join(root, "src", "scripts", "site.js"), "utf8");
 for (const key of ["Alt+M", "ArrowDown", "ArrowUp", "Escape", "Home", "End"]) {
   if (!siteScript.includes(key === "Alt+M" ? 'event.altKey' : `event.key === "${key}"`)) failures.push(`Navigation keyboard support is missing: ${key}`);
@@ -897,7 +897,7 @@ const wwwRedirect = readFileSync(path.join(root, "src", "www-redirect.js"), "utf
 for (const redirectRule of ["status: 301", "Location: url.toString()", "max-age=86400", "Strict-Transport-Security"]) {
   if (!wwwRedirect.includes(redirectRule)) failures.push(`www redirect rule is missing: ${redirectRule}`);
 }
-if (!wwwRedirect.includes('"max-age=15552000"')) failures.push("www redirect HSTS policy is not the conservative six-month duration.");
+if (!wwwRedirect.includes('"Strict-Transport-Security": strictTransportSecurity')) failures.push("www redirect Worker does not apply the shared HSTS policy.");
 const wwwWorkerConfig = readFileSync(path.join(root, "wrangler.www.jsonc"), "utf8");
 if (!wwwWorkerConfig.includes('"pattern": "www.sttailor.com/*"') || !wwwWorkerConfig.includes('"zone_name": "sttailor.com"')) failures.push("www must use a zone Worker Route rather than a disposable custom domain.");
 const wwwDnsScript = readFileSync(path.join(root, "scripts", "ensure-www-dns.mjs"), "utf8");

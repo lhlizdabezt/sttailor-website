@@ -5,7 +5,7 @@ import { transform as minifyCss } from "lightningcss";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
-import { tripadvisorEmbedPath } from "../src/security-policy.js";
+import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { clientCareHubRoute, clientCarePage } from "../src/client-care-pages.js";
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
@@ -443,6 +443,8 @@ function layoutEditorialCopy(html) {
     ["header", "st-tripadvisor__copy"],
     ["header", "st-service-commission-map__head"],
     ["header", "st-bespoke-process__head"],
+    ["aside", "st-service-booking"],
+    ["aside", "st-guide-cta--visit"],
     ["div", "st-gallery-hero__summary"],
     ["header", "st-gallery-numpad__heading"],
     ["header", "st-contact-details-heading"],
@@ -1040,7 +1042,7 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Tripadvisor shows recent review excerpts in the language each client used. Open the listing to read the full reviews and see photos shared by clients.<span lang="vi">Tripadvisor hiển thị trích đoạn gần đây bằng ngôn ngữ mà khách dùng khi viết. Mở trang đánh giá để đọc toàn bộ nội dung và xem ảnh khách chia sẻ.</span></p>
+          <p>See a preview of recent reviews in their original language. The Tripadvisor listing has the full reviews, current ratings and photos shared by clients.<span lang="vi">Xem trước các đánh giá gần đây bằng ngôn ngữ gốc. Trang S.T Tailor trên Tripadvisor có nội dung đầy đủ, điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
         <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
@@ -1812,7 +1814,7 @@ ${llmsSections}
 
 ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
 `.normalize("NFC"), "utf8");
-const assetHeaders = "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=15552000\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/media/sources/*\n  X-Robots-Tag: noindex\n";
+const assetHeaders = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: ${strictTransportSecurity}\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/media/sources/*\n  X-Robots-Tag: noindex\n`;
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");
 writeFileSync(path.join(dist, "build-manifest.json"), JSON.stringify({ source: "source/wordpress", sourceMedia: "source/media", revision: buildRevision, routes: routes.map(([route]) => route), routeStyles, indexNowPageSignatures, localUploadAssets: assets.length, imageMetadata: imageCount, galleryDuplicateCheck: "passed" }, null, 2), "utf8");
 console.log(`Built ${routes.length} routes from the versioned WordPress reference with ${assets.length} local upload assets and dimensions for ${imageCount} images.`);

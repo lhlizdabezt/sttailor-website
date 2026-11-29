@@ -31,6 +31,10 @@ test("Cloudflare audit uses only GET and keeps credentials out of its report", a
     if (url.endsWith("/settings/google-tag-gateway/config")) result = {
       enabled: true, hideOriginalIp: true, setUpTag: true, endpoint: secret, measurementId: secret
     };
+    if (url.endsWith("/settings/search_for_agents")) result = { value: "on", unrecognizedField: secret };
+    if (url.endsWith("/settings/security_header")) result = { value: { strict_transport_security: {
+      enabled: false, max_age: 0, include_subdomains: false, preload: false, unrecognizedField: secret
+    } } };
     if (url.endsWith("/pagerules")) result = [{
       targets: [{ target: "url", constraint: { operator: "matches", value: secret } }],
       actions: [{ id: "forwarding_url", value: { status_code: 301, url: secret } }],
@@ -51,11 +55,15 @@ test("Cloudflare audit uses only GET and keeps credentials out of its report", a
   };
   try {
     await import("./cloudflare-production-audit.mjs");
-    assert.equal(requests.length, 12);
+    assert.equal(requests.length, 14);
     assert.ok(requests.every(({ url, method }) => url.startsWith("https://api.cloudflare.com/client/v4/") && method === "GET"));
     assert.ok(!output.includes(secret));
     const report = JSON.parse(output);
-    assert.equal(Object.keys(report.coverage).length, 11);
+    assert.equal(Object.keys(report.coverage).length, 13);
+    assert.deepEqual(report.coverage.searchForAgents, { ok: true, status: 200, errorCodes: [] });
+    assert.deepEqual(report.coverage.securityHeaders, { ok: true, status: 200, errorCodes: [] });
+    assert.equal(report.searchForAgents, "on");
+    assert.deepEqual(report.managedHsts, { enabled: false, maxAge: 0, includeSubdomains: false, preload: false });
     assert.deepEqual(report.dns, [
       { type: "CNAME", name: "www.sttailor.com", proxied: true, ttl: 1 },
       { type: "TXT", name: "sttailor.com", proxied: false, ttl: 1 }

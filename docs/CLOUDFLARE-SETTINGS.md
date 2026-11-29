@@ -19,4 +19,6 @@ For a current read-only API check, run **Audit Cloudflare production (read-only)
 
 The Worker asks browsers to revalidate HTML, SEO discovery files, and stable CSS and JavaScript aliases using the static assets' validators. CSS, JavaScript, fonts and social previews with versioned filenames can be cached as immutable for one year. Stable media and icon URLs can be cached for seven days. HTML and static-asset errors use `no-store` so browsers retry missing paths on later requests.
 
+The apex Worker and `www` redirect set a one-year HSTS policy per hostname. The read-only audit reports Cloudflare's zone HSTS separately so an edge configuration change can be checked for a conflict with the Worker response.
+
 HTML responses enforce a script allowlist. Tripadvisor scripts run on the dedicated embed route inside the About page's sandboxed iframe. If Cloudflare changes its Google tag gateway snippets, review the returned script contents and update the matching hashes in `src/security-policy.js`. To verify changes, test GA4 page views and consultation events, Clarity, the Meta Pixel and the Tripadvisor link in a real browser. The live smoke check verifies the policy and inline hashes on every published route.

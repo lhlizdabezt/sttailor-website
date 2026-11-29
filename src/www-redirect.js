@@ -1,3 +1,5 @@
+import { strictTransportSecurity } from "./security-policy.js";
+
 const canonicalHost = "sttailor.com";
 
 export default {
@@ -8,7 +10,7 @@ export default {
     return new Response(null, { status: 301, headers: {
       Location: url.toString(),
       "Cache-Control": "public, max-age=86400",
-      "Strict-Transport-Security": "max-age=15552000",
+      "Strict-Transport-Security": strictTransportSecurity,
       "X-Content-Type-Options": "nosniff"
     } });
   }

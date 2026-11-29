@@ -42,7 +42,7 @@
   .st-site-frame .st-about-atelier-panel__step p > [lang="vi"] { font-size: .76em !important; }
   .st-site-frame :is(.st-lux-provenance__cloth, .st-lux-value) p[lang="vi"] { font-size: 15px !important; }
 
-  .st-site-frame :is(blockquote, .st-guide-cta p) > [lang="vi"] {
+  .st-site-frame :is(blockquote, .st-guide-cta:not(.st-guide-cta--visit) p) > [lang="vi"] {
     font-size: min(.94em, max(16px, .68em)) !important;
     line-height: 1.43 !important;
   }
@@ -207,8 +207,26 @@ main { display: block; width: 100%; overflow: hidden; }
 }
 .st-service-page .st-service-commission-map__gallery-link:hover { background: #fff8ee; text-decoration: underline; }
 .st-service-page .st-service-booking h2 { font-family: var(--st-wordmark) !important; font-weight: 600 !important; }
-.st-service-booking__inner > div { flex: 1 1 auto; }
-html body .st-service-booking p:not(.st-page-kicker) { max-width: none; }
+html body .st-service-booking__inner,
+html body .st-guide-cta.st-guide-cta--visit .st-guide-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 32px) !important;
+}
+html body .st-service-booking h2 { max-width: none; }
+html body .st-service-booking h2 > [lang="vi"] { display: block; margin-block-start: 8px; }
+html body .st-service-booking__inner > .st-action,
+html body .st-guide-cta.st-guide-cta--visit .st-guide-shell > a {
+  display: grid !important;
+  justify-self: start;
+  justify-items: center;
+  gap: 3px !important;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  html body .st-service-booking__inner > .st-action,
+  html body .st-guide-cta.st-guide-cta--visit .st-guide-shell > a { justify-self: stretch; }
+}
 /* The removed house-standard band must not leave the old commission-map top gutter behind. */
 html body .st-service-page .st-service-commission-map { margin-top: 0 !important; }
 
@@ -1339,6 +1357,7 @@ html body .st-guide-cta .st-guide-shell { display: flex !important; align-items:
 html body .st-guide-cta :is(p, a, a span) { color: #fff8ed !important; -webkit-text-fill-color: #fff8ed !important; }
 html body .st-guide-cta p { margin: 0 !important; font: 500 clamp(30px, 4vw, 52px)/1.08 var(--st-wordmark) !important; }
 html body .st-guide-cta p span[lang="vi"] { display: block !important; margin-top: 9px !important; color: #f3d2a4 !important; -webkit-text-fill-color: #f3d2a4 !important; font-size: max(16px, .48em) !important; line-height: 1.3 !important; }
+html body #main-content .st-guide-cta--visit .st-prose-pair { font: 400 var(--st-reading-size)/1.7 var(--st-vietnamese) !important; }
 html body .st-guide-cta a:is(:hover, :focus-visible, :active) { background: #382014 !important; }
 html body .st-guide-sources { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px 20px !important; padding: 20px 0 28px !important; border-top: 1px solid rgba(96, 51, 31, .32) !important; font: 500 14px/1.5 var(--st-vietnamese) !important; }
 html body .st-guide-sources p { flex-basis: 100% !important; margin: 0 !important; color: #60331f !important; font-weight: 700 !important; }

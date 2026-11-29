@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
-import { contentSecurityPolicy, tripadvisorEmbedPath } from "../src/security-policy.js";
+import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
 import { contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
@@ -105,7 +105,7 @@ for (const route of routes) {
   if (expectedBuildRevision) {
     expect(pageHtml.includes(`name="sttailor-build-revision" content="${expectedBuildRevision}"`), `${route} did not serve the deployed revision ${expectedBuildRevision}`);
   }
-  expect(response.headers.get("strict-transport-security")?.includes("max-age=15552000"), `${route} has no HSTS policy`);
+  expect(response.headers.get("strict-transport-security") === strictTransportSecurity, `${route} has an unexpected HSTS policy`);
   const policy = response.headers.get("content-security-policy") ?? "";
   expect(policy === contentSecurityPolicy(route), `${route} does not enforce the expected CSP`);
   for (const [, attributes, body] of pageHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
@@ -548,7 +548,7 @@ const www = await fetchUntil(
   (response) => response.status === 301 && response.headers.get("location") === expectedWwwLocation
 );
 expect(www.status === 301 && www.headers.get("location") === `${origin}/gallery/?source=www`, "www does not preserve path/query in its apex 301");
-expect(www.headers.get("strict-transport-security")?.includes("max-age=15552000"), "www redirect has no conservative HSTS policy");
+expect(www.headers.get("strict-transport-security") === strictTransportSecurity, "www redirect has an unexpected HSTS policy");
 
 const missing = await fetchWithRetry(`${origin}/this-page-does-not-exist`);
 const missingHtml = await missing.text();

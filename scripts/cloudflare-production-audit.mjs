@@ -25,6 +25,8 @@ const zone = zones.result[0];
 const paths = {
   dns: `/zones/${zone.id}/dns_records?per_page=100`,
   settings: `/zones/${zone.id}/settings`,
+  searchForAgents: `/zones/${zone.id}/settings/search_for_agents`,
+  securityHeaders: `/zones/${zone.id}/settings/security_header`,
   dnssec: `/zones/${zone.id}/dnssec`,
   certificates: `/zones/${zone.id}/ssl/certificate_packs`,
   routes: `/zones/${zone.id}/workers/routes`,
@@ -48,6 +50,7 @@ const certificates = (report.certificates.result ?? []).map(({ hosts, status, ty
 const botManagement = report.botManagement.ok ? report.botManagement.result : null;
 const googleTagGateway = report.googleTagGateway.ok ? report.googleTagGateway.result : null;
 const workerSettings = report.workerSettings.ok ? report.workerSettings.result : null;
+const managedHsts = report.securityHeaders.ok ? report.securityHeaders.result?.value?.strict_transport_security : null;
 
 console.log(JSON.stringify({
   zone: { name: zone.name, status: zone.status, plan: zone.plan?.name, nameservers: zone.name_servers },
@@ -55,6 +58,14 @@ console.log(JSON.stringify({
   coverage: Object.fromEntries(entries.map(([key, { ok, status, errorCodes }]) => [key, { ok, status, errorCodes }])),
   dns,
   settings: Object.fromEntries(["always_use_https", "tls_1_3", "http3", "0rtt", "early_hints", "brotli", "browser_cache_ttl", "min_tls_version", "rocket_loader", "cache_level", "security_level", "content_converter"].map((key) => [key, settings[key]])),
+  searchForAgents: ["on", "off"].includes(report.searchForAgents.result?.value) && report.searchForAgents.ok
+    ? report.searchForAgents.result.value : null,
+  managedHsts: managedHsts ? {
+    enabled: managedHsts.enabled,
+    maxAge: managedHsts.max_age,
+    includeSubdomains: managedHsts.include_subdomains,
+    preload: managedHsts.preload
+  } : null,
   dnssec: report.dnssec.ok ? { status: report.dnssec.result?.status, ds: report.dnssec.result?.ds } : null,
   certificates,
   workerRoutes: routeRules,

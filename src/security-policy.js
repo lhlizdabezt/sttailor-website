@@ -26,6 +26,7 @@ const tripadvisorSources = [
 ];
 
 export const tripadvisorEmbedPath = "/embed/tripadvisor/";
+export const strictTransportSecurity = "max-age=31536000";
 
 export function contentSecurityPolicy(pathname) {
   const scriptSources = pathname === tripadvisorEmbedPath
