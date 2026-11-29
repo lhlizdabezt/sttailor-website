@@ -79,6 +79,7 @@ function updateWidget() {
     }
   }
   const logo = reviewSnippets.querySelector("#CDSWIDSSP img.logo");
+  if (logo && !logo.getAttribute("alt")?.trim()) logo.alt = "Tripadvisor";
   const hasReviews = [...reviewSnippets.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim());
   const ready = Boolean(logo?.complete && logo.naturalWidth && action?.href === listing && hasReviews);
   const focused = document.activeElement;

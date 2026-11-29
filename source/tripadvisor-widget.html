@@ -14,8 +14,8 @@
       --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, serif;
       --review-copy: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
-    body { margin: 0; color: var(--review-ink); font: 400 15px/1.45 var(--review-copy); }
-    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-items: center; padding: clamp(10px, 3vw, 16px); }
+    body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
+    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
     .st-tripadvisor__widget-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); border: 0; }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
     #TA_selfserveprop383 { visibility: hidden; }
@@ -44,28 +44,28 @@
     #TA_selfserveprop383 .widSSPSummary :is(dl, dt) { float: none !important; width: auto !important; height: auto !important; }
     #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll) { grid-column: 1 / -1; }
     #TA_selfserveprop383 .widSSPH18 { font: 650 16px/1.4 var(--review-copy) !important; }
-    #TA_selfserveprop383 .widSSPReviews { padding-block-start: 12px; border-block-start: 1px solid var(--review-rule); }
+    #TA_selfserveprop383 .widSSPReviews { padding-block-start: 14px; border-block-start: 1px solid var(--review-rule); }
     #TA_selfserveprop383 .widSSPH11 {
-      margin-block: 0 10px !important;
+      margin-block: 0 12px !important;
       padding: 0 !important;
       color: var(--review-ink) !important;
       font: 600 21px/1.2 var(--review-display) !important;
     }
-    #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 4px; }
+    #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 4px; text-wrap: balance; }
     #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-copy); }
-    #TA_selfserveprop383 .widSSPBullet { display: grid; grid-auto-rows: 1fr; gap: 8px; padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPBullet { display: grid; grid-auto-rows: 1fr; gap: 9px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
       display: grid;
-      align-content: center;
+      align-content: start;
       min-width: 0;
       margin: 0 !important;
-      padding: 9px 11px !important;
+      padding: 10px 12px !important;
       border: 1px solid var(--review-rule) !important;
       border-inline-start: 2px solid #966448 !important;
-      background: #faf0e2 !important;
+      background: #fcf3e8 !important;
       list-style: none;
     }
-    #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: var(--review-ink) !important; font: 400 17px/1.45 var(--review-display) !important; }
+    #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: var(--review-ink) !important; font: 400 17px/1.5 var(--review-display) !important; }
     #TA_selfserveprop383 .widSSPAll { width: 100% !important; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPAll .widSSPReadReview { float: none !important; width: 100% !important; padding: 0 !important; }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap) {
@@ -78,7 +78,7 @@
       padding: 3px 8px;
       border: 1px solid #815c40;
       color: var(--review-ink) !important;
-      background: transparent;
+      background: #fffbf3;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
@@ -102,6 +102,10 @@
     }
     #TA_selfserveprop383 #CDSWIDSSP #allreviews:is(:hover, :focus-visible) { background: #65402d; }
     #TA_selfserveprop383 #allreviews [lang="vi"] { color: #f3d9bd; font: 500 15px/1.35 var(--review-copy); }
+    @media (prefers-reduced-motion: no-preference) {
+      #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap),
+      .st-tripadvisor__fallback { transition: background-color 180ms ease; }
+    }
     @media (min-width: 410px) {
       #TA_selfserveprop383 .widSSPBullet:has(> li:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
