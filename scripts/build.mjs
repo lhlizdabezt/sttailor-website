@@ -1132,6 +1132,10 @@ function imagePaths(html) {
   return localImageTags(html).map(([, src]) => src);
 }
 
+function editorialImagePaths(html) {
+  return imagePaths(html).filter((src) => !/(?:logo-sttailor|LinkedInLogo|chu-ky-)/i.test(src));
+}
+
 function leadImagePreload(html) {
   // Use the same source and sizes as the picture the browser will render.
   // The home page handles its portrait crop with a separate media query.
@@ -1202,7 +1206,9 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
   });
 }
 
-const buildDate = new Date().toISOString().slice(0, 10);
+const buildDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
+}).format(new Date());
 // Shared navigation gained substantial page links on this date. Advance this
 // only for a meaningful shared-content change, never for CSS, JS or copyright.
 const sharedContentModified = "2026-11-27";
@@ -1228,9 +1234,12 @@ const derivedContentInputs = {
   "Terms.html": ["src/client-care-pages.js"],
   "Privacy.html": ["src/client-care-pages.js"]
 };
-function lastModifiedFor(sourceFile) {
-  // Generated portfolio, policy and film content can change independently of its template.
-  const inputs = [`source/wordpress/${sourceFile}`, ...(derivedContentInputs[sourceFile] ?? [])];
+function lastModifiedFor(sourceFile, shareImage, body) {
+  // Generated content and published photographs can change independently of the template.
+  const derived = derivedContentInputs[sourceFile] ?? [];
+  const images = derived.includes("source/media") ? [] : [...new Set([shareImage, ...editorialImagePaths(body)])]
+    .map((image) => `source${decodeURIComponent(xmlUnescape(image))}`);
+  const inputs = [`source/wordpress/${sourceFile}`, ...derived, ...images];
   const dirty = spawnSync("git", ["status", "--porcelain", "--", ...inputs], { cwd: root, encoding: "utf8" });
   if (dirty.status !== 0 || dirty.stdout.trim()) return buildDate;
   const history = spawnSync("git", ["log", "-1", "--format=%cs", "--", ...inputs], { cwd: root, encoding: "utf8" });
@@ -1285,7 +1294,7 @@ function footer(route) {
   return transformFooter(readSource("Footer.html"), route).replace("<!-- SITE_DIRECTORY -->", directory);
 }
 
-function documentFor(route, sourceFile, title, description, shareImage, shareImageAlt, lastModified) {
+function documentFor(route, sourceFile, title, description, shareImage, shareImageAlt) {
   const showcasePage = showcasePages.find((page) => page.route === route);
   const showcaseHub = showcaseHubs.find(({ route: href }) => href === route);
   const hasEditorialGuideHero = editorialGuideHeroes.some((page) => page.route === route);
@@ -1303,7 +1312,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     responsiveSizes,
     deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || sourceFile === "Gallery.html"
   });
+  const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
+  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="${canonical}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain">`;
   const business = {
     "@type": ["LocalBusiness", "ClothingStore"],
     "@id": "https://sttailor.com/#business",
@@ -1485,7 +1496,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 88px" });
   const siteFooter = enrichImageAttributes(footer(sourceFile === "Error.html" ? null : route), { responsiveSizes: "160px" });
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225"><link rel="canonical" href="${canonical}"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
+  return { html, lastModified };
 }
 
 function collectAssetPaths() {
@@ -1621,10 +1633,10 @@ writeFileSync(path.join(dist, "scripts", "site.js"), siteScript, "utf8");
 const routeLastModified = new Map();
 for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of routes) {
   const output = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
-  const lastModified = lastModifiedFor(sourceFile);
+  const { html, lastModified } = documentFor(route, sourceFile, title, description, shareImage, shareImageAlt);
   routeLastModified.set(route, lastModified);
   mkdirSync(path.dirname(output), { recursive: true });
-  writeFileSync(output, documentFor(route, sourceFile, title, description, shareImage, shareImageAlt, lastModified), "utf8");
+  writeFileSync(output, html, "utf8");
 }
 // Keep the full editable stylesheet, but omit project-specific selectors that
 // cannot match any published page or class inserted by the site script. This
@@ -1659,11 +1671,10 @@ if (leanCss.length < productionCss.length) productionCss = leanCss;
 const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, productionCss);
 writeFileSync(path.join(dist, fallbackStylesheetHref.slice(1)), productionCss, "utf8");
 writeFileSync(path.join(dist, stylesheetHref.slice(1)), productionCss, "utf8");
-const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Tailor", "The requested S.T Tailor page was not found.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom in Ho Chi Minh City", lastModifiedFor("Error.html"))
+const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Tailor", "The requested S.T Tailor page was not found.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom in Ho Chi Minh City").html
   .replace(stylesheetHref, fallbackStylesheetHref)
   .replace(/<meta name="robots" content="[^"]+">/, '<meta name="robots" content="noindex, follow">')
   .replace(/<meta name="googlebot" content="[^"]+">/, '<meta name="googlebot" content="noindex, follow">')
-  .replace(/<link rel="canonical" href="[^"]+">/, "")
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
 // Each page needs its own editorial rules plus the common shell, rather than
 // every other page's project selectors. Keep generic/vendor rules and classes
@@ -1731,16 +1742,13 @@ function indexedAssetSignature(asset) {
 const sitemapEntries = routes.map(([route, , title, description, shareImage, shareImageAlt]) => {
   const pagePath = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const pageHtml = readFileSync(pagePath, "utf8");
-  const imageLocations = new Set([shareImage]);
   const main = pageHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  const imageLocations = new Set([shareImage, ...editorialImagePaths(main)]);
   const canonicalMarkdownPath = path.join(dist, markdownAssetPath(route).slice(1));
   const [, descriptionVi] = bilingualPageDescriptions(route, description);
   const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description, descriptionVi });
   mkdirSync(path.dirname(canonicalMarkdownPath), { recursive: true });
   writeFileSync(canonicalMarkdownPath, markdown, "utf8");
-  for (const src of imagePaths(main)) {
-    if (!/(?:logo-sttailor|LinkedInLogo|chu-ky-)/i.test(src)) imageLocations.add(src);
-  }
   const indexedAssets = [...imageLocations];
   if (route === fittingFilmRoute) indexedAssets.push(galleryFilm.src, galleryFilm.poster);
   const schema = JSON.parse(pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);

@@ -148,9 +148,13 @@ for (const route of expectedRoutes) {
   if (!html.includes('<meta name="robots" content="index, follow')) failures.push(`Indexable robots metadata is missing: ${route}`);
   const canonical = `https://sttailor.com${route}`;
   const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(([, href]) => href);
+  const markdownAlternates = [...html.matchAll(/<link rel="alternate" href="([^"]+)" type="text\/markdown">/g)].map(([, href]) => href);
   const openGraphUrls = [...html.matchAll(/<meta property="og:url" content="([^"]+)">/g)].map(([, href]) => href);
   if (canonicals.length !== 1 || canonicals[0] !== canonical || openGraphUrls.length !== 1 || openGraphUrls[0] !== canonical) {
     failures.push(`Canonical and Open Graph URLs must each identify this page exactly once: ${route}`);
+  }
+  if (markdownAlternates.length !== 1 || markdownAlternates[0] !== canonical) {
+    failures.push(`HTML must advertise its negotiated Markdown representation once: ${route}`);
   }
   if (!html.includes('application/ld+json') || !html.includes('LocalBusiness')) failures.push(`LocalBusiness structured data is missing: ${route}`);
   if (!html.includes('SiteNavigationElement') || !html.includes('OfferCatalog')) failures.push(`Expanded navigation or service structured data is missing: ${route}`);
@@ -368,8 +372,8 @@ for (const route of expectedRoutes) {
 
 const missingPage = readFileSync(path.join(dist, "404.html"), "utf8");
 if (!missingPage.includes(`<link rel="stylesheet" href="${fingerprints.get("/styles/site.css")}">`)) failures.push("The error page must load its fingerprinted fallback stylesheet.");
-if (!missingPage.includes('<meta name="robots" content="noindex, follow">') || !missingPage.includes('<meta name="googlebot" content="noindex, follow">') || /<link rel="canonical"/.test(missingPage) || missingPage.includes('application/ld+json')) {
-  failures.push("The 404 document must be noindex without a homepage canonical or page schema.");
+if (!missingPage.includes('<meta name="robots" content="noindex, follow">') || !missingPage.includes('<meta name="googlebot" content="noindex, follow">') || /<link rel="(?:canonical|alternate)"/.test(missingPage) || missingPage.includes('application/ld+json')) {
+  failures.push("The 404 document must be noindex without canonical-page discovery metadata or schema.");
 }
 
 for (const [route, markers] of Object.entries({

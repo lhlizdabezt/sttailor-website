@@ -94,6 +94,7 @@ for (const route of routes) {
   expect(stylesheet && links.includes(`<${stylesheet}>; rel=preload; as=style`), `${route} does not advertise its current stylesheet to Cloudflare Early Hints`);
   expect(links.includes(`<${origin}${route}>; rel="alternate"; type="text/markdown"`) && links.includes(discoveryGuideLink), `${route} has no HTTP links to its Markdown representation and bilingual discovery guide`);
   expect(pageHtml.includes('<link rel="describedby" href="/llms.txt" type="text/plain">'), `${route} does not advertise its bilingual discovery guide`);
+  expect(pageHtml.split(`<link rel="alternate" href="${origin}${route}" type="text/markdown">`).length === 2, `${route} does not advertise its negotiated Markdown in HTML`);
   expect(response.headers.get("content-type")?.toLowerCase() === "text/html; charset=utf-8", `${route} does not declare UTF-8 HTML`);
   expect(response.headers.get("content-language") === "en, vi", `${route} does not declare both audience languages`);
   expect(response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)), `${route} does not separate HTML and Markdown caches`);
