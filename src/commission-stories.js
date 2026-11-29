@@ -133,7 +133,7 @@ export const commissionStories = [
       ["Where the open collar sits", "Vị trí lá cổ khi mở khuy", "The collar points turn outwards and leave a wide opening at the neck. The angled photograph shows the curve of the collar and where the sleeve meets the shoulder. Bring the jacket you intend to wear so the tailor can see how the collar and lapels meet while you move.", "Hai lá cổ mở về hai bên, tạo khoảng rộng ở cổ. Ảnh nghiêng cho thấy độ cong của cổ áo và vị trí tay ráp vào vai. Hãy mang theo áo khoác định phối để thợ may kiểm tra cổ sơ mi và ve áo khi bạn cử động."],
       ["Button front and curved hem", "Nẹp khuy và lai cong", "The closer front view shows a plain button line. The full view shows the curved hem and where it rises on each side. If you plan to tuck in the shirt, sit down and raise your arms at the fitting. For an untucked version, compare the side length over your trousers.", "Ảnh cận chính diện cho thấy nẹp khuy trơn. Ảnh toàn thân áo cho thấy đường lai cong và phần xẻ cao hơn ở hai bên. Nếu định sơ vin, hãy thử ngồi và nâng tay trong buổi thử đồ. Nếu muốn mặc thả, hãy xem chiều dài bên hông khi phối cùng quần của bạn."]
     ],
-    related: [shirtService, "/san-pham/so-mi-trang-vien-ca-ro/", shirtDetails, rustShirt, ivoryShirt]
+    related: ["/san-pham/so-mi-trang-co-mo-rong/nep-khuy-ao-so-mi/", shirtService, "/san-pham/so-mi-trang-vien-ca-ro/", shirtDetails, rustShirt, ivoryShirt]
   },
   {
     route: ivoryShirt, section: "shirts-and-trousers",

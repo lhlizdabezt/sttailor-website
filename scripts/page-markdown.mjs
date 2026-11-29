@@ -1,6 +1,6 @@
 import TurndownService from "turndown";
 
-export function pageMarkdown(main, { canonical, title, description }) {
+export function pageMarkdown(main, { canonical, title, description, descriptionVi }) {
   const converter = new TurndownService({ headingStyle: "atx", bulletListMarker: "-" });
   converter.remove(["script", "style", "iframe", "source"]);
   converter.addRule("singleLineHeadings", {
@@ -37,6 +37,6 @@ export function pageMarkdown(main, { canonical, title, description }) {
   const body = converter.turndown(main)
     .replaceAll(/ +\n/g, "\n")
     .replaceAll(/\n{3,}/g, "\n\n");
-  const frontMatter = { title, description, canonical, languages: ["en", "vi"] };
+  const frontMatter = { title, description, canonical, languages: ["en", "vi"], description_vi: descriptionVi };
   return `---\n${Object.entries(frontMatter).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join("\n")}\n---\n\n${body}\n`.normalize("NFC");
 }

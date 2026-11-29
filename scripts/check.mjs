@@ -12,7 +12,7 @@ import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { markdownAssetPath } from "../src/agent-discovery.js";
+import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -421,7 +421,9 @@ else {
 }
 
 const home = readFileSync(path.join(dist, "index.html"), "utf8");
-if (/^Disallow:\s*\S+/mi.test(readFileSync(path.join(dist, "robots.txt"), "utf8"))) failures.push("robots.txt blocks a published public resource.");
+const robotsText = readFileSync(path.join(dist, "robots.txt"), "utf8");
+if (/^Disallow:\s*\S+/mi.test(robotsText)) failures.push("robots.txt blocks a published public resource.");
+if (!robotsText.includes(`User-agent: *\nAllow: /\nContent-Signal: ${contentSignal}\n`)) failures.push("robots.txt lacks the public search and AI input signals.");
 // Early interactions must survive deferred loading, and the interaction/idle
 // race must not insert a second container (which would duplicate vendor tags).
 const gtmInline = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
@@ -780,7 +782,8 @@ for (const route of expectedRoutes) {
   const markdownFile = path.join(dist, markdownAssetPath(route).slice(1));
   const markdown = existsSync(markdownFile) ? utf8.decode(readFileSync(markdownFile)) : "";
   if (!markdown.includes(`\ncanonical: "https://sttailor.com${route}"\nlanguages: ["en","vi"]\n`) || !/^# \S/m.test(markdown) ||
-      markdown !== markdown.normalize("NFC") || /\uFFFD|<script\b|<iframe\b|\]\(\/?__markdown\b/i.test(markdown)) {
+      !/^description_vi: "\S[^\n]*"$/m.test(markdown) || markdown !== markdown.normalize("NFC") ||
+      /\uFFFD|<script\b|<iframe\b|\]\(\/?__markdown\b/i.test(markdown)) {
     failures.push(`Missing or invalid bilingual Markdown representation: ${route}`);
   }
 }

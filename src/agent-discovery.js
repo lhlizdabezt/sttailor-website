@@ -1,4 +1,5 @@
 export const contentSignal = "search=yes, ai-input=yes";
+export const discoveryGuideLink = '</llms.txt>; rel="describedby"; type="text/plain"';
 
 export function markdownAssetPath(pathname) {
   return `/__markdown${pathname}index.md`;

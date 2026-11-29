@@ -7,7 +7,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
+import { contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -165,6 +165,7 @@ test("bilingual HTML and llms.txt declare UTF-8 on GET, HEAD and cache revalidat
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("Content-Type"), `${contentType}; charset=utf-8`, `${method} ${route}`);
       assert.equal(response.headers.get("Content-Language"), "en, vi");
+      assert.equal(response.headers.get("Content-Signal"), contentSignal);
       assert.equal(response.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
       assert.equal(await response.text(), method === "GET" ? body : "");
     }
@@ -172,6 +173,7 @@ test("bilingual HTML and llms.txt declare UTF-8 on GET, HEAD and cache revalidat
     assert.equal(cached.status, 304);
     assert.equal(cached.headers.get("Content-Type"), `${contentType}; charset=utf-8`, route);
     assert.equal(cached.headers.get("Content-Language"), "en, vi");
+    assert.equal(cached.headers.get("Content-Signal"), contentSignal);
     assert.equal(cached.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
     assert.equal(cached.body, null);
   }
@@ -180,6 +182,7 @@ test("bilingual HTML and llms.txt declare UTF-8 on GET, HEAD and cache revalidat
 test("canonical pages negotiate separate, cache-safe HTML and Markdown representations", async () => {
   const route = "/du-an/nina-campos/";
   const url = `https://sttailor.com${route}`;
+  const markdownLink = `<${url}>; rel=canonical, ${discoveryGuideLink}`;
   const heading = "Niña Campos · Trang phục sân khấu";
   const textEnv = { ASSETS: { fetch: async (request) => {
     const { pathname } = new URL(request.url);
@@ -203,9 +206,14 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
     assert.equal(varied.headers.get("Content-Type"), `${type}; charset=utf-8`, accept);
     assert.equal(varied.headers.get("Vary"), "Accept-Encoding, Accept", accept);
     assert.equal(varied.headers.get("Content-Signal"), contentSignal, accept);
+    assert.equal(varied.headers.get("X-Robots-Tag"), "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", accept);
+    const links = varied.headers.get("Link");
     if (type === "text/markdown") {
-      assert.equal(varied.headers.get("Link"), `<${url}>; rel=canonical`, accept);
-      assert.equal(varied.headers.get("X-Robots-Tag"), "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", accept);
+      assert.equal(links, markdownLink, accept);
+    } else {
+      assert.ok(links.includes(`<${url}>; rel="alternate"; type="text/markdown"`), accept);
+      assert.ok(links.includes(discoveryGuideLink), accept);
+      assert.match(links, /; rel=preload; as=style/, accept);
     }
     assert.equal(await varied.text(), type === "text/markdown" ? `# ${heading}` : `<h1>${heading}</h1>`, accept);
   }
@@ -213,10 +221,10 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
   assert.equal(htmlConditional.status, 200);
   const markdownConditional = await worker.fetch(new Request(url, { headers: { Accept: "text/markdown", "If-None-Match": '"markdown"' } }), textEnv);
   assert.equal(markdownConditional.status, 304);
-  assert.equal(markdownConditional.headers.get("Link"), `<${url}>; rel=canonical`);
+  assert.equal(markdownConditional.headers.get("Link"), markdownLink);
   const head = await worker.fetch(new Request(url, { method: "HEAD", headers: { Accept: "text/markdown" } }), textEnv);
   assert.equal(head.headers.get("Content-Type"), "text/markdown; charset=utf-8");
-  assert.equal(head.headers.get("Link"), `<${url}>; rel=canonical`);
+  assert.equal(head.headers.get("Link"), markdownLink);
   assert.equal(head.body, null);
   const directAsset = await worker.fetch(new Request(new URL(markdownAssetPath(route), url)), textEnv);
   assert.equal(directAsset.status, 404);
@@ -386,7 +394,7 @@ test("the Worker serves every public route with its current stylesheet hint", as
   for (const route of routes) {
     const response = await worker.fetch(new Request(new URL(route, "https://sttailor.com")), env);
     assert.equal(response.status, 200, route);
-    assert.equal(response.headers.get("Link"), `<${routeStyles[route].href}>; rel=preload; as=style`, route);
+    assert.ok(response.headers.get("Link")?.includes(`<${routeStyles[route].href}>; rel=preload; as=style`), route);
     assert.match(response.headers.get("X-Robots-Tag"), /^index, follow\b/, route);
     const policy = response.headers.get("Content-Security-Policy");
     assert.match(policy, /(?:^|; )script-src 'self' 'sha256-/);

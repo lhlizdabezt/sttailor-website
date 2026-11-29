@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { contentSignal, markdownAssetPath, prefersMarkdown } from "./agent-discovery.js";
+import { contentSignal, discoveryGuideLink, markdownAssetPath, prefersMarkdown } from "./agent-discovery.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
@@ -75,6 +75,7 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   if (pathname === "/llms.txt" && cacheable) {
     headers.set("Content-Type", "text/plain; charset=utf-8");
     headers.set("Content-Language", "en, vi");
+    headers.set("Content-Signal", contentSignal);
   }
   const contentType = headers.get("Content-Type") || "";
   const isCanonical = routes.has(pathname) && cacheable;
@@ -82,22 +83,26 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   const revalidate = "public, max-age=0, must-revalidate";
   if (isCanonical) {
     const format = markdown ? "text/markdown" : "text/html";
+    const canonical = `https://${canonicalHost}${pathname}`;
     headers.set("Content-Type", `${format}; charset=utf-8`);
     headers.set("Content-Language", "en, vi");
     headers.set("Content-Signal", contentSignal);
+    headers.set("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+    if (markdown) {
+      headers.set("Link", `<${canonical}>; rel=canonical`);
+    } else {
+      // Cloudflare uses the per-route preload for Early Hints.
+      const stylesheet = buildManifest.routeStyles[pathname];
+      if (stylesheet) headers.set("Link", `<${stylesheet.href}>; rel=preload; as=style`);
+      headers.append("Link", `<${canonical}>; rel="alternate"; type="text/markdown"`);
+    }
+    headers.append("Link", discoveryGuideLink);
     const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
     if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
   }
-  if (markdown && isCanonical) {
-    headers.set("Link", `<https://${canonicalHost}${pathname}>; rel=canonical`);
-    headers.set("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
-  }
   if (isHtml) {
-    // Keep per-page Early Hints outside the limited static asset rule table.
-    const stylesheet = isCanonical && buildManifest.routeStyles[pathname];
-    if (stylesheet) headers.set("Link", `<${stylesheet.href}>; rel=preload; as=style`);
     headers.set("Content-Security-Policy", contentSecurityPolicy(pathname));
-    headers.set("X-Robots-Tag", isCanonical ? "index, follow, max-image-preview:large" : "noindex, follow");
+    if (!isCanonical) headers.set("X-Robots-Tag", "noindex, follow");
   }
   if (cacheable && (buildManifests.has(pathname) || publicPhotoArchives.has(pathname))) {
     headers.set("X-Robots-Tag", "noindex");

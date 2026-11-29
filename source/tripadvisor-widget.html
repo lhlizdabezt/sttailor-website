@@ -6,14 +6,22 @@
   <meta name="robots" content="noindex, follow">
   <title>S.T Tailor on Tripadvisor</title>
   <style>
-    body { margin: 0; color: #352116; font: 400 15px/1.45 system-ui, sans-serif; }
+    :root {
+      color-scheme: light;
+      --review-ink: #352116;
+      --review-ink-soft: #624330;
+      --review-rule: #c7a889;
+      --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      --review-copy: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    body { margin: 0; color: var(--review-ink); font: 400 15px/1.45 var(--review-copy); }
     .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-items: center; padding: clamp(10px, 3vw, 16px); }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
     #TA_selfserveprop383 { visibility: hidden; }
     [data-ready] #TA_selfserveprop383 { visibility: visible; }
     [data-ready] .st-tripadvisor__fallback { display: none; }
-    .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 270px; min-height: 84px; padding: 10px; border: 1px solid #815c40; color: #352116; background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 system-ui, sans-serif; }
-    .st-tripadvisor__fallback span[lang="vi"] { color: #624330; font-size: 15px; }
+    .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 270px; min-height: 84px; padding: 10px; border: 1px solid #815c40; color: var(--review-ink); background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 var(--review-copy); }
+    .st-tripadvisor__fallback span[lang="vi"] { color: var(--review-ink-soft); font-size: 15px; font-weight: 500; }
     .st-tripadvisor__fallback img { justify-self: center; }
     .st-tripadvisor__fallback:hover { background: #eed9bd; }
     .st-tripadvisor__widget a:focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
@@ -34,16 +42,17 @@
     #TA_selfserveprop383 .widSSPComponent { min-width: 0; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPSummary :is(dl, dt) { float: none !important; width: auto !important; height: auto !important; }
     #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll) { grid-column: 1 / -1; }
-    #TA_selfserveprop383 .widSSPH18 { font: 650 16px/1.4 system-ui, sans-serif !important; }
+    #TA_selfserveprop383 .widSSPH18 { font: 650 16px/1.4 var(--review-copy) !important; }
+    #TA_selfserveprop383 .widSSPReviews { padding-block-start: 12px; border-block-start: 1px solid var(--review-rule); }
     #TA_selfserveprop383 .widSSPH11 {
       display: grid;
-      gap: 2px;
-      margin-block: 0 8px !important;
+      gap: 4px;
+      margin-block: 0 10px !important;
       padding: 0 !important;
-      color: #352116 !important;
-      font: 650 16px/1.35 system-ui, sans-serif !important;
+      color: var(--review-ink) !important;
+      font: 600 21px/1.2 var(--review-display) !important;
     }
-    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: #624330; font: inherit; font-size: 15px; }
+    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-copy); }
     #TA_selfserveprop383 .widSSPBullet { display: grid; grid-auto-rows: 1fr; gap: 8px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
       display: grid;
@@ -51,12 +60,12 @@
       min-width: 0;
       margin: 0 !important;
       padding: 9px 11px !important;
-      border: 1px solid #c7a889 !important;
+      border: 1px solid var(--review-rule) !important;
       border-inline-start: 2px solid #966448 !important;
-      background: #f7ebdb !important;
+      background: #faf0e2 !important;
       list-style: none;
     }
-    #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: #352116 !important; font: 400 16px/1.45 system-ui, sans-serif !important; }
+    #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: var(--review-ink) !important; font: 400 17px/1.45 var(--review-display) !important; }
     #TA_selfserveprop383 .widSSPAll { width: 100% !important; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPAll .widSSPReadReview { float: none !important; width: 100% !important; padding: 0 !important; }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap) {
@@ -68,7 +77,7 @@
       align-items: center;
       padding: 3px 8px;
       border: 1px solid #815c40;
-      color: #352116 !important;
+      color: var(--review-ink) !important;
       background: transparent;
       text-decoration: none;
       overflow-wrap: anywhere;
@@ -79,12 +88,15 @@
       width: 100% !important;
       justify-items: center;
       gap: 4px;
-      padding: 8px 12px;
-      background: #f7ebdb;
+      padding: 9px 12px;
+      border-color: #65422e;
+      background: #4c3021;
+      color: #fff7eb !important;
       text-align: center;
-      font: 600 16px/1.35 system-ui, sans-serif !important;
+      font: 600 16px/1.35 var(--review-copy) !important;
     }
-    #TA_selfserveprop383 #allreviews [lang="vi"] { color: #624330; font: inherit; font-size: 15px; }
+    #TA_selfserveprop383 #CDSWIDSSP #allreviews:is(:hover, :focus-visible) { background: #65402d; }
+    #TA_selfserveprop383 #allreviews [lang="vi"] { color: #f3d9bd; font: 500 15px/1.35 var(--review-copy); }
     @media (min-width: 410px) {
       #TA_selfserveprop383 .widSSPBullet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }

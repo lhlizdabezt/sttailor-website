@@ -8,7 +8,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
-import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
+import { contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -90,7 +90,9 @@ for (const route of routes) {
   const pageHtml = verifyingRevision ? html : await readUtf8(response, route);
   pages.set(route, pageHtml);
   const stylesheet = pageHtml.match(/<link rel="stylesheet" href="([^"]+)"/i)?.[1];
-  expect(stylesheet && response.headers.get("link")?.includes(`<${stylesheet}>; rel=preload; as=style`), `${route} does not advertise its current stylesheet to Cloudflare Early Hints`);
+  const links = response.headers.get("link") ?? "";
+  expect(stylesheet && links.includes(`<${stylesheet}>; rel=preload; as=style`), `${route} does not advertise its current stylesheet to Cloudflare Early Hints`);
+  expect(links.includes(`<${origin}${route}>; rel="alternate"; type="text/markdown"`) && links.includes(discoveryGuideLink), `${route} has no HTTP links to its Markdown representation and bilingual discovery guide`);
   expect(pageHtml.includes('<link rel="describedby" href="/llms.txt" type="text/plain">'), `${route} does not advertise its bilingual discovery guide`);
   expect(response.headers.get("content-type")?.toLowerCase() === "text/html; charset=utf-8", `${route} does not declare UTF-8 HTML`);
   expect(response.headers.get("content-language") === "en, vi", `${route} does not declare both audience languages`);
@@ -334,6 +336,7 @@ expect(robots.status === 200 && robots.headers.get("content-type")?.startsWith("
 expect(robots.headers.get("cache-control") === revalidate, "robots.txt does not revalidate before reuse");
 expect(/^User-agent:\s*\*\s*$/mi.test(robotsText) && /^Allow:\s*\/\s*$/mi.test(robotsText) && !/^Disallow:\s*\/\s*$/mi.test(robotsText), "robots.txt must allow public pages to be crawled");
 expect(!/^Disallow:\s*\S+/mi.test(robotsText), "robots.txt must not block a published public resource");
+expect(robotsText.includes(`User-agent: *\nAllow: /\nContent-Signal: ${contentSignal}\n`), "robots.txt lacks the public search and AI input signals");
 
 // Inspect every shipped image derivative, icon, font, stylesheet and script, rather
 // than inferring accessibility from a few sampled gallery images.
@@ -419,6 +422,7 @@ const { response: llms, text: llmsText } = await fetchTextUntil(`${origin}/llms.
 expect(llms.status === 200 && /^# S\.T Tailor$/m.test(llmsText), "llms.txt is missing its Markdown heading");
 expect(llms.headers.get("cache-control") === revalidate, "llms.txt does not revalidate before reuse");
 expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not declare both audience languages");
+expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
 expect(llms.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && llmsText === llmsText.normalize("NFC") && llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định") && !/\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText), "llms.txt does not serve clean, explicitly declared UTF-8 Vietnamese text");
 expect(llmsText === expectedLlms, "Production llms.txt differs from the verified release file");
 
@@ -472,6 +476,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
       response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)) &&
       response.headers.get("link")?.includes(`<${canonical}>; rel=canonical`) &&
+      response.headers.get("link")?.includes(discoveryGuideLink) &&
       response.headers.get("x-robots-tag") === "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" &&
       response.headers.get("cache-control") === revalidate && markdown === expected, `${route} does not publish the expected bilingual Markdown`);
   }
@@ -480,6 +485,7 @@ console.log(`Checked ${routes.length} bilingual Markdown representations against
 const agentMeta = pages.get("/").match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
 const agentUrl = URL.parse(agentMeta?.match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "", origin);
 const hasHostedAgentSearch = agentUrl?.origin === origin && ["/.well-known/search", "/.well-known/search/"].includes(agentUrl.pathname);
+// Reading the homepage does not spend the hosted index's query quota.
 console.log(`Cloudflare Search for Agents ${hasHostedAgentSearch ? "is advertised by the homepage" : "advertisement was not detected in the homepage HTML"}.`);
 await Promise.all(Array.from(crawlerAgents, async ([agent, userAgent]) => {
   const options = { redirect: "manual", headers: { "User-Agent": userAgent, "Cache-Control": "no-cache" } };
@@ -511,6 +517,16 @@ const legacyBlazer = await fetchWithRetry(`${origin}/product-category/blazer/`, 
 expect(legacyBlazer.status === 301 && legacyBlazer.headers.get("location") === `${origin}/san-pham/`, "Legacy blazer category does not reach the garment showcase");
 const restoredBlazer = await fetchWithRetry(`${origin}/san-pham/blazer-mau-be/`, { redirect: "manual" });
 expect(restoredBlazer.status === 200, "The original beige blazer URL does not serve its dedicated showcase");
+for (const [retired, destination] of [
+  ["/contact/", "/lien-he/"],
+  ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
+  ["/product-category/trouser/trouser-women/", "/gallery/#album-womenswear"],
+  ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
+  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/dich-vu/suit-may-do/"]
+]) {
+  const response = await fetchWithRetry(`${origin}${retired}`, { redirect: "manual" });
+  expect(response.status === 301 && response.headers.get("location") === `${origin}${destination}`, `Search Console's retired URL ${retired} must redirect to ${destination}`);
+}
 const oldEnglishHome = await fetchWithRetry(`${origin}/en/`, { redirect: "manual" });
 const oldEnglishAbout = await fetchWithRetry(`${origin}/en/gioi-thieu/`, { redirect: "manual" });
 expect(oldEnglishAbout.status === 301 && oldEnglishAbout.headers.get("location") === `${origin}/gioi-thieu/`, "Bing AI's old English About URL does not redirect to the current About page");
@@ -561,9 +577,10 @@ for (const internalPath of ["/404.html", "/404", "/not-found.html", "/not-found"
   expect(response.status === 404 && !response.headers.has("location") && response.headers.get("x-robots-tag") === "noindex, follow" && html.includes("Back to Home"), `Internal build path ${internalPath} is not a true, non-indexable 404`);
 }
 
-const retiredWordPress = await fetchWithRetry(`${origin}/wp-login.php`, { redirect: "manual" });
-expect(retiredWordPress.status === 404, `Retired WordPress login returned ${retiredWordPress.status} instead of 404`);
-expect(retiredWordPress.headers.get("x-robots-tag")?.includes("noindex"), "Retired WordPress login is not marked noindex");
+for (const retired of ["/wp-login.php", "/wp-cron.php", "/xmlrpc.php", "/product/diamond-necklace/"]) {
+  const response = await fetchWithRetry(`${origin}${retired}`, { redirect: "manual" });
+  expect(response.status === 404 && !response.headers.has("location") && response.headers.get("x-robots-tag") === "noindex, follow", `Search Console's retired URL ${retired} must be a real, non-indexable 404`);
+}
 
 for (const query of ["attachment_id=3263", "wc-ajax=%25%25endpoint%25%25"]) {
   const retired = await fetchWithRetry(`${origin}/?${query}`, { redirect: "manual" });

@@ -14,7 +14,7 @@ import { photoCollections, photoSource } from "../src/photo-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { markdownAssetPath } from "../src/agent-discovery.js";
+import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 
@@ -195,6 +195,36 @@ const pageLabels = new Map([
   ["/dieu-khoan-dieu-kien/", ["Terms and conditions", "Điều khoản và điều kiện"]],
   ["/chinh-sach-bao-mat/", ["Privacy policy", "Chính sách bảo mật"]]
 ]);
+
+const vietnameseDescriptions = new Map([
+  ["/", "S.T Tailor may đo suit, sơ mi, lễ phục và chỉnh sửa trang phục tại Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, TP. Hồ Chí Minh. Có thể đặt lịch tư vấn riêng."],
+  ["/gioi-thieu/", "Tìm hiểu về nhà may S.T Tailor, dịch vụ may đo và sửa đồ, vải Anh và Ý, lụa tơ tằm Việt Nam và các buổi thử riêng."],
+  ["/dich-vu/", "Xem các dịch vụ may suit, sơ mi, lễ phục, trang phục nữ, thử đồ và chỉnh sửa trang phục ở trung tâm TP. Hồ Chí Minh."],
+  ["/gallery/", "Xem ảnh chất liệu, buổi thử đồ, suit, lễ phục, trang phục nữ, chi tiết đường may và không gian S.T Tailor."],
+  [fittingFilmRoute, "Xem khách thử độ rủ và chuyển động của chân váy đen dài trong một buổi thử đồ tại S.T Tailor."],
+  ["/bang-gia/", "Xem giá khởi điểm khi may đo suit, sơ mi, lễ phục hoặc chỉnh sửa trang phục trước buổi tư vấn tại S.T Tailor."],
+  ["/phuong-thuc-thanh-toan/", "Thanh toán bằng tiền mặt VND, chuyển khoản, mã QR, thẻ quốc tế hoặc Apple Pay, Google Pay và Samsung Pay qua NFC."],
+  ["/lien-he/", "Liên hệ qua điện thoại, email, Messenger, Zalo, Instagram hoặc WhatsApp để hẹn tư vấn may đo riêng."],
+  ["/cam-nang-may-do/", "Đọc hướng dẫn song ngữ về chọn vải, thử đồ, chỉnh sửa và chăm sóc trang phục may đo."],
+  ["/chon-vai-may-do/", "Chọn vải may suit và lễ phục theo dịp sử dụng, khí hậu, độ rủ và cách chăm sóc."],
+  ["/quy-trinh-thu-do/", "Xem từng bước từ tư vấn, lấy số đo, thử và chỉnh phom đến nhận trang phục tại S.T Tailor."],
+  ["/chinh-sua-trang-phuc/", "Tìm hiểu nhà may kiểm tra những gì trước khi sửa lai quần, cạp quần, tay áo khoác hoặc xử lý các hư hỏng trên trang phục."],
+  ["/bao-quan-giat-la/", "Xem cách hong, chải, giặt, là, cất giữ và mang trang phục may đo khi đi xa. Tìm hiểu khi nào cần giặt chuyên nghiệp hoặc mang đến S.T Tailor sửa nhỏ."],
+  [clientCareHubRoute, "Tìm thông tin về thanh toán, nhận và bảo quản đồ may đo, cùng cách trao đổi với nhà may khi cần hỗ trợ."],
+  ["/doi-tra-hoan-tien/", "Đọc chính sách đổi trả và hoàn tiền đối với đồ may đo, dịch vụ sửa đồ, vấn đề phát sinh và yêu cầu hủy đơn."],
+  ["/chinh-sach-van-chuyen/", "Xem các lựa chọn nhận đồ tại nhà may, giao nội thành TP. Hồ Chí Minh, gửi trong nước và gửi quốc tế."],
+  ["/dieu-khoan-dieu-kien/", "Xem điều khoản về báo giá, thử đồ, thanh toán, giao nhận, thay đổi đơn và quyền của người tiêu dùng tại Việt Nam."],
+  ["/chinh-sach-bao-mat/", "Tìm hiểu cách S.T Tailor xử lý yêu cầu tư vấn, số đo, thông tin đơn hàng và dữ liệu phân tích website, cùng cách liên hệ về quyền riêng tư."],
+  ["/san-pham/", "Xem từng nhóm trang phục S.T Tailor đã hoàn thiện, từ suit và áo khoác dự tiệc đến trang phục nữ, sơ mi và quần tây."],
+  ["/du-an/", "Xem các buổi thử đồ, trang phục đặt may đã hoàn thiện và dự án hợp tác với ca sĩ Niña Campos tại TP. Hồ Chí Minh."],
+  ...tailoringPages.map(({ route, descriptionVi }) => [route, descriptionVi])
+]);
+const showcaseSummaries = new Map(showcaseEntries.map(({ route, summary }) => [route, summary]));
+function bilingualPageDescriptions(route, description) {
+  const [english, vietnamese] = showcaseSummaries.get(route) ?? [description, vietnameseDescriptions.get(route)];
+  if (!english?.trim() || !vietnamese?.trim()) throw new Error(`Missing a bilingual summary for ${route}`);
+  return [english, vietnamese];
+}
 
 function breadcrumbTrail(route) {
   if (route === "/") return [];
@@ -1666,7 +1696,7 @@ writeFileSync(path.join(dist, tripadvisorScriptHref.slice(1)), tripadvisorScript
 writeFileSync(path.join(dist, "scripts", "tripadvisor.js"), tripadvisorScript, "utf8");
 writeFileSync(path.join(tripadvisorEmbedDirectory, "index.html"), readFileSync(path.join(root, "source", "tripadvisor-widget.html"), "utf8")
   .replace("/scripts/tripadvisor.js", tripadvisorScriptHref), "utf8");
-writeFileSync(path.join(dist, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://sttailor.com/sitemap.xml\n", "utf8");
+writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: ${contentSignal}\n\nSitemap: https://sttailor.com/sitemap.xml\n`, "utf8");
 writeFileSync(path.join(dist, indexNowKeyFile), `${indexNowKey}\n`, "utf8");
 function xmlEscape(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
@@ -1691,7 +1721,8 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const imageLocations = new Set([shareImage]);
   const main = pageHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   const canonicalMarkdownPath = path.join(dist, markdownAssetPath(route).slice(1));
-  const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description });
+  const [, descriptionVi] = bilingualPageDescriptions(route, description);
+  const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description, descriptionVi });
   mkdirSync(path.dirname(canonicalMarkdownPath), { recursive: true });
   writeFileSync(canonicalMarkdownPath, markdown, "utf8");
   for (const src of imagePaths(main)) {
@@ -1715,33 +1746,8 @@ writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF
 writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T Tailor", short_name: "S.T Tailor", description: "Bespoke tailoring and clothing alterations in Ho Chi Minh City.", start_url: "/", scope: "/", display: "standalone", background_color: "#f3e1c5", theme_color: "#ead1ad", icons: [{ src: "/icons/sttailor-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/icons/sttailor-app-large-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] }, null, 2), "utf8");
 mkdirSync(path.join(dist, ".well-known"), { recursive: true });
 copyFileSync(path.join(root, "source", "security.txt"), path.join(dist, ".well-known", "security.txt"));
-const vietnameseDescriptions = new Map([
-  ["/", "S.T Tailor may đo suit, sơ mi, lễ phục và chỉnh sửa trang phục tại Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, TP. Hồ Chí Minh. Có thể đặt lịch tư vấn riêng."],
-  ["/gioi-thieu/", "Tìm hiểu về nhà may S.T Tailor, dịch vụ may đo và sửa đồ, vải Anh và Ý, lụa tơ tằm Việt Nam và các buổi thử riêng."],
-  ["/dich-vu/", "Xem các dịch vụ may suit, sơ mi, lễ phục, trang phục nữ, thử đồ và chỉnh sửa trang phục ở trung tâm TP. Hồ Chí Minh."],
-  ["/gallery/", "Xem ảnh chất liệu, buổi thử đồ, suit, lễ phục, trang phục nữ, chi tiết đường may và không gian S.T Tailor."],
-  [fittingFilmRoute, "Xem khách thử độ rủ và chuyển động của chân váy đen dài trong một buổi thử đồ tại S.T Tailor."],
-  ["/bang-gia/", "Xem giá khởi điểm khi may đo suit, sơ mi, lễ phục hoặc chỉnh sửa trang phục trước buổi tư vấn tại S.T Tailor."],
-  ["/phuong-thuc-thanh-toan/", "Thanh toán bằng tiền mặt VND, chuyển khoản, mã QR, thẻ quốc tế hoặc Apple Pay, Google Pay và Samsung Pay qua NFC."],
-  ["/lien-he/", "Liên hệ qua điện thoại, email, Messenger, Zalo, Instagram hoặc WhatsApp để hẹn tư vấn may đo riêng."],
-  ["/cam-nang-may-do/", "Đọc hướng dẫn song ngữ về chọn vải, thử đồ, chỉnh sửa và chăm sóc trang phục may đo."],
-  ["/chon-vai-may-do/", "Chọn vải may suit và lễ phục theo dịp sử dụng, khí hậu, độ rủ và cách chăm sóc."],
-  ["/quy-trinh-thu-do/", "Xem từng bước từ tư vấn, lấy số đo, thử và chỉnh phom đến nhận trang phục tại S.T Tailor."],
-  ["/chinh-sua-trang-phuc/", "Tìm hiểu nhà may kiểm tra những gì trước khi sửa lai quần, cạp quần, tay áo khoác hoặc xử lý các hư hỏng trên trang phục."],
-  ["/bao-quan-giat-la/", "Xem cách hong, chải, giặt, là, cất giữ và mang trang phục may đo khi đi xa. Tìm hiểu khi nào cần giặt chuyên nghiệp hoặc mang đến S.T Tailor sửa nhỏ."],
-  [clientCareHubRoute, "Tìm thông tin về thanh toán, nhận và bảo quản đồ may đo, cùng cách trao đổi với nhà may khi cần hỗ trợ."],
-  ["/doi-tra-hoan-tien/", "Đọc chính sách đổi trả và hoàn tiền đối với đồ may đo, dịch vụ sửa đồ, vấn đề phát sinh và yêu cầu hủy đơn."],
-  ["/chinh-sach-van-chuyen/", "Xem các lựa chọn nhận đồ tại nhà may, giao nội thành TP. Hồ Chí Minh, gửi trong nước và gửi quốc tế."],
-  ["/dieu-khoan-dieu-kien/", "Xem điều khoản về báo giá, thử đồ, thanh toán, giao nhận, thay đổi đơn và quyền của người tiêu dùng tại Việt Nam."],
-  ["/chinh-sach-bao-mat/", "Tìm hiểu cách S.T Tailor xử lý yêu cầu tư vấn, số đo, thông tin đơn hàng và dữ liệu phân tích website, cùng cách liên hệ về quyền riêng tư."],
-  ["/san-pham/", "Xem từng nhóm trang phục S.T Tailor đã hoàn thiện, từ suit và áo khoác dự tiệc đến trang phục nữ, sơ mi và quần tây."],
-  ["/du-an/", "Xem các buổi thử đồ, trang phục đặt may đã hoàn thiện và dự án hợp tác với ca sĩ Niña Campos tại TP. Hồ Chí Minh."],
-  ...tailoringPages.map(({ route, descriptionVi }) => [route, descriptionVi])
-]);
-const showcaseSummaries = new Map(showcaseEntries.map(({ route, summary }) => [route, summary]));
 const llmsLink = ([route, , , description]) => {
-  const [english, vietnamese] = showcaseSummaries.get(route) ?? [description, vietnameseDescriptions.get(route)];
-  if (!english?.trim() || !vietnamese?.trim()) throw new Error(`Missing a bilingual llms.txt summary for ${route}`);
+  const [english, vietnamese] = bilingualPageDescriptions(route, description);
   return `- [${pageLabels.get(route).join(" / ")}](https://sttailor.com${route}): ${english} / ${vietnamese}`;
 };
 const guidePaths = new Set(["/cam-nang-may-do/", ...guideRoutes.map(([route]) => route)]);
@@ -1767,9 +1773,9 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
 
-Request the text/markdown media type from a page URL below to read its main content in Markdown.
+Send the HTTP header \`Accept: text/markdown\` to any page URL below to read its main content in Markdown.
 
-Yêu cầu kiểu nội dung text/markdown khi truy cập một đường dẫn bên dưới để đọc nội dung chính của trang ở định dạng Markdown.
+Gửi tiêu đề yêu cầu HTTP \`Accept: text/markdown\` tới một đường dẫn bên dưới để đọc nội dung chính của trang ở định dạng Markdown.
 
 ${llmsSections}
 

@@ -215,6 +215,17 @@ export const showcaseEntries = [
     imageAlt: "White pleated-front dress shirt and black trousers on a tailoring form, with brown shoes beside it | Sơ mi lễ phục trắng xếp ly cùng quần đen trên ma-nơ-canh, bên cạnh là đôi giày nâu"
   },
   {
+    route: "/san-pham/so-mi-trang-co-mo-rong/nep-khuy-ao-so-mi/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseShirtPlackets.html",
+    labels: ["Shirt fronts and button plackets", "Thân trước và nẹp khuy sơ mi"],
+    title: "Shirt Fronts and Button Plackets | S.T Tailor",
+    description: "Compare the plain button front of an S.T Tailor spread-collar shirt with a pleated dress shirt. Learn how to check the placket at a made-to-measure fitting.",
+    summary: ["Two finished white shirts show how a plain front and narrow pleats change the area visible between jacket lapels. See how to check the button line when standing and seated.", "Hai mẫu sơ mi trắng đã hoàn thiện cho thấy thân trước trơn và nếp ly nhỏ làm thay đổi phần áo lộ giữa hai ve. Xem cách kiểm tra hàng khuy khi đứng và ngồi."],
+    image: photoSource("white-spread-collar-shirt-placket"),
+    imageAlt: "Close view of the white shirt’s open spread collar and plain button front on an S.T Tailor form | Cận cảnh cổ mở rộng và thân trước trơn của sơ mi trắng trên ma-nơ-canh S.T Tailor"
+  },
+  {
     route: "/san-pham/so-mi-xanh-hoa-van/",
     section: "shirts-and-trousers",
     source: "ShowcaseBluePatternedShirt.html",
@@ -458,6 +469,17 @@ export const showcaseEntries = [
     summary: ["Blue lines mark out a large grid on this grey double-breasted jacket. Follow them across the layered front and pocket flaps, then compare the scale of the pattern on a separate pair of trousers.", "Những đường xanh tạo ô lớn trên nền xám của áo khoác hai hàng khuy. Hãy theo dõi đường kẻ quanh hai vạt áo và nắp túi, rồi so tỷ lệ hoa văn với một mẫu quần tây ca rô chụp riêng."],
     image: photoSource("checked-grey-double-breasted-jacket-front"),
     imageAlt: "Grey double-breasted jacket with pale blue checks, two flap pockets and patterned blue lining | Áo khoác xám hai hàng khuy với ca rô xanh nhạt, hai túi nắp và lớp lót xanh họa tiết"
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/vi-tri-cai-khuy/",
+    section: "suits-and-jackets",
+    source: "ShowcaseDoubleBreastedFastening.html",
+    labels: ["Fitting a double-breasted jacket closure", "Thử vị trí cài trên áo hai hàng khuy"],
+    title: "Fitting a Double-Breasted Jacket Closure | S.T Tailor",
+    description: "Compare three finished double-breasted jackets and see how to check the closing button, overlapping fronts and lapel line at your fitting.",
+    summary: ["Checked grey, solid navy and beige jackets show how the two button rows and overlapping fronts shape the jacket. See what to check before the buttonholes are finished.", "Áo ca rô xám, navy trơn và màu be cho thấy hai hàng khuy và hai vạt chồng lên nhau tạo phom áo ra sao. Xem những điểm cần thử trước khi hoàn thiện khuyết."],
+    image: photoSource("checked-grey-double-breasted-jacket-front"),
+    imageAlt: "Open grey checked jacket showing two button columns, a front buttonhole and patterned blue lining | Áo khoác xám ca rô mở vạt, thấy hai hàng khuy, một khuyết phía trước và lớp lót xanh họa tiết"
   },
   {
     route: "/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/",
