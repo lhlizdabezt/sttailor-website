@@ -1,5 +1,11 @@
 export const contentSignal = "search=yes, ai-input=yes";
 export const discoveryGuideLink = '</llms.txt>; rel="describedby"; type="text/plain"';
+export const agentSearchEndpoint = "https://sttailor.com/.well-known/search?q={query}";
+export const agentSearchFrontMatter = `agent:
+  instructions: "Search the site in English or Vietnamese. Results contain relevant passages and page URLs in Markdown."
+  endpoint: "${agentSearchEndpoint}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"`;
 
 export function markdownAssetPath(pathname) {
   return `/__markdown${pathname}index.md`;

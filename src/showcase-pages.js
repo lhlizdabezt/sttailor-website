@@ -900,6 +900,39 @@ export const showcaseEntries = [
     image: "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg",
     imageAlt: "Open Vitale Barberis Canonico cloth book with pale and charcoal suiting swatches at S.T Tailor | Sổ vải Vitale Barberis Canonico mở tại S.T Tailor, để lộ mẫu vải suit màu sáng và xám than"
   },
+  {
+    route: "/san-pham/ao-khoac-sang-lot-in-hoa-tiet/",
+    section: "suits-and-jackets",
+    source: "ShowcaseLightJacketPrintedLining.html",
+    labels: ["Pale jacket with a printed lining", "Áo khoác sáng với lót in họa tiết"],
+    title: "Pale Tailored Jacket with a Printed Lining | S.T Tailor",
+    description: "See a pale S.T Tailor jacket with dark buttons and a rust-toned printed lining. Compare the cloth, print and inside finish before ordering a jacket.",
+    summary: ["A pale jacket with dark buttons opens to reveal a large print in rust, ochre and black. Two photographs from our showroom show how the lining changes the character of the jacket when it is taken off or worn open.", "Chiếc áo khoác sáng màu với khuy tối để lộ lớp lót in họa tiết khổ lớn tông đỏ gạch, vàng đất và đen. Hai ảnh tại nhà may cho thấy lớp lót tạo điểm nhấn ra sao khi mở vạt hoặc cởi áo."],
+    image: photoSource("light-jacket-bold-printed-lining"),
+    imageAlt: "Pale tailored jacket laid open to show a large rust, ochre and black print across its lining | Áo khoác may đo sáng màu trải mở, để lộ họa tiết in khổ lớn tông đỏ gạch, vàng đất và đen ở mặt lót"
+  },
+  {
+    route: "/san-pham/quan-tay-toi-mau/dai-chinh-cap/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseTrouserSideAdjuster.html",
+    labels: ["Side adjuster on dark tailored trousers", "Đai chỉnh cạp bên hông quần tây tối màu"],
+    title: "Trouser Side Adjuster and Waistband Detail | S.T Tailor",
+    description: "See the side adjuster, waistband and pressed crease of dark S.T Tailor trousers. Learn when to choose side adjusters and how to test the fit.",
+    summary: ["A small metal buckle at the side of the waistband adjusts the fit of this dark tailored pair. The folded view shows how the tab sits near the pocket and above the pressed crease.", "Khóa kim loại nhỏ bên hông cạp giúp chỉnh độ ôm của chiếc quần tây tối màu này. Ảnh quần gấp cho thấy vị trí đai gần túi và phía trên đường ly là."],
+    image: photoSource("dark-tailored-trousers-folded-front"),
+    imageAlt: "Folded dark trousers with a metal side adjuster, a visible pocket and a pressed front crease | Quần tây tối màu gấp gọn, thấy khóa chỉnh cạp bên hông, túi và đường ly là phía trước"
+  },
+  {
+    route: "/du-an/nina-campos/ghi-chu-trang-phuc-cho-ekip/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposWardrobeNotes.html",
+    labels: ["Fitting notes to share with a wardrobe team", "Ghi chú thử đồ cho ê-kíp phục trang"],
+    title: "Wardrobe Notes for a Stage Suit | Niña Campos & S.T Tailor",
+    description: "Use the stage and close-up photographs of Niña Campos’s light suit to plan a wardrobe fitting brief for a performer, stylist and sound team.",
+    summary: ["The audience view of Niña Campos’s light suit shows the overall line. A close group portrait shows the jacket opening over a dark top. Use both scales to brief the people helping with your own stage clothes.", "Góc nhìn từ khán giả cho thấy dáng tổng thể bộ suit sáng màu của Niña Campos. Ảnh nhóm chụp gần cho thấy khoảng mở của áo khoác trên nền áo tối. Hai cự ly ảnh là gợi ý để trao đổi với ê-kíp chuẩn bị trang phục sân khấu của bạn."],
+    image: photoSource("nina-campos-light-lapel-group-portrait"),
+    imageAlt: "Niña Campos in the centre of a group portrait wearing an open pale jacket over a dark top | Niña Campos ở giữa ảnh nhóm, mặc áo khoác sáng mở vạt ngoài áo tối màu"
+  },
   ...photoStoryPages
 ];
 

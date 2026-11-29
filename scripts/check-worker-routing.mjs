@@ -160,6 +160,9 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
   for (const [route, contentType, body] of cases) {
     const url = `https://sttailor.com${route}`;
     const isBilingual = route === "/" || route === "/llms.txt";
+    const html = contentType === "text/html";
+    const revalidate = "public, max-age=0, must-revalidate";
+    const browserCache = html ? "public, max-age=60, must-revalidate" : revalidate;
     const textEnv = { ASSETS: { fetch: async (request) => {
       const validated = request.headers.get("If-None-Match") === etag;
       return new Response(!validated && request.method === "GET" ? body : null, {
@@ -173,7 +176,8 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
       assert.equal(response.headers.get("Content-Type"), `${contentType}; charset=utf-8`, `${method} ${route}`);
       assert.equal(response.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
       assert.equal(response.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
-      assert.equal(response.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+      assert.equal(response.headers.get("Cache-Control"), browserCache);
+      assert.equal(response.headers.get("Cloudflare-CDN-Cache-Control"), html ? revalidate : null);
       assert.equal(await response.text(), method === "GET" ? body : "");
     }
     const cached = await worker.fetch(new Request(url, { headers: { "If-None-Match": etag } }), textEnv);
@@ -181,7 +185,8 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
     assert.equal(cached.headers.get("Content-Type"), `${contentType}; charset=utf-8`, route);
     assert.equal(cached.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
     assert.equal(cached.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
-    assert.equal(cached.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+    assert.equal(cached.headers.get("Cache-Control"), browserCache);
+    assert.equal(cached.headers.get("Cloudflare-CDN-Cache-Control"), html ? revalidate : null);
     assert.equal(cached.body, null);
   }
 });
@@ -216,6 +221,8 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
     assert.equal(varied.headers.get("X-Robots-Tag"), "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", accept);
     const links = varied.headers.get("Link");
     if (type === "text/markdown") {
+      assert.equal(varied.headers.get("Cache-Control"), "public, max-age=0, must-revalidate", accept);
+      assert.equal(varied.headers.get("Cloudflare-CDN-Cache-Control"), null, accept);
       assert.equal(links, markdownLink, accept);
     } else {
       assert.ok(links.includes(`<${url}>; rel="alternate"; type="text/markdown"`), accept);

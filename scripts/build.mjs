@@ -14,7 +14,7 @@ import { photoCollections, photoSource } from "../src/photo-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
+import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 
@@ -1748,7 +1748,8 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const [, descriptionVi] = bilingualPageDescriptions(route, description);
   const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description, descriptionVi });
   mkdirSync(path.dirname(canonicalMarkdownPath), { recursive: true });
-  writeFileSync(canonicalMarkdownPath, markdown, "utf8");
+  // Advertise the hosted index in the served representation without changing IndexNow's content signature.
+  writeFileSync(canonicalMarkdownPath, markdown.replace("\n---\n\n", `\n${agentSearchFrontMatter}\n---\n\n`), "utf8");
   const indexedAssets = [...imageLocations];
   if (route === fittingFilmRoute) indexedAssets.push(galleryFilm.src, galleryFilm.poster);
   const schema = JSON.parse(pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
@@ -1793,6 +1794,10 @@ Services include bespoke and made-to-measure suits, shirts, formalwear, womenswe
 S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉnh sửa trang phục. Nhà may giới thiệu vải châu Âu, trong đó có Vitale Barberis Canonico, cùng lụa tơ tằm Việt Nam. Các trang bên dưới có nội dung tiếng Anh và tiếng Việt.
 
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
+
+Search in English or Vietnamese with \`GET ${agentSearchEndpoint}\`. Results include relevant passages and page links in Markdown.
+
+Tìm kiếm bằng tiếng Anh hoặc tiếng Việt qua \`GET ${agentSearchEndpoint}\`. Kết quả ở định dạng Markdown, gồm các đoạn nội dung liên quan và đường dẫn đến từng trang.
 
 Send the HTTP header \`Accept: text/markdown\` to any page URL below to read its main content in Markdown.
 

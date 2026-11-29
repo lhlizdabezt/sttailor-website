@@ -12,7 +12,7 @@ import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
+import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -788,6 +788,7 @@ for (const route of expectedRoutes) {
   const markdown = existsSync(markdownFile) ? utf8.decode(readFileSync(markdownFile)) : "";
   if (!markdown.includes(`\ncanonical: "https://sttailor.com${route}"\nlanguages: ["en","vi"]\n`) || !/^# \S/m.test(markdown) ||
       !/^description_vi: "\S[^\n]*"$/m.test(markdown) || markdown !== markdown.normalize("NFC") ||
+      !markdown.split("\n---\n", 1)[0].endsWith(`\n${agentSearchFrontMatter}`) ||
       /\uFFFD|<script\b|<iframe\b|\]\(\/?__markdown\b/i.test(markdown)) {
     failures.push(`Missing or invalid bilingual Markdown representation: ${route}`);
   }
@@ -809,6 +810,7 @@ if (!hasOfficialDiscoveryProfiles(llmsText, readFileSync(path.join(dist, "index.
   failures.push("llms.txt must list the ten official social profiles from the LocalBusiness entity exactly once in its profile directory.");
 }
 if (!llmsText.includes("[XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)")) failures.push("llms.txt must link to the production XML sitemap.");
+if (!llmsText.includes(`\`GET ${agentSearchEndpoint}\``)) failures.push("llms.txt must advertise the hosted search endpoint.");
 if (!llmsText.includes(`](${showroomDirectionsUrl})`) || !llmsText.includes("](https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html)")) {
   failures.push("llms.txt must link to the official map and Tripadvisor listing.");
 }

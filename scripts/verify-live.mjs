@@ -8,7 +8,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
-import { contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
+import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -99,7 +99,7 @@ for (const route of routes) {
   expect(response.headers.get("content-language") === "en, vi", `${route} does not declare both audience languages`);
   expect(response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)), `${route} does not separate HTML and Markdown caches`);
   expect(response.headers.get("content-signal") === contentSignal, `${route} has incorrect search and AI input usage signals`);
-  expect(response.headers.get("cache-control") === revalidate, `${route} does not revalidate its HTML before reuse`);
+  expect(response.headers.get("cache-control") === "public, max-age=60, must-revalidate", `${route} does not publish the 60-second browser cache policy for HTML`);
   expect((pageHtml.match(/<main\b/gi) ?? []).length === 1 && (pageHtml.match(/<\/main>/gi) ?? []).length === 1, `${route} must have exactly one main landmark`);
   expect(pageHtml.includes('<noscript><img height="1" width="1" style="display:none" alt="" aria-hidden="true" src="https://www.facebook.com/tr?id=2294442874726399&amp;ev=PageView&amp;noscript=1"></noscript>') && !/\bfbq\s*\(/.test(pageHtml), `${route} must use GTM Meta Pixel with its static noscript fallback only`);
   expect(response.status === 200, `${route} returned ${response.status}`);
@@ -426,6 +426,7 @@ expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not dec
 expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
 expect(llms.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && llmsText === llmsText.normalize("NFC") && llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định") && !/\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText), "llms.txt does not serve clean, explicitly declared UTF-8 Vietnamese text");
 expect(hasOfficialDiscoveryProfiles(llmsText, home), "llms.txt does not list the ten official LocalBusiness profiles in its profile directory");
+expect(llmsText.includes(`\`GET ${agentSearchEndpoint}\``), "llms.txt does not advertise the hosted search endpoint");
 expect(llmsText === expectedLlms, "Production llms.txt differs from the verified release file");
 
 const indexNowKeyResponse = await fetchWithRetry(`${origin}/${indexNowKeyFile}`);
@@ -480,15 +481,14 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       response.headers.get("link")?.includes(`<${canonical}>; rel=canonical`) &&
       response.headers.get("link")?.includes(discoveryGuideLink) &&
       response.headers.get("x-robots-tag") === "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" &&
-      response.headers.get("cache-control") === revalidate && markdown === expected, `${route} does not publish the expected bilingual Markdown`);
+      response.headers.get("cache-control") === revalidate && markdown.includes(`\n${agentSearchFrontMatter}\n---\n`) && markdown === expected, `${route} does not publish the expected bilingual Markdown and hosted search metadata`);
   }
 }));
 console.log(`Checked ${routes.length} bilingual Markdown representations against the release.`);
 const agentMeta = pages.get("/").match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
 const agentUrl = URL.parse(agentMeta?.match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "", origin);
-const hasHostedAgentSearch = agentUrl?.origin === origin && ["/.well-known/search", "/.well-known/search/"].includes(agentUrl.pathname);
 // Reading the homepage does not spend the hosted index's query quota.
-console.log(`Cloudflare Search for Agents ${hasHostedAgentSearch ? "is advertised by the homepage" : "advertisement was not detected in the homepage HTML"}.`);
+expect(agentUrl?.href === new URL(agentSearchEndpoint).href, "The homepage does not advertise the configured Cloudflare Search for Agents endpoint");
 await Promise.all(Array.from(crawlerAgents, async ([agent, userAgent]) => {
   const options = { redirect: "manual", headers: { "User-Agent": userAgent, "Cache-Control": "no-cache" } };
   for (const route of crawlerRoutes) {

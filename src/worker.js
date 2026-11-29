@@ -117,6 +117,11 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   } else if (cacheable) {
     if (pathname === tripadvisorEmbedPath) {
       headers.set("Cache-Control", `${revalidate}, no-transform`);
+    } else if (isCanonical && !markdown) {
+      // Edge HTML rewriting can remove validators. Allow brief browser reuse
+      // while Cloudflare continues to revalidate before serving the page.
+      headers.set("Cache-Control", "public, max-age=60, must-revalidate");
+      headers.set("Cloudflare-CDN-Cache-Control", revalidate);
     } else if (isCanonical || isHtml || discoveryType || buildManifests.has(pathname)) {
       headers.set("Cache-Control", revalidate);
     } else if (immutableAssets.some((pattern) => pattern.test(pathname))) {

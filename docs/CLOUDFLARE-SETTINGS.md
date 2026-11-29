@@ -17,7 +17,7 @@ For a current read-only API check, run **Audit Cloudflare production (read-only)
 | Rocket Loader | Off | Avoids JavaScript ordering changes | Keep off unless benchmarked |
 | Cache level | No query string (`basic`) | Stable asset URLs use their file path as the cache key | The Worker sends the cache lifetime for each response |
 
-The Worker asks browsers to revalidate HTML, SEO discovery files, and stable CSS and JavaScript aliases using the static assets' validators. CSS, JavaScript, fonts and social previews with versioned filenames can be cached as immutable for one year. Stable media and icon URLs can be cached for seven days. HTML and static-asset errors use `no-store` so browsers retry missing paths on later requests.
+Browsers can reuse canonical HTML for 60 seconds. Cloudflare's separate cache policy requires immediate revalidation, as do browser requests for negotiated Markdown, SEO discovery files, and stable CSS and JavaScript aliases. CSS, JavaScript, fonts and social previews with versioned filenames can be cached as immutable for one year. Stable media and icon URLs can be cached for seven days. HTML and static-asset errors use `no-store` so browsers retry missing paths on later requests.
 
 The apex Worker and `www` redirect set a one-year HSTS policy per hostname. The read-only audit reports Cloudflare's zone HSTS separately so an edge configuration change can be checked for a conflict with the Worker response.
 

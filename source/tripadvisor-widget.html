@@ -11,6 +11,8 @@
       --review-ink: #352116;
       --review-ink-soft: #624330;
       --review-rule: #c7a889;
+      --review-paper: #fffbf3;
+      --review-quote: #f8eddd;
       --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, serif;
       --review-copy: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
@@ -30,20 +32,20 @@
     #TA_selfserveprop383 .widSSPData {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: center;
-      gap: 10px;
+      align-items: stretch;
+      gap: 12px;
       padding: 0 !important;
       background: transparent !important;
     }
     #TA_selfserveprop383 .widSSPClickWrap { display: none !important; }
     #TA_selfserveprop383 .widSSPBranding { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
     #TA_selfserveprop383 .widSSPBranding :is(dl, dt) { float: none !important; width: auto !important; height: auto !important; overflow: visible !important; }
-    #TA_selfserveprop383 .widSSPBranding img.logo { display: block; max-inline-size: 100%; object-fit: contain; }
+    #TA_selfserveprop383 .widSSPBranding img.logo { display: block; max-inline-size: 100%; max-block-size: 24px; margin: 0 auto; object-fit: contain; }
     #TA_selfserveprop383 :is(dl, dd, ul) { margin: 0 !important; }
     #TA_selfserveprop383 .widSSPComponent { min-width: 0; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPSummary :is(dl, dt) { float: none !important; width: auto !important; height: auto !important; }
     #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll) { grid-column: 1 / -1; }
-    #TA_selfserveprop383 .widSSPH18 { font: 650 16px/1.4 var(--review-copy) !important; }
+    #TA_selfserveprop383 .widSSPH18 { overflow-wrap: anywhere; font: 650 16px/1.4 var(--review-copy) !important; }
     #TA_selfserveprop383 .widSSPReviews { padding-block-start: 14px; border-block-start: 1px solid var(--review-rule); }
     #TA_selfserveprop383 .widSSPH11 {
       margin-block: 0 12px !important;
@@ -62,7 +64,7 @@
       padding: 10px 12px !important;
       border: 1px solid var(--review-rule) !important;
       border-inline-start: 2px solid #966448 !important;
-      background: #fcf3e8 !important;
+      background: var(--review-quote) !important;
       list-style: none;
     }
     #TA_selfserveprop383 .widSSPQuote { overflow-wrap: anywhere; text-align: start; color: var(--review-ink) !important; font: 400 17px/1.5 var(--review-display) !important; }
@@ -78,7 +80,7 @@
       padding: 3px 8px;
       border: 1px solid #815c40;
       color: var(--review-ink) !important;
-      background: #fffbf3;
+      background: var(--review-paper);
       text-decoration: none;
       overflow-wrap: anywhere;
     }
@@ -88,11 +90,12 @@
       justify-content: center;
       text-align: center;
     }
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPReadReview li { padding: 0 !important; }
     #TA_selfserveprop383 #CDSWIDSSP #allreviews {
       display: grid !important;
       width: 100% !important;
       justify-items: center;
-      gap: 4px;
+      gap: 3px;
       padding: 9px 12px;
       border-color: #65422e;
       background: #4c3021;

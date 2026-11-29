@@ -1,5 +1,35 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/chup-anh-kiem-tra-phom/",
+    source: "GuidePhotographGarmentFit.html",
+    labels: ["Photographing garment fit for your tailor", "Chụp ảnh phom trang phục để gửi thợ may"],
+    title: "How to Photograph Garment Fit for Your Tailor | S.T Tailor",
+    description: "Take front, side and back photographs of your tailored garment. Show when the issue appears so the showroom can advise on the next fitting step.",
+    descriptionVi: "Chụp trang phục may đo từ trước, bên hông và sau lưng. Cho nhà may biết khi nào xuất hiện vấn đề để cùng chọn bước kiểm tra tiếp theo.",
+    image: "/media/2026/09/st-tailor-client-fitting-suit-back.jpg",
+    imageAlt: "Rear view of a client wearing a dark suit during a fitting at S.T Tailor | Góc nhìn sau lưng khách mặc suit tối màu khi thử đồ tại S.T Tailor"
+  },
+  {
+    route: "/cam-nang-may-do/mang-trang-phuc-mau-den-buoi-tu-van/",
+    source: "GuideBringReferenceGarment.html",
+    labels: ["Bringing a garment to your tailoring consultation", "Mang trang phục mẫu đến buổi tư vấn may đo"],
+    title: "Bring a Reference Garment to Your Fitting | S.T Tailor",
+    description: "Bring a jacket, shirt or trousers you already wear. Show your tailor which details to keep and where you want the new garment to fit differently.",
+    descriptionVi: "Mang theo áo khoác, sơ mi hoặc quần bạn đang mặc. Chỉ cho thợ may chi tiết muốn giữ và những chỗ muốn chỉnh khác trên món mới.",
+    image: "/media/2026/11/st-tailor-white-shirt-dark-trousers-on-worktable.webp",
+    imageAlt: "White shirt and folded dark trousers laid separately on the worktable | Sơ mi trắng và quần tối màu gấp gọn được đặt riêng trên bàn làm việc"
+  },
+  {
+    route: "/chon-vai-may-do/mang-vai-rieng-den-nha-may/",
+    source: "GuideBringYourOwnCloth.html",
+    labels: ["Bringing your own cloth to the showroom", "Mang vải riêng đến nhà may"],
+    title: "Bringing Your Own Fabric to a Tailor in HCMC | S.T Tailor",
+    description: "Ask S.T Tailor to assess cloth you already own. Bring the full length, fabric label and garment brief for a check of usable width, repeat and drape.",
+    descriptionVi: "Hỏi S.T Tailor về vải bạn đã có. Mang nguyên khổ vải, nhãn và thông tin món muốn may để kiểm tra khổ dùng được, chu kỳ họa tiết và độ rủ.",
+    image: "/media/2026/11/st-tailor-cloth-room-ochre-swatch-in-hand.webp",
+    imageAlt: "Hand holding folds of ochre cloth to show the surface and drape | Bàn tay giữ các nếp vải vàng đất để thấy bề mặt và độ rủ"
+  },
+  {
     route: "/cam-nang-may-do/chon-duong-xe-ao-khoac/",
     source: "GuideJacketVents.html",
     labels: ["Choosing a jacket vent", "Chọn đường xẻ sau áo khoác"],

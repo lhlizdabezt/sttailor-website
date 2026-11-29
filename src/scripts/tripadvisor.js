@@ -104,6 +104,7 @@ reviewSnippets.addEventListener("load", scheduleWidgetUpdate, true);
 reviewSnippets.addEventListener("error", scheduleWidgetUpdate, true);
 new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
+  characterData: true,
   subtree: true,
   attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label"],
 });
