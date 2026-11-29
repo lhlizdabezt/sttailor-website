@@ -203,14 +203,20 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
     assert.equal(varied.headers.get("Content-Type"), `${type}; charset=utf-8`, accept);
     assert.equal(varied.headers.get("Vary"), "Accept-Encoding, Accept", accept);
     assert.equal(varied.headers.get("Content-Signal"), contentSignal, accept);
+    if (type === "text/markdown") {
+      assert.equal(varied.headers.get("Link"), `<${url}>; rel=canonical`, accept);
+      assert.equal(varied.headers.get("X-Robots-Tag"), "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", accept);
+    }
     assert.equal(await varied.text(), type === "text/markdown" ? `# ${heading}` : `<h1>${heading}</h1>`, accept);
   }
   const htmlConditional = await worker.fetch(new Request(url, { headers: { Accept: "text/markdown", "If-None-Match": '"html"' } }), textEnv);
   assert.equal(htmlConditional.status, 200);
   const markdownConditional = await worker.fetch(new Request(url, { headers: { Accept: "text/markdown", "If-None-Match": '"markdown"' } }), textEnv);
   assert.equal(markdownConditional.status, 304);
+  assert.equal(markdownConditional.headers.get("Link"), `<${url}>; rel=canonical`);
   const head = await worker.fetch(new Request(url, { method: "HEAD", headers: { Accept: "text/markdown" } }), textEnv);
   assert.equal(head.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+  assert.equal(head.headers.get("Link"), `<${url}>; rel=canonical`);
   assert.equal(head.body, null);
   const directAsset = await worker.fetch(new Request(new URL(markdownAssetPath(route), url)), textEnv);
   assert.equal(directAsset.status, 404);

@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/luu-thong-tin-don-may/",
+    source: "GuideKeepingOrderDetails.html",
+    labels: ["Keeping a record of your tailoring order", "Lưu thông tin đơn may"],
+    title: "Keeping a Record of Your Tailoring Order | S.T Tailor",
+    description: "Know what to keep after a tailoring commission, including your order reference, cloth and care notes, so you can discuss adjustments or a repeat order.",
+    descriptionVi: "Biết nên giữ gì sau khi nhận trang phục, từ mã đơn, thông tin vải đến hướng dẫn bảo quản, để dễ trao đổi khi cần chỉnh sửa hoặc đặt may thêm.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and tailoring display at S.T Tailor | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
+  },
+  {
+    route: "/cam-nang-may-do/dat-may-them-quan-cho-suit/",
+    source: "GuideSecondPairOfSuitTrousers.html",
+    labels: ["Ordering a second pair of suit trousers", "Đặt may thêm quần cho bộ suit"],
+    title: "Ordering a Second Pair of Suit Trousers | S.T Tailor",
+    description: "Plan a second pair with a new tailored suit or match trousers to a jacket you own. Compare dye lots, intended fit and shoes before ordering.",
+    descriptionVi: "Chuẩn bị may hai quần cho bộ suit mới hoặc chọn quần phối với áo khoác sẵn có. So sánh lô nhuộm, phom quần và đôi giày trước khi đặt may.",
+    image: "/media/2026/11/st-tailor-silver-grey-three-piece-trouser-drape.webp",
+    imageAlt: "Silver-grey tailored trouser leg with a pressed front crease | Ống quần tây xám bạc với đường ly ép phía trước"
+  },
+  {
     route: "/dich-vu/suit-may-do/",
     source: "ServiceSuits.html",
     labels: ["Bespoke suits", "Suit may đo"],

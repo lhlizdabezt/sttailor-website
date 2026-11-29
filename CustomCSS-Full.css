@@ -12749,7 +12749,7 @@ html body #main-content .st-tripadvisor__embed-link [lang="vi"] {
   margin-top: 3px;
   color: #624330 !important;
   -webkit-text-fill-color: #624330 !important;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 html body #main-content .st-tripadvisor__embed-link:hover { background: #f2e2cb; }
@@ -12772,7 +12772,7 @@ html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__embed-link
   html body .st-tripadvisor__embed { --st-review-preview-height: 376px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
-html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 15px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
+html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
 html body .st-tripadvisor__link span[lang="vi"] { color: #624330 !important; -webkit-text-fill-color: #624330 !important; }
 html body .st-tripadvisor__link:hover { background: #f2e2cb !important; }
 html body #main-content .st-tripadvisor__actions > .st-tripadvisor__link:not(.st-tripadvisor__link--outline) {
@@ -12814,7 +12814,7 @@ html body .st-fitting-film {
   row-gap: 26px;
   column-gap: clamp(26px, 5vw, 58px);
   margin-inline: auto;
-  width: min(100% - 36px, 900px);
+  width: min(100% - 36px, 1180px);
   padding-block: clamp(22px, 4vw, 52px);
   color: #352116;
 }
@@ -12850,7 +12850,7 @@ html body .st-fitting-film__details {
   padding-block-start: clamp(14px, 2.25vw, 24px);
   border-block-start: 1px solid #b99672;
 }
-html body .st-fitting-film__details > p { margin: 18px 0 22px; font: 400 16px/1.6 var(--st-vietnamese); }
+html body .st-fitting-film__details > p { margin: 18px 0 24px; font: 400 var(--st-reading-size)/1.72 var(--st-vietnamese); }
 html body .st-fitting-film__details > p span { display: block; margin-top: 8px; color: #624330; }
 html body .st-fitting-film nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 @media (min-width: 861px) {
@@ -13322,6 +13322,10 @@ html body .st-contact-page .st-contact-details-heading > :is(h1, h2) span[lang="
   line-height: 1.35 !important;
 }
 html body .st-contact-details-heading { grid-column: 1 / -1; }
+html body #main-content .st-contact-page--v2 :is(.st-contact-summary, .st-contact-cta__lead) {
+  font-size: var(--st-reading-size) !important;
+  line-height: 1.72 !important;
+}
 html body .st-contact-page .st-contact-details-heading .st-contact-summary { margin-block-end: 0 !important; }
 
 /* Keep the LCP headline immediately paintable. Motion remains on supporting content. */
@@ -14909,13 +14913,38 @@ html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__signature 
   border-block-start: 1px solid #bd926c !important;
 }
 html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__note, .st-lux-person-description) {
-  font-size: 16px !important;
-  line-height: 1.65 !important;
+  font-size: var(--st-reading-size) !important;
+  line-height: 1.72 !important;
+}
+html body #main-content .st-lux-about .st-lux-people-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: none !important;
+  gap: clamp(16px, 2.3vw, 30px) !important;
+}
+html body #main-content .st-lux-about .st-lux-person-copy h3 {
+  font: 500 clamp(20px, 2.2vw, 32px)/1.2 var(--st-wordmark) !important;
+  letter-spacing: .035em !important;
+}
+html body #main-content .st-lux-about .st-lux-person-role { font-size: 15px !important; font-weight: 650 !important; }
+html body #main-content .st-lux-about .st-lux-person-description { inline-size: 100%; }
+html body #main-content .st-lux-about .st-lux-founder-signature > span { font-size: 13px !important; }
+html body #main-content .st-lux-about .st-lux-founder-signature > span > [lang="vi"] { font-size: .94em !important; }
+@media (min-width: 761px) {
+  html body #main-content .st-lux-about .st-lux-people-grid > .st-lux-person {
+    grid-template-columns: clamp(152px, 18vw, 220px) minmax(0, 1fr) !important;
+    gap: clamp(22px, 3vw, 44px) !important;
+    padding: clamp(16px, 2vw, 25px) !important;
+  }
+  html body #main-content .st-lux-about .st-lux-person-photo {
+    min-height: 252px !important;
+    aspect-ratio: 4 / 5;
+  }
 }
 html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__note, .st-lux-person-description) > [lang="vi"] {
   display: block;
   margin-block-start: 7px !important;
   font-size: inherit !important;
+  font-weight: inherit !important;
   line-height: inherit !important;
 }
 html body #main-content .st-gallery-hero--index .st-gallery-hero__grid {

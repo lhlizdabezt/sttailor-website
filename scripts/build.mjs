@@ -26,6 +26,8 @@ const sourcePhotoArchive = path.join(root, "source", "media-sources");
 const sourceIcons = path.join(root, "source", "icons");
 const sourceFonts = path.join(root, "source", "fonts");
 const vietnameseFont = "noto-sans-vi-8b0a1d0.woff2";
+const showroomDirectionsUrl = "https://maps.app.goo.gl/j8N26uiQUC4J95vT6";
+const tripadvisorListing = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";
 const iconPaths = JSON.parse(readFileSync(path.join(sourceIcons, "manifest.json"), "utf8"));
 const dist = path.join(root, "dist");
 const stylesheetHref = "/styles/site.css";
@@ -965,7 +967,6 @@ function transformAbout(html) {
   </div>
 </section>`;
   html = `${html.slice(0, provenanceRange.end)}${clothHeritage}${consultationGuide}${galleryBridge}${html.slice(provenanceRange.end)}`;
-  const tripadvisorListing = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";
   const [entrancePhoto, entranceAlt, entranceAltVi] = showroomEntrance.photos[0];
   const tripadvisor = `
 <section class="st-tripadvisor" id="st-tripadvisor" aria-labelledby="st-tripadvisor-title" tabindex="-1">
@@ -1061,8 +1062,12 @@ function transformPage(sourceFile, html, showcasePage) {
     .replaceAll("Báo giá bằng văn bản", "Báo giá");
 }
 
+function localImageTags(html) {
+  return [...html.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^"]+)"[^>]*>/gi)];
+}
+
 function imagePaths(html) {
-  return [...html.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^"]+)"[^>]*>/gi)].map(([, src]) => src);
+  return localImageTags(html).map(([, src]) => src);
 }
 
 function leadImagePreload(html) {
@@ -1236,7 +1241,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     responsiveSizes,
     deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || sourceFile === "Gallery.html"
   });
-  const galleryImages = route === "/gallery/" ? imagePaths(body) : [];
   const canonical = `https://sttailor.com${route}`;
   const business = {
     "@type": ["LocalBusiness", "ClothingStore"],
@@ -1260,9 +1264,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     priceRange: "$$$",
     currenciesAccepted: "VND",
     paymentAccepted: "Cash (VND only), Bank Transfer, QR, Credit Card, Debit Card, Prepaid Card, Charge Card, Visa, Mastercard, Maestro, American Express, JCB, UnionPay, Discover, Diners Club, RuPay, NAPAS, Apple Pay, Google Pay, Samsung Pay (NFC)",
-    hasMap: "https://maps.app.goo.gl/j8N26uiQUC4J95vT6",
+    hasMap: showroomDirectionsUrl,
     knowsAbout: ["Bespoke tailoring", "Clothing alterations", "European suiting cloth", "Vietnamese silk", "Fittings and pattern cutting"],
-    sameAs: ["https://www.facebook.com/sttailor.hcm/", "https://www.instagram.com/sttailorhcm/", "https://www.threads.com/@sttailorhcm", "https://wa.me/84909556258", "https://zalo.me/0909556258", "https://www.linkedin.com/company/sttailorhcm/", "https://www.youtube.com/@S.Ttailor", "https://www.tiktok.com/@sttailorhcm", "https://www.pinterest.com/sttailorhcm/", "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html"]
+    sameAs: ["https://www.facebook.com/sttailor.hcm/", "https://www.instagram.com/sttailorhcm/", "https://www.threads.com/@sttailorhcm", "https://wa.me/84909556258", "https://zalo.me/0909556258", "https://www.linkedin.com/company/sttailorhcm/", "https://www.youtube.com/@S.Ttailor", "https://www.tiktok.com/@sttailorhcm", "https://www.pinterest.com/sttailorhcm/", tripadvisorListing]
   };
   business.hasOfferCatalog = {
     "@type": "OfferCatalog",
@@ -1299,17 +1303,24 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
   if (route === "/gallery/") {
+    const galleryPhotos = localImageTags(body);
     graph.push({
-    "@type": "ItemList",
-    "@id": `${canonical}#images`,
-    name: "S.T Tailor Gallery | Thư viện hình ảnh S.T Tailor",
-    description: "Bespoke tailoring, cloth, fittings, clients and showroom photographs. | Hình ảnh may đo, chất liệu, buổi thử đồ, khách hàng và showroom.",
-    numberOfItems: galleryImages.length,
-    itemListElement: galleryImages.map((src, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: { "@type": "ImageObject", contentUrl: `https://sttailor.com${src}` }
-    }))
+      "@type": "ItemList",
+      "@id": `${canonical}#images`,
+      name: "S.T Tailor Gallery",
+      alternateName: "Thư viện hình ảnh S.T Tailor",
+      description: "Bespoke tailoring, cloth, fittings, clients and showroom photographs. | Hình ảnh may đo, chất liệu, buổi thử đồ, khách hàng và showroom.",
+      numberOfItems: galleryPhotos.length,
+      itemListElement: galleryPhotos.map(([tag, src], index) => {
+        const alt = tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "";
+        const [name, alternateName] = xmlUnescape(alt).split(" | ", 2);
+        if (!name || !alternateName) throw new Error(`Missing a bilingual Gallery image description for ${src}`);
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`, name, alternateName }
+        };
+      })
     });
     webPage.mainEntity = { "@id": `${canonical}#images` };
   }
@@ -1645,6 +1656,10 @@ writeFileSync(path.join(dist, indexNowKeyFile), `${indexNowKey}\n`, "utf8");
 function xmlEscape(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 }
+function xmlUnescape(value) {
+  const characters = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+  return value.replace(/&(amp|lt|gt|quot|apos);/g, (_, entity) => characters[entity]);
+}
 const indexNowPageSignatures = {};
 const indexedAssetSignatures = new Map();
 function indexedAssetSignature(asset) {
@@ -1751,6 +1766,11 @@ ${llmsSections}
 - [Zalo](https://zalo.me/0909556258)
 - [Instagram](https://www.instagram.com/sttailorhcm/)
 - [WhatsApp](https://wa.me/84909556258)
+
+## Visit and reviews / Chỉ đường và đánh giá
+
+- [Google Maps directions / Chỉ đường trên Google Maps](${showroomDirectionsUrl})
+- [Tripadvisor listing / Trang S.T Tailor trên Tripadvisor](${tripadvisorListing})
 `.normalize("NFC"), "utf8");
 const assetHeaders = "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=15552000\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/media/sources/*\n  X-Robots-Tag: noindex\n";
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");

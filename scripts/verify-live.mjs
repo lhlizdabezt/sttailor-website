@@ -463,17 +463,27 @@ const crawlerAgents = new Map([
 ]);
 const crawlerRoutes = ["/", "/gallery/", "/lien-he/", "/du-an/nina-campos/", "/san-pham/suit-xam-nhat-ve-chu-k/", "/cam-nang-may-do/"];
 const discoveryResources = [["/robots.txt", robotsText], ["/sitemap.xml", sitemapText], ["/llms.txt", llmsText]];
-for (const route of crawlerRoutes) {
-  const expected = utf8.decode(readFileSync(path.join(dist, markdownAssetPath(route).slice(1))));
-  const response = await fetchWithRetry(`${origin}${route}`, { redirect: "manual", headers: { Accept: "text/markdown" } });
-  const markdown = await readUtf8(response, `Markdown ${route}`);
-  expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
-    response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
-    response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)) &&
-    response.headers.get("cache-control") === revalidate && markdown === expected, `${route} does not publish the expected bilingual Markdown`);
-}
-const agentEndpoint = pages.get("/").match(/<meta\s+name="agent:endpoint"\s+content="([^"]+)"/i)?.[1];
-console.log(`Cloudflare Search for Agents endpoint ${agentEndpoint?.startsWith(`${origin}/.well-known/search`) ? "advertised by Cloudflare" : "not detected in the homepage HTML"}.`);
+let markdownCursor = 0;
+await Promise.all(Array.from({ length: 6 }, async () => {
+  while (markdownCursor < routes.length) {
+    const route = routes[markdownCursor++];
+    const canonical = `${origin}${route}`;
+    const expected = utf8.decode(readFileSync(path.join(dist, markdownAssetPath(route).slice(1))));
+    const response = await fetchWithRetry(canonical, { redirect: "manual", headers: { Accept: "text/markdown" } });
+    const markdown = await readUtf8(response, `Markdown ${route}`);
+    expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
+      response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
+      response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)) &&
+      response.headers.get("link")?.includes(`<${canonical}>; rel=canonical`) &&
+      response.headers.get("x-robots-tag") === "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" &&
+      response.headers.get("cache-control") === revalidate && markdown === expected, `${route} does not publish the expected bilingual Markdown`);
+  }
+}));
+console.log(`Checked ${routes.length} bilingual Markdown representations against the release.`);
+const agentMeta = pages.get("/").match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
+const agentUrl = URL.parse(agentMeta?.match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "", origin);
+const hasHostedAgentSearch = agentUrl?.origin === origin && ["/.well-known/search", "/.well-known/search/"].includes(agentUrl.pathname);
+console.log(`Cloudflare Search for Agents ${hasHostedAgentSearch ? "is advertised by the homepage" : "advertisement was not detected in the homepage HTML"}.`);
 await Promise.all(Array.from(crawlerAgents, async ([agent, userAgent]) => {
   const options = { redirect: "manual", headers: { "User-Agent": userAgent, "Cache-Control": "no-cache" } };
   for (const route of crawlerRoutes) {

@@ -714,6 +714,39 @@ export const showcaseEntries = [
     imageAlt: ninaCoverAlt.join(" | ")
   },
   {
+    route: "/san-pham/tuxedo-den-ve-sam/phoi-so-mi-va-no/",
+    section: "suits-and-jackets",
+    source: "ShowcaseTuxedoShirtAndBowTie.html",
+    labels: ["Shirt and bow tie with a shawl-lapel tuxedo", "Phối sơ mi và nơ với tuxedo ve sam"],
+    title: "Shawl-Lapel Tuxedo, Dress Shirt and Bow Tie | S.T Tailor",
+    description: "Compare S.T Tailor’s black shawl-lapel tuxedo and white pleated dress shirt. Check the collar, bow tie, shirt front and cuffs together at a fitting.",
+    summary: ["A black shawl-lapel tuxedo and a white pleated dress shirt from the S.T Tailor archive show what stays visible at the neck and chest. Bring both layers and your accessories to check the proportions together.", "Tuxedo đen ve sam và sơ mi lễ phục trắng xếp ly trong bộ ảnh của S.T Tailor cho thấy những phần còn lộ ra ở cổ và ngực khi phối áo. Hãy mang theo cả hai lớp áo và phụ kiện để thử tỷ lệ tổng thể."],
+    image: "/media/2026/09/st-tailor-gallery-duk-0012.jpg",
+    imageAlt: "Three-quarter view of a black tuxedo with a satin shawl lapel and white dress shirt | Góc ba phần tư của tuxedo đen ve sam satin và sơ mi lễ phục trắng"
+  },
+  {
+    route: "/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/",
+    section: "womenswear",
+    source: "ShowcasePeachDressEmbroideryPlacement.html",
+    labels: ["Embroidery placement on the peach dress", "Bố cục họa tiết trên đầm màu đào"],
+    title: "Embroidery Placement on a Tailored Peach Dress | S.T Tailor",
+    description: "See how leaf embroidery connects the neckline and skirt of S.T Tailor’s peach dress, and which details to review before placing a motif on a tailored dress.",
+    summary: ["Close views of the peach dress reveal how the gold and rust leaves draw the eye from the neckline toward the skirt. Try the proposed motif on the garment before settling its position.", "Ảnh cận đầm màu đào cho thấy lá thêu tông vàng và nâu gạch dẫn ánh nhìn từ đường cổ xuống thân váy. Hãy ướm họa tiết lên trang phục trước khi chốt vị trí."],
+    image: photoSource("peach-dress-neckline-embroidery"),
+    imageAlt: "Gold and rust leaf embroidery below the rounded neckline of a peach dress | Lá thêu tông vàng và nâu gạch bên dưới đường cổ tròn của đầm màu đào"
+  },
+  {
+    route: "/du-an/nina-campos/chuan-bi-trang-phuc-truoc-gio-dien/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposStagewearPreparation.html",
+    labels: ["Preparing a tailored suit before a performance", "Chuẩn bị suit may đo trước giờ diễn"],
+    title: "Preparing a Stage Suit Before a Performance | S.T Tailor",
+    description: "Use S.T Tailor’s Niña Campos collaboration as an example for preparing a tailored stage suit, from transport and soundcheck to final wardrobe checks.",
+    summary: ["Niña Campos wears a pale two-piece suit over a dark top in the performance photographs. Use the visible layers and accessories as a starting point for planning your own wardrobe before a show.", "Trong ảnh biểu diễn, Niña Campos mặc suit hai mảnh sáng màu bên ngoài áo tối. Cách phối các lớp và phụ kiện trong ảnh là gợi ý để bạn chuẩn bị trang phục cho buổi diễn của mình."],
+    image: photoSource("nina-campos-light-suit-stage-group"),
+    imageAlt: "Niña Campos in a pale suit and dark top between two people on stage | Niña Campos mặc suit sáng và áo tối, đứng giữa hai người trên sân khấu"
+  },
+  {
     route: "/san-pham/suit-ba-manh-xam-bac/ao-khoac/",
     section: "suits-and-jackets",
     source: "ShowcaseSilverGreySuitJacket.html",

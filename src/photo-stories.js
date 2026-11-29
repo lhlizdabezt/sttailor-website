@@ -368,7 +368,7 @@ const stories = [
       ["Leaves along the neckline and skirt", "Lá thêu dọc cổ và thân váy", "The neckline holds a small group of leaves. The motif gathers again down one side of the skirt, leaving the other side mostly open so the placement is easy to read. The archive photograph shows how that placement looks from farther away.", "Cổ đầm điểm một nhóm lá nhỏ. Họa tiết tụ lại dọc một bên thân váy, chừa khoảng thoáng ở phía còn lại để bố cục rõ ràng. Ảnh lưu trữ cho thấy cách bố trí họa tiết khi nhìn đầm từ xa hơn."],
       ["Checking the sleeve finish", "Kiểm tra đường hoàn thiện tay áo", "The sleeve close-up shows the stitching and folded edge. When planning embroidery on a new commission, try the garment in motion and review the motif placement at the neckline and sleeve before finishing.", "Ảnh cận tay áo cho thấy đường chỉ và mép gập. Khi đặt may đầm thêu, hãy thử cử động và xem lại vị trí họa tiết ở cổ, tay áo trước khi hoàn thiện."]
     ],
-    related: ["/san-pham/dam-lua-hong-phan-theu-hoa/", "/dich-vu/trang-phuc-nu/"]
+    related: ["/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/san-pham/dam-lua-hong-phan-theu-hoa/", "/dich-vu/trang-phuc-nu/"]
   },
   {
     route: crimson, section: "suits-and-jackets",

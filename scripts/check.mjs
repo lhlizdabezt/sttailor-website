@@ -554,6 +554,12 @@ for (const route of expectedRoutes) {
   if (mapFrames.length !== 1 || /data-map-(?:load|template|panel)/.test(html) || mapInFooter !== (route !== "/lien-he/")) {
     failures.push(`Exactly one direct map is required, in the Contact page or shared footer: ${route}`);
   }
+  const mapFrame = mapFrames[0]?.[0] ?? "";
+  const size = (attribute) => Number(mapFrame.match(new RegExp(`\\b${attribute}="(\\d+)"`))?.[1]);
+  if (!(size("width") >= 200 && size("height") >= 200) || !mapFrame.includes('loading="lazy"') ||
+      !mapFrame.includes('referrerpolicy="strict-origin-when-cross-origin"') || !mapFrame.includes(" allowfullscreen")) {
+    failures.push(`Google Maps needs supported iframe dimensions, lazy loading, an origin-only cross-site referrer and fullscreen: ${route}`);
+  }
   if (!sharedFooter.includes('class="st-footer-v7__map" href="https://maps.app.goo.gl/')) failures.push(`Independent directions link missing: ${route}`);
 }
 const securityText = readFileSync(path.join(dist, ".well-known", "security.txt"), "utf8");
@@ -735,6 +741,15 @@ for (const [asset, minimum, maximum] of [[filmPath, 100_000, 8_000_000], [poster
   if (!existsSync(file) || statSync(file).size < minimum || statSync(file).size > maximum) failures.push(`Gallery film asset is missing or outside its delivery budget: ${asset}`);
 }
 const galleryGraph = JSON.parse(gallery.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
+const galleryPhotoItems = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images")?.itemListElement ?? [];
+if (galleryPhotoItems.length !== galleryContentImages.length || galleryPhotoItems.some(({ position, item }, index) => {
+  const [tag, src] = galleryContentImages[index];
+  const [altEn, altVi] = (tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "").split(" | ", 2);
+  return position !== index + 1 || item?.["@type"] !== "ImageObject" || item.contentUrl !== `https://sttailor.com${src}` ||
+    !item.name?.trim() || !item.alternateName?.trim() ||
+    item.name.replace(/[&<>"']/g, " ") !== altEn?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ") ||
+    item.alternateName.replace(/[&<>"']/g, " ") !== altVi?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ");
+})) failures.push("Gallery image schema must match every editorial photo and its bilingual alt text in page order.");
 const watchPage = readFileSync(path.join(dist, "phim-thu-do", "index.html"), "utf8");
 const watchGraph = JSON.parse(watchPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
 const watchVideos = watchGraph.filter((item) => item["@type"] === "VideoObject");
@@ -778,6 +793,9 @@ const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
 if (llmsText !== llmsText.normalize("NFC") || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText) || !llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định")) failures.push("llms.txt must preserve normalized Vietnamese text.");
 if (!llmsText.includes("[XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)")) failures.push("llms.txt must link to the production XML sitemap.");
+if (!llmsText.includes("](https://maps.app.goo.gl/j8N26uiQUC4J95vT6)") || !llmsText.includes("](https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html)")) {
+  failures.push("llms.txt must link to the official map and Tripadvisor listing.");
+}
 for (const contact of ["tel:+84909556258", "mailto:contact.sttailor@gmail.com", "https://m.me/sttailor.hcm", "https://zalo.me/0909556258", "https://www.instagram.com/sttailorhcm/", "https://wa.me/84909556258"]) {
   if (!llmsText.includes(`](${contact})`)) failures.push(`llms.txt is missing a direct contact channel: ${contact}`);
 }

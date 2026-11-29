@@ -13,7 +13,7 @@ The protocol key is published at `https://sttailor.com/7fef6e584133598b3cb206cc3
 
 Submitted URLs are canonical `https://sttailor.com` page addresses from either the current or prior production release. GitHub Actions caches the pre-deployment manifest for reruns of the same workflow. IndexNow acceptance gives Bing a crawl hint.
 
-`https://sttailor.com/llms.txt` summarizes and links to every canonical page in both languages. Canonical URLs can also serve the page's main content in Markdown when a client sends `Accept: text/markdown`. The Worker uses `Vary: Accept` and distinct asset validators for HTML and Markdown. `Content-Signal` permits search and AI input on canonical content. The HTML, XML sitemap and IndexNow workflow remain the search discovery baseline.
+`https://sttailor.com/llms.txt` summarizes and links to every canonical page in both languages, with direct contact, map and review links. The canonical URLs can serve each page's main content in Markdown when a client sends `Accept: text/markdown`. The Worker uses `Vary: Accept` and distinct asset validators for HTML and Markdown. Markdown responses advertise their canonical URL in the HTTP `Link` header. The release check compares every negotiated response against the verified build. `Content-Signal` permits search and AI input on canonical content, supported by the public HTML, XML sitemap and IndexNow workflow.
 
 Cloudflare Search for Agents is a separate hosted index. The release check reports when Cloudflare advertises the `/.well-known/search` endpoint. Enablement and its usage terms are managed in the Cloudflare zone dashboard.
 

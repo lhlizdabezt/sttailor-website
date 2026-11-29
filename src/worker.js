@@ -88,7 +88,10 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
     const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
     if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
   }
-  if (markdown && isCanonical) headers.set("X-Robots-Tag", "index, follow, max-image-preview:large");
+  if (markdown && isCanonical) {
+    headers.set("Link", `<https://${canonicalHost}${pathname}>; rel=canonical`);
+    headers.set("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+  }
   if (isHtml) {
     // Keep per-page Early Hints outside the limited static asset rule table.
     const stylesheet = isCanonical && buildManifest.routeStyles[pathname];

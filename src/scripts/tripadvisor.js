@@ -5,6 +5,7 @@ const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
 let previousReady;
 let previousHeight;
+let updateFrame;
 
 function addVietnameseLabel(element, translation) {
   if (!element || element.querySelector('[lang="vi"]')) return;
@@ -73,10 +74,18 @@ function updateWidget() {
   shareReviewStatus();
 }
 
-widget.addEventListener("focusout", () => requestAnimationFrame(updateWidget));
-reviewSnippets.addEventListener("load", updateWidget, true);
-reviewSnippets.addEventListener("error", updateWidget, true);
-new MutationObserver(updateWidget).observe(reviewSnippets, {
+function scheduleWidgetUpdate() {
+  if (updateFrame) return;
+  updateFrame = requestAnimationFrame(() => {
+    updateFrame = undefined;
+    updateWidget();
+  });
+}
+
+widget.addEventListener("focusout", scheduleWidgetUpdate);
+reviewSnippets.addEventListener("load", scheduleWidgetUpdate, true);
+reviewSnippets.addEventListener("error", scheduleWidgetUpdate, true);
+new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   subtree: true,
   attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label"],
