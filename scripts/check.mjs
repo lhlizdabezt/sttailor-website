@@ -1,5 +1,5 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
-import { businessProfileFailures, hasContactIntroduction, showroomMapFailures } from "./business-profile-contract.mjs";
+import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -800,6 +800,9 @@ if (!/\[[^\r\n]*First tailoring consultation \/ Buổi tư vấn may đo đầu 
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
 if (llmsText !== llmsText.normalize("NFC") || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText) || !llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định")) failures.push("llms.txt must preserve normalized Vietnamese text.");
+if (!hasOfficialDiscoveryProfiles(llmsText, readFileSync(path.join(dist, "index.html"), "utf8"))) {
+  failures.push("llms.txt must list the ten official social profiles from the LocalBusiness entity exactly once in its profile directory.");
+}
 if (!llmsText.includes("[XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)")) failures.push("llms.txt must link to the production XML sitemap.");
 if (!llmsText.includes(`](${showroomDirectionsUrl})`) || !llmsText.includes("](https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html)")) {
   failures.push("llms.txt must link to the official map and Tripadvisor listing.");
@@ -820,6 +823,7 @@ if (existsSync(path.join(dist, indexNowKeyFile)) && readFileSync(path.join(dist,
   failures.push("IndexNow ownership key file does not contain the expected key.");
 }
 const sitemap = readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+if (Buffer.byteLength(sitemap, "utf8") > 50 * 1024 * 1024) failures.push("The uncompressed sitemap exceeds the 50 MB protocol limit.");
 if (sitemap.includes("/media/sources/")) failures.push("The image sitemap must exclude full-resolution photo archives.");
 const indexNowPageSignatures = manifest.indexNowPageSignatures ?? {};
 if (Object.keys(indexNowPageSignatures).length !== expectedRoutes.length ||
@@ -827,6 +831,7 @@ if (Object.keys(indexNowPageSignatures).length !== expectedRoutes.length ||
   failures.push("The IndexNow release manifest must carry a content signature for every canonical page.");
 }
 const sitemapLocations = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map(([, location]) => location);
+if (sitemapLocations.length > 50_000) failures.push("The sitemap exceeds the 50,000-URL protocol limit.");
 const sitemapUrls = new Set(sitemapLocations);
 if (sitemapLocations.length !== expectedRoutes.length || sitemapUrls.size !== expectedRoutes.length || expectedRoutes.some((route) => !sitemapUrls.has(`https://sttailor.com${route}`)) || sitemap.includes("beta.sttailor.com")) {
   failures.push("Sitemap must list every canonical page exactly once.");

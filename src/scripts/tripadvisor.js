@@ -40,9 +40,20 @@ function updateWidget() {
   for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) :is(dl, dt)")) {
     if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
-  const reviewHeading = reviewSnippets.querySelector(".widSSPReviews > .widSSPH11");
+  const reviewTitle = reviewSnippets.querySelector(".widSSPReviews > .widSSPH11");
+  if (reviewTitle && !reviewTitle.querySelector(".st-tripadvisor__review-heading")) {
+    const heading = document.createElement("span");
+    heading.className = "st-tripadvisor__review-heading";
+    heading.id = "st-tripadvisor-recent-reviews";
+    heading.setAttribute("role", "heading");
+    heading.setAttribute("aria-level", "2");
+    heading.append(...reviewTitle.childNodes);
+    addVietnameseLabel(heading, "Đánh giá gần đây của khách");
+    reviewTitle.append(heading);
+  }
+  const reviewList = reviewSnippets.querySelector(".widSSPReviews .widSSPBullet");
+  if (reviewTitle && reviewList) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
   const action = reviewSnippets.querySelector("#allreviews[href]");
-  addVietnameseLabel(reviewHeading, "Đánh giá gần đây của khách");
   if (action) {
     if (action.href !== listing) action.href = listing;
     if (!action.querySelector('[lang="vi"]')) {

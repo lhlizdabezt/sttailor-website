@@ -103,7 +103,7 @@ export const commissionStories = [
       ["The outside of the jacket", "Mặt ngoài áo khoác", "A white shirt puts the focus on the grey cloth and clean notch lapels. The yellow pocket square sits high in the breast pocket and is the strongest colour in the photograph. Try your preferred shirt and pocket square with the jacket buttoned and open to see how much contrast you want.", "Sơ mi trắng làm nổi chất vải xám và đường ve chữ K. Khăn vàng nhô lên khỏi túi ngực, tạo điểm nhấn màu rõ nhất trong ảnh. Hãy thử áo cùng sơ mi và khăn túi ngực định phối, cả lúc cài khuy lẫn mở vạt, để chọn độ tương phản vừa ý."],
       ["Inside pocket, lining and cuff", "Túi trong, lớp lót và khuy tay", "Turning the jacket exposes the floral pattern beside the pocket and label. Four dark buttons define the sleeve edge, where the close-up also shows the stitching. Bring anything you regularly carry in an inside pocket to your fitting and check how the jacket falls with it in place.", "Khi lật áo, hoa văn lót hiện rõ cạnh túi trong và nhãn. Bốn khuy tối tạo điểm nhấn ở mép tay, còn góc chụp cận cho thấy đường chỉ quanh khuyết. Hãy mang món đồ bạn thường để trong túi áo khi đi thử để xem áo rủ thế nào khi có đồ bên trong."]
     ],
-    related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-xam-lot-hoa-van/", "/du-an/thu-tui-trong-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/", "/du-an/chi-tiet-ao-khoac-xam-bac/", "/dich-vu/suit-may-do/"]
+    related: [greyJacket + "mat-trong-lot-hoa/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-xam-lot-hoa-van/", "/du-an/thu-tui-trong-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/", "/du-an/chi-tiet-ao-khoac-xam-bac/", "/dich-vu/suit-may-do/"]
   },
   {
     route: navyShirt, section: "client-work",

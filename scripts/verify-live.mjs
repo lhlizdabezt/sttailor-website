@@ -1,5 +1,5 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
-import { businessProfileFailures, hasContactIntroduction, showroomMapFailures } from "./business-profile-contract.mjs";
+import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -332,7 +332,7 @@ const robotsText = await readUtf8(robots, "/robots.txt");
 const disclosure = await fetchWithRetry(`${origin}/.well-known/security.txt`);
 const disclosureText = await disclosure.text();
 expect(disclosure.status === 200 && disclosure.headers.get("content-type")?.includes("text/plain") && disclosureText.includes("Contact: mailto:contact.sttailor@gmail.com") && Date.parse(disclosureText.match(/^Expires: (.+)$/m)?.[1] ?? "") > Date.now(), "security.txt must publish a current vulnerability-reporting contact as plain text");
-expect(robots.status === 200 && robots.headers.get("content-type")?.startsWith("text/plain") && robotsText.includes(`Sitemap: ${origin}/sitemap.xml`), "robots.txt is invalid");
+expect(robots.status === 200 && robots.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && robotsText.includes(`Sitemap: ${origin}/sitemap.xml`), "robots.txt is invalid or does not declare UTF-8");
 expect(robots.headers.get("cache-control") === revalidate, "robots.txt does not revalidate before reuse");
 expect(/^User-agent:\s*\*\s*$/mi.test(robotsText) && /^Allow:\s*\/\s*$/mi.test(robotsText) && !/^Disallow:\s*\/\s*$/mi.test(robotsText), "robots.txt must allow public pages to be crawled");
 expect(!/^Disallow:\s*\S+/mi.test(robotsText), "robots.txt must not block a published public resource");
@@ -424,6 +424,7 @@ expect(llms.headers.get("cache-control") === revalidate, "llms.txt does not reva
 expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not declare both audience languages");
 expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
 expect(llms.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && llmsText === llmsText.normalize("NFC") && llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định") && !/\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText), "llms.txt does not serve clean, explicitly declared UTF-8 Vietnamese text");
+expect(hasOfficialDiscoveryProfiles(llmsText, home), "llms.txt does not list the ten official LocalBusiness profiles in its profile directory");
 expect(llmsText === expectedLlms, "Production llms.txt differs from the verified release file");
 
 const indexNowKeyResponse = await fetchWithRetry(`${origin}/${indexNowKeyFile}`);
@@ -439,7 +440,7 @@ const expectedSitemap = expectedBuildRevision ? readFileSync(path.join(dist, "si
 // The edge may serve the previous sitemap briefly after the HTML has updated.
 const { response: sitemap, text: sitemapText } = await fetchTextUntil(`${origin}/sitemap.xml`, discoveryRequest,
   (candidate, text) => candidate.ok && (!expectedSitemap || text === expectedSitemap), expectedSitemap ? 20 : 1);
-expect(sitemap.status === 200 && sitemap.headers.get("content-type")?.includes("xml"), `sitemap.xml returned ${sitemap.status} without XML delivery`);
+expect(sitemap.status === 200 && sitemap.headers.get("content-type")?.toLowerCase() === "application/xml; charset=utf-8", `sitemap.xml returned ${sitemap.status} without UTF-8 XML delivery`);
 expect(sitemap.headers.get("cache-control") === revalidate, "sitemap.xml does not revalidate before reuse");
 if (expectedSitemap) expect(sitemapText === expectedSitemap, "Production sitemap differs from the validated release artifact");
 const sitemapEntries = [...sitemapText.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];

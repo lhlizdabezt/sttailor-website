@@ -10,6 +10,15 @@ export function hasContactIntroduction(html) {
   return /^<span lang="en">.+?<\/span><span lang="vi">.+?<\/span>$/s.test(summary ?? "");
 }
 
+export function hasOfficialDiscoveryProfiles(llmsText, homeHtml) {
+  const schemaText = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const business = schemaText && JSON.parse(schemaText)["@graph"].find((entity) => [entity["@type"]].flat().includes("LocalBusiness"));
+  const section = llmsText.split(/^## /m)
+    .find((entry) => entry.split(/\r?\n/, 1)[0] === "Official profiles / Kênh chính thức") ?? "";
+  const profiles = [...section.matchAll(/^- \[[^\]\n]+\]\((https:\/\/[^\s)]+)\)$/gm)].map(([, url]) => url);
+  return business?.sameAs?.length === followHosts.length && sameEntries(profiles, business.sameAs);
+}
+
 export function businessProfileFailures(footer, schemaGraph) {
   const business = schemaGraph.find((entity) => [entity["@type"]].flat().includes("LocalBusiness"));
   if (!business) return ["LocalBusiness structured data is missing"];

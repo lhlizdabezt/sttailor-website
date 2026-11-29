@@ -43,10 +43,14 @@ const archiveMedia = {
   four: { name: "red-patterned-lining", widths: [360, 480, 672, 768] }
 };
 const staticPrefixes = ["/media/", "/icons/", "/styles/", "/scripts/", "/fonts/"];
-const discoveryFiles = new Set(["/robots.txt", "/sitemap.xml", "/llms.txt"]);
+const discoveryTypes = new Map([
+  ["/robots.txt", "text/plain"],
+  ["/sitemap.xml", "application/xml"],
+  ["/llms.txt", "text/plain"]
+]);
 const hourlyFiles = new Set(["/.well-known/security.txt", "/site.webmanifest", `/${indexNowKeyFile}`]);
 const buildManifests = new Set(["/build-manifest.json", "/image-manifest.json"]);
-const staticFiles = new Set([...discoveryFiles, ...hourlyFiles, ...buildManifests]);
+const staticFiles = new Set([...discoveryTypes.keys(), ...hourlyFiles, ...buildManifests]);
 const immutableAssets = [
   /^\/styles\/(?:page|site)-[a-f0-9]{12}\.css$/,
   /^\/scripts\/(?:site|tripadvisor)-[a-f0-9]{12}\.js$/,
@@ -72,8 +76,9 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   headers.set("X-Frame-Options", "SAMEORIGIN");
   headers.set("Strict-Transport-Security", "max-age=15552000");
   const cacheable = response.ok || response.status === 304;
+  const discoveryType = discoveryTypes.get(pathname);
+  if (discoveryType && cacheable) headers.set("Content-Type", `${discoveryType}; charset=utf-8`);
   if (pathname === "/llms.txt" && cacheable) {
-    headers.set("Content-Type", "text/plain; charset=utf-8");
     headers.set("Content-Language", "en, vi");
     headers.set("Content-Signal", contentSignal);
   }
@@ -112,7 +117,7 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   } else if (cacheable) {
     if (pathname === tripadvisorEmbedPath) {
       headers.set("Cache-Control", `${revalidate}, no-transform`);
-    } else if (isCanonical || isHtml || discoveryFiles.has(pathname) || buildManifests.has(pathname)) {
+    } else if (isCanonical || isHtml || discoveryType || buildManifests.has(pathname)) {
       headers.set("Cache-Control", revalidate);
     } else if (immutableAssets.some((pattern) => pattern.test(pathname))) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");

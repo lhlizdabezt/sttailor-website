@@ -1,6 +1,7 @@
 import { portfolioCollections, portfolioStories } from "./portfolio-stories.js";
 import { garmentCollections, garmentStories } from "./garment-collections.js";
 import { commissionCollections, commissionStories } from "./commission-stories.js";
+import { novemberPhotoCollections, novemberPhotoStories } from "./november-photo-stories.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
 const navyBlazer = "/du-an/phoi-blazer-xanh-navy/";
@@ -21,6 +22,7 @@ const lilacPatternedBlouse = "/san-pham/ao-tim-nhat-hoa-tiet/";
 const tealSetFitting = "/du-an/thu-trang-phuc-xanh-co-vit/";
 
 export const photoCollections = [
+  ...novemberPhotoCollections,
   {
     id: "so-mi-trang-co-dung", route: whiteStandCollarShirt, album: "shirts-trousers",
     labels: ["White stand-collar shirt", "Sơ mi trắng cổ đứng"],
@@ -382,7 +384,8 @@ const stories = [
   },
   ...portfolioStories,
   ...garmentStories,
-  ...commissionStories
+  ...commissionStories,
+  ...novemberPhotoStories
 ];
 
 export function photoSource(file) {

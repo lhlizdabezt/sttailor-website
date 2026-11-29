@@ -147,12 +147,18 @@ test("nested canonical redirects retain query parameters and unknown child paths
   }
 });
 
-test("bilingual HTML and llms.txt declare UTF-8 on GET, HEAD and cache revalidation", async () => {
+test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and cache revalidation", async () => {
   const copy = "Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định";
   const etag = '"bilingual-fixture"';
-  const cases = [["/", "text/html", `<p lang="vi">${copy}</p>`], ["/llms.txt", "text/plain", copy]];
+  const cases = [
+    ["/", "text/html", `<p lang="vi">${copy}</p>`],
+    ["/llms.txt", "text/plain", copy],
+    ["/robots.txt", "text/plain", "User-agent: *\nAllow: /\n"],
+    ["/sitemap.xml", "application/xml", '<?xml version="1.0" encoding="UTF-8"?><urlset/>']
+  ];
   for (const [route, contentType, body] of cases) {
     const url = `https://sttailor.com${route}`;
+    const isBilingual = route === "/" || route === "/llms.txt";
     const textEnv = { ASSETS: { fetch: async (request) => {
       const validated = request.headers.get("If-None-Match") === etag;
       return new Response(!validated && request.method === "GET" ? body : null, {
@@ -164,16 +170,16 @@ test("bilingual HTML and llms.txt declare UTF-8 on GET, HEAD and cache revalidat
       const response = await worker.fetch(new Request(url, { method }), textEnv);
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("Content-Type"), `${contentType}; charset=utf-8`, `${method} ${route}`);
-      assert.equal(response.headers.get("Content-Language"), "en, vi");
-      assert.equal(response.headers.get("Content-Signal"), contentSignal);
+      assert.equal(response.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
+      assert.equal(response.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
       assert.equal(response.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
       assert.equal(await response.text(), method === "GET" ? body : "");
     }
     const cached = await worker.fetch(new Request(url, { headers: { "If-None-Match": etag } }), textEnv);
     assert.equal(cached.status, 304);
     assert.equal(cached.headers.get("Content-Type"), `${contentType}; charset=utf-8`, route);
-    assert.equal(cached.headers.get("Content-Language"), "en, vi");
-    assert.equal(cached.headers.get("Content-Signal"), contentSignal);
+    assert.equal(cached.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
+    assert.equal(cached.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
     assert.equal(cached.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
     assert.equal(cached.body, null);
   }

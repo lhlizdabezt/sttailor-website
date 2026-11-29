@@ -28,6 +28,18 @@ const sourceIcons = path.join(root, "source", "icons");
 const sourceFonts = path.join(root, "source", "fonts");
 const vietnameseFont = "noto-sans-vi-8b0a1d0.woff2";
 const tripadvisorListing = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";
+const officialProfiles = [
+  ["Facebook", "https://www.facebook.com/sttailor.hcm/"],
+  ["Instagram", "https://www.instagram.com/sttailorhcm/"],
+  ["Threads", "https://www.threads.com/@sttailorhcm"],
+  ["WhatsApp", "https://wa.me/84909556258"],
+  ["Zalo", "https://zalo.me/0909556258"],
+  ["LinkedIn", "https://www.linkedin.com/company/sttailorhcm/"],
+  ["YouTube", "https://www.youtube.com/@S.Ttailor"],
+  ["TikTok", "https://www.tiktok.com/@sttailorhcm"],
+  ["Pinterest", "https://www.pinterest.com/sttailorhcm/"],
+  ["Tripadvisor", tripadvisorListing]
+];
 const iconPaths = JSON.parse(readFileSync(path.join(sourceIcons, "manifest.json"), "utf8"));
 const dist = path.join(root, "dist");
 const stylesheetHref = "/styles/site.css";
@@ -438,8 +450,7 @@ function layoutEditorialCopy(html) {
     ["header", "st-showcase__collection"],
     ["div", "st-showcase__details", showcaseDetailsProse],
     ["p", "st-showcase__story-intro"],
-    ["p", "st-payment-methods__note"],
-    ["div", "st-payment-grid"]
+    ["section", "st-payment-methods"]
   ];
   for (const [tag, name, format = bilingualProse] of regions) {
     const range = findElementByClass(html, tag, name);
@@ -1197,7 +1208,7 @@ const derivedContentModified = {
   "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-10-18",
   "Terms.html": "2026-10-18", "Privacy.html": "2026-10-18"
 };
-const photoStorySources = ["src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js"];
+const photoStorySources = ["src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js", "src/november-photo-stories.js"];
 const derivedContentInputs = {
   "About.html": ["src/portfolio-stories.js"],
   "Gallery.html": ["source/media", ...photoStorySources],
@@ -1311,7 +1322,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     paymentAccepted: "Cash (VND only), Bank Transfer, QR, Credit Card, Debit Card, Prepaid Card, Charge Card, Visa, Mastercard, Maestro, American Express, JCB, UnionPay, Discover, Diners Club, RuPay, NAPAS, Apple Pay, Google Pay, Samsung Pay (NFC)",
     hasMap: showroomPlaceUrl,
     knowsAbout: ["Bespoke tailoring", "Clothing alterations", "European suiting cloth", "Vietnamese silk", "Fittings and pattern cutting"],
-    sameAs: ["https://www.facebook.com/sttailor.hcm/", "https://www.instagram.com/sttailorhcm/", "https://www.threads.com/@sttailorhcm", "https://wa.me/84909556258", "https://zalo.me/0909556258", "https://www.linkedin.com/company/sttailorhcm/", "https://www.youtube.com/@S.Ttailor", "https://www.tiktok.com/@sttailorhcm", "https://www.pinterest.com/sttailorhcm/", tripadvisorListing]
+    sameAs: officialProfiles.map(([, url]) => url)
   };
   business.hasOfferCatalog = {
     "@type": "OfferCatalog",
@@ -1792,6 +1803,10 @@ ${llmsSections}
 
 - [Google Maps directions / Chỉ đường trên Google Maps](${showroomDirectionsUrl})
 - [Tripadvisor listing / Trang S.T Tailor trên Tripadvisor](${tripadvisorListing})
+
+## Official profiles / Kênh chính thức
+
+${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
 `.normalize("NFC"), "utf8");
 const assetHeaders = "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=15552000\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/media/sources/*\n  X-Robots-Tag: noindex\n";
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");

@@ -110,6 +110,16 @@ export const tailoringPages = [
     imageAlt: "Consultation desk and tailoring display at S.T Tailor | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
   },
   {
+    route: "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/",
+    source: "GuideShowroomAccess.html",
+    labels: ["Planning a visit with mobility needs", "Chuẩn bị khi cần hỗ trợ đi lại"],
+    title: "Planning a Showroom Visit With Mobility Needs | S.T Tailor",
+    description: "Ask about access to S.T Tailor’s first-floor showroom in Ho Chi Minh City and plan a fitting with seating, a companion or your usual mobility aid.",
+    descriptionVi: "Hỏi về lối lên nhà may S.T Tailor ở lầu 1 tại TP. Hồ Chí Minh. Chuẩn bị buổi thử với ghế ngồi, người đi cùng hoặc dụng cụ hỗ trợ di chuyển.",
+    image: "/media/2026/06/store-sttailor-2.webp",
+    imageAlt: "Interior of the S.T Tailor showroom in Ho Chi Minh City | Bên trong nhà may S.T Tailor tại TP. Hồ Chí Minh"
+  },
+  {
     route: "/cham-soc-khach-hang/thu-do-khi-ngoi/",
     source: "GuideSeatedFittings.html",
     labels: ["Fitting clothes you wear seated", "Thử trang phục khi ngồi"],

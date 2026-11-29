@@ -292,7 +292,7 @@ export const portfolioStories = [
       ["Gold from the pocket to the hem", "Sắc vàng từ túi đến lai áo", "Open the navy jacket and the gold lining becomes the dominant surface. The dark pocket trim echoes the outer fabric. The photograph of the jacket laid flat makes the pocket openings and label placement easy to see.", "Khi mở áo khoác navy, lớp lót vàng trở thành bề mặt nổi bật nhất. Viền túi tối lặp lại màu vải ngoài. Ảnh áo trải phẳng cho thấy rõ miệng túi và vị trí nhãn."],
       ["The edge where the layers meet", "Mép tiếp giáp giữa hai lớp", "At the bottom of the jacket, the gold lining folds before it meets the navy facing. See this junction with the garment on and off the body when comparing linings. A contrast colour can be subtle when the front is closed and much more visible when it opens.", "Ở mép dưới, lớp lót vàng tạo nếp trước khi tiếp giáp nẹp navy. Khi so sánh mẫu lót, hãy xem điểm này cả lúc mặc và khi đặt áo xuống. Màu tương phản chỉ hiện nhẹ khi cài áo và rõ hơn nhiều khi mở vạt."]
     ],
-    related: [liningGuide, "/du-an/buoi-thu-suit-lot-vang/", "/san-pham/ao-khoac-den-lot-do/"]
+    related: [goldLining + "ve-ao-hai-khuy-va-tui-trong/", liningGuide, "/du-an/buoi-thu-suit-lot-vang/", "/san-pham/ao-khoac-den-lot-do/"]
   },
   {
     route: consultation, section: "craft-and-style",
