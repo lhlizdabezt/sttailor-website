@@ -538,6 +538,17 @@ export const showcaseEntries = [
     photoCollection: sandPatchPocketJacket
   },
   {
+    route: "/san-pham/ao-khoac-mau-cat-tui-dap/phoi-quan-va-so-mi/",
+    section: "suits-and-jackets",
+    source: "ShowcaseSandJacketPairings.html",
+    labels: ["Pairing the sand jacket with shirts and trousers", "Phối áo khoác màu cát với sơ mi và quần"],
+    title: "Sand Jacket With White Shirts and Tailored Trousers | S.T Tailor",
+    description: "See how a sand patch-pocket jacket frames a white shirt and dark buttons. Compare shirt and trouser pairings for your own separate jacket fitting.",
+    summary: ["A three-quarter view shows a white cuff beside the rounded patch pocket. Use the picture to compare contrast, shirt length and trouser colours for a jacket worn as a separate.", "Góc nghiêng cho thấy măng sét trắng cạnh túi đắp bo tròn. Dùng ảnh để tham khảo độ tương phản, chiều dài tay sơ mi và màu quần khi phối áo khoác rời."],
+    image: photoSource("sand-patch-pocket-jacket-01"),
+    imageAlt: "Sand patch-pocket jacket at an angle showing a white shirt cuff beside the rounded pocket | Góc nghiêng áo khoác màu cát, thấy măng sét sơ mi trắng cạnh túi đắp bo tròn"
+  },
+  {
     route: "/san-pham/ao-khoac-navy-ve-chu-k/",
     section: "suits-and-jackets",
     source: "ShowcaseNavyNotchJacket.html",

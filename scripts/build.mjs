@@ -1577,11 +1577,13 @@ function buildImageManifest() {
   return Object.keys(imageManifest).length;
 }
 
-function assertGalleryHasNoDuplicates() {
+function assertGalleryPhotoCoverage(assets) {
+  const brandAssets = new Set([
+    "2026/06/chu-ky-Son.webp", "2026/06/chu-ky-thinh.webp",
+    "2026/09/LinkedInLogo.png", "2026/09/logo-sttailor-1000x1024.png", "2026/09/logo-sttailor.png"
+  ]);
   const gallery = transformGallery(readSource("Gallery.html"));
-  const refs = [...gallery.matchAll(/<img\b[^>]*\bsrc="\/media\/([^\"]+)"[^>]*>/gi)]
-    .map((match) => match[1])
-    .filter((asset) => !/(?:logo-sttailor|LinkedInLogo)/i.test(asset));
+  const refs = imagePaths(gallery).map((src) => decodeURIComponent(src.slice("/media/".length)));
   const photosByDigest = new Map();
   for (const asset of refs) {
     const digest = createHash("sha256").update(readFileSync(path.join(sourceMedia, asset))).digest("hex");
@@ -1589,6 +1591,16 @@ function assertGalleryHasNoDuplicates() {
       throw new Error(`Gallery photos have identical contents: ${photosByDigest.get(digest)} and ${asset}`);
     }
     photosByDigest.set(digest, asset);
+  }
+  const galleryAssets = new Set(refs);
+  const publishedAssets = new Set(assets);
+  const sourceImages = readdirSync(sourceMedia, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(entry.name))
+    .map((entry) => path.relative(sourceMedia, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
+  const unpublished = sourceImages.filter((asset) => !publishedAssets.has(asset));
+  const missingFromGallery = sourceImages.filter((asset) => !brandAssets.has(asset) && !galleryAssets.has(asset));
+  if (unpublished.length || missingFromGallery.length) {
+    throw new Error(`Versioned images missing from publication or the Gallery:\n${[...new Set([...unpublished, ...missingFromGallery])].join("\n")}`);
   }
 }
 
@@ -1602,7 +1614,7 @@ if (missingAssets.length) throw new Error(`Versioned media source is incomplete:
 // This keeps local validation reliable without changing deployed output.
 rmSync(dist, { recursive: true, force: true, maxRetries: 5, retryDelay: 250 });
 mkdirSync(dist, { recursive: true });
-assertGalleryHasNoDuplicates();
+assertGalleryPhotoCoverage(assets);
 copyAssets(assets);
 copyPublicPhotoArchives();
 copyGalleryFilm();

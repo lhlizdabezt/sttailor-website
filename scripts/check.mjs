@@ -810,6 +810,15 @@ const guideMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath
 if (!/\[[^\r\n]*First tailoring consultation \/ Buổi tư vấn may đo đầu tiên[^\r\n]*\]\(<https:\/\/sttailor\.com\/cam-nang-may-do\/buoi-tu-van-dau-tien\/>\)/.test(guideMarkdown)) {
   failures.push("A bilingual guide card must remain one Markdown link with labeled languages.");
 }
+const pricingMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/bang-gia/").slice(1))));
+if (!/^From [\d,]+ VND\n\nApprox\. US\$\d+$/m.test(pricingMarkdown) ||
+    !/^Quoted individually\n\nBáo giá riêng theo hạng mục$/m.test(pricingMarkdown) || /VNDApprox\.|individuallyBáo/.test(pricingMarkdown)) {
+  failures.push("Pricing Markdown must separate the VND amounts, reference conversions and bilingual alterations quote.");
+}
+const aboutMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/gioi-thieu/").slice(1))));
+if (!/^Vải Ý tinh tế\n\nSupple handle,/m.test(aboutMarkdown)) {
+  failures.push("About Markdown must separate the cloth caption from its supporting copy.");
+}
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
 if (llmsText !== llmsText.normalize("NFC") || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText) || !llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định")) failures.push("llms.txt must preserve normalized Vietnamese text.");

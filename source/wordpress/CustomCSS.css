@@ -1334,7 +1334,7 @@ textarea {
   margin: 0 !important;
   color: var(--st-ink) !important;
   font-family: var(--st-font-vietnamese) !important;
-  font-size: 14px !important;
+  font-size: 15px !important;
   font-style: normal;
   font-weight: 500;
   line-height: 1.75 !important;
@@ -6232,7 +6232,7 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-jump {
   background: #39261b !important;
   color: #fff8ec !important;
   -webkit-text-fill-color: #fff8ec !important;
-  font: 750 14px/1.45 var(--st-font-copy-local) !important;
+  font: 750 15px/1.45 var(--st-font-copy-local) !important;
   letter-spacing: .035em !important;
   text-align: left !important;
   text-decoration: none !important;
@@ -7960,15 +7960,15 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__record-title > span[lang
   line-height:1.56 !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p:not(.st-lux-provenance__record-title) {
-  font-size:15px !important;
+  font-size:16px !important;
   line-height:1.75 !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p[lang="vi"] {
-  font-size:14px !important;
+  font-size:15px !important;
   line-height:1.68 !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note {
-  font-size:14px !important;
+  font-size:16px !important;
   line-height:1.7 !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note > span[lang="vi"] {
@@ -8021,10 +8021,6 @@ html body .st-lux-page.st-lux-about .st-lux-gallery-redirect p:not(.st-lux-eyebr
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth p { font-size:14px !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth p[lang="vi"] { font-size:13px !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__record-title { font-size:25px !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p:not(.st-lux-provenance__record-title) { font-size:14px !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p[lang="vi"] { font-size:13px !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note { font-size:13px !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note > span[lang="vi"] { font-size:12px !important; }
   html body .st-lux-page.st-lux-about .st-lux-gallery-redirect .st-lux-eyebrow { font-size:13px !important; }
   html body .st-lux-page.st-lux-about .st-lux-gallery-redirect h2 { font-size:clamp(30px,8.2vw,39px) !important; }
   html body .st-lux-page.st-lux-about .st-lux-gallery-redirect p:not(.st-lux-eyebrow) { font-size:16px !important; }

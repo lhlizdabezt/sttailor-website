@@ -7,6 +7,16 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
     filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
     replacement: (content, node) => `\n\n${"#".repeat(Number(node.nodeName.slice(1)))} ${content.replace(/\s+/g, " ").trim()}\n\n`
   });
+  converter.addRule("supportingCopy", {
+    filter: (node) => node.nodeName === "SMALL" && node.getAttribute("lang") !== "vi",
+    replacement: (content, node) => {
+      if (!node.previousSibling?.textContent.trim()) return content;
+      if (["P", "FIGCAPTION"].includes(node.parentNode.nodeName) && !node.closest("a")) {
+        return `\n\n${content}`;
+      }
+      return ` ${content}`;
+    }
+  });
   converter.addRule("languageBoundaries", {
     filter: (node) => ["SPAN", "SMALL", "EM", "B"].includes(node.nodeName) && node.getAttribute("lang") === "vi",
     replacement: (content, node) => {
@@ -33,6 +43,10 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
       const destination = url.href.replaceAll("<", "%3C").replaceAll(">", "%3E");
       return `${isImage ? "!" : ""}[${label}](<${destination}>)`;
     }
+  });
+  converter.addRule("hiddenDecoration", {
+    filter: (node) => node.getAttribute("aria-hidden") === "true",
+    replacement: () => ""
   });
   const body = converter.turndown(main)
     .replaceAll(/ +\n/g, "\n")

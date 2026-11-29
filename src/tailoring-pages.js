@@ -90,6 +90,26 @@ export const tailoringPages = [
     imageAlt: "A tailor and a client holding a garment bag at the showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may"
   },
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/",
+    source: "GuideInternationalGarmentDelivery.html",
+    labels: ["Preparing an overseas garment delivery", "Chuẩn bị giao trang phục ra nước ngoài"],
+    title: "Overseas Delivery for Tailored Garments | S.T Tailor",
+    description: "Plan overseas delivery for a tailored garment. Review the recipient’s details, courier quote, customs arrangements and tracking before dispatch.",
+    descriptionVi: "Chuẩn bị giao trang phục may đo ra nước ngoài. Kiểm tra thông tin người nhận, báo giá vận chuyển, thủ tục hải quan và cách theo dõi kiện hàng trước khi gửi.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and a client holding a garment bag at the showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may"
+  },
+  {
+    route: "/bao-quan-giat-la/bao-quan-lop-lot-va-phu-lieu/",
+    source: "GuideCareForLiningsAndTrim.html",
+    labels: ["Caring for linings and decorative trim", "Bảo quản lớp lót và phụ liệu trang trí"],
+    title: "Care for Tailoring With Linings and Trim | S.T Tailor",
+    description: "Check the care instructions for a finished garment with lining, embroidery, covered buttons or piping. Know what to tell your cleaner or tailor.",
+    descriptionVi: "Xem cách đọc hướng dẫn bảo quản trang phục có lớp lót, chi tiết thêu, khuy bọc vải hoặc đường viền. Biết những thông tin nên trao đổi với tiệm giặt là hoặc thợ may.",
+    image: "/media/2026/11/st-tailor-grey-jacket-floral-lining-inside-pocket.webp",
+    imageAlt: "Floral lining and an inside pocket in a grey tailored jacket | Lớp lót hoa và túi trong của áo khoác xám may đo"
+  },
+  {
     route: "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/",
     source: "GuideStagewearBetweenShows.html",
     labels: ["Caring for stagewear between shows", "Bảo quản trang phục giữa các buổi diễn"],
