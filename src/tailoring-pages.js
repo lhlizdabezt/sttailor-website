@@ -230,6 +230,16 @@ export const tailoringPages = [
     imageAlt: "Client wearing a navy formal suit, front view | Khách mặc suit lễ phục xanh navy, góc chính diện"
   },
   {
+    route: "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/mot-bo-suit-hai-cach-phoi/",
+    source: "GuideWeddingSuitTwoLooks.html",
+    labels: ["One wedding suit for the ceremony and reception", "Một bộ suit cho lễ cưới và tiệc cưới"],
+    title: "One Wedding Suit for the Ceremony and Reception | S.T Tailor",
+    description: "Plan two wedding looks around one tailored suit. Bring both shirts and accessories to the fitting and check the collar, cuffs and trouser hem before choosing.",
+    descriptionVi: "Phối hai bộ trang phục cưới từ một bộ suit may đo. Mang hai sơ mi cùng phụ kiện đến buổi thử để kiểm tra cổ áo, măng sét và lai quần trước khi chọn.",
+    image: "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg",
+    imageAlt: "Full-length portrait in a navy suit, white shirt and burgundy tie | Chân dung toàn thân trong suit navy, sơ mi trắng và cà vạt đỏ rượu"
+  },
+  {
     route: "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/chon-suit-cho-le-cuoi-ngoai-troi/",
     source: "GuideOutdoorWeddingSuit.html",
     labels: ["Choosing a suit for an outdoor wedding", "Chọn suit cho lễ cưới ngoài trời"],
@@ -250,6 +260,16 @@ export const tailoringPages = [
     imageAlt: "Tailor and client holding a garment bag at S.T Tailor | Thợ may và khách cầm túi đựng trang phục tại S.T Tailor"
   },
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/thu-lai-khi-thay-doi-so-do/",
+    source: "GuideRefittingGarment.html",
+    labels: ["Refitting a garment after your measurements change", "Thử lại trang phục khi số đo thay đổi"],
+    title: "Refitting a Suit After Your Measurements Change | S.T Tailor",
+    description: "Bring an existing suit back for a fit assessment. Learn what to check at home and how seam allowances, pockets and earlier alterations affect the options.",
+    descriptionVi: "Mang bộ suit đang có đến kiểm tra phom. Xem các điểm nên thử trước ở nhà và phần vải chừa, túi, lần chỉnh trước ảnh hưởng ra sao đến cách sửa.",
+    image: "/media/2026/09/st-tailor-client-fitting-suit-back.jpg",
+    imageAlt: "Back of a black suit while the client checks the fit at the showroom mirror | Mặt sau bộ suit đen khi khách kiểm tra phom trước gương tại nhà may"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-gia-va-dat-may/",
     source: "GuideOrderQuotation.html",
     labels: ["Quotations and orders", "Báo giá và đặt may"],
@@ -268,6 +288,16 @@ export const tailoringPages = [
     descriptionVi: "Chuẩn bị thông tin để nhận đồ S.T Tailor tại khách sạn, một địa chỉ trong nước hoặc ở nước ngoài.",
     image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
     imageAlt: "A client and tailor hold a garment bag at S.T Tailor | Khách và thợ may cầm túi đựng trang phục tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-den-khach-san/",
+    source: "GuideHotelDelivery.html",
+    labels: ["Hotel delivery for a tailoring order", "Giao trang phục đến khách sạn"],
+    title: "Hotel Delivery for a Tailoring Order in HCMC | S.T Tailor",
+    description: "Arrange delivery to your hotel in Ho Chi Minh City. Check reception’s parcel policy, share your checkout time and plan how to inspect the garment before leaving.",
+    descriptionVi: "Sắp xếp giao trang phục đến khách sạn tại TP. Hồ Chí Minh. Hỏi lễ tân cách nhận kiện, báo giờ trả phòng và dự trù thời gian kiểm tra đồ trước khi đi.",
+    image: "/media/2026/09/st-tailor-gallery-international-client-one.jpg",
+    imageAlt: "An S.T Tailor team member and a client holding a garment bag at the showroom | Đại diện S.T Tailor và khách cầm túi trang phục tại nhà may"
   },
   {
     route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/",

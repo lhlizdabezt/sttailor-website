@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import json
 from argparse import ArgumentParser
+from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from io import BytesIO
+from os import cpu_count
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -122,6 +124,41 @@ def build_share_preview(image: Image.Image, relative: Path, output_root: Path) -
     return {"src": public_path(target_relative), "width": preview.width, "height": preview.height}
 
 
+def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[str, object]]:
+    source, relative, responsive_root, home_card, feature_image = task
+    asset = relative.as_posix()
+    try:
+        with Image.open(source) as opened:
+            check_public_metadata(opened, relative)
+            image = ImageOps.exif_transpose(opened)
+            width, height = image.size
+            candidates = ICON_WIDTHS if "logo" in source.stem.lower() else CONTENT_WIDTHS
+            variants = [
+                {"src": build_variant(image, relative, candidate, responsive_root), "width": candidate}
+                for candidate in candidates if candidate < width
+            ]
+            if asset in {HOME_HERO, GALLERY_HERO}:
+                variants.append({"src": build_variant(image, relative, width, responsive_root), "width": width})
+            # Compare the rendered pixels after applying the stored orientation.
+            decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
+            entry = {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": variants}
+            if asset == HOME_HERO:
+                entry.update(build_mobile_hero(image, relative, responsive_root))
+            if home_card:
+                entry["mobile_avif"] = [
+                    {"src": build_variant(image, relative, candidate, responsive_root, avif_quality=58), "width": candidate}
+                    for candidate in CONTENT_WIDTHS if candidate <= 768 and candidate < width
+                ]
+            if feature_image:
+                entry["responsive_avif"] = [
+                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=58), "width": variant["width"]}
+                    for variant in variants if variant["width"] <= 1200
+                ]
+            return asset, entry
+    except (OSError, ValueError) as error:
+        raise RuntimeError(f"Could not inspect {relative}: {error}") from error
+
+
 def main() -> int:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("source_media", type=Path)
@@ -136,45 +173,21 @@ def main() -> int:
     feature_images = set(args.feature_image)
     responsive_root = output_manifest.parent / "media" / "_responsive"
     brand_icon_root = output_manifest.parent / "icons"
-    metadata: dict[str, dict[str, object]] = {}
-    processed = 0
-
-    for source in sorted(source_root.rglob("*")):
-        if not source.is_file() or source.suffix.lower() not in SOURCE_EXTENSIONS:
-            continue
-        relative = source.relative_to(source_root)
-        try:
-            with Image.open(source) as opened:
-                check_public_metadata(opened, relative)
-                image = ImageOps.exif_transpose(opened)
-                width, height = image.size
-                variants = []
-                responsive_widths = ICON_WIDTHS if "logo" in source.stem.lower() else CONTENT_WIDTHS
-                is_cover = relative.as_posix() in {HOME_HERO, GALLERY_HERO}
-                for candidate in responsive_widths:
-                    if candidate < width:
-                        variants.append({"src": build_variant(image, relative, candidate, responsive_root), "width": candidate})
-                # Compare the rendered pixels after applying the stored orientation.
-                decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
-                entry = {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": variants}
-                if is_cover:
-                    variants.append({"src": build_variant(image, relative, width, responsive_root), "width": width})
-                if relative.as_posix() == HOME_HERO:
-                    entry.update(build_mobile_hero(image, relative, responsive_root))
-                if relative.as_posix() in home_cards:
-                    entry["mobile_avif"] = [
-                        {"src": build_variant(image, relative, candidate, responsive_root, avif_quality=58), "width": candidate}
-                        for candidate in CONTENT_WIDTHS if candidate <= 768 and candidate < width
-                    ]
-                if relative.as_posix() in feature_images:
-                    entry["responsive_avif"] = [
-                        {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=58), "width": variant["width"]}
-                        for variant in variants if variant["width"] <= 1200
-                    ]
-                metadata[relative.as_posix()] = entry
-                processed += 1
-        except (OSError, ValueError) as error:
-            raise RuntimeError(f"Could not inspect {relative}: {error}") from error
+    relative_paths = [source.relative_to(source_root) for source in sorted(source_root.rglob("*"))
+                      if source.is_file() and source.suffix.lower() in SOURCE_EXTENSIONS]
+    tasks = [(source_root / relative, relative, responsive_root,
+              relative.as_posix() in home_cards, relative.as_posix() in feature_images) for relative in relative_paths]
+    output_names = [relative.with_suffix("").as_posix().casefold() for relative in relative_paths]
+    if Path(HOME_HERO) in relative_paths:
+        hero = Path(HOME_HERO)
+        output_names.append(hero.with_name(f"{hero.stem}-portrait").as_posix())
+    worker_count = min(4, cpu_count() or 1, len(tasks))
+    # When source extensions share a stem, preserve the serial write order of stable URLs.
+    if worker_count > 1 and len(set(output_names)) == len(output_names):
+        with ProcessPoolExecutor(max_workers=worker_count) as pool:
+            metadata = dict(pool.map(inspect_image, tasks, chunksize=4))
+    else:
+        metadata = dict(map(inspect_image, tasks))
 
     for asset in sorted(set(args.share_images)):
         relative = Path(asset)
@@ -197,7 +210,7 @@ def main() -> int:
             canvas.save(brand_icon_root / f"sttailor-{name}-{size}.png", "PNG", optimize=True)
 
     output_manifest.write_text(json.dumps(metadata, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"Image metadata: {processed} originals, responsive WebP variants generated.")
+    print(f"Image metadata: {len(tasks)} originals, responsive WebP variants generated.")
     return 0
 
 

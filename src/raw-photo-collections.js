@@ -1,0 +1,218 @@
+const collections = [
+  {
+    id: "mat-tien-le-thanh-ton", route: "/du-an/mat-tien-nha-may-le-thanh-ton/", album: "showroom", section: "client-work",
+    labels: ["The Lê Thánh Tôn showroom from the street", "Mặt tiền nhà may trên đường Lê Thánh Tôn"],
+    summary: ["Street photographs show S.T Tailor’s first-floor windows, projecting signs and slatted frontage in daylight and after dusk.", "Ảnh từ đường phố cho thấy ô cửa tầng một, các biển hiệu nhô ra và mặt tiền nan gỗ của S.T Tailor ban ngày lẫn lúc lên đèn."],
+    description: "See the street approach to S.T Tailor in Tân Định, from its first-floor windows and brass-coloured lettering to the sign above the pavement.",
+    photos: [
+      ["le-thanh-ton-shopfronts-at-dusk", "Street-level view of the lit storefronts on Lê Thánh Tôn with the S.T Tailor window above.", "Góc đường Lê Thánh Tôn lúc lên đèn, với ô cửa S.T Tailor ở tầng trên."],
+      ["tall-showroom-frontage-at-dusk", "Vertical view of the building and lit first-floor tailoring display at dusk.", "Góc dọc tòa nhà lúc chạng vạng, thấy gian trưng bày may đo sáng đèn ở tầng một."],
+      ["tailoring-sign-approach-from-pavement", "Pavement approach to the showroom, with the projecting bespoke tailoring sign and neighbouring awnings.", "Lối tiếp cận từ vỉa hè, với bảng may đo nhô ra cạnh các mái hiên."],
+      ["tailoring-sign-over-street-level-window", "Upward view from the pavement beside the glass shopfront below S.T Tailor.", "Góc nhìn lên từ vỉa hè bên cửa kính ở tầng trệt phía dưới S.T Tailor."],
+      ["tailoring-vest-sign-from-below", "Daylight close-up of the hanging waistcoat-shaped tailoring sign seen from below.", "Cận cảnh ban ngày của bảng hiệu hình áo ghi-lê nhìn từ dưới lên."],
+      ["projecting-tailoring-crest", "Side view of the projecting tailoring sign and its bracket on the exterior wall.", "Góc nghiêng bảng hiệu may đo và giá đỡ gắn trên tường ngoài."],
+      ["daylight-showroom-building-from-across-street", "The first-floor showroom balcony and street-level windows seen from across Lê Thánh Tôn.", "Ban công tầng một và các cửa kính tầng trệt nhìn từ phía đối diện đường Lê Thánh Tôn."],
+      ["tailoring-lettering-on-wooden-slats", "S.T Tailor lettering across the slatted first-floor facade seen from pavement level.", "Dòng chữ S.T Tailor trên mặt tiền nan gỗ tầng một nhìn từ vỉa hè."]
+    ],
+    details: [
+      ["Find the first-floor showroom", "Nhận ra nhà may ở tầng một", "Look for the tailoring lettering across the slatted frontage above the street-level shops. The projecting signs are easier to see from the pavement. Use the entrance photos on Contact to locate the stairs after you reach 258 Lê Thánh Tôn.", "Hãy tìm dòng chữ may đo trên mặt tiền nan gỗ phía trên các cửa hàng tầng trệt. Biển hiệu nhô ra dễ thấy hơn khi đứng trên vỉa hè. Khi đến số 258 Lê Thánh Tôn, xem ảnh lối vào ở trang Liên hệ để tìm cầu thang."]
+    ],
+    related: ["/lien-he/", "/du-an/khong-gian-trung-bay-le-thanh-ton/", "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/"]
+  },
+  {
+    id: "trung-bay-le-thanh-ton", route: "/du-an/khong-gian-trung-bay-le-thanh-ton/", album: "showroom", section: "client-work",
+    labels: ["Inside the Lê Thánh Tôn showroom", "Bên trong nhà may trên đường Lê Thánh Tôn"],
+    summary: ["Follow the garment rails from the showroom entrance to the fitting area. The displays bring finished jackets, shirts and shoes into view at different heights.", "Theo dãy giá treo từ cửa nhà may đến khu vực thử đồ. Áo khoác, sơ mi và giày hoàn thiện được trưng bày ở nhiều độ cao."],
+    description: "Tour the S.T Tailor showroom in Ho Chi Minh City through photographs of the garment rails, dress forms, shoe shelves and fitting area.",
+    photos: [
+      ["showroom-light-jackets-under-brass-rail", "Light jackets under the upper brass rail, with the darker garments above in view.", "Các áo khoác sáng dưới thanh đồng, phía trên là hàng trang phục tối màu."],
+      ["black-jacket-beside-white-shirt-display", "A black evening jacket and a white shirt displayed on separate tailoring forms.", "Áo lễ phục đen và sơ mi trắng trưng bày trên hai ma-nơ-canh riêng."],
+      ["rail-of-jackets-along-textured-wall", "Tailored jackets on two levels along the textured showroom wall.", "Áo khoác may đo treo trên hai tầng giá dọc theo tường vân nổi."],
+      ["showroom-aisle-toward-curtains-and-chair", "View along the garment rail towards the curtain and chair in the showroom.", "Góc dọc giá treo trang phục hướng về rèm và ghế trong nhà may."],
+      ["rust-and-neutral-tailored-garments", "A rust-coloured garment beside pale jackets on the showroom rail.", "Trang phục màu đỏ gạch cạnh các áo khoác sáng trên giá trưng bày."],
+      ["evening-and-ivory-jackets-on-forms", "Ivory and dark evening jackets on forms beside a pair of brown shoes.", "Áo khoác trắng ngà và áo lễ phục tối trên ma-nơ-canh cạnh đôi giày nâu."]
+    ],
+    details: [
+      ["Compare the whole outfit", "Đối chiếu tổng thể trang phục", "A jacket on a form lets you compare the lapel and shoulder alongside the shirt. Looking from farther away brings in the trouser line and the balance of the whole outfit. Bring the footwear you plan to use if you also want to check the length of your trousers.", "Áo khoác trên ma-nơ-canh giúp nhìn ve và đường vai cùng với sơ mi. Lùi lại một chút để quan sát đường quần và sự cân đối của cả bộ. Nếu muốn kiểm tra chiều dài quần, hãy mang đôi giày dự định sử dụng."]
+    ],
+    related: ["/du-an/mat-tien-nha-may-le-thanh-ton/", "/du-an/thu-vien-vai/", "/quy-trinh-thu-do/"]
+  },
+  {
+    id: "mau-vai-va-co-so-mi", route: "/du-an/ke-mau-vai-va-co-so-mi/", album: "cloth", section: "craft-and-style",
+    labels: ["Cloth books and shirt-collar samples", "Sách mẫu vải và mẫu cổ sơ mi"],
+    summary: ["Cloth books and an open swatch card show how fabrics can be compared before choosing a shirt collar.", "Sách mẫu vải và thẻ mẫu mở cho thấy cách so sánh chất vải trước khi chọn cổ sơ mi."],
+    description: "Browse cloth books and a woven swatch, then see how to compare shirt collars at a fitting in the S.T Tailor showroom.",
+    photos: [
+      ["suiting-cloth-books-on-recessed-shelf", "Rows of cloth sample books in different colours on the recessed shelf.", "Các sách mẫu vải nhiều màu đặt liền nhau trên kệ âm."],
+      ["woven-cloth-sample-and-book-covers", "Fabric books alongside an open blue sample card and a roll of light cloth.", "Sách mẫu vải đặt cạnh thẻ mẫu xanh đang mở và cuộn vải sáng."]
+    ],
+    details: [
+      ["Compare cloth and collar together", "So sánh vải và cổ áo cùng nhau", "Hold a swatch next to your intended jacket or shirt, then look at both in daylight. When choosing a shirt collar, place the example under the jacket lapels and check the space around the neck with the intended tie or an open top button.", "Đặt mẫu vải cạnh áo khoác hoặc sơ mi dự định phối rồi quan sát cả hai dưới ánh sáng ban ngày. Khi chọn cổ sơ mi, đặt mẫu dưới ve áo khoác và xem khoảng trống quanh cổ khi đeo cà vạt hoặc mở khuy trên cùng."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/chon-vai-may-do/vai-len-y/", "/du-an/chi-tiet-so-mi-may-do/"]
+  },
+  {
+    id: "phoi-so-mi-va-ao-le-phuc", route: "/san-pham/so-mi-trang-va-ao-le-phuc-den/", album: "tuxedo", section: "suits-and-jackets",
+    labels: ["White shirt and black evening jacket", "Sơ mi trắng và áo lễ phục đen"],
+    summary: ["A white shirt and dark trousers on a form show the base of a formal outfit. A closer sleeve photograph shows how the pale cuff appears under a black jacket.", "Sơ mi trắng và quần tối trên ma-nơ-canh thể hiện lớp nền của bộ lễ phục. Ảnh cận phần tay cho thấy măng sét sáng lộ dưới áo khoác đen."],
+    description: "See how a white shirt, black trousers and an evening jacket work together. Check the cuff and the shoulder line before a formal fitting.",
+    photos: [
+      ["white-formal-shirt-and-trousers-side-view", "Side view of a white formal shirt tucked into black trousers on a dress form.", "Góc nghiêng sơ mi lễ phục trắng sơ vin cùng quần tây đen trên ma-nơ-canh."],
+      ["black-evening-sleeve-and-white-cuff", "Black evening jacket sleeve with a white shirt cuff visible below the dark button row.", "Tay áo lễ phục đen để lộ măng sét trắng bên dưới hàng khuy tối màu."]
+    ],
+    details: [
+      ["Keep the shirt cuff visible", "Quan sát phần măng sét lộ ra", "Try the shirt and the jacket together. With both arms resting at your sides, compare the visible band of shirt cuff on each arm, then bend your elbows. The cuff should move freely beneath the jacket sleeve.", "Hãy thử sơ mi và áo khoác cùng nhau. Khi thả hai tay, so phần măng sét lộ ra ở mỗi bên, sau đó gập khuỷu tay. Măng sét cần cử động thoải mái dưới tay áo khoác."]
+    ],
+    related: ["/san-pham/tuxedo-den-ve-sam/", "/san-pham/so-mi-le-phuc-xep-ly/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  },
+  {
+    id: "ao-khoac-xanh-tren-phom", route: "/san-pham/ao-khoac-xanh-tren-ma-no-canh/", album: "suits", section: "suits-and-jackets",
+    labels: ["Blue jackets from front to profile", "Áo khoác xanh từ chính diện đến góc nghiêng"],
+    summary: ["Blue jackets on dress forms show different front fastenings, lapel shapes and ways to style a pale shirt.", "Các áo khoác xanh trên ma-nơ-canh cho thấy sự khác biệt về hàng khuy, dáng ve và cách phối sơ mi sáng màu."],
+    description: "Compare blue tailored jackets shown straight on and in profile, with single- and double-breasted fronts, light shirts and pocket-square styling.",
+    photos: [
+      ["blue-double-breasted-jacket-three-quarter-on-form", "Three-quarter view of a blue double-breasted jacket and white shirt on a dress form.", "Góc ba phần tư áo khoác xanh hai hàng khuy và sơ mi trắng trên ma-nơ-canh."],
+      ["blue-jacket-with-yellow-square-close-front", "Blue jacket front with a yellow pocket square above a light shirt and tie.", "Thân trước áo khoác xanh với khăn túi ngực vàng, phối sơ mi và cà vạt sáng."],
+      ["blue-jacket-angled-shoulder-with-yellow-square", "Three-quarter profile of the blue jacket with shoulder, sleeve and yellow pocket square visible.", "Góc ba phần tư áo khoác xanh, thấy rõ vai, tay áo và khăn túi ngực vàng."],
+      ["blue-jacket-with-white-shirt-in-profile", "Side view of a dark blue jacket over a white shirt on the showroom form.", "Góc nghiêng áo khoác xanh đậm phối sơ mi trắng trên ma-nơ-canh."],
+      ["blue-jacket-with-white-shirt-and-welt", "Front view of a dark blue jacket and white shirt, with the chest welt and cuffs visible.", "Mặt trước áo khoác xanh đậm và sơ mi trắng, thấy miệng túi ngực cùng măng sét."]
+    ],
+    details: [
+      ["Look at the shoulder from the side", "Quan sát đường vai từ bên hông", "The frontal photographs show the distance between the lapels and the chest welt. The side photographs show how the sleeve falls from the shoulder. Compare both views before deciding how defined you want the shoulder to look on your own jacket.", "Ảnh chính diện cho thấy khoảng cách giữa ve áo và miệng túi ngực. Ảnh nghiêng thể hiện cách tay áo rủ xuống từ vai. Hãy so cả hai góc trước khi chọn mức độ rõ nét cho đường vai áo của mình."]
+    ],
+    related: ["/san-pham/blazer-xanh-hai-hang-khuy/", "/san-pham/suit-navy-mot-hang-khuy/", "/du-an/phom-ao-khoac/"]
+  },
+  {
+    id: "ao-khoac-tong-sang-tren-phom", route: "/san-pham/ao-khoac-tong-sang/", album: "suits", section: "suits-and-jackets",
+    labels: ["Light-coloured jacket details", "Chi tiết áo khoác tông sáng"],
+    summary: ["Pale cloth brings the front fastening, lapel edges and stitching into view. See a jacket on a form and the cloth close up.", "Vải sáng làm rõ hàng khuy trước, mép ve và đường may. Xem áo trên ma-nơ-canh và ảnh cận chất vải."],
+    description: "See how a light-coloured tailored jacket shows its lapel edge, tonal fastening and fabric surface in close-up photographs.",
+    photos: [
+      ["ivory-jacket-quarter-view-by-curtain", "Side angle of an ivory jacket with a tonal shirt near the dark showroom curtain.", "Góc nghiêng áo khoác màu ngà cùng sơ mi đồng tông cạnh rèm tối."],
+      ["pale-jacket-front-button-stitched-edge", "Close view of a pale jacket’s front fastening, lapel edge and weave.", "Cận khuy thân trước, mép ve và vân dệt trên áo khoác sáng màu."]
+    ],
+    details: [
+      ["Check pale cloth in the intended light", "Xem vải sáng dưới ánh sáng phù hợp", "Look at the jacket upright as well as in a close photograph. A light surface makes the shape of the front and the tonal buttons easier to see. For a daylight occasion, bring the shirt or top you intend to wear and compare the shades side by side.", "Hãy xem cả dáng áo thẳng đứng lẫn ảnh cận. Mặt vải sáng giúp nhìn rõ dáng thân trước và khuy đồng tông. Nếu mặc ban ngày, mang theo sơ mi hoặc áo trong dự định phối để so hai sắc độ cạnh nhau."]
+    ],
+    related: ["/san-pham/ao-khoac-mau-nga/", "/san-pham/ao-khoac-mau-cat-tui-dap/", "/san-pham/suit-trang-nga-quan-ong-rong/"]
+  },
+  {
+    id: "ao-khoac-tu-dung-den-ngoi", route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", album: "fitting", section: "fittings",
+    labels: ["A fitting from standing to sitting", "Thử áo khoác khi đứng và khi ngồi"],
+    summary: ["Showroom photographs capture clients turning, checking cuffs or sitting while discussing cloth. Each position reveals something different about the fit.", "Ảnh tại nhà may ghi lại khách xoay người, kiểm tra măng sét hoặc ngồi trao đổi về vải. Mỗi tư thế cho thấy một khía cạnh khác của phom đồ."],
+    description: "See client fittings at S.T Tailor in standing, seated and side views. Compare jacket fronts, sleeve movement and the trouser line.",
+    photos: [
+      ["navy-blazer-fitting-hand-in-trouser-pocket", "Standing client in a navy blazer and grey trousers with one hand in a pocket.", "Khách đứng trong blazer navy và quần xám, một tay đặt trong túi quần."],
+      ["navy-blazer-fitting-waist-and-lower-sleeve", "Closer view of the navy blazer at the waist with grey trousers and a relaxed sleeve.", "Góc cận blazer navy ở eo cùng quần xám, tay áo ở tư thế thả lỏng."],
+      ["navy-blazer-fitting-shoulder-in-profile", "Client turns in a navy blazer to check sleeve and shoulder from the side.", "Khách xoay người trong blazer navy để quan sát tay và vai áo từ bên hông."],
+      ["navy-blazer-seated-with-cloth-at-table", "Client in a navy blazer leans towards cloth samples on a small showroom table.", "Khách mặc blazer navy nghiêng người xem mẫu vải trên bàn nhỏ tại nhà may."],
+      ["plum-blazer-open-collar-front-portrait", "Client standing in a plum blazer over a patterned open-collar shirt.", "Khách đứng trong blazer màu mận phối sơ mi họa tiết mở cổ."],
+      ["plum-blazer-full-length-cuff-check", "Full-length photograph of a client checking the sleeve of a plum blazer with pale trousers.", "Ảnh toàn thân khách kiểm tra tay blazer màu mận khi phối quần sáng."],
+      ["plum-blazer-side-view-in-showroom-chair", "Seated profile of a client in a plum blazer, light trousers and dark shoes.", "Góc nghiêng khách ngồi trong blazer màu mận, quần sáng và giày tối."],
+      ["navy-suit-striped-tie-standing-gesture", "A client in a dark suit and striped tie raises a hand while standing at the fitting.", "Khách mặc suit tối và cà vạt sọc giơ một tay khi đứng thử đồ."],
+      ["blue-double-breasted-blazer-side-fitting", "Side portrait of a client wearing a blue double-breasted blazer with grey trousers.", "Chân dung nghiêng khách mặc blazer xanh hai hàng khuy cùng quần xám."],
+      ["white-open-collar-shirt-and-trouser-stance", "Client in an open-collar white shirt and dark trousers stands in the showroom aisle.", "Khách mặc sơ mi trắng mở cổ và quần tối, đứng giữa lối đi nhà may."],
+      ["deep-green-suit-straight-rear-fitting", "Straight rear view of a client standing in a deep green two-piece suit in the showroom.", "Góc sau chính diện của khách đứng trong bộ suit xanh lá đậm hai mảnh tại nhà may."],
+      ["plum-jacket-front-pin-adjustment", "Tailor checks the fastening and front drape of a plum jacket on a standing client.", "Thợ may kiểm tra vị trí khuy và độ rủ thân trước áo khoác màu mận trên người khách."]
+    ],
+    details: [
+      ["Move as you normally do", "Cử động như khi mặc hằng ngày", "Stand naturally first, then sit or reach the way you would when wearing the jacket. The tailor can look for tension at the shoulder, sleeve and front fastening while you describe what you feel. Bring the shirt and trousers you expect to wear most often with the piece.", "Trước tiên hãy đứng tự nhiên, rồi ngồi hoặc đưa tay như khi thực sự mặc áo. Thợ may có thể quan sát độ căng ở vai, tay và vị trí cài khuy khi bạn mô tả cảm giác. Hãy mang theo sơ mi và quần bạn thường dự định phối cùng áo."]
+    ],
+    related: ["/quy-trinh-thu-do/", "/du-an/chi-tiet-phong-thu-do/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  },
+  {
+    id: "khuyet-mang-set-va-ly-quan", route: "/du-an/chi-tiet-so-mi-may-do/khuyet-mang-set-va-ly-quan/", album: "shirts-trousers", section: "craft-and-style",
+    labels: ["Shirt cuffs and trouser creases", "Măng sét sơ mi và ly quần tây"],
+    summary: ["Folded shirts and trousers reveal details that can be easy to miss when the garments are worn, from a contrasting buttonhole to the pressed trouser crease.", "Khi gấp sơ mi và quần tây, có thể thấy những chi tiết ít để ý lúc mặc, từ khuyết viền tương phản đến đường ly được là phẳng."],
+    description: "Look closely at folded S.T Tailor shirts and trousers, including a checked inner collar, dark-trimmed cuff buttonhole and trouser crease.",
+    photos: [
+      ["white-shirt-dark-trousers-on-worktable", "Folded white shirt and dark trousers laid side by side on a worktable.", "Sơ mi trắng và quần tối đã gấp, đặt cạnh nhau trên bàn làm việc."],
+      ["folded-pale-shirt-on-navy-surface", "Pale folded shirt with a pointed collar and cuff against a navy surface.", "Sơ mi sáng gấp gọn với cổ nhọn và măng sét trên nền navy."],
+      ["folded-shirt-and-checked-collar-overhead", "Overhead view of a folded pale shirt with a checked inner collar and cuff laid across the front.", "Góc từ trên xuống của sơ mi sáng gấp gọn, cổ trong ca rô và măng sét đặt ngang thân."],
+      ["shirt-cuff-buttonhole-and-tonal-buttons", "Close-up of a dark-trimmed buttonhole and pale buttons on a white shirt cuff.", "Cận khuyết viền tối và các khuy sáng trên măng sét sơ mi trắng."],
+      ["dark-trouser-fold-waist-and-front-crease", "Dark trousers folded to show the waistband and front crease.", "Quần tây tối màu gấp để lộ cạp và ly giữa thân trước."],
+      ["blue-grey-trousers-folded-pocket-detail", "Folded blue-grey trousers with a close view of the pocket and pressed cloth.", "Quần tây xanh xám gấp gọn, chụp cận túi và bề mặt vải đã là."],
+      ["black-trousers-folded-pair-from-above", "Black tailored trousers folded lengthwise on a pale surface.", "Quần tây đen may đo gấp dọc trên nền sáng."]
+    ],
+    details: [
+      ["Decide where contrast belongs", "Chọn vị trí dùng chi tiết tương phản", "A contrast detail can sit discreetly inside the collar or appear on the cuff at the wrist. If you like a restrained effect, try the shirt with the jacket and check which details show when you wear them together.", "Chi tiết tương phản có thể nằm kín trong cổ hoặc hiện ở măng sét nơi cổ tay. Nếu thích cách phối tiết chế, hãy mặc thử sơ mi cùng áo khoác để xem chi tiết nào lộ ra khi phối cả hai."]
+    ],
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/du-an/ben-trong-cap-quan-tay/", "/san-pham/quan-tay-xanh-xam-xep-ly/"]
+  },
+  {
+    id: "lot-vang-tu-tren-phom", route: "/san-pham/ao-khoac-navy-lot-vang/mat-trong-tren-ma-no-canh/", album: "jacket-craft", section: "suits-and-jackets",
+    labels: ["Navy jacket lining on the dress form", "Mặt lót áo khoác navy trên ma-nơ-canh"],
+    summary: ["See the navy jacket on a form from the front and side, then look inside to see where the gold lining meets the navy facings and pocket openings.", "Xem áo khoác navy trên ma-nơ-canh từ góc chính diện và góc nghiêng, rồi quan sát vị trí lót vàng tiếp giáp nẹp navy và miệng túi ở mặt trong."],
+    description: "Compare the S.T Tailor navy jacket laid flat with its inside-out view on a dress form. See the gold lining, dark facings and pockets.",
+    photos: [
+      ["navy-jacket-flat-with-glimpse-of-gold", "Overhead view of a navy jacket with a strip of gold lining visible at the front.", "Góc từ trên xuống áo khoác navy, lộ một dải lót vàng ở thân trước."],
+      ["gold-lining-label-and-pocket-from-below", "Low-angle view of the label and pocket welt against the jacket’s gold lining.", "Góc thấp thấy nhãn và viền túi trên lớp lót vàng của áo khoác."],
+      ["navy-jacket-gold-lining-straight-on-form", "Straight-on view of the navy jacket turned inside out, showing both gold-lined fronts.", "Mặt trước áo khoác navy lộn mặt trong trên ma-nơ-canh, thấy hai vạt lót vàng."],
+      ["navy-jacket-profile-lapel-and-cuff", "Profile of the navy jacket showing the gold lapel stitch, flap pocket and four dark cuff buttons.", "Góc nghiêng áo khoác navy, thấy chỉ vàng trên ve, túi nắp và bốn khuy tay sẫm màu."],
+      ["navy-two-button-jacket-pale-shirt-on-form", "Front of the navy jacket over a pale shirt, showing its two buttons and two different pocket finishes.", "Mặt trước áo khoác navy phối sơ mi sáng, thấy hai khuy và hai kiểu túi khác nhau."]
+    ],
+    cover: 2,
+    details: [
+      ["Follow the lining around the pocket", "Quan sát lớp lót quanh miệng túi", "On the inside-out jacket, the two fronts can be compared side by side. The navy facing separates the outside cloth from the gold lining. Check the height and depth of your inside pockets with the jacket on, when your hand can reach them naturally.", "Khi lộn áo, có thể so hai vạt trong cạnh nhau. Nẹp navy ngăn vải ngoài với lớp lót vàng. Hãy kiểm tra độ cao và độ sâu của túi trong khi mặc áo để biết tay có thể với tới thoải mái hay không."],
+      ["Read the outside from two angles", "Quan sát mặt ngoài từ hai góc", "From the front, compare the flap pocket and the jetted pocket below the two buttons. The side view brings the dark cuff buttons and the gold lapel stitch into clearer view.", "Từ phía trước, so túi nắp với túi viền bên dưới hàng hai khuy. Ở góc nghiêng, các khuy tay sẫm màu và đường chỉ vàng trên ve hiện rõ hơn."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-lot-vang/", "/san-pham/ao-khoac-navy-lot-vang/ve-ao-hai-khuy-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/"]
+  },
+  {
+    id: "tui-trong-va-khuy-tay", route: "/du-an/duong-cat-va-chi-tiet-may/tui-trong-va-khuy-tay/", album: "jacket-craft", section: "craft-and-style",
+    labels: ["Inside pockets, facings and sleeve buttons", "Túi trong, nẹp áo và khuy tay"],
+    summary: ["Close photographs show where pocket welts, labels and jacket facings meet linings in different colours and prints.", "Ảnh cận cho thấy vị trí viền túi, nhãn và nẹp áo tiếp giáp những lớp lót khác nhau về màu và họa tiết."],
+    description: "Explore close photographs of S.T Tailor jacket construction, including patterned lining, contrasting pocket welts and dark sleeve buttons.",
+    photos: [
+      ["patterned-blue-lining-pocket-and-fastening", "Dark blue patterned lining with a gold-trimmed inside pocket and dark fastening.", "Lót xanh đậm có hoa văn, túi trong viền vàng và khuy tối màu."],
+      ["blue-lining-welt-and-inside-tag", "Angled view of the gold-trimmed pocket welt and a pale interior label on blue lining.", "Góc nghiêng miệng túi viền vàng và nhãn sáng trên lớp lót xanh."],
+      ["blue-lined-jacket-open-white-shirt", "Jacket opened over a white shirt to show the patterned blue lining and tailor’s label.", "Áo khoác mở vạt ngoài sơ mi trắng, để lộ lót xanh hoa văn và nhãn nhà may."],
+      ["light-jacket-bold-printed-lining", "Light jacket laid open with a multicoloured printed lining across the interior.", "Áo khoác sáng trải mở, để lộ lớp lót in nhiều màu bên trong."],
+      ["light-jacket-three-button-sleeve", "Light sleeve with three dark buttons in a close view of the cuff.", "Cận măng sét của tay áo sáng màu với ba khuy tối."],
+      ["pale-jacket-front-fastening-and-cuff-buttons", "Pale jacket laid open with the dark cuff and front buttons in view, above a glimpse of printed lining.", "Áo khoác sáng trải mở, thấy khuy tay và khuy thân tối màu phía trên một phần lớp lót in."],
+      ["light-jacket-laid-flat-lapels-and-shirt", "Light jacket laid flat, with the notch lapels and shirt collar visible together.", "Áo khoác sáng trải phẳng, thấy cả ve chữ K và cổ sơ mi."],
+      ["light-jacket-inner-facing-fold", "Close-up of overlapping pale cloth and the folded inner facing of a light jacket.", "Cận các lớp vải sáng chồng lên nhau và nếp gập nẹp trong của áo khoác."],
+      ["pale-jacket-inside-welt-and-black-label", "Pale jacket lining with a welt pocket and black S.T Tailor label.", "Lớp lót áo khoác sáng với túi viền và nhãn S.T Tailor màu đen."]
+    ],
+    details: [
+      ["Inspect the places you will use", "Xem kỹ những vị trí thường dùng", "Look at how the pocket opening meets the lining and check what fits inside before agreeing on placement. On the outside, compare the scale and colour of the sleeve buttons with the front fastening. Small details read differently against pale cloth and dark cloth.", "Hãy xem cách miệng túi tiếp giáp lớp lót và thử để vật dụng vào trước khi chốt vị trí túi. Ở mặt ngoài, so kích thước và màu khuy tay với khuy thân trước. Chi tiết nhỏ hiện ra khác nhau trên vải sáng và vải tối."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-navy-lot-vang/mat-trong-tren-ma-no-canh/"]
+  },
+  {
+    id: "suit-nga-quan-ong-rong", route: "/san-pham/suit-trang-nga-quan-ong-rong/", album: "womenswear", section: "womenswear",
+    labels: ["Ivory suit with wide-leg trousers", "Suit trắng ngà phối quần ống rộng"],
+    summary: ["A full-length view against a warm studio backdrop shows an ivory notch-lapel jacket and matching wide-leg trousers. A red layer is visible at the neckline.", "Góc nhìn toàn thân trên phông nền tông ấm cho thấy áo khoác trắng ngà ve chữ K và quần ống rộng đồng màu. Một phần áo đỏ hiện ở đường cổ."],
+    description: "See the complete line of an ivory S.T Tailor suit, with a single-breasted notch-lapel jacket, wide-leg trousers and a red accent at the neckline.",
+    photos: [
+      ["ivory-suit-wide-trousers-full-length", "Ivory notch-lapel jacket with matching wide-leg trousers on a dress form.", "Áo khoác trắng ngà ve chữ K phối quần ống rộng đồng màu trên ma-nơ-canh."]
+    ],
+    details: [
+      ["Balance the jacket and trouser lengths", "Cân đối chiều dài áo và quần", "The wide legs create a continuous pale line below the jacket. Try the outfit with your intended shoes to judge how close the trouser hems sit to the floor. Compare the full silhouette with the jacket fastened and open before the final fitting.", "Ống rộng tạo một đường sáng liên tục bên dưới áo khoác. Hãy thử cùng đôi giày dự định mang để xem gấu quần cách sàn bao nhiêu. Trước lần thử cuối, so dáng cả bộ khi cài khuy và khi mở vạt."]
+    ],
+    related: ["/dich-vu/trang-phuc-nu/", "/san-pham/suit-nu-trang/", "/san-pham/ao-khoac-tong-sang/"]
+  },
+  {
+    id: "ao-khoac-than-chi-nhin-nghieng", route: "/san-pham/ao-khoac-than-chi-phoi-so-mi-hong/goc-nghieng-tai-showroom/", album: "suits", section: "suits-and-jackets",
+    labels: ["Charcoal jacket in two showroom profiles", "Hai góc nghiêng áo khoác than chì tại nhà may"],
+    summary: ["Photographed from opposite sides, the charcoal jacket shows the shoulder, sleeve and hem. The second view brings the pale shirt and geometric tie into view.", "Hai ảnh chụp từ hai phía cho thấy vai, tay và lai áo khoác than chì. Ở góc thứ hai, có thể thấy sơ mi sáng và cà vạt họa tiết hình học."],
+    description: "Compare two showroom profiles of the S.T Tailor charcoal jacket with a pale shirt and geometric tie. See the shoulder, sleeve buttons and flap pocket.",
+    photos: [
+      ["charcoal-jacket-showroom-side-silhouette", "Side profile of the charcoal jacket on a form, with cuff buttons and hem in view.", "Góc nghiêng áo khoác than chì trên ma-nơ-canh, thấy hàng khuy tay và lai áo."],
+      ["charcoal-jacket-pale-shirt-showroom-profile", "Opposite showroom profile of the charcoal jacket, with the pale shirt, patterned tie and flap pocket in view.", "Góc nghiêng đối diện của áo khoác than chì tại nhà may, thấy sơ mi sáng, cà vạt họa tiết và túi nắp."]
+    ],
+    cover: 1,
+    details: [
+      ["Read the sleeve from the side", "Xem dáng tay áo từ bên hông", "Both angles show where the sleeve falls from the shoulder. The cuff buttons give a point of reference near the hem. During a fitting, let the arm rest at your side before comparing how the sleeve and jacket front sit together.", "Cả hai góc đều cho thấy tay áo rủ xuống từ vai. Hàng khuy tay giúp xác định vị trí gần gấu tay. Khi thử, hãy thả tay tự nhiên rồi quan sát tay áo và thân trước nằm cạnh nhau ra sao."]
+    ],
+    related: ["/san-pham/ao-khoac-than-chi-phoi-so-mi-hong/", "/du-an/phoi-ca-vat-hoa-tiet/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  }
+];
+
+export const rawPhotoCollections = collections.map(({ id, route, album, labels, summary, photos }) => ({
+  id, route, album, labels, summary, photos
+}));
+
+export const rawPhotoStories = collections.map(({ route, section, description, cover, details, related }) => ({
+  route, section, description, cover, details, related
+}));

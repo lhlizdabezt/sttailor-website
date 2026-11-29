@@ -306,7 +306,10 @@ function photoStoryBody(page) {
       ? ["View this series in the Gallery", "Xem bộ ảnh trong thư viện"]
       : [`Gallery · ${english}`, `Thư viện ảnh · ${vietnamese}`]
   ]);
-  const related = [...galleryLinks, ...page.related.map((href) => [href, pageLabels.get(href)])];
+  const childRoutes = showcaseEntries.filter(({ route }) => route.replace(/[^/]+\/$/, "") === page.route)
+    .map(({ route }) => route);
+  const relatedRoutes = new Set([...childRoutes, ...page.related]);
+  const related = [...galleryLinks, ...Array.from(relatedRoutes, (href) => [href, pageLabels.get(href)])];
   return `<div class="st-showcase__shell st-showcase__details">${sections.join("\n")}</div>
     ${collections.join("\n")}
     <nav class="st-showcase__shell st-showcase__links" aria-label="Related work and guidance | Trang phục và cẩm nang liên quan">
@@ -1047,7 +1050,7 @@ function transformAbout(html) {
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
       <div class="st-tripadvisor__actions">
-        <a class="st-tripadvisor__link" href="/gallery/#album-fitting"><span>See fitting photos</span><span lang="vi">Xem ảnh thử đồ</span></a>
+        <a class="st-tripadvisor__link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read full reviews</span><span lang="vi">Đọc toàn bộ đánh giá</span></a>
         <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Write a Tripadvisor review</span><span lang="vi">Viết đánh giá trên Tripadvisor</span></a>
       </div>
     </article>
@@ -1061,6 +1064,7 @@ function transformAbout(html) {
         <div>
           <p class="st-tripadvisor__hours">Open daily, 09:00–20:00<span lang="vi">Mở cửa mỗi ngày, 09:00–20:00</span></p>
           <p>Look for the number 258 and the illuminated tailoring sign at street level.<span lang="vi">Tìm số nhà 258 và biển hiệu nhà may có đèn ở mặt đường.</span></p>
+          <p><a href="/gallery/#album-fitting">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a></p>
         </div>
       </div>
       <div class="st-tripadvisor__actions">
@@ -1203,12 +1207,12 @@ const sharedContentModified = "2026-11-27";
 // Advance the relevant date when transformed copy changes, not for build fixes.
 const derivedContentModified = {
   "Home.html": "2026-11-22",
-  "About.html": "2026-11-28",
+  "About.html": "2026-11-29",
   "Gallery.html": "2026-11-27", "Payment.html": "2026-11-28",
   "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-10-18",
   "Terms.html": "2026-10-18", "Privacy.html": "2026-10-18"
 };
-const photoStorySources = ["src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js", "src/november-photo-stories.js"];
+const photoStorySources = ["src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js", "src/november-photo-stories.js", "src/raw-photo-collections.js"];
 const derivedContentInputs = {
   "About.html": ["src/portfolio-stories.js"],
   "Gallery.html": ["source/media", ...photoStorySources],
