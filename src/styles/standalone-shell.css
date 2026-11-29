@@ -1614,12 +1614,12 @@ html body .st-footer .st-footer-directory__groups li > a {
   height: 100%;
   padding: 9px 12px;
   color: #452b20 !important;
-  font: 600 14px/1.4 var(--st-vietnamese) !important;
+  font: 600 15px/1.4 var(--st-vietnamese) !important;
   overflow-wrap: anywhere;
   text-decoration: none !important;
 }
 .st-footer-directory__groups a[aria-current="page"] { border-color: #60331f; background: #ecd7bd; }
-.st-footer-directory__groups a span[lang="vi"] { color: #684631; font-weight: 500; }
+.st-footer-directory__groups a span[lang="vi"] { color: #684631; font-size: 14px; font-weight: 500; }
 .st-footer-directory__groups code {
   color: #694731;
   font: 400 12px/1.45 ui-monospace, Consolas, monospace;

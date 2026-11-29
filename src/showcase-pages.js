@@ -204,6 +204,17 @@ export const showcaseEntries = [
     imageAlt: "White tailored shirt folded on navy cloth | Sơ mi trắng may đo gấp trên nền vải xanh navy"
   },
   {
+    route: "/san-pham/so-mi-trang-vien-ca-ro/nep-co-tay/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseCheckedShirtCuff.html",
+    labels: ["Checked facing inside a white shirt cuff", "Vải ca rô lót mặt trong cổ tay sơ mi trắng"],
+    title: "White Tailored Shirt With a Checked Cuff Facing | S.T Tailor",
+    description: "See the white shirt’s blue checked cuff facing, and compare how much of the detail shows when you fasten, turn or roll the sleeve.",
+    summary: ["A white shirt with blue checks along the inside of the cuff. The detail is easiest to see when the sleeve is turned back, while the closed cuff keeps the outside white.", "Cổ tay sơ mi trắng có lớp vải ca rô xanh ở mặt trong. Họa tiết hiện rõ khi lật cổ tay áo, còn lúc cài khuy, mặt ngoài vẫn là vải trắng."],
+    image: "/media/2026/09/st-tailor-gallery-duk-9908.jpg",
+    imageAlt: "White shirt cuff with blue checked fabric along its inside edge | Cổ tay sơ mi trắng với vải ca rô xanh dọc mép trong"
+  },
+  {
     route: "/san-pham/so-mi-le-phuc-xep-ly/",
     section: "shirts-and-trousers",
     source: "ShowcasePleatedDressShirt.html",
@@ -932,6 +943,17 @@ export const showcaseEntries = [
     summary: ["The audience view of Niña Campos’s light suit shows the overall line. A close group portrait shows the jacket opening over a dark top. Use both scales to brief the people helping with your own stage clothes.", "Góc nhìn từ khán giả cho thấy dáng tổng thể bộ suit sáng màu của Niña Campos. Ảnh nhóm chụp gần cho thấy khoảng mở của áo khoác trên nền áo tối. Hai cự ly ảnh là gợi ý để trao đổi với ê-kíp chuẩn bị trang phục sân khấu của bạn."],
     image: photoSource("nina-campos-light-lapel-group-portrait"),
     imageAlt: "Niña Campos in the centre of a group portrait wearing an open pale jacket over a dark top | Niña Campos ở giữa ảnh nhóm, mặc áo khoác sáng mở vạt ngoài áo tối màu"
+  },
+  {
+    route: "/du-an/nina-campos/thay-lop-ao-giua-cac-tiet-muc/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposStageLayers.html",
+    labels: ["Changing stage layers between sets", "Thay lớp áo giữa các tiết mục"],
+    title: "Changing Stage Layers Between Sets | Niña Campos & S.T Tailor",
+    description: "See how Niña Campos’s pale jacket frames a dark top, then plan how to add, remove and refit a stage layer during a short break.",
+    summary: ["In this stage portrait from our collaboration, Niña Campos wears an open pale jacket over a dark top with matching pale trousers. The combination is a reference for planning an outer layer that can come on or off between sets.", "Trong ảnh chụp trên sân khấu của dự án, Niña Campos mặc áo khoác sáng mở vạt ngoài áo tối, phối cùng quần sáng đồng bộ. Cách phối này là gợi ý khi chọn lớp áo ngoài có thể mặc vào hoặc cởi ra giữa các tiết mục."],
+    image: photoSource("nina-campos-light-suit-stage-group"),
+    imageAlt: "Niña Campos standing between two people on stage in an open pale jacket, matching trousers and a dark top | Niña Campos đứng giữa hai người trên sân khấu, mặc áo khoác sáng mở vạt, quần đồng bộ và áo trong tối màu"
   },
   ...photoStoryPages
 ];

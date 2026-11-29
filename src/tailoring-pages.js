@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cam-nang-may-do/chon-khuy-ao-khoac/",
+    source: "GuideJacketButtons.html",
+    labels: ["Choosing jacket buttons and closure", "Chọn khuy và cách cài áo khoác"],
+    title: "How to Choose Suit Jacket Buttons | S.T Tailor",
+    description: "Compare one-, two- and double-breasted jacket closures, try button samples with your cloth, and see what to check when the jacket is fastened.",
+    descriptionVi: "So sánh áo khoác một khuy, hai khuy và hai hàng khuy. Thử đặt khuy lên vải và kiểm tra thân áo khi cài trong buổi thử đồ.",
+    image: "/media/2026/11/st-tailor-dark-suit-lapel-and-front-button.webp",
+    imageAlt: "Close view of a dark suit lapel and front button | Cận ve và khuy thân trước của áo suit tối màu"
+  },
+  {
+    route: "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/",
+    source: "GuideClothInDifferentLight.html",
+    labels: ["Comparing cloth in daylight and indoor light", "So sánh màu vải dưới ánh sáng tự nhiên và ánh đèn"],
+    title: "Compare Suit Fabric in Daylight and Indoor Light | S.T Tailor",
+    description: "Compare tailoring cloth with your shirt or silk top in daylight and indoor light. Check undertones, contrast and the surface before choosing.",
+    descriptionVi: "So vải may đo với sơ mi hoặc áo lụa dưới ánh sáng tự nhiên và ánh đèn trong nhà. Xem sắc độ, độ tương phản và bề mặt trước khi chọn.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "Dark suiting swatches being compared at the S.T Tailor showroom | Các mẫu vải suit tối màu được đặt cạnh nhau để so sánh tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/chup-anh-kiem-tra-phom/",
     source: "GuidePhotographGarmentFit.html",
     labels: ["Photographing garment fit for your tailor", "Chụp ảnh phom trang phục để gửi thợ may"],
@@ -338,6 +358,16 @@ export const tailoringPages = [
     descriptionVi: "Xem cần mang gì khi sửa chữa nhỏ trang phục S.T Tailor, nhà may kiểm tra ra sao và cách liên hệ sau khi nhận đồ.",
     image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
     imageAlt: "Tailor and client holding a garment bag at S.T Tailor | Thợ may và khách cầm túi đựng trang phục tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-do-hay-may-moi/",
+    source: "GuideRepairAlterOrReplace.html",
+    labels: ["Repair, alter or replace a garment", "Sửa hỏng, chỉnh phom hay may món mới"],
+    title: "Repair, Alter or Replace a Tailored Garment | S.T Tailor",
+    description: "Decide what to ask a tailor to assess when a fastening breaks, the fit changes or the cloth wears out. Learn what to bring to the showroom.",
+    descriptionVi: "Biết nên nhờ thợ may kiểm tra gì khi hỏng khuy, thay đổi độ vừa hoặc vải bị mòn, cùng những món nên mang đến nhà may.",
+    image: "/media/2026/11/st-tailor-dark-trousers-waistband-open.webp",
+    imageAlt: "Open waistband and front fastening of a pair of tailored dark trousers | Cạp mở và phần cài phía trước của quần tây may đo màu tối"
   },
   {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/thu-lai-khi-thay-doi-so-do/",

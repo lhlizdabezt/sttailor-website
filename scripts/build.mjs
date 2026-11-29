@@ -1257,11 +1257,21 @@ function header(activePath, trail) {
 }
 
 function footer(route) {
+  const carePaths = clientCareGuides.map(({ route: href }) => href);
+  const collectionPaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sap-xep-giao-trang-phuc/`) ||
+    href === `${clientCareHubRoute}nho-nguoi-nhan-trang-phuc/` || href === `${clientCareHubRoute}bao-van-de-khi-nhan-do/`);
+  const aftercarePaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sua-chua-sau-khi-nhan-do/`) ||
+    href === `${clientCareHubRoute}mang-suit-khi-di-xa/`);
   const groups = [
     ["Showroom and Gallery", "Nhà may và thư viện ảnh", ["/", "/gioi-thieu/", "/gallery/", fittingFilmRoute, "/lien-he/"]],
     ["Tailoring services", "Dịch vụ may đo", ["/dich-vu/", ...serviceRoutes.map((page) => page.route), "/bang-gia/"]],
     ["Tailoring guide", "Cẩm nang may đo", ["/cam-nang-may-do/", ...guideRoutes.map(([href]) => href)]],
-    ["Client Care", "Chăm sóc khách hàng", [clientCareHubRoute, ...policyRoutes, ...clientCareGuides.map(({ route }) => route)]],
+    ["Client Care", "Chăm sóc khách hàng", [clientCareHubRoute], [
+      ["Orders and appointments", "Đơn may và lịch hẹn", carePaths.filter((href) => !collectionPaths.includes(href) && !aftercarePaths.includes(href))],
+      ["Collection and delivery", "Nhận đồ và giao hàng", collectionPaths],
+      ["Care and repairs", "Bảo quản và sửa chữa", aftercarePaths],
+      ["Payment and policies", "Thanh toán và chính sách", policyRoutes]
+    ]],
     ...showcaseHubs.map(({ route: hubRoute, labels, sections }) => {
       const entries = showcaseItemsFor(hubRoute);
       return [...labels, [hubRoute], sections.map(({ id, labels: sectionLabels }) => [
@@ -1271,7 +1281,7 @@ function footer(route) {
   ];
   const directoryList = (paths) => `<ul>${paths.map((href) => {
     const [title, translation] = pageLabels.get(href);
-    return `<li><a href="${href}"${href === route ? ' aria-current="page"' : ''}><span>${xmlEscape(title)}</span><span lang="vi">${xmlEscape(translation)}</span><code aria-hidden="true">${href}</code></a></li>`;
+    return `<li><a href="${href}"${href === route ? ' aria-current="page"' : ''}>${xmlEscape(title)} <span lang="vi">${xmlEscape(translation)}</span><code aria-hidden="true">${href}</code></a></li>`;
   }).join("")}</ul>`;
   const directory = groups.map(([english, vietnamese, paths, sections = []]) => {
     const containsCurrentPage = paths.includes(route) || sections.some(([, , entries]) => entries.includes(route));
