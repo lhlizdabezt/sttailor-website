@@ -1584,17 +1584,17 @@ html body .st-footer .st-footer-directory h2 {
 .st-footer-directory__groups > details[open] > summary,
 .st-footer-directory__groups > details > summary:hover { background: #f3e3cf; }
 .st-footer-directory__groups > details > ul { margin: 12px 0 0; }
-.st-footer-directory__groups section { margin-top: 22px; }
-html body .st-footer .st-footer-directory__groups h3 {
-  margin: 0 0 11px !important;
-  color: #452b20 !important;
-  font: 500 21px/1.2 var(--st-wordmark) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
+.st-footer-directory__collection { margin-block-start: 8px; }
+.st-footer-directory__collection:first-of-type { margin-block-start: 14px; }
+.st-footer-directory__collection > summary {
+  min-height: 56px;
+  padding-inline-start: 18px;
+  border-inline-start-width: 3px;
 }
+.st-footer-directory__collection[open] > summary { background: #f3e3cf; }
+.st-footer-directory__collection > ul { margin: 8px 0 16px; }
 .st-footer-directory h2 span[lang="vi"],
-.st-footer-directory summary span[lang="vi"],
-html body .st-footer .st-footer-directory__groups h3 span[lang="vi"] {
+.st-footer-directory summary span[lang="vi"] {
   display: block;
   margin-top: 3px !important;
   color: #6d4935 !important;
@@ -1627,7 +1627,7 @@ html body .st-footer .st-footer-directory__groups li > a {
 .st-footer-directory__groups a span[lang="vi"] { color: #684631; font-size: 14px; font-weight: 500; }
 .st-footer-directory__groups code {
   color: #694731;
-  font: 400 12px/1.45 ui-monospace, Consolas, monospace;
+  font: 400 13px/1.45 ui-monospace, Consolas, monospace;
   white-space: normal;
   overflow-wrap: anywhere;
 }

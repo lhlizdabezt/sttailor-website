@@ -178,7 +178,7 @@ const guideRoutes = [
   ["/quy-trinh-thu-do/", "The fitting process", "Quy trình thử đồ"],
   ["/chinh-sua-trang-phuc/", "Clothing alterations", "Chỉnh sửa trang phục"],
   ["/bao-quan-giat-la/", "Garment care and cleaning", "Bảo quản và giặt là"],
-  ...tailoringPages.filter(({ route, source }) => source.startsWith("Guide") && !route.startsWith(clientCareHubRoute))
+  ...tailoringPages.filter(({ route, source }) => source.startsWith("Guide") && !route.startsWith(clientCareHubRoute) && !route.startsWith("/lien-he/"))
     .map(({ route, labels }) => [route, ...labels])
 ];
 const serviceRoutes = tailoringPages.filter(({ source }) => source.startsWith("Service"));
@@ -190,6 +190,7 @@ const serviceCatalog = [
 ];
 const policyRoutes = ["/phuong-thuc-thanh-toan/", "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/"];
 const clientCareGuides = tailoringPages.filter(({ route }) => route.startsWith(clientCareHubRoute));
+const showroomGuides = tailoringPages.filter(({ route }) => route.startsWith("/lien-he/"));
 
 const pageLabels = new Map([
   ["/", ["Home", "Trang chủ"]],
@@ -197,6 +198,7 @@ const pageLabels = new Map([
   ...guideRoutes.map(([route, ...labels]) => [route, labels]),
   ...serviceRoutes.map(({ route, labels }) => [route, labels]),
   ...clientCareGuides.map(({ route, labels }) => [route, labels]),
+  ...showroomGuides.map(({ route, labels }) => [route, labels]),
   ...showcasePages.map(({ route, labels }) => [route, labels]),
   [fittingFilmRoute, ["A fitting in motion", "Thử phom qua chuyển động"]],
   ["/phuong-thuc-thanh-toan/", ["Payment methods", "Phương thức thanh toán"]],
@@ -638,6 +640,10 @@ function transformContact(html) {
     );
   const entrance = `<div class="st-showcase st-showcase--visit">
     ${photoCollectionSection(showroomEntrance, { intro: showroomEntrance.summary })}
+    <nav class="st-showcase__shell st-showcase__links st-showcase__links--discovery" aria-label="Planning your showroom visit | Chuẩn bị ghé nhà may">
+      <a class="st-showcase__action" href="/lien-he/loi-vao-nha-may/">Find the entrance at No. 258<span lang="vi">Tìm lối vào tại số 258</span></a>
+      <a class="st-showcase__action" href="/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/">Ask about access before you visit<span lang="vi">Trao đổi về việc đi lại trước khi ghé</span></a>
+    </nav>
   </div>`;
   return replaceVisibleAtelier(html.replace("<!-- CONTACT_ENTRANCE -->", entrance));
 }
@@ -1066,7 +1072,7 @@ function transformAbout(html) {
       </div>
       <div class="st-tripadvisor__actions">
         <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="/lien-he/#st-showroom-map"><span>Directions</span><span lang="vi">Chỉ đường</span></a>
-        <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="/lien-he/#loi-vao-nha-may"><span>Entrance photos</span><span lang="vi">Ảnh lối vào</span></a>
+        <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="/lien-he/loi-vao-nha-may/"><span>Find the entrance</span><span lang="vi">Tìm lối vào nhà may</span></a>
       </div>
     </article>
     <p id="st-tripadvisor-link-note" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
@@ -1145,7 +1151,7 @@ function leadImagePreload(html) {
   return attributes ? `<link rel="preload" as="image" ${type ? `type="${type}" ` : ""}${attributes} fetchpriority="high">` : "";
 }
 
-function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages = false } = {}) {
+function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages = false, isGallery = false } = {}) {
   const localImages = html.replace(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi, (tag, src) => {
     const asset = decodeURIComponent(src.replace(/^\/media\//, ""));
     const metadata = imageManifest[asset];
@@ -1162,7 +1168,11 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const isGalleryHero = /\bst-gallery-hero__story-image\b/.test(output);
       const isSuitFitHero = /\bst-suit-fit__hero-image\b/.test(output);
       const isLeadImage = /\bfetchpriority="high"/i.test(output);
-      const srcset = imageSourceSet(metadata.responsive);
+      // Keep the full candidate set for lead and detail photographs. Gallery
+      // tiles occupy a smaller track, including the widest single-photo series.
+      const galleryTile = isGallery && !isLeadImage && /\bloading="lazy"/i.test(output);
+      const candidates = galleryTile ? metadata.responsive.filter(({ width }) => width <= 1200) : metadata.responsive;
+      const srcset = imageSourceSet(candidates);
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
         : isSuitFitHero ? suitFitHeroSizes
         : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes
@@ -1263,7 +1273,7 @@ function footer(route) {
   const aftercarePaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sua-chua-sau-khi-nhan-do/`) ||
     href === `${clientCareHubRoute}mang-suit-khi-di-xa/`);
   const groups = [
-    ["Showroom and Gallery", "Nhà may và thư viện ảnh", ["/", "/gioi-thieu/", "/gallery/", fittingFilmRoute, "/lien-he/"]],
+    ["Showroom and Gallery", "Nhà may và thư viện ảnh", ["/", "/gioi-thieu/", "/gallery/", fittingFilmRoute, "/lien-he/", ...showroomGuides.map(({ route: href }) => href)]],
     ["Tailoring services", "Dịch vụ may đo", ["/dich-vu/", ...serviceRoutes.map((page) => page.route), "/bang-gia/"]],
     ["Tailoring guide", "Cẩm nang may đo", ["/cam-nang-may-do/", ...guideRoutes.map(([href]) => href)]],
     ["Client Care", "Chăm sóc khách hàng", [clientCareHubRoute], [
@@ -1283,17 +1293,17 @@ function footer(route) {
     const [title, translation] = pageLabels.get(href);
     return `<li><a href="${href}"${href === route ? ' aria-current="page"' : ''}>${xmlEscape(title)} <span lang="vi">${xmlEscape(translation)}</span><code aria-hidden="true">${href}</code></a></li>`;
   }).join("")}</ul>`;
-  const directory = groups.map(([english, vietnamese, paths, sections = []]) => {
+  const directory = groups.map(([english, vietnamese, paths, sections = []], groupIndex) => {
     const containsCurrentPage = paths.includes(route) || sections.some(([, , entries]) => entries.includes(route));
     return `
     <details name="st-site-directory"${containsCurrentPage ? " data-current-group" : ""}>
       <summary><span>${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></span></summary>
       ${directoryList(paths)}
       ${sections.filter(([, , entries]) => entries.length).map(([title, translation, entries]) => `
-      <section>
-        <h3>${xmlEscape(title)}<span lang="vi">${xmlEscape(translation)}</span></h3>
+      <details class="st-footer-directory__collection" name="st-directory-collection-${groupIndex}"${entries.includes(route) ? " open" : ""}>
+        <summary><span>${xmlEscape(title)}<span lang="vi">${xmlEscape(translation)}</span></span></summary>
         ${directoryList(entries)}
-      </section>`).join("")}
+      </details>`).join("")}
     </details>`;
   }).join("");
   return transformFooter(readSource("Footer.html"), route).replace("<!-- SITE_DIRECTORY -->", directory);
@@ -1315,7 +1325,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const body = enrichImageAttributes(transformPage(sourceFile, readSource(sourceFile), showcasePage), {
     responsiveSizes,
-    deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || sourceFile === "Gallery.html"
+    deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || sourceFile === "Gallery.html",
+    isGallery: sourceFile === "Gallery.html"
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
@@ -1430,7 +1441,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     });
     webPage.mainEntity = { "@id": careListId };
   }
-  if (guideRoutes.some(([guideRoute]) => guideRoute === route) || clientCareGuides.some((page) => page.route === route)) {
+  if (guideRoutes.some(([guideRoute]) => guideRoute === route) ||
+    clientCareGuides.some((page) => page.route === route) || showroomGuides.some((page) => page.route === route)) {
     graph.push({ "@type": "Article", "@id": `${canonical}#article`, headline: title.split(" | ")[0], alternativeHeadline: alternateName, description, image: `https://sttailor.com${shareImage}`, author: { "@id": "https://sttailor.com/#business" }, publisher: { "@id": "https://sttailor.com/#business" }, mainEntityOfPage: { "@id": `${canonical}#webpage` }, dateModified: lastModified, inLanguage: ["en", "vi"] });
     webPage.mainEntity = { "@id": `${canonical}#article` };
   }

@@ -39,6 +39,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-trang-co-dung/mac-cung-ao-khoac/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseStandCollarShirtWithJackets.html",
+    labels: ["A stand-collar shirt under a jacket", "Sơ mi cổ đứng mặc cùng áo khoác"],
+    title: "White Stand-Collar Shirt With a Tailored Jacket | S.T Tailor",
+    description: "See how a low stand collar, tonal buttons and a curved hem affect the way this white S.T Tailor shirt sits under an open tailored jacket.",
+    summary: ["A closer look at the finished white stand-collar shirt, with fitting checks for the neckline, cuffs and curved hem when you wear it under a jacket.", "Xem kỹ chiếc sơ mi trắng cổ đứng đã hoàn thiện và cách kiểm tra phần cổ, măng sét và lai cong khi mặc cùng áo khoác."],
+    image: photoSource("white-stand-collar-shirt-front"),
+    imageAlt: "White shirt on a form with a low stand collar, tonal front buttons and a curved hem | Sơ mi trắng trên ma-nơ-canh, có cổ đứng thấp, hàng khuy cùng tông và lai cong"
+  },
+  {
+    route: "/du-an/ao-khoac-xam-cua-anh-thai/thu-ao-khoac-voi-ao-len/",
+    section: "client-work",
+    source: "ShowcaseThaiJacketOverKnitwear.html",
+    labels: ["Fitting Thái’s jacket over knitwear", "Thử áo khoác của anh Thái cùng áo len"],
+    title: "Tailored Jackets Over Knitwear | Thái’s Grey Jacket | S.T Tailor",
+    description: "Compare the front and side of Thái’s grey jacket over a black roll-neck. Check collar contact, sleeve clearance and fit when you change layers.",
+    summary: ["Thái wears his textured grey jacket over a black roll-neck. The side and three-quarter views show what to check when you expect to wear the same jacket over knitwear and shirts.", "Anh Thái mặc áo khoác xám có vân bên ngoài áo cổ lọ đen. Góc nghiêng và góc ba phần tư gợi ý những điểm cần kiểm tra nếu bạn muốn mặc cùng một áo khoác với cả áo len lẫn sơ mi."],
+    image: photoSource("thai-grey-jacket-standing-profile"),
+    imageAlt: "Side view of Thái standing in a grey tailored jacket, black roll-neck and dark trousers | Góc nghiêng anh Thái đứng trong áo khoác xám may đo, áo cổ lọ đen và quần tối màu"
+  },
+  {
+    route: "/du-an/nina-campos/kiem-tra-phom-tren-bac-thang/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposStageSteps.html",
+    labels: ["Checking a stage suit on steps", "Kiểm tra phom suit sân khấu trên bậc thang"],
+    title: "Checking a Stage Suit on Steps | Niña Campos & S.T Tailor",
+    description: "Use Niña Campos’s staircase portrait to plan a fit check for pleated stage trousers, shoe clearance and jacket movement on steps.",
+    summary: ["A full-length staircase portrait shows Niña Campos’s matching pale trousers and trainers under the open jacket. Use that view to choose what to observe while stepping up and down in your own performance clothes.", "Ảnh toàn thân bên cầu thang cho thấy quần sáng đồng bộ và giày thể thao bên dưới áo khoác mở vạt của Niña Campos. Góc nhìn này giúp bạn chọn những điểm cần quan sát khi bước lên xuống bậc trong đồ biểu diễn."],
+    image: "/media/2026/09/st-tailor-gallery-singer-feedback-two.jpg",
+    imageAlt: "Niña Campos poses by the staircase in a pale suit with pleated trousers and light trainers | Niña Campos tạo dáng bên cầu thang trong bộ suit sáng, quần xếp ly và giày thể thao sáng màu"
+  },
+  {
     route: "/san-pham/blazer-mau-be/",
     section: "suits-and-jackets",
     source: "ShowcaseBeigeBlazer.html",

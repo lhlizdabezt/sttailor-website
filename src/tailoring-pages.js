@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/lien-he/loi-vao-nha-may/",
+    source: "GuideShowroomEntrance.html",
+    labels: ["Finding the S.T Tailor showroom", "Tìm lối vào nhà may S.T Tailor"],
+    title: "Find the S.T Tailor Showroom at 258 Le Thanh Ton",
+    description: "Find the door marked 258 on Lê Thánh Tôn in Tân Định Ward and go up to the first-floor S.T Tailor showroom. See the entrance, hours and contact options.",
+    descriptionVi: "Tìm cửa có số 258 trên đường Lê Thánh Tôn, Phường Tân Định, rồi lên lầu 1 đến nhà may S.T Tailor. Xem ảnh lối vào, giờ mở cửa và cách liên hệ.",
+    image: "/media/2026/09/st-tailor-gallery-storefront-details-night.jpg",
+    imageAlt: "Street entrance with the number 258 on the column beside the door | Lối vào từ mặt đường với số nhà 258 trên cột cạnh cửa"
+  },
+  {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/gop-trang-phuc-trong-mot-kien/",
+    source: "GuidePackingSeveralGarments.html",
+    labels: ["Sending several garments together", "Gửi nhiều trang phục trong một kiện"],
+    title: "Sending Several Tailored Garments Together | S.T Tailor",
+    description: "Plan a combined delivery for suits, shirts and accessories. Agree which pieces travel together, how they are protected and what to check on arrival.",
+    descriptionVi: "Sắp xếp gửi chung suit, sơ mi và phụ kiện. Thống nhất món gửi cùng kiện, cách đóng gói và những điểm cần kiểm tra khi nhận.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and a client holding a garment bag at the showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may"
+  },
+  {
     route: "/cam-nang-may-do/chon-khuy-ao-khoac/",
     source: "GuideJacketButtons.html",
     labels: ["Choosing jacket buttons and closure", "Chọn khuy và cách cài áo khoác"],

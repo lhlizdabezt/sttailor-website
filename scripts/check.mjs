@@ -647,7 +647,10 @@ for (const aboutGalleryFeature of ["st-about-gallery-bridge", 'href="/gallery/"'
 
 const gallery = readFileSync(path.join(dist, "gallery", "index.html"), "utf8");
 const entranceRoute = "/lien-he/#loi-vao-nha-may";
-if (!gallery.includes(`href="${entranceRoute}"`) || !about.includes(`href="${entranceRoute}"`) ||
+const entranceGuideRoute = "/lien-he/loi-vao-nha-may/";
+const entranceGuide = readFileSync(path.join(dist, entranceGuideRoute.slice(1), "index.html"), "utf8");
+if (!gallery.includes(`href="${entranceRoute}"`) || !about.includes(`href="${entranceGuideRoute}"`) ||
+    !contact.includes(`href="${entranceGuideRoute}"`) || !entranceGuide.includes(`href="${entranceRoute}"`) ||
     !contact.includes('id="loi-vao-nha-may"') || !contact.includes('href="/gallery/#loi-vao-nha-may"')) {
   failures.push("Showroom entrance photographs must be reachable from Contact, the Gallery and the Tripadvisor panel.");
 }
@@ -887,7 +890,7 @@ for (const [, location, entry] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s
     if (!imageUrls.has(`${page.origin}${src}`)) failures.push(`Image sitemap omits an editorial image on ${page.pathname}: ${src}`);
   }
 }
-const ninaSitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/du-an\/nina-campos\/[\s\S]*?<\/url>/)?.[0] ?? "";
+const ninaSitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/du-an\/nina-campos\/<\/loc>[\s\S]*?<\/url>/)?.[0] ?? "";
 const ninaSitemapImages = [...ninaSitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => image);
 if (ninaSitemapImages.length !== ninaCampos.photos.length || ninaSitemapImages.some((image) => !gallerySitemapImages.includes(image))) {
   failures.push("The Niña Campos project and the Gallery must each list the photographs in the series.");
