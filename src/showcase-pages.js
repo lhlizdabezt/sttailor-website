@@ -867,6 +867,39 @@ export const showcaseEntries = [
     image: "/media/2026/09/st-tailor-archive-founder-one.jpeg",
     imageAlt: "A measuring tape beside turned-up trousers and brown leather lace-ups | Thước dây cạnh quần lai lật và đôi giày da nâu buộc dây"
   },
+  {
+    route: "/du-an/nina-campos/phoi-trang-phuc-bieu-dien-theo-nhom/",
+    section: "client-work",
+    source: "ShowcaseNinaCamposGroupWardrobe.html",
+    labels: ["Coordinating outfits for a group performance", "Phối trang phục cho nhóm biểu diễn"],
+    title: "Coordinating Group Stagewear | Niña Campos & S.T Tailor",
+    description: "Use two views from S.T Tailor’s Niña Campos collaboration to plan a group’s palette, fit checks and photographs for a shared stage.",
+    summary: ["A wide view shows Niña Campos’s pale S.T Tailor suit beside another performer. A closer group portrait shows how its dark inner layer relates to the tones around it. Use both distances when planning outfits for a performance group.", "Ảnh góc rộng ghi lại bộ suit sáng màu S.T Tailor may cho Niña Campos khi cô đứng cạnh một người biểu diễn khác. Ảnh nhóm chụp gần cho thấy áo tối bên trong hài hòa ra sao với những tông màu xung quanh. Có thể dùng cả hai khoảng cách khi lên phương án phối đồ cho nhóm biểu diễn."],
+    image: photoSource("nina-campos-performance-audience-view"),
+    imageAlt: "Audience view of Niña Campos in a pale suit beside another performer against a multicoloured stage backdrop | Góc nhìn từ khán giả cho thấy Niña Campos mặc suit sáng cạnh một người biểu diễn khác trước phông sân khấu nhiều màu"
+  },
+  {
+    route: "/san-pham/bo-lua-satin-hoa-tim/bo-tri-hoa-tiet-khi-cat/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseSilkSatinPrintPlacement.html",
+    labels: ["Placing a large floral print on silk satin", "Bố trí hoa văn khổ lớn khi cắt lụa satin"],
+    title: "Large Floral Print Placement on Silk Satin | S.T Tailor",
+    description: "Compare two S.T Tailor garments in purple floral silk satin and plan the placement of large motifs around a jacket zip, shirt placket and trouser seams.",
+    summary: ["The same purple floral print appears on a zip-front jacket and trousers and on a short-sleeve shirt with shorts. The two sets show how an opening, a change in length or an area of plain cloth can change the composition.", "Cùng một họa tiết hoa tím xuất hiện trên bộ áo khoác khóa kéo và quần dài cũng như bộ sơ mi tay ngắn và quần short. Hai bộ cho thấy mép mở, chiều dài trang phục và những mảng vải trơn có thể làm bố cục thay đổi thế nào."],
+    image: photoSource("mulberry-satin-silk-purple-jacket-and-trousers"),
+    imageAlt: "Large purple flowers on a silk satin jacket and trousers with a solid purple layer visible through the open zip | Hoa tím khổ lớn trên áo khoác và quần lụa satin, giữa hai mép khóa kéo là lớp áo tím trơn"
+  },
+  {
+    route: "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/",
+    section: "craft-and-style",
+    source: "ShowcaseItalianWoolAndVietnameseSilk.html",
+    labels: ["Pairing Italian wool and Vietnamese silk", "Phối vải len Ý với lụa Việt Nam"],
+    title: "Pairing Italian Wool and Vietnamese Silk | S.T Tailor",
+    description: "Plan a wool jacket with a Vietnamese silk layer at S.T Tailor in Ho Chi Minh City. Compare Vitale Barberis Canonico swatches, colour and fit.",
+    summary: ["A wool jacket can give an outfit a defined shoulder while a Vietnamese silk blouse or top adds movement near the neckline. At our Ho Chi Minh City showroom, compare the silk you plan to wear with selected suiting swatches from Vitale Barberis Canonico.", "Áo khoác len tạo đường vai rõ nét, còn sơ mi hoặc áo kiểu bằng lụa Việt Nam tạo độ rủ mềm quanh cổ. Tại nhà may ở TP. Hồ Chí Minh, bạn có thể đặt mẫu lụa dự định mặc cạnh các mẫu vải suit chọn lọc của Vitale Barberis Canonico để so sánh."],
+    image: "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg",
+    imageAlt: "Open Vitale Barberis Canonico cloth book with pale and charcoal suiting swatches at S.T Tailor | Sổ vải Vitale Barberis Canonico mở tại S.T Tailor, để lộ mẫu vải suit màu sáng và xám than"
+  },
   ...photoStoryPages
 ];
 
