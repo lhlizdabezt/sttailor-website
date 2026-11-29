@@ -8,10 +8,17 @@ export function pageMarkdown(main, { canonical, title, description }) {
     replacement: (content, node) => `\n\n${"#".repeat(Number(node.nodeName.slice(1)))} ${content.replace(/\s+/g, " ").trim()}\n\n`
   });
   converter.addRule("languageBoundaries", {
-    filter: (node) => node.nodeName === "SPAN" && node.getAttribute("lang") === "vi",
+    filter: (node) => ["SPAN", "SMALL", "EM", "B"].includes(node.nodeName) && node.getAttribute("lang") === "vi",
     replacement: (content, node) => {
-      if (node.parentNode.nodeName === "P") return `\n\n${content.replace(/^\s*\/\s*/, "")}`;
-      return `${/\s$/.test(node.previousSibling?.textContent ?? "") ? "" : " "}${content}`;
+      let preceding = node.previousSibling;
+      while (preceding && !preceding.textContent?.trim()) preceding = preceding.previousSibling;
+      if (!preceding || node.parentNode.getAttribute("lang") === "vi") return content;
+      const hasSeparator = /[/|·–—]\s*$/.test(preceding.textContent) || /^\s*[/|·–—]/.test(content);
+      if (["P", "ADDRESS", "FIGCAPTION"].includes(node.parentNode.nodeName) && !node.closest("a") && !hasSeparator) {
+        return `\n\n${content}`;
+      }
+      const gap = /\s$/.test(node.previousSibling?.textContent ?? "") ? "" : " ";
+      return `${gap}${hasSeparator ? "" : "/ "}${content}`;
     }
   });
   converter.addRule("absoluteDestinations", {
@@ -19,7 +26,7 @@ export function pageMarkdown(main, { canonical, title, description }) {
     replacement: (content, node) => {
       const isImage = node.nodeName === "IMG";
       const target = node.getAttribute(isImage ? "src" : "href");
-      const label = isImage ? converter.escape(node.getAttribute("alt") ?? "") : content.trim();
+      const label = isImage ? converter.escape(node.getAttribute("alt") ?? "") : content.replace(/\s*\n\s*/g, " ").trim();
       if (!target || !label || node.getAttribute("aria-hidden") === "true") return label;
       const url = URL.parse(target, canonical);
       if (!url || !["http:", "https:", "mailto:", "tel:"].includes(url.protocol)) return label;

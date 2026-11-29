@@ -1,5 +1,5 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
-import { businessProfileFailures, hasContactIntroduction } from "./business-profile-contract.mjs";
+import { businessProfileFailures, hasContactIntroduction, showroomMapFailures } from "./business-profile-contract.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -155,10 +155,7 @@ for (const route of routes) {
     expect(pageSchema?.mainEntity?.["@id"] === `${origin}/#business`, `${route} does not identify the showroom as its main entity`);
   }
   for (const failure of businessProfileFailures(footer, schemaGraph)) failures.push(`${failure}: ${route}`);
-  const mapFrames = [...pageHtml.replace(/<template\b[\s\S]*?<\/template>/gi, "").matchAll(/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\/embed\?[^>]*><\/iframe>/g)];
-  const mapInFooter = mapFrames.some(([frame]) => footer.includes(frame));
-  expect(mapFrames.length === 1 && !/data-map-(?:load|template|panel)/.test(pageHtml) && mapInFooter === (route !== "/lien-he/"), `${route} must embed one direct Google map without a click-to-display control`);
-  expect(footer.includes('class="st-footer-v7__map" href="https://maps.app.goo.gl/'), `${route} has no independent Google Maps directions link`);
+  for (const failure of showroomMapFailures(pageHtml, footer, route)) failures.push(`${failure}: ${route}`);
   expect(/property="og:image" content="https:\/\/sttailor\.com\/media\/_responsive\/[^"]+-share-[a-f0-9]{12}\.jpg"/.test(pageHtml) && pageHtml.includes('property="og:image:type" content="image/jpeg"'), `${route} has no optimized JPEG social preview`);
   expect(/property="og:image:alt" content="[^"]+ (?:\||\/) [^"]+"/.test(pageHtml), `${route} has no bilingual social image description`);
   const tripadvisorProfile = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";

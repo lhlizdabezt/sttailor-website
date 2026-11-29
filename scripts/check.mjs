@@ -1,5 +1,5 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
-import { businessProfileFailures, hasContactIntroduction } from "./business-profile-contract.mjs";
+import { businessProfileFailures, hasContactIntroduction, showroomMapFailures } from "./business-profile-contract.mjs";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -13,6 +13,7 @@ import { ninaCampos } from "../src/commission-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { markdownAssetPath } from "../src/agent-discovery.js";
+import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(root, "source", "wordpress");
@@ -549,18 +550,7 @@ if (!home.includes("S.T Tailor showroom map")) failures.push("Shared footer is m
 for (const route of expectedRoutes) {
   const html = readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8");
   const sharedFooter = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
-  const mapFrames = [...html.replace(/<template\b[\s\S]*?<\/template>/gi, "").matchAll(/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\/embed\?[^>]*><\/iframe>/g)];
-  const mapInFooter = mapFrames.some(([frame]) => sharedFooter.includes(frame));
-  if (mapFrames.length !== 1 || /data-map-(?:load|template|panel)/.test(html) || mapInFooter !== (route !== "/lien-he/")) {
-    failures.push(`Exactly one direct map is required, in the Contact page or shared footer: ${route}`);
-  }
-  const mapFrame = mapFrames[0]?.[0] ?? "";
-  const size = (attribute) => Number(mapFrame.match(new RegExp(`\\b${attribute}="(\\d+)"`))?.[1]);
-  if (!(size("width") >= 200 && size("height") >= 200) || !mapFrame.includes('loading="lazy"') ||
-      !mapFrame.includes('referrerpolicy="strict-origin-when-cross-origin"') || !mapFrame.includes(" allowfullscreen")) {
-    failures.push(`Google Maps needs supported iframe dimensions, lazy loading, an origin-only cross-site referrer and fullscreen: ${route}`);
-  }
-  if (!sharedFooter.includes('class="st-footer-v7__map" href="https://maps.app.goo.gl/')) failures.push(`Independent directions link missing: ${route}`);
+  for (const failure of showroomMapFailures(html, sharedFooter, route)) failures.push(`${failure}: ${route}`);
 }
 const securityText = readFileSync(path.join(dist, ".well-known", "security.txt"), "utf8");
 const securityExpiry = Date.parse(securityText.match(/^Expires: (.+)$/m)?.[1] ?? "");
@@ -665,6 +655,11 @@ const galleryImageTags = [...gallery.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]
 const galleryContentImages = galleryImageTags.filter((match) => !match[1].includes("logo-sttailor") && !match[1].endsWith("/LinkedInLogo.png"));
 const galleryImageSources = new Set(galleryContentImages.map((image) => image[1]));
 if (galleryImageSources.size !== galleryContentImages.length) failures.push("Gallery repeats an editorial image.");
+const galleryAlbumEstimates = [...gallery.matchAll(/<section\b[^>]*\bid="album-[\w-]+"[^>]*\bstyle="--st-album-grid-photos:(\d+);--st-album-story-photos:(\d+);--st-album-stories:(\d+);--st-album-film:([01])"/g)];
+const estimatedGalleryPhotos = galleryAlbumEstimates.reduce((sum, [, gridPhotos, storyPhotos]) => sum + Number(gridPhotos) + Number(storyPhotos), 0);
+if (galleryAlbumEstimates.length !== 9 || estimatedGalleryPhotos !== galleryContentImages.length - 1) {
+  failures.push("The Gallery must reserve offscreen space for every chapter and its photographs.");
+}
 const galleryCover = galleryContentImages.find(([tag]) => tag.includes("st-gallery-hero__story-image"))?.[0] ?? "";
 if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.webp 736w/.test(galleryCover)) failures.push("Gallery cover needs fingerprinted compact candidates through its native width.");
 const imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
@@ -789,11 +784,21 @@ for (const route of expectedRoutes) {
     failures.push(`Missing or invalid bilingual Markdown representation: ${route}`);
   }
 }
+const contactMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/lien-he/").slice(1))));
+if (!/^# CONTACT DETAILS \/ THÔNG TIN LIÊN HỆ$/m.test(contactMarkdown) ||
+    !/^1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City, Vietnam\n\nLầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam$/m.test(contactMarkdown) ||
+    !/\[Get directions in Google Maps \/ Xem đường đi trên Google Maps\]\(<https:\/\/(?:www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)[^\r\n>]+>\)/.test(contactMarkdown)) {
+  failures.push("Contact Markdown must separate its bilingual title and address, and preserve the directions link.");
+}
+const guideMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/cam-nang-may-do/").slice(1))));
+if (!/\[[^\r\n]*First tailoring consultation \/ Buổi tư vấn may đo đầu tiên[^\r\n]*\]\(<https:\/\/sttailor\.com\/cam-nang-may-do\/buoi-tu-van-dau-tien\/>\)/.test(guideMarkdown)) {
+  failures.push("A bilingual guide card must remain one Markdown link with labeled languages.");
+}
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
 if (llmsText !== llmsText.normalize("NFC") || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText) || !llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định")) failures.push("llms.txt must preserve normalized Vietnamese text.");
 if (!llmsText.includes("[XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)")) failures.push("llms.txt must link to the production XML sitemap.");
-if (!llmsText.includes("](https://maps.app.goo.gl/j8N26uiQUC4J95vT6)") || !llmsText.includes("](https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html)")) {
+if (!llmsText.includes(`](${showroomDirectionsUrl})`) || !llmsText.includes("](https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html)")) {
   failures.push("llms.txt must link to the official map and Tripadvisor listing.");
 }
 for (const contact of ["tel:+84909556258", "mailto:contact.sttailor@gmail.com", "https://m.me/sttailor.hcm", "https://zalo.me/0909556258", "https://www.instagram.com/sttailorhcm/", "https://wa.me/84909556258"]) {

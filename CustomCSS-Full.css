@@ -13874,21 +13874,53 @@ html body .st-suit-fit .st-guide-next {
   }
 }
 
-/* Native fragments need measured heights through the target album. Albums
-   after it can still defer layout, as can all albums when there is no target. */
+/* The initial estimate follows the content in each chapter and the responsive
+   grid. After layout, auto keeps the measured size. Fragment navigation lays
+   out the target album and all preceding albums before moving focus. */
 @media screen {
   .st-gallery-page--albums .st-gallery-album:not(:target, :has(:target, ~ .st-gallery-album:target, ~ .st-gallery-album :target)) {
     content-visibility: auto;
-    contain-intrinsic-block-size: auto 1100px;
+  }
+  .st-gallery-page--albums .st-gallery-album {
+    contain-intrinsic-block-size: auto calc(660px
+      + var(--st-album-grid-photos) * 155px + var(--st-album-story-photos) * 150px
+      + var(--st-album-stories) * 560px + var(--st-album-film) * 1000px);
   }
   .st-footer-v7.st-footer-v8 {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 1320px;
   }
 }
+@media screen and (max-width: 899px) {
+  .st-gallery-page--albums .st-gallery-album {
+    contain-intrinsic-block-size: auto calc(450px
+      + var(--st-album-grid-photos) * 250px + var(--st-album-story-photos) * 190px
+      + var(--st-album-stories) * 650px + var(--st-album-film) * 1000px);
+  }
+}
+@media screen and (min-width: 861px) and (max-width: 899px) {
+  .st-gallery-page--albums .st-gallery-album {
+    contain-intrinsic-block-size: auto calc(650px
+      + var(--st-album-grid-photos) * 250px + var(--st-album-story-photos) * 130px
+      + var(--st-album-stories) * 550px + var(--st-album-film) * 1000px);
+  }
+}
 @media screen and (max-width: 680px) {
-  .st-gallery-page--albums .st-gallery-album { contain-intrinsic-block-size: auto 2700px; }
   .st-footer-v7.st-footer-v8 { contain-intrinsic-block-size: auto 2300px; }
+}
+@media screen and (max-width: 599px) {
+  .st-gallery-page--albums .st-gallery-album {
+    contain-intrinsic-block-size: auto calc(350px
+      + var(--st-album-grid-photos) * (125vw + 5px) + var(--st-album-story-photos) * 38vw
+      + var(--st-album-stories) * 720px + var(--st-album-film) * 1000px);
+  }
+}
+@media screen and (max-width: 360px) {
+  .st-gallery-page--albums .st-gallery-album {
+    contain-intrinsic-block-size: auto calc(280px
+      + (var(--st-album-grid-photos) + var(--st-album-story-photos)) * 425px
+      + var(--st-album-stories) * 420px + var(--st-album-film) * 1000px);
+  }
 }
 @media (max-width: 860px) { html body .st-info-hero__grid, html body .st-info-section { grid-template-columns: 1fr !important; } html body .st-info-hero__image { min-height: min(115vw, 620px) !important; } html body .st-info-section { gap: 22px !important; } html body .st-info-next .st-info-shell { align-items: stretch !important; flex-direction: column !important; } }
 @media (max-width: 560px) { html body .st-info-shell { width: calc(100% - 32px) !important; } html body .st-info-hero { padding: 58px 0 !important; } html body .st-info-hero::before { inset: 8px !important; } html body .st-info-hero__image { min-height: 112vw !important; box-shadow: 8px 8px 0 rgba(87, 45, 26, .18) !important; } html body .st-info-hero__link, html body .st-info-next a { width: 100% !important; } }

@@ -220,6 +220,16 @@ export const tailoringPages = [
     imageAlt: "Client wearing a navy formal suit, front view | Khách mặc suit lễ phục xanh navy, góc chính diện"
   },
   {
+    route: "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/chon-suit-cho-le-cuoi-ngoai-troi/",
+    source: "GuideOutdoorWeddingSuit.html",
+    labels: ["Choosing a suit for an outdoor wedding", "Chọn suit cho lễ cưới ngoài trời"],
+    title: "Choosing a Suit for an Outdoor Wedding | S.T Tailor",
+    description: "A fitting guide for an outdoor wedding in warm weather. Compare cloth, lining and colour, then check the outfit with your shoes and reception layers.",
+    descriptionVi: "Cẩm nang thử suit cưới ngoài trời khi thời tiết nóng. So sánh vải, lớp lót và màu, rồi thử cả bộ với giày và những món định mặc trong tiệc.",
+    image: "/media/2026/09/st-tailor-client-womens-white-suit.jpg",
+    imageAlt: "Client in a white tailored suit over a pink top on a palm-lined promenade | Khách mặc suit trắng phối áo hồng trên lối đi có hàng cọ"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/",
     source: "GuideAftercare.html",
     labels: ["Aftercare and minor repairs", "Chăm sóc và sửa chữa nhỏ"],

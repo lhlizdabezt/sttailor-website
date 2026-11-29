@@ -449,6 +449,17 @@ export const showcaseEntries = [
     imageAlt: "Grey checked double-breasted jacket on a hanger, with front flap pockets and patterned blue lining visible at the collar | Áo khoác xám ca rô hai hàng khuy trên móc, có túi nắp trước và lớp lót xanh họa tiết lộ ở cổ"
   },
   {
+    route: "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/canh-hoa-tiet-ca-ro/",
+    section: "suits-and-jackets",
+    source: "ShowcaseCheckedJacketPatternPlacement.html",
+    labels: ["Pattern placement on a checked jacket", "Canh họa tiết trên áo khoác ca rô"],
+    title: "Pattern Placement on a Checked Jacket | S.T Tailor",
+    description: "Follow the blue checks across an S.T Tailor grey double-breasted jacket. Learn what to check at the pockets, lapels and fastening before choosing a patterned cloth.",
+    summary: ["Blue lines mark out a large grid on this grey double-breasted jacket. Follow them across the layered front and pocket flaps, then compare the scale of the pattern on a separate pair of trousers.", "Những đường xanh tạo ô lớn trên nền xám của áo khoác hai hàng khuy. Hãy theo dõi đường kẻ quanh hai vạt áo và nắp túi, rồi so tỷ lệ hoa văn với một mẫu quần tây ca rô chụp riêng."],
+    image: photoSource("checked-grey-double-breasted-jacket-front"),
+    imageAlt: "Grey double-breasted jacket with pale blue checks, two flap pockets and patterned blue lining | Áo khoác xám hai hàng khuy với ca rô xanh nhạt, hai túi nắp và lớp lót xanh họa tiết"
+  },
+  {
     route: "/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/",
     section: "womenswear",
     source: "ShowcaseTonalMotifTop.html",

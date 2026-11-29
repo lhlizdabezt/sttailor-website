@@ -1,3 +1,5 @@
+import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
+
 const englishAddress = "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward";
 const vietnameseAddress = "Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -36,9 +38,10 @@ export function businessProfileFailures(footer, schemaGraph) {
     failures.push("LocalBusiness, ContactPoint and the footer must agree on the showroom phone and email");
   }
 
-  if (!/^https:\/\/maps\.app\.goo\.gl\/[\w-]+$/.test(business.hasMap) ||
+  if (business.geo?.latitude !== showroomCoordinates.latitude || business.geo?.longitude !== showroomCoordinates.longitude ||
+      business.hasMap !== showroomPlaceUrl ||
       !visit.includes(`class="st-footer-v7__address-link" href="${business.hasMap}"`) || !visit.includes(`class="st-footer-v7__map" href="${business.hasMap}"`)) {
-    failures.push("Both footer directions links must agree with LocalBusiness.hasMap");
+    failures.push("LocalBusiness and both footer map links must identify the same showroom");
   }
 
   const follow = footer.match(/<nav class="st-footer-v7__social"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
@@ -48,6 +51,28 @@ export function businessProfileFailures(footer, schemaGraph) {
     failures.push("FOLLOW and LocalBusiness.sameAs must contain the same ten official social profiles");
   }
 
+  return failures;
+}
+
+export function showroomMapFailures(html, footer, route) {
+  const contact = route === "/lien-he/";
+  const frames = [...html.replace(/<template\b[\s\S]*?<\/template>/gi, "").matchAll(/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\/embed\?[^>]*><\/iframe>/g)];
+  const [frame] = frames[0] ?? [""];
+  const failures = [];
+  if (frames.length !== 1 || footer.includes(frame) === contact || /data-map-(?:load|template|panel)/.test(html)) {
+    failures.push("Render one direct Google map in Contact or the shared footer");
+  }
+  const width = Number(frame.match(/\bwidth="(\d+)"/)?.[1]);
+  const height = Number(frame.match(/\bheight="(\d+)"/)?.[1]);
+  if (!(width >= 200 && height >= 200) || !frame.includes('loading="lazy"') ||
+      !frame.includes('referrerpolicy="strict-origin-when-cross-origin"') || !frame.includes(" allowfullscreen") ||
+      !frame.includes(`src="${showroomMapEmbed}"`) || !frame.includes(`title="${showroomMapTitle}"`)) {
+    failures.push("Google Maps must use the approved pin, descriptive title, supported dimensions, lazy loading and fullscreen");
+  }
+  if (contact && (!frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||
+      !html.includes(`href="${showroomDirectionsUrl.replaceAll("&", "&amp;")}"`))) {
+    failures.push("Contact must provide the showroom map description and a direct Google Maps directions link");
+  }
   return failures;
 }
 

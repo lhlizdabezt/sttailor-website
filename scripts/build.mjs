@@ -15,6 +15,7 @@ import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { markdownAssetPath } from "../src/agent-discovery.js";
+import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,7 +27,6 @@ const sourcePhotoArchive = path.join(root, "source", "media-sources");
 const sourceIcons = path.join(root, "source", "icons");
 const sourceFonts = path.join(root, "source", "fonts");
 const vietnameseFont = "noto-sans-vi-8b0a1d0.woff2";
-const showroomDirectionsUrl = "https://maps.app.goo.gl/j8N26uiQUC4J95vT6";
 const tripadvisorListing = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";
 const iconPaths = JSON.parse(readFileSync(path.join(sourceIcons, "manifest.json"), "utf8"));
 const dist = path.join(root, "dist");
@@ -500,6 +500,11 @@ function transformHome(html) {
   return html.replace(/\s*<\/section>\s*$/, `${editorial}${showcaseHubLinks()}${guideStrip}\n</section>`);
 }
 
+function showroomMapFrame(width, height, descriptionId) {
+  const description = descriptionId ? ` aria-describedby="${descriptionId}"` : "";
+  return `<iframe src="${xmlEscape(showroomMapEmbed)}" width="${width}" height="${height}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${showroomMapTitle}"${description}></iframe>`;
+}
+
 function transformFooter(html, route) {
   html = removeElementByClass(html, "div", "st-footer-v7__top")
     .replace('loading="eager"', 'loading="lazy"')
@@ -508,10 +513,9 @@ function transformFooter(html, route) {
       '<section class="st-footer-v7__about" aria-labelledby="st-footer-title">',
       '<section class="st-footer-v7__about" aria-labelledby="st-footer-title">\n        <a class="st-footer-v7__crest" href="/" aria-label="S.T Tailor home"><img src="/media/2026/09/logo-sttailor-1000x1024.png" alt="S.T Tailor" width="1000" height="1024" loading="lazy" decoding="async"></a>'
     );
-  if (route === "/lien-he/") {
-    // Contact already embeds the same showroom map in its main content.
-    html = html.replace(/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\/embed\?[^"]+"[^>]*><\/iframe>/, "");
-  }
+  html = html
+    .replaceAll("{{SHOWROOM_PLACE_URL}}", showroomPlaceUrl)
+    .replace("<!-- SHOWROOM_MAP -->", route === "/lien-he/" ? "" : showroomMapFrame(330, 234));
   return replaceVisibleAtelier(html);
 }
 
@@ -583,6 +587,8 @@ function transformPricing(html) {
 
 function transformContact(html) {
   html = removeElementByClass(html, "section", "st-contact-hero")
+    .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note"))
+    .replace("{{SHOWROOM_DIRECTIONS_URL}}", xmlEscape(showroomDirectionsUrl))
     .replace(/\s*<section class="st-contact-gallery-redirect"[\s\S]*?<\/section>/, "")
     .replace(/\s*<div class="st-contact-line small"><\/div>/, "")
     .replace(
@@ -878,8 +884,16 @@ function transformGallery(html) {
   html = appendGalleryCollections(applyGalleryAltText(html));
   for (const [id, , , href, en, vi] of galleryChapters) {
     const album = findElementById(html, "section", `album-${id}`);
-    const shell = album && findElementByClass(html.slice(album.start, album.end), "div", "st-gallery-shell");
+    const albumMarkup = album && html.slice(album.start, album.end);
+    const shell = albumMarkup && findElementByClass(albumMarkup, "div", "st-gallery-shell");
     if (!shell) throw new Error(`Gallery chapter has no content container: ${id}`);
+    // The browser reserves this space while the offscreen album is skipped.
+    const photos = [...albumMarkup.matchAll(/<img\b/g)].length;
+    const seriesPhotos = [...albumMarkup.matchAll(/<div class="st-gallery-series__grid">([\s\S]*?)<\/div>/g)]
+      .reduce((total, [, grid]) => total + [...grid.matchAll(/<img\b/g)].length, 0);
+    const seriesCount = [...albumMarkup.matchAll(/class="st-gallery-series"/g)].length;
+    const film = Number(albumMarkup.includes('<video '));
+    const albumStyle = `--st-album-grid-photos:${photos - seriesPhotos};--st-album-story-photos:${seriesPhotos};--st-album-stories:${seriesCount};--st-album-film:${film}`;
     const at = album.start + shell.closeStart;
     const portfolioLinks = (galleryPortfolioLinks[id] ?? []).map((route) => {
       const [english, vietnamese] = pageLabels.get(route);
@@ -890,7 +904,8 @@ function transformGallery(html) {
       ${portfolioLinks}
       <a class="st-gallery-album__guide" href="#gallery-chapters">Back to the albums<span lang="vi">Về danh sách album</span></a>
     </div>`;
-    html = `${html.slice(0, at)}${actions}${html.slice(at)}`;
+    const openingTagEnd = html.indexOf(">", album.start);
+    html = `${html.slice(0, openingTagEnd)} style="${albumStyle}"${html.slice(openingTagEnd, at)}${actions}${html.slice(at)}`;
   }
   return replaceVisibleAtelier(html);
 }
@@ -1257,14 +1272,14 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     telephone: "+84 909 556 258",
     email: "contact.sttailor@gmail.com",
     address: { "@type": "PostalAddress", streetAddress: "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward", addressLocality: "Ho Chi Minh City", addressRegion: "Ho Chi Minh City", postalCode: "71008", addressCountry: "VN" },
-    geo: { "@type": "GeoCoordinates", latitude: 10.7720874, longitude: 106.6957664 },
+    geo: { "@type": "GeoCoordinates", ...showroomCoordinates },
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "20:00" }],
     areaServed: [{ "@type": "City", name: "Ho Chi Minh City" }, { "@type": "Country", name: "Vietnam" }],
     contactPoint: { "@type": "ContactPoint", telephone: "+84 909 556 258", email: "contact.sttailor@gmail.com", contactType: "customer service", areaServed: "VN", availableLanguage: ["Vietnamese", "English"] },
     priceRange: "$$$",
     currenciesAccepted: "VND",
     paymentAccepted: "Cash (VND only), Bank Transfer, QR, Credit Card, Debit Card, Prepaid Card, Charge Card, Visa, Mastercard, Maestro, American Express, JCB, UnionPay, Discover, Diners Club, RuPay, NAPAS, Apple Pay, Google Pay, Samsung Pay (NFC)",
-    hasMap: showroomDirectionsUrl,
+    hasMap: showroomPlaceUrl,
     knowsAbout: ["Bespoke tailoring", "Clothing alterations", "European suiting cloth", "Vietnamese silk", "Fittings and pattern cutting"],
     sameAs: ["https://www.facebook.com/sttailor.hcm/", "https://www.instagram.com/sttailorhcm/", "https://www.threads.com/@sttailorhcm", "https://wa.me/84909556258", "https://zalo.me/0909556258", "https://www.linkedin.com/company/sttailorhcm/", "https://www.youtube.com/@S.Ttailor", "https://www.tiktok.com/@sttailorhcm", "https://www.pinterest.com/sttailorhcm/", tripadvisorListing]
   };
