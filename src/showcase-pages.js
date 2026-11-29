@@ -960,8 +960,34 @@ export const showcaseEntries = [
 
 export const showcasePages = [...showcaseHubs, ...showcaseEntries];
 
+function separateAdjacentThumbnails(entries, previousImage) {
+  const remaining = [...entries];
+  const counts = new Map();
+  for (const { image } of entries) counts.set(image, (counts.get(image) ?? 0) + 1);
+
+  const ordered = [];
+  while (remaining.length) {
+    // A thumbnail occupying over half the remaining slots must be placed now
+    // when possible, or there will be too few other thumbnails to separate it.
+    const requiredImage = [...counts].find(([image, count]) => image !== previousImage && count > remaining.length / 2)?.[0];
+    const nextIndex = remaining.findIndex(({ image }) => requiredImage === undefined ? image !== previousImage : image === requiredImage);
+    const [next] = remaining.splice(nextIndex < 0 ? 0 : nextIndex, 1);
+    ordered.push(next);
+    counts.set(next.image, counts.get(next.image) - 1);
+    previousImage = next.image;
+  }
+  return ordered;
+}
+
 export function showcaseItemsFor(hubRoute) {
   const entries = showcaseEntries.filter(({ route }) => route.startsWith(hubRoute));
   const sections = showcaseHubs.find(({ route }) => route === hubRoute)?.sections;
-  return sections ? sections.flatMap(({ id }) => entries.filter(({ section }) => section === id)) : entries;
+  if (!sections) return entries;
+
+  const ordered = [];
+  for (const { id } of sections) {
+    const group = entries.filter(({ section }) => section === id);
+    ordered.push(...separateAdjacentThumbnails(group, ordered.at(-1)?.image));
+  }
+  return ordered;
 }

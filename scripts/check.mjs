@@ -246,10 +246,14 @@ for (const route of expectedRoutes) {
       const list = schemaGraph.find((entity) => entity["@id"] === webPage?.mainEntity?.["@id"] && entity["@type"] === "ItemList");
       const expectedWork = showcasePages.filter((page) => page.route !== route && page.route.startsWith(route)).map(({ route: child }) => child);
       const cardLinks = [...mainContent.matchAll(/href="([^"]+)" aria-describedby="st-showcase-item-\d+"/g)].map(([, href]) => href);
+      const cardThumbnails = [...mainContent.matchAll(/<img\b[^>]*\bclass="st-showcase-card__photo"[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => src);
       if (webPage?.["@type"] !== "CollectionPage" ||
           JSON.stringify(cardLinks.toSorted()) !== JSON.stringify(expectedWork.toSorted()) ||
           JSON.stringify(list?.itemListElement.map(({ url }) => url)) !== JSON.stringify(cardLinks.map((href) => `https://sttailor.com${href}`))) {
         failures.push(`Showcase index does not describe each visible entry: ${route}`);
+      }
+      if (cardThumbnails.length !== cardLinks.length || cardThumbnails.some((src, index) => src === cardThumbnails[index - 1])) {
+        failures.push(`Showcase index has missing or adjacent identical thumbnails: ${route}`);
       }
     }
     if (showcasePage && (!mainContent.includes(`src="${showcasePage.image}"`) || !mainContent.includes(showcasePage.labels[1]) ||
