@@ -14662,7 +14662,7 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase__story .st-showcase__photo-grid { margin-block-start: 20px; }
 .st-showcase__story .st-showcase__photo-grid img { object-fit: contain; background: var(--showcase-mat); }
 #mau-vai-xam-va-xanh-navy .st-showcase__photo-grid { grid-template-columns: minmax(0, 960px); justify-content: center; }
-#mau-vai-xam-va-xanh-navy .st-showcase__photo-grid img { aspect-ratio: auto; }
+#mau-vai-xam-va-xanh-navy .st-showcase__photo-grid img { height: auto; aspect-ratio: 4 / 3; }
 .st-showcase :is(.st-showcase__hero-image, .st-showcase__photo-grid img)[src^="/media/2026/11/st-tailor-marina-"] { aspect-ratio: 16 / 9; }
 .st-showcase--visit .st-showcase__photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .st-showcase__links {
@@ -14777,7 +14777,7 @@ html body .st-gallery-series__head p {
 }
 .st-gallery-series__grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; background: #eee1d1; }
 #mau-vai-xam-va-xanh-navy .st-gallery-series__grid:has(> figure:only-child) { grid-template-columns: minmax(0, 672px); }
-#mau-vai-xam-va-xanh-navy .st-gallery-series__grid img { aspect-ratio: auto; }
+#mau-vai-xam-va-xanh-navy .st-gallery-series__grid img { height: auto; aspect-ratio: 4 / 3; object-fit: contain !important; }
 /* Keep the original branding at the edges of the silk portraits in view. */
 html body #trang-phuc-lua-satin-hoa-tiet .st-gallery-series__grid img { object-fit: contain !important; }
 /* Keep the credited portrait and the waterfront series in their original proportions. */
