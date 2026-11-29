@@ -1,5 +1,35 @@
 export const tailoringPages = [
   {
+    route: "/cam-nang-may-do/chon-duong-xe-ao-khoac/",
+    source: "GuideJacketVents.html",
+    labels: ["Choosing a jacket vent", "Chọn đường xẻ sau áo khoác"],
+    title: "Single, Double or No Jacket Vent? | S.T Tailor",
+    description: "Compare centre vents, side vents and an unvented back. See how each affects the silhouette and what to check when walking, sitting or using a pocket.",
+    descriptionVi: "So sánh áo khoác xẻ giữa, xẻ hai bên và không xẻ. Xem ảnh hưởng đến phom lưng và những điểm nên kiểm tra khi đi, ngồi hoặc dùng túi.",
+    image: "/media/2026/09/navy-suit-construction.jpeg",
+    imageAlt: "Navy tailored jacket on a form viewed from the front, side and back, with a lapel close-up | Áo khoác may đo xanh navy trên ma-nơ-canh nhìn từ trước, bên hông, sau lưng và ảnh cận ve áo"
+  },
+  {
+    route: "/cam-nang-may-do/chon-lai-ao-so-mi/",
+    source: "GuideShirtHem.html",
+    labels: ["Choosing a shirt hem", "Chọn chiều dài và dáng lai sơ mi"],
+    title: "Shirt Hem Length for Tucked or Untucked Wear | S.T Tailor",
+    description: "Compare shirt hem shapes and lengths for tucked or untucked wear. See how to test the hem at a fitting with your trousers, belt or shorts.",
+    descriptionVi: "So sánh kiểu dáng và chiều dài lai sơ mi khi sơ vin hoặc thả ngoài. Xem cách thử lai với quần dài, thắt lưng hoặc quần short bạn thường dùng.",
+    image: "/media/2026/11/st-tailor-light-blue-short-sleeve-shirt-right-profile.webp",
+    imageAlt: "Side view of a light blue short-sleeve shirt worn untucked over beige shorts | Góc nghiêng của sơ mi xanh nhạt tay ngắn mặc thả ngoài quần short màu be"
+  },
+  {
+    route: "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/",
+    source: "GuideLightClothOpacity.html",
+    labels: ["Checking light cloth and lining", "Kiểm tra độ xuyên sáng của vải và lớp lót"],
+    title: "How to Check Fabric Opacity and Lining | S.T Tailor",
+    description: "Check light-coloured fabric in daylight and backlight. Compare lining, underlayers and pocket visibility before ordering or collecting a tailored garment.",
+    descriptionVi: "Kiểm tra độ xuyên sáng của vải sáng màu dưới ánh sáng tự nhiên và ngược sáng. So sánh lớp lót, đồ mặc trong và độ lộ túi trước khi đặt hoặc nhận đồ.",
+    image: "/media/2026/09/st-tailor-client-womens-white-suit.jpg",
+    imageAlt: "Client wearing a white tailored suit and bright pink top on a palm-lined promenade | Khách mặc suit trắng may đo phối áo hồng nổi bật trên lối đi có hàng cọ"
+  },
+  {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/kiem-tra-sau-khi-nhan/",
     source: "GuideInspectDeliveredGarment.html",
     labels: ["Checking a delivered garment at home", "Kiểm tra trang phục giao tận nơi"],
