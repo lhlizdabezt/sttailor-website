@@ -14687,6 +14687,13 @@ html body .st-gallery-series__head p {
 .st-gallery-series__grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; background: #eee1d1; }
 /* Keep the original branding at the edges of the silk portraits in view. */
 html body #trang-phuc-lua-satin-hoa-tiet .st-gallery-series__grid img { object-fit: contain !important; }
+/* Keep the credited portrait and the waterfront series in their original proportions. */
+html body :is(#nina-campos-chan-dung-ao-khoac-sang, #ghi-le-do-bo-hoa-ben-bo-nuoc) .st-gallery-series__grid img {
+  height: auto !important;
+  object-fit: contain !important;
+}
+#nina-campos-chan-dung-ao-khoac-sang .st-gallery-series__grid img { aspect-ratio: 9 / 16; }
+#ghi-le-do-bo-hoa-ben-bo-nuoc .st-gallery-series__grid img { aspect-ratio: 16 / 9; }
 html body .st-gallery-series__grid figcaption {
   padding: clamp(9px, 1.45vw, 16px);
   background-color: #fffdf9;
