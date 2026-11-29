@@ -5,7 +5,7 @@ const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
 let previousReady;
 let previousHeight;
-let updateFrame;
+let widgetUpdatePending = false;
 
 function addVietnameseLabel(element, translation) {
   if (!element || element.querySelector('[lang="vi"]')) return;
@@ -75,9 +75,11 @@ function updateWidget() {
 }
 
 function scheduleWidgetUpdate() {
-  if (updateFrame) return;
-  updateFrame = requestAnimationFrame(() => {
-    updateFrame = undefined;
+  if (widgetUpdatePending) return;
+  widgetUpdatePending = true;
+  // The parent keeps the sandboxed frame hidden until it receives this update.
+  queueMicrotask(() => {
+    widgetUpdatePending = false;
     updateWidget();
   });
 }
