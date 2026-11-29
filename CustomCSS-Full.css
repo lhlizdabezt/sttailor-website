@@ -14573,6 +14573,7 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase__story-intro { margin: 12px 0 0; }
 .st-showcase__story .st-showcase__photo-grid { margin-block-start: 20px; }
 .st-showcase__story .st-showcase__photo-grid img { object-fit: contain; background: var(--showcase-mat); }
+.st-showcase :is(.st-showcase__hero-image, .st-showcase__photo-grid img)[src^="/media/2026/11/st-tailor-marina-"] { aspect-ratio: 16 / 9; }
 .st-showcase--visit .st-showcase__photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .st-showcase__links {
   margin-top: clamp(24px, 4vw, 54px);
