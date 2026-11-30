@@ -329,7 +329,7 @@ html body .st-gallery-numpad__card:focus-visible { outline: 2px solid #6c371e !i
 .stpr-ledger .stpr-priceboard__head .stpr-eyebrow { font-family: var(--st-wordmark) !important; font-weight: 600 !important; letter-spacing: .075em !important; }
 .stpr-ledger .stpr-next-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html body #st-pricing-v5.stpr-ledger :is(.stpr-next-card, .stpr-cta) .stpr-action { font-size: 15px !important; }
-html body #st-pricing-v5.stpr-ledger :is(.stpr-card__copy, .stpr-next-card p) { font-size: 1rem !important; line-height: 1.55 !important; }
+html body #st-pricing-v5.stpr-ledger :is(.stpr-card__copy, .stpr-next-card p:not(.stpr-eyebrow)) { font-size: 1rem !important; line-height: 1.55 !important; }
 
 /* The approved six direct contact channels complete two balanced rows instead of leaving empty tracks. */
 html body .st-contact-page--v2 .st-contact-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-rows: 1fr; }
@@ -2466,6 +2466,15 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase__story-intro { margin: 12px 0 0; }
 .st-showcase__story .st-showcase__photo-grid { margin-block-start: 20px; }
 .st-showcase__story .st-showcase__photo-grid img { object-fit: contain; background: var(--showcase-mat); }
+.st-showcase__story .st-showcase__photo-grid:has(> figure:only-child) {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+#duong-may-so-mi-va-hang-khuy-ghi-le .st-showcase__photo-grid {
+  grid-template-columns: minmax(0, 860px);
+  justify-content: center;
+}
+#duong-may-so-mi-va-hang-khuy-ghi-le .st-showcase__photo-grid img { aspect-ratio: 3 / 2; }
 #mau-vai-xam-va-xanh-navy .st-showcase__photo-grid { grid-template-columns: minmax(0, 960px); justify-content: center; }
 #mau-vai-xam-va-xanh-navy .st-showcase__photo-grid img { height: auto; aspect-ratio: 4 / 3; }
 .st-showcase :is(.st-showcase__hero-image, .st-showcase__photo-grid img)[src^="/media/2026/11/st-tailor-marina-"] { aspect-ratio: 16 / 9; }

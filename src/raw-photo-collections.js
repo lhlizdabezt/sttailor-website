@@ -31,13 +31,15 @@ const collections = [
       ["rail-of-jackets-along-textured-wall", "Tailored jackets on two levels along the textured showroom wall.", "Áo khoác may đo treo trên hai tầng giá dọc theo tường vân nổi."],
       ["showroom-aisle-toward-curtains-and-chair", "View along the garment rail towards the curtain and chair in the showroom.", "Góc dọc giá treo trang phục hướng về rèm và ghế trong nhà may."],
       ["rust-and-neutral-tailored-garments", "A rust-coloured garment beside pale jackets on the showroom rail.", "Trang phục màu đỏ gạch cạnh các áo khoác sáng trên giá trưng bày."],
+      ["showroom-garment-rail-and-purple-patterned-sleeve", "A purple patterned sleeve in the foreground of a showroom rail holding blue, ivory and rust-coloured garments.", "Tay áo tím có họa tiết ở tiền cảnh, phía sau là giá treo trang phục xanh, trắng ngà và đỏ gạch."],
       ["evening-and-ivory-jackets-on-forms", "Ivory and dark evening jackets on forms beside a pair of brown shoes.", "Áo khoác trắng ngà và áo lễ phục tối trên ma-nơ-canh cạnh đôi giày nâu."],
       ["showroom-waistcoat-emblem-and-gold-lettering", "The black waistcoat emblem and gold S.T Tailor lettering mounted on a showroom wall.", "Biểu tượng ghi-lê đen và dòng chữ S.T Tailor màu vàng gắn trên tường nhà may."]
     ],
     details: [
-      ["Compare the whole outfit", "Đối chiếu tổng thể trang phục", "A jacket on a form lets you compare the lapel and shoulder alongside the shirt. Looking from farther away brings in the trouser line and the balance of the whole outfit. Bring the footwear you plan to use if you also want to check the length of your trousers.", "Áo khoác trên ma-nơ-canh giúp nhìn ve và đường vai cùng với sơ mi. Lùi lại một chút để quan sát đường quần và sự cân đối của cả bộ. Nếu muốn kiểm tra chiều dài quần, hãy mang đôi giày dự định sử dụng."]
+      ["Compare the whole outfit", "Đối chiếu tổng thể trang phục", "A jacket on a form lets you compare the lapel and shoulder alongside the shirt. Looking from farther away brings in the trouser line and the balance of the whole outfit. Bring the footwear you plan to use if you also want to check the length of your trousers.", "Áo khoác trên ma-nơ-canh giúp nhìn ve và đường vai cùng với sơ mi. Lùi lại một chút để quan sát đường quần và sự cân đối của cả bộ. Nếu muốn kiểm tra chiều dài quần, hãy mang đôi giày dự định sử dụng."],
+      ["See colour at garment scale", "Xem màu sắc trên trang phục", "The purple sleeve in front of the rail shows how a repeating motif reads across a piece larger than a swatch. View a cloth at arm’s length and again next to the pieces you plan to wear. The ivory, rust and blue garments behind the sleeve give you several colours to compare under the same light.", "Tay áo tím trước giá treo cho thấy họa tiết lặp lại trông thế nào trên một mảng vải lớn hơn mẫu thử. Hãy nhìn vải từ khoảng cách một cánh tay rồi đặt cạnh những món đồ dự định phối. Các trang phục trắng ngà, đỏ gạch và xanh phía sau cho phép bạn so màu dưới cùng một nguồn sáng."]
     ],
-    related: ["/du-an/mat-tien-nha-may-le-thanh-ton/", "/du-an/thu-vien-vai/", "/quy-trinh-thu-do/"]
+    related: ["/du-an/mat-tien-nha-may-le-thanh-ton/", "/du-an/thu-vien-vai/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/quy-trinh-thu-do/"]
   },
   {
     id: "mau-vai-va-co-so-mi", route: "/du-an/ke-mau-vai-va-co-so-mi/", album: "cloth", section: "craft-and-style",

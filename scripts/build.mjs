@@ -11,6 +11,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
+import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
@@ -300,7 +301,7 @@ function photoStoryBody(page) {
   </section>`);
   const collections = page.collections.map((collection) => photoCollectionSection(collection, {
     heroImage: page.image,
-    heading: page.collections.length === 1 ? ["Other views", "Các góc nhìn khác"] : collection.labels
+    heading: page.photoCollectionHeading ?? (page.collections.length === 1 ? ["Other views", "Các góc nhìn khác"] : collection.labels)
   }));
   const galleryLinks = page.collections.map(({ id, labels: [english, vietnamese] }) => [
     `/gallery/#${id}`,
@@ -1068,6 +1069,7 @@ function transformAbout(html) {
           <p class="st-tripadvisor__hours">Open daily, 09:00–20:00<span lang="vi">Mở cửa mỗi ngày, 09:00–20:00</span></p>
           <p>Look for the number 258 and the illuminated tailoring sign at street level.<span lang="vi">Tìm số nhà 258 và biển hiệu nhà may có đèn ở mặt đường.</span></p>
           <p><a href="/gallery/#album-fitting">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a></p>
+          <p><a href="${fittingDetailsRoute}">Inside a jacket fitting <span lang="vi">Chi tiết một buổi thử áo khoác</span></a></p>
         </div>
       </div>
       <div class="st-tripadvisor__actions">
@@ -1220,12 +1222,15 @@ const sharedContentModified = "2026-11-27";
 // Advance the relevant date when transformed copy changes, not for build fixes.
 const derivedContentModified = {
   "Home.html": "2026-11-22",
-  "About.html": "2026-11-29",
+  "About.html": "2026-11-30",
   "Gallery.html": "2026-11-27", "Payment.html": "2026-11-28",
   "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-10-18",
   "Terms.html": "2026-10-18", "Privacy.html": "2026-10-18"
 };
-const photoStorySources = ["src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js", "src/november-photo-stories.js", "src/raw-photo-collections.js"];
+const photoStorySources = [
+  "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
+  "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js"
+];
 const derivedContentInputs = {
   "About.html": ["src/portfolio-stories.js"],
   "Gallery.html": ["source/media", ...photoStorySources],

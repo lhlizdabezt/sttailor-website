@@ -3,6 +3,7 @@ import { garmentCollections, garmentStories } from "./garment-collections.js";
 import { commissionCollections, commissionStories } from "./commission-stories.js";
 import { novemberPhotoCollections, novemberPhotoStories } from "./november-photo-stories.js";
 import { rawPhotoCollections, rawPhotoStories } from "./raw-photo-collections.js";
+import { fittingDetailCollections, fittingDetailsRoute, fittingDetailStories } from "./fitting-detail-stories.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
 const navyBlazer = "/du-an/phoi-blazer-xanh-navy/";
@@ -24,6 +25,7 @@ const tealSetFitting = "/du-an/thu-trang-phuc-xanh-co-vit/";
 const thaiGreyJacket = "/du-an/ao-khoac-xam-cua-anh-thai/";
 
 export const photoCollections = [
+  ...fittingDetailCollections,
   {
     id: "anh-thai-ao-khoac-xam", route: thaiGreyJacket, album: "appointments",
     labels: ["Thái’s grey jacket", "Áo khoác xám của anh Thái"],
@@ -364,7 +366,7 @@ const stories = [
       ["Marks for the next adjustment", "Dấu phấn cho lần chỉnh tiếp theo", "A chalk mark records the point the tailor has checked on the wearer. At the armhole, check whether you can move your arm without pulling the shoulder or jacket front out of place.", "Dấu phấn ghi lại vị trí thợ may vừa kiểm tra trên người mặc. Ở vòng nách, hãy thử cử động tay để xem đường vai và thân trước có bị kéo lệch không."],
       ["The details of a finished look", "Chi tiết hoàn thiện khi phối đồ", "The gold pocket square is adjusted with the shirt and jacket already on. A side view shows how the two front edges sit after the adjustment.", "Khăn túi ngực vàng được chỉnh sau khi khách đã mặc sơ mi và áo khoác. Góc nghiêng cho thấy hai vạt trước nằm thế nào sau khi chỉnh."]
     ],
-    related: [greenSuitFitting, navyFitting, shortSleeveShirt, "/du-an/trang-phuc-khi-mac/", "/phim-thu-do/"]
+    related: [fittingDetailsRoute, greenSuitFitting, navyFitting, shortSleeveShirt, "/du-an/trang-phuc-khi-mac/", "/phim-thu-do/"]
   },
   {
     route: navyFitting, section: "fittings",
@@ -373,7 +375,7 @@ const stories = [
       ["The lapel over a crew neck", "Ve áo trên nền áo cổ tròn", "The dark top makes the two edges of the open navy jacket easy to compare. The tailor sets the lapel with the client standing naturally.", "Áo tối màu bên trong giúp dễ so sánh hai vạt áo xanh navy khi mở. Thợ may chỉnh ve lúc khách đứng tự nhiên."],
       ["The jacket from the side", "Quan sát áo từ bên hông", "Once the client turns, the tailor can see the shoulder, sleeve and fall of the back. The close-up then records the row of dark cuff buttons.", "Khi khách xoay người, thợ may có thể quan sát vai, tay và độ rủ của thân sau. Ảnh cận ghi lại hàng khuy tối ở cổ tay áo."]
     ],
-    related: [navySuit, greenSuitFitting, "/quy-trinh-thu-do/"]
+    related: [fittingDetailsRoute, navySuit, greenSuitFitting, "/quy-trinh-thu-do/"]
   },
   {
     route: paleGrey, section: "fittings",
@@ -415,6 +417,7 @@ const stories = [
     related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/buoi-thu-suit-lot-vang/"]
   },
   ...portfolioStories,
+  ...fittingDetailStories,
   ...garmentStories,
   ...commissionStories,
   ...novemberPhotoStories,
