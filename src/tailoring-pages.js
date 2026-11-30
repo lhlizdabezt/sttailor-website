@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/chon-vai-may-do/chon-vai-may-so-mi/",
+    source: "GuideShirtings.html",
+    labels: ["Choosing fabric for a tailored shirt", "Chọn vải may sơ mi"],
+    title: "How to Choose Fabric for a Tailored Shirt | S.T Tailor",
+    description: "Compare shirt fabrics by opacity, drape and care. Bring your usual layers to S.T Tailor and assess shirting for work, travel or formal wear.",
+    descriptionVi: "So sánh vải may sơ mi theo độ xuyên sáng, độ rủ và cách bảo quản. Mang những lớp áo thường mặc đến S.T Tailor để chọn vải phù hợp nhu cầu.",
+    image: "/media/2026/11/st-tailor-pale-shirting-weave-and-seam.webp",
+    imageAlt: "Close-up of a seam in finely woven pale shirting | Cận cảnh đường may trên vải sơ mi sáng màu dệt sít"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/",
+    source: "GuideWornJacketLining.html",
+    labels: ["Assessing a worn jacket lining", "Kiểm tra lớp lót áo khoác đã mòn"],
+    title: "Repair or Replace a Worn Jacket Lining | S.T Tailor",
+    description: "Learn what to bring when a jacket lining tears, frays or pulls. See how a tailor assesses the fabric, seams and pockets before quoting the work.",
+    descriptionVi: "Khi lớp lót áo khoác rách, sờn hoặc bị kéo căng, hãy xem cần mang gì và thợ may kiểm tra vải, đường may, túi áo thế nào trước khi báo giá.",
+    image: "/media/2026/11/st-tailor-navy-jacket-open-gold-lining.webp",
+    imageAlt: "Hand opening a navy jacket to show the gold lining and inside pockets | Bàn tay mở áo khoác navy, để lộ lớp lót vàng và các túi trong"
+  },
+  {
     route: "/lien-he/loi-vao-nha-may/",
     source: "GuideShowroomEntrance.html",
     labels: ["Finding the S.T Tailor showroom", "Tìm lối vào nhà may S.T Tailor"],

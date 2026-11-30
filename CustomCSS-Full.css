@@ -12759,7 +12759,7 @@ html body .st-tripadvisor__card--reviews { container: st-reviews / inline-size; 
 html body .st-tripadvisor__card h3 { margin: 0; color: #352116; font: 500 clamp(23px, 2.05vw, 30px)/1.2 var(--st-wordmark); }
 html body #main-content .st-tripadvisor__card h3 > span[lang="vi"] { display: block; margin-top: 4px; color: #624330; -webkit-text-fill-color: #624330; font: 500 16px/1.4 var(--st-vietnamese) !important; }
 html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: #4e3527; font: 400 16px/1.6 var(--st-vietnamese); }
-html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; }
+html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; font-size: .94em; }
 html body .st-tripadvisor__embed {
   --st-review-preview-height: 296px;
   display: grid;
@@ -12838,7 +12838,7 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-self: end; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
-html body .st-tripadvisor__link span[lang="vi"] { color: inherit !important; -webkit-text-fill-color: inherit !important; }
+html body .st-tripadvisor__link span[lang="vi"] { color: inherit !important; -webkit-text-fill-color: inherit !important; font-size: 15px; }
 html body .st-tripadvisor__actions .st-tripadvisor__link:not(.st-tripadvisor__link--outline) {
   background: #4c3021 !important;
   color: #fff7eb !important;
@@ -12856,25 +12856,33 @@ html body .st-tripadvisor__arrival {
 }
 html body .st-tripadvisor__entrance { margin: 0 !important; border: 1px solid #9b7250; }
 html body .st-tripadvisor__entrance img { display: block; width: 100%; height: 280px; object-fit: cover; object-position: 50% 48%; }
-html body .st-tripadvisor__arrival p { margin: 0; color: #4e3527; font: 400 15px/1.55 var(--st-vietnamese); }
+html body .st-tripadvisor__arrival p { margin: 0; color: #4e3527; font: 400 16px/1.55 var(--st-vietnamese); }
 html body .st-tripadvisor__arrival p + p { margin-top: 12px; }
-html body .st-tripadvisor__arrival span { display: block; margin-top: 6px; }
+html body .st-tripadvisor__arrival p > [lang="vi"] { display: block; margin-top: 6px; font-size: 15px; }
 html body .st-tripadvisor__arrival .st-tripadvisor__hours { font-weight: 650; }
 html body .st-tripadvisor__hours span { font-weight: 400; }
-html body #main-content .st-tripadvisor__arrival a {
-  display: inline-grid;
+html body .st-tripadvisor__arrival-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 8px;
+  margin-block-start: 14px;
+}
+html body #main-content .st-tripadvisor__arrival-links a {
+  display: grid;
   align-content: center;
   gap: 3px;
-  min-block-size: 44px;
-  padding: 7px 10px;
+  min-block-size: 64px;
+  padding: 8px 10px;
   border: 1px solid var(--st-control-outline);
   color: #4e3020;
-  font-weight: 600;
-  line-height: 1.4;
+  font: 600 16px/1.35 var(--st-vietnamese);
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
-html body #main-content .st-tripadvisor__arrival a > [lang="vi"] { margin: 0; font-weight: 500; }
-html body #main-content .st-tripadvisor__arrival a:is(:hover, :focus-visible) { background: #f2e2cb; }
+html body #main-content .st-tripadvisor__arrival-links a > [lang="vi"] { font-size: 15px; font-weight: 500; }
+html body #main-content .st-tripadvisor__arrival-links a:is(:hover, :focus-visible) { background: #f2e2cb; }
+html body #main-content .st-tripadvisor__arrival-links a:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
 
 html body .st-fitting-film {
   display: grid;

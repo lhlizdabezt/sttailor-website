@@ -8,7 +8,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
-import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
+import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -91,10 +91,11 @@ for (const route of routes) {
   pages.set(route, pageHtml);
   const stylesheet = pageHtml.match(/<link rel="stylesheet" href="([^"]+)"/i)?.[1];
   const links = response.headers.get("link") ?? "";
+  const markdownUrl = `${origin}${markdownPublicPath(route)}`;
   expect(stylesheet && links.includes(`<${stylesheet}>; rel=preload; as=style`), `${route} does not advertise its current stylesheet to Cloudflare Early Hints`);
-  expect(links.includes(`<${origin}${route}>; rel="alternate"; type="text/markdown"`) && links.includes(discoveryGuideLink), `${route} has no HTTP links to its Markdown representation and bilingual discovery guide`);
+  expect(links.includes(`<${markdownUrl}>; rel="alternate"; type="text/markdown"`) && links.includes(discoveryGuideLink), `${route} has no HTTP links to its Markdown representation and bilingual discovery guide`);
   expect(pageHtml.includes('<link rel="describedby" href="/llms.txt" type="text/plain">'), `${route} does not advertise its bilingual discovery guide`);
-  expect(pageHtml.split(`<link rel="alternate" href="${origin}${route}" type="text/markdown">`).length === 2, `${route} does not advertise its negotiated Markdown in HTML`);
+  expect(pageHtml.split(`<link rel="alternate" href="${markdownUrl}" type="text/markdown">`).length === 2, `${route} does not advertise its direct Markdown representation in HTML`);
   expect(response.headers.get("content-type")?.toLowerCase() === "text/html; charset=utf-8", `${route} does not declare UTF-8 HTML`);
   expect(response.headers.get("content-language") === "en, vi", `${route} does not declare both audience languages`);
   expect(response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)), `${route} does not separate HTML and Markdown caches`);
@@ -473,18 +474,20 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const route = routes[markdownCursor++];
     const canonical = `${origin}${route}`;
     const expected = utf8.decode(readFileSync(path.join(dist, markdownAssetPath(route).slice(1))));
-    const response = await fetchWithRetry(canonical, { redirect: "manual", headers: { Accept: "text/markdown" } });
-    const markdown = await readUtf8(response, `Markdown ${route}`);
-    expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
-      response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
-      response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)) &&
-      response.headers.get("link")?.includes(`<${canonical}>; rel=canonical`) &&
-      response.headers.get("link")?.includes(discoveryGuideLink) &&
-      response.headers.get("x-robots-tag") === "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" &&
-      response.headers.get("cache-control") === revalidate && markdown.includes(`\n${agentSearchFrontMatter}\n---\n`) && markdown === expected, `${route} does not publish the expected bilingual Markdown and hosted search metadata`);
+    for (const [pathname, accept] of [[route, "text/markdown"], [markdownPublicPath(route), "text/html"]]) {
+      const response = await fetchWithRetry(`${origin}${pathname}`, { redirect: "manual", headers: { Accept: accept } });
+      const markdown = await readUtf8(response, `Markdown ${pathname}`);
+      const variesOnAccept = response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value));
+      expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
+        response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
+        (pathname !== route || variesOnAccept) && response.headers.get("link")?.includes(`<${canonical}>; rel=canonical`) &&
+        response.headers.get("link")?.includes(discoveryGuideLink) &&
+        response.headers.get("x-robots-tag") === "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" &&
+        response.headers.get("cache-control") === revalidate && markdown.includes(`\n${agentSearchFrontMatter}\n---\n`) && markdown === expected, `${pathname} does not publish the expected bilingual Markdown and hosted search metadata`);
+    }
   }
 }));
-console.log(`Checked ${routes.length} bilingual Markdown representations against the release.`);
+console.log(`Checked the direct and negotiated bilingual Markdown representations of ${routes.length} pages against the release.`);
 const agentMeta = pages.get("/").match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
 const agentUrl = URL.parse(agentMeta?.match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "", origin);
 // Reading the homepage does not spend the hosted index's query quota.

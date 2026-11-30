@@ -15,7 +15,7 @@ import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
+import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 
@@ -846,13 +846,13 @@ const galleryChapters = [
 ];
 const galleryPortfolioLinks = {
   tuxedo: ["/san-pham/so-mi-le-phuc-xep-ly/", "/san-pham/ao-le-phuc-do-ruou-co-dung/"],
-  suits: ["/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/"],
+  suits: ["/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/"],
   womenswear: ["/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/"],
-  "shirts-trousers": ["/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/"],
+  "shirts-trousers": ["/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/", "/chon-vai-may-do/chon-vai-may-so-mi/"],
   "jacket-craft": ["/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/so-mi-soc-nho-co-trang/"],
   cloth: ["/du-an/chon-vai-cung-khach/"],
   fitting: ["/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/"],
-  appointments: ["/du-an/trang-phuc-san-khau/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/"]
+  appointments: ["/du-an/trang-phuc-san-khau/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/du-an/nina-campos/thu-suit-khi-bieu-dien-ngoi/"]
 };
 
 function transformGallery(html) {
@@ -1068,8 +1068,10 @@ function transformAbout(html) {
         <div>
           <p class="st-tripadvisor__hours">Open daily, 09:00–20:00<span lang="vi">Mở cửa mỗi ngày, 09:00–20:00</span></p>
           <p>Look for the number 258 and the illuminated tailoring sign at street level.<span lang="vi">Tìm số nhà 258 và biển hiệu nhà may có đèn ở mặt đường.</span></p>
-          <p><a href="/gallery/#album-fitting">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a></p>
-          <p><a href="${fittingDetailsRoute}">Inside a jacket fitting <span lang="vi">Chi tiết một buổi thử áo khoác</span></a></p>
+          <div class="st-tripadvisor__arrival-links">
+            <a href="/gallery/#album-fitting">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a>
+            <a href="${fittingDetailsRoute}">Inside a jacket fitting <span lang="vi">Chi tiết một buổi thử áo khoác</span></a>
+          </div>
         </div>
       </div>
       <div class="st-tripadvisor__actions">
@@ -1223,8 +1225,8 @@ const sharedContentModified = "2026-11-27";
 const derivedContentModified = {
   "Home.html": "2026-11-22",
   "About.html": "2026-11-30",
-  "Gallery.html": "2026-11-27", "Payment.html": "2026-11-28",
-  "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-10-18",
+  "Gallery.html": "2026-11-30", "Payment.html": "2026-11-28",
+  "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-11-30",
   "Terms.html": "2026-10-18", "Privacy.html": "2026-10-18"
 };
 const photoStorySources = [
@@ -1335,7 +1337,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
-  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="${canonical}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain">`;
+  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain">`;
   const business = {
     "@type": ["LocalBusiness", "ClothingStore"],
     "@id": "https://sttailor.com/#business",
@@ -1397,20 +1399,29 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
   if (route === "/gallery/") {
-    const galleryPhotos = localImageTags(body);
+    // The image sitemap and visible figures cover the full archive. Structured
+    // data can describe its browseable albums without repeating every caption.
+    const albums = galleryChapters.map(([id, name, alternateName], index) => {
+      const section = findElementById(body, "section", `album-${id}`);
+      const photo = section && localImageTags(body.slice(section.start, section.end))[0];
+      if (!photo) throw new Error(`Missing Gallery album preview: ${id}`);
+      const [tag, src] = photo;
+      const [imageName, imageNameVi] = xmlUnescape(tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "").split(" | ", 2);
+      if (!imageName || !imageNameVi) throw new Error(`Missing bilingual Gallery album preview text for ${src}`);
+      return {
+        "@type": "ListItem", position: index + 1, name, alternateName,
+        url: `${canonical}#album-${id}`,
+        image: { "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`, name: imageName, alternateName: imageNameVi }
+      };
+    });
     graph.push({
       "@type": "ItemList",
       "@id": `${canonical}#images`,
-      name: "S.T Tailor Gallery",
-      alternateName: "Thư viện hình ảnh S.T Tailor",
+      name: "S.T Tailor Gallery albums",
+      alternateName: "Các album ảnh S.T Tailor",
       description: "Bespoke tailoring, cloth, fittings, clients and showroom photographs. | Hình ảnh may đo, chất liệu, buổi thử đồ, khách hàng và showroom.",
-      numberOfItems: galleryPhotos.length,
-      itemListElement: galleryPhotos.map(([tag, src]) => {
-        const alt = tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "";
-        const [name, alternateName] = xmlUnescape(alt).split(" | ", 2);
-        if (!name || !alternateName) throw new Error(`Missing a bilingual Gallery image description for ${src}`);
-        return { "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`, name, alternateName };
-      })
+      numberOfItems: albums.length,
+      itemListElement: albums
     });
     webPage.mainEntity = { "@id": `${canonical}#images` };
   }
@@ -1804,7 +1815,7 @@ mkdirSync(path.join(dist, ".well-known"), { recursive: true });
 copyFileSync(path.join(root, "source", "security.txt"), path.join(dist, ".well-known", "security.txt"));
 const llmsLink = ([route, , , description]) => {
   const [english, vietnamese] = bilingualPageDescriptions(route, description);
-  return `- [${pageLabels.get(route).join(" / ")}](https://sttailor.com${route}): ${english} / ${vietnamese}`;
+  return `- [${pageLabels.get(route).join(" / ")}](https://sttailor.com${markdownPublicPath(route)}): ${english} / ${vietnamese}`;
 };
 const guidePaths = new Set(["/cam-nang-may-do/", ...guideRoutes.map(([route]) => route)]);
 const showcasePaths = new Set(showcasePages.map(({ route }) => route));
@@ -1833,9 +1844,9 @@ Search in English or Vietnamese with \`GET ${agentSearchEndpoint}\`. Results inc
 
 Tìm kiếm bằng tiếng Anh hoặc tiếng Việt qua \`GET ${agentSearchEndpoint}\`. Kết quả ở định dạng Markdown, gồm các đoạn nội dung liên quan và đường dẫn đến từng trang.
 
-Send the HTTP header \`Accept: text/markdown\` to any page URL below to read its main content in Markdown.
+The page links below open bilingual Markdown. The same content is available from each canonical URL with the HTTP request header \`Accept: text/markdown\`.
 
-Gửi tiêu đề yêu cầu HTTP \`Accept: text/markdown\` tới một đường dẫn bên dưới để đọc nội dung chính của trang ở định dạng Markdown.
+Các liên kết bên dưới mở bản Markdown song ngữ. Bạn cũng có thể gửi trường tiêu đề HTTP \`Accept: text/markdown\` tới URL chính thức của từng trang để đọc cùng nội dung.
 
 ${llmsSections}
 

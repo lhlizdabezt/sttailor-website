@@ -39,6 +39,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/",
+    section: "suits-and-jackets",
+    source: "ShowcasePlumBlazerWithPrint.html",
+    labels: ["Plum blazer with a patterned shirt", "Blazer màu mận phối sơ mi họa tiết"],
+    title: "Plum Blazer With a Patterned Shirt | S.T Tailor",
+    description: "Study a plum blazer with an open-collar patterned shirt and pale trousers. Use the showroom photographs to compare colour, contrast and proportion.",
+    summary: ["A plum blazer frames a patterned shirt. Pale trousers keep the focus on the jacket. See how to balance a print with coloured tailoring.", "Hai ve blazer màu mận để lộ sơ mi họa tiết ở cổ, còn quần sáng giúp áo khoác giữ vai trò điểm nhấn. Xem cách cân đối họa tiết khi phối cùng blazer có màu."],
+    image: photoSource("plum-blazer-open-collar-front-portrait"),
+    imageAlt: "Client standing in a plum blazer with a patterned open-collar shirt and pale trousers | Khách đứng mặc blazer màu mận, sơ mi họa tiết mở cổ và quần sáng màu"
+  },
+  {
+    route: "/du-an/nina-campos/thu-suit-khi-bieu-dien-ngoi/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposSeatedStageFit.html",
+    labels: ["Fitting a stage suit for a seated set", "Thử suit cho tiết mục biểu diễn khi ngồi"],
+    title: "Fitting a Stage Suit for a Seated Set | S.T Tailor",
+    description: "Start with Niña Campos’s standing stage portrait, then plan fit checks for a seated set using your performance chair, instruments and footwear.",
+    summary: ["Niña Campos wears her pale suit standing on stage. For an outfit that also needs to work in a seated set, the fitting can reproduce the actual chair height, posture and reach.", "Niña Campos mặc suit sáng màu khi đứng trên sân khấu. Nếu cần dùng suit cho cả tiết mục ngồi, hãy thử đồ ở đúng độ cao ghế và lặp lại tư thế, động tác tay của tiết mục."],
+    image: photoSource("nina-campos-performance-audience-view"),
+    imageAlt: "An audience view of Niña Campos standing in a pale suit beside another performer | Ảnh từ phía khán giả, Niña Campos mặc suit sáng màu đứng cạnh một người biểu diễn khác"
+  },
+  {
     route: "/san-pham/so-mi-trang-co-dung/mac-cung-ao-khoac/",
     section: "shirts-and-trousers",
     source: "ShowcaseStandCollarShirtWithJackets.html",
@@ -1004,21 +1026,31 @@ export const showcaseEntries = [
 
 export const showcasePages = [...showcaseHubs, ...showcaseEntries];
 
-function separateAdjacentThumbnails(entries, previousImage) {
+const thumbnailSpacing = 3;
+
+function separateNearbyThumbnails(entries, previousImages) {
   const remaining = [...entries];
   const counts = new Map();
   for (const { image } of entries) counts.set(image, (counts.get(image) ?? 0) + 1);
 
+  // Leave space between repeat images in the one-, two- and three-column layouts.
+  const recentImages = [...previousImages];
+  const canPlace = (image) => !recentImages.includes(image);
   const ordered = [];
   while (remaining.length) {
-    // A thumbnail occupying over half the remaining slots must be placed now
-    // when possible, or there will be too few other thumbnails to separate it.
-    const requiredImage = [...counts].find(([image, count]) => image !== previousImage && count > remaining.length / 2)?.[0];
-    const nextIndex = remaining.findIndex(({ image }) => requiredImage === undefined ? image !== previousImage : image === requiredImage);
-    const [next] = remaining.splice(nextIndex < 0 ? 0 : nextIndex, 1);
+    // Prioritize an image when its remaining repeats will use all the available space.
+    const requiredImage = [...counts].find(([image, count]) =>
+      canPlace(image) && (count - 1) * (thumbnailSpacing + 1) >= remaining.length - 1
+    )?.[0];
+    let nextIndex = remaining.findIndex(({ image }) => requiredImage === undefined ? canPlace(image) : image === requiredImage);
+    if (nextIndex === -1) {
+      const leastRecentImage = recentImages.find((image, index) => recentImages.lastIndexOf(image) === index && counts.get(image) > 0);
+      nextIndex = remaining.findIndex(({ image }) => image === leastRecentImage);
+    }
+    const [next] = remaining.splice(nextIndex, 1);
     ordered.push(next);
     counts.set(next.image, counts.get(next.image) - 1);
-    previousImage = next.image;
+    if (recentImages.push(next.image) > thumbnailSpacing) recentImages.shift();
   }
   return ordered;
 }
@@ -1031,7 +1063,8 @@ export function showcaseItemsFor(hubRoute) {
   const ordered = [];
   for (const { id } of sections) {
     const group = entries.filter(({ section }) => section === id);
-    ordered.push(...separateAdjacentThumbnails(group, ordered.at(-1)?.image));
+    const previousImages = ordered.slice(-thumbnailSpacing).map(({ image }) => image);
+    ordered.push(...separateNearbyThumbnails(group, previousImages));
   }
   return ordered;
 }

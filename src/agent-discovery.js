@@ -7,8 +7,12 @@ export const agentSearchFrontMatter = `agent:
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"`;
 
-export function markdownAssetPath(pathname) {
-  return `/__markdown${pathname}index.md`;
+export function markdownPublicPath(route) {
+  return `${route}index.md`;
+}
+
+export function markdownAssetPath(route) {
+  return `/__markdown${markdownPublicPath(route)}`;
 }
 
 export function prefersMarkdown(accept) {

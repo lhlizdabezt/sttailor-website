@@ -8,7 +8,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { contentSignal, discoveryGuideLink, markdownAssetPath } from "../src/agent-discovery.js";
+import { contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -194,6 +194,7 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
 test("canonical pages negotiate separate, cache-safe HTML and Markdown representations", async () => {
   const route = "/du-an/nina-campos/";
   const url = `https://sttailor.com${route}`;
+  const markdownUrl = new URL(markdownPublicPath(route), url);
   const markdownLink = `<${url}>; rel=canonical, ${discoveryGuideLink}`;
   const heading = "Niña Campos · Trang phục sân khấu";
   const textEnv = { ASSETS: { fetch: async (request) => {
@@ -225,7 +226,7 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
       assert.equal(varied.headers.get("Cloudflare-CDN-Cache-Control"), null, accept);
       assert.equal(links, markdownLink, accept);
     } else {
-      assert.ok(links.includes(`<${url}>; rel="alternate"; type="text/markdown"`), accept);
+      assert.ok(links.includes(`<${markdownUrl}>; rel="alternate"; type="text/markdown"`), accept);
       assert.ok(links.includes(discoveryGuideLink), accept);
       assert.match(links, /; rel=preload; as=style/, accept);
     }
@@ -240,6 +241,26 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
   assert.equal(head.headers.get("Content-Type"), "text/markdown; charset=utf-8");
   assert.equal(head.headers.get("Link"), markdownLink);
   assert.equal(head.body, null);
+
+  for (const method of ["GET", "HEAD"]) {
+    const direct = await worker.fetch(new Request(markdownUrl, { method, headers: { Accept: "text/html" } }), textEnv);
+    assert.equal(direct.status, 200);
+    assert.equal(direct.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.equal(direct.headers.get("Content-Language"), "en, vi");
+    assert.equal(direct.headers.get("Vary"), "Accept-Encoding");
+    assert.equal(direct.headers.get("Content-Signal"), contentSignal);
+    assert.equal(direct.headers.get("X-Robots-Tag"), "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+    assert.equal(direct.headers.get("Link"), markdownLink);
+    assert.equal(direct.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+    assert.equal(await direct.text(), method === "GET" ? `# ${heading}` : "");
+  }
+  const directConditional = await worker.fetch(new Request(markdownUrl, { headers: { "If-None-Match": '"markdown"' } }), textEnv);
+  assert.equal(directConditional.status, 304);
+  assert.equal(directConditional.headers.get("Link"), markdownLink);
+  assert.equal(directConditional.body, null);
+  const unknownMarkdown = await worker.fetch(new Request(new URL("/no-such-page/index.md", url)), textEnv);
+  assert.equal(unknownMarkdown.status, 404);
+  assert.equal(unknownMarkdown.headers.get("X-Robots-Tag"), "noindex, follow");
   const directAsset = await worker.fetch(new Request(new URL(markdownAssetPath(route), url)), textEnv);
   assert.equal(directAsset.status, 404);
   assert.equal(directAsset.headers.get("X-Robots-Tag"), "noindex, follow");

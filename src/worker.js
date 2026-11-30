@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { contentSignal, discoveryGuideLink, markdownAssetPath, prefersMarkdown } from "./agent-discovery.js";
+import { contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
@@ -68,7 +68,7 @@ function isPhotoArchivePath(pathname, url) {
   }
 }
 
-function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
+function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -83,31 +83,35 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
     headers.set("Content-Signal", contentSignal);
   }
   const contentType = headers.get("Content-Type") || "";
-  const isCanonical = routes.has(pathname) && cacheable;
-  const isHtml = !markdown && (routes.has(pathname) || pathname.endsWith(".html") || pathname === "/not-found" || contentType.includes("text/html"));
+  const pageRoute = markdownRoute ?? pathname;
+  const isPage = routes.has(pageRoute) && cacheable;
+  const isHtml = !markdownRoute && (routes.has(pathname) || pathname.endsWith(".html") || pathname === "/not-found" || contentType.includes("text/html"));
   const revalidate = "public, max-age=0, must-revalidate";
-  if (isCanonical) {
-    const format = markdown ? "text/markdown" : "text/html";
-    const canonical = `https://${canonicalHost}${pathname}`;
+  if (isPage) {
+    const format = markdownRoute ? "text/markdown" : "text/html";
+    const canonical = `https://${canonicalHost}${pageRoute}`;
     headers.set("Content-Type", `${format}; charset=utf-8`);
     headers.set("Content-Language", "en, vi");
     headers.set("Content-Signal", contentSignal);
     headers.set("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
-    if (markdown) {
+    if (markdownRoute) {
       headers.set("Link", `<${canonical}>; rel=canonical`);
     } else {
       // Cloudflare uses the per-route preload for Early Hints.
       const stylesheet = buildManifest.routeStyles[pathname];
       if (stylesheet) headers.set("Link", `<${stylesheet.href}>; rel=preload; as=style`);
-      headers.append("Link", `<${canonical}>; rel="alternate"; type="text/markdown"`);
+      headers.append("Link", `<https://${canonicalHost}${markdownPublicPath(pageRoute)}>; rel="alternate"; type="text/markdown"`);
     }
     headers.append("Link", discoveryGuideLink);
-    const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
-    if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
+    // The canonical URL negotiates its format. A direct Markdown URL has only one format.
+    if (pathname === pageRoute) {
+      const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
+      if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
+    }
   }
   if (isHtml) {
     headers.set("Content-Security-Policy", contentSecurityPolicy(pathname));
-    if (!isCanonical) headers.set("X-Robots-Tag", "noindex, follow");
+    if (!isPage) headers.set("X-Robots-Tag", "noindex, follow");
   }
   if (cacheable && (buildManifests.has(pathname) || publicPhotoArchives.has(pathname))) {
     headers.set("X-Robots-Tag", "noindex");
@@ -117,12 +121,12 @@ function securityHeaders(response, pathname = "/", { markdown = false } = {}) {
   } else if (cacheable) {
     if (pathname === tripadvisorEmbedPath) {
       headers.set("Cache-Control", `${revalidate}, no-transform`);
-    } else if (isCanonical && !markdown) {
+    } else if (isPage && !markdownRoute) {
       // Edge HTML rewriting can remove validators. Allow brief browser reuse
       // while Cloudflare continues to revalidate before serving the page.
       headers.set("Cache-Control", "public, max-age=60, must-revalidate");
       headers.set("Cloudflare-CDN-Cache-Control", revalidate);
-    } else if (isCanonical || isHtml || discoveryType || buildManifests.has(pathname)) {
+    } else if (isPage || isHtml || discoveryType || buildManifests.has(pathname)) {
       headers.set("Cache-Control", revalidate);
     } else if (immutableAssets.some((pattern) => pattern.test(pathname))) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
@@ -220,9 +224,12 @@ export default {
     if (!publicPhotoArchives.has(pathname) && isPhotoArchivePath(pathname, url)) {
       return notFound(request, env, url);
     }
-    if (routes.has(pathname) && prefersMarkdown(request.headers.get("Accept"))) {
-      const asset = await env.ASSETS.fetch(new Request(new URL(markdownAssetPath(pathname), url), request));
-      if (asset.ok || asset.status === 304) return securityHeaders(asset, pathname, { markdown: true });
+    const markdownRoute = pathname.replace(/\/index\.md$/, "/");
+    const explicitMarkdown = markdownRoute !== pathname;
+    if (routes.has(markdownRoute) && (explicitMarkdown || prefersMarkdown(request.headers.get("Accept")))) {
+      const asset = await env.ASSETS.fetch(new Request(new URL(markdownAssetPath(markdownRoute), url), request));
+      if (asset.ok || asset.status === 304) return securityHeaders(asset, pathname, { markdownRoute });
+      if (explicitMarkdown) return notFound(request, env, url);
     }
     if (routes.has(pathname) || pathname === tripadvisorEmbedPath || staticFiles.has(pathname) || staticPrefixes.some((prefix) => pathname.startsWith(prefix))) {
       return securityHeaders(await env.ASSETS.fetch(request), pathname);

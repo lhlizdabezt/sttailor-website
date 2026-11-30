@@ -12,7 +12,7 @@ import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath } from "../src/agent-discovery.js";
+import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -153,8 +153,8 @@ for (const route of expectedRoutes) {
   if (canonicals.length !== 1 || canonicals[0] !== canonical || openGraphUrls.length !== 1 || openGraphUrls[0] !== canonical) {
     failures.push(`Canonical and Open Graph URLs must each identify this page exactly once: ${route}`);
   }
-  if (markdownAlternates.length !== 1 || markdownAlternates[0] !== canonical) {
-    failures.push(`HTML must advertise its negotiated Markdown representation once: ${route}`);
+  if (markdownAlternates.length !== 1 || markdownAlternates[0] !== `https://sttailor.com${markdownPublicPath(route)}`) {
+    failures.push(`HTML must advertise its direct Markdown representation once: ${route}`);
   }
   if (!html.includes('application/ld+json') || !html.includes('LocalBusiness')) failures.push(`LocalBusiness structured data is missing: ${route}`);
   if (!html.includes('SiteNavigationElement') || !html.includes('OfferCatalog')) failures.push(`Expanded navigation or service structured data is missing: ${route}`);
@@ -252,8 +252,9 @@ for (const route of expectedRoutes) {
           JSON.stringify(list?.itemListElement.map(({ url }) => url)) !== JSON.stringify(cardLinks.map((href) => `https://sttailor.com${href}`))) {
         failures.push(`Showcase index does not describe each visible entry: ${route}`);
       }
-      if (cardThumbnails.length !== cardLinks.length || cardThumbnails.some((src, index) => src === cardThumbnails[index - 1])) {
-        failures.push(`Showcase index has missing or adjacent identical thumbnails: ${route}`);
+      if (cardThumbnails.length !== cardLinks.length || cardThumbnails.some((src, index) =>
+        [1, 2, 3].some((offset) => src === cardThumbnails[index - offset]))) {
+        failures.push(`Showcase index has missing or nearby identical thumbnails at a responsive grid width: ${route}`);
       }
     }
     if (showcasePage && (!mainContent.includes(`src="${showcasePage.image}"`) || !mainContent.includes(showcasePage.labels[1]) ||
@@ -750,18 +751,26 @@ for (const [asset, minimum, maximum] of [[filmPath, 100_000, 8_000_000], [poster
   const file = path.join(dist, asset.slice(1));
   if (!existsSync(file) || statSync(file).size < minimum || statSync(file).size > maximum) failures.push(`Gallery film asset is missing or outside its delivery budget: ${asset}`);
 }
-const galleryGraph = JSON.parse(gallery.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
+const galleryJsonLd = gallery.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}";
+const galleryGraph = JSON.parse(galleryJsonLd)["@graph"] ?? [];
 const galleryImageList = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images");
-const galleryPhotoItems = galleryImageList?.itemListElement ?? [];
-if (galleryImageList?.["@type"] !== "ItemList" || galleryImageList.numberOfItems !== galleryContentImages.length ||
-    galleryPhotoItems.length !== galleryContentImages.length || galleryPhotoItems.some((item, index) => {
-  const [tag, src] = galleryContentImages[index];
-  const [altEn, altVi] = (tag.match(/\s+alt="([^"]*)"/i)?.[1] ?? "").split(" | ", 2);
-  return item?.["@type"] !== "ImageObject" || item.contentUrl !== `https://sttailor.com${src}` ||
-    !item.name?.trim() || !item.alternateName?.trim() ||
-    item.name.replace(/[&<>"']/g, " ") !== altEn?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ") ||
-    item.alternateName.replace(/[&<>"']/g, " ") !== altVi?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ");
-})) failures.push("Gallery image schema must match every editorial photo and its bilingual alt text in page order.");
+const galleryAlbumItems = galleryImageList?.itemListElement ?? [];
+const galleryAlbumAnchors = [...gallery.matchAll(/<a href="#(album-[^"]+)" class="st-gallery-numpad__card">/g)].map(([, id]) => id);
+const galleryImageByUrl = new Map(galleryContentImages.map(([tag, src]) => [`https://sttailor.com${src}`, tag]));
+const normaliseImageText = (text) => text?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ");
+if (Buffer.byteLength(galleryJsonLd) > 16_000 || galleryImageList?.["@type"] !== "ItemList" ||
+    !galleryAlbumAnchors.length || galleryAlbumItems.length !== galleryAlbumAnchors.length ||
+    galleryImageList.numberOfItems !== galleryAlbumItems.length || galleryAlbumItems.some((item, index) => {
+  const image = item?.image;
+  const tag = galleryImageByUrl.get(image?.contentUrl);
+  const [altEn, altVi] = (tag?.match(/\s+alt="([^"]*)"/i)?.[1] ?? "").split(" | ", 2);
+  return item?.["@type"] !== "ListItem" || item.position !== index + 1 ||
+    item.url !== `https://sttailor.com/gallery/#${galleryAlbumAnchors[index]}` ||
+    !item.name?.trim() || !item.alternateName?.trim() || image?.["@type"] !== "ImageObject" ||
+    !tag || !image.name?.trim() || !image.alternateName?.trim() ||
+    normaliseImageText(image.name) !== normaliseImageText(altEn) ||
+    normaliseImageText(image.alternateName) !== normaliseImageText(altVi);
+})) failures.push("Gallery structured data must list each linked album with a bilingual preview image.");
 const watchPage = readFileSync(path.join(dist, "phim-thu-do", "index.html"), "utf8");
 const watchGraph = JSON.parse(watchPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
 const watchVideos = watchGraph.filter((item) => item["@type"] === "VideoObject");
@@ -837,9 +846,9 @@ for (const contact of ["tel:+84909556258", "mailto:contact.sttailor@gmail.com", 
   if (!llmsText.includes(`](${contact})`)) failures.push(`llms.txt is missing a direct contact channel: ${contact}`);
 }
 const llmsEntries = [...llmsText.matchAll(/^- \[[^\]]+\]\(https:\/\/sttailor\.com(\/[^)]*)\): ([^\r\n]+)$/gm)];
-const llmsRoutes = new Set(llmsEntries.map(([, route]) => route));
-if (llmsEntries.length !== expectedRoutes.length || llmsRoutes.size !== expectedRoutes.length || expectedRoutes.some((route) => !llmsRoutes.has(route))) {
-  failures.push("llms.txt must describe every canonical page exactly once in Markdown format.");
+const llmsPaths = new Set(llmsEntries.map(([, linkPath]) => linkPath));
+if (llmsEntries.length !== expectedRoutes.length || llmsPaths.size !== expectedRoutes.length || expectedRoutes.some((route) => !llmsPaths.has(markdownPublicPath(route)))) {
+  failures.push("llms.txt must describe and link to the Markdown representation of every canonical page exactly once.");
 }
 for (const [, route, summary] of llmsEntries) {
   const [english, vietnamese] = summary.split(" / ");
