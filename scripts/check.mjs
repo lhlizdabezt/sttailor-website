@@ -284,6 +284,7 @@ for (const route of expectedRoutes) {
   if (html.includes("www.jscache.com/wejs") || widgets.length !== Number(route === "/gioi-thieu/")) failures.push(`Tripadvisor widget placement or isolation is incorrect: ${route}`);
   if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__link" href="${tripadvisorUrl}"`) || !mainContent.includes('href="/gallery/#album-fitting"') || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
   if (route === "/gioi-thieu/" && !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`)) failures.push("The Tripadvisor panel needs a direct listing link while the official reviews are unavailable.");
+  if (route === "/gioi-thieu/" && !/<\/a>\s*<p class="st-tripadvisor__status" role="status" aria-atomic="true"><\/p>/.test(mainContent)) failures.push("The Tripadvisor preview status must be announced separately from the listing link.");
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
   if (businessSchema?.currenciesAccepted !== "VND") failures.push(`LocalBusiness currency must match the payment page: ${route}`);
   for (const marker of ['rel="manifest" href="/site.webmanifest"', 'rel="describedby" href="/llms.txt" type="text/plain"', 'property="og:image:alt"', 'name="google-site-verification"', 'name="p:domain_verify"']) {
@@ -746,6 +747,10 @@ for (const asset of sourceImages) {
   }
 }
 const galleryImageDigests = new Map();
+if (!gallery.includes('class="st-gallery-hero__jump" href="#gallery-chapters"') ||
+    !/<section[^>]+id="gallery-chapters"[^>]+tabindex="-1"/.test(gallery)) {
+  failures.push("The Gallery introduction needs a direct, focusable link to its album index.");
+}
 for (const image of galleryContentImages) {
   const [, source] = image;
   const metadata = imageManifest[source.slice("/media/".length)];
@@ -761,8 +766,12 @@ for (const image of galleryContentImages) {
   const [altEn, altVi] = alt.split(" | ");
   if (!altEn?.trim() || !altVi?.trim()) failures.push(`Gallery image is missing a bilingual alt text: ${source}`);
   if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) failures.push(`Gallery image is missing intrinsic dimensions: ${image[1]}`);
-  if (!/\bsrcset="[^\"]+\.webp \d+w/i.test(image[0])) failures.push(`Gallery image is missing responsive WebP candidates: ${image[1]}`);
-  if (/\bloading="lazy"/i.test(image[0]) && !/\bsizes="auto, /i.test(image[0])) failures.push(`Lazy Gallery image must use its rendered width with a fallback size: ${image[1]}`);
+  const variants = [...(image[0].match(/\bsrcset="([^"]+)"/)?.[1] ?? "").matchAll(/\.webp (\d+)w/g)];
+  if (!variants.length) failures.push(`Gallery image is missing responsive WebP candidates: ${image[1]}`);
+  if (/\bloading="lazy"/i.test(image[0])) {
+    if (!/\bsizes="auto, /i.test(image[0])) failures.push(`Lazy Gallery image must use its rendered width with a fallback size: ${image[1]}`);
+    if (variants.length > 4 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
+  }
 }
 const galleryStoryHeaders = [...gallery.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];
 if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span><span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {

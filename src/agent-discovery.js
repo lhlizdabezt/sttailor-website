@@ -1,11 +1,79 @@
 export const contentSignal = "search=yes, ai-input=yes";
 export const discoveryGuideLink = '</llms.txt>; rel="describedby"; type="text/plain"';
-export const agentSearchEndpoint = "https://sttailor.com/.well-known/search?q={query}";
+const siteOrigin = "https://sttailor.com";
+const searchPath = "/.well-known/search";
+const searchUrl = `${siteOrigin}${searchPath}`;
+const searchDocumentation = "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/";
+const searchTitle = "S.T Tailor bilingual site search";
+export const agentApiCatalogPath = "/.well-known/api-catalog";
+export const agentSearchDescriptionPath = "/search.openapi.json";
+const catalogFormat = "application/linkset+json";
+export const agentApiCatalogLink = `<${agentApiCatalogPath}>; rel="api-catalog"; type="${catalogFormat}"`;
+export const agentSearchEndpoint = `${searchUrl}?q={query}`;
 export const agentSearchFrontMatter = `agent:
   instructions: "Search the site in English or Vietnamese. Results contain relevant passages and page URLs in Markdown."
   endpoint: "${agentSearchEndpoint}"
   method: "GET"
-  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"`;
+  documentation: "${searchDocumentation}"`;
+
+const apiCatalog = {
+  linkset: [
+    {
+      anchor: `${siteOrigin}${agentApiCatalogPath}`,
+      item: [{ href: searchUrl, title: searchTitle }]
+    },
+    {
+      anchor: searchUrl,
+      "service-desc": [{ href: `${siteOrigin}${agentSearchDescriptionPath}`, type: "application/json" }],
+      "service-doc": [{ href: searchDocumentation, type: "text/html" }]
+    }
+  ]
+};
+const searchDescription = {
+  openapi: "3.1.0",
+  info: { title: searchTitle, version: "1.0.0" },
+  servers: [{ url: siteOrigin }],
+  paths: {
+    [searchPath]: {
+      get: {
+        operationId: "searchPublicTailoringPages",
+        summary: "Find public tailoring services, garments, commissions, and client care information",
+        description: "Search in English or Vietnamese. The response contains relevant passages with links to their source pages.",
+        parameters: [{
+          name: "q", in: "query", required: true,
+          description: "Search words or a question in English or Vietnamese.",
+          schema: { type: "string", minLength: 1 }
+        }],
+        responses: {
+          "200": {
+            description: "Search results with canonical source URLs and relevance scores.",
+            content: { "text/markdown": { schema: { type: "string" } } }
+          },
+          default: { description: "Search service error." }
+        }
+      }
+    }
+  }
+};
+
+const apiDocuments = new Map([
+  [agentApiCatalogPath, {
+    type: `${catalogFormat}; profile="https://www.rfc-editor.org/info/rfc9727"`,
+    body: `${JSON.stringify(apiCatalog)}\n`
+  }],
+  [agentSearchDescriptionPath, {
+    type: "application/json",
+    body: `${JSON.stringify(searchDescription)}\n`
+  }]
+]);
+
+export function agentApiResponse(pathname, method) {
+  const document = apiDocuments.get(pathname);
+  if (!document) return;
+  return new Response(method === "HEAD" ? null : document.body, {
+    headers: { "Content-Type": document.type, "Cache-Control": "public, max-age=0, must-revalidate" }
+  });
+}
 
 export function markdownPublicPath(route) {
   return `${route}index.md`;

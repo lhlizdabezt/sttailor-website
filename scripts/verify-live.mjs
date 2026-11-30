@@ -8,7 +8,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
-import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -94,6 +94,7 @@ for (const route of routes) {
   const markdownUrl = `${origin}${markdownPublicPath(route)}`;
   expect(stylesheet && links.includes(`<${stylesheet}>; rel=preload; as=style`), `${route} does not advertise its current stylesheet to Cloudflare Early Hints`);
   expect(links.includes(`<${markdownUrl}>; rel="alternate"; type="text/markdown"`) && links.includes(discoveryGuideLink), `${route} has no HTTP links to its Markdown representation and bilingual discovery guide`);
+  expect(links.includes(agentApiCatalogLink), `${route} has no HTTP link to the public API catalog`);
   expect(pageHtml.includes('<link rel="describedby" href="/llms.txt" type="text/plain">'), `${route} does not advertise its bilingual discovery guide`);
   expect(pageHtml.split(`<link rel="alternate" href="${markdownUrl}" type="text/markdown">`).length === 2, `${route} does not advertise its direct Markdown representation in HTML`);
   expect(response.headers.get("content-type")?.toLowerCase() === "text/html; charset=utf-8", `${route} does not declare UTF-8 HTML`);
@@ -340,6 +341,20 @@ expect(/^User-agent:\s*\*\s*$/mi.test(robotsText) && /^Allow:\s*\/\s*$/mi.test(r
 expect(!/^Disallow:\s*\S+/mi.test(robotsText), "robots.txt must not block a published public resource");
 expect(robotsText.includes(`User-agent: *\nAllow: /\nContent-Signal: ${contentSignal}\n`), "robots.txt lacks the public search and AI input signals");
 
+const catalogUrl = `${origin}${agentApiCatalogPath}`;
+const descriptionUrl = `${origin}${agentSearchDescriptionPath}`;
+const searchPath = new URL(agentSearchEndpoint).pathname;
+const searchUrl = `${origin}${searchPath}`;
+const [catalog, description] = await Promise.all([fetchWithRetry(catalogUrl), fetchWithRetry(descriptionUrl)]);
+const [apiCatalog, apiDescription] = await Promise.all([catalog.json(), description.json()]);
+expect(catalog.status === 200 && catalog.headers.get("content-type") === 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' &&
+  apiCatalog.linkset?.some(({ anchor, item }) => anchor === catalogUrl && item?.some(({ href }) => href === searchUrl)) &&
+  apiCatalog.linkset?.some(({ anchor, "service-desc": service }) => anchor === searchUrl && service?.some(({ href }) => href === descriptionUrl)), "The API catalog does not describe the hosted site search");
+const searchOperation = apiDescription.paths?.[searchPath]?.get;
+expect(description.status === 200 && description.headers.get("content-type") === "application/json" &&
+  searchOperation?.parameters?.some(({ name, in: location, required }) => name === "q" && location === "query" && required) &&
+  searchOperation?.responses?.["200"]?.content?.["text/markdown"], "The public search API description does not match the live query contract");
+
 // Inspect every shipped image derivative, icon, font, stylesheet and script, rather
 // than inferring accessibility from a few sampled gallery images.
 const publicAssets = readdirSync(dist, { recursive: true })
@@ -425,6 +440,7 @@ expect(llms.status === 200 && /^# S\.T Tailor$/m.test(llmsText), "llms.txt is mi
 expect(llms.headers.get("cache-control") === revalidate, "llms.txt does not revalidate before reuse");
 expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not declare both audience languages");
 expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
+expect(llms.headers.get("link")?.includes(agentApiCatalogLink), "llms.txt does not link to the public API catalog");
 expect(llms.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && llmsText === llmsText.normalize("NFC") && llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định") && !/\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText), "llms.txt does not serve clean, explicitly declared UTF-8 Vietnamese text");
 expect(hasOfficialDiscoveryProfiles(llmsText, home), "llms.txt does not list the ten official LocalBusiness profiles in its profile directory");
 expect(llmsText.includes(`\`GET ${agentSearchEndpoint}\``), "llms.txt does not advertise the hosted search endpoint");
@@ -481,7 +497,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
         response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&
         (pathname !== route || variesOnAccept) && response.headers.get("link")?.includes(`<${canonical}>; rel=canonical`) &&
-        response.headers.get("link")?.includes(discoveryGuideLink) &&
+        response.headers.get("link")?.includes(discoveryGuideLink) && response.headers.get("link")?.includes(agentApiCatalogLink) &&
         response.headers.get("x-robots-tag") === "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" &&
         response.headers.get("cache-control") === revalidate && markdown.includes(`\n${agentSearchFrontMatter}\n---\n`) && markdown === expected, `${pathname} does not publish the expected bilingual Markdown and hosted search metadata`);
     }

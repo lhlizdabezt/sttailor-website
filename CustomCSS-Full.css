@@ -12801,19 +12801,25 @@ html body .st-tripadvisor__embed {
   background: #fffbf3;
   border: 1px solid #9b7250;
 }
-html body #main-content .st-tripadvisor__embed-link {
+html body #main-content .st-tripadvisor__placeholder {
   grid-area: 1 / 1;
-  box-sizing: border-box;
   display: grid;
-  width: 100%;
   min-width: 0;
   padding: clamp(12px, 4%, 24px);
   place-items: center;
   align-content: center;
-  gap: 14px;
-  border: 1px solid #d0ad86;
   background: #fff8ec;
   box-shadow: inset 0 0 0 6px #fffbf3;
+}
+html body #main-content .st-tripadvisor__embed-link {
+  display: grid;
+  width: min(100%, 21rem);
+  min-width: 0;
+  padding: 14px;
+  place-items: center;
+  gap: 10px;
+  border: 1px solid #9b7250;
+  background: #fff8ec;
   color: #352116 !important;
   -webkit-text-fill-color: #352116 !important;
   text-align: center;
@@ -12844,21 +12850,15 @@ html body #main-content .st-tripadvisor__embed-link [lang="vi"] {
   font-size: 15px;
   font-weight: 500;
 }
-html body #main-content .st-tripadvisor__embed-link [data-review-unavailable] {
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-html body #main-content .st-tripadvisor__embed-link [data-review-unavailable] > [lang="vi"] { font-size: 14px; }
 html body #main-content .st-tripadvisor__status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  justify-self: stretch;
+  margin: 0;
+  color: #624330;
+  font: 400 15px/1.5 var(--st-vietnamese);
+  text-align: center;
 }
+html body #main-content .st-tripadvisor__status:not(:empty) { margin-block-start: 12px; padding: 8px; border-block-start: 1px solid #d0ad86; }
+html body #main-content .st-tripadvisor__status > [lang="vi"] { display: block; margin-block-start: 2px; }
 html body #main-content .st-tripadvisor__embed-link:is(:hover, :focus-visible) .st-tripadvisor__embed-caption { background: #f2e2cb; }
 html body #main-content .st-tripadvisor__embed-link:focus-visible { outline: 3px solid #764225 !important; outline-offset: 3px !important; }
 html body .st-tripadvisor__frame {
@@ -12872,7 +12872,7 @@ html body .st-tripadvisor__frame {
   visibility: hidden;
 }
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__frame { visibility: visible; }
-html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__embed-link { visibility: hidden; }
+html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder { visibility: hidden; }
 html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px solid #764225; outline-offset: 4px; }
 @container st-reviews (max-width: 460px) {
   html body .st-tripadvisor__embed { --st-review-preview-height: 314px; }
@@ -15238,6 +15238,29 @@ html body #main-content :is(.st-lux-page.st-lux-about .st-about-hero__details .s
   -webkit-text-fill-color: inherit !important;
 }
 html body #main-content .st-gallery-hero__summary > p > [lang="vi"] { display: block; margin-block-start: 8px; }
+html body #main-content .st-gallery-hero__jump {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  max-inline-size: 100%;
+  inline-size: min(100%, 19rem);
+  min-block-size: 58px;
+  margin-block-start: 16px;
+  padding: 8px 16px;
+  border: 1px solid #5e3926;
+  background: #fff6e9;
+  color: #3e2419 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 650 16px/1.35 var(--st-vietnamese);
+  text-align: center;
+  text-decoration: none !important;
+}
+html body #main-content .st-gallery-hero__jump:is(:hover, :focus-visible) { background: #f2debf; }
+html body #main-content .st-gallery-hero__jump:focus-visible { outline: 2px solid #5e3926; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  html body #main-content .st-gallery-hero__jump { transition: background-color var(--st-control-duration) var(--st-control-easing); }
+}
 @media (max-width: 899px) {
   html body #main-content .st-gallery-hero--index .st-gallery-hero__copy { padding-block: 8px 0 !important; }
   html body #main-content .st-gallery-hero__summary { padding-block-start: 12px; border-block-start: 1px solid #a6724e; }

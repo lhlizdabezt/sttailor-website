@@ -60,6 +60,7 @@ const homeHeroPortraitMedia = "(max-width: 600px) and (orientation: portrait)";
 const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 760px) calc(50vw - 24px), (max-width: 1120px) calc(33vw - 30px), min(calc(20vw - 30px), 240px)";
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
+const galleryTileWidths = new Set([360, 672, 768, 1200]);
 const showcaseHeroSizes = "(max-width: 760px) min(calc(100vw - 34px), 520px), min(calc(45vw - 36px), 490px)";
 const showcaseCardSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 1080px) calc(50vw - 30px), min(calc(33.33vw - 32px), 371px)";
 const suitFitGuide = tailoringPages.find(({ source }) => source === "GuideSuitFit.html");
@@ -1076,13 +1077,15 @@ function transformAbout(html) {
           <p>See a preview of recent reviews in their original language. The Tripadvisor listing has the full reviews, current ratings and photos shared by clients.<span lang="vi">Xem trước các đánh giá gần đây bằng ngôn ngữ gốc. Trang S.T Tailor trên Tripadvisor có nội dung đầy đủ, điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
-        <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
-          <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
-          <span class="st-tripadvisor__embed-caption">Open S.T Tailor’s Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
-          <span data-review-unavailable aria-hidden="true" hidden>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></span>
-        </a>
+        <div class="st-tripadvisor__placeholder">
+          <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
+            <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
+            <span class="st-tripadvisor__embed-caption">Open S.T Tailor’s Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
+          </a>
+          <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
+        </div>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
-        <p class="st-tripadvisor__status" role="status"></p>
+        <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
       </div>
       <div class="st-tripadvisor__actions">
         <a class="st-tripadvisor__link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read full reviews</span><span lang="vi">Đọc toàn bộ đánh giá</span></a>
@@ -1203,10 +1206,15 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const isGalleryHero = /\bst-gallery-hero__story-image\b/.test(output);
       const isSuitFitHero = /\bst-suit-fit__hero-image\b/.test(output);
       const isLeadImage = /\bfetchpriority="high"/i.test(output);
-      // Keep the full candidate set for lead and detail photographs. Gallery
-      // tiles occupy a smaller track, including the widest single-photo series.
       const galleryTile = isGallery && !isLeadImage && /\bloading="lazy"/i.test(output);
-      const candidates = galleryTile ? metadata.responsive.filter(({ width }) => width <= 1200) : metadata.responsive;
+      let candidates = metadata.responsive;
+      if (galleryTile) {
+        // Keep the common phone, tablet and high-density tile sizes. The
+        // largest eligible variant also serves photographs with smaller originals.
+        const tileCandidates = candidates.filter(({ width }) => width <= 1200);
+        const largest = tileCandidates.at(-1);
+        candidates = tileCandidates.filter((candidate) => galleryTileWidths.has(candidate.width) || candidate === largest);
+      }
       const srcset = imageSourceSet(candidates);
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
         : isSuitFitHero ? suitFitHeroSizes

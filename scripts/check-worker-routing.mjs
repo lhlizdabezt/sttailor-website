@@ -8,7 +8,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -16,6 +16,42 @@ const env = {
       ? "Page not found" : "Published page", { headers: { "Content-Type": "text/html" } })
   }
 };
+
+test("public discovery advertises a read-only site search API", async () => {
+  const origin = "https://sttailor.com";
+  const searchUrl = `${origin}/.well-known/search`;
+  const catalogUrl = `${origin}${agentApiCatalogPath}`;
+  const descriptionUrl = `${origin}${agentSearchDescriptionPath}`;
+  const fetchRoute = (url, method = "GET") => worker.fetch(new Request(url, { method }), env);
+
+  const catalog = await fetchRoute(catalogUrl);
+  assert.equal(catalog.status, 200);
+  assert.equal(catalog.headers.get("Content-Type"), 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"');
+  const { linkset } = await catalog.json();
+  assert.equal(linkset.find(({ anchor }) => anchor === catalogUrl).item[0].href, searchUrl);
+  assert.equal(linkset.find(({ anchor }) => anchor === searchUrl)["service-desc"][0].href, descriptionUrl);
+
+  const description = await fetchRoute(descriptionUrl);
+  assert.equal(description.status, 200);
+  assert.equal(description.headers.get("Content-Type"), "application/json");
+  const spec = await description.json();
+  assert.equal(spec.servers[0].url, origin);
+  const search = spec.paths["/.well-known/search"].get;
+  assert.ok(search.parameters.some(({ name, in: location, required }) => name === "q" && location === "query" && required));
+  assert.equal(search.responses["200"].content["text/markdown"].schema.type, "string");
+
+  for (const route of [catalogUrl, descriptionUrl]) {
+    const head = await fetchRoute(route, "HEAD");
+    assert.equal(head.status, 200);
+    assert.equal(head.body, null);
+    assert.equal(head.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+    assert.equal((await fetchRoute(route, "POST")).status, 405);
+  }
+  for (const route of ["/", "/llms.txt"]) {
+    const response = await fetchRoute(new URL(route, origin));
+    assert.ok(response.headers.get("Link").includes(agentApiCatalogLink), route);
+  }
+});
 
 test("the fitting film supports media seeking on Workers Static Assets", async () => {
   const file = new Uint8Array([0, 1, 2, 3, 4, 5]);
@@ -195,7 +231,7 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
   const route = "/du-an/nina-campos/";
   const url = `https://sttailor.com${route}`;
   const markdownUrl = new URL(markdownPublicPath(route), url);
-  const markdownLink = `<${url}>; rel=canonical, ${discoveryGuideLink}`;
+  const markdownLink = `<${url}>; rel=canonical, ${discoveryGuideLink}, ${agentApiCatalogLink}`;
   const heading = "Niña Campos · Trang phục sân khấu";
   const textEnv = { ASSETS: { fetch: async (request) => {
     const { pathname } = new URL(request.url);

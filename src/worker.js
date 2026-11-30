@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
+import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
@@ -81,6 +81,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
   if (pathname === "/llms.txt" && cacheable) {
     headers.set("Content-Language", "en, vi");
     headers.set("Content-Signal", contentSignal);
+    headers.append("Link", agentApiCatalogLink);
   }
   const contentType = headers.get("Content-Type") || "";
   const pageRoute = markdownRoute ?? pathname;
@@ -104,6 +105,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
       headers.append("Link", `<https://${canonicalHost}${markdownPublicPath(pageRoute)}>; rel="alternate"; type="text/markdown"`);
     }
     headers.append("Link", discoveryGuideLink);
+    headers.append("Link", agentApiCatalogLink);
   }
   // The canonical URL negotiates its format, including when an asset fails.
   if (isCanonicalRoute) {
@@ -182,6 +184,8 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
+    const apiDocument = agentApiResponse(pathname, request.method);
+    if (apiDocument) return securityHeaders(apiDocument, pathname);
     // Retired WordPress attachment and WooCommerce AJAX URLs are not pages.
     // Serving the homepage for them creates misleading soft-404 duplicates.
     // Ordinary campaign/query parameters continue to reach the requested page.

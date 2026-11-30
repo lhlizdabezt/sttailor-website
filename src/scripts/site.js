@@ -11,24 +11,29 @@ if (reviewFrame) {
   let reviewHeight = 0;
   let reviewDeadline;
   let reachedReviewPreview = false;
-  const announceReviewUnavailable = () => reviewStatus.replaceChildren(...unavailableNote.cloneNode(true).childNodes);
+  let reviewUnavailable = false;
+  const announceReviewUnavailable = () => reviewStatus.replaceChildren(unavailableNote.content.cloneNode(true));
   const setReviewUnavailable = (unavailable) => {
-    const hidden = !unavailable;
-    if (unavailableNote.hidden === hidden) return;
-    unavailableNote.hidden = hidden;
-    if (hidden) reviewStatus.replaceChildren();
+    if (reviewUnavailable === unavailable) return;
+    reviewUnavailable = unavailable;
+    if (!unavailable) reviewStatus.replaceChildren();
     else if (reachedReviewPreview) announceReviewUnavailable();
+  };
+  const watchReviewPreview = () => {
+    reachedReviewPreview = true;
+    if (reviewUnavailable) announceReviewUnavailable();
+    else if (!reviewsReady) reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
   };
   // A blocked frame cannot send status, and some browsers never report its error.
   if (typeof IntersectionObserver === "function") {
     const reviewVisibility = new IntersectionObserver(([entry], observer) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      reachedReviewPreview = true;
-      if (!unavailableNote.hidden) announceReviewUnavailable();
-      else if (!reviewsReady) reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
+      watchReviewPreview();
     });
     reviewVisibility.observe(tripadvisorEmbed);
+  } else {
+    watchReviewPreview();
   }
   const updateReviewVisibility = () => {
     // Let keyboard users finish with the active control before switching views.
@@ -57,6 +62,9 @@ if (reviewFrame) {
   // The query carries no data and must target the frame's opaque sandbox origin.
   const requestReviewStatus = () => reviewFrame.contentWindow?.postMessage("st-tailor-tripadvisor-status", "*");
   reviewFrame.addEventListener("load", requestReviewStatus);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) requestReviewStatus();
+  });
   requestReviewStatus();
 }
 

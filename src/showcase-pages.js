@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-o-cua-tay/",
+    section: "suits-and-jackets",
+    source: "ShowcaseCeremonialJacketCuff.html",
+    labels: ["Pattern at the cuff of a ceremonial jacket", "Họa tiết ở cửa tay áo lễ phục"],
+    title: "Patterned Cuff on a Burgundy Ceremonial Jacket | S.T Tailor",
+    description: "See the gold-orange cuff of S.T Tailor’s burgundy ceremonial jacket and how its red wave motif echoes the panel at the centre front.",
+    summary: ["At the end of the burgundy sleeve, a gold-orange panel carries a red wave motif. This close view shows how the colour and pattern at the front of the jacket return in a smaller detail at the wrist.", "Cuối tay áo đỏ rượu là mảng vải vàng cam với họa tiết sóng đỏ. Ảnh cận cho thấy màu sắc và hoa văn ở thân trước được nhắc lại gọn hơn tại cổ tay."],
+    image: photoSource("burgundy-sleeve-gold-orange-cuff-panel"),
+    imageAlt: "Burgundy jacket sleeve ending in a gold-orange cuff panel with red wave motifs | Tay áo đỏ rượu kết thúc bằng mảng cửa tay vàng cam có họa tiết sóng đỏ"
+  },
+  {
+    route: "/san-pham/ao-khoac-mau-o-liu/phoi-so-mi-va-ca-vat/",
+    section: "suits-and-jackets",
+    source: "ShowcaseOliveJacketShirtAndTie.html",
+    labels: ["A white shirt and blue tie with pale olive", "Áo khoác ô liu nhạt phối sơ mi trắng và cà vạt xanh"],
+    title: "Styling a Pale Olive Jacket With a Shirt and Tie | S.T Tailor",
+    description: "See S.T Tailor’s pale olive jacket with a white shirt and a light blue dotted tie. Plan the scale of the collar, knot and pattern at your fitting.",
+    summary: ["On this pale olive jacket, a light blue dotted tie sits between white collar points and notch lapels. The muted palette makes the proportions of the collar and knot easy to read.", "Trên chiếc áo khoác ô liu nhạt, cà vạt xanh nhạt chấm bi nằm giữa hai lá cổ sơ mi trắng và ve chữ K. Các màu dịu giúp dễ quan sát tỷ lệ giữa cổ áo và nút thắt."],
+    image: "/media/2026/09/st-tailor-gallery-duk-9858.jpg",
+    imageAlt: "Front of a pale olive notch-lapel jacket with a white shirt and a light blue dotted tie | Mặt trước áo khoác ô liu nhạt ve chữ K phối sơ mi trắng và cà vạt xanh nhạt chấm bi"
+  },
+  {
+    route: "/du-an/ao-khoac-xam-cua-anh-thai/lai-lat-va-giay-buoc-day/",
+    section: "client-work",
+    source: "ShowcaseThaiTurnUpsAndShoes.html",
+    labels: ["Turn-ups and lace-ups in Thái’s fitting", "Lai quần lật và giày buộc dây của anh Thái"],
+    title: "Thái’s Trouser Turn-Ups and Lace-Ups | S.T Tailor Client Work",
+    description: "Use Thái’s side and seated portraits to compare dark trouser turn-ups and black lace-ups. See what to check when choosing a cuffed hem.",
+    summary: ["In Thái’s showroom portraits, a defined turn-up finishes the dark trouser leg above his black lace-ups. The standing and seated views show how the hem relates to the shoe as the knee bends.", "Trong ảnh tại nhà may của anh Thái, lai lật tạo một nếp rõ ở cuối ống quần tối, phía trên giày đen buộc dây. Hai tư thế đứng và ngồi cho thấy vị trí của lai so với giày thay đổi thế nào khi gập gối."],
+    image: photoSource("thai-grey-jacket-standing-profile"),
+    imageAlt: "Standing profile of Thái in a grey jacket, dark turn-up trousers and black lace-up shoes | Góc nghiêng anh Thái đứng trong áo khoác xám, quần tối lai lật và giày đen buộc dây"
+  },
+  {
     route: ninaCamposPortraits.route,
     section: "collaborations",
     source: "ShowcaseNinaCamposTwoPortraits.html",
@@ -905,6 +938,17 @@ export const showcaseEntries = [
     summary: ["Niña Campos wears a pale two-piece suit over a dark top in the performance photographs. Use the visible layers and accessories as a starting point for planning your own wardrobe before a show.", "Trong ảnh biểu diễn, Niña Campos mặc suit hai mảnh sáng màu bên ngoài áo tối. Cách phối các lớp và phụ kiện trong ảnh là gợi ý để bạn chuẩn bị trang phục cho buổi diễn của mình."],
     image: photoSource("nina-campos-light-suit-stage-group"),
     imageAlt: "Niña Campos in a pale suit and dark top between two people on stage | Niña Campos mặc suit sáng và áo tối, đứng giữa hai người trên sân khấu"
+  },
+  {
+    route: "/du-an/nina-campos/chon-lai-quan-voi-hai-doi-giay/",
+    section: "collaborations",
+    source: "ShowcaseNinaCamposTwoShoeHeights.html",
+    labels: ["One stage suit, two shoe heights", "Một bộ suit sân khấu và hai kiểu giày"],
+    title: "Niña Campos’s Stage Trousers With Trainers and Heels | S.T Tailor",
+    description: "Compare Niña Campos’s pale stage trousers with light trainers and open-toe heels. Learn how to select one trouser length for two shoe profiles.",
+    summary: ["Niña Campos wore light trainers in the staircase portrait and open-toe heels in the stage group photograph. The two views of the pale suit we made for her show why it helps to bring both pairs to a fitting.", "Niña Campos mang giày thể thao sáng màu trong ảnh bên cầu thang và giày cao gót hở mũi trong ảnh nhóm trên sân khấu. Hai góc nhìn của bộ suit sáng do S.T Tailor thực hiện cho thấy vì sao nên mang cả hai đôi giày đến buổi thử."],
+    image: photoSource(ninaGroupPortrait),
+    imageAlt: ninaGroupPortraitAlt.join(" | ")
   },
   {
     route: "/san-pham/suit-ba-manh-xam-bac/ao-khoac/",

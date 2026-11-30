@@ -1,5 +1,35 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/nhan-trang-phuc-theo-dot/",
+    source: "GuideStagedGroupCollection.html",
+    labels: ["Collecting a group tailoring order in stages", "Nhận trang phục đặt may theo nhóm thành nhiều đợt"],
+    title: "Collect a Group Tailoring Order in Stages | S.T Tailor",
+    description: "Organise separate fittings and collections for a group tailoring order. Track the garments, recipients and balances through each handover.",
+    descriptionVi: "Sắp xếp thử và nhận đồ theo từng đợt cho một đơn may nhóm. Theo dõi trang phục, người nhận và khoản còn lại qua mỗi lần bàn giao.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A client and an S.T Tailor team member hold a garment bag at the showroom | Khách và đại diện S.T Tailor cầm túi trang phục tại nhà may"
+  },
+  {
+    route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/gui-so-do-va-ghi-chu/",
+    source: "GuideSharingFitMeasurements.html",
+    labels: ["Sharing measurements with your tailor", "Gửi số đo cho thợ may"],
+    title: "Share Body or Garment Measurements With Your Tailor | S.T Tailor",
+    description: "Label body and garment measurements, note the units and date, and explain the fit you want before an S.T Tailor consultation.",
+    descriptionVi: "Ghi rõ số đo cơ thể hay số đo trang phục, đơn vị, ngày đo và độ vừa mong muốn trước buổi tư vấn với S.T Tailor.",
+    image: "/media/2026/09/st-tailor-gallery-shoulder-lapel-detail.jpg",
+    imageAlt: "Close view of a jacket shoulder and lapel during a tailoring check | Cận cảnh vai và ve áo khoác trong lúc kiểm tra phom"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/giu-khuy-du-phong/",
+    source: "GuideKeepingSpareButtons.html",
+    labels: ["Keeping spare buttons for a tailored garment", "Cất khuy dự phòng của trang phục may đo"],
+    title: "Keep Spare Buttons and Match a Replacement | S.T Tailor",
+    description: "Organise spare jacket buttons and trim, then see what to bring to S.T Tailor if a fastening comes loose or needs replacing.",
+    descriptionVi: "Sắp xếp khuy và phụ liệu dự phòng, rồi xem nên mang gì đến S.T Tailor nếu khuy bị lỏng hoặc cần thay.",
+    image: "/media/2026/11/st-tailor-grey-floral-lined-jacket-sleeve-buttons.webp",
+    imageAlt: "Four dark buttons and stitched buttonholes on the cuff of a grey tailored jacket | Bốn khuy tối và khuyết may trên cửa tay áo khoác xám"
+  },
+  {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/doi-dia-chi-nhan/",
     source: "GuideChangeDeliveryAddress.html",
     labels: ["Changing your delivery address", "Đổi địa chỉ nhận trang phục"],
