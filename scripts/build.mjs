@@ -11,6 +11,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
+import { showroomDetailCloseUps } from "../src/showroom-detail-bundles.js";
 import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
@@ -457,6 +458,10 @@ function layoutEditorialCopy(html) {
     ["header", "st-bespoke-process__head"],
     ["aside", "st-service-booking"],
     ["aside", "st-guide-cta--visit"],
+    ["aside", "st-guide-cta", (markup) => markup.replace(
+      /(<a\b[^>]*>[^<]*?)(?:<span class="st-label-separator" aria-hidden="true">\/<\/span>\s*)?<span lang="vi">\s*\/?\s*/,
+      '$1<span lang="vi">'
+    )],
     ["div", "st-gallery-hero__summary"],
     ["header", "st-gallery-numpad__heading"],
     ["header", "st-contact-details-heading"],
@@ -819,7 +824,15 @@ function appendGalleryCollections(html) {
     const section = findElementById(html, "section", `album-${album}`);
     const grid = section && findElementByClass(html.slice(section.start, section.end), "div", "st-album-grid");
     if (!grid) throw new Error(`Gallery chapter is missing: ${album}`);
-    const content = series.map(({ id, route, labels, summary, photos, includeReferencedPhotos }) => `<section class="st-gallery-series" id="${id}" aria-labelledby="${id}-title" tabindex="-1">
+    const content = series.map(({ id, route, labels, summary, photos, includeReferencedPhotos }) => {
+      const displayedPhotos = photos.filter(([file]) => (includeReferencedPhotos || !file.startsWith("/")) && !showroomDetailCloseUps.has(file));
+      const closeUps = photos.flatMap(([file]) => {
+        const detail = showroomDetailCloseUps.get(file);
+        if (!detail) return [];
+        const [, english, vietnamese] = detail;
+        return [`<a class="st-gallery-series__link" href="${photoSource(file)}" data-gallery-close-up>${english}<span lang="vi">${vietnamese}</span></a>`];
+      });
+      return `<section class="st-gallery-series" id="${id}" aria-labelledby="${id}-title" tabindex="-1">
       <header class="st-gallery-series__head">
         <h3 id="${id}-title">${labels[0]}<span lang="vi">${labels[1]}</span></h3>
         ${bilingualProse(`<p>${summary[0]}<span lang="vi">${summary[1]}</span></p>`)}
@@ -827,8 +840,10 @@ function appendGalleryCollections(html) {
           ? `<a class="st-gallery-series__link" href="${route}#${id}">Find the showroom<span lang="vi">Xem lối vào nhà may</span></a>`
           : `<a class="st-gallery-series__link" href="${route}">View story<span lang="vi">Xem bài và ảnh</span></a>`}
       </header>
-      <div class="st-gallery-series__grid">${photos.filter(([file]) => includeReferencedPhotos || !file.startsWith("/")).map(editorialPhoto).join("\n")}</div>
-    </section>`).join("\n");
+      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(editorialPhoto).join("\n")}</div>` : ""}
+      ${closeUps.length ? `<div class="st-gallery-album__actions">${closeUps.join("\n")}</div>` : ""}
+    </section>`;
+    }).join("\n");
     const at = section.start + grid.start;
     html = `${html.slice(0, at)}${content}${html.slice(at)}`;
   }
@@ -1062,6 +1077,7 @@ function transformAbout(html) {
         <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
           <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
           <span class="st-tripadvisor__embed-caption">Open S.T Tailor’s Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
+          <span data-review-unavailable hidden>The review preview couldn’t load.<span lang="vi">Chưa tải được phần xem trước.</span></span>
         </a>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
@@ -1227,9 +1243,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
   });
 }
 
-const buildDate = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
-}).format(new Date());
+const buildTimestamp = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 // Shared navigation gained substantial page links on this date. Advance this
 // only for a meaningful shared-content change, never for CSS, JS or copyright.
 const sharedContentModified = "2026-11-27";
@@ -1243,7 +1257,8 @@ const derivedContentModified = {
 };
 const photoStorySources = [
   "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
-  "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js"
+  "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
+  "src/showroom-detail-bundles.js"
 ];
 const derivedContentInputs = {
   "About.html": ["src/portfolio-stories.js", "source/tripadvisor-widget.html", "src/scripts/tripadvisor.js"],
@@ -1267,11 +1282,15 @@ function lastModifiedFor(sourceFile, shareImage, body) {
     .map((image) => `source${decodeURIComponent(xmlUnescape(image))}`);
   const inputs = [`source/wordpress/${sourceFile}`, ...derived, ...images];
   const dirty = spawnSync("git", ["status", "--porcelain", "--", ...inputs], { cwd: root, encoding: "utf8" });
-  if (dirty.status !== 0 || dirty.stdout.trim()) return buildDate;
-  const history = spawnSync("git", ["log", "-1", "--format=%cs", "--", ...inputs], { cwd: root, encoding: "utf8" });
-  const date = history.status === 0 ? history.stdout.trim() : "";
-  return [date, derivedContentModified[sourceFile], sharedContentModified]
-    .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort().at(-1);
+  if (dirty.status !== 0 || dirty.stdout.trim()) return buildTimestamp;
+  const history = spawnSync("git", ["log", "-1", "--format=%cI", "--", ...inputs], { cwd: root, encoding: "utf8" });
+  const committedAt = history.status === 0 ? Date.parse(history.stdout.trim()) : NaN;
+  const recordedDate = [sharedContentModified, derivedContentModified[sourceFile]].filter(Boolean).sort().at(-1);
+  // Manual content records use Ho Chi Minh City calendar dates. Compare those
+  // against the exact commit instant but retain date precision when time is unknown.
+  return committedAt >= Date.parse(`${recordedDate}T00:00:00+07:00`)
+    ? new Date(committedAt).toISOString().replace(".000Z", "Z")
+    : recordedDate;
 }
 
 function header(activePath, trail) {
@@ -1631,21 +1650,30 @@ function assertGalleryPhotoCoverage(assets) {
   ]);
   const gallery = transformGallery(readSource("Gallery.html"));
   const refs = imagePaths(gallery).map((src) => decodeURIComponent(src.slice("/media/".length)));
+  const galleryAssets = new Set(refs);
+  const closeUpPaths = [...gallery.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
+  for (const [detail, [overview]] of showroomDetailCloseUps) {
+    const detailPath = photoSource(detail);
+    if (closeUpPaths.filter((src) => src === detailPath).length !== 1 || !galleryAssets.has(photoSource(overview).slice("/media/".length))) {
+      throw new Error(`Gallery must display the wider photo and link once to its close-up: ${detailPath}`);
+    }
+  }
+  const galleryViews = [...refs, ...closeUpPaths.map((src) => src.slice("/media/".length))];
   const photosByDigest = new Map();
-  for (const asset of refs) {
+  for (const asset of galleryViews) {
     const digest = createHash("sha256").update(readFileSync(path.join(sourceMedia, asset))).digest("hex");
     if (photosByDigest.has(digest)) {
       throw new Error(`Gallery photos have identical contents: ${photosByDigest.get(digest)} and ${asset}`);
     }
     photosByDigest.set(digest, asset);
   }
-  const galleryAssets = new Set(refs);
+  const accessiblePhotos = new Set(galleryViews);
   const publishedAssets = new Set(assets);
   const sourceImages = readdirSync(sourceMedia, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(entry.name))
     .map((entry) => path.relative(sourceMedia, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
   const unpublished = sourceImages.filter((asset) => !publishedAssets.has(asset));
-  const missingFromGallery = sourceImages.filter((asset) => !brandAssets.has(asset) && !galleryAssets.has(asset));
+  const missingFromGallery = sourceImages.filter((asset) => !brandAssets.has(asset) && !accessiblePhotos.has(asset));
   if (unpublished.length || missingFromGallery.length) {
     throw new Error(`Versioned images missing from publication or the Gallery:\n${[...new Set([...unpublished, ...missingFromGallery])].join("\n")}`);
   }
@@ -1826,7 +1854,7 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const videoEntry = route === fittingFilmRoute
     ? `<video:video><video:thumbnail_loc>https://sttailor.com${galleryFilm.poster}</video:thumbnail_loc><video:title>${xmlEscape(galleryFilm.name)}</video:title><video:description>${xmlEscape(galleryFilm.description)}</video:description><video:content_loc>https://sttailor.com${galleryFilm.src}</video:content_loc><video:duration>${galleryFilm.duration}</video:duration><video:publication_date>${galleryFilm.publishedAt}</video:publication_date></video:video>`
     : "";
-  return `\n  <url><loc>https://sttailor.com${route}</loc><lastmod>${routeLastModified.get(route) ?? buildDate}</lastmod>${imageEntries}${videoEntry}</url>`;
+  return `\n  <url><loc>https://sttailor.com${route}</loc><lastmod>${routeLastModified.get(route) ?? buildTimestamp}</lastmod>${imageEntries}${videoEntry}</url>`;
 }).join("");
 writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">${sitemapEntries}\n</urlset>\n`, "utf8");
 writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T Tailor", short_name: "S.T Tailor", description: "Bespoke tailoring and clothing alterations in Ho Chi Minh City.", start_url: "/", scope: "/", display: "standalone", background_color: "#f3e1c5", theme_color: "#ead1ad", icons: [{ src: "/icons/sttailor-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/icons/sttailor-app-large-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] }, null, 2), "utf8");

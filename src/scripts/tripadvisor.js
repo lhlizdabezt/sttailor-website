@@ -5,6 +5,8 @@ const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
 let previousReady;
 let previousHeight;
+let previousUnavailable;
+let providerUnavailable = false;
 let widgetUpdatePending = false;
 
 function addVietnameseLabel(element, translation) {
@@ -16,18 +18,21 @@ function addVietnameseLabel(element, translation) {
 }
 
 function shareReviewStatus(force = false) {
-  if (window.parent === window) return;
   const ready = widget.hasAttribute("data-ready");
+  const unavailable = !ready && providerUnavailable;
+  widget.toggleAttribute("data-preview-unavailable", unavailable);
+  if (window.parent === window) return;
   let height = null;
   if (ready) {
     const style = getComputedStyle(widget);
     const snippetHeight = Math.max(reviewSnippets.scrollHeight, reviewSnippets.getBoundingClientRect().height);
     height = Math.ceil(snippetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
   }
-  if (!force && ready === previousReady && height === previousHeight) return;
+  if (!force && ready === previousReady && height === previousHeight && unavailable === previousUnavailable) return;
   previousReady = ready;
   previousHeight = height;
-  window.parent.postMessage({ type: "st-tailor-tripadvisor-status", ready, height }, location.origin);
+  previousUnavailable = unavailable;
+  window.parent.postMessage({ type: "st-tailor-tripadvisor-status", ready, height, unavailable }, location.origin);
 }
 
 window.addEventListener("message", (event) => {
@@ -59,6 +64,7 @@ function updateWidget() {
   }
   for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
     if (quote.getAttribute("role") !== "blockquote") quote.setAttribute("role", "blockquote");
+    if (quote.dir !== "auto") quote.dir = "auto";
   }
   const action = reviewSnippets.querySelector("#allreviews[href]");
   if (action) {
@@ -112,9 +118,17 @@ function scheduleWidgetUpdate() {
   });
 }
 
+function showUnavailableNotice() {
+  providerUnavailable = true;
+  shareReviewStatus();
+}
+
 widget.addEventListener("focusout", scheduleWidgetUpdate);
 reviewSnippets.addEventListener("load", scheduleWidgetUpdate, true);
 reviewSnippets.addEventListener("error", scheduleWidgetUpdate, true);
+document.querySelector("script[data-review-provider]")?.addEventListener("error", showUnavailableNotice, { once: true });
+// The official script can load successfully without returning any excerpts.
+window.setTimeout(showUnavailableNotice, 8000);
 new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,

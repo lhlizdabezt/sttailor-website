@@ -5,6 +5,7 @@ const reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 
 if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
+  const unavailableNote = tripadvisorEmbed.querySelector("[data-review-unavailable]");
   let reviewsReady = false;
   let reviewHeight = 0;
   const updateReviewVisibility = () => {
@@ -24,6 +25,7 @@ if (reviewFrame) {
     if (status.ready && (!Number.isSafeInteger(status.height) || status.height < 1)) return;
     reviewsReady = status.ready;
     reviewHeight = reviewsReady ? Math.min(status.height, 680) : 0;
+    if (unavailableNote) unavailableNote.hidden = reviewsReady || status.unavailable !== true;
     updateReviewVisibility();
   });
   // The vendor can render before this module or before the frame's load event.

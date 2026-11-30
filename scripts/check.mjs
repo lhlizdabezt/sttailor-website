@@ -10,6 +10,8 @@ import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } fro
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
+import { photoSource } from "../src/photo-stories.js";
+import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
@@ -672,6 +674,23 @@ const galleryImageTags = [...gallery.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]
 const galleryContentImages = galleryImageTags.filter((match) => !match[1].includes("logo-sttailor") && !match[1].endsWith("/LinkedInLogo.png"));
 const galleryImageSources = new Set(galleryContentImages.map((image) => image[1]));
 if (galleryImageSources.size !== galleryContentImages.length) failures.push("Gallery repeats an editorial image.");
+const galleryCloseUpLinks = [...gallery.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
+const galleryCloseUpSources = new Set(galleryCloseUpLinks.map(([, src]) => src));
+if (galleryCloseUpLinks.length !== showroomDetailCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
+  failures.push("Gallery must link to each registered close-up with one bilingual link.");
+}
+for (const [detail, [overview]] of showroomDetailCloseUps) {
+  const detailPath = photoSource(detail);
+  if (!galleryCloseUpSources.has(detailPath) || galleryImageSources.has(detailPath) || !galleryImageSources.has(photoSource(overview))) {
+    failures.push(`Gallery must display the overview of ${detail} and link to the close-up.`);
+  }
+}
+for (const { route, photos } of showroomDetailCollections) {
+  const storyImages = pageEditorialImages.get(route);
+  for (const [photo] of photos) {
+    if (!storyImages?.has(photoSource(photo))) failures.push(`${route} must display every photograph in its series: ${photo}`);
+  }
+}
 const galleryAlbumEstimates = [...gallery.matchAll(/<section\b[^>]*\bid="(album-[\w-]+)"[^>]*\bstyle="--st-album-grid-photos:(\d+);--st-album-story-photos:(\d+);--st-album-stories:(\d+);--st-album-film:([01])"/g)];
 const galleryAlbumSizes = new Map(galleryAlbumEstimates.map(([, album, gridPhotos, storyPhotos]) => [album, Number(gridPhotos) + Number(storyPhotos)]));
 const estimatedGalleryPhotos = [...galleryAlbumSizes.values()].reduce((total, photos) => total + photos, 0);
@@ -722,7 +741,9 @@ const galleryExempt = new Set([
   "2026/09/logo-sttailor-1000x1024.png"
 ]);
 for (const asset of sourceImages) {
-  if (!galleryExempt.has(asset) && !galleryImageSources.has(`/media/${asset}`)) failures.push(`Source editorial image is absent from Gallery: ${asset}`);
+  if (!galleryExempt.has(asset) && !galleryImageSources.has(`/media/${asset}`) && !galleryCloseUpSources.has(`/media/${asset}`)) {
+    failures.push(`Source editorial image is absent from Gallery: ${asset}`);
+  }
 }
 const galleryImageDigests = new Map();
 for (const image of galleryContentImages) {
@@ -883,7 +904,8 @@ if (!sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/
 const gallerySitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/gallery\/[\s\S]*?<\/url>/)?.[0] ?? "";
 const gallerySitemapImages = [...gallerySitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
 if (gallerySitemapImages.length !== galleryContentImages.length || [...galleryImageSources].some((src) => !gallerySitemapImages.includes(`https://sttailor.com${src}`))) failures.push("Gallery image sitemap does not expose every editorial image exactly once.");
-if ((gallerySitemap.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? "") < "2026-10-15") failures.push("Gallery lastmod predates the newly published client photographs.");
+const galleryLastModified = gallerySitemap.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+if (!(Date.parse(galleryLastModified) >= Date.parse("2026-10-15T00:00:00+07:00"))) failures.push("Gallery lastmod predates the newly published client photographs.");
 const watchSitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/phim-thu-do\/[\s\S]*?<\/url>/)?.[0] ?? "";
 if (!sitemap.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"') || (sitemap.match(/<video:video>/g) ?? []).length !== 1 || !watchSitemap.includes(`<video:content_loc>https://sttailor.com${filmPath}</video:content_loc>`) || !watchSitemap.includes(`<video:thumbnail_loc>https://sttailor.com${posterPath}</video:thumbnail_loc>`)) failures.push("Fitting watch page video sitemap entry is missing or duplicated.");
 for (const [, location, entry] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
@@ -893,7 +915,7 @@ for (const [, location, entry] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s
   const page = new URL(location);
   const discovery = pageDiscovery.get(page.pathname);
   const lastModified = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastModified ?? "") || lastModified !== discovery?.lastModified) {
+  if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}Z)?$/.test(lastModified ?? "") || !Number.isFinite(Date.parse(lastModified)) || lastModified !== discovery?.lastModified) {
     failures.push(`Sitemap lastmod does not match the page's dateModified: ${page.pathname}`);
   }
   if (!imageUrls.has(discovery?.primaryImage)) failures.push(`Sitemap omits the schema's primary page image: ${page.pathname}`);

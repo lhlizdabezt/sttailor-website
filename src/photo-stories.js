@@ -4,6 +4,7 @@ import { commissionCollections, commissionStories } from "./commission-stories.j
 import { novemberPhotoCollections, novemberPhotoStories } from "./november-photo-stories.js";
 import { rawPhotoCollections, rawPhotoStories } from "./raw-photo-collections.js";
 import { fittingDetailCollections, fittingDetailsRoute, fittingDetailStories } from "./fitting-detail-stories.js";
+import { showroomDetailCollections, showroomDetailStories } from "./showroom-detail-bundles.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
 const navyBlazer = "/du-an/phoi-blazer-xanh-navy/";
@@ -25,6 +26,7 @@ const tealSetFitting = "/du-an/thu-trang-phuc-xanh-co-vit/";
 const thaiGreyJacket = "/du-an/ao-khoac-xam-cua-anh-thai/";
 
 export const photoCollections = [
+  ...showroomDetailCollections,
   ...fittingDetailCollections,
   {
     id: "anh-thai-ao-khoac-xam", route: thaiGreyJacket, album: "appointments",
@@ -417,6 +419,7 @@ const stories = [
     related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/buoi-thu-suit-lot-vang/"]
   },
   ...portfolioStories,
+  ...showroomDetailStories,
   ...fittingDetailStories,
   ...garmentStories,
   ...commissionStories,

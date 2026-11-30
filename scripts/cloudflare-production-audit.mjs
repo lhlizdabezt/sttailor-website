@@ -27,6 +27,7 @@ const paths = {
   settings: `/zones/${zone.id}/settings`,
   searchForAgents: `/zones/${zone.id}/settings/search_for_agents`,
   agentIndexStats: `/accounts/${zone.account.id}/ai-search/namespaces/default/instances/sttailor-public-search/stats`,
+  smartTieredCache: `/zones/${zone.id}/cache/tiered_cache_smart_topology_enable`,
   securityHeaders: `/zones/${zone.id}/settings/security_header`,
   dnssec: `/zones/${zone.id}/dnssec`,
   certificates: `/zones/${zone.id}/ssl/certificate_packs`,
@@ -53,6 +54,7 @@ const googleTagGateway = report.googleTagGateway.ok ? report.googleTagGateway.re
 const workerSettings = report.workerSettings.ok ? report.workerSettings.result : null;
 const managedHsts = report.securityHeaders.ok ? report.securityHeaders.result?.value?.strict_transport_security : null;
 const agentIndexStats = report.agentIndexStats.ok ? report.agentIndexStats.result : null;
+const readSwitch = ({ ok, result }) => ok && ["on", "off"].includes(result?.value) ? result.value : null;
 
 console.log(JSON.stringify({
   zone: { name: zone.name, status: zone.status, plan: zone.plan?.name, nameservers: zone.name_servers },
@@ -60,8 +62,8 @@ console.log(JSON.stringify({
   coverage: Object.fromEntries(entries.map(([key, { ok, status, errorCodes }]) => [key, { ok, status, errorCodes }])),
   dns,
   settings: Object.fromEntries(["always_use_https", "tls_1_3", "http3", "0rtt", "early_hints", "brotli", "browser_cache_ttl", "min_tls_version", "rocket_loader", "cache_level", "security_level", "content_converter"].map((key) => [key, settings[key]])),
-  searchForAgents: ["on", "off"].includes(report.searchForAgents.result?.value) && report.searchForAgents.ok
-    ? report.searchForAgents.result.value : null,
+  searchForAgents: readSwitch(report.searchForAgents),
+  smartTieredCache: readSwitch(report.smartTieredCache),
   agentIndex: agentIndexStats ? {
     ...Object.fromEntries(["completed", "queued", "running", "skipped", "error", "outdated"]
       .filter((key) => Number.isSafeInteger(agentIndexStats[key]) && agentIndexStats[key] >= 0)

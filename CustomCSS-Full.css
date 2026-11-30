@@ -12412,16 +12412,14 @@ main { display: block; width: 100%; overflow: hidden; }
 }
 .st-service-page .st-service-commission-map__gallery-link:hover { background: #fff8ee; text-decoration: underline; }
 .st-service-page .st-service-booking h2 { font-family: var(--st-wordmark) !important; font-weight: 600 !important; }
-html body .st-service-booking__inner,
-html body .st-guide-cta.st-guide-cta--visit .st-guide-shell {
+html body .st-service-booking__inner {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.5vw, 32px) !important;
 }
 html body .st-service-booking h2 { max-width: none; }
 html body .st-service-booking h2 > [lang="vi"] { display: block; margin-block-start: 8px; }
-html body .st-service-booking__inner > .st-action,
-html body .st-guide-cta.st-guide-cta--visit .st-guide-shell > a {
+html body .st-service-booking__inner > .st-action {
   display: grid !important;
   justify-self: start;
   justify-items: center;
@@ -12434,8 +12432,7 @@ html body #main-content .st-service-booking__inner > .st-action {
   letter-spacing: .045em !important;
 }
 @media (max-width: 520px) {
-  html body .st-service-booking__inner > .st-action,
-  html body .st-guide-cta.st-guide-cta--visit .st-guide-shell > a { justify-self: stretch; }
+  html body .st-service-booking__inner > .st-action { justify-self: stretch; }
 }
 /* The removed house-standard band must not leave the old commission-map top gutter behind. */
 html body .st-service-page .st-service-commission-map { margin-top: 0 !important; }
@@ -12847,6 +12844,12 @@ html body #main-content .st-tripadvisor__embed-link [lang="vi"] {
   font-size: 15px;
   font-weight: 500;
 }
+html body #main-content .st-tripadvisor__embed-link [data-review-unavailable] {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+html body #main-content .st-tripadvisor__embed-link [data-review-unavailable] > [lang="vi"] { font-size: 14px; }
 html body #main-content .st-tripadvisor__embed-link:is(:hover, :focus-visible) .st-tripadvisor__embed-caption { background: #f2e2cb; }
 html body #main-content .st-tripadvisor__embed-link:focus-visible { outline: 3px solid #764225 !important; outline-offset: 3px !important; }
 html body .st-tripadvisor__frame {
@@ -13622,14 +13625,25 @@ html body #main-content .st-guide-next > a:focus-visible { outline-color: #6c371
 html body .st-guide-next.st-guide-next--checklists { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html body .st-guide-next--checklists > a { display: grid !important; align-content: center; border-color: #9e7658 !important; }
 html body .st-guide-cta { padding: clamp(42px, 6vw, 76px) 0 !important; background: var(--guide-brown) !important; color: #fff8ed !important; }
-html body .st-guide-cta .st-guide-shell { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 30px !important; }
+html body .st-guide-cta .st-guide-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 32px) !important;
+}
+html body .st-guide-cta .st-guide-shell > a {
+  display: grid !important;
+  justify-self: start;
+  gap: 4px !important;
+  min-height: 56px !important;
+}
 html body .st-guide-cta :is(p, a, a span) { color: #fff8ed !important; -webkit-text-fill-color: #fff8ed !important; }
 html body .st-guide-cta p { margin: 0 !important; font: 500 clamp(30px, 4vw, 52px)/1.08 var(--st-wordmark) !important; }
 html body .st-guide-cta p span[lang="vi"] { display: block !important; margin-top: 13px !important; color: #f3d2a4 !important; -webkit-text-fill-color: #f3d2a4 !important; font-size: max(16px, .48em) !important; line-height: 1.3 !important; }
 html body #main-content .st-guide-cta--visit .st-prose-pair { font: 400 var(--st-reading-size)/1.7 var(--st-vietnamese) !important; }
 html body .st-guide-cta a:is(:hover, :focus-visible, :active) { background: #382014 !important; }
-html body .st-guide-sources { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px 20px !important; padding: 20px 0 28px !important; border-top: 1px solid rgba(96, 51, 31, .32) !important; font: 500 1rem/1.55 var(--st-vietnamese) !important; }
-html body .st-guide-sources p { flex-basis: 100% !important; margin: 0 !important; color: #60331f !important; font-weight: 700 !important; }
+html body .st-guide-sources { display: grid !important; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 10px 16px !important; padding: 20px 0 28px !important; border-top: 1px solid rgba(96, 51, 31, .32) !important; font: 500 1rem/1.55 var(--st-vietnamese) !important; }
+html body .st-guide-sources p { grid-column: 1 / -1; margin: 0 !important; color: #60331f !important; font-weight: 700 !important; }
+html body .st-guide-sources p > [lang="vi"] { display: block; margin-block-start: 4px; font-weight: 500; }
 html body .st-guide-sources a { color: #60331f !important; text-underline-offset: 4px !important; }
 html body .st-guide-sources a:focus-visible { outline: 2px solid #a87855 !important; outline-offset: 3px !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__guide-links { display: grid; align-self: stretch; gap: 8px; margin: 0 0 8px; padding-left: 14px; border-left: 1px solid #946c4d; }
@@ -13675,9 +13689,13 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__visit p > a + a { margin-top
   html body .st-guide-article--bilingual .st-guide-hero__media { min-height: clamp(250px, 85vw, 470px) !important; }
   html body .st-guide-index__grid { grid-template-columns: 1fr !important; }
   html body .st-guide-index__grid > a { min-height: 0 !important; }
-  html body .st-guide-next,
-  html body .st-guide-cta .st-guide-shell { align-items: stretch !important; flex-direction: column !important; }
+  html body .st-guide-next { align-items: stretch !important; flex-direction: column !important; }
   html body .st-guide-next.st-guide-next--checklists { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  html body .st-guide-cta .st-guide-shell > a { justify-self: stretch; }
+  html body .st-guide-sources { grid-template-columns: minmax(0, 1fr); }
 }
 
 html body :is(.st-guide--lining .st-guide-hero__media, .st-guide-hero__media--contain) { background: #f4e8d8 !important; }
@@ -14859,6 +14877,22 @@ html body #main-content a.st-gallery-series__link {
 html body #main-content a.st-gallery-series__link:hover,
 html body #main-content a.st-gallery-series__link:focus-visible { background: #382319; color: #fff8eb; }
 html body #main-content a.st-gallery-series__link:focus-visible { outline: 2px solid #63432f; outline-offset: 3px; }
+.st-gallery-series > .st-gallery-album__actions {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  grid-auto-rows: 1fr;
+  margin-block-start: clamp(14px, 2vw, 24px);
+}
+html body #main-content .st-gallery-series__link[data-gallery-close-up] {
+  border-color: var(--st-control-outline) !important;
+  background: #fbf1e4;
+  color: #482d1e;
+  overflow-wrap: anywhere;
+}
+html body #main-content .st-gallery-series__link[data-gallery-close-up]:is(:hover, :focus-visible) {
+  background: #f3e3cf;
+  color: #382319;
+}
 @media (min-width: 1100px) {
   .st-gallery-series__grid:has(> figure:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -15333,7 +15367,9 @@ html body #main-content .st-guide-sources > a {
   min-height: 44px;
   padding: 8px 12px;
   align-items: center;
+  justify-content: center;
   border: 1px solid var(--st-control-outline);
+  text-align: center;
   text-decoration: none;
 }
 html body #main-content .st-guide-sources > a:is(:hover, :focus-visible) { background: #f4e5d0; }
@@ -15342,6 +15378,18 @@ html body #main-content .st-guide-sources > a:is(:hover, :focus-visible) { backg
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
   height: clamp(210px, 17vw, 240px) !important;
 }
+html body #main-content .st-contact-map__note {
+  margin: 0 !important;
+  padding: 12px 14px;
+  border: 1px solid #b99672;
+  border-block-start: 0;
+  background: #fff6e9;
+  color: #4e3020 !important;
+  -webkit-text-fill-color: #4e3020 !important;
+  font: 400 16px/1.6 var(--st-vietnamese) !important;
+}
+html body #main-content .st-contact-map__note > [lang] { display: block; }
+html body #main-content .st-contact-map__note > [lang="vi"] { margin-block-start: 5px; }
 html body #main-content .st-contact-map__actions > a {
   color: #4e3020 !important;
   -webkit-text-fill-color: #4e3020 !important;

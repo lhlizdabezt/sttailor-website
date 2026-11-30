@@ -13,6 +13,8 @@ The protocol key is published at `https://sttailor.com/7fef6e584133598b3cb206cc3
 
 Submitted URLs are canonical `https://sttailor.com` page addresses from either the current or prior production release. GitHub Actions caches the pre-deployment manifest for reruns of the same workflow. IndexNow acceptance gives Bing a crawl hint.
 
+Sitemap `lastmod` and page `dateModified` use the UTC commit timestamp of the relevant content when available. Historical records with a known day use a calendar date. These timestamps let sitemap-based crawlers distinguish material updates published on the same day.
+
 `https://sttailor.com/llms.txt` summarizes every canonical page in both languages and links to the direct Markdown version of each page. It includes direct contact, directions, reviews and the ten official profiles listed in the site's `LocalBusiness` data. The Worker serves `robots.txt`, `sitemap.xml` and `llms.txt` with explicitly declared UTF-8. Read the same Markdown at `/index.md` under the page path or send `Accept: text/markdown` to the canonical URL. The direct Markdown response identifies the canonical page in its HTTP `Link` header. Sitemaps and IndexNow continue to use canonical URLs.
 
 The Worker uses `Vary: Accept` and distinct asset validators for HTML and Markdown at canonical URLs. The HTML links to the direct Markdown version, and both formats advertise the discovery guide. The release check compares every direct and negotiated Markdown response to the verified build. The `Content-Signal` in `robots.txt` and the page and guide responses permits search and AI input.

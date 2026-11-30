@@ -33,6 +33,9 @@
     [data-ready] .st-tripadvisor__fallback { display: none; }
     .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 270px; min-height: 84px; padding: 10px; border: 1px solid #815c40; color: var(--review-ink); background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 var(--review-copy); }
     .st-tripadvisor__fallback span[lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.35 var(--review-vietnamese); }
+    .st-tripadvisor__fallback-note { display: none; font-size: 15px; font-weight: 400; }
+    [data-preview-unavailable] .st-tripadvisor__fallback-note { display: block; }
+    .st-tripadvisor__fallback-note [lang="vi"] { display: block; font-size: 14px; }
     .st-tripadvisor__fallback img { justify-self: center; }
     .st-tripadvisor__fallback:hover { background: #eed9bd; }
     .st-tripadvisor__widget a:focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
@@ -147,10 +150,11 @@
       <img src="/icons/tripadvisor-logomark.svg" width="28" height="18" alt="" aria-hidden="true">
       <span>Reviews on Tripadvisor</span>
       <span lang="vi">Đọc đánh giá trên Tripadvisor</span>
+      <span class="st-tripadvisor__fallback-note">The review preview couldn’t load.<span lang="vi">Chưa tải được phần xem trước.</span></span>
     </a>
     <p id="st-tripadvisor-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </main>
   <!-- The official script binds to the load event of this document. -->
-  <script async src="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=383&amp;locationId=34701232&amp;lang=en_US&amp;rating=true&amp;nreviews=2&amp;writereviewlink=false&amp;popIdx=false&amp;iswide=false&amp;border=false&amp;display_version=2"></script>
+  <script async src="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=383&amp;locationId=34701232&amp;lang=en_US&amp;rating=true&amp;nreviews=2&amp;writereviewlink=false&amp;popIdx=false&amp;iswide=false&amp;border=false&amp;display_version=2" data-review-provider></script>
 </body>
 </html>

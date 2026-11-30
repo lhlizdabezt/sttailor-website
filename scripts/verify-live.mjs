@@ -446,11 +446,11 @@ const { response: sitemap, text: sitemapText } = await fetchTextUntil(`${origin}
 expect(sitemap.status === 200 && sitemap.headers.get("content-type")?.toLowerCase() === "application/xml; charset=utf-8", `sitemap.xml returned ${sitemap.status} without UTF-8 XML delivery`);
 expect(sitemap.headers.get("cache-control") === revalidate, "sitemap.xml does not revalidate before reuse");
 if (expectedSitemap) expect(sitemapText === expectedSitemap, "Production sitemap differs from the validated release artifact");
-const sitemapEntries = [...sitemapText.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
+const sitemapEntries = [...sitemapText.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}Z)?)<\/lastmod>/g)];
 const sitemapDates = new Map(sitemapEntries.map(([, location, date]) => [location, date]));
 expect(sitemapEntries.length === routes.length && sitemapDates.size === routes.length && routes.every((route) => sitemapDates.has(`${origin}${route}`)), "Production sitemap must list every canonical route with a lastmod date exactly once");
 for (const [route, pageDate] of pageDates) {
-  expect(pageDate && pageDate === sitemapDates.get(`${origin}${route}`), `${route} disagrees with its sitemap lastmod date`);
+  expect(Number.isFinite(Date.parse(pageDate)) && pageDate === sitemapDates.get(`${origin}${route}`), `${route} disagrees with its sitemap lastmod date`);
 }
 expect(sitemapText.includes("xmlns:image="), "Image sitemap namespace is missing");
 expect(sitemapText.includes("<image:image>"), "Image sitemap entries are missing");
