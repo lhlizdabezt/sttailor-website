@@ -15042,6 +15042,10 @@ html body #main-content .st-prose-pair > [lang="vi"] {
   font-weight: inherit !important;
   line-height: inherit !important;
 }
+html body #main-content .st-gallery-numpad__heading > .st-prose-pair,
+html body #main-content .st-gallery-numpad__heading > .st-prose-pair > [lang] {
+  text-align: center !important;
+}
 html body #main-content #st-pricing-v5.stpr-ledger .stpr-priceboard__head {
   grid-template-columns: minmax(0, 1fr) !important;
   gap: clamp(16px, 2.5vw, 32px) !important;
