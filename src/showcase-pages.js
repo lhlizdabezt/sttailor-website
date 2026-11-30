@@ -1,8 +1,10 @@
 import { photoSource, photoStoryPages } from "./photo-stories.js";
-import { ninaCampos } from "./commission-stories.js";
+import { ninaCampos, ninaCamposPortraits } from "./commission-stories.js";
 import { sandPatchPocketJacket } from "./garment-collections.js";
 
 const [ninaCover, ...ninaCoverAlt] = ninaCampos.photos[0];
+const [ninaGroupPortrait, ...ninaGroupPortraitAlt] = ninaCamposPortraits.photos[0];
+const [ninaMirrorPortrait, ...ninaMirrorPortraitAlt] = ninaCamposPortraits.photos[1];
 const [sandJacketCover, ...sandJacketCoverAlt] = sandPatchPocketJacket.photos[0];
 
 export const showcaseHubs = [
@@ -38,6 +40,19 @@ export const showcaseHubs = [
 ];
 
 export const showcaseEntries = [
+  {
+    route: ninaCamposPortraits.route,
+    section: "collaborations",
+    source: "ShowcaseNinaCamposTwoPortraits.html",
+    labels: ninaCamposPortraits.labels,
+    title: "Niña Campos’s Stage Suit in Two Portraits | S.T Tailor",
+    description: "See Niña Campos’s pale tailored suit in a full-length stage group photo and a mirror portrait, with close views of its lapels, front pleats and styling.",
+    summary: ninaCamposPortraits.summary,
+    image: photoSource(ninaGroupPortrait),
+    imageAlt: ninaGroupPortraitAlt.join(" | "),
+    photoCollection: ninaCamposPortraits,
+    photoCollectionHeading: ["The mirror portrait", "Chân dung qua gương"]
+  },
   {
     route: "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/",
     section: "craft-and-style",
@@ -408,12 +423,25 @@ export const showcaseEntries = [
     labels: ["Niña Campos collaboration", "Hợp tác cùng Niña Campos"],
     heading: "Niña Campos",
     title: "Niña Campos in a Tailored Stage Suit | S.T Tailor",
-    description: "See the pale two-piece suit S.T Tailor made for singer Niña Campos in seven stage and portrait photographs, with details on the jacket, pleated trousers and styling.",
+    description: "See the pale stage suit S.T Tailor made for singer Niña Campos in nine photographs, with details on her open jacket, front-pleated trousers and footwear.",
     summary: ninaCampos.summary,
     image: photoSource(ninaCover),
     imageAlt: ninaCoverAlt.join(" | "),
     photoCollection: ninaCampos,
     photoCollectionHeading: ["On stage and in portraits", "Ảnh sân khấu và chân dung"]
+  },
+  {
+    route: "/san-pham/suit-nu-sang-mau-quan-xep-ly/",
+    section: "womenswear",
+    source: "ShowcasePaleWomensPleatedSuit.html",
+    labels: ["Pale women’s suit with front-pleated trousers", "Suit nữ sáng màu với quần xếp ly trước"],
+    title: "Pale Women’s Suit With Pleated Trousers | S.T Tailor",
+    description: "Explore a pale women’s suit made to measure in Ho Chi Minh City for Niña Campos, with a notch-lapel jacket and matching front-pleated trousers.",
+    summary: ["This two-piece commission pairs a pale notch-lapel jacket with matching front-pleated trousers. The open jacket frames a darker top, and the full-length portrait shows how the hems fall with open-toe heels.", "Bộ suit hai mảnh đặt may gồm áo khoác sáng màu ve chữ K và quần đồng bộ xếp ly trước. Áo khoác mở vạt làm nổi lớp áo tối, còn ảnh toàn thân cho thấy vị trí lai quần khi phối giày cao gót hở mũi."],
+    image: photoSource(ninaMirrorPortrait),
+    imageAlt: ninaMirrorPortraitAlt.join(" | "),
+    photoCollection: ninaCamposPortraits,
+    photoCollectionHeading: ["The suit at full length", "Bộ suit nhìn toàn thân"]
   },
   {
     route: "/du-an/trang-phuc-san-khau/",

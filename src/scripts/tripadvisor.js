@@ -82,10 +82,19 @@ function updateWidget() {
       link.setAttribute("aria-label", "Tripadvisor homepage / Trang chủ Tripadvisor");
     }
   }
-  const logo = reviewSnippets.querySelector("#CDSWIDSSP img.logo");
+  const branding = reviewSnippets.querySelector(".widSSPBranding a[href]");
+  const logo = branding?.querySelector("img.logo");
   if (logo && !logo.getAttribute("alt")?.trim()) logo.alt = "Tripadvisor";
+  if (branding && !branding.querySelector(".st-tripadvisor__text-mark")) {
+    const textMark = document.createElement("span");
+    textMark.className = "st-tripadvisor__text-mark";
+    textMark.textContent = "Tripadvisor";
+    branding.append(textMark);
+  }
+  // Reviews can arrive even if the provider's separate logo request is delayed or blocked.
+  branding?.toggleAttribute("data-logo-ready", Boolean(logo?.complete && logo.naturalWidth));
   const hasReviews = [...reviewSnippets.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim());
-  const ready = Boolean(logo?.complete && logo.naturalWidth && action?.href === listing && hasReviews);
+  const ready = Boolean(branding && action?.href === listing && hasReviews);
   const focused = document.activeElement;
   if ((ready && focused === fallback) || (!ready && reviewSnippets.contains(focused))) return;
   widget.toggleAttribute("data-ready", ready);

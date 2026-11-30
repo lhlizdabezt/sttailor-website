@@ -1246,12 +1246,14 @@ const photoStorySources = [
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js"
 ];
 const derivedContentInputs = {
-  "About.html": ["src/portfolio-stories.js"],
+  "About.html": ["src/portfolio-stories.js", "source/tripadvisor-widget.html", "src/scripts/tripadvisor.js"],
   "Gallery.html": ["source/media", ...photoStorySources],
   "FittingFilm.html": ["src/fitting-film.js", "source/video"],
   "ShowcaseGarments.html": ["src/showcase-pages.js", ...photoStorySources],
   "ShowcaseProjects.html": ["src/showcase-pages.js", ...photoStorySources],
   "ShowcaseNinaCampos.html": ["src/commission-stories.js"],
+  "ShowcaseNinaCamposTwoPortraits.html": ["src/commission-stories.js", "src/showcase-pages.js"],
+  "ShowcasePaleWomensPleatedSuit.html": ["src/commission-stories.js", "src/showcase-pages.js"],
   "ShowcasePhotoStory.html": photoStorySources,
   "Returns.html": ["src/client-care-pages.js"],
   "Shipping.html": ["src/client-care-pages.js"],

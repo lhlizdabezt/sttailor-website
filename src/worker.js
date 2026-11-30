@@ -84,8 +84,9 @@ function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
   }
   const contentType = headers.get("Content-Type") || "";
   const pageRoute = markdownRoute ?? pathname;
+  const isCanonicalRoute = routes.has(pathname);
   const isPage = routes.has(pageRoute) && cacheable;
-  const isHtml = !markdownRoute && (routes.has(pathname) || pathname.endsWith(".html") || pathname === "/not-found" || contentType.includes("text/html"));
+  const isHtml = !markdownRoute && (isCanonicalRoute || pathname.endsWith(".html") || pathname === "/not-found" || contentType.includes("text/html"));
   const revalidate = "public, max-age=0, must-revalidate";
   if (isPage) {
     const format = markdownRoute ? "text/markdown" : "text/html";
@@ -103,11 +104,11 @@ function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
       headers.append("Link", `<https://${canonicalHost}${markdownPublicPath(pageRoute)}>; rel="alternate"; type="text/markdown"`);
     }
     headers.append("Link", discoveryGuideLink);
-    // The canonical URL negotiates its format. A direct Markdown URL has only one format.
-    if (pathname === pageRoute) {
-      const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
-      if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
-    }
+  }
+  // The canonical URL negotiates its format, including when an asset fails.
+  if (isCanonicalRoute) {
+    const vary = headers.get("Vary")?.toLowerCase().split(/\s*,\s*/) ?? [];
+    if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
   }
   if (isHtml) {
     headers.set("Content-Security-Policy", contentSecurityPolicy(pathname));
@@ -228,7 +229,10 @@ export default {
     const explicitMarkdown = markdownRoute !== pathname;
     if (routes.has(markdownRoute) && (explicitMarkdown || prefersMarkdown(request.headers.get("Accept")))) {
       const asset = await env.ASSETS.fetch(new Request(new URL(markdownAssetPath(markdownRoute), url), request));
-      if (asset.ok || asset.status === 304) return securityHeaders(asset, pathname, { markdownRoute });
+      // Preserve a temporary failure so clients can retry the requested format.
+      if (asset.ok || asset.status === 304 || asset.status === 429 || asset.status >= 500) {
+        return securityHeaders(asset, pathname, { markdownRoute });
+      }
       if (explicitMarkdown) return notFound(request, env, url);
     }
     if (routes.has(pathname) || pathname === tripadvisorEmbedPath || staticFiles.has(pathname) || staticPrefixes.some((prefix) => pathname.startsWith(prefix))) {

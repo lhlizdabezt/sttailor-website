@@ -266,6 +266,35 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
   assert.equal(directAsset.headers.get("X-Robots-Tag"), "noindex, follow");
 });
 
+test("Markdown fallback preserves temporary failures and retry information", async () => {
+  const route = "/du-an/nina-campos/";
+  const origin = "https://sttailor.com";
+  for (const status of [404, 429, 503]) {
+    const assetEnv = { ASSETS: { fetch: async (request) => {
+      const { pathname } = new URL(request.url);
+      if (pathname === markdownAssetPath(route)) {
+        return new Response(null, { status, headers: status === 404 ? {} : { "Retry-After": "30" } });
+      }
+      return new Response(null, { headers: { "Content-Type": "text/html" } });
+    } } };
+    for (const pathname of [route, markdownPublicPath(route)]) {
+      const response = await worker.fetch(new Request(new URL(pathname, origin), {
+        method: "HEAD", headers: { Accept: "text/markdown" }
+      }), assetEnv);
+      const canonical = pathname === route;
+      assert.equal(response.headers.get("Vary"), canonical ? "Accept" : null);
+      if (status === 404 && canonical) {
+        assert.equal(response.status, 200);
+        assert.equal(response.headers.get("Content-Type"), "text/html; charset=utf-8");
+      } else {
+        assert.equal(response.status, status);
+        assert.equal(response.headers.get("Cache-Control"), "no-store");
+        assert.equal(response.headers.get("Retry-After"), status === 404 ? null : "30");
+      }
+    }
+  }
+});
+
 test("only fingerprinted asset paths are immutable and errors cannot enter the browser cache", async () => {
   const revalidate = "public, max-age=0, must-revalidate";
   const immutable = "public, max-age=31536000, immutable";

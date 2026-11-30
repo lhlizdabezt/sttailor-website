@@ -7,10 +7,21 @@ const ivoryShirt = "/san-pham/so-mi-mau-nga-co-nhon/";
 const shirtService = "/dich-vu/so-mi-may-do/";
 const shirtDetails = "/du-an/chi-tiet-so-mi-may-do/";
 
+export const ninaCamposPortraits = {
+  id: "suit-san-khau-nina-campos",
+  route: "/du-an/nina-campos/hai-goc-chan-dung/",
+  labels: ["Niña Campos in two portraits", "Hai góc chân dung của Niña Campos"],
+  summary: ["A full-length group photograph and an informal mirror portrait show the pale suit S.T Tailor made for Niña Campos. One takes in the entire outfit, down to the open-toe heels. The closer view catches the dark top and front pleats beneath the jacket.", "Ảnh nhóm toàn thân và ảnh chụp qua gương ghi lại bộ suit sáng màu S.T Tailor may cho Niña Campos. Ảnh toàn thân cho thấy cả cách phối giày cao gót hở mũi. Góc chụp gần làm rõ áo tối bên trong và ly trước của quần."],
+  photos: [
+    ["nina-campos-stage-group-portrait-in-heels", "Niña Campos stands between two companions in a pale notch-lapel suit and open-toe heels against a blue and magenta stage backdrop.", "Niña Campos đứng giữa hai người trong bộ suit sáng ve chữ K và giày cao gót hở mũi, trước phông sân khấu xanh dương và hồng tím."],
+    ["nina-campos-pale-suit-mirror-portrait", "Niña Campos raises one hand in a mirror portrait, wearing an open pale jacket, a dark embellished top and matching front-pleated trousers.", "Niña Campos giơ một tay trong ảnh chụp qua gương, mặc áo khoác sáng mở vạt, áo tối đính hạt và quần đồng bộ xếp ly trước."]
+  ]
+};
+
 export const ninaCampos = {
-  id: "suit-san-khau-nina-campos", route: "/du-an/nina-campos/", album: "appointments",
+  id: ninaCamposPortraits.id, route: "/du-an/nina-campos/", album: "appointments",
   labels: ["Niña Campos in a light suit", "Niña Campos trong bộ suit sáng màu"],
-  summary: ["S.T Tailor made this pale two-piece suit for singer Niña Campos. Seven photographs follow the open jacket and pleated trousers from the stage to full-length portraits by the staircase.", "S.T Tailor may bộ suit hai mảnh sáng màu này cho ca sĩ Niña Campos. Bảy bức ảnh ghi lại dáng áo khoác mở vạt và quần xếp ly, từ sân khấu đến những bức chân dung toàn thân bên cầu thang."],
+  summary: ["S.T Tailor made this pale two-piece suit for singer Niña Campos. Nine photographs show the open jacket and pleated trousers on stage, by the staircase and in a mirror portrait.", "S.T Tailor may bộ suit hai mảnh sáng màu này cho ca sĩ Niña Campos. Chín bức ảnh ghi lại áo khoác mở vạt và quần xếp ly trên sân khấu, bên cầu thang và qua gương."],
   includeReferencedPhotos: true,
   photos: [
     ["nina-campos-light-suit-on-stage", "Niña Campos holds a microphone in a pale open jacket and matching trousers against blue and red stage lighting.", "Niña Campos cầm micro trong áo khoác sáng màu mở vạt và quần đồng bộ, trước nền đèn sân khấu xanh đỏ."],
@@ -19,7 +30,8 @@ export const ninaCampos = {
     ["nina-campos-light-lapel-group-portrait", "Close group portrait with Niña Campos in the centre, showing the light jacket lapel over a dark top.", "Chân dung cận cảnh của nhóm với Niña Campos ở giữa, thấy ve áo khoác sáng trên nền áo tối."],
     ["/media/2026/09/st-tailor-gallery-singer-feedback-one.jpg", "Niña Campos in a light suit and dark top, standing beside a man in a white shirt near a staircase.", "Niña Campos mặc suit sáng màu và áo tối, đứng cạnh một người mặc sơ mi trắng gần cầu thang."],
     ["/media/2026/09/st-tailor-gallery-singer-feedback-two.jpg", "Niña Campos poses by the staircase with one arm bent, showing her pale pleated trousers and light trainers below the open jacket.", "Niña Campos đứng bên cầu thang với một tay gập, để lộ quần xếp ly và giày thể thao sáng màu bên dưới áo khoác mở vạt."],
-    ["/media/2026/09/st-tailor-owner-client-white-suit.jpg", "Full-length staircase portrait of Niña Campos beside an S.T Tailor representative, with her pale jacket open over a dark top and one hand near her trouser pocket.", "Chân dung toàn thân bên cầu thang của Niña Campos cạnh đại diện S.T Tailor, với áo khoác sáng mở vạt ngoài áo tối và một tay đặt cạnh túi quần."]
+    ["/media/2026/09/st-tailor-owner-client-white-suit.jpg", "Full-length staircase portrait of Niña Campos beside an S.T Tailor representative, with her pale jacket open over a dark top and one hand near her trouser pocket.", "Chân dung toàn thân bên cầu thang của Niña Campos cạnh đại diện S.T Tailor, với áo khoác sáng mở vạt ngoài áo tối và một tay đặt cạnh túi quần."],
+    ...ninaCamposPortraits.photos
   ]
 };
 
