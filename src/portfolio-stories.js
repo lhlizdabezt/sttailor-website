@@ -247,7 +247,7 @@ export const portfolioStories = [
       ["Read the cloth in more than one light", "Xem vải dưới nhiều nguồn sáng", "Place shortlisted swatches next to one another, then take them closer to daylight. A fabric that reads as solid from across the room may show both warp and weft colours up close. Holding a fold helps you judge body and drape.", "Đặt các mẫu đã chọn cạnh nhau rồi đưa đến gần nguồn sáng tự nhiên. Vải trông như một màu khi nhìn xa có thể hiện rõ màu sợi dọc và sợi ngang ở cự ly gần. Cầm một nếp gấp giúp cảm nhận độ đứng và độ rủ."],
       ["Choose for the garment and occasion", "Chọn vải theo trang phục và dịp mặc", "Discuss when and where you plan to wear the piece. Compare European suitings, including Vitale Barberis Canonico, for a jacket or suit. Review Vietnamese silk for pieces where its sheen and movement suit the design. Ask to see and feel the cloth you intend to order.", "Hãy chia sẻ khi nào và ở đâu bạn sẽ mặc trang phục. Có thể so sánh vải suit châu Âu, trong đó có Vitale Barberis Canonico, cho áo khoác hoặc bộ suit. Tìm hiểu lụa Việt Nam khi độ óng và độ rủ phù hợp với thiết kế. Hãy xem và chạm mẫu vải dự định đặt may."]
     ],
-    related: ["/du-an/chon-vai-cung-khach/", clothGuide, "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", consultation]
+    related: [`${clothLibrary}doc-thong-tin-tren-bien-vai/`, "/du-an/chon-vai-cung-khach/", clothGuide, "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", consultation]
   },
   {
     route: darkSuit, section: "suits-and-jackets",
@@ -283,7 +283,7 @@ export const portfolioStories = [
       ["Waist placement and length", "Vị trí eo và độ dài áo", "Shaped seams guide the eye through the waist down to the long hem. Pale buttons keep the line through the front in the same tonal range. At a fitting, bring the layer you intend to wear underneath and check that fastening the jacket leaves room to sit.", "Đường chiết dẫn mắt qua eo xuống lai dài. Khuy sáng giúp thân trước đồng nhất về sắc độ. Khi thử, hãy mang lớp áo định mặc bên trong và kiểm tra khi cài khuy vẫn có đủ độ thoải mái để ngồi."],
       ["Inside the jacket", "Bên trong áo khoác", "The blue lining carries a woven-looking motif and a zipped opening. The close view shows how the pattern sits inside the pale outer cloth. Try reaching the inside zip with the jacket on to judge its position and ease of use.", "Lớp lót xanh có họa tiết và một đường khóa kéo. Ảnh cận cho thấy cách họa tiết nằm bên trong nền vải ngoài sáng màu. Hãy thử với tay đến khóa khi đang mặc áo để xem vị trí có thuận tiện không."]
     ],
-    related: [jacketLine, "/du-an/duong-luoc-tren-ao-khoac/", liningGuide, "/san-pham/suit-nu-trang/"]
+    related: [`${longline}thu-duong-eo-va-lai-ao/`, jacketLine, "/du-an/duong-luoc-tren-ao-khoac/", liningGuide, "/san-pham/suit-nu-trang/"]
   },
   {
     route: goldLining, section: "suits-and-jackets",

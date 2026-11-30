@@ -672,10 +672,15 @@ const galleryImageTags = [...gallery.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]
 const galleryContentImages = galleryImageTags.filter((match) => !match[1].includes("logo-sttailor") && !match[1].endsWith("/LinkedInLogo.png"));
 const galleryImageSources = new Set(galleryContentImages.map((image) => image[1]));
 if (galleryImageSources.size !== galleryContentImages.length) failures.push("Gallery repeats an editorial image.");
-const galleryAlbumEstimates = [...gallery.matchAll(/<section\b[^>]*\bid="album-[\w-]+"[^>]*\bstyle="--st-album-grid-photos:(\d+);--st-album-story-photos:(\d+);--st-album-stories:(\d+);--st-album-film:([01])"/g)];
-const estimatedGalleryPhotos = galleryAlbumEstimates.reduce((sum, [, gridPhotos, storyPhotos]) => sum + Number(gridPhotos) + Number(storyPhotos), 0);
+const galleryAlbumEstimates = [...gallery.matchAll(/<section\b[^>]*\bid="(album-[\w-]+)"[^>]*\bstyle="--st-album-grid-photos:(\d+);--st-album-story-photos:(\d+);--st-album-stories:(\d+);--st-album-film:([01])"/g)];
+const galleryAlbumSizes = new Map(galleryAlbumEstimates.map(([, album, gridPhotos, storyPhotos]) => [album, Number(gridPhotos) + Number(storyPhotos)]));
+const estimatedGalleryPhotos = [...galleryAlbumSizes.values()].reduce((total, photos) => total + photos, 0);
 if (galleryAlbumEstimates.length !== 9 || estimatedGalleryPhotos !== galleryContentImages.length - 1) {
   failures.push("The Gallery must reserve offscreen space for every chapter and its photographs.");
+}
+const chapterCounts = [...gallery.matchAll(/<a href="#(album-[\w-]+)" class="st-gallery-numpad__card">[^\n]*?class="st-gallery-numpad__count">(\d+) photos? <span lang="vi">(\d+) ảnh<\/span>/g)];
+if (chapterCounts.length !== galleryAlbumSizes.size || chapterCounts.some(([, album, english, vietnamese]) => english !== vietnamese || Number(english) !== galleryAlbumSizes.get(album))) {
+  failures.push("Gallery chapter cards must show the actual number of photographs in both languages.");
 }
 const galleryCover = galleryContentImages.find(([tag]) => tag.includes("st-gallery-hero__story-image"))?.[0] ?? "";
 if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.webp 736w/.test(galleryCover)) failures.push("Gallery cover needs fingerprinted compact candidates through its native width.");
@@ -830,6 +835,9 @@ if (!/^From [\d,]+ VND\n\nApprox\. US\$\d+$/m.test(pricingMarkdown) ||
 const aboutMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/gioi-thieu/").slice(1))));
 if (!/^Vải Ý tinh tế\n\nSupple handle,/m.test(aboutMarkdown)) {
   failures.push("About Markdown must separate the cloth caption from its supporting copy.");
+}
+if ((aboutMarkdown.match(/chu-ky-(?:Son|thinh)\.webp>\)\n\n(?:Founder & )?Tailoring Consultant/g) ?? []).length !== 2) {
+  failures.push("About Markdown must separate both signature images from their role captions.");
 }
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");

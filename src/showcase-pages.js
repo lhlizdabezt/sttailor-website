@@ -39,6 +39,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/",
+    section: "craft-and-style",
+    source: "ShowcaseSuitingSelvedge.html",
+    labels: ["Reading the selvedge of suiting cloth", "Đọc thông tin trên biên vải may suit"],
+    title: "Reading Suiting Cloth Selvedges | S.T Tailor",
+    description: "Read the gold lettering on Vitale Barberis Canonico suiting at S.T Tailor, compare the swatch and record its reference if you plan to order more cloth.",
+    summary: ["Gold lettering on these lengths of Italian suiting shows the mill and its Perennial collection. See what the selvedge can tell you and which swatch details to keep for a future order.", "Hàng chữ vàng trên những tấm vải suit Ý cho biết tên nhà dệt và dòng vải Perennial. Xem cách đọc biên vải và những thông tin nên lưu nếu muốn đặt may thêm sau này."],
+    image: "/media/2026/09/st-tailor-gallery-trouser-interior-detail.jpg",
+    imageAlt: "Grey suiting lengths with gold Vitale Barberis Canonico and Perennial lettering along the selvedges | Những tấm vải suit xám có chữ Vitale Barberis Canonico và Perennial dệt màu vàng ở biên vải"
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-dang-dai/thu-duong-eo-va-lai-ao/",
+    section: "suits-and-jackets",
+    source: "ShowcaseLonglineJacketWaistAndHem.html",
+    labels: ["Fitting the waist and hem of a longline jacket", "Thử đường eo và lai áo khoác dáng dài"],
+    title: "Waist and Hem of a Longline Tailored Jacket | S.T Tailor",
+    description: "Study the waist seams and hem of a finished pale grey S.T Tailor jacket. Compare lengths over the trousers, skirt or dress you plan to wear.",
+    summary: ["A close view of the finished pale grey jacket shows the shaped front and the seam below the fastening. Use the full-length view to plan where the waist and hem of your own jacket should sit.", "Ảnh cận áo khoác xám nhạt đã hoàn thiện cho thấy đường chiết thân trước và đường ráp dưới khuy cài. Dùng ảnh toàn dáng để cân nhắc vị trí eo và lai khi thử áo của bạn."],
+    image: photoSource("longline-grey-jacket-waist-fastening"),
+    imageAlt: "Pale grey longline jacket showing the vertical shaping seams, light front button and horizontal join below it | Áo khoác xám nhạt dáng dài với đường chiết dọc, khuy cài sáng màu và đường ráp ngang bên dưới"
+  },
+  {
     route: "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/",
     section: "suits-and-jackets",
     source: "ShowcasePlumBlazerWithPrint.html",

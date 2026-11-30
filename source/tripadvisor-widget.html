@@ -6,6 +6,13 @@
   <meta name="robots" content="noindex, follow">
   <title>S.T Tailor on Tripadvisor</title>
   <style>
+    @font-face {
+      font-family: "S.T Vietnamese";
+      src: url("/fonts/noto-sans-vi-8b0a1d0.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+    }
     :root {
       color-scheme: light;
       --review-ink: #352116;
@@ -15,6 +22,7 @@
       --review-quote: #f8eddd;
       --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, serif;
       --review-copy: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --review-vietnamese: "S.T Vietnamese", var(--review-copy);
     }
     body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
     .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
@@ -24,7 +32,7 @@
     [data-ready] #TA_selfserveprop383 { visibility: visible; }
     [data-ready] .st-tripadvisor__fallback { display: none; }
     .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 270px; min-height: 84px; padding: 10px; border: 1px solid #815c40; color: var(--review-ink); background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 var(--review-copy); }
-    .st-tripadvisor__fallback span[lang="vi"] { color: var(--review-ink-soft); font-size: 15px; font-weight: 500; }
+    .st-tripadvisor__fallback span[lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.35 var(--review-vietnamese); }
     .st-tripadvisor__fallback img { justify-self: center; }
     .st-tripadvisor__fallback:hover { background: #eed9bd; }
     .st-tripadvisor__widget a:focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
@@ -60,7 +68,7 @@
       font: 600 21px/1.2 var(--review-display) !important;
     }
     #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 4px; text-wrap: balance; }
-    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-copy); }
+    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-vietnamese); }
     #TA_selfserveprop383 .widSSPBullet { display: grid; grid-auto-rows: 1fr; gap: 9px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
       display: grid;
@@ -110,7 +118,7 @@
       font: 600 16px/1.35 var(--review-copy) !important;
     }
     #TA_selfserveprop383 #CDSWIDSSP #allreviews:is(:hover, :focus-visible) { background: #f2e2cb; }
-    #TA_selfserveprop383 #allreviews [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.35 var(--review-copy); }
+    #TA_selfserveprop383 #allreviews [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.35 var(--review-vietnamese); }
     @media (prefers-reduced-motion: no-preference) {
       #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap),
       .st-tripadvisor__fallback { transition: background-color 180ms ease; }

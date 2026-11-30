@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/",
+    source: "GuideGroupOrder.html",
+    labels: ["Placing a group tailoring order", "Đặt may theo nhóm"],
+    title: "Group Tailoring Orders, Quotations and Payments | S.T Tailor",
+    description: "Plan a group tailoring order in Ho Chi Minh City. Keep cloth, garments, fitting dates, deposits, balances and billing details clear for each wearer.",
+    descriptionVi: "Chuẩn bị đơn may theo nhóm tại TP. Hồ Chí Minh. Theo dõi vải, trang phục, lịch thử, tiền cọc, số tiền còn lại và thông tin xuất hóa đơn của từng người.",
+    image: "/media/2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg",
+    imageAlt: "Navy suit and magenta floral wrap dress displayed together at S.T Tailor | Suit navy và đầm quấn hoa hồng tím trưng bày cạnh nhau tại S.T Tailor"
+  },
+  {
     route: "/chon-vai-may-do/chon-vai-may-so-mi/",
     source: "GuideShirtings.html",
     labels: ["Choosing fabric for a tailored shirt", "Chọn vải may sơ mi"],

@@ -41,7 +41,14 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
       const url = URL.parse(target, canonical);
       if (!url || !["http:", "https:", "mailto:", "tel:"].includes(url.protocol)) return label;
       const destination = url.href.replaceAll("<", "%3C").replaceAll(">", "%3E");
-      return `${isImage ? "!" : ""}[${label}](<${destination}>)`;
+      const link = `[${label}](<${destination}>)`;
+      if (!isImage) return link;
+
+      const media = node.parentNode.nodeName === "PICTURE" ? node.parentNode : node;
+      const image = `!${link}`;
+      if (!media.nextSibling?.textContent.trim()) return image;
+      // HTML can position a caption after a bare image without any whitespace.
+      return `${image}${node.closest("a, p, figcaption, li") ? " " : "\n\n"}`;
     }
   });
   converter.addRule("hiddenDecoration", {

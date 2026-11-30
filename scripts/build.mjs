@@ -87,7 +87,7 @@ const googleTagManagerHead = `<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var started=false;function load(){if(started)return;started=true;var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;j.fetchPriority='low';f.parentNode.insertBefore(j,f);
 }function schedule(){
   if(d.visibilityState==='visible'&&w.requestIdleCallback)
     w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>w.requestIdleCallback(load,{timeout:1200})));
@@ -182,6 +182,15 @@ const guideRoutes = [
   ...tailoringPages.filter(({ route, source }) => source.startsWith("Guide") && !route.startsWith(clientCareHubRoute) && !route.startsWith("/lien-he/"))
     .map(({ route, labels }) => [route, ...labels])
 ];
+const guideDirectory = [
+  ["Cloth and materials", "Chất liệu và chọn vải", "/chon-vai-may-do/"],
+  ["Fittings and alterations", "Thử đồ và chỉnh sửa", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/"],
+  ["Garment care", "Bảo quản trang phục", "/bao-quan-giat-la/"],
+  ["Garment details and styling", "Chi tiết trang phục và cách phối", "/cam-nang-may-do/"]
+].map(([english, vietnamese, ...prefixes]) => [english, vietnamese, guideRoutes
+  .map(([href]) => href)
+  .filter((href) => prefixes.some((prefix) => href.startsWith(prefix)))
+]);
 const serviceRoutes = tailoringPages.filter(({ source }) => source.startsWith("Service"));
 const usesGuideLayout = (file) => file.startsWith("Guide") || serviceRoutes.some(({ source }) => source === file);
 const serviceCatalog = [
@@ -891,19 +900,6 @@ function transformGallery(html) {
   const series = `<section class="st-gallery-client-series" aria-labelledby="st-gallery-client-series-title"><h3 id="st-gallery-client-series-title">Red waistcoat, after dark.<span lang="vi">Áo ghi-lê đỏ trong khung cảnh đêm.</span></h3><div class="st-gallery-client-series__grid">${franceClientPhotos.map(([file, en, vi]) => `<figure class="st-gallery-client-series__card"><img src="/media/2026/10/${file}" alt="" loading="lazy" decoding="async"><figcaption>${en}<span lang="vi">${vi}</span></figcaption></figure>`).join("")}</div></section>`;
   const seriesInsertAt = evening.start + eveningGrid.end;
   html = `${html.slice(0, seriesInsertAt)}${series}${html.slice(seriesInsertAt)}`;
-  const galleryIndex = `
-<section class="st-gallery-numpad" id="gallery-chapters" aria-labelledby="st-gallery-numpad-title" tabindex="-1">
-  <div class="st-gallery-shell">
-    <header class="st-gallery-numpad__heading st-motion st-motion-1">
-      <h2 id="st-gallery-numpad-title">Browse the albums<span lang="vi">Khám phá các album</span></h2>
-      <p>Jump to finished garments, fabric details, fittings and photographs from the showroom.<span lang="vi">Mở nhanh các album về trang phục hoàn thiện, chi tiết chất liệu, buổi thử đồ và không gian nhà may.</span></p>
-    </header>
-    <nav class="st-gallery-numpad__grid" aria-label="Gallery chapters | Các album ảnh">
-      ${galleryChapters.map(([id, en, vi]) => `<a href="#album-${id}" class="st-gallery-numpad__card"><strong>${en}</strong><em lang="vi">${vi}</em><i aria-hidden="true">↓</i></a>`).join("\n      ")}
-    </nav>
-  </div>
-</section>${showcaseHubLinks()}`;
-  html = html.replace(/<section\s+aria-labelledby="album-tuxedo-title"/, `${galleryIndex}\n<section aria-labelledby="album-tuxedo-title"`);
   html = removeElementByClass(html, "section", "st-gallery-closing")
     .replace("<span>08</span> PEOPLE &amp; APPOINTMENTS", "<span>08</span> PEOPLE, APPOINTMENTS &amp; CLIENT FEEDBACK")
     .replace("A personal process, from welcome to final adjustment.<span lang=\"vi\">Một hành trình riêng, từ lời chào đón đến lần tinh chỉnh cuối cùng.</span>", "A personal process, from welcome to final adjustment.<span lang=\"vi\">Hành trình riêng từ lời chào đón đến lần tinh chỉnh cuối cùng.</span>");
@@ -930,13 +926,16 @@ function transformGallery(html) {
   const filmInsertAt = womenswear.start + womenswearGrid.end;
   html = `${html.slice(0, filmInsertAt)}${filmMarkup}${html.slice(filmInsertAt)}`;
   html = appendGalleryCollections(applyGalleryAltText(html));
-  for (const [id, , , href, en, vi] of galleryChapters) {
+  const chapterCards = [];
+  for (const [id, title, translation, href, en, vi] of galleryChapters) {
     const album = findElementById(html, "section", `album-${id}`);
     const albumMarkup = album && html.slice(album.start, album.end);
     const shell = albumMarkup && findElementByClass(albumMarkup, "div", "st-gallery-shell");
     if (!shell) throw new Error(`Gallery chapter has no content container: ${id}`);
     // The browser reserves this space while the offscreen album is skipped.
     const photos = [...albumMarkup.matchAll(/<img\b/g)].length;
+    const photoLabel = `${photos} ${photos === 1 ? "photo" : "photos"}`;
+    chapterCards.push(`<a href="#album-${id}" class="st-gallery-numpad__card"><strong>${title}</strong> <em lang="vi">${translation}</em> <span class="st-gallery-numpad__count">${photoLabel} <span lang="vi">${photos} ảnh</span></span><i aria-hidden="true">↓</i></a>`);
     const seriesPhotos = [...albumMarkup.matchAll(/<div class="st-gallery-series__grid">([\s\S]*?)<\/div>/g)]
       .reduce((total, [, grid]) => total + [...grid.matchAll(/<img\b/g)].length, 0);
     const seriesCount = [...albumMarkup.matchAll(/class="st-gallery-series"/g)].length;
@@ -955,6 +954,19 @@ function transformGallery(html) {
     const openingTagEnd = html.indexOf(">", album.start);
     html = `${html.slice(0, openingTagEnd)} style="${albumStyle}"${html.slice(openingTagEnd, at)}${actions}${html.slice(at)}`;
   }
+  const galleryIndex = `
+<section class="st-gallery-numpad" id="gallery-chapters" aria-labelledby="st-gallery-numpad-title" tabindex="-1">
+  <div class="st-gallery-shell">
+    <header class="st-gallery-numpad__heading">
+      <h2 id="st-gallery-numpad-title">Browse the albums<span lang="vi">Khám phá các album</span></h2>
+      <p>Jump to finished garments, fabric details, fittings and photographs from the showroom.<span lang="vi">Mở nhanh các album về trang phục hoàn thiện, chi tiết chất liệu, buổi thử đồ và không gian nhà may.</span></p>
+    </header>
+    <nav class="st-gallery-numpad__grid" aria-label="Gallery chapters | Các album ảnh">
+      ${chapterCards.join("\n      ")}
+    </nav>
+  </div>
+</section>${showcaseHubLinks()}`;
+  html = html.replace(/<section\s+aria-labelledby="album-tuxedo-title"/, `${galleryIndex}\n<section aria-labelledby="album-tuxedo-title"`);
   return replaceVisibleAtelier(html);
 }
 
@@ -1282,7 +1294,7 @@ function footer(route) {
   const groups = [
     ["Showroom and Gallery", "Nhà may và thư viện ảnh", ["/", "/gioi-thieu/", "/gallery/", fittingFilmRoute, "/lien-he/", ...showroomGuides.map(({ route: href }) => href)]],
     ["Tailoring services", "Dịch vụ may đo", ["/dich-vu/", ...serviceRoutes.map((page) => page.route), "/bang-gia/"]],
-    ["Tailoring guide", "Cẩm nang may đo", ["/cam-nang-may-do/", ...guideRoutes.map(([href]) => href)]],
+    ["Tailoring guide", "Cẩm nang may đo", ["/cam-nang-may-do/"], guideDirectory],
     ["Client Care", "Chăm sóc khách hàng", [clientCareHubRoute], [
       ["Orders and appointments", "Đơn may và lịch hẹn", carePaths.filter((href) => !collectionPaths.includes(href) && !aftercarePaths.includes(href))],
       ["Collection and delivery", "Nhận đồ và giao hàng", collectionPaths],
@@ -1330,7 +1342,12 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     "/san-pham/": showcaseCardSizes,
     "/du-an/": showcaseCardSizes
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
-  const body = enrichImageAttributes(transformPage(sourceFile, readSource(sourceFile), showcasePage), {
+  const markup = transformPage(sourceFile, readSource(sourceFile), showcasePage);
+  // Text-only readers should encounter a word boundary between languages even
+  // when they ignore the CSS that places headings on separate lines.
+  const headings = markup.replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, (heading) =>
+    heading.replace(/(\S)(<span lang="vi">)/g, "$1 $2"));
+  const body = enrichImageAttributes(headings, {
     responsiveSizes,
     deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || sourceFile === "Gallery.html",
     isGallery: sourceFile === "Gallery.html"
@@ -1868,7 +1885,7 @@ ${llmsSections}
 
 ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
 `.normalize("NFC"), "utf8");
-const assetHeaders = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: ${strictTransportSecurity}\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/media/sources/*\n  X-Robots-Tag: noindex\n`;
+const assetHeaders = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: ${strictTransportSecurity}\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/fonts/${vietnameseFont}\n  Access-Control-Allow-Origin: *\n\n/media/sources/*\n  X-Robots-Tag: noindex\n`;
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");
 writeFileSync(path.join(dist, "build-manifest.json"), JSON.stringify({ source: "source/wordpress", sourceMedia: "source/media", revision: buildRevision, routes: routes.map(([route]) => route), routeStyles, indexNowPageSignatures, localUploadAssets: assets.length, imageMetadata: imageCount, galleryDuplicateCheck: "passed" }, null, 2), "utf8");
 console.log(`Built ${routes.length} routes from the versioned WordPress reference with ${assets.length} local upload assets and dimensions for ${imageCount} images.`);
