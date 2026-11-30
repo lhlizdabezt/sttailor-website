@@ -17,6 +17,12 @@ const fitGuide = "/cam-nang-may-do/kiem-tra-phom-suit/";
 const fittingProcess = "/quy-trinh-thu-do/";
 const clothGuide = "/chon-vai-may-do/";
 const suitService = "/dich-vu/suit-may-do/";
+const checkedTrimShirt = "/san-pham/so-mi-trang-vien-ca-ro/";
+const checkedShirtCollar = checkedTrimShirt + "co-ao-va-khuy/";
+const floralJacquardJacket = "/san-pham/ao-khoac-jacquard-hoa/";
+const floralJacquardDetails = floralJacquardJacket + "duong-ve-va-nap-tui/";
+const tailoringPortraits = "/du-an/trang-phuc-may-do-len-anh/";
+const taupeSuitPortraits = tailoringPortraits + "suit-nau-nhat-trong-anh-chan-dung/";
 
 export const showroomEntrance = {
   id: "loi-vao-nha-may", route: "/lien-he/", album: "showroom",
@@ -30,6 +36,44 @@ export const showroomEntrance = {
 };
 
 export const portfolioCollections = [
+  {
+    id: "co-ao-va-khuy-so-mi-trang-vien-ca-ro", route: checkedShirtCollar, album: "shirts-trousers",
+    labels: ["Collar and buttons on a checked-trim shirt", "Cổ và khuy của sơ mi trắng viền ca rô"],
+    summary: [
+      "A blue check sits inside the collar and cuffs of this white shirt. Close views show when the pattern comes into view and how the pale buttons sit against the plain front.",
+      "Ca rô xanh nằm ở mặt trong cổ và măng sét chiếc sơ mi trắng. Ảnh cận cho thấy lúc nào họa tiết lộ ra và cách các khuy sáng nằm trên thân trước trơn."
+    ],
+    photos: [
+      ["/media/2026/09/st-tailor-gallery-duk-9910.jpg", "White shirt collar open to show blue checked fabric inside the collar band.", "Cổ sơ mi trắng mở để lộ vải ca rô xanh ở mặt trong chân cổ."],
+      ["/media/2026/09/st-tailor-gallery-duk-9913.jpg", "Folded white shirt with pale front buttons and blue checked fabric visible inside the cuff.", "Sơ mi trắng gấp gọn, có khuy sáng ở thân trước và vải ca rô xanh lộ ở mặt trong măng sét."]
+    ]
+  },
+  {
+    id: "duong-ve-va-nap-tui-ao-jacquard", route: floralJacquardDetails, album: "womenswear",
+    labels: ["Lapel and pocket details on a floral jacquard jacket", "Đường ve và nắp túi áo khoác jacquard hoa"],
+    summary: [
+      "In this floral jacquard jacket, the lapel, body and flap pockets all carry the woven motif. Three views show where a fold or seam changes the way the flowers are seen.",
+      "Áo khoác jacquard hoa có cùng họa tiết dệt ở ve, thân áo và túi nắp. Ba góc ảnh cho thấy nếp gập và đường may thay đổi cách nhìn họa tiết ra sao."
+    ],
+    photos: [
+      ["/media/2026/09/st-tailor-floral-dinner-jacket-lapel.png", "Close view of magenta flowers on violet jacquard along the evening jacket’s lapel.", "Cận cảnh hoa hồng tím trên nền jacquard tím dọc ve áo khoác dự tiệc."],
+      ["/media/2026/09/st-tailor-floral-dinner-jacket-front.png", "Floral jacquard jacket on a tailoring form, with the front and a flap pocket in view.", "Áo khoác jacquard hoa trên ma-nơ-canh may, thấy thân trước và một túi nắp."],
+      ["/media/2026/09/st-tailor-floral-dinner-jacket-texture.jpg", "Close-up of a fabric-covered button and flap pocket in magenta and violet floral jacquard.", "Cận cảnh khuy bọc vải và túi nắp bằng jacquard hoa hồng tím."]
+    ]
+  },
+  {
+    id: "suit-nau-nhat-qua-anh-chan-dung", route: taupeSuitPortraits, album: "appointments",
+    labels: ["A light brown suit in showroom portraits", "Suit nâu nhạt qua ảnh chân dung tại nhà may"],
+    summary: [
+      "A full-length showroom portrait shows how the light brown suit hangs. Closer photographs bring the brown tie, small gold-toned lapel pin and shoulder seam into view.",
+      "Ảnh toàn thân tại nhà may cho thấy độ rủ của bộ suit nâu nhạt. Những ảnh chụp gần làm rõ cà vạt nâu, ghim cài ve nhỏ ánh vàng và đường ráp vai."
+    ],
+    photos: [
+      ["/media/2026/09/st-tailor-archive-founder-four.jpeg", "Full-length showroom portrait of a man in a light brown suit looking at fabric swatches.", "Ảnh toàn thân tại nhà may của một người mặc suit nâu nhạt đang xem mẫu vải."],
+      ["/media/2026/09/st-tailor-archive-founder-two.jpeg", "Close view of a white shirt collar, brown tie and small gold-toned pin on a light brown lapel.", "Cận cảnh cổ sơ mi trắng, cà vạt nâu và ghim nhỏ ánh vàng trên ve áo nâu nhạt."],
+      ["/media/2026/09/st-tailor-archive-founder-three.jpeg", "Side view of the shoulder seam, upper sleeve and notch lapel of the light brown jacket.", "Góc nghiêng cho thấy đường ráp vai, phần trên tay áo và ve chữ K của áo khoác nâu nhạt."]
+    ]
+  },
   {
     id: "ao-khoac-mau-nga", route: ivoryJacket, album: "suits",
     labels: ["Ivory tailored jacket", "Áo khoác may đo màu ngà"],
@@ -229,6 +273,41 @@ export const portfolioCollections = [
 ];
 
 export const portfolioStories = [
+  {
+    route: checkedShirtCollar, section: "shirts-and-trousers",
+    title: "White Shirt With a Checked Collar Band and Cuffs | S.T Tailor",
+    description: "See where blue checked trim appears on the collar and cuffs of a white S.T Tailor shirt. Compare the collar opening, cuff facing and plain front.",
+    photoCollectionHeading: ["Buttons and the checked cuff facing", "Khuy áo và mặt trong măng sét ca rô"],
+    details: [
+      ["Inside the collar band", "Mặt trong chân cổ", "The check follows the inside of the collar band. The open collar shows a strip of blue at the neckline. If you usually wear a tie, bring it to the fitting and check where the trim shows once the collar is buttoned and the knot is in place.", "Họa tiết ca rô chạy dọc mặt trong chân cổ. Khi mở cổ, một dải xanh hiện ra ở đường cổ áo. Nếu thường thắt cà vạt, hãy mang theo khi thử và xem họa tiết còn lộ ở đâu sau khi cài cổ và thắt nút."],
+      ["Plain buttons, patterned cuff", "Khuy trơn, măng sét họa tiết", "Pale buttons sit on the white front. The cuff shows the same blue check along its inside edge. Turn the wrist and bend the elbow in your usual jacket to see how much of the cuff shows. If you like to roll your sleeves, turn one back at the fitting to check how the pattern reads.", "Khuy sáng nằm trên thân áo trắng. Mặt trong măng sét dùng cùng mẫu ca rô xanh. Hãy xoay cổ tay và gập khuỷu tay khi mặc áo khoác thường dùng để xem măng sét lộ ra bao nhiêu. Nếu hay xắn tay áo, hãy thử xắn một bên trong buổi thử để xem họa tiết hiện ra thế nào."]
+    ],
+    related: [checkedTrimShirt, checkedTrimShirt + "nep-co-tay/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/dich-vu/so-mi-may-do/"]
+  },
+  {
+    route: floralJacquardDetails, section: "womenswear",
+    title: "Floral Jacquard Jacket Lapel and Flap Pockets | S.T Tailor",
+    description: "Look closely at the woven flowers, folded lapel, covered button and flap pockets of this magenta and violet S.T Tailor evening jacket.",
+    photoCollectionHeading: ["Jacket front and pocket close-up", "Thân trước và ảnh cận túi áo"],
+    details: [
+      ["Follow the fold of the lapel", "Quan sát nếp gập của ve áo", "The close-up shows individual flowers across the turned lapel. Look along its outer edge to see how a fold changes which parts of the motif remain visible. At a cloth appointment, hold a fold of the swatch near your face and try it beside the colour you plan to wear underneath.", "Ảnh cận cho thấy từng bông hoa trên phần ve gập. Nhìn dọc mép ve để thấy nếp gập làm thay đổi phần họa tiết còn nhìn rõ như thế nào. Khi chọn vải, hãy gập nhẹ mẫu vải, đưa lên gần gương mặt rồi đặt cạnh màu áo hoặc đầm dự định mặc bên trong."],
+      ["Find the covered button and pocket flap", "Quan sát khuy bọc và nắp túi", "The narrow edge of the pocket flap can be hard to see in a room-wide view. In the close-up, its horizontal line sits across the woven leaves. The cloth covering the button carries the same colours. When discussing a similar jacket, use the front view to choose where you want the pocket and button to sit on your figure.", "Ở góc chụp rộng, khó thấy mép hẹp của nắp túi. Trong ảnh cận, đường ngang của nắp cắt qua những chiếc lá dệt. Vải bọc khuy có cùng tông màu. Khi trao đổi về một chiếc áo tương tự, hãy nhìn thân trước để chọn vị trí túi và khuy phù hợp với dáng người."],
+      ["Review the cloth at the venue’s distance", "Xem vải từ khoảng cách phù hợp với buổi tiệc", "Start with a view of the whole jacket over your outfit. Move closer to check how the pattern meets the lapel and pockets. If the garment is for an evening event, compare it in the light you expect there. The purple and magenta can read differently as the angle of light changes.", "Trước hết, hãy nhìn toàn bộ áo khoác khi mặc cùng bộ đồ dự tiệc. Sau đó nhìn gần để xem họa tiết tiếp giáp đường ve và túi thế nào. Nếu may áo cho sự kiện buổi tối, hãy xem vải dưới ánh sáng tương tự tại nơi tổ chức. Sắc tím và hồng tím có thể chuyển khi hướng chiếu sáng thay đổi."]
+    ],
+    related: [floralJacquardJacket, "/du-an/chi-tiet-theu-va-jacquard/", "/cam-nang-may-do/chon-ve-ao-khoac/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/dich-vu/trang-phuc-nu/"]
+  },
+  {
+    route: taupeSuitPortraits, section: "client-work",
+    title: "Light Brown Suit in Full-Length and Close Portraits | S.T Tailor",
+    description: "See how a light brown tailored suit reads from head to toe, then compare the shirt collar, tie, lapel pin and shoulder seam in closer showroom photographs.",
+    photoCollectionHeading: ["The lapel, tie and shoulder in close view", "Ảnh cận ve áo, cà vạt và vai áo"],
+    details: [
+      ["Start with the full outfit", "Bắt đầu từ toàn bộ trang phục", "The long view includes the jacket hem, trousers and brown lace-ups, with the fabric swatches held at waist height. If you are preparing for a portrait, take one photograph with your hands relaxed and another in the pose you expect to use. Check how the lower jacket edge falls in both.", "Ảnh toàn thân có đủ lai áo, quần và giày da nâu buộc dây, cùng các mẫu vải được cầm ngang eo. Nếu chuẩn bị chụp chân dung, hãy chụp một ảnh khi hai tay thả lỏng và một ảnh ở tư thế dự định. Xem mép dưới áo khoác buông như thế nào ở cả hai tư thế."],
+      ["Compare the tie and pin in close view", "So cà vạt và ghim cài ve ở cự ly gần", "The white collar outlines the brown tie. The small gold-toned pin is clear at this distance, while the wider portrait gives more space to the suit’s proportions. Bring your tie and pin to the fitting so you can check their placement with the jacket on.", "Cổ sơ mi trắng tạo đường viền quanh cà vạt nâu. Ghim nhỏ ánh vàng hiện rõ ở cự ly này, còn ảnh toàn thân cho thấy rõ hơn tỷ lệ của bộ suit. Hãy mang cà vạt và ghim đến buổi thử để xem vị trí của chúng khi mặc áo khoác."],
+      ["Check the shoulder from the side", "Kiểm tra vai áo từ góc nghiêng", "The side portrait brings the seam between shoulder and sleeve into view. Take a photograph with your arm at rest, then repeat after bringing it forward. Show your tailor both views if the sleeve shifts or the cloth pulls as you return to a natural stance.", "Góc nghiêng làm rõ đường ráp giữa vai và tay áo. Hãy chụp một ảnh khi tay thả lỏng, rồi chụp lại sau khi đưa tay ra trước. Nếu ống tay xô lệch hoặc vải bị kéo khi trở về dáng đứng tự nhiên, hãy cho thợ may xem cả hai ảnh."]
+    ],
+    related: [tailoringPortraits, "/san-pham/suit-nau-nhat-lai-lat/", "/du-an/nina-campos/hai-goc-chan-dung/", fitGuide, suitService]
+  },
   {
     route: ivoryJacket, section: "suits-and-jackets",
     description: "Explore an ivory tailored jacket by S.T Tailor in Ho Chi Minh City. Examine its notch lapel, flap pocket, tonal button and fine weave.",

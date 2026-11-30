@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/doi-dia-chi-nhan/",
+    source: "GuideChangeDeliveryAddress.html",
+    labels: ["Changing your delivery address", "Đổi địa chỉ nhận trang phục"],
+    title: "Change the Delivery Address for a Tailoring Order | S.T Tailor",
+    description: "Changed hotels or need to redirect an S.T Tailor order? See what address and tracking details to send before or after dispatch.",
+    descriptionVi: "Nếu đổi khách sạn hoặc cần chuyển kiện đồ S.T Tailor đến nơi khác, hãy xem cần gửi địa chỉ và thông tin vận đơn gì trước hoặc sau khi gửi.",
+    image: "/media/2026/09/st-tailor-gallery-international-client-two.jpg",
+    imageAlt: "An S.T Tailor team member and a client hold a brown garment bag at the showroom | Đại diện S.T Tailor và khách cầm túi trang phục màu nâu tại nhà may"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-sau-khi-sua/",
+    source: "GuideCheckGarmentAfterRepair.html",
+    labels: ["Checking a garment after repair", "Kiểm tra trang phục sau khi sửa"],
+    title: "How to Check a Tailored Garment After Repair | S.T Tailor",
+    description: "Check a repaired seam, lining, fastening or hem when you collect a tailored garment. Know what to tell S.T Tailor if a concern returns.",
+    descriptionVi: "Kiểm tra đường may, lớp lót, chỗ cài hoặc lai khi nhận trang phục vừa sửa. Xem nên báo nhà may thế nào nếu vấn đề xuất hiện lại.",
+    image: "/media/2026/09/st-tailor-archive-jacket-lining-one.jpg",
+    imageAlt: "Grey jacket lining with yellow seam tape at the inside edge | Lớp lót áo khoác xám với viền chỉ vàng ở mép trong"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/",
     source: "GuideGroupOrder.html",
     labels: ["Placing a group tailoring order", "Đặt may theo nhóm"],

@@ -137,5 +137,6 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
 });
 // New review excerpts or reflow at a narrower width can change the preview size.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(reviewSnippets);
+document.fonts?.addEventListener("loadingdone", () => shareReviewStatus());
 window.addEventListener("resize", () => shareReviewStatus());
 updateWidget();

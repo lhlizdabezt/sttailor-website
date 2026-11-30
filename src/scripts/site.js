@@ -6,8 +6,30 @@ const reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
   const unavailableNote = tripadvisorEmbed.querySelector("[data-review-unavailable]");
+  const reviewStatus = tripadvisorEmbed.querySelector("[role='status']");
   let reviewsReady = false;
   let reviewHeight = 0;
+  let reviewDeadline;
+  let reachedReviewPreview = false;
+  const announceReviewUnavailable = () => reviewStatus.replaceChildren(...unavailableNote.cloneNode(true).childNodes);
+  const setReviewUnavailable = (unavailable) => {
+    const hidden = !unavailable;
+    if (unavailableNote.hidden === hidden) return;
+    unavailableNote.hidden = hidden;
+    if (hidden) reviewStatus.replaceChildren();
+    else if (reachedReviewPreview) announceReviewUnavailable();
+  };
+  // A blocked frame cannot send status, and some browsers never report its error.
+  if (typeof IntersectionObserver === "function") {
+    const reviewVisibility = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      reachedReviewPreview = true;
+      if (!unavailableNote.hidden) announceReviewUnavailable();
+      else if (!reviewsReady) reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
+    });
+    reviewVisibility.observe(tripadvisorEmbed);
+  }
   const updateReviewVisibility = () => {
     // Let keyboard users finish with the active control before switching views.
     const outgoing = reviewsReady ? fallback : reviewFrame;
@@ -25,7 +47,10 @@ if (reviewFrame) {
     if (status.ready && (!Number.isSafeInteger(status.height) || status.height < 1)) return;
     reviewsReady = status.ready;
     reviewHeight = reviewsReady ? Math.min(status.height, 680) : 0;
-    if (unavailableNote) unavailableNote.hidden = reviewsReady || status.unavailable !== true;
+    if (reviewsReady || status.unavailable === true) {
+      window.clearTimeout(reviewDeadline);
+      setReviewUnavailable(!reviewsReady);
+    }
     updateReviewVisibility();
   });
   // The vendor can render before this module or before the frame's load event.

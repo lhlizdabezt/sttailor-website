@@ -19,6 +19,7 @@ import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
+import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // The approved WordPress layout remains the baseline; current page refinements
@@ -348,11 +349,12 @@ function transformShowcase(page, html) {
     const grid = (items) => `<div class="st-showcase__index">${items.map(({ markup }) => markup).join("\n")}</div>`;
     const index = !sections ? grid(cards) : `
       <nav class="st-showcase__sections" aria-label="Explore collections | Xem các bộ sưu tập">
-        ${sections.map(({ id, labels: [en, vi] }) => `<a class="st-showcase__action" href="#${id}">${en}<span lang="vi">${vi}</span></a>`).join("\n")}
+        ${sections.map(({ id, labels: [en, vi] }, index) => `<a class="st-showcase__action"${index === 0 ? ' id="st-showcase-browse"' : ""} href="#${id}">${en}<span lang="vi">${vi}</span></a>`).join("\n")}
       </nav>
       ${sections.map(({ id, labels: [en, vi] }) => `<section class="st-showcase__group" aria-labelledby="${id}">
         <h2 id="${id}" tabindex="-1">${en}<span lang="vi">${vi}</span></h2>
         ${grid(cards.filter(({ section }) => section === id))}
+        <a class="st-showcase__action st-showcase__index-return" href="#st-showcase-browse">Back to the collection index<span lang="vi">Về mục lục bộ sưu tập</span></a>
       </section>`).join("\n")}`;
     return html.replace("<!-- SHOWCASE_INDEX -->", `<div class="st-showcase__shell">${index}</div>`);
   }
@@ -721,7 +723,7 @@ const galleryAltText = {
   "st-tailor-gallery-duk-9907.jpg": "White tailored shirt with checked inner collar detail | Sơ mi trắng may đo với chi tiết cổ trong caro",
   "st-tailor-gallery-duk-9908.jpg": "White tailored shirt cuff with checked trim | Cổ tay sơ mi trắng may đo với viền caro",
   "st-tailor-gallery-duk-9910.jpg": "White tailored shirt collar with checked trim | Cổ sơ mi trắng may đo với viền caro",
-  "st-tailor-gallery-duk-9913.jpg": "White tailored shirt front with checked placket detail | Thân trước sơ mi trắng may đo với nẹp caro",
+  "st-tailor-gallery-duk-9913.jpg": "Folded white shirt with pale front buttons and blue checked fabric inside the cuff | Sơ mi trắng gấp gọn, có khuy sáng và vải ca rô xanh bên trong măng sét",
   "st-tailor-gallery-duk-9920.jpg": "Light blue tailored trousers folded on white cloth | Quần xanh nhạt may đo gấp trên nền trắng",
   "st-tailor-gallery-duk-9926.jpg": "Black tailored trouser interior and waistband detail | Chi tiết cạp và mặt trong quần đen may đo",
   "st-tailor-gallery-shoulder-lapel-detail.jpg": "Grey suit shoulder and notch lapel detail | Chi tiết vai và ve chữ K của suit xám",
@@ -1077,9 +1079,10 @@ function transformAbout(html) {
         <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
           <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
           <span class="st-tripadvisor__embed-caption">Open S.T Tailor’s Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
-          <span data-review-unavailable hidden>The review preview couldn’t load.<span lang="vi">Chưa tải được phần xem trước.</span></span>
+          <span data-review-unavailable aria-hidden="true" hidden>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></span>
         </a>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <p class="st-tripadvisor__status" role="status"></p>
       </div>
       <div class="st-tripadvisor__actions">
         <a class="st-tripadvisor__link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read full reviews</span><span lang="vi">Đọc toàn bộ đánh giá</span></a>
@@ -1244,6 +1247,12 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
 }
 
 const buildTimestamp = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+const previousPages = loadPublishedPages(process.env.INDEXNOW_PREVIOUS_MANIFEST, process.env.STTAILOR_PREVIOUS_SITEMAP);
+const releaseCommit = buildRevision === "local" || !previousPages ? null
+  : spawnSync("git", ["show", "-s", "--format=%cI", buildRevision], { cwd: root, encoding: "utf8" });
+const releaseTime = releaseCommit?.status === 0 ? Date.parse(releaseCommit.stdout.trim()) : NaN;
+const releaseDate = Number.isFinite(releaseTime) ? new Date(releaseTime).toISOString().replace(".000Z", "Z") : buildTimestamp;
+if (buildRevision !== "local" && !previousPages) console.warn("Previous sitemap dates are unavailable. Using source history.");
 // Shared navigation gained substantial page links on this date. Advance this
 // only for a meaningful shared-content change, never for CSS, JS or copyright.
 const sharedContentModified = "2026-11-27";
@@ -1844,17 +1853,27 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   writeFileSync(canonicalMarkdownPath, markdown.replace("\n---\n\n", `\n${agentSearchFrontMatter}\n---\n\n`), "utf8");
   const indexedAssets = [...imageLocations];
   if (route === fittingFilmRoute) indexedAssets.push(galleryFilm.src, galleryFilm.poster);
-  const schema = JSON.parse(pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  const schemaTag = pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+  const schema = JSON.parse(schemaTag[1]);
   // Publication dates and the shared shell can change without a change to this page's content.
   const pageContent = JSON.stringify({ markdown, shareImageAlt, schema, media: indexedAssets.map(indexedAssetSignature) },
     (key, value) => key === "dateModified" ? undefined : value);
-  indexNowPageSignatures[route] = createHash("sha256").update(pageContent).digest("hex");
+  const signature = createHash("sha256").update(pageContent).digest("hex");
+  indexNowPageSignatures[route] = signature;
+  const sourceDate = routeLastModified.get(route) ?? buildTimestamp;
+  const lastModified = pageModificationDate(previousPages, route, signature, sourceDate, releaseDate, buildTimestamp);
+  if (lastModified !== sourceDate) {
+    const updatedSchema = schemaTag[0].replaceAll(`"dateModified":"${sourceDate}"`, `"dateModified":"${lastModified}"`);
+    const updatedPage = pageHtml.replace(schemaTag[0], () => updatedSchema)
+      .replace(`property="article:modified_time" content="${sourceDate}"`, `property="article:modified_time" content="${lastModified}"`);
+    writeFileSync(pagePath, updatedPage, "utf8");
+  }
   if (imageLocations.size > 1000) throw new Error(`${route} exceeds the sitemap limit of 1,000 images per page.`);
   const imageEntries = [...imageLocations].map((src) => `<image:image><image:loc>https://sttailor.com${xmlEscape(src)}</image:loc></image:image>`).join("");
   const videoEntry = route === fittingFilmRoute
     ? `<video:video><video:thumbnail_loc>https://sttailor.com${galleryFilm.poster}</video:thumbnail_loc><video:title>${xmlEscape(galleryFilm.name)}</video:title><video:description>${xmlEscape(galleryFilm.description)}</video:description><video:content_loc>https://sttailor.com${galleryFilm.src}</video:content_loc><video:duration>${galleryFilm.duration}</video:duration><video:publication_date>${galleryFilm.publishedAt}</video:publication_date></video:video>`
     : "";
-  return `\n  <url><loc>https://sttailor.com${route}</loc><lastmod>${routeLastModified.get(route) ?? buildTimestamp}</lastmod>${imageEntries}${videoEntry}</url>`;
+  return `\n  <url><loc>https://sttailor.com${route}</loc><lastmod>${lastModified}</lastmod>${imageEntries}${videoEntry}</url>`;
 }).join("");
 writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">${sitemapEntries}\n</urlset>\n`, "utf8");
 writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T Tailor", short_name: "S.T Tailor", description: "Bespoke tailoring and clothing alterations in Ho Chi Minh City.", start_url: "/", scope: "/", display: "standalone", background_color: "#f3e1c5", theme_color: "#ead1ad", icons: [{ src: "/icons/sttailor-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/icons/sttailor-app-large-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] }, null, 2), "utf8");

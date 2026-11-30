@@ -4,8 +4,8 @@
 
 Every successful push to `main` follows this order:
 
-1. Build the public static assets and validate technical SEO.
-2. Save the current production build manifest, then deploy the apex Worker and the `www` redirect Worker from GitHub Actions.
+1. Save the current production build manifest and sitemap, then build the public static assets and validate technical SEO.
+2. Deploy the apex Worker and the `www` redirect Worker from GitHub Actions.
 3. Verify that production serves the exact Git revision, HTTPS canonical URLs, `robots.txt`, `sitemap.xml`, and the IndexNow ownership key.
 4. Compare the prior and current release manifests. Send new, meaningfully updated and retired canonical URLs to Bing IndexNow in one batch. The script verifies that the current release still matches `dist/sitemap.xml`. The first release after introducing these signatures seeds the baseline. Later releases skip the submission when no URLs change.
 
@@ -13,7 +13,7 @@ The protocol key is published at `https://sttailor.com/7fef6e584133598b3cb206cc3
 
 Submitted URLs are canonical `https://sttailor.com` page addresses from either the current or prior production release. GitHub Actions caches the pre-deployment manifest for reruns of the same workflow. IndexNow acceptance gives Bing a crawl hint.
 
-Sitemap `lastmod` and page `dateModified` use the UTC commit timestamp of the relevant content when available. Historical records with a known day use a calendar date. These timestamps let sitemap-based crawlers distinguish material updates published on the same day.
+The build compares each page's content signature with the previous production release. An unchanged page keeps its published `lastmod`, even when it shares source files with new stories. New or changed pages receive a current content or release date, which is also used in structured data. Local builds fall back to source history. Historical records with a known day use a calendar date.
 
 `https://sttailor.com/llms.txt` summarizes every canonical page in both languages and links to the direct Markdown version of each page. It includes direct contact, directions, reviews and the ten official profiles listed in the site's `LocalBusiness` data. The Worker serves `robots.txt`, `sitemap.xml` and `llms.txt` with explicitly declared UTF-8. Read the same Markdown at `/index.md` under the page path or send `Accept: text/markdown` to the canonical URL. The direct Markdown response identifies the canonical page in its HTTP `Link` header. Sitemaps and IndexNow continue to use canonical URLs.
 

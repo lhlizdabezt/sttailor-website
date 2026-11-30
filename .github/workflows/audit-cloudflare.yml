@@ -31,14 +31,16 @@ jobs:
       - name: Report endpoint coverage
         run: |
           node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
           import { readFileSync, appendFileSync } from 'node:fs';
           const report = JSON.parse(readFileSync('cloudflare-audit.json', 'utf8'));
           const entries = Object.entries(report.coverage);
           const lines = entries.map(([name, result]) => `| ${name} | ${result.ok ? 'PASS' : 'UNVERIFIED'} | ${result.status} |`);
           appendFileSync(process.env.GITHUB_STEP_SUMMARY, ['## Cloudflare read-only audit', '', '| Endpoint | Coverage | HTTP status |', '| --- | --- | --- |', ...lines, '', 'No infrastructure settings or token permissions were changed.', ''].join('\n'));
           console.log(JSON.stringify(report, null, 2));
-          assert.ok(entries.length, 'Missing Cloudflare endpoint coverage');
           const unverified = entries.filter(([, result]) => !result.ok).map(([name, result]) => `${name} (HTTP ${result.status})`);
-          assert.equal(unverified.length, 0, `Unverified Cloudflare endpoints: ${unverified.join(', ')}`);
+          if (!entries.length || unverified.length) {
+            const reason = entries.length ? unverified.join(', ') : 'No endpoint results';
+            console.log(`::error title=Incomplete Cloudflare audit::${reason}`);
+            process.exitCode = 1;
+          }
           NODE
