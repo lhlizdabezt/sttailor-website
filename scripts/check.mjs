@@ -476,6 +476,30 @@ else for (const useIdle of [true, false]) {
   scheduled.forEach((callback) => { callback(); callback(); });
   if (inserted.length !== 1 || !inserted[0].src.endsWith("id=GTM-TQSDB6XT") || !browserWindow.dataLayer.includes(earlyEvent)) failures.push(`GTM loses an early event or duplicates its container with idle support ${useIdle}.`);
 }
+// The catalogue paint window must still let an early interaction load GTM once.
+const galleryGtm = [...readFileSync(path.join(dist, "gallery", "index.html"), "utf8").matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .find((match) => match[1].includes("'gtm.start'"))?.[1];
+if (galleryGtm) {
+  const handlers = {}, timers = new Map(), inserted = [];
+  const addEventListener = (event, callback) => { handlers[event] = callback; };
+  const browserWindow = {
+    addEventListener,
+    setTimeout: (callback, delay) => timers.set(delay, callback),
+    requestAnimationFrame: (callback) => callback(),
+    requestIdleCallback: (callback) => timers.set("idle", callback)
+  };
+  const browserDocument = {
+    readyState: "loading", visibilityState: "visible", addEventListener, createElement: () => ({}),
+    getElementsByTagName: () => [{ parentNode: { insertBefore: (script) => inserted.push(script) } }]
+  };
+  runInNewContext(galleryGtm, { window: browserWindow, document: browserDocument });
+  handlers.DOMContentLoaded();
+  handlers.load();
+  if (inserted.length || timers.has("idle") || !timers.has(1000) || !timers.has(3500)) failures.push("Gallery GTM starts before the paint window.");
+  handlers.keydown();
+  for (const callback of timers.values()) callback();
+  if (inserted.length !== 1) failures.push("An early gallery interaction must load exactly one GTM container.");
+} else failures.push("Gallery GTM loader is missing.");
 // Exercise the built loader with the edge-injected script present before load
 // or arriving before idle. Reuse the gateway's timestamp command when present.
 const analyticsInline = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]

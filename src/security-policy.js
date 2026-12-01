@@ -1,8 +1,9 @@
-// Hashes cover the two build-time measurement bootstraps and the two inline
+// Hashes cover both GTM schedules, the GA4 bootstrap and the two inline
 // snippets inserted by Cloudflare's first-party Google tag gateway.
 // The build and live checks reject executable inline scripts outside this list.
 export const inlineScriptHashes = [
-  "mgPKwWVM1WsEOcRl2wKIapn2M0cS3jEVYwJIMEQwRWQ=",
+  "6/WvFkca1WTgjk9S3ZEeO7vUZpGJ7Ne8sgyUzUY5jkg=",
+  "hZdH2j/X1hcImk7veFLzk+RFUpLl1yWkIdyQ89HIIVk=",
   "mdvH1vor6Dla4d2yspQQvxWVGgLgzBKHYWz4CgxP3BU=",
   "yU1/2lX6VdSM1Kp45Hd8q1UXs7KJGTfkHlbmkbpHiS8=",
   "n8EGvd+f0qUCWGy8Y7UVeKDrBiP6td4UjWKroJeastE="

@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/van-don-chua-cap-nhat/",
+    source: "GuideDeliveryTrackingDelay.html",
+    labels: ["When garment tracking stops updating", "Khi vận đơn trang phục chưa cập nhật"],
+    title: "Check a Delayed Garment Delivery | S.T Tailor Client Care",
+    description: "Check the last carrier update, confirm the delivery address privately and contact S.T Tailor if your garment parcel is late or appears to have been misdelivered.",
+    descriptionVi: "Xem cập nhật gần nhất của đơn vị vận chuyển, đối chiếu địa chỉ qua kênh riêng và liên hệ S.T Tailor nếu kiện trang phục đến trễ hoặc có dấu hiệu giao nhầm.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "S.T Tailor showroom staff and a client holding a garment bag during handover | Đại diện S.T Tailor và khách cầm túi trang phục trong buổi bàn giao"
+  },
+  {
+    route: "/cham-soc-khach-hang/bao-gia-va-dat-may/so-sanh-hai-phuong-an/",
+    source: "GuideCompareTailoringOptions.html",
+    labels: ["Comparing two tailoring options", "So sánh hai phương án đặt may"],
+    title: "Compare Two Bespoke Tailoring Options | S.T Tailor Client Care",
+    description: "Compare garment pieces, cloth, fitting stages and the total price when you are choosing between two S.T Tailor quotations for the same occasion.",
+    descriptionVi: "Đối chiếu từng món, chất liệu, các lần thử và tổng giá khi chọn giữa hai phương án báo giá của S.T Tailor cho cùng một dịp.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "Hand comparing dark suiting swatches with a lighter sample in an open cloth book | Tay đối chiếu mẫu vải suit tối màu với mẫu sáng hơn trong sổ vải mở"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-tiep/khi-khong-con-vai-cu/",
     source: "GuideUnavailableCloth.html",
     labels: ["When your original cloth is unavailable", "Khi không còn vải của lần may trước"],

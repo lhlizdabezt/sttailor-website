@@ -14684,7 +14684,10 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 38px);
 }
-.st-showcase:is(.st-showcase--garments, .st-showcase--projects, .st-showcase--client-care) .st-showcase__index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 24px); }
+.st-showcase:is(.st-showcase--garments, .st-showcase--projects, .st-showcase--client-care) {
+  --st-catalogue-gap: clamp(14px, 1.7vw, 24px);
+}
+.st-showcase:is(.st-showcase--garments, .st-showcase--projects, .st-showcase--client-care) .st-showcase__index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--st-catalogue-gap); }
 .st-showcase-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--showcase-rule); }
 .st-showcase-card__copy { display: flex; flex: 1; flex-direction: column; padding: clamp(15px, 2vw, 26px); }
 .st-showcase :is(h2, h3) { color: var(--showcase-ink); margin: 0; font: 500 clamp(26px, 3.1vw, 42px)/1.12 var(--st-wordmark); }
@@ -14699,23 +14702,37 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase--garments .st-showcase__sections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .st-showcase--projects .st-showcase__sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .st-showcase__group { margin-top: clamp(20px, 3vw, 38px); }
-/* Reserve space for later collections and lay them out before a fragment jump. */
+.st-showcase__group > .st-showcase__index + .st-showcase__index { margin-block-start: var(--st-catalogue-gap); }
+/* Reserve space for later rows. Let a fragment jump use measured positions. */
 @media screen {
-  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
-    contain-intrinsic-block-size: auto calc(145px + var(--st-catalogue-rows-3) * (min(485px, 41vw) + 215px));
+  .st-showcase__group,
+  .st-showcase__group > .st-showcase__index {
+    --st-catalogue-row-count: var(--st-catalogue-rows-3);
+    --st-catalogue-row-height: calc(min(485px, 41vw) + 215px);
   }
-  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group:not(:has(:target, ~ .st-showcase__group :target)) {
+  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
+    contain-intrinsic-block-size: auto calc(145px + var(--st-catalogue-row-count) * var(--st-catalogue-row-height));
+  }
+  .st-showcase__group > .st-showcase__index + .st-showcase__index {
+    contain-intrinsic-block-size: auto calc(var(--st-catalogue-row-count) * var(--st-catalogue-row-height) - var(--st-catalogue-gap));
+  }
+  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group:not(:has(:target, ~ .st-showcase__group :target)),
+  .st-showcase:not(:has(.st-showcase__group :target)) .st-showcase__group > .st-showcase__index + .st-showcase__index {
     content-visibility: auto;
   }
 }
 @media screen and (max-width: 1080px) {
-  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
-    contain-intrinsic-block-size: auto calc(145px + var(--st-catalogue-rows-2) * (min(645px, 61vw) + 215px));
+  .st-showcase__group,
+  .st-showcase__group > .st-showcase__index {
+    --st-catalogue-row-count: var(--st-catalogue-rows-2);
+    --st-catalogue-row-height: calc(min(645px, 61vw) + 215px);
   }
 }
 @media screen and (max-width: 600px) {
-  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
-    contain-intrinsic-block-size: auto calc(130px + var(--st-catalogue-rows-1) * (125vw + 165px));
+  .st-showcase__group,
+  .st-showcase__group > .st-showcase__index {
+    --st-catalogue-row-count: var(--st-catalogue-rows-1);
+    --st-catalogue-row-height: calc(125vw + 165px);
   }
 }
 .st-showcase__group > h2 { margin-bottom: clamp(14px, 2vw, 24px); padding-top: 16px; border-top: 1px solid var(--showcase-rule); scroll-margin-block-start: 128px; }

@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/quan-tay-ca-ro-xam/mieng-tui-ben/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseGreyCheckedTrouserPocket.html",
+    labels: ["Side pocket on grey checked trousers", "Miệng túi bên trên quần tây ca rô xám"],
+    title: "Side Pocket on Grey Checked Tailored Trousers | S.T Tailor",
+    description: "See the side pocket and fine check on grey trousers by S.T Tailor. Check how the pocket opens, lies against the hip or carries a small item at a fitting.",
+    summary: ["A close view of the folded trousers shows where the pocket opening meets the grey check. Try the pocket with the waistband in place to see how it sits when you stand, sit and reach.", "Ảnh cận quần gấp cho thấy vị trí miệng túi trên nền ca rô xám. Khi thử, hãy để cạp ở đúng vị trí mặc rồi quan sát túi lúc đứng, ngồi và đưa tay vào."],
+    image: "/media/2026/09/tailored-trouser-check.jpg",
+    imageAlt: "Side pocket and waistband of grey checked trousers folded on a wooden surface | Túi bên và cạp của quần tây ca rô xám gấp trên mặt gỗ"
+  },
+  {
+    route: "/san-pham/ao-co-cao-trang-hoa-thuc-vat/vi-tri-hoa-tiet/",
+    section: "womenswear",
+    source: "ShowcaseBotanicalTunicPrintPlacement.html",
+    labels: ["Placement of the print on a white tunic", "Bố trí họa tiết trên áo dáng dài trắng"],
+    title: "Botanical Print Placement on a Tailored Tunic | S.T Tailor",
+    description: "See where red and blue botanical motifs fall on a white S.T Tailor tunic. Plan the placement of a large print around the neckline and hem.",
+    summary: ["Red and blue motifs stand out against the white cloth near the upper body and hem. A full-length view shows how much pale space between the two areas is part of the design.", "Họa tiết đỏ và xanh nổi trên nền vải trắng ở thân trên và gần lai. Góc nhìn toàn thân cho thấy khoảng nền sáng giữa hai cụm hoa cũng góp phần định hình chiếc áo."],
+    image: "/media/2026/09/st-tailor-gallery-womenswear-window-frame.jpg",
+    imageAlt: "White high-collared tunic with red and blue motifs at the upper body and near the hem | Áo trắng cổ cao có họa tiết đỏ xanh ở thân trên và gần lai"
+  },
+  {
+    route: "/du-an/chon-vai-cung-khach/xem-mau-vai-tren-mang-lon/",
+    section: "craft-and-style",
+    source: "ShowcaseClothBeyondSwatch.html",
+    labels: ["Looking beyond the cloth swatch", "Xem màu và họa tiết trên mảng vải lớn"],
+    title: "See the Cloth Beyond a Swatch | S.T Tailor Consultation",
+    description: "See how S.T Tailor compares suiting samples at the showroom. Learn what a small swatch reveals and what to check on a larger length of cloth.",
+    summary: ["A photograph from the showroom shows dark suiting samples beside a lighter one in an open book. A larger swatch or fabric length makes it easier to assess the scale of a stripe, the balance of a check and how they may read on a finished garment.", "Ảnh tại nhà may ghi lại các mẫu vải suit tối màu đặt cạnh một mẫu sáng hơn trong sổ mở. Mảng vải lớn hơn giúp quan sát độ rộng của sọc, nhịp ca rô và hiệu ứng của chúng trên trang phục hoàn thiện."],
+    image: photoSource("showroom-comparing-dark-fabric-swatches"),
+    imageAlt: "Hand comparing dark suiting swatches and a lighter cloth in an open book at S.T Tailor | Tay so sánh các mẫu vải suit sẫm màu với mẫu sáng hơn trong sổ vải mở tại S.T Tailor"
+  },
+  {
     route: "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/",
     section: "suits-and-jackets",
     source: "ShowcaseGreyJacketLapelButtonhole.html",

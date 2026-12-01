@@ -86,22 +86,26 @@ function fingerprintedAsset(href, contents) {
   return `${href.slice(0, -extension.length)}-${version}${extension}`;
 }
 
-const googleTagManagerHead = `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+const googleTagManagerHead = (paintWindow) => `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i,p){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var started=false;function load(){if(started)return;started=true;var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;j.fetchPriority='low';f.parentNode.insertBefore(j,f);
 }function schedule(){
-  if(d.visibilityState==='visible'&&w.requestIdleCallback)
-    w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>w.requestIdleCallback(load,{timeout:1200})));
-  else w.setTimeout(load,1200);
+  const idle=()=>{
+    if(started)return;
+    if(d.visibilityState==='visible'&&w.requestIdleCallback)
+      w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>w.requestIdleCallback(load,{timeout:1200})));
+    else w.setTimeout(load,1200);
+  };
+  if(p)w.setTimeout(idle,p);else idle();
 }
 // A stalled image or embed must not postpone the container indefinitely.
 function deadline(){w.setTimeout(load,3500);}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',deadline,{once:true});else deadline();
 if(d.readyState==='complete')schedule();else w.addEventListener('load',schedule,{once:true});
 w.addEventListener('pointerdown',load,{once:true,passive:true});w.addEventListener('keydown',load,{once:true});
-})(window,document,'script','dataLayer','GTM-TQSDB6XT');</script>
+})(window,document,'script','dataLayer','GTM-TQSDB6XT',${paintWindow});</script>
 <!-- End Google Tag Manager -->`;
 const googleTagManagerNoScript = `<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQSDB6XT"
@@ -347,17 +351,20 @@ function transformShowcase(page, html) {
       </div>
     </article>`
     }));
-    const grid = (items) => `<div class="st-showcase__index">${items.map(({ markup }) => markup).join("\n")}</div>`;
+    const rowCounts = (count) => [1, 2, 3].map((columns) => `--st-catalogue-rows-${columns}:${Math.ceil(count / columns)}`).join(";");
+    const grid = (items) => `<div class="st-showcase__index" style="${rowCounts(items.length)}">${items.map(({ markup }) => markup).join("\n")}</div>`;
+    // Six cards fill whole rows at each of the catalogue's three breakpoints.
+    const batchSize = 6;
     const index = !sections ? grid(cards) : `
       <nav class="st-showcase__sections" aria-label="Explore collections | Xem các bộ sưu tập">
         ${sections.map(({ id, labels: [en, vi] }, index) => `<a class="st-showcase__action"${index === 0 ? ' id="st-showcase-browse"' : ""} href="#${id}">${en}<span lang="vi">${vi}</span></a>`).join("\n")}
       </nav>
       ${sections.map(({ id, labels: [en, vi] }) => {
         const items = cards.filter(({ section }) => section === id);
-        const rowCounts = [1, 2, 3].map((columns) => `--st-catalogue-rows-${columns}:${Math.ceil(items.length / columns)}`).join(";");
-        return `<section class="st-showcase__group" aria-labelledby="${id}" style="${rowCounts}">
+        const batches = Array.from({ length: Math.ceil(items.length / batchSize) }, (_, index) => grid(items.slice(index * batchSize, (index + 1) * batchSize)));
+        return `<section class="st-showcase__group" aria-labelledby="${id}" style="${rowCounts(items.length)}">
         <h2 id="${id}" tabindex="-1">${en}<span lang="vi">${vi}</span></h2>
-        ${grid(items)}
+        ${batches.join("\n")}
         <a class="st-showcase__action st-showcase__index-return" href="#st-showcase-browse">Back to the collection index<span lang="vi">Về mục lục bộ sưu tập</span></a>
       </section>`;
       }).join("\n")}`;
@@ -1579,6 +1586,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
   const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
+  // The longer photograph listings get a short paint window before vendor scripts.
+  // An early interaction still starts GTM immediately, and the deadline still applies.
+  const tagManager = googleTagManagerHead(showcaseHub || route === "/gallery/" ? 1000 : 0);
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";
@@ -1592,7 +1602,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 88px" });
   const siteFooter = enrichImageAttributes(footer(sourceFile === "Error.html" ? null : route), { responsiveSizes: "160px" });
   const pageContent = separateVietnameseText(`${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}`);
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${tagManager}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
   return { html, lastModified };
 }
 
