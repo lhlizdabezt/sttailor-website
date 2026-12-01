@@ -6,8 +6,10 @@ const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 const followHosts = ["www.facebook.com", "www.instagram.com", "wa.me", "zalo.me", "www.linkedin.com", "www.youtube.com", "www.tiktok.com", "www.pinterest.com", "www.threads.com", "www.tripadvisor.com"];
 
 export function hasContactIntroduction(html) {
-  const summary = /<header class="st-contact-details-heading">\s*<h1\b[^>]*>.*?<p class="st-contact-summary st-prose-pair">(.*?)<\/p>\s*<\/header>\s*<div class="st-contact-info">/s.exec(html)?.[1];
-  return /^<span lang="en">.+?<\/span>\s+<span lang="vi">.+?<\/span>$/s.test(summary ?? "");
+  const introduction = /<header class="st-contact-details-heading">(.*?)<\/header>\s*<div class="st-contact-info">/s.exec(html)?.[1] ?? "";
+  const hasBilingualSubtitle = /<span class="st-contact-details-kicker">[^<]+\s+<span lang="vi">[^<]+<\/span><\/span>\s*<h1\b/.test(introduction);
+  const summary = /<\/h1>\s*<p class="st-contact-summary st-prose-pair">(.*?)<\/p>/s.exec(introduction)?.[1];
+  return hasBilingualSubtitle && /^<span lang="en">.+?<\/span>\s+<span lang="vi">.+?<\/span>$/s.test(summary ?? "");
 }
 
 export function hasOfficialDiscoveryProfiles(llmsText, homeHtml) {

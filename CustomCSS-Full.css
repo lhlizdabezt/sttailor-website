@@ -12261,7 +12261,7 @@ html body .st-lux-text-link:focus-visible {
     .st-home-v6__kicker, .st-lux-eyebrow, .st-about-atelier-panel__eyebrow,
     .st-page-kicker, .st-service-folio__eyebrow, .st-gallery-kicker, .st-gallery-film__kicker,
     .st-guide-kicker, .st-info-kicker, .stpr-eyebrow, .st-contact-cta .st-contact-heading > span,
-    .st-contact-gallery-redirect__eyebrow, .st-policy-refund-link__eyebrow,
+    .st-contact-details-kicker, .st-contact-gallery-redirect__eyebrow, .st-policy-refund-link__eyebrow,
     .st-error-404__eyebrow, .st-pricing-gallery-suite__copy > small
   ) > [lang="vi"] {
     font-size: .9em !important;
@@ -12329,13 +12329,13 @@ main { display: block; width: 100%; overflow: hidden; }
   font: 600 var(--st-control-label-size)/1.35 var(--st-vietnamese);
 }
 .st-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
-.st-breadcrumb li { position: relative; min-width: 0; }
+.st-breadcrumb li { position: relative; display: grid; min-width: 0; }
 .st-breadcrumb li + li::before {
   position: absolute; top: 16px; left: -12px; width: 5px; height: 5px;
   border-top: 1px solid #825536; border-right: 1px solid #825536;
   content: ""; transform: rotate(45deg);
 }
-.st-breadcrumb :is(a, .st-breadcrumb__current) { display: grid; gap: 2px; padding: 4px 0; }
+.st-breadcrumb :is(a, .st-breadcrumb__current) { display: grid; align-content: center; gap: 2px; padding: 4px 0; }
 .st-breadcrumb a[href] {
   min-height: 44px;
   padding-inline: 9px;
@@ -14384,7 +14384,7 @@ html body .st-client-care .st-info-section__copy > p:not([lang="vi"]) + p[lang="
   border-block-start: 1px solid #ddc4a9;
   font-size: calc(var(--st-reading-size) * .94) !important;
 }
-html body .st-client-care .st-info-section__copy a {
+html body .st-client-care :is(.st-client-care__header, .st-info-section__copy) a {
   display: inline-block !important;
   max-inline-size: 100%;
   padding: 0 4px !important;
@@ -14410,16 +14410,22 @@ html body #st-pricing-v5.stpr-ledger .stpr-eyebrow,
 html body .st-payment-page--focused .st-page-kicker,
 html body .st-info-page .st-info-kicker,
 html body .st-info-section .st-info-kicker,
+html body .st-contact-page--v2 .st-contact-details-kicker,
+html body .st-contact-page--v2 .st-contact-cta .st-contact-heading > span,
 html body .st-contact-page--v2 .st-contact-gallery-redirect__eyebrow,
 html body .st-policy-refund-link .st-policy-refund-link__eyebrow,
 html body #main-content .st-error-404__eyebrow,
 html body .st-fitting-film .st-lux-eyebrow { font-size: var(--st-eyebrow-size) !important; line-height: 1.55 !important; }
-html body #st-home-v6.st-home-v6--mission .st-home-v6__kicker [lang="vi"],
-html body #main-content .st-lux-page.st-lux-about .st-lux-eyebrow [lang="vi"],
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow span[lang="vi"],
-html body #st-pricing-v5.stpr-ledger :is(.stpr-priceboard__head, .stpr-next-card, .stpr-cta) .stpr-eyebrow [lang="vi"],
-html body :is(.st-page-kicker, .st-gallery-kicker, .st-info-kicker, .st-contact-gallery-redirect__eyebrow, .st-policy-refund-link__eyebrow, .st-error-404__eyebrow) > [lang="vi"],
-html body .st-gallery-page--albums .st-gallery-film__copy > .st-gallery-film__kicker [lang="vi"] { font-size: inherit !important; }
+.st-contact-details-kicker {
+  display: block;
+  margin-block-end: .65em;
+  color: #78462b;
+  font-family: var(--st-vietnamese);
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.st-contact-details-kicker > [lang="vi"] { display: block; margin-block-start: .15em; letter-spacing: .04em; text-transform: none; }
 html body .st-contact-page--v2 .st-contact-item h2,
 html body .st-contact-page--v2 .st-contact-card h3,
 html body .st-contact-page--v2 :is(h2, h3),
@@ -14693,6 +14699,25 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase--garments .st-showcase__sections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .st-showcase--projects .st-showcase__sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .st-showcase__group { margin-top: clamp(20px, 3vw, 38px); }
+/* Reserve space for later collections and lay them out before a fragment jump. */
+@media screen {
+  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
+    contain-intrinsic-block-size: auto calc(145px + var(--st-catalogue-rows-3) * (min(485px, 41vw) + 215px));
+  }
+  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group:not(:has(:target, ~ .st-showcase__group :target)) {
+    content-visibility: auto;
+  }
+}
+@media screen and (max-width: 1080px) {
+  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
+    contain-intrinsic-block-size: auto calc(145px + var(--st-catalogue-rows-2) * (min(645px, 61vw) + 215px));
+  }
+}
+@media screen and (max-width: 600px) {
+  :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
+    contain-intrinsic-block-size: auto calc(130px + var(--st-catalogue-rows-1) * (125vw + 165px));
+  }
+}
 .st-showcase__group > h2 { margin-bottom: clamp(14px, 2vw, 24px); padding-top: 16px; border-top: 1px solid var(--showcase-rule); scroll-margin-block-start: 128px; }
 .st-showcase__group > h2:focus-visible { outline: 2px solid #633a26; outline-offset: 4px; }
 .st-showcase__group > .st-showcase__index-return {
@@ -14757,6 +14782,7 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   gap: 12px;
 }
 .st-showcase__links--discovery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: clamp(22px, 4vw, 46px); }
+.st-showcase__links--collection { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 html body #main-content a.st-showcase__action {
   display: grid;
   align-content: center;
@@ -14768,14 +14794,14 @@ html body #main-content a.st-showcase__action {
   background: #fbf1e4;
   color: #482d1e !important;
   -webkit-text-fill-color: currentColor !important;
-  font: 650 15px/1.4 var(--st-vietnamese);
+  font: 650 var(--st-control-label-size)/1.4 var(--st-vietnamese);
   text-align: center;
   text-decoration: none;
   transition: background-color .18s ease, color .18s ease;
 }
 html body #main-content a.st-showcase__action > [lang="vi"] {
   color: inherit !important;
-  font: 500 14px/1.4 var(--st-vietnamese);
+  font: 500 var(--st-control-translation-size)/1.4 var(--st-vietnamese);
 }
 html body #main-content .st-showcase__sections > a.st-showcase__action {
   padding-inline: 5px;
@@ -14789,6 +14815,7 @@ html body #main-content a.st-showcase__action:focus-visible { outline: 2px solid
 @media (max-width: 1080px) {
   .st-showcase__hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   .st-showcase:is(.st-showcase--garments, .st-showcase--projects, .st-showcase--client-care) .st-showcase__index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-showcase__links--collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .st-showcase__shell { width: calc(100% - 34px); }

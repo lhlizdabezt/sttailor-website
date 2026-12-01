@@ -14,7 +14,7 @@ import { photoSource } from "../src/photo-stories.js";
 import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -887,6 +887,9 @@ if ((aboutMarkdown.match(/chu-ky-(?:Son|thinh)\.webp>\)\n\n(?:Founder & )?Tailor
 }
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
+if (![agentApiCatalogPath, agentSearchDescriptionPath].every((route) => llmsText.includes(`](https://sttailor.com${route})`))) {
+  failures.push("llms.txt must link to the public search API catalog and OpenAPI description.");
+}
 if (llmsText !== llmsText.normalize("NFC") || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText) || !llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định")) failures.push("llms.txt must preserve normalized Vietnamese text.");
 if (!hasOfficialDiscoveryProfiles(llmsText, readFileSync(path.join(dist, "index.html"), "utf8"))) {
   failures.push("llms.txt must list the ten official social profiles from the LocalBusiness entity exactly once in its profile directory.");

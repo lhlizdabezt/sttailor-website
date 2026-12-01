@@ -370,6 +370,16 @@ export const tailoringPages = [
     imageAlt: "A dark fabric swatch being reviewed over cloth books during a tailoring consultation | Mẫu vải tối màu được xem trên các sổ vải trong buổi tư vấn may đo"
   },
   {
+    route: "/cham-soc-khach-hang/thanh-toan-tu-nuoc-ngoai/thanh-toan-the-tai-nha-may/",
+    source: "GuideShowroomCardPayment.html",
+    labels: ["Paying by card at the showroom", "Thanh toán bằng thẻ tại nhà may"],
+    title: "Card Payments at Our Ho Chi Minh City Showroom | S.T Tailor",
+    description: "Pay for your tailored garment by card at S.T Tailor. Check the terminal amount, currency options and receipt before leaving our Ho Chi Minh City showroom.",
+    descriptionVi: "Hướng dẫn thanh toán thẻ tại S.T Tailor ở TP. Hồ Chí Minh, từ cách kiểm tra số tiền và loại tiền trên máy đến việc giữ lại biên lai.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and clothing display at the S.T Tailor showroom | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/doi-chieu-thanh-toan/",
     source: "GuidePaymentFollowUp.html",
     labels: ["Checking a tailoring payment", "Đối chiếu thanh toán đơn may"],

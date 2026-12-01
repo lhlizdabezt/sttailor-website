@@ -41,6 +41,50 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/",
+    section: "suits-and-jackets",
+    source: "ShowcaseGreyJacketLapelButtonhole.html",
+    labels: ["A stitched buttonhole on a grey notch lapel", "Khuyết trên ve chữ K của áo khoác xám"],
+    title: "Grey Jacket Notch Lapel and Buttonhole | S.T Tailor",
+    description: "See a stitched lapel buttonhole in the grey cloth of an S.T Tailor jacket. Compare the lapel, spread collar and room for a wedding flower or pin.",
+    summary: ["On a grey tailored jacket, a small stitched buttonhole sits below the notch. The close view shows how the dark stitching reads against the weave and how the white spread collar frames the detail.", "Trên chiếc áo khoác xám may đo, một khuyết nhỏ được viền chỉ nằm dưới góc ve chữ K. Ảnh cận cho thấy đường chỉ tối nổi thế nào trên nền vải dệt và lá cổ sơ mi trắng mở rộng tạo khung cho chi tiết này."],
+    image: photoSource("grey-jacket-lapel-and-collar"),
+    imageAlt: "Grey notch lapel with a dark stitched buttonhole beside a white spread collar | Ve chữ K màu xám có khuyết viền chỉ tối bên cạnh lá cổ sơ mi trắng mở rộng"
+  },
+  {
+    route: "/du-an/phoi-blazer-xanh-navy/kiem-tra-vat-ao-khi-cai-khuy/",
+    section: "fittings",
+    source: "ShowcaseNavyBlazerFrontFastening.html",
+    labels: ["Checking the front of a navy blazer", "Kiểm tra vạt trước blazer xanh navy"],
+    title: "Checking a Navy Blazer at the Front Button | S.T Tailor",
+    description: "Compare three views of a client’s navy blazer at S.T Tailor. See what to look for at the button, under the lapels and along the hem during a fitting.",
+    summary: ["A client holds the two fronts of a navy blazer together over an open-collar white shirt. Three showroom photographs give a close look at the fastening and show where to check the line of the jacket from the front and side.", "Khách đưa hai vạt blazer xanh navy lại gần nhau trên nền sơ mi trắng mở cổ. Ba ảnh tại nhà may ghi lại vị trí cài khuy và gợi ý cách quan sát dáng áo từ phía trước và bên hông."],
+    image: photoSource("navy-blazer-fastening"),
+    imageAlt: "Client’s hands holding the fronts of a navy blazer over a white shirt and grey trousers | Tay khách giữ hai vạt blazer navy trên sơ mi trắng và quần xám"
+  },
+  {
+    route: "/san-pham/ao-khoac-den-lot-do/tiep-giap-vai-lot-va-nep-trong/",
+    section: "suits-and-jackets",
+    source: "ShowcaseCrimsonLiningAndFacing.html",
+    labels: ["Crimson lining against a dark facing", "Lót đỏ thẫm tiếp giáp nẹp trong tối màu"],
+    title: "Crimson Patterned Lining and Dark Facing | S.T Tailor",
+    description: "See where crimson bird-and-blossom lining meets the dark facing of a black tailored jacket. Compare how much pattern shows when the jacket opens.",
+    summary: ["Inside this black tailored jacket, a dark facing follows the front edge beside a crimson bird-and-blossom lining. Opening the jacket reveals the pattern a little at a time, from a narrow band near the edge to a fuller view beside the inside pocket.", "Bên trong áo khoác đen may đo, nẹp tối màu chạy theo mép vạt, sát lớp lót đỏ thẫm họa tiết chim và hoa. Khi mở áo, họa tiết hiện dần từ một dải hẹp cạnh mép vạt đến mảng lớn hơn bên túi trong."],
+    image: photoSource("black-jacket-lining-reveal"),
+    imageAlt: "Black jacket held open over a white shirt to show crimson patterned lining beside its facing | Áo khoác đen mở vạt trên sơ mi trắng để thấy lớp lót đỏ có họa tiết cạnh nẹp trong"
+  },
+  {
+    route: "/du-an/so-mi-xanh-o-liu-khi-mac/cau-vai-va-do-rong-than-sau/",
+    section: "client-work",
+    source: "ShowcaseOliveShirtBackYoke.html",
+    labels: ["The yoke and ease of an olive shirt", "Cầu vai và độ cử động của sơ mi ô liu"],
+    title: "Olive Shirt Back Yoke and Ease When Tucked | S.T Tailor",
+    description: "Study the back yoke of an olive tailored shirt worn with ivory trousers. Test how much ease the shirt needs when tucked, while sitting and reaching.",
+    summary: ["From the back, daylight picks up the seam of the olive shirt’s yoke and the soft folds above the ivory trouser waistband. The front and rear views show why a tucked shirt should be checked with the trousers and belt you intend to wear.", "Nhìn từ phía sau, ánh sáng ban ngày làm rõ đường ráp cầu vai sơ mi ô liu và các nếp vải mềm trên cạp quần màu ngà. Hai góc trước và sau cho thấy vì sao nên thử sơ vin cùng quần và thắt lưng dự định mặc."],
+    image: photoSource("olive-shirt-yoke-and-back-drape"),
+    imageAlt: "Back of an olive shirt tucked into ivory trousers, showing the shoulder yoke and ease above the waistband | Lưng sơ mi ô liu sơ vin với quần màu ngà, thấy cầu vai và độ dư trên cạp quần"
+  },
+  {
     route: "/san-pham/ao-khoac-xanh-da-troi/tui-vien-khong-nap/",
     section: "suits-and-jackets",
     source: "ShowcaseLightBlueJacketJettedPockets.html",

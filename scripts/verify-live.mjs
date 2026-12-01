@@ -453,6 +453,7 @@ expect(llms.headers.get("cache-control") === revalidate, "llms.txt does not reva
 expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not declare both audience languages");
 expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
 expect(llms.headers.get("link")?.includes(agentApiCatalogLink), "llms.txt does not link to the public API catalog");
+expect([agentApiCatalogPath, agentSearchDescriptionPath].every((route) => llmsText.includes(`](${origin}${route})`)), "llms.txt needs links to the public search API catalog and OpenAPI description in its body");
 expect(llms.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && llmsText === llmsText.normalize("NFC") && llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định") && !/\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText), "llms.txt does not serve clean, explicitly declared UTF-8 Vietnamese text");
 expect(hasOfficialDiscoveryProfiles(llmsText, home), "llms.txt does not list the ten official LocalBusiness profiles in its profile directory");
 expect(llmsText.includes(`\`GET ${agentSearchEndpoint}\``), "llms.txt does not advertise the hosted search endpoint");

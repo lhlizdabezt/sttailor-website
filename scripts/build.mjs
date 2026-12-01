@@ -16,7 +16,7 @@ import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
@@ -352,11 +352,15 @@ function transformShowcase(page, html) {
       <nav class="st-showcase__sections" aria-label="Explore collections | Xem các bộ sưu tập">
         ${sections.map(({ id, labels: [en, vi] }, index) => `<a class="st-showcase__action"${index === 0 ? ' id="st-showcase-browse"' : ""} href="#${id}">${en}<span lang="vi">${vi}</span></a>`).join("\n")}
       </nav>
-      ${sections.map(({ id, labels: [en, vi] }) => `<section class="st-showcase__group" aria-labelledby="${id}">
+      ${sections.map(({ id, labels: [en, vi] }) => {
+        const items = cards.filter(({ section }) => section === id);
+        const rowCounts = [1, 2, 3].map((columns) => `--st-catalogue-rows-${columns}:${Math.ceil(items.length / columns)}`).join(";");
+        return `<section class="st-showcase__group" aria-labelledby="${id}" style="${rowCounts}">
         <h2 id="${id}" tabindex="-1">${en}<span lang="vi">${vi}</span></h2>
-        ${grid(cards.filter(({ section }) => section === id))}
+        ${grid(items)}
         <a class="st-showcase__action st-showcase__index-return" href="#st-showcase-browse">Back to the collection index<span lang="vi">Về mục lục bộ sưu tập</span></a>
-      </section>`).join("\n")}`;
+      </section>`;
+      }).join("\n")}`;
     return html.replace("<!-- SHOWCASE_INDEX -->", `<div class="st-showcase__shell">${index}</div>`);
   }
   if (page.collections) html = html.replace("<!-- SHOWCASE_STORY -->", photoStoryBody(page));
@@ -1924,6 +1928,8 @@ Services include bespoke and made-to-measure suits, shirts, formalwear, womenswe
 S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉnh sửa trang phục. Nhà may giới thiệu vải châu Âu, trong đó có Vitale Barberis Canonico, cùng lụa tơ tằm Việt Nam. Các trang bên dưới có nội dung tiếng Anh và tiếng Việt.
 
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
+
+[Public search API catalog / Danh mục API tìm kiếm công khai](https://sttailor.com${agentApiCatalogPath}) · [OpenAPI description / Mô tả OpenAPI](https://sttailor.com${agentSearchDescriptionPath})
 
 Search in English or Vietnamese with \`GET ${agentSearchEndpoint}\`. Results include relevant passages and page links in Markdown.
 

@@ -1,12 +1,15 @@
 const reviewSnippets = document.querySelector("#TA_selfserveprop383");
 const widget = document.querySelector(".st-tripadvisor__widget");
 const fallback = widget.querySelector(".st-tripadvisor__fallback");
+const previewStatus = widget.querySelector(".st-tripadvisor__fallback-note");
+const unavailableNote = widget.querySelector("[data-review-unavailable]");
 const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
 let previousReady;
 let previousHeight;
 let previousUnavailable;
 let providerUnavailable = false;
+let hasReviews = false;
 let widgetUpdatePending = false;
 
 function addVietnameseLabel(element, translation) {
@@ -19,14 +22,22 @@ function addVietnameseLabel(element, translation) {
 
 function shareReviewStatus(force = false) {
   const ready = widget.hasAttribute("data-ready");
-  const unavailable = !ready && providerUnavailable;
-  widget.toggleAttribute("data-preview-unavailable", unavailable);
-  if (window.parent === window) return;
+  const unavailable = !ready && !hasReviews && providerUnavailable;
+  if (window.parent === window) {
+    if (unavailable !== previousUnavailable) {
+      previousUnavailable = unavailable;
+      if (unavailable) previewStatus.replaceChildren(unavailableNote.content.cloneNode(true));
+      else previewStatus.replaceChildren();
+    }
+    return;
+  }
   let height = null;
   if (ready) {
     const style = getComputedStyle(widget);
     const snippetHeight = Math.max(reviewSnippets.scrollHeight, reviewSnippets.getBoundingClientRect().height);
-    height = Math.ceil(snippetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+    const listingHeight = fallback.offsetHeight === 0 ? 0 :
+      fallback.getBoundingClientRect().height + parseFloat(getComputedStyle(fallback).marginBlockStart);
+    height = Math.ceil(snippetHeight + listingHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
   }
   if (!force && ready === previousReady && height === previousHeight && unavailable === previousUnavailable) return;
   previousReady = ready;
@@ -99,11 +110,16 @@ function updateWidget() {
   }
   // Reviews can arrive even if the provider's separate logo request is delayed or blocked.
   branding?.toggleAttribute("data-logo-ready", Boolean(logo?.complete && logo.naturalWidth));
-  const hasReviews = [...reviewSnippets.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim());
-  const ready = Boolean(branding && action?.href === listing && hasReviews);
+  hasReviews = Boolean(reviewList && [...reviewList.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim()));
+  const hasProviderAction = action?.href === listing;
   const focused = document.activeElement;
-  if ((ready && focused === fallback) || (!ready && reviewSnippets.contains(focused))) return;
-  widget.toggleAttribute("data-ready", ready);
+  if ((hasReviews && hasProviderAction && focused === fallback) || (!hasReviews && reviewSnippets.contains(focused))) {
+    shareReviewStatus();
+    return;
+  }
+  // A partial provider response can contain genuine quotes without a link to the listing.
+  widget.toggleAttribute("data-provider-action", hasProviderAction);
+  widget.toggleAttribute("data-ready", hasReviews);
   // The vendor's fixed wrapper can gain scroll height without changing its box size.
   shareReviewStatus();
 }
