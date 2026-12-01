@@ -444,6 +444,11 @@ function bilingualProse(markup) {
   });
 }
 
+function separateVietnameseText(markup) {
+  // Text extractors can concatenate inline translations even when CSS separates them.
+  return markup.replace(/([^\s>]|<\/(?:a|b|em|i|small|span|strong)>)(<(?:b|em|small|span)\b[^>]*\slang="vi"[^>]*>)(?=\S)/gi, "$1 $2");
+}
+
 function showcaseDetailsProse(markup) {
   const adjacentTranslations = /<p(?: lang="en")?>((?:(?!<\/p>)[\s\S])*)<\/p>\s*<p lang="vi">((?:(?!<\/p>)[\s\S])*)<\/p>/g;
   return bilingualProse(markup.replace(adjacentTranslations, '<p>$1<span lang="vi">$2</span></p>'));
@@ -1195,9 +1200,11 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
     const metadata = imageManifest[asset];
     if (!metadata) return tag;
     let output = tag;
+    const isLeadImage = /\bfetchpriority="high"/i.test(output);
     if (!/\bwidth="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img width="${metadata.width}"`);
     if (!/\bheight="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img height="${metadata.height}"`);
-    if (!/\bdecoding=/i.test(output)) output = output.replace(/<img\b/i, '<img decoding="async"');
+    if (isLeadImage) output = output.replace(/\sdecoding="async"/i, "");
+    else if (!/\bdecoding=/i.test(output)) output = output.replace(/<img\b/i, '<img decoding="async"');
     if (deprioritizeLazyImages && /\bloading="lazy"/i.test(output) && !/\bfetchpriority=/i.test(output)) {
       output = output.replace(/<img\b/i, '<img fetchpriority="low"');
     }
@@ -1205,7 +1212,6 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const isHomeHero = src === homeHeroImage && /\bst-home-v6__hero-media\b/.test(output);
       const isGalleryHero = /\bst-gallery-hero__story-image\b/.test(output);
       const isSuitFitHero = /\bst-suit-fit__hero-image\b/.test(output);
-      const isLeadImage = /\bfetchpriority="high"/i.test(output);
       const galleryTile = isGallery && !isLeadImage && /\bloading="lazy"/i.test(output);
       let candidates = metadata.responsive;
       if (galleryTile) {
@@ -1381,11 +1387,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     "/du-an/": showcaseCardSizes
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const markup = transformPage(sourceFile, readSource(sourceFile), showcasePage);
-  // Text-only readers should encounter a word boundary between languages even
-  // when they ignore the CSS that places headings on separate lines.
-  const headings = markup.replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, (heading) =>
-    heading.replace(/(\S)(<span lang="vi">)/g, "$1 $2"));
-  const body = enrichImageAttributes(headings, {
+  const body = enrichImageAttributes(markup, {
     responsiveSizes,
     deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || sourceFile === "Gallery.html",
     isGallery: sourceFile === "Gallery.html"
@@ -1572,6 +1574,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     heroPreload = `<link rel="preload" as="image" href="${galleryFilm.poster}" fetchpriority="high">`;
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
+  const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";
@@ -1584,7 +1587,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 88px" });
   const siteFooter = enrichImageAttributes(footer(sourceFile === "Error.html" ? null : route), { responsiveSizes: "160px" });
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
+  const pageContent = separateVietnameseText(`${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}`);
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${googleTagManagerHead}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${jsonLd}</body></html>`;
   return { html, lastModified };
 }
 
@@ -1719,6 +1723,14 @@ const imageCount = buildImageManifest();
 mkdirSync(path.join(dist, "styles"), { recursive: true });
 mkdirSync(path.join(dist, "scripts"), { recursive: true });
 
+const noScriptNavCss = minifyCss({
+  filename: "navigation-no-script.css",
+  code: readFileSync(path.join(root, "src", "styles", "navigation-no-script.css")),
+  minify: true
+}).code;
+const noScriptNavHref = fingerprintedAsset("/styles/navigation-no-script.css", noScriptNavCss);
+writeFileSync(path.join(dist, noScriptNavHref.slice(1)), noScriptNavCss);
+
 const wordpressCss = readFileSync(path.join(sourceRoot, "CustomCSS.css"), "utf8").replaceAll("https://sttailor.com/wp-content/uploads/", "/media/");
 const standaloneCss = readFileSync(path.join(root, "src", "styles", "standalone-shell.css"), "utf8");
 const fullCustomCss = `${wordpressCss}\n\n/* Cloudflare Worker standalone shell. WordPress page CSS above remains the visual source of truth. */\n${standaloneCss.trimEnd()}\n`;
@@ -1785,10 +1797,10 @@ const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Ta
   .replace(/<meta name="robots" content="[^"]+">/, '<meta name="robots" content="noindex, follow">')
   .replace(/<meta name="googlebot" content="[^"]+">/, '<meta name="googlebot" content="noindex, follow">')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
-// Each page needs its own editorial rules plus the common shell, rather than
-// every other page's project selectors. Keep generic/vendor rules and classes
-// added by the site script. Identical bundles share a content-addressed URL;
-// the complete site.css remains available for the 404 and source inspection.
+// Match editorial selectors to their page markup. Shared script lookups can
+// refer to another page's widget. Runtime navigation classes and vendor rules
+// use other prefixes and stay outside this pruning. Identical bundles share a
+// content-addressed URL. The complete site.css supports the 404 page.
 const routeStyles = {};
 const routeProjectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
 const guideMarkup = routes.filter(([, file]) => usesGuideLayout(file))
@@ -1799,20 +1811,19 @@ const guideStyles = minifyCss({
   code: Buffer.from(fullCustomCss),
   minify: true,
   unusedSymbols: [...legacyPageSymbols, ...unusedProjectSymbols,
-    ...routeProjectSymbols.filter((symbol) => !guideMarkup.includes(symbol) && !siteScript.includes(symbol)),
+    ...routeProjectSymbols.filter((symbol) => !guideMarkup.includes(symbol)),
     ...retiredThemeSymbols]
 }).code;
 for (const [route, sourceFile] of routes) {
   const pagePath = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const pageHtml = readFileSync(pagePath, "utf8");
-  const pageSymbols = `${pageHtml}\n${siteScript}`;
   const pageCss = usesGuideLayout(sourceFile) ? guideStyles : minifyCss({
     filename: "site.css",
     // Start from the globally cleaned bundle. Re-reading the editable source
     // here restores legacy rules whose symbols were already removed above.
     code: Buffer.from(productionCss),
     minify: true,
-    unusedSymbols: [...legacyPageSymbols, ...routeProjectSymbols.filter((symbol) => !pageSymbols.includes(symbol)), ...retiredThemeSymbols]
+    unusedSymbols: [...legacyPageSymbols, ...routeProjectSymbols.filter((symbol) => !pageHtml.includes(symbol)), ...retiredThemeSymbols]
   }).code;
   const href = fingerprintedAsset("/styles/page.css", pageCss);
   writeFileSync(path.join(dist, href.slice(1)), pageCss);

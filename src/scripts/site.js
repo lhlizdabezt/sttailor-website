@@ -98,7 +98,7 @@ if (toggle && nav) {
     if (event.altKey && event.key.toLowerCase() === "m" && mobile.matches && !editable(event.target)) {
       event.preventDefault();
       const opening = !isOpen();
-      setOpen(opening);
+      setOpen(opening, !opening);
       if (opening) links[0]?.focus();
       return;
     }

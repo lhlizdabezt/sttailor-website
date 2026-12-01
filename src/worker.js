@@ -52,7 +52,7 @@ const hourlyFiles = new Set(["/.well-known/security.txt", "/site.webmanifest", `
 const buildManifests = new Set(["/build-manifest.json", "/image-manifest.json"]);
 const staticFiles = new Set([...discoveryTypes.keys(), ...hourlyFiles, ...buildManifests]);
 const immutableAssets = [
-  /^\/styles\/(?:page|site)-[a-f0-9]{12}\.css$/,
+  /^\/styles\/(?:page|site|navigation-no-script)-[a-f0-9]{12}\.css$/,
   /^\/scripts\/(?:site|tripadvisor)-[a-f0-9]{12}\.js$/,
   /^\/fonts\/[^/]+-[a-f0-9]{7}\.woff2$/,
   /^\/media\/_responsive\/.+-share-[a-f0-9]{12}\.jpg$/,

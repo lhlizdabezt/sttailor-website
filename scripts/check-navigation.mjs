@@ -8,8 +8,13 @@ const source = readFileSync(new URL("../src/scripts/site.js", import.meta.url), 
 function navigation(mobile) {
   const listeners = {};
   const classes = new Set();
-  const toggle = { addEventListener: (type, handler) => { listeners[`toggle:${type}`] = handler; }, setAttribute() {}, contains: (target) => target === toggle };
-  const link = { addEventListener() {} };
+  const toggle = {
+    addEventListener: (type, handler) => { listeners[`toggle:${type}`] = handler; },
+    setAttribute() {},
+    contains: (target) => target === toggle,
+    focus() { document.activeElement = toggle; }
+  };
+  const link = { addEventListener() {}, focus() { document.activeElement = link; } };
   const nav = {
     querySelectorAll: () => [link], contains: (target) => target === link,
     classList: { contains: (name) => classes.has(name), toggle: (name, on) => on ? classes.add(name) : classes.delete(name) }
@@ -31,8 +36,10 @@ function navigation(mobile) {
   });
   return {
     toggle, link, classes, nav,
+    get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
+    shortcut: () => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", preventDefault() {} })),
     resize(matches) {
       viewport.matches = matches;
       listeners["viewport:change"]();
@@ -51,6 +58,16 @@ test("mobile navigation closes only when keyboard focus leaves its controls", ()
   assert.equal(menu.classes.has("is-open"), true);
   menu.focus({});
   assert.equal(menu.classes.has("is-open"), false);
+  assert.equal(menu.nav.inert, true);
+});
+
+test("Alt+M focuses the first mobile link and returns focus to the toggle when closing", () => {
+  const menu = navigation(true);
+  menu.shortcut();
+  assert.equal(menu.activeElement, menu.link);
+  assert.equal(menu.nav.inert, false);
+  menu.shortcut();
+  assert.equal(menu.activeElement, menu.toggle);
   assert.equal(menu.nav.inert, true);
 });
 

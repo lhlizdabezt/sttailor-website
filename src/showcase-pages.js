@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-khoac-xanh-da-troi/tui-vien-khong-nap/",
+    section: "suits-and-jackets",
+    source: "ShowcaseLightBlueJacketJettedPockets.html",
+    labels: ["Jetted pockets on a light blue jacket", "Túi viền không nắp trên áo khoác xanh nhạt"],
+    title: "Jetted Pockets on a Light Blue Tailored Jacket | S.T Tailor",
+    description: "See how narrow jetted pockets sit on S.T Tailor’s light blue jacket. Compare a pocket with and without a flap before your fitting.",
+    summary: ["Two narrow pocket openings follow the lower front of this light blue tailored jacket. The angled view shows why their position and width matter on a pale cloth.", "Hai miệng túi viền hẹp nằm ngang trên thân trước áo khoác xanh nhạt. Góc chụp nghiêng cho thấy vị trí và độ rộng của miệng túi ảnh hưởng thế nào đến đường nét trên nền vải sáng."],
+    image: "/media/2026/09/st-tailor-gallery-duk-9991.jpg",
+    imageAlt: "Angled view of the light blue jacket showing two slim horizontal jetted pockets below its notch lapels | Góc nghiêng áo khoác xanh nhạt, thấy hai túi viền ngang hẹp bên dưới ve chữ K"
+  },
+  {
+    route: "/du-an/thu-suit-xanh-la-dam/thu-voi-ao-co-tron/",
+    section: "fittings",
+    source: "ShowcaseGreenSuitCrewNeck.html",
+    labels: ["A deep green suit over a white crew-neck", "Suit xanh lá đậm phối áo cổ tròn trắng"],
+    title: "Deep Green Suit With a White Crew-Neck at Fitting | S.T Tailor",
+    description: "See a client’s deep green suit with a white crew-neck. Check the neckline, sleeve and jacket drape if you also plan to wear a collared shirt.",
+    summary: ["At a fitting, a white crew-neck sits beneath the deep green two-piece. The angled and rear views show where to look if you want the jacket to work over both a T-shirt and a collared shirt.", "Trong buổi thử, khách mặc áo cổ tròn trắng bên trong bộ suit hai mảnh xanh lá đậm. Góc nghiêng và góc sau gợi ý những điểm nên kiểm tra nếu bạn muốn mặc áo khoác với cả áo thun lẫn sơ mi."],
+    image: photoSource("deep-green-suit-fitting-angle"),
+    imageAlt: "Three-quarter view of a client in a deep green suit with a white crew-neck visible between the lapels | Khách mặc suit xanh lá đậm ở góc ba phần tư, với cổ áo tròn trắng lộ giữa hai ve"
+  },
+  {
     route: "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-o-cua-tay/",
     section: "suits-and-jackets",
     source: "ShowcaseCeremonialJacketCuff.html",
@@ -197,17 +219,6 @@ export const showcaseEntries = [
     imageAlt: "Black notch-lapel jacket and matching straight-leg trousers on a tailoring form with a white shirt | Áo khoác đen ve chữ K và quần ống suông đồng bộ trên ma-nơ-canh, phối sơ mi trắng"
   },
   {
-    route: "/san-pham/suit-xam-nhat-hai-hang-khuy/",
-    section: "suits-and-jackets",
-    source: "ShowcaseLightGreyDoubleBreastedSuit.html",
-    labels: ["Light grey double-breasted suit", "Suit xám nhạt hai hàng khuy"],
-    title: "Light Grey Double-Breasted Suit | S.T Tailor",
-    description: "View a light grey double-breasted suit with wide lapels and matching trousers. Compare button position, jacket length and cloth for your own fitting.",
-    summary: ["Light grey tailoring with wide lapels, an overlapping front and matching trousers.", "Suit xám nhạt với ve bản rộng, hai vạt áo chồng lên nhau và quần đồng bộ."],
-    image: "/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png",
-    imageAlt: "Light grey double-breasted suit with wide lapels and matching trousers on a tailoring form | Suit xám nhạt hai hàng khuy, ve bản rộng và quần đồng bộ trên ma-nơ-canh"
-  },
-  {
     route: "/san-pham/ao-khoac-xanh-da-troi/",
     section: "suits-and-jackets",
     source: "ShowcaseLightBlueJacket.html",
@@ -228,6 +239,17 @@ export const showcaseEntries = [
     summary: ["An evening jacket with a dark woven pattern, patch pockets and a round button at the waist.", "Áo khoác dự tiệc tối màu dệt hoa văn nổi, có túi đắp và khuy tròn ở eo."],
     image: "/media/2026/09/st-tailor-gallery-brocade-dinner-jacket.jpg",
     imageAlt: "Dark patterned S.T Tailor dinner jacket with patch pockets and a round button | Áo khoác dự tiệc tối màu dệt hoa văn, có túi đắp và khuy tròn của S.T Tailor"
+  },
+  {
+    route: "/san-pham/suit-xam-nhat-hai-hang-khuy/",
+    section: "suits-and-jackets",
+    source: "ShowcaseLightGreyDoubleBreastedSuit.html",
+    labels: ["Light grey double-breasted suit", "Suit xám nhạt hai hàng khuy"],
+    title: "Light Grey Double-Breasted Suit | S.T Tailor",
+    description: "View a light grey double-breasted suit with wide lapels and matching trousers. Compare button position, jacket length and cloth for your own fitting.",
+    summary: ["Light grey tailoring with wide lapels, an overlapping front and matching trousers.", "Suit xám nhạt với ve bản rộng, hai vạt áo chồng lên nhau và quần đồng bộ."],
+    image: "/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png",
+    imageAlt: "Light grey double-breasted suit with wide lapels and matching trousers on a tailoring form | Suit xám nhạt hai hàng khuy, ve bản rộng và quần đồng bộ trên ma-nơ-canh"
   },
   {
     route: "/san-pham/tuxedo-den-ve-sam/",

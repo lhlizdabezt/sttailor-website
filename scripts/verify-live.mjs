@@ -242,9 +242,21 @@ expect(home.includes('property="og:image:alt"'), "Social image alternative text 
 expect(home.includes('name="google-site-verification"') && home.includes('name="p:domain_verify"'), "Search ownership metadata is missing");
 const cssPath = home.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1];
 expect(Boolean(cssPath), "The production stylesheet was not found");
+const noScriptNavigationPattern = /<noscript><link rel="stylesheet" href="(\/styles\/navigation-no-script-[a-f0-9]{12}\.css)" media="\(max-width: 980px\)"><\/noscript>/;
+const noScriptNavPath = home.match(noScriptNavigationPattern)?.[1];
+expect(Boolean(noScriptNavPath), "The mobile navigation fallback is missing from the homepage");
+if (noScriptNavPath) {
+  const response = await fetchWithRetry(`${origin}${noScriptNavPath}`);
+  const css = await response.text();
+  const hash = createHash("sha256").update(css).digest("hex").slice(0, 12);
+  expect(response.status === 200 && response.headers.get("content-type")?.includes("text/css") &&
+    response.headers.get("cache-control")?.includes("immutable") && noScriptNavPath === `/styles/navigation-no-script-${hash}.css`,
+    "The mobile navigation fallback stylesheet is unavailable or incorrectly cached");
+}
 const stylesheets = new Map();
 for (const [route, pageHtml] of pages) {
-  const hrefs = [...pageHtml.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((match) => match[1]);
+  expect(pageHtml.match(noScriptNavigationPattern)?.[1] === noScriptNavPath, `${route} has no shared mobile navigation fallback`);
+  const hrefs = [...pageHtml.replace(noScriptNavigationPattern, "").matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((match) => match[1]);
   expect(hrefs.length === 1 && /^\/styles\/page-[a-f0-9]{12}\.css$/.test(hrefs[0] ?? ""), `${route} has no single content-addressed page stylesheet`);
   const href = hrefs[0];
   if (href && !stylesheets.has(href)) {

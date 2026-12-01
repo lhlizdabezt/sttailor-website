@@ -28,9 +28,11 @@ const utf8 = new TextDecoder("utf-8", { fatal: true });
 const pageTitles = new Set();
 const pageDescriptions = new Set();
 const escapedMetadataCharacter = /&(?:amp|lt|gt|quot|apos);/g;
+const missingTranslationSpace = /(?:[^\s>]|<\/(?:a|b|em|i|small|span|strong)>)<(?:b|em|small|span)\b[^>]*\slang="vi"[^>]*>(?=\S)/i;
 const pageEditorialImages = new Map();
 const pageDiscovery = new Map();
 const anchorIds = new Map();
+const noScriptNavigationPattern = /<noscript><link rel="stylesheet" href="(\/styles\/navigation-no-script-[a-f0-9]{12}\.css)" media="\(max-width: 980px\)"><\/noscript>/;
 const expectedCatalogRoutes = [
   ...tailoringPages.filter(({ source }) => source.startsWith("Service")).map(({ route }) => route),
   "/chinh-sua-trang-phuc/", "/chon-vai-may-do/"
@@ -69,6 +71,17 @@ for (const asset of ["/scripts/site.js", "/scripts/tripadvisor.js", "/styles/sit
   fingerprints.set(asset, fingerprinted);
 }
 if (!tripadvisorEmbed.includes(`<script defer src="${fingerprints.get("/scripts/tripadvisor.js")}"></script>`)) failures.push("The Tripadvisor embed must load its fingerprinted local script.");
+const homePage = readFileSync(path.join(dist, "index.html"), "utf8");
+const noScriptNavPath = homePage.match(noScriptNavigationPattern)?.[1];
+const noScriptNavFile = noScriptNavPath && path.join(dist, noScriptNavPath.slice(1));
+if (!noScriptNavFile || !existsSync(noScriptNavFile)) failures.push("The mobile navigation fallback stylesheet is missing.");
+else {
+  const css = readFileSync(noScriptNavFile);
+  const hash = createHash("sha256").update(css).digest("hex").slice(0, 12);
+  if (noScriptNavPath !== `/styles/navigation-no-script-${hash}.css` || css.length > 1500) {
+    failures.push("The mobile navigation fallback must use a small, fingerprinted stylesheet.");
+  }
+}
 
 for (const route of expectedRoutes) {
   const page = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
@@ -83,7 +96,9 @@ for (const route of expectedRoutes) {
     const hash = createHash("sha256").update(body.replace(/\r\n?/g, "\n")).digest("base64");
     if (!inlineScriptHashes.includes(hash)) failures.push(`Executable inline script is absent from the CSP on ${route}: ${hash}`);
   }
-  const pageStylesheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((match) => match[1]);
+  const noScriptNav = html.match(noScriptNavigationPattern);
+  if (!noScriptNav || noScriptNav[1] !== noScriptNavPath) failures.push(`Missing shared mobile navigation fallback: ${route}`);
+  const pageStylesheets = [...html.replace(noScriptNavigationPattern, "").matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((match) => match[1]);
   const stylesheet = manifest.routeStyles?.[route];
   if (pageStylesheets.length !== 1 || pageStylesheets[0] !== stylesheet?.href || !/^\/styles\/page-[a-f0-9]{12}\.css$/.test(stylesheet?.href ?? "")) {
     failures.push(`Missing or duplicated page stylesheet: ${route}`);
@@ -114,6 +129,7 @@ for (const route of expectedRoutes) {
   pageDescriptions.add(description);
   if (!html.includes("st-site-header") || !html.includes("st-footer-v7 st-footer-v8")) failures.push(`Missing shared navigation or footer: ${route}`);
   if (!html.startsWith('<!doctype html><html lang="en">')) failures.push(`Primary document language is incorrect: ${route}`);
+  if (missingTranslationSpace.test(html)) failures.push(`Inline translations must keep a text boundary on ${route}.`);
   if ((html.match(/<main\b/gi) ?? []).length !== 1 || (html.match(/<\/main>/gi) ?? []).length !== 1) failures.push(`Page must contain exactly one main landmark: ${route}`);
   if ((html.match(/<h1\b/g) ?? []).length !== 1) failures.push(`Page must contain exactly one H1: ${route}`);
   const headingStack = [];
@@ -774,7 +790,7 @@ for (const image of galleryContentImages) {
   }
 }
 const galleryStoryHeaders = [...gallery.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];
-if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span><span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {
+if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span>\s+<span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {
   failures.push("Every Gallery story introduction must place its English and Vietnamese copy in the full-width prose row.");
 }
 const filmPath = "/media/2026/09/st-tailor-womenswear-fitting-film.mp4";

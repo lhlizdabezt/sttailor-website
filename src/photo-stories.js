@@ -303,7 +303,7 @@ const stories = [
       ["Checking the front and back", "Kiểm tra thân trước và thân sau", "From the front, you can see where the jacket ends and how the trousers taper. The angled view makes the lapel and sleeve length easier to compare. In the mirror, check that the collar sits close and that the upper back stays smooth when your arms are relaxed.", "Góc chính diện cho thấy vị trí lai áo và độ thuôn của ống quần. Góc nghiêng giúp quan sát ve áo và chiều dài tay áo. Khi nhìn qua gương, hãy thả lỏng hai tay để kiểm tra cổ áo có ôm sát và phần lưng trên có nằm phẳng hay không."],
       ["Before taking the suit home", "Trước khi nhận bộ suit", "Bring the shirt and shoes you plan to wear so you can check the sleeve opening and how the trouser hem rests on the shoe. At collection, try the jacket and trousers together and mention any spot that still feels tight as you sit or reach. The series ends with a portrait in the showroom holding a garment bag.", "Mang theo sơ mi và giày dự định phối để kiểm tra cửa tay áo và vị trí lai quần trên giày. Khi nhận đồ, hãy thử áo khoác cùng quần và trao đổi nếu có chỗ còn căng khi ngồi hoặc với tay. Bộ ảnh khép lại bằng một tấm chụp cùng túi đựng trang phục tại showroom."]
     ],
-    related: [navyFitting, "/cam-nang-may-do/kiem-tra-phom-suit/", "/quy-trinh-thu-do/", "/dich-vu/suit-may-do/"]
+    related: [`${greenSuitFitting}thu-voi-ao-co-tron/`, navyFitting, "/cam-nang-may-do/kiem-tra-phom-suit/", "/quy-trinh-thu-do/", "/dich-vu/suit-may-do/"]
   },
   {
     route: shortSleeveShirt, section: "shirts-and-trousers",

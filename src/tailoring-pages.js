@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-tiep/khi-khong-con-vai-cu/",
+    source: "GuideUnavailableCloth.html",
+    labels: ["When your original cloth is unavailable", "Khi không còn vải của lần may trước"],
+    title: "When Your Original Suit Cloth Is Unavailable | S.T Tailor",
+    description: "If a cloth can no longer be ordered, bring the original piece and compare swatches. Decide whether to replace one piece or commission a new set.",
+    descriptionVi: "Khi không còn vải của lần may trước, hãy mang món đồ gốc đến so mẫu. Cân nhắc may thay một món hoặc đặt một bộ mới đồng màu.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "A hand compares dark suiting samples against lighter cloth from an open swatch book | Bàn tay đặt mẫu vải suit tối cạnh mẫu sáng hơn trong sổ vải đang mở"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/nhan-trang-phuc-theo-dot/",
     source: "GuideStagedGroupCollection.html",
     labels: ["Collecting a group tailoring order in stages", "Nhận trang phục đặt may theo nhóm thành nhiều đợt"],
