@@ -303,7 +303,7 @@ const stories = [
       ["Checking the front and back", "Kiểm tra thân trước và thân sau", "From the front, you can see where the jacket ends and how the trousers taper. The angled view makes the lapel and sleeve length easier to compare. In the mirror, check that the collar sits close and that the upper back stays smooth when your arms are relaxed.", "Góc chính diện cho thấy vị trí lai áo và độ thuôn của ống quần. Góc nghiêng giúp quan sát ve áo và chiều dài tay áo. Khi nhìn qua gương, hãy thả lỏng hai tay để kiểm tra cổ áo có ôm sát và phần lưng trên có nằm phẳng hay không."],
       ["Before taking the suit home", "Trước khi nhận bộ suit", "Bring the shirt and shoes you plan to wear so you can check the sleeve opening and how the trouser hem rests on the shoe. At collection, try the jacket and trousers together and mention any spot that still feels tight as you sit or reach. The series ends with a portrait in the showroom holding a garment bag.", "Mang theo sơ mi và giày dự định phối để kiểm tra cửa tay áo và vị trí lai quần trên giày. Khi nhận đồ, hãy thử áo khoác cùng quần và trao đổi nếu có chỗ còn căng khi ngồi hoặc với tay. Bộ ảnh khép lại bằng một tấm chụp cùng túi đựng trang phục tại showroom."]
     ],
-    related: [`${greenSuitFitting}thu-voi-ao-co-tron/`, navyFitting, "/cam-nang-may-do/kiem-tra-phom-suit/", "/quy-trinh-thu-do/", "/dich-vu/suit-may-do/"]
+    related: [`${greenSuitFitting}thu-voi-ao-co-tron/`, `${greenSuitFitting}thu-phom-quan-nhin-tu-sau/`, navyFitting, "/cam-nang-may-do/kiem-tra-phom-suit/", "/quy-trinh-thu-do/", "/dich-vu/suit-may-do/"]
   },
   {
     route: shortSleeveShirt, section: "shirts-and-trousers",
@@ -406,7 +406,7 @@ const stories = [
       ["Leaves along the neckline and skirt", "Lá thêu dọc cổ và thân váy", "The neckline holds a small group of leaves. The motif gathers again down one side of the skirt, leaving the other side mostly open so the placement is easy to read. The archive photograph shows how that placement looks from farther away.", "Cổ đầm điểm một nhóm lá nhỏ. Họa tiết tụ lại dọc một bên thân váy, chừa khoảng thoáng ở phía còn lại để bố cục rõ ràng. Ảnh lưu trữ cho thấy cách bố trí họa tiết khi nhìn đầm từ xa hơn."],
       ["Checking the sleeve finish", "Kiểm tra đường hoàn thiện tay áo", "The sleeve close-up shows the stitching and folded edge. When planning embroidery on a new commission, try the garment in motion and review the motif placement at the neckline and sleeve before finishing.", "Ảnh cận tay áo cho thấy đường chỉ và mép gập. Khi đặt may đầm thêu, hãy thử cử động và xem lại vị trí họa tiết ở cổ, tay áo trước khi hoàn thiện."]
     ],
-    related: ["/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/san-pham/dam-lua-hong-phan-theu-hoa/", "/dich-vu/trang-phuc-nu/"]
+    related: [`${dress}bo-cuc-hoa-tiet-theu/`, `${dress}lai-tay-ngan/`, "/san-pham/dam-lua-hong-phan-theu-hoa/", "/dich-vu/trang-phuc-nu/"]
   },
   {
     route: crimson, section: "suits-and-jackets",

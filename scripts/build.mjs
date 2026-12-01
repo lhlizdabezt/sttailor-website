@@ -55,7 +55,6 @@ let imageManifest = {};
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
 const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
-const galleryAlbumCoverSizes = "(max-width: 700px) calc(100vw - 62px), (max-width: 1200px) 44vw, 520px";
 // The portrait cover is up to 740px tall: 740 * 1717 / 916 needs ~1387 source pixels.
 // A viewport-width hint would upscale the 480px derivative and blur the fitting.
 const homeHeroSizes = "(max-width: 760px) 1400px, 1717px";
@@ -82,6 +81,14 @@ const editorialGuideHeroSizes = "(max-width: 560px) calc(100vw - 28px), (max-wid
 
 function imageSourceSet(candidates) {
   return candidates.map(({ src, width }) => `${src} ${width}w`).join(", ");
+}
+
+function galleryAlbumCoverSizes({ width, height }) {
+  // The cover frame uses object-fit: contain and clamp(225px, 38vw, 445px).
+  // For a portrait, the image inside the frame is narrower than the frame.
+  const ratio = width / height;
+  const fittedWidth = `clamp(${Math.ceil(225 * ratio)}px, ${(38 * ratio).toFixed(2)}vw, ${Math.ceil(445 * ratio)}px)`;
+  return `(max-width: 700px) min(calc(100vw - 44px), ${fittedWidth}), (max-width: 1200px) min(44vw, ${fittedWidth}), min(550px, ${fittedWidth})`;
 }
 
 function fingerprintedAsset(href, contents) {
@@ -603,7 +610,7 @@ function transformFooter(html, route) {
     );
   html = html
     .replaceAll("{{SHOWROOM_PLACE_URL}}", showroomPlaceUrl)
-    .replace("<!-- SHOWROOM_MAP -->", route === "/lien-he/" ? "" : showroomMapFrame(330, 234));
+    .replace("<!-- SHOWROOM_MAP -->", route === "/lien-he/" ? "" : showroomMapFrame(330, 234, "st-footer-showroom-address"));
   return replaceVisibleAtelier(html);
 }
 
@@ -1129,7 +1136,7 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>See a preview of recent reviews in their original language. The Tripadvisor listing has the full reviews, current ratings and photos shared by clients.<span lang="vi">Xem trước các đánh giá gần đây bằng ngôn ngữ gốc. Trang S.T Tailor trên Tripadvisor có nội dung đầy đủ, điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
+          <p>Preview recent guest reviews. Visit Tripadvisor for the full reviews, current rating and photos shared by clients.<span lang="vi">Xem trước các đánh giá gần đây. Trên Tripadvisor, bạn có thể đọc nội dung đầy đủ, xem điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
         <div class="st-tripadvisor__placeholder">
@@ -1143,6 +1150,7 @@ function transformAbout(html) {
         <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
       </div>
       <div class="st-tripadvisor__actions">
+        <a class="st-tripadvisor__link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read the full reviews</span><span lang="vi">Đọc đánh giá đầy đủ</span></a>
         <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Write a Tripadvisor review</span><span lang="vi">Viết đánh giá trên Tripadvisor</span></a>
       </div>
     </article>
@@ -1228,6 +1236,10 @@ function editorialImagePaths(html) {
   return imagePaths(html).filter((src) => !/(?:logo-sttailor|LinkedInLogo|chu-ky-)/i.test(src));
 }
 
+function galleryDetailImagePaths(html) {
+  return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
+}
+
 function leadImagePreload(html) {
   // Use the same source and sizes as the picture the browser will render.
   // The home page handles its portrait crop with a separate media query.
@@ -1271,7 +1283,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       }
       const srcset = imageSourceSet(candidates);
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
-        : /\bst-gallery-album__cover-image\b/.test(output) ? galleryAlbumCoverSizes
+        : /\bst-gallery-album__cover-image\b/.test(output) ? galleryAlbumCoverSizes(metadata)
         : isSuitFitHero ? suitFitHeroSizes
         : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes
         : responsiveSizes;
@@ -1614,9 +1626,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
   const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
-  // The longer photograph listings get a short paint window before vendor scripts.
+  // Image-led landing pages get a short paint window before vendor scripts.
   // An early interaction still starts GTM immediately, and the deadline still applies.
-  const tagManager = googleTagManagerHead(showcaseHub || isGallery ? 1000 : 0);
+  const tagManager = googleTagManagerHead(sourceFile === "Home.html" || showcaseHub || isGallery ? 1000 : 0);
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";
@@ -1714,7 +1726,7 @@ function assertGalleryPhotoCoverage(assets) {
   const gallery = [...galleryPages.values()].join("\n");
   const refs = imagePaths(gallery).map((src) => decodeURIComponent(src.slice("/media/".length)));
   const galleryAssets = new Set(refs);
-  const closeUpPaths = [...gallery.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
+  const closeUpPaths = galleryDetailImagePaths(gallery);
   for (const [detail, [overview]] of showroomDetailCloseUps) {
     const detailPath = photoSource(detail);
     if (closeUpPaths.filter((src) => src === detailPath).length !== 1 || !galleryAssets.has(photoSource(overview).slice("/media/".length))) {
@@ -1907,7 +1919,9 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const pagePath = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const pageHtml = readFileSync(pagePath, "utf8");
   const main = pageHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
-  const imageLocations = new Set([shareImage, ...editorialImagePaths(main)]);
+  // An album links directly to alternate detail crops of the same exposure.
+  // Include them here so image crawlers can discover them without a repeated thumbnail.
+  const imageLocations = new Set([shareImage, ...editorialImagePaths(main), ...galleryDetailImagePaths(main)]);
   const canonicalMarkdownPath = path.join(dist, markdownAssetPath(route).slice(1));
   const [, descriptionVi] = bilingualPageDescriptions(route, description);
   const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description, descriptionVi });

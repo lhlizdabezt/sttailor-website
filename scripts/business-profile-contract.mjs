@@ -84,6 +84,9 @@ export function showroomMapFailures(html, footer, route) {
       !html.includes(`href="${showroomDirectionsUrl.replaceAll("&", "&amp;")}"`))) {
     failures.push("Contact must provide the showroom map description and a direct Google Maps directions link");
   }
+  if (!contact && (!frame.includes('aria-describedby="st-footer-showroom-address"') || !footer.includes('id="st-footer-showroom-address"'))) {
+    failures.push("The footer map must reference the bilingual showroom address");
+  }
   return failures;
 }
 

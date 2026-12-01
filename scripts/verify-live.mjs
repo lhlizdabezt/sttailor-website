@@ -321,13 +321,19 @@ function galleryImagePaths(html) {
     .filter((src) => !/(?:logo-sttailor|LinkedInLogo)/i.test(src));
 }
 
+function galleryDetailImagePaths(html) {
+  return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
+}
+
 // Compare the deployed page memberships with the source-validated build.
 const gallerySitemapRoutes = [galleryRoute, ...galleryAlbums.map(({ route }) => route)];
 const builtGalleryImages = new Map();
 const liveGalleryImages = new Set();
 for (const route of gallerySitemapRoutes) {
-  const builtPhotos = new Set(galleryImagePaths(readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")));
-  const livePhotos = galleryImagePaths(pages.get(route));
+  const builtHtml = readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8");
+  const liveHtml = pages.get(route);
+  const builtPhotos = new Set([...galleryImagePaths(builtHtml), ...galleryDetailImagePaths(builtHtml)]);
+  const livePhotos = [...galleryImagePaths(liveHtml), ...galleryDetailImagePaths(liveHtml)];
   expect(builtPhotos.size > 0 && livePhotos.length === builtPhotos.size, `${route} differs from the approved photograph count`);
   for (const src of livePhotos) {
     expect(builtPhotos.has(src), `${route} contains an unexpected image: ${src}`);

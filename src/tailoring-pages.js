@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-do-dai-tay-ao-khoac/",
+    source: "GuideJacketSleeveAlteration.html",
+    labels: ["Adjusting the length of jacket sleeves", "Chỉnh chiều dài tay áo khoác"],
+    title: "Adjusting Jacket Sleeve Length | S.T Tailor Client Care",
+    description: "Ask S.T Tailor to assess jacket sleeve length in Ho Chi Minh City. See how working buttonholes, lining and cuff construction affect the available adjustment.",
+    descriptionVi: "Nhờ S.T Tailor kiểm tra chiều dài tay áo khoác tại TP. Hồ Chí Minh. Tìm hiểu cách khuyết cài được, lớp lót và kết cấu cửa tay ảnh hưởng đến mức có thể chỉnh.",
+    image: "/media/2026/11/st-tailor-grey-jacket-cuff-dark-buttons.webp",
+    imageAlt: "Close view of four dark buttons and stitched detail at a grey jacket cuff | Ảnh cận bốn khuy tối và chi tiết thùa chỉ ở cửa tay áo khoác xám"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-cap-quan-tay/",
+    source: "GuideTrouserWaistAlteration.html",
+    labels: ["Taking in or letting out a trouser waistband", "Thu hoặc nới cạp quần tây"],
+    title: "Taking In or Letting Out a Trouser Waistband | S.T Tailor",
+    description: "See what a tailor checks before taking in or letting out trousers, from waistband seam allowance to pocket position and comfort when seated.",
+    descriptionVi: "Xem thợ may kiểm tra gì trước khi thu hoặc nới quần tây, từ phần vải chừa ở cạp đến vị trí túi và độ thoải mái khi ngồi.",
+    image: "/media/2026/11/st-tailor-dark-trousers-waistband-open.webp",
+    imageAlt: "Dark tailored trousers laid flat with the waistband open and inner finish visible | Quần tây may đo tông tối trải phẳng, cạp mở để thấy phần hoàn thiện bên trong"
+  },
+  {
     route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/trao-doi-bang-hai-ngon-ngu/",
     source: "GuideBilingualConsultation.html",
     labels: ["Planning a consultation in two languages", "Chuẩn bị buổi tư vấn may đo bằng hai ngôn ngữ"],

@@ -27,6 +27,8 @@ The dependency lock overrides `sharp` to 0.35.5 because Wrangler's Miniflare dep
 
 Miniflare's HTTP client is also pinned to `undici` 7.30.1, the patched release in its existing major version. The 2026-10-26 audit found vulnerable 7.29.1 in the locked toolchain. Keep this override until upstream resolves a patched version; verify `npm ls undici`, the security audit, build checks and a local Worker smoke test when updating it.
 
+Miniflare also uses `ws` 8.23.0 through the dependency override. It replaces the affected 8.21.0 pin with the patched release for CVE-2026-140009. Keep the override until Wrangler's locked Miniflare dependency resolves a patched version. Verify with `npm ls ws`, `npm audit --audit-level=high` and a local Worker smoke test.
+
 The Cloudflare audit uses GET requests with the existing Actions secret. Its report lists endpoint coverage, public DNS, security settings and Worker binding names/types; it never prints binding values or raw API error text. Restricted endpoints remain explicitly unverified. An unavailable audit produces a warning without invalidating a verified deployment. Do not broaden token permissions automatically.
 
 Keep `source/wordpress` as the approved layout baseline. The owner-requested retirement on 31 October 2026 removes its obsolete social anchor; it does not change the page layouts. Edit build transformations or current modules/styles, and include the derived CSS export when a style change updates it. Stage explicit reviewed paths; do not include unrelated drafts, private business documents, credentials or build output.

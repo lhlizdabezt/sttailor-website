@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-trang-co-mo-rong/duong-rap-vai-va-tay-ao/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseWhiteShirtShoulder.html",
+    labels: ["Shoulder and sleeve on a white spread-collar shirt", "Đường ráp vai và tay áo sơ mi trắng cổ mở rộng"],
+    title: "Shoulder and Sleeve Fit on a White Tailored Shirt | S.T Tailor",
+    description: "See how the sleeve meets the shoulder on a finished white spread-collar shirt by S.T Tailor. Check shoulder width and reach during a fitting.",
+    summary: ["The angled photograph makes the seam between the sleeve and the shoulder easy to see. At a shirt fitting, check how that line sits when your arms are at rest and how the upper back feels when you reach.", "Góc chụp nghiêng làm rõ đường ráp giữa tay áo và vai. Khi thử sơ mi, hãy xem đường ráp nằm ở đâu lúc thả lỏng tay và cảm nhận phần lưng trên khi với tay ra trước."],
+    image: photoSource("white-spread-collar-shirt-shoulder"),
+    imageAlt: "Angled close-up of a white spread-collar shirt showing the curved seam between the shoulder and sleeve | Ảnh cận góc nghiêng sơ mi trắng cổ mở rộng, thấy đường ráp cong giữa vai và tay áo"
+  },
+  {
+    route: "/san-pham/dam-mau-dao-theu-la/lai-tay-ngan/",
+    section: "womenswear",
+    source: "ShowcasePeachDressSleeveHem.html",
+    labels: ["The short sleeve hem of a peach embroidered dress", "Lai tay ngắn của đầm màu đào thêu lá"],
+    title: "Short Sleeve and Hem Finish on a Peach Dress | S.T Tailor",
+    description: "See the folded sleeve hem and fine stitching on a peach embroidered dress by S.T Tailor. Check the sleeve opening and movement at a fitting.",
+    summary: ["Fine stitching runs parallel to the folded opening of this short sleeve. The full dress shows how the quiet finish leaves the leaf embroidery at the neckline and skirt in view.", "Đường chỉ nhỏ chạy song song với mép gập ở cửa tay ngắn. Nhìn toàn bộ chiếc đầm, tay áo hoàn thiện gọn để làm nổi các cụm lá thêu ở cổ và thân váy."],
+    image: photoSource("peach-dress-sleeve-seam"),
+    imageAlt: "Folded short sleeve hem of a peach dress with a fine row of stitching | Lai tay ngắn gập vào trong của đầm màu đào với một hàng chỉ may nhỏ"
+  },
+  {
+    route: "/du-an/thu-suit-xanh-la-dam/thu-phom-quan-nhin-tu-sau/",
+    section: "fittings",
+    source: "ShowcaseGreenSuitTrouserRear.html",
+    labels: ["The trouser line from behind at a deep green suit fitting", "Dáng quần nhìn từ sau trong buổi thử suit xanh lá đậm"],
+    title: "Rear Trouser Fit on a Deep Green Suit | S.T Tailor",
+    description: "Compare two rear views of the trousers at a deep green S.T Tailor suit fitting. See what the stance changes and how to check the knee and hem.",
+    summary: ["Two rear views from the same fitting show the line of the green trousers from the jacket hem to the shoes. Compare an even stance with one foot forward before deciding which folds need a second look.", "Hai góc sau của cùng buổi thử cho thấy dáng quần xanh từ lai áo khoác xuống giày. Hãy so lúc đứng cân hai chân và lúc đặt một chân ra trước để biết nếp nào cần xem lại."],
+    image: photoSource("deep-green-suit-straight-rear-fitting"),
+    imageAlt: "Straight rear view of a client standing with feet apart in a deep green suit at S.T Tailor | Góc sau chính diện của khách đứng hai chân hơi tách trong bộ suit xanh lá đậm tại S.T Tailor"
+  },
+  {
     route: "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-trong-lop-lot/",
     section: "suits-and-jackets",
     source: "ShowcaseLonglineJacketInsideZip.html",

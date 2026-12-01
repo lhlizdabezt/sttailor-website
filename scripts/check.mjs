@@ -301,7 +301,7 @@ for (const route of expectedRoutes) {
   if ((businessSchema?.sameAs ?? []).filter((url) => url === tripadvisorUrl).length !== 1) failures.push(`Official Tripadvisor listing is missing or duplicated in LocalBusiness schema: ${route}`);
   const widgets = [...html.matchAll(/<iframe\b[^>]*>/g)].filter(([tag]) => tag.includes(`src="${tripadvisorEmbedPath}"`));
   if (html.includes("www.jscache.com/wejs") || widgets.length !== Number(route === "/gioi-thieu/")) failures.push(`Tripadvisor widget placement or isolation is incorrect: ${route}`);
-  if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`) || !mainContent.includes(`href="${galleryAlbumRoute("fitting")}"`) || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
+  if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`) || !mainContent.includes(`class="st-tripadvisor__link" href="${tripadvisorUrl}"`) || !mainContent.includes(`href="${galleryAlbumRoute("fitting")}"`) || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
   if (route === "/gioi-thieu/" && !/<\/a>\s*<p class="st-tripadvisor__status" role="status" aria-atomic="true"><\/p>/.test(mainContent)) failures.push("The Tripadvisor preview status must be announced separately from the listing link.");
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
   if (businessSchema?.currenciesAccepted !== "VND") failures.push(`LocalBusiness currency must match the payment page: ${route}`);
@@ -981,14 +981,16 @@ const gallerySitemap = new Map([...sitemap.matchAll(/<url><loc>https:\/\/sttailo
   .map(([, route, entry]) => [route, entry]));
 const gallerySitemapImages = new Set();
 for (const route of [galleryRoute, ...galleryAlbums.map(({ route }) => route)]) {
-  const expectedPhotos = pageEditorialImages.get(route);
+  const html = readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8");
+  const detailCrops = [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
+  const expectedPhotos = new Set([...pageEditorialImages.get(route), ...detailCrops]);
   const sitemapPhotos = [...(gallerySitemap.get(route) ?? "").matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => image);
   if (sitemapPhotos.length !== expectedPhotos.size || [...expectedPhotos].some((src) => !sitemapPhotos.includes(`https://sttailor.com${src}`))) {
-    failures.push(`Gallery image sitemap must list all displayed photographs for ${route}.`);
+    failures.push(`Gallery image sitemap must list all photographs and detail crops for ${route}.`);
   }
   for (const image of sitemapPhotos) gallerySitemapImages.add(image);
 }
-if (gallerySitemapImages.size !== galleryContentImages.length) failures.push("Gallery image sitemap must list every editorial photograph exactly once across the Gallery pages.");
+if (gallerySitemapImages.size !== galleryContentImages.length + galleryCloseUpSources.size) failures.push("Gallery image sitemap must list each photograph and detail crop exactly once across the albums.");
 const galleryLastModified = gallerySitemap.get(galleryRoute)?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
 if (!(Date.parse(galleryLastModified) >= Date.parse("2026-10-15T00:00:00+07:00"))) failures.push("Gallery lastmod predates the newly published client photographs.");
 const watchSitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/phim-thu-do\/[\s\S]*?<\/url>/)?.[0] ?? "";

@@ -705,8 +705,7 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
   html body .st-tripadvisor__embed { --st-review-preview-height: 376px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-self: end; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
-html body .st-tripadvisor__card--reviews .st-tripadvisor__actions > :only-child { grid-column: 1 / -1; }
-html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
+html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }
 html body .st-tripadvisor__link span[lang="vi"] { color: inherit !important; -webkit-text-fill-color: inherit !important; font-size: 15px; }
 html body .st-tripadvisor__actions .st-tripadvisor__link:not(.st-tripadvisor__link--outline) {
   background: #4c3021 !important;
