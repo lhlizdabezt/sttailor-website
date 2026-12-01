@@ -144,6 +144,13 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[
             entry = {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": variants}
             if asset == HOME_HERO:
                 entry.update(build_mobile_hero(image, relative, responsive_root))
+                # This crop is selected at 1400px or more. Encode the useful
+                # landscape candidates without changing the portrait crop.
+                entry["landscape_avif"] = [
+                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=54),
+                     "width": variant["width"]}
+                    for variant in variants if variant["width"] >= min(1200, width)
+                ]
             if home_card:
                 entry["mobile_avif"] = [
                     {"src": build_variant(image, relative, candidate, responsive_root, avif_quality=58), "width": candidate}

@@ -57,6 +57,7 @@ const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-galle
 // A viewport-width hint would upscale the 480px derivative and blur the fitting.
 const homeHeroSizes = "(max-width: 760px) 1400px, 1717px";
 const homeHeroPortraitMedia = "(max-width: 600px) and (orientation: portrait)";
+const homeHeroLandscapeMedia = `not all and ${homeHeroPortraitMedia}`;
 const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 760px) calc(50vw - 24px), (max-width: 1120px) calc(33vw - 30px), min(calc(20vw - 30px), 240px)";
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
@@ -155,14 +156,14 @@ const routes = [
   ["/", "Home.html", "S.T Tailor | Bespoke Tailoring in Ho Chi Minh City", "Bespoke suits, shirts, formalwear and alterations at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Private consultations available.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
   ["/gioi-thieu/", "About.html", "About S.T Tailor | Bespoke Tailoring & Alterations in HCMC", "Meet S.T Tailor in Ho Chi Minh City for bespoke suits, formalwear, clothing alterations, British and Italian cloth, Vietnamese silk and private fittings.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor"],
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
-  ["/gallery/", "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "View S.T Tailor's cloth, fittings, suits, formalwear, womenswear, garment details and showroom in Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-showroom-tailoring-display.jpg", "S.T Tailor showroom and tailoring display | Showroom và khu trưng bày đồ may đo S.T Tailor"],
+  ["/gallery/", "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "View S.T Tailor's cloth, fittings, suits, formalwear, womenswear, garment details and showroom in Ho Chi Minh City.", galleryHeroImage, "Client and tailor reviewing a navy jacket at S.T Tailor | Khách và thợ may cùng xem áo khoác navy tại S.T Tailor"],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
   ["/bang-gia/", "Pricing.html", "Bespoke Tailoring Prices in HCMC | S.T Tailor", "Review starting prices for bespoke suits, shirts, formalwear and clothing alterations before consulting S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   ["/phuong-thuc-thanh-toan/", "Payment.html", "Payment Methods | S.T Tailor HCMC", "Pay S.T Tailor in VND cash, by bank transfer or QR, with international credit/debit cards, or via Apple Pay, Google Pay and Samsung Pay NFC payments.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
   ["/lien-he/", "Contact.html", "Contact S.T Tailor HCMC | Private Consultation", "Contact S.T Tailor by telephone, email, Messenger, Zalo, Instagram or WhatsApp and arrange a private tailoring consultation.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"],
   ["/cam-nang-may-do/", "GuideHub.html", "Tailoring Guide in HCMC | S.T Tailor", "Read practical bilingual guidance from S.T Tailor on choosing cloth, fittings, alterations and caring for tailored garments in Ho Chi Minh City.", "/media/2026/09/fabric-focus-swatch-books.jpg", "Tailoring cloth swatches at S.T Tailor | Mẫu vải may đo tại S.T Tailor"],
   ["/chon-vai-may-do/", "GuideCloth.html", "How to Choose Suit Fabric in HCMC | S.T Tailor", "Choose suit and formalwear cloth by occasion, climate, drape and care with practical bilingual guidance from S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg", "Vitale Barberis Canonico cloth books at S.T Tailor | Sổ mẫu vải Vitale Barberis Canonico tại S.T Tailor"],
-  ["/quy-trinh-thu-do/", "GuideFitting.html", "Bespoke Fitting Process in HCMC | S.T Tailor", "Understand consultation, measurement, fittings, refinement and handover for a bespoke garment at S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-measurement-session.jpg", "Tailor measuring a client during a fitting at S.T Tailor | Thợ may lấy số đo khách trong buổi thử đồ tại S.T Tailor"],
+  ["/quy-trinh-thu-do/", "GuideFitting.html", "Quy trình thử đồ may đo | Bespoke Fittings at S.T Tailor", "Thử đồ may đo tại TP. Hồ Chí Minh. See what to bring to a bespoke fitting, how we check fit as you move, and when to allow for adjustments.", "/media/2026/09/st-tailor-client-measurement-session.jpg", "Tailor measuring a client during a fitting at S.T Tailor | Thợ may lấy số đo khách trong buổi thử đồ tại S.T Tailor"],
   ["/chinh-sua-trang-phuc/", "GuideAlterations.html", "Clothing Alterations in HCMC | S.T Tailor Guide", "Learn what S.T Tailor assesses before altering trouser hems, waists, jacket sleeves and garment repairs in central Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-duk-9926.jpg", "Dark tailored trousers folded to show the inside waistband | Quần tây tối màu gấp để thấy mặt trong cạp quần"],
   ["/bao-quan-giat-la/", "GuideCare.html", "Suit Care & Garment Cleaning Guide | S.T Tailor", "Learn how to air, brush, wash, press, store and pack tailored garments. Find out when to use a professional cleaner or ask S.T Tailor for a minor repair.", "/media/2026/09/st-tailor-gallery-jacket-lining-mannequin.jpg", "Tailored jacket lining and construction at S.T Tailor | Lớp lót và kết cấu áo khoác may đo tại S.T Tailor"],
   [clientCareHubRoute, "ClientCare.html", "Client Care for Bespoke Orders | S.T Tailor", "Find out how to pay for, collect, care for or raise a concern about a tailored garment from S.T Tailor in Ho Chi Minh City.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom for garment collection and aftercare | Showroom S.T Tailor, nơi nhận và chăm sóc trang phục"],
@@ -238,7 +239,7 @@ const vietnameseDescriptions = new Map([
   ["/lien-he/", "Liên hệ qua điện thoại, email, Messenger, Zalo, Instagram hoặc WhatsApp để hẹn tư vấn may đo riêng."],
   ["/cam-nang-may-do/", "Đọc hướng dẫn song ngữ về chọn vải, thử đồ, chỉnh sửa và chăm sóc trang phục may đo."],
   ["/chon-vai-may-do/", "Chọn vải may suit và lễ phục theo dịp sử dụng, khí hậu, độ rủ và cách chăm sóc."],
-  ["/quy-trinh-thu-do/", "Xem từng bước từ tư vấn, lấy số đo, thử và chỉnh phom đến nhận trang phục tại S.T Tailor."],
+  ["/quy-trinh-thu-do/", "Thử đồ may đo tại TP. Hồ Chí Minh. Xem nên mang gì, cách kiểm tra phom khi đứng, ngồi và cử động, cùng thời điểm thử lại trước khi nhận trang phục."],
   ["/chinh-sua-trang-phuc/", "Tìm hiểu nhà may kiểm tra những gì trước khi sửa lai quần, cạp quần, tay áo khoác hoặc xử lý các hư hỏng trên trang phục."],
   ["/bao-quan-giat-la/", "Xem cách hong, chải, giặt, là, cất giữ và mang trang phục may đo khi đi xa. Tìm hiểu khi nào cần giặt chuyên nghiệp hoặc mang đến S.T Tailor sửa nhỏ."],
   [clientCareHubRoute, "Tìm thông tin về thanh toán, nhận và bảo quản đồ may đo, cùng cách trao đổi với nhà may khi cần hỗ trợ."],
@@ -1244,7 +1245,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       }
     }
     if (src === homeHeroImage && metadata.portrait && /\bst-home-v6__hero-media\b/.test(output)) {
-      return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${metadata.portrait_avif}"><source media="${homeHeroPortraitMedia}" srcset="${metadata.portrait}">${output}</picture>`;
+      return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${metadata.portrait_avif}"><source media="${homeHeroPortraitMedia}" srcset="${metadata.portrait}"><source type="image/avif" media="${homeHeroLandscapeMedia}" srcset="${imageSourceSet(metadata.landscape_avif)}" sizes="${homeHeroSizes}">${output}</picture>`;
     }
     if (/\bst-home-editorial__photo\b/.test(output) && metadata.responsive?.length) {
       // Cap the full-width secondary photos at about 2× on phone screens.
@@ -1576,9 +1577,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const shareDimensions = `<meta property="og:image:width" content="${sharePreview.width}"><meta property="og:image:height" content="${sharePreview.height}">`;
   let heroPreload = leadImagePreload(body);
   if (sourceFile === "Home.html" && shareMetadata?.portrait) {
-    const landscapeSizes = imageSourceSet(shareMetadata.responsive);
+    const landscapeSources = imageSourceSet(shareMetadata.landscape_avif);
     heroPreload = `<link rel="preload" as="image" type="image/avif" media="${homeHeroPortraitMedia}" href="${shareMetadata.portrait_avif}" fetchpriority="high">` +
-      `<link rel="preload" as="image" media="not all and ${homeHeroPortraitMedia}" imagesrcset="${landscapeSizes}" imagesizes="${homeHeroSizes}" fetchpriority="high">`;
+      `<link rel="preload" as="image" type="image/avif" media="${homeHeroLandscapeMedia}" imagesrcset="${landscapeSources}" imagesizes="${homeHeroSizes}" fetchpriority="high">`;
   }
   const isWatchPage = route === fittingFilmRoute;
   if (isWatchPage) {

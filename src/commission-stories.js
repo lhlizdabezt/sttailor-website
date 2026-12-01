@@ -157,6 +157,6 @@ export const commissionStories = [
       ["An ivory tone in different light", "Sắc ngà dưới các nguồn sáng", "The cloth looks warmer where the light strikes the front and cooler in the folds of the sleeves. Compare an ivory swatch with the jacket and trousers you plan to wear. Look at the pairing near a window and again under indoor lighting before choosing the cloth.", "Mặt vải ngả ấm ở phần thân trước được chiếu sáng và lạnh hơn ở các nếp tay áo. Hãy đặt mẫu vải màu ngà cạnh áo khoác và quần bạn định phối. Xem cách kết hợp này bên cửa sổ và dưới ánh đèn trong nhà trước khi chọn vải."],
       ["Curved hem and sleeve length", "Lai cong và chiều dài tay", "The angled view shows how the curved hem rises at the side, as well as the cuffs on both sleeves. If you intend to wear the shirt tucked in, try sitting and reaching forward to check how much of the hem stays inside the waistband. Try the cuffs with your watch and jacket to judge how much sleeve shows.", "Ảnh góc nghiêng cho thấy đường lai cong nâng lên ở bên hông và măng sét ở hai tay áo. Nếu định sơ vin, hãy thử ngồi và đưa tay về phía trước để xem phần lai còn nằm trong cạp quần bao nhiêu. Đeo đồng hồ và mặc áo khoác khi thử để xem phần cổ tay sơ mi lộ ra vừa đủ chưa."]
     ],
-    related: [shirtService, whiteShirt, shirtDetails, "/san-pham/quan-tay-toi-mau/", "/chon-vai-may-do/"]
+    related: [`${ivoryShirt}mang-set-khi-deo-dong-ho/`, shirtService, whiteShirt, shirtDetails, "/san-pham/quan-tay-toi-mau/", "/chon-vai-may-do/"]
   }
 ];

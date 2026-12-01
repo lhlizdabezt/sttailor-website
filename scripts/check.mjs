@@ -572,17 +572,23 @@ if (!home.includes('/media/2026/09/st-tailor-client-fitted-suit.jpg') || home.in
 if (!home.includes('rel="preload" as="image"') || !home.includes('fetchpriority="high"')) failures.push("Home hero image preload is missing.");
 const heroImage = home.match(/<img[^>]+class="st-home-v6__hero-media"[^>]+>/)?.[0] ?? "";
 const heroPreloads = home.match(/<link rel="preload" as="image"[^>]+>/g) ?? [];
-const portraitSource = home.match(/<picture><source type="image\/avif" media="([^"]+)" srcset="([^"]+\.avif)"><source media="\1" srcset="([^"]+\.webp)"><img[^>]+class="st-home-v6__hero-media"/) ?? [];
-const [, portraitMedia, portraitPath, portraitFallback] = portraitSource;
+const homeHeroSources = home.match(/<picture><source type="image\/avif" media="([^"]+)" srcset="([^"]+\.avif)"><source media="\1" srcset="([^"]+\.webp)"><source type="image\/avif" media="not all and \1" srcset="([^"]+)" sizes="([^"]+)"><img[^>]+class="st-home-v6__hero-media"/) ?? [];
+const [, portraitMedia, portraitPath, portraitFallback, landscapeSource, landscapeSizes] = homeHeroSources;
 const landscapePreload = heroPreloads.find((tag) => tag.includes(`media="not all and ${portraitMedia}"`)) ?? "";
 const portraitPreload = heroPreloads.find((tag) => tag.includes(`media="${portraitMedia}"`)) ?? "";
 const fullWidthHero = heroImage.match(/\/media\/_responsive\/2026\/06\/background-hero-trang-lien-he-sttailor-1717-[a-f0-9]{12}\.webp/)?.[0] ?? "";
 if (!fullWidthHero || !heroImage.includes('sizes="(max-width: 760px) 1400px, 1717px"') || !heroImage.includes(`${fullWidthHero} 1717w`)) failures.push("Home hero image must offer a compressed native-width candidate for sharp rendering.");
-if (heroPreloads.length !== 2 || !portraitPath || !portraitPreload.includes(`href="${portraitPath}"`) || !portraitPreload.includes('type="image/avif"') || !landscapePreload.includes('imagesizes="(max-width: 760px) 1400px, 1717px"') || /\shref=/.test(landscapePreload)) failures.push("Home hero preloads must match the portrait and landscape sources for their respective viewports.");
-if (heroImage.match(/\bsrcset="([^"]+)"/)?.[1] !== landscapePreload.match(/\bimagesrcset="([^"]+)"/)?.[1]) failures.push("The landscape preload must request the same responsive candidate as the image.");
+if (heroPreloads.length !== 2 || !portraitPath || !portraitPreload.includes(`href="${portraitPath}"`) || !portraitPreload.includes('type="image/avif"') || !landscapeSource || !landscapePreload.includes('type="image/avif"') || !landscapePreload.includes(`imagesizes="${landscapeSizes}"`) || /\shref=/.test(landscapePreload)) failures.push("Home hero preloads must match the portrait and landscape sources for their respective viewports.");
+if (landscapeSource !== landscapePreload.match(/\bimagesrcset="([^"]+)"/)?.[1]) failures.push("The landscape preload must request the same responsive candidate as the image.");
 const fullWidthHeroFile = path.join(dist, fullWidthHero.slice(1));
 const originalHeroFile = path.join(dist, "media/2026/06/background-hero-trang-lien-he-sttailor.webp");
 if (!existsSync(fullWidthHeroFile) || statSync(fullWidthHeroFile).size >= statSync(originalHeroFile).size) failures.push("The native-width hero candidate must be smaller than the original.");
+const landscapeAvifCandidates = [...(landscapeSource ?? "").matchAll(/(\/media\/[^, ]+\.avif) (\d+)w/g)];
+if (landscapeAvifCandidates.length === 0 || landscapeAvifCandidates.at(-1)?.[2] !== "1717" || landscapeAvifCandidates.some(([, src, width]) => {
+  const webp = heroImage.match(new RegExp(`(/media/[^, "]+-${width}-[a-f0-9]{12}\\.webp) ${width}w`))?.[1];
+  const candidate = path.join(dist, src.slice(1));
+  return !webp || !existsSync(candidate) || statSync(candidate).size >= statSync(path.join(dist, webp.slice(1))).size;
+})) failures.push("The matched landscape AVIF candidates must be smaller than their WebP fallbacks.");
 const portraitFile = portraitPath && path.join(dist, portraitPath.slice(1));
 const portraitFallbackFile = portraitFallback && path.join(dist, portraitFallback.slice(1));
 if (!portraitFile || !existsSync(portraitFile) || !portraitFallbackFile || !existsSync(portraitFallbackFile) || !existsSync(fullWidthHeroFile) || statSync(portraitFile).size >= statSync(portraitFallbackFile).size || statSync(portraitFallbackFile).size >= statSync(fullWidthHeroFile).size) failures.push("The portrait AVIF must be smaller than its WebP fallback, and both must be smaller than the landscape candidate.");

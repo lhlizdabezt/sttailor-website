@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/",
+    source: "GuideSendGarmentForRepair.html",
+    labels: ["Sending a garment back for repair", "Gửi trang phục về nhà may để sửa"],
+    title: "Send a Tailored Garment for Repair | S.T Tailor",
+    description: "Arrange a garment repair from outside Ho Chi Minh City. See what order details and photos to share, how to prepare the parcel and when to send it.",
+    descriptionVi: "Sắp xếp sửa trang phục khi bạn ở ngoài TP. Hồ Chí Minh. Xem nên gửi thông tin đơn và ảnh nào, cách chuẩn bị kiện đồ và thời điểm gửi.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Showroom staff and a client holding an S.T Tailor garment bag | Đại diện nhà may và khách cầm túi trang phục S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/thay-doi-don-sau-buoi-thu/",
+    source: "GuideGroupOrderFittingChanges.html",
+    labels: ["Changing a group order after a fitting", "Thay đổi đơn may nhóm sau buổi thử"],
+    title: "Change a Group Tailoring Order After Fitting | S.T Tailor",
+    description: "Tell S.T Tailor which wearer and garments are affected by a group order change. See what to check about shared cloth, revised fittings, prices and handover.",
+    descriptionVi: "Báo nhà may người mặc và món đồ cần thay đổi trong đơn nhóm. Kiểm tra ảnh hưởng đến vải dùng chung, lịch thử, chi phí và cách nhận trang phục.",
+    image: "/media/2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg",
+    imageAlt: "Magenta floral wrap dress and navy suit displayed together at S.T Tailor | Đầm quấn hoa hồng tím và suit navy trưng bày cạnh nhau tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/van-don-chua-cap-nhat/",
     source: "GuideDeliveryTrackingDelay.html",
     labels: ["When garment tracking stops updating", "Khi vận đơn trang phục chưa cập nhật"],

@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-mau-nga-co-nhon/mang-set-khi-deo-dong-ho/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseIvoryShirtWatchCuff.html",
+    labels: ["An ivory shirt cuff worn with a watch", "Măng sét sơ mi màu ngà khi đeo đồng hồ"],
+    title: "Ivory Shirt Cuff Fit With a Watch | S.T Tailor",
+    description: "See the button cuffs on a finished ivory S.T Tailor shirt. Check cuff room with a watch and how the shirt sleeve sits under a jacket.",
+    summary: ["An angled view of the finished ivory shirt shows the button cuffs and curved hem. Bring your usual watch to a fitting so we can check the cuff while your wrist is at rest and in motion.", "Ảnh góc nghiêng của sơ mi màu ngà đã hoàn thiện cho thấy măng sét cài khuy và lai cong. Hãy mang đồng hồ bạn thường đeo để nhà may kiểm tra măng sét khi thả lỏng cổ tay và khi cử động."],
+    image: "/media/2026/11/st-tailor-ivory-point-collar-shirt-three-quarter.jpg",
+    imageAlt: "Angled view of an ivory shirt on a form showing its button cuffs and curved hem | Sơ mi màu ngà trên ma-nơ-canh nhìn nghiêng, thấy măng sét cài khuy và lai cong"
+  },
+  {
+    route: "/du-an/suit-le-phuc-navy/phoi-ca-vat-do-ruou/",
+    section: "client-work",
+    source: "ShowcaseNavySuitBurgundyTie.html",
+    labels: ["A navy formal suit with a burgundy tie", "Suit lễ phục navy phối cà vạt đỏ rượu"],
+    title: "Navy Formal Suit With a Burgundy Tie | S.T Tailor",
+    description: "See a client’s navy formal suit with a white shirt, burgundy tie and black shoes. Compare colour, tie knot and overall proportions at a fitting.",
+    summary: ["A white collar frames the burgundy tie in the full-length client portrait. See how the tie reads against navy and what to check with your own shirt and jacket.", "Cổ sơ mi trắng làm nổi cà vạt đỏ rượu trong ảnh toàn thân của khách. Xem sắc cà vạt trên nền navy và các điểm nên kiểm tra khi thử với sơ mi và áo khoác của bạn."],
+    image: "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg",
+    imageAlt: "Front view of a client in a navy suit, white shirt, burgundy tie and black shoes | Góc chính diện khách mặc suit navy, sơ mi trắng, cà vạt đỏ rượu và giày đen"
+  },
+  {
     route: "/san-pham/quan-tay-ca-ro-xam/mieng-tui-ben/",
     section: "shirts-and-trousers",
     source: "ShowcaseGreyCheckedTrouserPocket.html",
