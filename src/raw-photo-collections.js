@@ -107,8 +107,8 @@ const collections = [
     summary: ["Showroom photographs capture clients turning, checking cuffs or sitting while discussing cloth. Each position reveals something different about the fit.", "Ảnh tại nhà may ghi lại khách xoay người, kiểm tra măng sét hoặc ngồi trao đổi về vải. Mỗi tư thế cho thấy một khía cạnh khác của phom đồ."],
     description: "See client fittings at S.T Tailor in standing, seated and side views. Compare jacket fronts, sleeve movement and the trouser line.",
     photos: [
-      ["navy-blazer-fitting-hand-in-trouser-pocket", "Standing client in a navy blazer and grey trousers with one hand in a pocket.", "Khách đứng trong blazer navy và quần xám, một tay đặt trong túi quần."],
-      ["navy-blazer-fitting-waist-and-lower-sleeve", "Closer view of the navy blazer at the waist with grey trousers and a relaxed sleeve.", "Góc cận blazer navy ở eo cùng quần xám, tay áo ở tư thế thả lỏng."],
+      ["navy-blazer-fitting-hand-in-trouser-pocket", "Standing client in a navy blazer and grey trousers with both hands in the trouser pockets.", "Khách đứng trong blazer navy và quần xám, hai tay đặt trong túi quần."],
+      ["navy-blazer-fitting-waist-and-lower-sleeve", "Client with one hand at the front of his navy blazer and the other arm lowered beside grey trousers.", "Khách đặt một tay trước blazer navy, tay còn lại buông dọc bên quần xám."],
       ["navy-blazer-fitting-shoulder-in-profile", "Client turns in a navy blazer to check sleeve and shoulder from the side.", "Khách xoay người trong blazer navy để quan sát tay và vai áo từ bên hông."],
       ["navy-blazer-fitting-forward-reach", "Side view of a client reaching forward to check sleeve movement in a navy blazer.", "Góc nghiêng khách đưa tay ra trước để thử độ thoải mái của tay blazer navy."],
       ["navy-blazer-seated-with-cloth-at-table", "Client in a navy blazer leans towards cloth samples on a small showroom table.", "Khách mặc blazer navy nghiêng người xem mẫu vải trên bàn nhỏ tại nhà may."],

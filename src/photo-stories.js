@@ -331,7 +331,7 @@ const stories = [
       ["Navy, grey and brown", "Xanh navy, xám và nâu", "The outfit keeps a tailored line with an open collar. Grey trousers and brown leather shoes bring a softer contrast to the dark blazer.", "Tổng thể vẫn gọn gàng khi để cổ sơ mi mở. Quần xám và giày da nâu tạo độ tương phản vừa phải với blazer tối màu."],
       ["The same jacket at rest", "Phom áo khi ngồi", "The seated views show how the sleeve and front crease as the wearer leans forward or crosses his legs. Bring the shirt and trousers you expect to wear most often to the fitting.", "Ảnh ngồi cho thấy nếp tay áo và thân trước khi khách nghiêng người hoặc bắt chéo chân. Khi thử đồ, hãy mang sơ mi và quần bạn thường dự định phối."]
     ],
-    related: [blazer, "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/quy-trinh-thu-do/"]
+    related: [`${navyBlazer}thu-tui-quan-cung-ao-khoac/`, blazer, "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/quy-trinh-thu-do/"]
   },
   {
     route: navySuit, section: "suits-and-jackets",

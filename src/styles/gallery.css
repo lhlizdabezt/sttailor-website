@@ -1,0 +1,187 @@
+.st-gallery-page--single .st-gallery-album {
+  --album-text: #3a2015;
+  --album-accent: #693d29;
+  --album-rule: #946e53;
+  --album-paper: #f7ecdc;
+}
+
+.st-gallery-page--single .st-gallery-album--dark {
+  --album-text: #fff3e3;
+  --album-accent: #f0c892;
+  --album-rule: #a67550;
+  --album-paper: #4b3023;
+}
+
+html body #main-content .st-gallery-page--single .st-gallery-album {
+  padding-block: clamp(24px, 4vw, 56px) clamp(42px, 7vw, 100px) !important;
+  color: var(--album-text);
+}
+
+.st-gallery-album__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  gap: clamp(24px, 5vw, 76px);
+  align-items: center;
+}
+
+.st-gallery-album__title { min-width: 0; }
+
+html body #main-content .st-gallery-album__kicker {
+  margin: 0 0 15px;
+  color: var(--album-accent);
+  font: 650 var(--st-eyebrow-size)/1.45 var(--st-vietnamese);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.st-gallery-album__kicker > [lang="vi"] {
+  display: block;
+  margin-block-start: 3px;
+  font-size: .9em;
+  letter-spacing: .03em;
+  text-transform: none;
+}
+
+html body #main-content .st-gallery-album__title h1 {
+  margin: 0;
+  color: var(--album-text) !important;
+  -webkit-text-fill-color: var(--album-text) !important;
+  font: 600 clamp(37px, 5.1vw, 76px)/1.04 var(--st-wordmark) !important;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+html body #main-content .st-gallery-page--single :is(h1, .st-gallery-album__photos-title) > [lang="vi"] {
+  color: var(--album-accent) !important;
+  -webkit-text-fill-color: var(--album-accent) !important;
+  font: 500 clamp(18px, 2.45vw, 34px)/1.25 var(--st-vietnamese) !important;
+  letter-spacing: 0 !important;
+  margin-block-start: .4em !important;
+}
+
+html body #main-content .st-gallery-album__context {
+  margin: clamp(12px, 2.2vw, 28px) 0 0;
+  color: var(--album-text);
+  font: 400 clamp(17px, 1.65vw, 22px)/1.5 var(--st-vietnamese);
+}
+
+html body #main-content .st-gallery-album__context > [lang="vi"],
+html body #main-content .st-gallery-album__intro .st-prose-pair > [lang="vi"] {
+  color: var(--album-accent);
+  -webkit-text-fill-color: var(--album-accent);
+  font-family: var(--st-vietnamese);
+  font-size: clamp(15px, 1.25vw, 17px) !important;
+}
+
+html body #main-content .st-gallery-page--single figure.st-gallery-album__cover {
+  padding: clamp(8px, 1.2vw, 15px);
+  border: 1px solid var(--album-rule);
+  background: var(--album-paper) !important;
+}
+
+.st-gallery-album__cover > picture { display: block; }
+
+html body #main-content .st-gallery-album__cover .st-gallery-album__cover-image {
+  display: block;
+  width: 100%;
+  height: clamp(225px, 38vw, 445px) !important;
+  object-fit: contain !important;
+  background: var(--album-paper);
+  transform: none !important;
+}
+
+.st-gallery-album__cover > figcaption {
+  padding: 11px 4px 2px;
+  border-block-start: 1px solid var(--album-rule);
+  color: var(--album-text);
+  font: 450 15px/1.5 var(--st-vietnamese);
+}
+
+.st-gallery-album__cover > figcaption [lang="vi"] {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--album-accent);
+  font-size: 14px;
+}
+
+.st-gallery-album__intro {
+  margin-block: clamp(24px, 4vw, 56px);
+  padding-block: clamp(18px, 3vw, 30px);
+  border-block: 1px solid var(--album-rule);
+}
+
+html body #main-content .st-gallery-album__intro > p {
+  margin: 0;
+  color: var(--album-text);
+  font: 400 clamp(17px, 1.45vw, 20px)/1.6 var(--st-vietnamese);
+}
+
+html body #main-content .st-gallery-album__photos-title {
+  margin: 0 0 16px;
+  color: var(--album-text) !important;
+  -webkit-text-fill-color: var(--album-text) !important;
+  font: 500 clamp(28px, 3.45vw, 44px)/1.1 var(--st-wordmark) !important;
+}
+
+html body #main-content .st-gallery-page--single .st-gallery-album__photos-title > [lang="vi"] {
+  font-size: clamp(17px, 1.6vw, 21px) !important;
+}
+
+html body #main-content .st-gallery-series-index {
+  max-width: 1120px;
+  margin: clamp(22px, 4vw, 42px) auto 0;
+}
+
+html body #main-content .st-gallery-series-index summary,
+html body #main-content .st-gallery-series-index a,
+html body #main-content .st-gallery-archive-link:target {
+  display: grid;
+  align-content: center;
+  min-height: 48px;
+  padding: 9px 13px;
+  border: 1px solid #8a5f44;
+  background: #fff9ee;
+  color: #3a2116;
+  font: 550 16px/1.5 var(--st-vietnamese);
+  text-decoration: none;
+}
+
+.st-gallery-series-index summary { cursor: pointer; }
+.st-gallery-series-index summary::after { content: "+"; grid-area: 1 / 2 / span 2; align-self: center; justify-self: end; }
+.st-gallery-series-index[open] summary::after { content: "−"; }
+.st-gallery-series-index [lang="vi"],
+.st-gallery-archive-link:target > [lang="vi"] { color: #6c442e; font-size: .91em; }
+.st-gallery-series-index a,
+.st-gallery-archive-link:target,
+.st-gallery-numpad__card { scroll-margin-top: 110px; }
+.st-gallery-archive-link { display: none; }
+
+.st-gallery-series-index ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-gallery-series-index li { display: grid; margin: 0; }
+
+html body #main-content .st-gallery-series-index :is(summary, a):is(:focus-visible, :hover, :target, :has(:target)),
+html body #main-content .st-gallery-numpad__card:is(:target, :has(:target)) {
+  background: #f4dfc3 !important;
+  outline: 2px solid #6c371e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .st-gallery-series-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .st-gallery-album__hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .st-gallery-series-index ul { grid-template-columns: minmax(0, 1fr); }
+}

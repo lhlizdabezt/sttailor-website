@@ -61,6 +61,10 @@
     font-size: var(--st-control-translation-size) !important;
   }
 
+  .st-site-frame .st-home-editorial__link > [lang="vi"] {
+    font-size: clamp(15px, 1.35vw, 18px) !important;
+  }
+
   .st-site-frame :is(
     .st-home-v6__kicker, .st-lux-eyebrow, .st-about-atelier-panel__eyebrow,
     .st-page-kicker, .st-service-folio__eyebrow, .st-gallery-kicker, .st-gallery-film__kicker,
@@ -191,7 +195,7 @@ main { display: block; width: 100%; overflow: hidden; }
 /* The remaining Services material retains the WordPress layout but uses fonts with dependable Vietnamese glyph coverage. */
 .st-service-page,
 .st-service-page * { min-width: 0; }
-.st-service-page :is(h1, h2, h3, .st-page-kicker, .st-service-commission-map__catalogue > article > span) { font-family: var(--st-wordmark) !important; font-weight: 600 !important; letter-spacing: .012em !important; }
+.st-service-page :is(h1, h2, h3, .st-page-kicker) { font-family: var(--st-wordmark) !important; font-weight: 600 !important; letter-spacing: .012em !important; }
 .st-service-page :is(p, li, small, em, a, span) { font-family: var(--st-vietnamese) !important; font-variant-ligatures: common-ligatures; }
 .st-service-page :is(h1, h2, h3) [lang="vi"],
 .st-service-page .st-page-kicker [lang="vi"],
@@ -208,13 +212,12 @@ main { display: block; width: 100%; overflow: hidden; }
   align-items: flex-start;
   justify-content: center;
   min-height: 58px;
-  margin-top: 14px;
   padding: 8px 14px;
   border: 1px solid currentColor;
   color: #653a25;
   font: 600 15px/1.35 var(--st-vietnamese);
 }
-.st-service-page .st-service-commission-map__gallery-link:hover { background: #fff8ee; text-decoration: underline; }
+.st-service-page .st-service-commission-map__gallery-link:is(:hover, :focus-visible) { background: #fff8ee; }
 .st-service-page .st-service-booking h2 { font-family: var(--st-wordmark) !important; font-weight: 600 !important; }
 html body .st-service-booking__inner {
   display: grid !important;
@@ -289,7 +292,7 @@ html body .st-gallery-page .st-gallery-album__actions > a { margin: 0; }
   .st-gallery-page .st-gallery-album__actions { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Gallery chapter navigator: a tactile 3x3 heritage index that jumps to each photographic album. */
+/* Gallery chapter navigator for the nine photographic albums. */
 html body .st-gallery-numpad { position: relative !important; padding: clamp(68px, 9vw, 120px) 0 !important; overflow: hidden !important; background: #ead2b7 !important; color: #3a2116 !important; }
 #gallery-chapters { scroll-margin-block-start: 115px; }
 #gallery-chapters:focus-visible { outline: 2px solid #6c371e; outline-offset: -4px; }
@@ -343,6 +346,21 @@ html body .st-gallery-numpad__card:focus-visible { outline: 2px solid #6c371e !i
 .stpr-ledger .stpr-next-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html body #st-pricing-v5.stpr-ledger :is(.stpr-next-card, .stpr-cta) .stpr-action { font-size: 15px !important; }
 html body #st-pricing-v5.stpr-ledger :is(.stpr-card__copy, .stpr-next-card p:not(.stpr-eyebrow)) { font-size: 1rem !important; line-height: 1.55 !important; }
+html body #st-pricing-v5.stpr-ledger .stpr-next-card { min-height: 0 !important; gap: 14px; }
+html body #st-pricing-v5.stpr-ledger .stpr-next-card > .stpr-eyebrow { margin: 0 !important; }
+html body #st-pricing-v5.stpr-ledger .stpr-next-card > p:not(.stpr-eyebrow) { margin: 0 0 8px !important; }
+html body #st-pricing-v5.stpr-ledger .stpr-next-card > .stpr-action {
+  width: 100%;
+  align-self: stretch !important;
+}
+html body #st-pricing-v5.stpr-ledger .stpr-action:focus-visible {
+  outline: 2px solid var(--st-control-outline) !important;
+  outline-offset: 4px !important;
+  transform: none !important;
+}
+html body #st-pricing-v5.stpr-ledger :is(.stpr-next-card--gallery, .stpr-cta) .stpr-action:focus-visible {
+  outline-color: var(--st-control-outline-light) !important;
+}
 
 /* The approved six direct contact channels complete two balanced rows instead of leaving empty tracks. */
 html body .st-contact-page--v2 .st-contact-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-rows: 1fr; }
@@ -687,6 +705,7 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
   html body .st-tripadvisor__embed { --st-review-preview-height: 376px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-self: end; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
+html body .st-tripadvisor__card--reviews .st-tripadvisor__actions > :only-child { grid-column: 1 / -1; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-decoration: none !important; }
 html body .st-tripadvisor__link span[lang="vi"] { color: inherit !important; -webkit-text-fill-color: inherit !important; font-size: 15px; }
 html body .st-tripadvisor__actions .st-tripadvisor__link:not(.st-tripadvisor__link--outline) {
@@ -973,7 +992,6 @@ html body .st-home-editorial {
   font: 500 clamp(18px, 2vw, 25px)/1.3 var(--st-vietnamese);
 }
 .st-home-editorial__intro p {
-  max-width: 58ch;
   margin: 0;
   color: #fff8ed;
   font: 400 16px/1.6 var(--st-vietnamese);
@@ -1027,7 +1045,7 @@ html body .st-home-editorial__frame {
 html body .st-home-editorial__link {
   display: grid;
   align-content: center;
-  min-height: 84px;
+  min-height: 76px;
   padding: 10px;
   border: 1px solid #b98e65;
   color: inherit;
@@ -1049,6 +1067,21 @@ html body .st-home-editorial__link {
 html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2e20; }
 .st-home-editorial__link:focus-visible::after { outline: 2px solid #f0d1a8; outline-offset: -4px; }
 .st-home-editorial__frame:is(:hover, :focus-within) .st-home-editorial__photo { transform: scale(1.03); }
+
+@media (min-width: 441px) {
+  @supports (grid-template-rows: subgrid) {
+    html body .st-home-editorial__frame {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .st-home-editorial__copy {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
+}
 
 @media (max-width: 1120px) {
   .st-home-editorial__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1815,53 +1848,14 @@ html body .st-suit-fit .st-guide-next {
   }
 }
 
-/* The initial estimate follows the content in each chapter and the responsive
-   grid. After layout, auto keeps the measured size. Fragment navigation lays
-   out the target album and all preceding albums before moving focus. */
 @media screen {
-  .st-gallery-page--albums .st-gallery-album:not(:target, :has(:target, ~ .st-gallery-album:target, ~ .st-gallery-album :target)) {
-    content-visibility: auto;
-  }
-  .st-gallery-page--albums .st-gallery-album {
-    contain-intrinsic-block-size: auto calc(660px
-      + var(--st-album-grid-photos) * 155px + var(--st-album-story-photos) * 150px
-      + var(--st-album-stories) * 560px + var(--st-album-film) * 1000px);
-  }
   .st-footer-v7.st-footer-v8 {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 1320px;
   }
 }
-@media screen and (max-width: 899px) {
-  .st-gallery-page--albums .st-gallery-album {
-    contain-intrinsic-block-size: auto calc(450px
-      + var(--st-album-grid-photos) * 250px + var(--st-album-story-photos) * 190px
-      + var(--st-album-stories) * 650px + var(--st-album-film) * 1000px);
-  }
-}
-@media screen and (min-width: 861px) and (max-width: 899px) {
-  .st-gallery-page--albums .st-gallery-album {
-    contain-intrinsic-block-size: auto calc(650px
-      + var(--st-album-grid-photos) * 250px + var(--st-album-story-photos) * 130px
-      + var(--st-album-stories) * 550px + var(--st-album-film) * 1000px);
-  }
-}
 @media screen and (max-width: 680px) {
   .st-footer-v7.st-footer-v8 { contain-intrinsic-block-size: auto 2300px; }
-}
-@media screen and (max-width: 599px) {
-  .st-gallery-page--albums .st-gallery-album {
-    contain-intrinsic-block-size: auto calc(350px
-      + var(--st-album-grid-photos) * (125vw + 5px) + var(--st-album-story-photos) * 38vw
-      + var(--st-album-stories) * 720px + var(--st-album-film) * 1000px);
-  }
-}
-@media screen and (max-width: 440px) {
-  .st-gallery-page--albums .st-gallery-album {
-    contain-intrinsic-block-size: auto calc(320px
-      + var(--st-album-grid-photos) * (125vw + 5px) + var(--st-album-story-photos) * (125vw + 20px)
-      + var(--st-album-stories) * 440px + var(--st-album-film) * 1000px);
-  }
 }
 @media (max-width: 860px) { html body .st-info-hero__grid, html body .st-info-section { grid-template-columns: 1fr !important; } html body .st-info-hero__image { min-height: min(115vw, 620px) !important; } html body .st-info-section { gap: 22px !important; } html body .st-info-next .st-info-shell { align-items: stretch !important; flex-direction: column !important; } }
 @media (max-width: 560px) { html body .st-info-shell { width: calc(100% - 32px) !important; } html body .st-info-hero { padding: 58px 0 !important; } html body .st-info-hero::before { inset: 8px !important; } html body .st-info-hero__image { min-height: 112vw !important; box-shadow: 8px 8px 0 rgba(87, 45, 26, .18) !important; } html body .st-info-hero__link, html body .st-info-next a { width: 100% !important; } }
@@ -3217,9 +3211,25 @@ html body #main-content .st-lux-about .st-lux-facts dd { font-size: 1rem !import
 @media (min-width: 861px) {
   html body #main-content .st-lux-about .st-lux-facts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
-html body #main-content .st-service-page--folio .st-service-commission-map__catalogue p {
+html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article {
+  min-height: 0 !important;
+  justify-content: flex-start !important;
+}
+html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article > p {
+  max-width: none !important;
+  margin: 14px 0 18px !important;
   font-size: 16px !important;
   line-height: 1.65 !important;
+}
+.st-service-commission-map__links {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 8px;
+  margin-top: auto;
 }
 html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__cloth h3 {
   font-size: clamp(19px, 1.8vw, 25px) !important;
@@ -3253,7 +3263,20 @@ html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
 }
 @media (min-width: 781px) {
   html body #main-content .st-service-page--folio .st-service-commission-map__catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article:nth-child(n) { grid-column: auto !important; min-height: 0 !important; }
+  html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article:nth-child(n) { grid-column: auto !important; }
+  @supports (grid-template-rows: subgrid) {
+    html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article {
+      display: grid !important;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .st-service-commission-map__links {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      margin-top: 0;
+    }
+  }
 }
 @media (min-width: 1180px) {
   html body #main-content .st-service-page--folio .st-service-commission-map__catalogue { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
@@ -3262,7 +3285,7 @@ html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
   html body #main-content .st-service-page--folio .st-service-commission-map__catalogue h2 > span[lang="vi"] { font-size: 16px !important; }
 }
 
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead) a:any-link {
+html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note) a:any-link {
   display: inline-block;
   max-inline-size: 100%;
   padding: 0 .18em;
@@ -3274,7 +3297,7 @@ html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showca
   text-underline-offset: .15em;
   overflow-wrap: anywhere;
 }
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead) a:focus-visible {
+html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note) a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -3306,6 +3329,15 @@ html body #main-content .st-contact-map__note {
 }
 html body #main-content .st-contact-map__note > [lang] { display: block; }
 html body #main-content .st-contact-map__note > [lang="vi"] { margin-block-start: 5px; }
+html body #main-content .st-contact-map__note a:any-link {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 .18em !important;
+  border-color: currentColor !important;
+  background-color: transparent !important;
+  font: inherit !important;
+  text-decoration: underline !important;
+}
 html body #main-content .st-contact-map__actions > a {
   color: #4e3020 !important;
   -webkit-text-fill-color: #4e3020 !important;

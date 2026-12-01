@@ -105,7 +105,12 @@ function updateWidget() {
   if (branding && !branding.querySelector(".st-tripadvisor__text-mark")) {
     const textMark = document.createElement("span");
     textMark.className = "st-tripadvisor__text-mark";
-    textMark.textContent = "Tripadvisor";
+    const mark = document.createElement("img");
+    mark.src = "/icons/tripadvisor-logomark.svg";
+    mark.width = 22;
+    mark.height = 14;
+    mark.alt = "";
+    textMark.append(mark, "Tripadvisor");
     branding.append(textMark);
   }
   // Reviews can arrive even if the provider's separate logo request is delayed or blocked.

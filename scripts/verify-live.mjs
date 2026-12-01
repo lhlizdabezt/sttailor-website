@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-albums.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
 import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
@@ -167,7 +168,7 @@ for (const route of routes) {
   expect(footer.split(`href="${tripadvisorProfile}"`).length === 2 && !footer.includes("st-footer-v7__tripadvisor") && !footer.includes("socialButtonRate") && !footer.includes("Rate us on Tripadvisor"), `${route} footer has a missing or duplicated Tripadvisor link, or still contains the removed rate widget`);
   const reviewEmbed = [...pageHtml.matchAll(/<iframe\b[^>]*>/g)].filter(([tag]) => tag.includes(`src="${tripadvisorEmbedPath}"`));
   expect(!pageHtml.includes("www.jscache.com/wejs") && reviewEmbed.length === Number(route === "/gioi-thieu/"), `${route} has incorrect Tripadvisor widget placement`);
-  if (route === "/gioi-thieu/") expect(reviewEmbed[0]?.[0].includes('loading="lazy"') && reviewEmbed[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') && pageHtml.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorProfile}"`) && pageHtml.includes(`class="st-tripadvisor__link" href="${tripadvisorProfile}"`) && pageHtml.includes('href="/gallery/#album-fitting"'), "About page lost its lazy Tripadvisor preview, independent listing links or fitting album link");
+  if (route === "/gioi-thieu/") expect(reviewEmbed[0]?.[0].includes('loading="lazy"') && reviewEmbed[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') && pageHtml.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorProfile}"`) && pageHtml.includes("https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html") && pageHtml.includes(`href="${galleryAlbumRoute("fitting")}"`), "About page lost its lazy Tripadvisor preview, independent review and listing links or fitting album link");
   const footerLinks = new Set([...footer.matchAll(/\bhref="(\/[^"]*)"/g)].map((match) => match[1]));
   for (const publishedRoute of routes) expect(footerLinks.has(publishedRoute), `${route} footer omits ${publishedRoute}`);
   expect(footer.includes('class="st-footer-v7__bottom st-footer-v8__legal"') && footer.includes('aria-label="Client policies"'), `${route} has no client-policy bar at the footer edge`);
@@ -306,28 +307,37 @@ expect(home.includes('"OfferCatalog"'), "OfferCatalog structured data is missing
 expect(home.includes('"SiteNavigationElement"'), "SiteNavigationElement structured data is missing");
 expect(pages.get("/dich-vu/").includes('"Service"'), "Services structured data is missing");
 
-const galleryHtml = pages.get("/gallery/");
+const galleryHtml = pages.get(galleryRoute);
+const womenswearAlbumHtml = pages.get(galleryAlbumRoute("womenswear"));
 const filmPath = "/media/2026/09/st-tailor-womenswear-fitting-film.mp4";
 const posterPath = "/media/2026/09/st-tailor-womenswear-fitting-poster.webp";
-const filmTag = galleryHtml.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
-expect((galleryHtml.match(/<video\b/gi) || []).length === 1 && /\bcontrols\b/.test(filmTag) && /\bpreload="none"/.test(filmTag) && !/\bautoplay\b/.test(filmTag) && filmTag.includes(`poster="${posterPath}"`) && filmTag.includes(`src="${filmPath}"`), "Gallery fitting film is missing or loads without user intent");
+const filmTag = womenswearAlbumHtml.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
+expect((womenswearAlbumHtml.match(/<video\b/gi) || []).length === 1 && !galleryHtml.includes("<video ") && /\bcontrols\b/.test(filmTag) && /\bpreload="none"/.test(filmTag) && !/\bautoplay\b/.test(filmTag) && filmTag.includes(`poster="${posterPath}"`) && filmTag.includes(`src="${filmPath}"`), "Womenswear album fitting film is missing or loads without user intent");
 const watchHtml = pages.get("/phim-thu-do/");
-expect(galleryHtml.includes('href="/phim-thu-do/"') && !galleryHtml.includes('"@type":"VideoObject"') && watchHtml.includes('"@type":"VideoObject"') && watchHtml.includes(`"contentUrl":"${origin}${filmPath}"`) && watchHtml.includes(`src="${filmPath}"`), "Fitting watch page, VideoObject or Gallery link is missing");
+expect(womenswearAlbumHtml.includes('href="/phim-thu-do/"') && !womenswearAlbumHtml.includes('"@type":"VideoObject"') && watchHtml.includes('"@type":"VideoObject"') && watchHtml.includes(`"contentUrl":"${origin}${filmPath}"`) && watchHtml.includes(`src="${filmPath}"`), "Fitting watch page, VideoObject or Gallery link is missing");
 function galleryImagePaths(html) {
   return [...html.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^"]+)"[^>]*>/gi)]
     .map((match) => match[1])
     .filter((src) => !/(?:logo-sttailor|LinkedInLogo)/i.test(src));
 }
 
-// The build check compares this document against the approved source images.
-// Compare the deployed document with the checked build for this release.
-const builtGalleryImages = new Set(galleryImagePaths(readFileSync(path.join(dist, "gallery", "index.html"), "utf8")));
-const galleryImages = galleryImagePaths(galleryHtml);
-const liveGalleryImages = new Set(galleryImages);
-expect(builtGalleryImages.size > 0, "The built Gallery has no editorial images");
-expect(liveGalleryImages.size === galleryImages.length, "The live Gallery repeats an editorial image");
-for (const src of builtGalleryImages) expect(liveGalleryImages.has(src), `The live Gallery is missing ${src}`);
-for (const src of liveGalleryImages) expect(builtGalleryImages.has(src), `The live Gallery contains an unexpected image: ${src}`);
+// Compare the deployed page memberships with the source-validated build.
+const gallerySitemapRoutes = [galleryRoute, ...galleryAlbums.map(({ route }) => route)];
+const builtGalleryImages = new Map();
+const liveGalleryImages = new Set();
+for (const route of gallerySitemapRoutes) {
+  const builtPhotos = new Set(galleryImagePaths(readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")));
+  const livePhotos = galleryImagePaths(pages.get(route));
+  expect(builtPhotos.size > 0 && livePhotos.length === builtPhotos.size, `${route} differs from the approved photograph count`);
+  for (const src of livePhotos) {
+    expect(builtPhotos.has(src), `${route} contains an unexpected image: ${src}`);
+    expect(!liveGalleryImages.has(src), `Gallery repeats an editorial image: ${src}`);
+    liveGalleryImages.add(src);
+  }
+  if (route !== galleryRoute) expect(galleryHtml.includes(`href="${route}" class="st-gallery-numpad__card"`), `Gallery hub does not link directly to ${route}`);
+  builtGalleryImages.set(route, builtPhotos);
+}
+expect(builtGalleryImages.get(galleryRoute).size === 1 && galleryAlbums.length === 9, "Gallery hub must present its own cover and nine dedicated albums");
 for (const asset of ["st-tailor-made-to-measure-stories-gallery.jpg", "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg", "st-tailor-magenta-floral-wrap-dress-full-length.jpg", "st-tailor-magenta-floral-wrap-dress-detail.jpg", "st-tailor-showroom-exterior-evening.jpg"]) {
   const path = `/media/2026/09/${asset}`;
   expect(liveGalleryImages.has(path), `Gallery must show ${asset}`);
@@ -484,9 +494,12 @@ for (const [route, pageDate] of pageDates) {
 expect(sitemapText.includes("xmlns:image="), "Image sitemap namespace is missing");
 expect(sitemapText.includes("<image:image>"), "Image sitemap entries are missing");
 expect(!sitemapText.includes("/media/sources/"), "Image sitemap exposes an original archive download");
-const gallerySitemap = sitemapText.match(/<url><loc>https:\/\/sttailor\.com\/gallery\/[\s\S]*?<\/url>/)?.[0] ?? "";
-const gallerySitemapImages = [...gallerySitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
-expect(gallerySitemapImages.length === builtGalleryImages.size && [...builtGalleryImages].every((src) => gallerySitemapImages.includes(`${origin}${src}`)), "Gallery sitemap must contain every editorial image in the build exactly once");
+const gallerySitemap = new Map([...sitemapText.matchAll(/<url><loc>(https:\/\/sttailor\.com\/gallery\/(?:[\w-]+\/)?)<\/loc>([\s\S]*?)<\/url>/g)]
+  .map(([, url, entry]) => [url, [...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1])]));
+for (const [route, builtPhotos] of builtGalleryImages) {
+  const sitemapPhotos = gallerySitemap.get(`${origin}${route}`) ?? [];
+  expect(sitemapPhotos.length === builtPhotos.size && [...builtPhotos].every((src) => sitemapPhotos.includes(`${origin}${src}`)), `${route} sitemap entry must list each of its own photographs exactly once`);
+}
 const watchSitemap = sitemapText.match(/<url><loc>https:\/\/sttailor\.com\/phim-thu-do\/[\s\S]*?<\/url>/)?.[0] ?? "";
 expect(sitemapText.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"') && (sitemapText.match(/<video:video>/g) || []).length === 1 && watchSitemap.includes(`<video:content_loc>${origin}${filmPath}</video:content_loc>`) && watchSitemap.includes(`<video:thumbnail_loc>${origin}${posterPath}</video:thumbnail_loc>`), "Video sitemap omits or duplicates the fitting watch page");
 
@@ -495,7 +508,7 @@ const crawlerAgents = new Map([
   ["Googlebot Smartphone", "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"],
   ...["Googlebot", "bingbot", "Applebot", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "Claude-SearchBot", "ClaudeBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Cloudflare-AI-Search"].map((agent) => [agent, agent])
 ]);
-const crawlerRoutes = ["/", "/gallery/", "/lien-he/", "/du-an/nina-campos/", "/san-pham/suit-xam-nhat-ve-chu-k/", "/cam-nang-may-do/"];
+const crawlerRoutes = ["/", galleryRoute, galleryAlbumRoute("cloth"), "/lien-he/", "/du-an/nina-campos/", "/san-pham/suit-xam-nhat-ve-chu-k/", "/cam-nang-may-do/"];
 const discoveryResources = [["/robots.txt", robotsText], ["/sitemap.xml", sitemapText], ["/llms.txt", llmsText]];
 let markdownCursor = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {
@@ -554,7 +567,7 @@ expect(restoredBlazer.status === 200, "The original beige blazer URL does not se
 for (const [retired, destination] of [
   ["/contact/", "/lien-he/"],
   ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
-  ["/product-category/trouser/trouser-women/", "/gallery/#album-womenswear"],
+  ["/product-category/trouser/trouser-women/", galleryAlbumRoute("womenswear")],
   ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
   ["/office-suits-a-professional-appearance-that-leads-to-success/", "/dich-vu/suit-may-do/"]
 ]) {

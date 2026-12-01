@@ -10,7 +10,8 @@ import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } fro
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
-import { photoSource } from "../src/photo-stories.js";
+import { photoCollections, photoSource } from "../src/photo-stories.js";
+import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-albums.js";
 import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
@@ -22,12 +23,14 @@ const sourceRoot = path.join(root, "source", "wordpress");
 const dist = path.join(root, "dist");
 const manifest = JSON.parse(readFileSync(path.join(dist, "build-manifest.json"), "utf8"));
 const failures = [];
-const expectedRoutes = ["/", "/gioi-thieu/", "/dich-vu/", "/gallery/", "/phim-thu-do/", "/bang-gia/", "/phuong-thuc-thanh-toan/", "/lien-he/", "/cam-nang-may-do/", "/chon-vai-may-do/", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/", "/bao-quan-giat-la/", clientCareHubRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/", ...[...tailoringPages, ...showcasePages].map(({ route }) => route)];
+const expectedRoutes = ["/", "/gioi-thieu/", "/dich-vu/", galleryRoute, "/phim-thu-do/", "/bang-gia/", "/phuong-thuc-thanh-toan/", "/lien-he/", "/cam-nang-may-do/", "/chon-vai-may-do/", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/", "/bao-quan-giat-la/", clientCareHubRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/", ...[...tailoringPages, ...showcasePages, ...galleryAlbums].map(({ route }) => route)];
 const contextualLinks = new Map(expectedRoutes.map((route) => [route, new Set()]));
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const pageTitles = new Set();
 const pageDescriptions = new Set();
 const escapedMetadataCharacter = /&(?:amp|lt|gt|quot|apos);/g;
+const decodedMetadataCharacter = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'" };
+const decodeAttributes = (value) => value?.replace(escapedMetadataCharacter, (entity) => decodedMetadataCharacter[entity]);
 const missingTranslationSpace = /(?:[^\s>]|<\/(?:a|b|em|i|small|span|strong)>)<(?:b|em|small|span)\b[^>]*\slang="vi"[^>]*>(?=\S)/i;
 const pageEditorialImages = new Map();
 const pageDiscovery = new Map();
@@ -298,8 +301,7 @@ for (const route of expectedRoutes) {
   if ((businessSchema?.sameAs ?? []).filter((url) => url === tripadvisorUrl).length !== 1) failures.push(`Official Tripadvisor listing is missing or duplicated in LocalBusiness schema: ${route}`);
   const widgets = [...html.matchAll(/<iframe\b[^>]*>/g)].filter(([tag]) => tag.includes(`src="${tripadvisorEmbedPath}"`));
   if (html.includes("www.jscache.com/wejs") || widgets.length !== Number(route === "/gioi-thieu/")) failures.push(`Tripadvisor widget placement or isolation is incorrect: ${route}`);
-  if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__link" href="${tripadvisorUrl}"`) || !mainContent.includes('href="/gallery/#album-fitting"') || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
-  if (route === "/gioi-thieu/" && !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`)) failures.push("The Tripadvisor panel needs a direct listing link while the official reviews are unavailable.");
+  if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`) || !mainContent.includes(`href="${galleryAlbumRoute("fitting")}"`) || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
   if (route === "/gioi-thieu/" && !/<\/a>\s*<p class="st-tripadvisor__status" role="status" aria-atomic="true"><\/p>/.test(mainContent)) failures.push("The Tripadvisor preview status must be announced separately from the listing link.");
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
   if (businessSchema?.currenciesAccepted !== "VND") failures.push(`LocalBusiness currency must match the payment page: ${route}`);
@@ -696,32 +698,38 @@ for (const aboutGalleryFeature of ["st-about-gallery-bridge", 'href="/gallery/"'
 }
 
 const gallery = readFileSync(path.join(dist, "gallery", "index.html"), "utf8");
+const publishedAlbums = new Map(galleryAlbums.map(({ id, route }) => [id, readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")]));
+const galleryArchive = [gallery, ...publishedAlbums.values()].join("\n");
 const entranceRoute = "/lien-he/#loi-vao-nha-may";
 const entranceGuideRoute = "/lien-he/loi-vao-nha-may/";
 const entranceGuide = readFileSync(path.join(dist, entranceGuideRoute.slice(1), "index.html"), "utf8");
-if (!gallery.includes(`href="${entranceRoute}"`) || !about.includes(`href="${entranceGuideRoute}"`) ||
+if (!publishedAlbums.get("showroom").includes(`href="${entranceRoute}"`) || !about.includes(`href="${entranceGuideRoute}"`) ||
     !contact.includes(`href="${entranceGuideRoute}"`) || !entranceGuide.includes(`href="${entranceRoute}"`) ||
-    !contact.includes('id="loi-vao-nha-may"') || !contact.includes('href="/gallery/#loi-vao-nha-may"')) {
+    !contact.includes('id="loi-vao-nha-may"') || !contact.includes(`href="${galleryAlbumRoute("showroom")}#loi-vao-nha-may"`)) {
   failures.push("Showroom entrance photographs must be reachable from Contact, the Gallery and the Tripadvisor panel.");
 }
+const galleryAlbumBySeries = new Map(photoCollections.map(({ id, album }) => [id, album]));
 for (const { route, collections, photoCollection } of showcasePages.filter((page) => page.collections || page.photoCollection)) {
   const story = readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8");
   for (const { id } of collections ?? [photoCollection]) {
-    if (!story.includes(`href="/gallery/#${id}"`) || !gallery.includes(`id="${id}"`)) failures.push(`${route} must link to its Gallery series #${id}.`);
+    const album = galleryAlbumBySeries.get(id);
+    const series = `${galleryAlbumRoute(album)}#${id}`;
+    if (!story.includes(`href="${series}"`) || !publishedAlbums.get(album).includes(`id="${id}"`) ||
+      !gallery.includes(`id="${id}" href="${series}" data-gallery-legacy`)) failures.push(`${route} must link directly to its Gallery series and preserve the old fragment: ${series}.`);
   }
 }
-if (gallery.includes("st-tailor-client-red-dinner-jacket.jpg")) failures.push("Retired red dinner jacket image remains in Gallery.");
+if (galleryArchive.includes("st-tailor-client-red-dinner-jacket.jpg")) failures.push("Retired red dinner jacket image remains in Gallery.");
 for (const removedBlock of ["album-archive", "album-client-feedback", "st-gallery-closing"]) {
-  if (gallery.includes(removedBlock)) failures.push(`Removed Gallery block remains: ${removedBlock}`);
+  if (new RegExp(`<section[^>]+${removedBlock}`).test(galleryArchive)) failures.push(`Removed Gallery block remains: ${removedBlock}`);
 }
 if ((gallery.match(/st-gallery-numpad__card/g) ?? []).length !== 9) failures.push("Gallery 3x3 chapter navigator must contain exactly nine cards.");
 if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Nine chapters ') || !gallery.includes('<span lang="vi">Chín chương ảnh ')) failures.push("The Gallery introduction must describe its nine chapters in both languages.");
-if (!gallery.includes("st-gallery-numpad") || !gallery.includes("#album-tuxedo") || !gallery.includes("#album-showroom")) failures.push("Gallery chapter navigator is missing jump targets.");
-const galleryImageTags = [...gallery.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi)];
+if (pageEditorialImages.get(galleryRoute).size !== 1) failures.push("Gallery hub must show only its own cover photograph.");
+const galleryImageTags = [...galleryArchive.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi)];
 const galleryContentImages = galleryImageTags.filter((match) => !match[1].includes("logo-sttailor") && !match[1].endsWith("/LinkedInLogo.png"));
 const galleryImageSources = new Set(galleryContentImages.map((image) => image[1]));
 if (galleryImageSources.size !== galleryContentImages.length) failures.push("Gallery repeats an editorial image.");
-const galleryCloseUpLinks = [...gallery.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
+const galleryCloseUpLinks = [...galleryArchive.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
 const galleryCloseUpSources = new Set(galleryCloseUpLinks.map(([, src]) => src));
 if (galleryCloseUpLinks.length !== showroomDetailCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
   failures.push("Gallery must link to each registered close-up with one bilingual link.");
@@ -738,15 +746,23 @@ for (const { route, photos } of showroomDetailCollections) {
     if (!storyImages?.has(photoSource(photo))) failures.push(`${route} must display every photograph in its series: ${photo}`);
   }
 }
-const galleryAlbumEstimates = [...gallery.matchAll(/<section\b[^>]*\bid="(album-[\w-]+)"[^>]*\bstyle="--st-album-grid-photos:(\d+);--st-album-story-photos:(\d+);--st-album-stories:(\d+);--st-album-film:([01])"/g)];
-const galleryAlbumSizes = new Map(galleryAlbumEstimates.map(([, album, gridPhotos, storyPhotos]) => [album, Number(gridPhotos) + Number(storyPhotos)]));
-const estimatedGalleryPhotos = [...galleryAlbumSizes.values()].reduce((total, photos) => total + photos, 0);
-if (galleryAlbumEstimates.length !== 9 || estimatedGalleryPhotos !== galleryContentImages.length - 1) {
-  failures.push("The Gallery must reserve offscreen space for every chapter and its photographs.");
-}
-const chapterCounts = [...gallery.matchAll(/<a href="#(album-[\w-]+)" class="st-gallery-numpad__card">[^\n]*?class="st-gallery-numpad__count">(\d+) photos? <span lang="vi">(\d+) ảnh<\/span>/g)];
-if (chapterCounts.length !== galleryAlbumSizes.size || chapterCounts.some(([, album, english, vietnamese]) => english !== vietnamese || Number(english) !== galleryAlbumSizes.get(album))) {
+const chapterCounts = new Map([...gallery.matchAll(/<a id="album-[\w-]+" href="(\/gallery\/[\w-]+\/)" class="st-gallery-numpad__card" data-gallery-legacy>[^\n]*?class="st-gallery-numpad__count">(\d+) photos? <span lang="vi">(\d+) ảnh<\/span>/g)]
+  .map(([, route, english, vietnamese]) => [route, english === vietnamese ? Number(english) : NaN]));
+if (chapterCounts.size !== 9 || galleryAlbums.some(({ route }) => chapterCounts.get(route) !== pageEditorialImages.get(route).size)) {
   failures.push("Gallery chapter cards must show the actual number of photographs in both languages.");
+}
+for (const { id, route, cover } of galleryAlbums) {
+  const album = publishedAlbums.get(id);
+  const image = galleryContentImages.find(([, src]) => src === `/media/${cover}`)?.[0];
+  const imageAlt = image?.match(/\salt="([^"]+)"/)?.[1];
+  const albumMetaAlt = album.match(/<meta property="og:image:alt" content="([^"]+)"/i)?.[1];
+  if (!imageAlt || decodeAttributes(imageAlt) !== decodeAttributes(albumMetaAlt) || !/\bst-gallery-album__cover-image\b/.test(image) || !/fetchpriority="high"/.test(image)) {
+    failures.push(`Album lead photograph and share preview must use the same bilingual description: ${route}`);
+  }
+  if (!album.includes(`href="${galleryRoute}#gallery-chapters"`) || !album.includes(`id="album-${id}"`) ||
+    !album.includes('<div class="st-gallery-album__intro"><p class="st-prose-pair"><span lang="en">')) {
+    failures.push(`Album needs unique introductory copy and a direct way back to the Gallery: ${route}`);
+  }
 }
 const galleryCover = galleryContentImages.find(([tag]) => tag.includes("st-gallery-hero__story-image"))?.[0] ?? "";
 if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.webp 736w/.test(galleryCover)) failures.push("Gallery cover needs fingerprinted compact candidates through its native width.");
@@ -822,15 +838,16 @@ for (const image of galleryContentImages) {
     if (variants.length > 4 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
   }
 }
-const galleryStoryHeaders = [...gallery.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];
+const galleryStoryHeaders = [...galleryArchive.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];
 if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span>\s+<span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {
   failures.push("Every Gallery story introduction must place its English and Vietnamese copy in the full-width prose row.");
 }
 const filmPath = "/media/2026/09/st-tailor-womenswear-fitting-film.mp4";
 const posterPath = "/media/2026/09/st-tailor-womenswear-fitting-poster.webp";
-const filmTag = gallery.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
-if ((gallery.match(/<video\b/gi) ?? []).length !== 1 || !/\bcontrols\b/.test(filmTag) || !/\bplaysinline\b/.test(filmTag) || !/\bpreload="none"/.test(filmTag) || /\bautoplay\b/.test(filmTag) || !filmTag.includes(`poster="${posterPath}"`) || !filmTag.includes(`src="${filmPath}"`)) failures.push("Gallery fitting film must be accessible, user-controlled, and load only on demand.");
-if (!gallery.includes("A fitting in motion") || !gallery.includes("Thử phom qua chuyển động") || !gallery.includes("Buổi thử trang phục nữ")) failures.push("Gallery fitting film is missing its bilingual editorial copy.");
+const womenswearAlbum = publishedAlbums.get("womenswear");
+const filmTag = womenswearAlbum.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
+if ((galleryArchive.match(/<video\b/gi) ?? []).length !== 1 || !/\bcontrols\b/.test(filmTag) || !/\bplaysinline\b/.test(filmTag) || !/\bpreload="none"/.test(filmTag) || /\bautoplay\b/.test(filmTag) || !filmTag.includes(`poster="${posterPath}"`) || !filmTag.includes(`src="${filmPath}"`)) failures.push("Gallery fitting film must be accessible, user-controlled, and load only on demand in the womenswear album.");
+if (!womenswearAlbum.includes("A fitting in motion") || !womenswearAlbum.includes("Thử phom qua chuyển động") || !womenswearAlbum.includes("Buổi thử trang phục nữ")) failures.push("Gallery fitting film is missing its bilingual editorial copy.");
 for (const [asset, minimum, maximum] of [[filmPath, 100_000, 8_000_000], [posterPath, 10_000, 200_000]]) {
   const file = path.join(dist, asset.slice(1));
   if (!existsSync(file) || statSync(file).size < minimum || statSync(file).size > maximum) failures.push(`Gallery film asset is missing or outside its delivery budget: ${asset}`);
@@ -839,27 +856,25 @@ const galleryJsonLd = gallery.match(/<script type="application\/ld\+json">([\s\S
 const galleryGraph = JSON.parse(galleryJsonLd)["@graph"] ?? [];
 const galleryImageList = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images");
 const galleryAlbumItems = galleryImageList?.itemListElement ?? [];
-const galleryAlbumAnchors = [...gallery.matchAll(/<a href="#(album-[^"]+)" class="st-gallery-numpad__card">/g)].map(([, id]) => id);
-const galleryImageByUrl = new Map(galleryContentImages.map(([tag, src]) => [`https://sttailor.com${src}`, tag]));
-const normaliseImageText = (text) => text?.replace(escapedMetadataCharacter, " ").replace(/[&<>"']/g, " ");
 if (Buffer.byteLength(galleryJsonLd) > 16_000 || galleryImageList?.["@type"] !== "ItemList" ||
-    !galleryAlbumAnchors.length || galleryAlbumItems.length !== galleryAlbumAnchors.length ||
+    galleryAlbumItems.length !== galleryAlbums.length ||
     galleryImageList.numberOfItems !== galleryAlbumItems.length || galleryAlbumItems.some((item, index) => {
-  const image = item?.image;
-  const tag = galleryImageByUrl.get(image?.contentUrl);
-  const [altEn, altVi] = (tag?.match(/\s+alt="([^"]*)"/i)?.[1] ?? "").split(" | ", 2);
+  const { route, labels: [english, vietnamese] } = galleryAlbums[index];
   return item?.["@type"] !== "ListItem" || item.position !== index + 1 ||
-    item.url !== `https://sttailor.com/gallery/#${galleryAlbumAnchors[index]}` ||
-    !item.name?.trim() || !item.alternateName?.trim() || image?.["@type"] !== "ImageObject" ||
-    !tag || !image.name?.trim() || !image.alternateName?.trim() ||
-    normaliseImageText(image.name) !== normaliseImageText(altEn) ||
-    normaliseImageText(image.alternateName) !== normaliseImageText(altVi);
-})) failures.push("Gallery structured data must list each linked album with a bilingual preview image.");
+    item.url !== `https://sttailor.com${route}` || item.name !== english || item.alternateName !== vietnamese;
+})) failures.push("Gallery structured data must list the nine canonical album pages and their bilingual titles.");
+for (const { id, route, cover } of galleryAlbums) {
+  const json = publishedAlbums.get(id).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}";
+  const graph = JSON.parse(json)["@graph"] ?? [];
+  const webPage = graph.find((entity) => entity["@id"] === `https://sttailor.com${route}#webpage`);
+  if (webPage?.["@type"] !== "CollectionPage" || webPage.primaryImageOfPage?.contentUrl !== `https://sttailor.com/media/${cover}` ||
+    graph.some((entity) => entity["@type"] === "VideoObject")) failures.push(`Gallery album must report a collection with its own representative photograph: ${route}`);
+}
 const watchPage = readFileSync(path.join(dist, "phim-thu-do", "index.html"), "utf8");
 const watchGraph = JSON.parse(watchPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
 const watchVideos = watchGraph.filter((item) => item["@type"] === "VideoObject");
 if (galleryGraph.some((item) => item["@type"] === "VideoObject") || watchVideos.length !== 1 || watchVideos[0]?.contentUrl !== `https://sttailor.com${filmPath}` || watchVideos[0]?.thumbnailUrl !== `https://sttailor.com${posterPath}` || watchVideos[0]?.duration !== "PT34S") failures.push("The fitting watch page must own the VideoObject.");
-if (!gallery.includes('href="/phim-thu-do/"') || !watchPage.includes(`src="${filmPath}"`)) failures.push("The fitting watch page or its Gallery link is incomplete.");
+if (!womenswearAlbum.includes('href="/phim-thu-do/"') || !watchPage.includes(`src="${filmPath}"`)) failures.push("The fitting watch page or its Gallery link is incomplete.");
 for (const requiredAsset of ["st-tailor-archive-red-patterned-lining.jpg", "st-tailor-gallery-partner-certificate.jpg", "st-tailor-made-to-measure-stories-gallery.jpg", "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg", "st-tailor-magenta-floral-wrap-dress-full-length.jpg", "st-tailor-magenta-floral-wrap-dress-detail.jpg", "st-tailor-showroom-exterior-evening.jpg"]) {
   if (galleryContentImages.filter((image) => image[1].endsWith(`/${requiredAsset}`)).length !== 1) failures.push(`Gallery retained image must appear exactly once: ${requiredAsset}`);
 }
@@ -962,10 +977,19 @@ if (sitemapLocations.length !== expectedRoutes.length || sitemapUrls.size !== ex
   failures.push("Sitemap must list every canonical page exactly once.");
 }
 if (!sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"') || !sitemap.includes("<image:image>")) failures.push("Image sitemap discovery data is missing.");
-const gallerySitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/gallery\/[\s\S]*?<\/url>/)?.[0] ?? "";
-const gallerySitemapImages = [...gallerySitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
-if (gallerySitemapImages.length !== galleryContentImages.length || [...galleryImageSources].some((src) => !gallerySitemapImages.includes(`https://sttailor.com${src}`))) failures.push("Gallery image sitemap does not expose every editorial image exactly once.");
-const galleryLastModified = gallerySitemap.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+const gallerySitemap = new Map([...sitemap.matchAll(/<url><loc>https:\/\/sttailor\.com(\/gallery\/(?:[\w-]+\/)?)<\/loc>([\s\S]*?)<\/url>/g)]
+  .map(([, route, entry]) => [route, entry]));
+const gallerySitemapImages = new Set();
+for (const route of [galleryRoute, ...galleryAlbums.map(({ route }) => route)]) {
+  const expectedPhotos = pageEditorialImages.get(route);
+  const sitemapPhotos = [...(gallerySitemap.get(route) ?? "").matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => image);
+  if (sitemapPhotos.length !== expectedPhotos.size || [...expectedPhotos].some((src) => !sitemapPhotos.includes(`https://sttailor.com${src}`))) {
+    failures.push(`Gallery image sitemap must list all displayed photographs for ${route}.`);
+  }
+  for (const image of sitemapPhotos) gallerySitemapImages.add(image);
+}
+if (gallerySitemapImages.size !== galleryContentImages.length) failures.push("Gallery image sitemap must list every editorial photograph exactly once across the Gallery pages.");
+const galleryLastModified = gallerySitemap.get(galleryRoute)?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
 if (!(Date.parse(galleryLastModified) >= Date.parse("2026-10-15T00:00:00+07:00"))) failures.push("Gallery lastmod predates the newly published client photographs.");
 const watchSitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/phim-thu-do\/[\s\S]*?<\/url>/)?.[0] ?? "";
 if (!sitemap.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"') || (sitemap.match(/<video:video>/g) ?? []).length !== 1 || !watchSitemap.includes(`<video:content_loc>https://sttailor.com${filmPath}</video:content_loc>`) || !watchSitemap.includes(`<video:thumbnail_loc>https://sttailor.com${posterPath}</video:thumbnail_loc>`)) failures.push("Fitting watch page video sitemap entry is missing or duplicated.");
@@ -992,7 +1016,7 @@ for (const [, location, entry] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s
 }
 const ninaSitemap = sitemap.match(/<url><loc>https:\/\/sttailor\.com\/du-an\/nina-campos\/<\/loc>[\s\S]*?<\/url>/)?.[0] ?? "";
 const ninaSitemapImages = [...ninaSitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => image);
-if (ninaSitemapImages.length !== ninaCampos.photos.length || ninaSitemapImages.some((image) => !gallerySitemapImages.includes(image))) {
+if (ninaSitemapImages.length !== ninaCampos.photos.length || ninaSitemapImages.some((image) => !gallerySitemapImages.has(image))) {
   failures.push("The Niña Campos project and the Gallery must each list the photographs in the series.");
 }
 const mobileNavRule = [...generatedCss.matchAll(/\.st-site-nav\{[^}]*\}/g)]

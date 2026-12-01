@@ -123,10 +123,21 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      - name: Refresh the search discovery cache
+        id: discovery-cache
+        continue-on-error: true
+        run: node scripts/refresh-search-discovery.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
       - name: Verify production website
         run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 15000 -- npm run verify:live
         env:
           EXPECTED_BUILD_REVISION: ${{ github.sha }}
+
+      - name: Record unavailable discovery cache refresh
+        if: steps.discovery-cache.outcome == 'failure'
+        run: echo "::warning title=Cloudflare discovery cache refresh unavailable::Check the refresh step. Live verification checks the exact sitemap and llms.txt of the deployed build."
 
       - name: Audit Cloudflare production configuration (read-only)
         id: cloudflare-audit

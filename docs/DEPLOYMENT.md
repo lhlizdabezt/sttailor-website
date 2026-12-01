@@ -19,7 +19,9 @@ git commit -m "Describe the change"
 git push origin main
 ```
 
-Each push to `main` runs [the deployment workflow](../.github/workflows/deploy.yml). It installs locked dependencies, checks npm security advisories and stops for high or critical findings, builds the production site, checks redirects and SEO output, deploys the apex site, maintains the proxied `www` DNS record, deploys the `www` redirect Worker, then tests production. Only after that exact revision is live does it audit Cloudflare configuration and notify Bing IndexNow with the canonical URLs from `sitemap.xml`.
+Each push to `main` runs [the deployment workflow](../.github/workflows/deploy.yml). It installs locked dependencies, checks npm security advisories and stops for high or critical findings, builds the production site, checks redirects and SEO output, deploys the apex site, maintains the proxied `www` DNS record and deploys the `www` redirect Worker. It refreshes the Cloudflare cache for `sitemap.xml`, `robots.txt` and `llms.txt` by URL before verification. After the exact revision is live, the workflow audits Cloudflare configuration and notifies Bing IndexNow of the canonical URLs that changed.
+
+The cache refresh uses the existing Actions token. If the token lacks Cache Purge permission, the workflow records a warning and verifies the exact production discovery files. If the sitemap is still stale when preparing a hosted agent search sync, refresh those three URLs through the Cloudflare zone dashboard and verify the sitemap before starting the sync.
 
 The dependency lock overrides `sharp` to 0.35.5 because Wrangler's Miniflare dependency still pins vulnerable 0.35.4 (GHSA-wq5f-xc86-pv6w). This patches the local/CI toolchain; the public static Worker does not process images with Sharp. Keep the override until the upstream dependency accepts a patched version. Verify with `npm ci`, `npm ls sharp`, `npm audit --audit-level=high` and a Wrangler dry-run before changing it. Do not use `npm audit fix --force`, which currently proposes an unrelated Wrangler downgrade.
 

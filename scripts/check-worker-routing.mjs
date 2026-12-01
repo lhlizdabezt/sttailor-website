@@ -7,6 +7,7 @@ import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-p
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
+import { galleryAlbumRoute } from "../src/gallery-albums.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
@@ -478,7 +479,7 @@ test("security disclosure is a public text resource while unknown well-known pat
 test("retired tailoring pages redirect to related content and preserve campaign parameters", async () => {
   const redirects = [
     ["/product-category/blazer/", "/san-pham/"],
-    ["/product-category/trouser/trouser-women/", "/gallery/#album-womenswear"],
+    ["/product-category/trouser/trouser-women/", galleryAlbumRoute("womenswear")],
     ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
     ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
     ["/office-suits-a-professional-appearance-that-leads-to-success/", "/dich-vu/suit-may-do/"],
@@ -489,10 +490,7 @@ test("retired tailoring pages redirect to related content and preserve campaign 
     const response = await worker.fetch(new Request(`https://sttailor.com${oldPath}?utm_source=google`), env);
     assert.equal(response.status, 301, oldPath);
     assert.equal(response.headers.get("Location"), destination.href, oldPath);
-    if (destination.hash) {
-      const gallery = readFileSync(new URL("../dist/gallery/index.html", import.meta.url), "utf8");
-      assert.ok(gallery.includes(`id="${destination.hash.slice(1)}"`), newPath);
-    }
+    assert.ok(existsSync(new URL(`../dist${destination.pathname}index.html`, import.meta.url)), newPath);
   }
 });
 

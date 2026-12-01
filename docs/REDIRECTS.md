@@ -9,6 +9,7 @@
 | `/about/` | `/gioi-thieu/` | 301 | Legacy English slug |
 | `/services/` | `/dich-vu/` | 301 | Legacy English slug |
 | `/gallery-page/` | `/gallery/` | 301 | Legacy gallery slug |
+| `/product-category/trouser/trouser-women/` | `/gallery/trang-phuc-nu/` | 301 | Retired category points directly to the Gallery’s womenswear album |
 | `/pricing/` | `/bang-gia/` | 301 | Legacy English slug |
 | `/payment/`, `/payment-methods/` | `/phuong-thuc-thanh-toan/` | 301 | Retained payment destinations |
 | `/contact/` | `/lien-he/` | 301 | Legacy English slug |

@@ -3,6 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
+import { galleryAlbumRoute } from "./gallery-albums.js";
 import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 
 const canonicalHost = "sttailor.com";
@@ -17,7 +18,7 @@ const legacyRoutes = new Map([
   ["/services/", "/dich-vu/"],
   ["/gallery-page/", "/gallery/"],
   ["/product-category/blazer/", "/san-pham/"],
-  ["/product-category/trouser/trouser-women/", "/gallery/#album-womenswear"],
+  ["/product-category/trouser/trouser-women/", galleryAlbumRoute("womenswear")],
   ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
   ["/pricing/", "/bang-gia/"],
   ["/payment/", "/phuong-thuc-thanh-toan/"],

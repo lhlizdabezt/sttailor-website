@@ -51,7 +51,8 @@ if (reviewFrame) {
     if (status?.type !== "st-tailor-tripadvisor-status" || typeof status.ready !== "boolean") return;
     if (status.ready && (!Number.isSafeInteger(status.height) || status.height < 1)) return;
     reviewsReady = status.ready;
-    reviewHeight = reviewsReady ? Math.min(status.height, 680) : 0;
+    // Allow longer excerpts and enlarged text to reflow without a nested scroll area.
+    reviewHeight = reviewsReady ? Math.min(status.height, 3200) : 0;
     if (reviewsReady || status.unavailable === true) {
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
@@ -168,6 +169,7 @@ const pageTypes = {
   "/chinh-sach-bao-mat/": "privacy"
 };
 const sectionPageTypes = {
+  gallery: "gallery_album",
   "cam-nang-may-do": "guide_article",
   "chon-vai-may-do": "guide_article",
   "cham-soc-khach-hang": "client_care_guide",
@@ -179,6 +181,19 @@ const sectionPageTypes = {
 // guide or showcase path, so use the published document's canonical path.
 const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
 const canonicalPath = canonicalUrl ? new URL(canonicalUrl).pathname : null;
+if (canonicalPath === "/gallery/") {
+  // An old fragment can name either an album or a series inside an album.
+  // The matching link also works directly when JavaScript is unavailable.
+  const followOldGalleryLink = () => {
+    const link = document.getElementById(window.location.hash.slice(1))?.closest("a[data-gallery-legacy]");
+    if (!link) return;
+    const destination = new URL(link.href);
+    destination.search = window.location.search;
+    window.location.replace(destination.href);
+  };
+  followOldGalleryLink();
+  window.addEventListener("hashchange", followOldGalleryLink);
+}
 const canonicalSection = canonicalPath?.split("/", 2)[1];
 const pageType = canonicalPath
   ? pageTypes[canonicalPath] ?? sectionPageTypes[canonicalSection] ?? "other"

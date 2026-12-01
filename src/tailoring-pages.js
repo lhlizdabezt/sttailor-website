@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/trao-doi-bang-hai-ngon-ngu/",
+    source: "GuideBilingualConsultation.html",
+    labels: ["Planning a consultation in two languages", "Chuẩn bị buổi tư vấn may đo bằng hai ngôn ngữ"],
+    title: "Plan a Bilingual Tailoring Consultation | S.T Tailor",
+    description: "Plan a consultation with S.T Tailor in Ho Chi Minh City. Share your preferred language, show the cloth and fit you mean, and check the order details together.",
+    descriptionVi: "Chuẩn bị tư vấn với S.T Tailor tại TP. Hồ Chí Minh. Cho nhà may biết ngôn ngữ bạn muốn dùng, chỉ rõ mẫu vải và phom mong muốn rồi cùng đối chiếu đơn may.",
+    image: "/media/2026/11/st-tailor-shirt-collar-and-cuff-samples.webp",
+    imageAlt: "Pale shirt collar and cuff samples displayed on a stone shelf at S.T Tailor | Các mẫu cổ và măng sét sơ mi sáng màu trên kệ đá tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/dat-may-tiep/giu-mau-vai-va-vai-du/",
+    source: "GuideKeepingClothReferences.html",
+    labels: ["Keeping cloth references and offcuts", "Giữ mã vải, mẫu vải và vải dư"],
+    title: "Keep Cloth References for a Repeat Order | S.T Tailor",
+    description: "Keep the cloth reference, a swatch and any offcuts from a tailoring order. Find out what to bring when you need a repair or a matching garment.",
+    descriptionVi: "Giữ mã vải, mẫu vải và phần vải dư của đơn may. Xem nên mang gì khi cần sửa trang phục hoặc đặt may thêm một món đồng bộ.",
+    image: "/media/2026/11/st-tailor-woven-cloth-sample-and-book-covers.webp",
+    imageAlt: "An open cloth book with pale and dark swatches beside Vitale Barberis Canonico sample books | Sổ vải mở để lộ mẫu sáng và tối cạnh các sổ Vitale Barberis Canonico"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/",
     source: "GuideSendGarmentForRepair.html",
     labels: ["Sending a garment back for repair", "Gửi trang phục về nhà may để sửa"],

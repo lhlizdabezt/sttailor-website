@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-trong-lop-lot/",
+    section: "suits-and-jackets",
+    source: "ShowcaseLonglineJacketInsideZip.html",
+    labels: ["The inside zip of a longline grey jacket", "Khóa kéo trong lớp lót áo khoác xám dáng dài"],
+    title: "Inside Zip and Blue Lining of a Longline Jacket | S.T Tailor",
+    description: "See a gold-toned zip in the blue patterned lining of a longline grey S.T Tailor jacket and check the placement of an inside closure at a fitting.",
+    summary: ["The pale grey lapels frame a blue lining with a small repeating motif. A closer view shows the gold-toned zip set into the lining. Its position is worth testing with the jacket on and the layers you plan to wear.", "Hai ve xám nhạt ôm quanh lớp lót xanh có họa tiết nhỏ lặp lại. Ảnh cận cho thấy khóa kéo tông vàng nằm trong lớp lót. Khi thử, hãy xem vị trí khóa có vừa tầm tay khi mặc áo khoác cùng các lớp áo dự định phối không."],
+    image: photoSource("longline-grey-jacket-patterned-blue-lining"),
+    imageAlt: "Gold-toned zip partly open in the blue patterned lining of a longline grey jacket | Khóa kéo tông vàng mở một phần trên lớp lót xanh họa tiết của áo khoác xám dáng dài"
+  },
+  {
+    route: "/du-an/phoi-blazer-xanh-navy/thu-tui-quan-cung-ao-khoac/",
+    section: "fittings",
+    source: "ShowcaseNavyBlazerTrouserPockets.html",
+    labels: ["Testing trouser pockets under a navy blazer", "Thử túi quần khi mặc blazer navy"],
+    title: "Navy Blazer and Trouser Pocket Fit | S.T Tailor",
+    description: "Compare two showroom views of a navy blazer and grey trousers. Check how the jacket drapes and how easily you can reach the trouser pockets.",
+    summary: ["The client wears the same navy blazer and grey trousers in two showroom photographs. When both hands go into the trouser pockets, the sleeves bend and the jacket fronts shift. The two views give a useful fitting check for an outfit worn together.", "Khách mặc cùng blazer navy và quần xám trong hai ảnh tại nhà may. Khi đưa hai tay vào túi quần, tay áo gập và hai vạt áo thay đổi vị trí. Cặp ảnh gợi ý một cách kiểm tra khi thử cả bộ trang phục."],
+    image: photoSource("navy-blazer-fitting-hand-in-trouser-pocket"),
+    imageAlt: "Client wearing a navy blazer and grey trousers with both hands in the trouser pockets | Khách mặc blazer navy và quần xám, hai tay đặt trong túi quần"
+  },
+  {
     route: "/san-pham/so-mi-mau-nga-co-nhon/mang-set-khi-deo-dong-ho/",
     section: "shirts-and-trousers",
     source: "ShowcaseIvoryShirtWatchCuff.html",
