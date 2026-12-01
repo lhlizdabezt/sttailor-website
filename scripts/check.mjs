@@ -750,6 +750,9 @@ if (chapterCounts.length !== galleryAlbumSizes.size || chapterCounts.some(([, al
 }
 const galleryCover = galleryContentImages.find(([tag]) => tag.includes("st-gallery-hero__story-image"))?.[0] ?? "";
 if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.webp 736w/.test(galleryCover)) failures.push("Gallery cover needs fingerprinted compact candidates through its native width.");
+const coverAlt = galleryCover.match(/\salt="([^"]+)"/)?.[1];
+const coverShareAlt = gallery.match(/<meta property="og:image:alt" content="([^"]+)"/i)?.[1];
+if (!coverAlt || coverAlt !== coverShareAlt) failures.push("The Gallery cover and share preview must use the same bilingual description.");
 const imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
 const modernImagePaths = new Set();
 for (const image of Object.values(imageManifest)) {

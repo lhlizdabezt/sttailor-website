@@ -146,20 +146,20 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[
                 entry.update(build_mobile_hero(image, relative, responsive_root))
                 # This crop is selected at 1400px or more. Encode the useful
                 # landscape candidates without changing the portrait crop.
-                entry["landscape_avif"] = [
+                entry["responsive_avif"] = [
                     {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=54),
                      "width": variant["width"]}
                     for variant in variants if variant["width"] >= min(1200, width)
+                ]
+            elif feature_image:
+                entry["responsive_avif"] = [
+                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=58), "width": variant["width"]}
+                    for variant in variants if variant["width"] <= 1200
                 ]
             if home_card:
                 entry["mobile_avif"] = [
                     {"src": build_variant(image, relative, candidate, responsive_root, avif_quality=58), "width": candidate}
                     for candidate in CONTENT_WIDTHS if candidate <= 768 and candidate < width
-                ]
-            if feature_image:
-                entry["responsive_avif"] = [
-                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=58), "width": variant["width"]}
-                    for variant in variants if variant["width"] <= 1200
                 ]
             return asset, entry
     except (OSError, ValueError) as error:

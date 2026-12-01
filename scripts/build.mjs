@@ -53,6 +53,7 @@ let scriptHref = "/scripts/site.js";
 let imageManifest = {};
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
+const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
 // The portrait cover is up to 740px tall: 740 * 1717 / 916 needs ~1387 source pixels.
 // A viewport-width hint would upscale the 480px derivative and blur the fitting.
 const homeHeroSizes = "(max-width: 760px) 1400px, 1717px";
@@ -156,7 +157,7 @@ const routes = [
   ["/", "Home.html", "S.T Tailor | Bespoke Tailoring in Ho Chi Minh City", "Bespoke suits, shirts, formalwear and alterations at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Private consultations available.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
   ["/gioi-thieu/", "About.html", "About S.T Tailor | Bespoke Tailoring & Alterations in HCMC", "Meet S.T Tailor in Ho Chi Minh City for bespoke suits, formalwear, clothing alterations, British and Italian cloth, Vietnamese silk and private fittings.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor"],
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
-  ["/gallery/", "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "View S.T Tailor's cloth, fittings, suits, formalwear, womenswear, garment details and showroom in Ho Chi Minh City.", galleryHeroImage, "Client and tailor reviewing a navy jacket at S.T Tailor | Khách và thợ may cùng xem áo khoác navy tại S.T Tailor"],
+  ["/gallery/", "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "View S.T Tailor's cloth, fittings, suits, formalwear, womenswear, garment details and showroom in Ho Chi Minh City.", galleryHeroImage, galleryHeroAlt],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
   ["/bang-gia/", "Pricing.html", "Bespoke Tailoring Prices in HCMC | S.T Tailor", "Review starting prices for bespoke suits, shirts, formalwear and clothing alterations before consulting S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   ["/phuong-thuc-thanh-toan/", "Payment.html", "Payment Methods | S.T Tailor HCMC", "Pay S.T Tailor in VND cash, by bank transfer or QR, with international credit/debit cards, or via Apple Pay, Google Pay and Samsung Pay NFC payments.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
@@ -695,7 +696,7 @@ const franceClientPhotos = [
 const galleryAltText = {
   "background-hero-trang-lien-he-sttailor.webp": "Tailor checking the shoulder and lapel of a navy suit on a client at S.T Tailor | Thợ may kiểm tra vai và ve áo suit xanh navy trên người khách tại S.T Tailor",
   ...Object.fromEntries(franceClientPhotos.map(([file, en, vi]) => [file, `${en} | ${vi}`])),
-  "st-tailor-made-to-measure-stories-gallery.jpg": "S.T Tailor made-to-measure story with a client and navy jacket | Câu chuyện may đo S.T Tailor với khách hàng và áo khoác xanh navy",
+  [path.posix.basename(galleryHeroImage)]: galleryHeroAlt,
   "st-tailor-gallery-brocade-dinner-jacket.jpg": "Black textured dinner jacket on a mannequin | Áo khoác dự tiệc đen dệt vân trên mannequin",
   "st-tailor-gallery-ceremonial-jacket-frame.jpg": "Burgundy stand-collar jacket with red dragon motifs on an ochre front panel | Áo lễ phục đỏ rượu cổ đứng với họa tiết rồng đỏ trên mảng thân trước màu vàng đất",
   "st-tailor-gallery-duk-0010.jpg": "Black tuxedo with white shirt on a mannequin | Tuxedo đen cùng sơ mi trắng trên mannequin",
@@ -1245,7 +1246,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       }
     }
     if (src === homeHeroImage && metadata.portrait && /\bst-home-v6__hero-media\b/.test(output)) {
-      return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${metadata.portrait_avif}"><source media="${homeHeroPortraitMedia}" srcset="${metadata.portrait}"><source type="image/avif" media="${homeHeroLandscapeMedia}" srcset="${imageSourceSet(metadata.landscape_avif)}" sizes="${homeHeroSizes}">${output}</picture>`;
+      return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${metadata.portrait_avif}"><source media="${homeHeroPortraitMedia}" srcset="${metadata.portrait}"><source type="image/avif" media="${homeHeroLandscapeMedia}" srcset="${imageSourceSet(metadata.responsive_avif)}" sizes="${homeHeroSizes}">${output}</picture>`;
     }
     if (/\bst-home-editorial__photo\b/.test(output) && metadata.responsive?.length) {
       // Cap the full-width secondary photos at about 2× on phone screens.
@@ -1577,7 +1578,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const shareDimensions = `<meta property="og:image:width" content="${sharePreview.width}"><meta property="og:image:height" content="${sharePreview.height}">`;
   let heroPreload = leadImagePreload(body);
   if (sourceFile === "Home.html" && shareMetadata?.portrait) {
-    const landscapeSources = imageSourceSet(shareMetadata.landscape_avif);
+    const landscapeSources = imageSourceSet(shareMetadata.responsive_avif);
     heroPreload = `<link rel="preload" as="image" type="image/avif" media="${homeHeroPortraitMedia}" href="${shareMetadata.portrait_avif}" fetchpriority="high">` +
       `<link rel="preload" as="image" type="image/avif" media="${homeHeroLandscapeMedia}" imagesrcset="${landscapeSources}" imagesizes="${homeHeroSizes}" fetchpriority="high">`;
   }
