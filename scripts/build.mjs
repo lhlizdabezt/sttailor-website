@@ -75,7 +75,7 @@ const editorialGuideHeroes = tailoringPages.filter(({ source }) =>
   ["GuideFirstConsultation.html", "GuideGarmentCollection.html", "GuideWeddingPlanning.html", "GuideAftercare.html", "GuideShirtCollars.html", "GuideReferencePhotos.html",
     "GuideOrderQuotation.html", "GuideArrangeDelivery.html", "GuidePackingSuit.html", "GuideBlackTie.html", "GuideShirtCuffs.html",
     "GuideShirtFit.html", "GuideTrouserHem.html", "GuideJacketLapels.html", "GuideJacketPockets.html", "GuideWorkWardrobe.html", "GuideTrouserRise.html",
-    "ServiceShirts.html", "ServiceTrousers.html", "ServiceJackets.html"].includes(source)
+    "GuideHumidWeatherSuiting.html", "ServiceShirts.html", "ServiceTrousers.html", "ServiceWomensTrousers.html", "ServiceJackets.html"].includes(source)
 );
 const editorialGuideHeroSizes = "(max-width: 560px) calc(100vw - 28px), (max-width: 860px) calc(100vw - 48px), min(calc(46vw - 36px), 540px)";
 
@@ -511,7 +511,7 @@ function layoutEditorialCopy(html) {
     if (!range) continue;
     html = html.slice(0, range.start) + format(html.slice(range.start, range.end)) + html.slice(range.end);
   }
-  const heroCopy = /(<div class="st-guide-hero__copy">)([\s\S]*?)(<\/div>\s*)(?=<figure class="st-guide-hero__media")/;
+  const heroCopy = /(<div class="st-guide-hero__copy">)([\s\S]*?)(<\/div>\s*)(?=<figure class="st-guide-hero__media(?:\s[^"]*)?")/;
   if (!html.includes("st-guide-hero__intro")) {
     html = html.replace(heroCopy, (whole, opening, copy, closing) => {
       const intro = copy.match(/<p(?: class="st-suit-fit__intro")?>[\s\S]*?<\/p>/)?.[0];

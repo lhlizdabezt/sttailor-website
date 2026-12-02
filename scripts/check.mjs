@@ -252,12 +252,13 @@ for (const route of expectedRoutes) {
     }
     const showcasePage = showcasePages.find((page) => page.route === route);
     const showcaseHub = showcaseHubs.find((page) => page.route === route);
-    if (tailoringPages.some((page) => page.route === route) || (showcasePage && !showcaseHub)) {
+    const tailoringPage = tailoringPages.find((page) => page.route === route);
+    if (tailoringPage || (showcasePage && !showcaseHub)) {
       const parent = route.replace(/[^/]+\/$/, "");
       const parentFile = path.join(dist, parent.slice(1), "index.html");
       const parentMain = existsSync(parentFile) ? utf8.decode(readFileSync(parentFile)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] : null;
       const pageEntity = schemaGraph.find((entity) => entity["@id"]?.endsWith("#webpage"))?.mainEntity?.["@id"];
-      const schemaType = parent === "/dich-vu/" ? "Service" : "Article";
+      const schemaType = tailoringPage?.source.startsWith("Service") ? "Service" : "Article";
       if (trail.at(-2) !== parent || !parentMain?.includes(`href="${route}"`) || !schemaGraph.some((entity) => entity["@id"] === pageEntity && entity["@type"] === schemaType)) {
         failures.push(`Nested page lacks a parent link, matching breadcrumb or ${schemaType} schema: ${route}`);
       }

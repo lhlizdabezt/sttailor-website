@@ -41,7 +41,7 @@ export const galleryAlbums = [
       "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. Embroidered silk, wrap shapes and jacquard show how the cut and placement of a pattern can change a garment for an occasion.",
       "Quan sát cách suit trắng định hình đường vai và độ rủ của quần ống rộng khi mặc. Các mẫu lụa thêu, đầm quấn và jacquard cho thấy đường cắt và vị trí họa tiết tạo nên dáng vẻ riêng cho trang phục dự tiệc."
     ],
-    related: ["/dich-vu/trang-phuc-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/"]
+    related: ["/dich-vu/trang-phuc-nu/", "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/"]
   },
   {
     id: "shirts-trousers",
@@ -83,7 +83,7 @@ export const galleryAlbums = [
       "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. The album brings together Vitale Barberis Canonico sample books, silk, linings and the references the showroom uses when discussing colour and drape.",
       "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Album tập hợp sổ mẫu Vitale Barberis Canonico, lụa, vải lót và những mẫu nhà may dùng khi trao đổi về màu sắc và độ rủ."
     ],
-    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/chon-vai-cung-khach/"]
+    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/"]
   },
   {
     id: "fitting",

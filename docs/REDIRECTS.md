@@ -9,11 +9,13 @@
 | `/about/` | `/gioi-thieu/` | 301 | Legacy English slug |
 | `/services/` | `/dich-vu/` | 301 | Legacy English slug |
 | `/gallery-page/` | `/gallery/` | 301 | Legacy gallery slug |
-| `/product-category/trouser/trouser-women/` | `/gallery/trang-phuc-nu/` | 301 | Retired category points directly to the Gallery’s womenswear album |
+| `/product-category/blazer/`, `/product/mens-formal-blazer-jacket/` | `/dich-vu/ao-khoac-may-do/` | 301 | Made-to-measure jackets and blazers |
+| `/product-category/trouser/trouser-women/` | `/dich-vu/quan-tay-may-do/quan-tay-nu/` | 301 | Made-to-measure trousers for women |
 | `/pricing/` | `/bang-gia/` | 301 | Legacy English slug |
 | `/payment/`, `/payment-methods/` | `/phuong-thuc-thanh-toan/` | 301 | Retained payment destinations |
 | `/contact/` | `/lien-he/` | 301 | Legacy English slug |
 | `/tailoring-guide/` | `/cam-nang-may-do/` | 301 | Current tailoring guide |
+| `/office-suits-a-professional-appearance-that-leads-to-success/` | `/cam-nang-may-do/xay-dung-tu-do-cong-so/` | 301 | Guide to a tailored work wardrobe |
 | `/fabric-guide/`, `/suit-fabrics-the-key-element-that-defines-true-elegance/` | `/chon-vai-may-do/` | 301 | Current cloth guide |
 | `/fitting-process/` | `/quy-trinh-thu-do/` | 301 | Current fitting guide |
 | `/how-to-choose-the-right-mens-suit-for-your-body-type/` | `/cam-nang-may-do/kiem-tra-phom-suit/` | 301 | Retired article points to the current suit fitting checklist |

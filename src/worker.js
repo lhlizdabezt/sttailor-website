@@ -3,7 +3,6 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { galleryAlbumRoute } from "./gallery-albums.js";
 import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 
 const canonicalHost = "sttailor.com";
@@ -17,16 +16,16 @@ const legacyRoutes = new Map([
   ["/about/", "/gioi-thieu/"],
   ["/services/", "/dich-vu/"],
   ["/gallery-page/", "/gallery/"],
-  ["/product-category/blazer/", "/san-pham/"],
-  ["/product-category/trouser/trouser-women/", galleryAlbumRoute("womenswear")],
-  ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
+  ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
+  ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
+  ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
   ["/pricing/", "/bang-gia/"],
   ["/payment/", "/phuong-thuc-thanh-toan/"],
   ["/payment-methods/", "/phuong-thuc-thanh-toan/"],
   ["/contact/", "/lien-he/"],
   ["/tailoring-guide/", "/cam-nang-may-do/"],
   ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
-  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/dich-vu/suit-may-do/"],
+  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
   ["/fabric-guide/", "/chon-vai-may-do/"],
   ["/suit-fabrics-the-key-element-that-defines-true-elegance/", "/chon-vai-may-do/"],
   ["/fitting-process/", "/quy-trinh-thu-do/"],

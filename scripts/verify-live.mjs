@@ -566,16 +566,15 @@ for (const [icon, limit] of [["sttailor-favicon-48.png", 5000], ["sttailor-apple
 
 const legacy = await fetchWithRetry(`${origin}/about/`, { redirect: "manual" });
 expect(legacy.status === 301 && legacy.headers.get("location") === `${origin}/gioi-thieu/`, "Legacy URL mapping is not a 301");
-const legacyBlazer = await fetchWithRetry(`${origin}/product-category/blazer/`, { redirect: "manual" });
-expect(legacyBlazer.status === 301 && legacyBlazer.headers.get("location") === `${origin}/san-pham/`, "Legacy blazer category does not reach the garment showcase");
 const restoredBlazer = await fetchWithRetry(`${origin}/san-pham/blazer-mau-be/`, { redirect: "manual" });
 expect(restoredBlazer.status === 200, "The original beige blazer URL does not serve its dedicated showcase");
 for (const [retired, destination] of [
   ["/contact/", "/lien-he/"],
-  ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
-  ["/product-category/trouser/trouser-women/", galleryAlbumRoute("womenswear")],
+  ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
+  ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
+  ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
   ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
-  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/dich-vu/suit-may-do/"]
+  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"]
 ]) {
   const response = await fetchWithRetry(`${origin}${retired}`, { redirect: "manual" });
   expect(response.status === 301 && response.headers.get("location") === `${origin}${destination}`, `Search Console's retired URL ${retired} must redirect to ${destination}`);

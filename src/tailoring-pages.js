@@ -380,6 +380,16 @@ export const tailoringPages = [
     imageAlt: "Folded dark tailored trousers with a side adjuster, welt pocket and pressed crease | Quần tây tối màu gấp gọn với đai chỉnh cạp, túi viền và đường ly là"
   },
   {
+    route: "/dich-vu/quan-tay-may-do/quan-tay-nu/",
+    source: "ServiceWomensTrousers.html",
+    labels: ["Made-to-measure trousers for women", "Quần tây nữ may đo"],
+    title: "Made-to-Measure Women’s Trousers in HCMC | S.T Tailor",
+    description: "Commission women’s tailored trousers in Ho Chi Minh City. Compare straight and wide legs, check the waistband seated, and set the hem with your shoes.",
+    descriptionVi: "Đặt may quần tây nữ tại TP. Hồ Chí Minh. So sánh ống đứng và ống rộng, thử cạp khi ngồi và chỉnh lai cùng đôi giày bạn sẽ mang.",
+    image: "/media/2026/11/st-tailor-ivory-suit-wide-trousers-full-length.webp",
+    imageAlt: "Ivory notch-lapel jacket and matching wide-leg trousers on a dress form | Áo khoác trắng ngà ve chữ K và quần ống rộng đồng màu trên ma-nơ-canh"
+  },
+  {
     route: "/dich-vu/ao-khoac-may-do/",
     source: "ServiceJackets.html",
     labels: ["Made-to-measure jackets", "Áo khoác may đo"],
@@ -828,6 +838,16 @@ export const tailoringPages = [
     descriptionVi: "So sánh măng sét cài khuy và măng sét gập kiểu Pháp khi may sơ mi. Thử độ rộng quanh đồng hồ và chiều dài tay cùng khuy măng sét, áo khoác của bạn.",
     image: "/media/2026/11/st-tailor-shirt-collar-and-cuff-samples.webp",
     imageAlt: "Pale blue shirt collar and button cuff samples on the showroom shelf | Mẫu cổ sơ mi và măng sét cài khuy màu xanh nhạt trên kệ nhà may"
+  },
+  {
+    route: "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/",
+    source: "GuideHumidWeatherSuiting.html",
+    labels: ["Suit cloth for hot, humid weather", "Vải suit cho thời tiết nóng ẩm"],
+    title: "Suit Cloth for Hot and Humid Weather | S.T Tailor HCMC",
+    description: "Compare suiting weaves, lining coverage and crease recovery in person. Choose cloth for a day split between Ho Chi Minh City streets and air-conditioned rooms.",
+    descriptionVi: "So sánh kiểu dệt, độ phủ lớp lót và khả năng hồi nếp của vải suit khi ngày làm việc ở TP. Hồ Chí Minh có cả lúc đi ngoài trời lẫn ở phòng máy lạnh.",
+    image: "/media/2026/11/st-tailor-suiting-cloth-books-on-recessed-shelf.webp",
+    imageAlt: "Suiting cloth books displayed on a recessed showroom shelf | Sổ mẫu vải suit trên kệ âm tường tại nhà may"
   },
   {
     route: "/chon-vai-may-do/vai-len-y/",

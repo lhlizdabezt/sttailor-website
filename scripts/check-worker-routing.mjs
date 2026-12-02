@@ -7,7 +7,6 @@ import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-p
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
-import { galleryAlbumRoute } from "../src/gallery-albums.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
@@ -478,11 +477,11 @@ test("security disclosure is a public text resource while unknown well-known pat
 
 test("retired tailoring pages redirect to related content and preserve campaign parameters", async () => {
   const redirects = [
-    ["/product-category/blazer/", "/san-pham/"],
-    ["/product-category/trouser/trouser-women/", galleryAlbumRoute("womenswear")],
-    ["/product/mens-formal-blazer-jacket/", "/san-pham/"],
+    ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
+    ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
+    ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
     ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
-    ["/office-suits-a-professional-appearance-that-leads-to-success/", "/dich-vu/suit-may-do/"],
+    ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
   ];
   for (const [oldPath, newPath] of redirects) {
     const destination = new URL(newPath, "https://sttailor.com");
