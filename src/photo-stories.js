@@ -283,7 +283,7 @@ const stories = [
       ["The shirt and trousers from the front", "Áo và quần qua góc chính diện", "Pale trim traces the open collar above the line of front buttons. The shirt is worn over a crew-neck top, with matching trousers falling straight beneath. The full-length photograph lets you compare the open neckline, the shirt hem and the proportion of the trouser leg.", "Đường viền sáng chạy quanh cổ áo mở, ngay trên hàng khuy trước. Áo mặc ngoài một lớp áo cổ tròn, đi cùng quần đồng màu có ống rủ thẳng. Ảnh toàn thân cho thấy tương quan giữa cổ mở, lai áo và chiều dài ống quần."],
       ["What the side view shows", "Chi tiết có thể xem từ góc nghiêng", "With the client’s arms relaxed, the side view shows where the sleeve ends, how the shirt hangs over the hip and where the trouser hem meets the foot. At your fitting, bring the shoes you plan to wear and take a few steps to check trouser length and ease in motion.", "Khi khách thả lỏng tay, góc nghiêng cho thấy vị trí cửa tay, độ rủ của áo qua hông và điểm lai quần chạm bàn chân. Khi đến thử, hãy mang theo đôi giày dự định phối và đi vài bước để kiểm tra chiều dài quần cùng độ thoải mái khi di chuyển."]
     ],
-    related: ["/quy-trinh-thu-do/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", greenSuitFitting, "/dich-vu/quan-tay-may-do/"]
+    related: [`${tealSetFitting}thu-co-ao-va-lop-ao-trong/`, "/quy-trinh-thu-do/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", greenSuitFitting, "/dich-vu/quan-tay-may-do/"]
   },
   {
     route: lightGreyNotchSuit, section: "suits-and-jackets",

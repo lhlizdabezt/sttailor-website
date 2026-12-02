@@ -83,7 +83,7 @@ export const novemberPhotoStories = [
       ["The shawl lapel from three angles", "Ve sam qua ba góc nhìn", "The satin follows an unbroken curve from the neck towards the button. It catches more light than the body cloth at the three-quarter angle. From the front, the white shirt fills the opening above the fastening. At a fitting, look from both directions to see how much of the shirt you want in view.", "Ve satin cong liền từ cổ xuống vị trí cài khuy. Ở góc ba phần tư, satin bắt sáng hơn vải thân áo. Nhìn chính diện, sơ mi trắng hiện ra trong khoảng mở phía trên khuy. Khi thử, hãy quan sát cả hai góc để chọn mức độ lộ sơ mi phù hợp."],
       ["Sleeve length with the dress shirt", "Thử chiều dài tay áo cùng sơ mi lễ phục", "The side photograph shows a band of white cuff beneath the black sleeve. Try the intended shirt and cufflinks together with the jacket. Let both arms rest, then bend them and reach forward. Compare the sleeve on each side while the jacket is fastened and again with it open.", "Ảnh nghiêng cho thấy một dải măng sét trắng phía dưới tay áo đen. Hãy thử cùng sơ mi và khuy măng sét dự định mặc. Thả hai tay, sau đó gập tay và đưa về trước. So chiều dài hai tay áo khi cài khuy và khi mở vạt."]
     ],
-    related: [eveningJacket, eveningJacket + "phoi-so-mi-va-no/", "/san-pham/so-mi-le-phuc-xep-ly/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+    related: [eveningJacket, eveningJacket + "phoi-so-mi-va-no/", eveningJacket + "tui-va-vat-truoc/", "/san-pham/so-mi-le-phuc-xep-ly/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
   },
   {
     route: ninaPortrait, section: "client-work",

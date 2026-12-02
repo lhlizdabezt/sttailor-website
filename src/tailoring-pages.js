@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/",
+    source: "GuideParentsWeddingAttire.html",
+    labels: ["Wedding attire for the parents of the couple", "Trang phục cưới cho cha mẹ hai bên"],
+    title: "Wedding Attire for the Parents of the Couple | S.T Tailor",
+    description: "Plan tailored wedding outfits for the parents of the couple in Ho Chi Minh City. Compare family colours, fitting needs and ceremony-to-reception attire.",
+    descriptionVi: "Chuẩn bị trang phục cưới may đo cho cha mẹ hai bên tại TP. Hồ Chí Minh. So tông màu gia đình và thử đồ cho phần lễ, chụp ảnh và dự tiệc.",
+    image: "/media/2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg",
+    imageAlt: "Magenta floral wrap dress and navy suit with a patterned tie displayed side by side at S.T Tailor | Đầm quấn hoa hồng tím và suit navy phối cà vạt họa tiết trưng bày cạnh nhau tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-lai-quan-bi-bung/",
+    source: "GuideLooseTrouserHem.html",
+    labels: ["Repairing a loose trouser hem", "Sửa lai quần tây bị bung"],
+    title: "Repair a Loose Trouser Hem | S.T Tailor Client Care",
+    description: "Ask S.T Tailor to assess an unstitched trouser hem or loose turn-up. See what to bring, when the length can be kept and what to check at collection.",
+    descriptionVi: "Nhờ S.T Tailor kiểm tra lai quần tây hoặc lai lật bị bung. Xem nên mang gì, khi nào có thể giữ chiều dài cũ và cần thử gì khi nhận lại quần.",
+    image: "/media/2026/09/st-tailor-archive-founder-one.jpeg",
+    imageAlt: "Measuring tape beside a brown trouser turn-up above a pair of lace-up shoes at S.T Tailor | Thước dây bên lai lật quần tây nâu, phía trên đôi giày buộc dây tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-do-dai-tay-ao-khoac/",
     source: "GuideJacketSleeveAlteration.html",
     labels: ["Adjusting the length of jacket sleeves", "Chỉnh chiều dài tay áo khoác"],

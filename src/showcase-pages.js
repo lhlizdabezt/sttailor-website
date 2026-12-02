@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/tuxedo-den-ve-sam/tui-va-vat-truoc/",
+    section: "suits-and-jackets",
+    source: "ShowcaseTuxedoFrontPockets.html",
+    labels: ["Pockets and curved fronts on a black tuxedo", "Túi và vạt trước cong trên tuxedo đen"],
+    title: "Pocket Flaps and Curved Fronts on a Black Tuxedo | S.T Tailor",
+    description: "See how a hip-pocket flap sits beside the curved front of a black shawl-lapel tuxedo. Compare pocket styles and check the jacket at a fitting.",
+    summary: ["A close view of the tuxedo shows the dark pocket flap beside the front curve. The full view puts both pocket flaps in proportion with the fastening.", "Ảnh cận tuxedo cho thấy nắp túi tối màu cạnh mép vạt cong. Góc nhìn toàn bộ áo cho thấy vị trí của hai nắp túi so với khuy cài."],
+    image: photoSource("black-tuxedo-pocket-and-front-curvature"),
+    imageAlt: "Close-up of a dark hip-pocket flap beside the curved front edge and single button of a black tuxedo | Cận nắp túi ngang hông tối màu cạnh mép vạt trước cong và khuy cài duy nhất của tuxedo đen"
+  },
+  {
+    route: "/du-an/thu-trang-phuc-xanh-co-vit/thu-co-ao-va-lop-ao-trong/",
+    section: "fittings",
+    source: "ShowcaseTealSetCollarLayers.html",
+    labels: ["Collar trim and layering at a dark teal fitting", "Thử cổ áo viền sáng và lớp áo trong của bộ xanh cổ vịt"],
+    title: "Collar and Layers at a Dark Teal Fitting | S.T Tailor",
+    description: "Compare the front and side of a dark teal fitting at S.T Tailor in Ho Chi Minh City. Check how light collar piping sits over a crew-neck top.",
+    summary: ["Pale piping traces the dark teal shirt collar. Two fitting photographs show what changes when you look at the collar and the layer beneath from the front and side.", "Đường viền sáng chạy dọc cổ áo xanh cổ vịt đậm. Hai ảnh thử đồ cho thấy cổ áo và lớp áo trong từ phía trước và bên hông."],
+    image: photoSource("dark-teal-matching-set-fitting-side"),
+    imageAlt: "Side view of a client wearing a dark teal shirt and matching trousers during a showroom fitting | Góc nghiêng khách mặc áo xanh cổ vịt đậm và quần đồng bộ trong buổi thử tại nhà may"
+  },
+  {
     route: "/san-pham/so-mi-trang-co-mo-rong/duong-rap-vai-va-tay-ao/",
     section: "shirts-and-trousers",
     source: "ShowcaseWhiteShirtShoulder.html",
