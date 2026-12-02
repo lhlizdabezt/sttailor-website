@@ -60,6 +60,9 @@ const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress f
 const homeHeroSizes = "(max-width: 760px) 1400px, 1717px";
 const homeHeroPortraitMedia = "(max-width: 600px) and (orientation: portrait)";
 const homeHeroLandscapeMedia = `not all and ${homeHeroPortraitMedia}`;
+// The crop is 1.05 times as wide as it is tall. Account for object-fit: cover
+// and the mobile hero's 74px header and 740px height cap.
+const homeHeroPortraitSizes = "max(100vw, min(777px, calc(105svh - 78px)))";
 const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 760px) calc(50vw - 24px), (max-width: 1120px) calc(33vw - 30px), min(calc(20vw - 30px), 240px)";
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
@@ -838,7 +841,7 @@ function applyGalleryAltText(html) {
       unmatched.add(filename);
       return tag;
     }
-    return tag.replace(/\s+alt=("|')[\s\S]*?\1/i, "").replace(/\/?>(?=$)/, ` alt="${alt}">`);
+    return tag.replace(/\s+alt=("|')[\s\S]*?\1/i, "").replace(/\/?>(?=$)/, ` alt="${xmlEscape(alt)}">`);
   });
   if (unmatched.size) throw new Error(`Gallery images are missing verified alt text: ${[...unmatched].join(", ")}`);
   return rendered;
@@ -929,7 +932,7 @@ function prepareGalleryPictures(html) {
   const evening = findElementById(html, "section", "album-tuxedo");
   const eveningGrid = evening && findElementByClass(html.slice(evening.start, evening.end), "div", "st-album-grid");
   if (!eveningGrid) throw new Error("Evening gallery grid was not found for the client photographs.");
-  const series = `<section class="st-gallery-client-series" aria-labelledby="st-gallery-client-series-title"><h3 id="st-gallery-client-series-title">Red waistcoat, after dark.<span lang="vi">Áo ghi-lê đỏ trong khung cảnh đêm.</span></h3><div class="st-gallery-client-series__grid">${franceClientPhotos.map(([file, en, vi]) => `<figure class="st-gallery-client-series__card"><img src="/media/2026/10/${file}" alt="" loading="lazy" decoding="async"><figcaption>${en}<span lang="vi">${vi}</span></figcaption></figure>`).join("")}</div></section>`;
+  const series = `<section class="st-gallery-client-series" aria-labelledby="st-gallery-client-series-title"><h3 id="st-gallery-client-series-title" tabindex="-1">Red waistcoat, after dark.<span lang="vi">Áo ghi-lê đỏ trong khung cảnh đêm.</span></h3><div class="st-gallery-client-series__grid">${franceClientPhotos.map(([file, en, vi]) => `<figure class="st-gallery-client-series__card"><img src="/media/2026/10/${file}" alt="" loading="lazy" decoding="async"><figcaption>${en}<span lang="vi">${vi}</span></figcaption></figure>`).join("")}</div></section>`;
   const seriesInsertAt = evening.start + eveningGrid.end;
   html = `${html.slice(0, seriesInsertAt)}${series}${html.slice(seriesInsertAt)}`;
   const womenswear = findElementById(html, "section", "album-womenswear");
@@ -940,7 +943,7 @@ function prepareGalleryPictures(html) {
 <section class="st-gallery-film" aria-labelledby="st-gallery-film-title">
   <div class="st-gallery-film__copy">
     <p class="st-gallery-film__kicker">FITTING NOTES <span lang="vi">/ GHI CHÉP BUỔI THỬ ĐỒ</span></p>
-    <h3 id="st-gallery-film-title">A fitting in motion<span lang="vi">Thử phom qua chuyển động</span></h3>
+    <h3 id="st-gallery-film-title" tabindex="-1">A fitting in motion<span lang="vi">Thử phom qua chuyển động</span></h3>
   </div>
   ${bilingualProse(`<p id="st-gallery-film-description">${galleryFilm.description}<span lang="vi">Khách hàng xem lại đường nét và độ chuyển động của chân váy đen dài trong buổi thử đồ tại S.T Tailor, TP. Hồ Chí Minh.</span></p>`)}
   <div class="st-gallery-film__actions">
@@ -955,6 +958,17 @@ function prepareGalleryPictures(html) {
   const filmInsertAt = womenswear.start + womenswearGrid.end;
   html = `${html.slice(0, filmInsertAt)}${filmMarkup}${html.slice(filmInsertAt)}`;
   return appendGalleryCollections(applyGalleryAltText(html));
+}
+
+const galleryOverview = { id: "album-overview", labels: ["Album overview", "Ảnh tổng quan"] };
+const galleryHighlights = [
+  { album: "tuxedo", id: "st-gallery-client-series-title", labels: ["Red waistcoat, after dark", "Áo ghi-lê đỏ trong khung cảnh đêm"] },
+  { album: "womenswear", id: "st-gallery-film-title", labels: ["A fitting in motion", "Thử phom qua chuyển động"] }
+];
+
+function galleryAlbumSections(id) {
+  return [...photoCollections, galleryOverview, ...galleryHighlights]
+    .filter((section) => section === galleryOverview || section.album === id);
 }
 
 function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, introduction, related }) {
@@ -985,12 +999,17 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
       <figure class="st-gallery-album__cover">${image}${coverCaption}</figure>
     </header>
     <div class="st-gallery-album__intro">${bilingualProse(`<p>${details}<span lang="vi">${detailsVi}</span></p>`)}</div>
-    <h2 class="st-gallery-album__photos-title">Photographs<span lang="vi">Hình ảnh</span></h2>`;
+    <h2 class="st-gallery-album__photos-title">Photographs<span lang="vi">Hình ảnh</span></h2>
+    ${gallerySeriesIndex(id)}`;
   const actions = related.map((href) => {
     const [name, translation] = href.endsWith("#loi-vao-nha-may") ? ["Find the showroom entrance", "Xem lối vào nhà may"] : pageLabels.get(href);
     return `<a class="st-gallery-album__guide" href="${href}">${xmlEscape(name)}<span lang="vi">${xmlEscape(translation)}</span></a>`;
   });
-  const rendered = original.replace(originalCover, "").replace(headingMarkup, hero);
+  const albumGrid = findElementByClass(original, "div", "st-album-grid");
+  if (!albumGrid) throw new Error(`Missing overview grid for Gallery album: ${id}`);
+  const overview = `<h3 class="st-gallery-album__overview" id="${galleryOverview.id}" tabindex="-1">${galleryOverview.labels[0]}<span lang="vi">${galleryOverview.labels[1]}</span></h3>`;
+  const rendered = `${original.slice(0, albumGrid.start)}${overview}${original.slice(albumGrid.start)}`
+    .replace(originalCover, "").replace(headingMarkup, hero);
   const shell = findElementByClass(rendered, "div", "st-gallery-shell");
   const markup = `${rendered.slice(0, shell.closeStart)}
     <nav class="st-gallery-album__actions" aria-label="Related work and albums | Trang phục và album liên quan">
@@ -1000,19 +1019,20 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
   return { markup, photos };
 }
 
-function gallerySeriesIndex() {
-  const photographedSeries = galleryAlbums.flatMap(({ id, route }) => photoCollections
-    .filter(({ album }) => album === id)
-    .map(({ id: seriesId, labels: [english, vietnamese] }) =>
-      `<li><a id="${seriesId}" href="${route}#${seriesId}" data-gallery-legacy><span id="${seriesId}-title">${xmlEscape(english)}</span><span lang="vi">${xmlEscape(vietnamese)}</span></a></li>`));
-  const additionalSeries = [
-    ["st-gallery-client-series-title", "tuxedo", "Red waistcoat, after dark", "Áo ghi-lê đỏ trong khung cảnh đêm"],
-    ["st-gallery-film-title", "womenswear", "A fitting in motion", "Thử phom qua chuyển động"]
-  ].map(([id, album, english, vietnamese]) =>
-    `<li><a id="${id}" href="${galleryAlbumRoute(album)}#${id}" data-gallery-legacy>${english}<span lang="vi">${vietnamese}</span></a></li>`);
-  return `<details class="st-gallery-series-index">
-    <summary>Browse individual photo series<span lang="vi">Xem từng bộ ảnh</span></summary>
-    <ul>${[...photographedSeries, ...additionalSeries].join("\n")}</ul>
+function gallerySeriesIndex(albumId) {
+  const series = albumId ? galleryAlbumSections(albumId) : [
+    ...galleryAlbums.flatMap(({ id }) => photoCollections.filter(({ album }) => album === id)),
+    ...galleryHighlights
+  ];
+  const links = series.map(({ id, album, labels: [english, vietnamese] }) => {
+    const destination = albumId ? `href="#${id}"` : `id="${id}" href="${galleryAlbumRoute(album)}#${id}" data-gallery-legacy`;
+    const legacyHeading = !albumId && !galleryHighlights.some((highlight) => highlight.id === id) ? ` id="${id}-title"` : "";
+    return `<li><a ${destination}><span lang="en"${legacyHeading}>${xmlEscape(english)}</span><span lang="vi">${xmlEscape(vietnamese)}</span></a></li>`;
+  });
+  if (albumId) links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All nine Gallery albums</span><span lang="vi">Xem cả chín album</span></a></li>`);
+  return `<details class="st-gallery-series-index${albumId ? " st-gallery-series-index--album" : ""}">
+    <summary><span lang="en">${albumId ? "Find a photo series" : "Browse individual photo series"}</span><span lang="vi">${albumId ? "Tìm theo bộ ảnh" : "Xem từng bộ ảnh"}</span></summary>
+    <ul>${links.join("\n")}</ul>
   </details>`;
 }
 
@@ -1312,7 +1332,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       }
     }
     if (src === homeHeroImage && metadata.portrait && /\bst-home-v6__hero-media\b/.test(output)) {
-      return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${metadata.portrait_avif}"><source media="${homeHeroPortraitMedia}" srcset="${metadata.portrait}"><source type="image/avif" media="${homeHeroLandscapeMedia}" srcset="${imageSourceSet(metadata.responsive_avif)}" sizes="${homeHeroSizes}">${output}</picture>`;
+      return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${imageSourceSet(metadata.portrait_avif)}" sizes="${homeHeroPortraitSizes}"><source media="${homeHeroPortraitMedia}" srcset="${imageSourceSet(metadata.portrait)}" sizes="${homeHeroPortraitSizes}"><source type="image/avif" media="${homeHeroLandscapeMedia}" srcset="${imageSourceSet(metadata.responsive_avif)}" sizes="${homeHeroSizes}">${output}</picture>`;
     }
     if (/\bst-home-editorial__photo\b/.test(output) && metadata.responsive?.length) {
       // Cap the full-width secondary photos at about 2× on phone screens.
@@ -1535,21 +1555,24 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     graph.push({ "@type": "Service", "@id": `${canonical}#service`, name: "Bespoke tailoring and clothing alterations", alternateName: "May đo và sửa chữa trang phục", provider: { "@id": "https://sttailor.com/#business" }, areaServed: { "@type": "City", name: "Ho Chi Minh City" }, serviceType: ["Bespoke tailoring", "Formalwear", "Womenswear", "Clothing alterations"] });
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
-  if (route === galleryRoute) {
-    const albums = galleryAlbums.map(({ route: href, labels: [name, alternateName] }, index) => ({
+  if (isGallery) {
+    const album = galleryAlbums.find((entry) => entry.route === route);
+    const entries = album ? galleryAlbumSections(album.id).map((section) => ({ ...section, route: `${route}#${section.id}` })) : galleryAlbums;
+    const items = entries.map(({ route: href, labels: [name, alternateName] }, index) => ({
       "@type": "ListItem", position: index + 1, name, alternateName,
       url: `https://sttailor.com${href}`
     }));
+    const listId = `${canonical}#${album ? "photo-series" : "images"}`;
     graph.push({
       "@type": "ItemList",
-      "@id": `${canonical}#images`,
-      name: "S.T Tailor Gallery albums",
-      alternateName: "Các album ảnh S.T Tailor",
-      description: "Bespoke tailoring, cloth, fittings, clients and showroom photographs. | Hình ảnh may đo, chất liệu, buổi thử đồ, khách hàng và showroom.",
-      numberOfItems: albums.length,
-      itemListElement: albums
+      "@id": listId,
+      name: album?.labels[0] ?? "S.T Tailor Gallery albums",
+      alternateName: album?.labels[1] ?? "Các album ảnh S.T Tailor",
+      description: album ? `${album.description} | ${album.descriptionVi}` : "Bespoke tailoring, cloth, fittings, clients and showroom photographs. | Hình ảnh may đo, chất liệu, buổi thử đồ, khách hàng và showroom.",
+      numberOfItems: items.length,
+      itemListElement: items
     });
-    webPage.mainEntity = { "@id": `${canonical}#images` };
+    webPage.mainEntity = { "@id": listId };
   }
   if (route === fittingFilmRoute) {
     graph.push({
@@ -1635,7 +1658,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   let heroPreload = leadImagePreload(body);
   if (sourceFile === "Home.html" && shareMetadata?.portrait) {
     const landscapeSources = imageSourceSet(shareMetadata.responsive_avif);
-    heroPreload = `<link rel="preload" as="image" type="image/avif" media="${homeHeroPortraitMedia}" href="${shareMetadata.portrait_avif}" fetchpriority="high">` +
+    heroPreload = `<link rel="preload" as="image" type="image/avif" media="${homeHeroPortraitMedia}" imagesrcset="${imageSourceSet(shareMetadata.portrait_avif)}" imagesizes="${homeHeroPortraitSizes}" fetchpriority="high">` +
       `<link rel="preload" as="image" type="image/avif" media="${homeHeroLandscapeMedia}" imagesrcset="${landscapeSources}" imagesizes="${homeHeroSizes}" fetchpriority="high">`;
   }
   const isWatchPage = route === fittingFilmRoute;

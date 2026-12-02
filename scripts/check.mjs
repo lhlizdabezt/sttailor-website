@@ -575,14 +575,17 @@ if (!home.includes('/media/2026/09/st-tailor-client-fitted-suit.jpg') || home.in
 if (!home.includes('rel="preload" as="image"') || !home.includes('fetchpriority="high"')) failures.push("Home hero image preload is missing.");
 const heroImage = home.match(/<img[^>]+class="st-home-v6__hero-media"[^>]+>/)?.[0] ?? "";
 const heroPreloads = home.match(/<link rel="preload" as="image"[^>]+>/g) ?? [];
-const homeHeroSources = home.match(/<picture><source type="image\/avif" media="([^"]+)" srcset="([^"]+\.avif)"><source media="\1" srcset="([^"]+\.webp)"><source type="image\/avif" media="not all and \1" srcset="([^"]+)" sizes="([^"]+)"><img[^>]+class="st-home-v6__hero-media"/) ?? [];
-const [, portraitMedia, portraitPath, portraitFallback, landscapeSource, landscapeSizes] = homeHeroSources;
+const homeHeroSources = home.match(/<picture><source type="image\/avif" media="([^"]+)" srcset="([^"]+)" sizes="([^"]+)"><source media="\1" srcset="([^"]+)" sizes="\3"><source type="image\/avif" media="not all and \1" srcset="([^"]+)" sizes="([^"]+)"><img[^>]+class="st-home-v6__hero-media"/) ?? [];
+const [, portraitMedia, portraitSource, portraitSizes, portraitFallback, landscapeSource, landscapeSizes] = homeHeroSources;
 const landscapePreload = heroPreloads.find((tag) => tag.includes(`media="not all and ${portraitMedia}"`)) ?? "";
 const portraitPreload = heroPreloads.find((tag) => tag.includes(`media="${portraitMedia}"`)) ?? "";
 const fullWidthHero = heroImage.match(/\/media\/_responsive\/2026\/06\/background-hero-trang-lien-he-sttailor-1717-[a-f0-9]{12}\.webp/)?.[0] ?? "";
 if (!fullWidthHero || !heroImage.includes('sizes="(max-width: 760px) 1400px, 1717px"') || !heroImage.includes(`${fullWidthHero} 1717w`)) failures.push("Home hero image must offer a compressed native-width candidate for sharp rendering.");
-if (heroPreloads.length !== 2 || !portraitPath || !portraitPreload.includes(`href="${portraitPath}"`) || !portraitPreload.includes('type="image/avif"') || !landscapeSource || !landscapePreload.includes('type="image/avif"') || !landscapePreload.includes(`imagesizes="${landscapeSizes}"`) || /\shref=/.test(landscapePreload)) failures.push("Home hero preloads must match the portrait and landscape sources for their respective viewports.");
-if (landscapeSource !== landscapePreload.match(/\bimagesrcset="([^"]+)"/)?.[1]) failures.push("The landscape preload must request the same responsive candidate as the image.");
+if (heroPreloads.length !== 2 || [[portraitSource, portraitSizes, portraitPreload], [landscapeSource, landscapeSizes, landscapePreload]]
+  .some(([sources, sizes, preload]) => !sources || !preload.includes('type="image/avif"') ||
+    !preload.includes(`imagesrcset="${sources}"`) || !preload.includes(`imagesizes="${sizes}"`) || /\shref=/.test(preload))) {
+  failures.push("Home hero preloads must match the portrait and landscape sources for their respective viewports.");
+}
 const fullWidthHeroFile = path.join(dist, fullWidthHero.slice(1));
 const originalHeroFile = path.join(dist, "media/2026/06/background-hero-trang-lien-he-sttailor.webp");
 if (!existsSync(fullWidthHeroFile) || statSync(fullWidthHeroFile).size >= statSync(originalHeroFile).size) failures.push("The native-width hero candidate must be smaller than the original.");
@@ -592,9 +595,17 @@ if (landscapeAvifCandidates.length === 0 || landscapeAvifCandidates.at(-1)?.[2] 
   const candidate = path.join(dist, src.slice(1));
   return !webp || !existsSync(candidate) || statSync(candidate).size >= statSync(path.join(dist, webp.slice(1))).size;
 })) failures.push("The matched landscape AVIF candidates must be smaller than their WebP fallbacks.");
-const portraitFile = portraitPath && path.join(dist, portraitPath.slice(1));
-const portraitFallbackFile = portraitFallback && path.join(dist, portraitFallback.slice(1));
-if (!portraitFile || !existsSync(portraitFile) || !portraitFallbackFile || !existsSync(portraitFallbackFile) || !existsSync(fullWidthHeroFile) || statSync(portraitFile).size >= statSync(portraitFallbackFile).size || statSync(portraitFallbackFile).size >= statSync(fullWidthHeroFile).size) failures.push("The portrait AVIF must be smaller than its WebP fallback, and both must be smaller than the landscape candidate.");
+const portraitAvifCandidates = [...(portraitSource ?? "").matchAll(/(\/media\/[^, ]+\.avif) (\d+)w/g)];
+const portraitWebpCandidates = new Map([...(portraitFallback ?? "").matchAll(/(\/media\/[^, ]+\.webp) (\d+)w/g)].map(([, src, width]) => [width, src]));
+if (portraitAvifCandidates.map(([, , width]) => width).join(",") !== "672,860" || portraitWebpCandidates.size !== 2 ||
+    !existsSync(fullWidthHeroFile) || portraitAvifCandidates.some(([, src, width]) => {
+      const webp = portraitWebpCandidates.get(width);
+      if (!webp) return true;
+      const avifFile = path.join(dist, src.slice(1));
+      const webpFile = path.join(dist, webp.slice(1));
+      return !existsSync(avifFile) || !existsSync(webpFile) || statSync(avifFile).size >= statSync(webpFile).size ||
+        statSync(webpFile).size >= statSync(fullWidthHeroFile).size;
+    })) failures.push("Each portrait AVIF must be smaller than its matched WebP fallback, and both must be smaller than the landscape candidate.");
 const homeCardPictures = [...home.matchAll(/<picture>(<source[^>]+>)+<img[^>]+class="st-home-editorial__photo"[^>]*><\/picture>/g)];
 if (homeCardPictures.length !== homeCards.length || homeCardPictures.some(([picture]) => !picture.startsWith('<picture><source type="image/avif" media="(max-width: 440px)"') || !picture.includes('.webp ') || !picture.includes('loading="lazy"'))) failures.push("Every home card must offer a mobile AVIF, a WebP fallback and lazy loading.");
 if (!home.includes('loading="lazy"') || home.includes('loading="eager"')) failures.push("Deferred images or map loading are not configured correctly.");
@@ -764,6 +775,31 @@ for (const { id, route, cover } of galleryAlbums) {
     !album.includes('<div class="st-gallery-album__intro"><p class="st-prose-pair"><span lang="en">')) {
     failures.push(`Album needs unique introductory copy and a direct way back to the Gallery: ${route}`);
   }
+  const seriesIndex = album.match(/<details class="st-gallery-series-index st-gallery-series-index--album">([\s\S]*?)<\/details>/)?.[1] ?? "";
+  const seriesLinks = [...seriesIndex.matchAll(/<a href="(#[^"]+)"><span lang="en">([^<]+)<\/span>\s*<span lang="vi">([^<]+)<\/span><\/a>/g)];
+  const sections = new Set(photoCollections.filter(({ album }) => album === id).map((section) => `#${section.id}`));
+  sections.add("#album-overview");
+  if (id === "tuxedo") sections.add("#st-gallery-client-series-title");
+  if (id === "womenswear") sections.add("#st-gallery-film-title");
+  const focusableTargets = new Set([...album.matchAll(/\bid="([^"]+)"[^>]*\btabindex="-1"/g)].map(([, target]) => `#${target}`));
+  if (seriesLinks.length !== sections.size || new Set(seriesLinks.map(([, href]) => href)).size !== sections.size ||
+    seriesLinks.some(([, href]) => !sections.has(href) || !focusableTargets.has(href)) ||
+    !seriesIndex.includes(`href="${galleryRoute}#gallery-chapters"`)) {
+    failures.push(`Album index must link to each focusable bilingual photo series and the Gallery hub: ${route}`);
+  }
+  const canonical = `https://sttailor.com${route}`;
+  const schema = JSON.parse(album.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] ?? "{}")["@graph"] ?? [];
+  const seriesList = schema.find((entity) => entity["@id"] === `${canonical}#photo-series`);
+  const page = schema.find((entity) => entity["@id"] === `${canonical}#webpage`);
+  const seriesItems = seriesList?.itemListElement ?? [];
+  if (seriesList?.["@type"] !== "ItemList" || page?.mainEntity?.["@id"] !== seriesList["@id"] ||
+    seriesList.numberOfItems !== sections.size || seriesItems.length !== seriesLinks.length ||
+    seriesItems.some(({ url, name, alternateName, position }, index) => {
+      const [, href, english, vietnamese] = seriesLinks[index];
+      return url !== `${canonical}${href}` || name !== decodeAttributes(english) || alternateName !== decodeAttributes(vietnamese) || position !== index + 1;
+    })) {
+    failures.push(`Album's structured photo series must match the visible bilingual index: ${route}`);
+  }
 }
 const galleryCover = galleryContentImages.find(([tag]) => tag.includes("st-gallery-hero__story-image"))?.[0] ?? "";
 if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.webp 736w/.test(galleryCover)) failures.push("Gallery cover needs fingerprinted compact candidates through its native width.");
@@ -773,7 +809,7 @@ if (!coverAlt || coverAlt !== coverShareAlt) failures.push("The Gallery cover an
 const imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
 const modernImagePaths = new Set();
 for (const image of Object.values(imageManifest)) {
-  for (const src of [image.portrait_avif, image.portrait, ...(image.mobile_avif ?? []).map(({ src }) => src), ...(image.responsive_avif ?? []).map(({ src }) => src)]) {
+  for (const { src } of [...(image.portrait_avif ?? []), ...(image.portrait ?? []), ...(image.mobile_avif ?? []), ...(image.responsive_avif ?? [])]) {
     if (src) modernImagePaths.add(src);
   }
   for (const { src } of image.responsive) modernImagePaths.add(src);

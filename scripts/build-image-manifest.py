@@ -90,19 +90,20 @@ def build_variant(image: Image.Image, source_relative: Path, width: int, output_
     return fingerprinted_variant(encoded.getvalue(), target_relative, output_root)
 
 
-def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> dict[str, str]:
+def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> dict[str, list[dict[str, str | int]]]:
     # Match the mobile hero's 62% object position. Removing the unseen sides
     # preserves native vertical detail and the existing framing on phones.
     width = min(image.width, round(image.height * 1.05))
     left = round((image.width - width) * 0.62)
     crop = image.crop((left, 0, left + width, image.height))
     name = relative.with_stem(f"{relative.stem}-portrait")
-    # The mobile frame tops out at 740 CSS pixels. Keep enough vertical
-    # detail for the full cover while reducing the first mobile transfer.
-    width = min(width, 860)
+    # Smaller CSS viewports at 1x can use a lighter encode of the same crop.
+    portrait_widths = sorted({min(width, candidate) for candidate in (672, 860)})
     return {
-        "portrait": build_variant(crop, name, width, output_root),
-        "portrait_avif": build_variant(crop, name, width, output_root, avif_quality=55),
+        "portrait": [{"src": build_variant(crop, name, candidate, output_root), "width": candidate}
+                     for candidate in portrait_widths],
+        "portrait_avif": [{"src": build_variant(crop, name, candidate, output_root, avif_quality=55), "width": candidate}
+                          for candidate in portrait_widths],
     }
 
 

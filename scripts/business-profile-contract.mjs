@@ -80,9 +80,10 @@ export function showroomMapFailures(html, footer, route) {
       !frame.includes(`src="${showroomMapEmbed}"`) || !frame.includes(`title="${showroomMapTitle}"`)) {
     failures.push("Google Maps must use the approved pin, descriptive title, supported dimensions, lazy loading and fullscreen");
   }
-  if (contact && (!frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||
+  if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||
+      !frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||
       !html.includes(`href="${showroomDirectionsUrl.replaceAll("&", "&amp;")}"`))) {
-    failures.push("Contact must provide the showroom map description and a direct Google Maps directions link");
+    failures.push("Contact must provide a named map region, a map description and a direct Google Maps directions link");
   }
   if (route === "/gioi-thieu/") {
     const facts = html.match(/<section\b[^>]*id="st-business-information"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";

@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/thu-do-khi-tam-voi-han-che/",
+    source: "GuideFittingWithLimitedReach.html",
+    labels: ["Trying on tailored clothes with limited reach", "Thử đồ may đo khi khó với tay"],
+    title: "Tailoring Fittings With Limited Reach | S.T Tailor Client Care",
+    description: "Plan a S.T Tailor fitting if reaching or fastening is difficult. Bring your usual layers, try the front closure and discuss how you put on the garment.",
+    descriptionVi: "Chuẩn bị thử đồ tại S.T Tailor khi khó với tay hoặc cài khuy. Mang lớp áo thường mặc, thử cách cài phía trước và trao đổi về cách mặc đồ.",
+    image: "/media/2026/11/st-tailor-pale-grey-fitting-reaching-forward.webp",
+    imageAlt: "Client reaching forward in a pale grey fitting jacket at S.T Tailor | Khách đưa hai tay ra trước khi thử áo khoác xám nhạt tại S.T Tailor"
+  },
+  {
     route: "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/",
     source: "GuideParentsWeddingAttire.html",
     labels: ["Wedding attire for the parents of the couple", "Trang phục cưới cho cha mẹ hai bên"],

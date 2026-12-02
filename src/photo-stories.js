@@ -387,7 +387,7 @@ const stories = [
       ["Chalk marks and the shoulder line", "Dấu phấn và đường vai", "The fitting jacket has open armholes, so the shoulder and depth of the opening are visible. In the first sequence, blue chalk at the lapel records the area being reviewed. The side view shows the hem with the client standing naturally.", "Vì áo thử chưa tra tay, có thể thấy rõ đường vai và độ sâu vòng nách. Trong loạt đầu, vết phấn xanh trên ve đánh dấu khu vực đang kiểm tra. Góc nghiêng cho thấy vị trí lai áo khi khách đứng tự nhiên."],
       ["Reach, turn and settle", "Đưa tay, xoay người và thả lỏng", "Compare the jacket at rest with the views of the client reaching forward, lifting one hand and turning. The changes at the front edge and hem show why these movements belong in a fitting.", "So sánh áo lúc đứng yên với khi khách đưa tay ra trước, nâng một tay và xoay người. Thay đổi ở mép vạt và lai áo cho thấy lý do nên thử những chuyển động này."]
     ],
-    related: [threePiece, "/du-an/thu-ao-ghi-le-xam-bac/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+    related: [`${paleGrey}dau-phan-tren-ve-ao/`, threePiece, "/du-an/thu-ao-ghi-le-xam-bac/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
   },
   {
     route: threePiece, section: "client-work",

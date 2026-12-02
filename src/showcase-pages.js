@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/bo-lua-satin-hoa-tim/khoa-keo-va-lop-ao-trong/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseSilkSatinZipJacket.html",
+    labels: ["The zip-front jacket in purple floral silk satin", "Áo khoác khóa kéo bằng lụa satin hoa tím"],
+    title: "Purple Floral Silk Satin Zip Jacket | S.T Tailor",
+    description: "Explore S.T Tailor’s mulberry silk satin zip jacket. See the open front over a plain purple top and learn how to test the fastening and cuff at a fitting.",
+    summary: ["This zip-front jacket belongs to a matching set in mulberry silk satin. The showroom photograph shows it worn open over a plain purple top, with solid purple cuffs framing the floral print.", "Áo khoác khóa kéo thuộc bộ trang phục đồng bộ bằng lụa satin tơ tằm dâu. Ảnh tại nhà may ghi lại cách mặc mở khóa ngoài áo tím trơn, với hai cửa tay tím trơn làm nổi bật nền hoa."],
+    image: photoSource("mulberry-satin-silk-purple-jacket-and-trousers"),
+    imageAlt: "Purple floral silk satin jacket worn open above matching trousers, showing a plain purple top and cuffs | Áo khoác lụa satin hoa tím mở khóa, phối quần đồng bộ, thấy rõ áo trong và cửa tay tím trơn"
+  },
+  {
+    route: "/du-an/buoi-thu-suit-xam-nhat/dau-phan-tren-ve-ao/",
+    section: "fittings",
+    source: "ShowcasePaleGreyFittingChalkMarks.html",
+    labels: ["Chalk marks at a pale grey suit fitting", "Dấu phấn may trong buổi thử suit xám nhạt"],
+    title: "Tailor’s Chalk at a Pale Grey Suit Fitting | S.T Tailor",
+    description: "See blue chalk at the lapel and the open armhole of a pale grey fitting jacket. Learn what to discuss before the jacket sleeve and front are finished.",
+    summary: ["The pale grey jacket is still in fitting. Blue chalk is visible at the lapel, and the open armhole gives a clear view of the shoulder before the sleeve is set.", "Áo khoác xám nhạt đang ở giai đoạn thử. Dấu phấn xanh còn trên ve, còn vòng nách chưa tra tay giúp nhìn rõ đường vai."],
+    image: photoSource("pale-grey-fitting-chalk-lapel"),
+    imageAlt: "Blue tailor’s chalk along a pale grey lapel beside the client’s hands | Dấu phấn may xanh dọc ve áo xám nhạt cạnh tay khách"
+  },
+  {
     route: "/san-pham/tuxedo-den-ve-sam/tui-va-vat-truoc/",
     section: "suits-and-jackets",
     source: "ShowcaseTuxedoFrontPockets.html",

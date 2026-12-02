@@ -72,8 +72,13 @@ function updateWidget() {
   hasReviews = Boolean(reviewList && [...reviewList.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim()));
   const providerTitle = reviews?.querySelector(":scope > .widSSPH11:not([data-review-heading-fallback])");
   const fallbackTitle = reviews?.querySelector(":scope > [data-review-heading-fallback]");
-  if (providerTitle) fallbackTitle?.remove();
-  let reviewTitle = providerTitle ?? fallbackTitle;
+  const providerHeading = providerTitle?.querySelector(".st-tripadvisor__review-heading");
+  const providerHasTitle = Boolean([...((providerHeading ?? providerTitle)?.childNodes ?? [])]
+    .some((node) => node.lang !== "vi" && node.textContent.trim()));
+  providerTitle?.toggleAttribute("hidden", !providerHasTitle);
+  if (providerHasTitle) fallbackTitle?.remove();
+  else providerHeading?.removeAttribute("id");
+  let reviewTitle = providerHasTitle ? providerTitle : fallbackTitle;
   if (hasReviews && !reviewTitle) {
     reviewTitle = document.createElement(reviews.tagName === "DL" ? "dt" : "div");
     reviewTitle.className = "widSSPH11";
@@ -91,10 +96,15 @@ function updateWidget() {
     addVietnameseLabel(heading, "Đánh giá gần đây của khách");
     reviewTitle.append(heading);
   }
+  const visibleHeading = reviewTitle?.querySelector(".st-tripadvisor__review-heading");
+  if (visibleHeading && visibleHeading.id !== "st-tripadvisor-recent-reviews") {
+    visibleHeading.id = "st-tripadvisor-recent-reviews";
+  }
   if (reviewList) {
     // Safari can omit a list's role when its visual bullets are suppressed.
     reviewList.setAttribute("role", "list");
-    if (reviewTitle) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
+    if (visibleHeading) reviewList.setAttribute("aria-labelledby", visibleHeading.id);
+    else reviewList.removeAttribute("aria-labelledby");
   }
   for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
     if (quote.getAttribute("role") !== "blockquote") quote.setAttribute("role", "blockquote");
