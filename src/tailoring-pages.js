@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/thieu-hoac-nham-mon/",
+    source: "GuideMissingOrderPiece.html",
+    labels: ["Missing or incorrect items", "Khi nhận thiếu hoặc nhầm món"],
+    title: "Missing or Mismatched Garment Delivery Items | S.T Tailor",
+    description: "Use your S.T Tailor order and parcel references to identify a missing suit piece, incorrect garment or accessory, and arrange an assessment.",
+    descriptionVi: "Dùng mã đơn may và mã vận đơn để báo cho S.T Tailor khi thiếu một món trong bộ suit, giao nhầm trang phục hoặc sai phụ kiện.",
+    image: "/media/2026/11/st-tailor-boxed-cufflinks-showroom-shelf.webp",
+    imageAlt: "Open accessory cases with cufflinks displayed on a shelf at S.T Tailor | Hộp phụ kiện mở, trưng bày khuy măng sét trên kệ tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/gia-tri-khai-bao/",
+    source: "GuideDeclaredValueDelivery.html",
+    labels: ["Declared shipping value", "Giá trị khai báo khi gửi trang phục"],
+    title: "Declared Value for Garment Delivery | S.T Tailor",
+    description: "Before S.T Tailor ships your tailored clothing, check the garment value, any carrier cover and the records you need if the parcel is lost or damaged.",
+    descriptionVi: "Trước khi S.T Tailor gửi trang phục, hãy kiểm tra giá trị đơn, mức bảo vệ của đơn vị vận chuyển và giấy tờ cần giữ nếu kiện bị hỏng hoặc thất lạc.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and a client holding a garment bag at the S.T Tailor showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/thu-do-khi-tam-voi-han-che/",
     source: "GuideFittingWithLimitedReach.html",
     labels: ["Trying on tailored clothes with limited reach", "Thử đồ may đo khi khó với tay"],

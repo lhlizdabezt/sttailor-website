@@ -98,6 +98,7 @@
       background: var(--review-quote) !important;
       list-style: none;
     }
+    #TA_selfserveprop383 .widSSPBullet > li:is([hidden], [data-review-empty]) { display: none !important; }
     #TA_selfserveprop383 .widSSPQuote {
       display: block !important;
       max-block-size: none !important;
@@ -151,7 +152,9 @@
       .st-tripadvisor__fallback { transition: background-color 180ms ease; }
     }
     @media (min-width: 410px) {
-      #TA_selfserveprop383 .widSSPBullet:has(> li:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #TA_selfserveprop383 .widSSPBullet:has(> li:not([hidden], [data-review-empty]) ~ li:not([hidden], [data-review-empty])) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media (max-width: 245px) {
       #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }

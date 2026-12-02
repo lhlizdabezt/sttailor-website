@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-le-phuc-xep-ly/mang-xep-ly-va-phu-kien-eo/",
+    section: "shirts-and-trousers",
+    source: "ShowcasePleatedDressShirtWaistCovering.html",
+    labels: ["A pleated dress shirt with a cummerbund or waistcoat", "Sơ mi lễ phục xếp ly phối đai eo hoặc ghi-lê"],
+    title: "Pleated Dress Shirt With a Cummerbund | S.T Tailor",
+    description: "See S.T Tailor’s white pleated dress shirt with black trousers and learn to fit the pleated panel with a cummerbund or evening waistcoat.",
+    summary: ["The white dress shirt in the showroom has narrow pleats on either side of the buttons. Use the shirt and black trousers as an example for checking where the pleats meet a cummerbund or low-cut waistcoat.", "Sơ mi lễ phục trắng tại nhà may có những nếp ly nhỏ hai bên hàng khuy. Từ cách phối sơ mi và quần đen trong ảnh, hãy xem vị trí mảng xếp ly so với đai eo hoặc ghi-lê khoét thấp."],
+    image: "/media/2026/09/st-tailor-gallery-duk-9733.jpg",
+    imageAlt: "White dress shirt on a tailoring form, with narrow pleats flanking the button line above black trousers | Sơ mi lễ phục trắng trên ma-nơ-canh, có nếp ly nhỏ hai bên hàng khuy, phối với quần đen"
+  },
+  {
+    route: "/du-an/phoi-trang-phuc-du-tiec-doi/thu-trang-phuc-khi-chup-anh-doi/",
+    section: "craft-and-style",
+    source: "ShowcaseOccasionwearPairPortraits.html",
+    labels: ["A floral wrap dress and navy suit in a shared portrait", "Phối đầm quấn hoa và suit navy khi chụp ảnh đôi"],
+    title: "Floral Wrap Dress and Navy Suit for Portraits | S.T Tailor",
+    description: "Use S.T Tailor’s floral wrap dress and navy suit pairing to plan full-length and seated portraits. Check the side tie, jacket front and trouser hem.",
+    summary: ["A magenta wrap dress and navy suit share a showroom display in Ho Chi Minh City. Their different silhouettes give you a way to plan how two tailored outfits will sit together in a portrait.", "Đầm quấn hồng tím và suit navy được trưng bày cạnh nhau tại nhà may ở TP. Hồ Chí Minh. Hai dáng trang phục gợi ý cách sắp xếp khung hình khi chụp ảnh đôi."],
+    image: "/media/2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg",
+    imageAlt: "Magenta floral wrap dress displayed beside a navy suit with a patterned tie at S.T Tailor | Đầm quấn hoa hồng tím trưng bày cạnh suit navy phối cà vạt họa tiết tại S.T Tailor"
+  },
+  {
     route: "/san-pham/bo-lua-satin-hoa-tim/khoa-keo-va-lop-ao-trong/",
     section: "shirts-and-trousers",
     source: "ShowcaseSilkSatinZipJacket.html",

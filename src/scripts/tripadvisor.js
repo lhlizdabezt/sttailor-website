@@ -69,7 +69,15 @@ function updateWidget() {
   }
   const reviews = reviewSnippets.querySelector(".widSSPReviews");
   const reviewList = reviews?.querySelector(".widSSPBullet");
-  hasReviews = Boolean(reviewList && [...reviewList.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim()));
+  const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
+  let visibleReviews = 0;
+  for (const item of reviewItems) {
+    const quote = item.querySelector(".widSSPQuote");
+    const empty = !quote?.textContent.trim();
+    item.toggleAttribute("data-review-empty", empty);
+    if (!empty && !item.hidden) visibleReviews += 1;
+  }
+  hasReviews = visibleReviews > 0;
   const providerTitle = reviews?.querySelector(":scope > .widSSPH11:not([data-review-heading-fallback])");
   const fallbackTitle = reviews?.querySelector(":scope > [data-review-heading-fallback]");
   const providerHeading = providerTitle?.querySelector(".st-tripadvisor__review-heading");
@@ -186,7 +194,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label"],
+  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label", "hidden"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);

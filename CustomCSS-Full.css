@@ -12468,9 +12468,43 @@ html body .st-gallery-numpad__heading > p:last-child span[lang="vi"] { display: 
   }
 }
 html body .st-gallery-numpad__grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; max-width: 1120px !important; margin: 0 auto !important; }
-html body .st-gallery-numpad__card { position: relative !important; display: grid !important; min-height: 128px !important; grid-template-columns: minmax(0, 1fr) 22px !important; grid-template-rows: auto auto auto !important; column-gap: 12px !important; align-content: center !important; padding: 18px 22px !important; border: 1px solid #8a5f44 !important; background: #fffaf2 !important; box-shadow: 3px 3px 0 rgba(117, 71, 43, .18) !important; color: #382017 !important; -webkit-text-fill-color: #382017 !important; text-decoration: none !important; transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease !important; }
-html body .st-gallery-numpad__card > strong { color: #382017 !important; -webkit-text-fill-color: #382017 !important; font: 500 clamp(18px, 1.6vw, 24px)/1.04 var(--st-wordmark) !important; }
-html body .st-gallery-numpad__card > em { margin-top: 8px !important; color: #76503a !important; -webkit-text-fill-color: #76503a !important; font: 500 13px/1.3 var(--st-vietnamese) !important; font-style: normal !important; }
+html body .st-gallery-numpad__card {
+  display: grid !important;
+  grid-template: auto 1fr auto / minmax(0, 1fr) 22px !important;
+  gap: 12px !important;
+  padding: 18px 22px !important;
+  border: 1px solid #8a5f44 !important;
+  background: #fffaf2 !important;
+  box-shadow: 3px 3px 0 rgba(117, 71, 43, .18) !important;
+  color: #382017 !important;
+  -webkit-text-fill-color: #382017 !important;
+  text-decoration: none !important;
+  transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+}
+html body .st-gallery-numpad__card > strong {
+  color: #382017 !important;
+  -webkit-text-fill-color: #382017 !important;
+  font: 500 clamp(21px, 1.9vw, 28px)/1.12 var(--st-wordmark) !important;
+}
+html body .st-gallery-numpad__card > strong > [lang="vi"] {
+  display: block;
+  margin-block-start: 5px;
+  color: #76503a;
+  -webkit-text-fill-color: currentColor;
+  font: 500 16px/1.4 var(--st-vietnamese);
+}
+html body .st-gallery-numpad__subjects {
+  grid-column: 1;
+  font: 400 16px/1.45 var(--st-vietnamese);
+  color: #513427;
+  -webkit-text-fill-color: currentColor;
+}
+html body .st-gallery-numpad__subjects > [lang="vi"] {
+  display: block;
+  margin-block-start: 4px;
+  color: #76503a;
+  font-size: 15px;
+}
 html body .st-gallery-numpad__card > i { grid-column: 2 !important; grid-row: 1 / -1 !important; align-self: center !important; color: #8c502f !important; -webkit-text-fill-color: #8c502f !important; font: 400 21px/1 var(--st-wordmark) !important; font-style: normal !important; }
 html body .st-gallery-numpad__count {
   grid-column: 1;
@@ -12478,7 +12512,8 @@ html body .st-gallery-numpad__count {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 9px;
-  margin-block-start: 10px;
+  padding-block-start: 9px;
+  border-block-start: 1px solid #d7b99c;
   color: #624330;
   -webkit-text-fill-color: currentColor;
   font: 500 16px/1.35 var(--st-vietnamese);
@@ -14802,7 +14837,7 @@ html body #main-content a.st-showcase__action:focus-visible { outline: 2px solid
   .st-showcase--projects .st-showcase__sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (375px <= width <= 620px) {
+@media (475px <= width <= 620px) {
   html body #main-content .st-gallery-page .st-gallery-numpad__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: 1fr;
@@ -15535,6 +15570,8 @@ html body #main-content .st-gallery-page--single .st-gallery-album {
 
 .st-gallery-album__title { min-width: 0; }
 
+.st-gallery-album__title > .st-gallery-album__guide { margin-block-start: 18px; margin-inline-end: 10px; }
+
 html body #main-content .st-gallery-album__kicker {
   margin: 0 0 15px;
   color: var(--album-accent);
@@ -15568,13 +15605,6 @@ html body #main-content .st-gallery-page--single :is(h1, .st-gallery-album__phot
   margin-block-start: .4em !important;
 }
 
-html body #main-content .st-gallery-album__context {
-  margin: clamp(12px, 2.2vw, 28px) 0 0;
-  color: var(--album-text);
-  font: 400 clamp(17px, 1.65vw, 22px)/1.5 var(--st-vietnamese);
-}
-
-html body #main-content .st-gallery-album__context > [lang="vi"],
 html body #main-content .st-gallery-album__intro .st-prose-pair > [lang="vi"] {
   color: var(--album-accent);
   -webkit-text-fill-color: var(--album-accent);
@@ -15614,6 +15644,8 @@ html body #main-content .st-gallery-album__cover .st-gallery-album__cover-image 
 }
 
 .st-gallery-album__intro {
+  display: grid;
+  gap: clamp(16px, 2.2vw, 28px);
   margin-block: clamp(24px, 4vw, 56px);
   padding-block: clamp(18px, 3vw, 30px);
   border-block: 1px solid var(--album-rule);
@@ -15626,10 +15658,35 @@ html body #main-content .st-gallery-album__intro > p {
 }
 
 html body #main-content .st-gallery-album__photos-title {
+  scroll-margin-block-start: 128px;
   margin: 0 0 16px;
   color: var(--album-text) !important;
   -webkit-text-fill-color: var(--album-text) !important;
   font: 500 clamp(28px, 3.45vw, 44px)/1.1 var(--st-wordmark) !important;
+}
+
+html body #main-content .st-gallery-album__photos-title:focus-visible {
+  outline: 2px solid var(--album-accent);
+  outline-offset: 4px;
+}
+
+html body .st-gallery-page .st-gallery-album__siblings {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  padding-block-start: clamp(14px, 2.4vw, 26px);
+  border-block-start: 1px solid var(--album-rule);
+}
+
+html body .st-gallery-page .st-gallery-album__siblings small {
+  display: block;
+  margin-block-end: 5px;
+  color: var(--album-accent);
+  font-size: 15px;
+}
+
+html body .st-gallery-page .st-gallery-album__siblings small > [lang="vi"] {
+  display: inline;
+  margin-inline-start: 8px;
+  font-size: 14px;
 }
 
 html body #main-content .st-gallery-page--single .st-gallery-album__photos-title > [lang="vi"] {

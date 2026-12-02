@@ -26,6 +26,8 @@ html body #main-content .st-gallery-page--single .st-gallery-album {
 
 .st-gallery-album__title { min-width: 0; }
 
+.st-gallery-album__title > .st-gallery-album__guide { margin-block-start: 18px; margin-inline-end: 10px; }
+
 html body #main-content .st-gallery-album__kicker {
   margin: 0 0 15px;
   color: var(--album-accent);
@@ -59,13 +61,6 @@ html body #main-content .st-gallery-page--single :is(h1, .st-gallery-album__phot
   margin-block-start: .4em !important;
 }
 
-html body #main-content .st-gallery-album__context {
-  margin: clamp(12px, 2.2vw, 28px) 0 0;
-  color: var(--album-text);
-  font: 400 clamp(17px, 1.65vw, 22px)/1.5 var(--st-vietnamese);
-}
-
-html body #main-content .st-gallery-album__context > [lang="vi"],
 html body #main-content .st-gallery-album__intro .st-prose-pair > [lang="vi"] {
   color: var(--album-accent);
   -webkit-text-fill-color: var(--album-accent);
@@ -105,6 +100,8 @@ html body #main-content .st-gallery-album__cover .st-gallery-album__cover-image 
 }
 
 .st-gallery-album__intro {
+  display: grid;
+  gap: clamp(16px, 2.2vw, 28px);
   margin-block: clamp(24px, 4vw, 56px);
   padding-block: clamp(18px, 3vw, 30px);
   border-block: 1px solid var(--album-rule);
@@ -117,10 +114,35 @@ html body #main-content .st-gallery-album__intro > p {
 }
 
 html body #main-content .st-gallery-album__photos-title {
+  scroll-margin-block-start: 128px;
   margin: 0 0 16px;
   color: var(--album-text) !important;
   -webkit-text-fill-color: var(--album-text) !important;
   font: 500 clamp(28px, 3.45vw, 44px)/1.1 var(--st-wordmark) !important;
+}
+
+html body #main-content .st-gallery-album__photos-title:focus-visible {
+  outline: 2px solid var(--album-accent);
+  outline-offset: 4px;
+}
+
+html body .st-gallery-page .st-gallery-album__siblings {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  padding-block-start: clamp(14px, 2.4vw, 26px);
+  border-block-start: 1px solid var(--album-rule);
+}
+
+html body .st-gallery-page .st-gallery-album__siblings small {
+  display: block;
+  margin-block-end: 5px;
+  color: var(--album-accent);
+  font-size: 15px;
+}
+
+html body .st-gallery-page .st-gallery-album__siblings small > [lang="vi"] {
+  display: inline;
+  margin-inline-start: 8px;
+  font-size: 14px;
 }
 
 html body #main-content .st-gallery-page--single .st-gallery-album__photos-title > [lang="vi"] {

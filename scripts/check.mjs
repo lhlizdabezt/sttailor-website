@@ -771,9 +771,14 @@ for (const { id, route, cover } of galleryAlbums) {
   if (!imageAlt || decodeAttributes(imageAlt) !== decodeAttributes(albumMetaAlt) || !/\bst-gallery-album__cover-image\b/.test(image) || !/fetchpriority="high"/.test(image)) {
     failures.push(`Album lead photograph and share preview must use the same bilingual description: ${route}`);
   }
+  const albumIntro = album.match(/<div class="st-gallery-album__intro">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const albumIntroPairs = [...albumIntro.matchAll(/<p class="[^"]*\bst-prose-pair\b[^"]*"><span lang="en">[\s\S]*?<\/span>\s*<span lang="vi">[\s\S]*?<\/span><\/p>/g)];
   if (!album.includes(`href="${galleryRoute}#gallery-chapters"`) || !album.includes(`id="album-${id}"`) ||
-    !album.includes('<div class="st-gallery-album__intro"><p class="st-prose-pair"><span lang="en">')) {
+    albumIntroPairs.length !== 2 || !albumIntro.includes("st-gallery-album__context")) {
     failures.push(`Album needs unique introductory copy and a direct way back to the Gallery: ${route}`);
+  }
+  if (!album.includes('href="#album-photographs"') || !album.includes('<h2 id="album-photographs" class="st-gallery-album__photos-title" tabindex="-1">')) {
+    failures.push(`Album is missing its keyboard-accessible link to the photographs: ${route}`);
   }
   const seriesIndex = album.match(/<details class="st-gallery-series-index st-gallery-series-index--album">([\s\S]*?)<\/details>/)?.[1] ?? "";
   const seriesLinks = [...seriesIndex.matchAll(/<a href="(#[^"]+)"><span lang="en">([^<]+)<\/span>\s*<span lang="vi">([^<]+)<\/span><\/a>/g)];

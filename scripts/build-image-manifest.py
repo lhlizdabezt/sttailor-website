@@ -8,6 +8,7 @@ for the Gallery grid, where columns are much smaller than camera files.
 from __future__ import annotations
 
 import json
+import sys
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
@@ -174,11 +175,14 @@ def main() -> int:
     parser.add_argument("share_images", nargs="*")
     parser.add_argument("--home-card", action="append", default=[])
     parser.add_argument("--feature-image", action="append", default=[])
+    parser.add_argument("--asset-plan-stdin", action="store_true")
     args = parser.parse_args()
     source_root = args.source_media
     output_manifest = args.output_manifest
-    home_cards = set(args.home_card)
-    feature_images = set(args.feature_image)
+    asset_plan = json.load(sys.stdin.buffer) if args.asset_plan_stdin else {}
+    home_cards = set(args.home_card).union(asset_plan.get("homeCards", ()))
+    feature_images = set(args.feature_image).union(asset_plan.get("featureImages", ()))
+    share_images = set(args.share_images).union(asset_plan.get("shareImages", ()))
     responsive_root = output_manifest.parent / "media" / "_responsive"
     brand_icon_root = output_manifest.parent / "icons"
     relative_paths = [source.relative_to(source_root) for source in sorted(source_root.rglob("*"))
@@ -197,7 +201,7 @@ def main() -> int:
     else:
         metadata = dict(map(inspect_image, tasks))
 
-    for asset in sorted(set(args.share_images)):
+    for asset in sorted(share_images):
         relative = Path(asset)
         with Image.open(output_manifest.parent / "media" / relative) as opened:
             image = ImageOps.exif_transpose(opened)

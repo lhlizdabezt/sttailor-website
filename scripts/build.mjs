@@ -993,13 +993,15 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
       <div class="st-gallery-album__title">
         <p class="st-gallery-album__kicker">${photos} ${photos === 1 ? "photograph" : "photographs"}<span lang="vi">${photos} ảnh</span></p>
         <h1 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h1>
-        ${bilingualProse(`<p class="st-gallery-album__context">${context}</p>`)}
+        <a class="st-gallery-album__guide" href="#album-photographs">View the photographs<span lang="vi">Xem hình ảnh</span></a>
         ${originalLink}
       </div>
       <figure class="st-gallery-album__cover">${image}${coverCaption}</figure>
     </header>
-    <div class="st-gallery-album__intro">${bilingualProse(`<p>${details}<span lang="vi">${detailsVi}</span></p>`)}</div>
-    <h2 class="st-gallery-album__photos-title">Photographs<span lang="vi">Hình ảnh</span></h2>
+    <div class="st-gallery-album__intro">
+      ${bilingualProse(`<p class="st-gallery-album__context">${context}</p><p>${details}<span lang="vi">${detailsVi}</span></p>`)}
+    </div>
+    <h2 id="album-photographs" class="st-gallery-album__photos-title" tabindex="-1">Photographs<span lang="vi">Hình ảnh</span></h2>
     ${gallerySeriesIndex(id)}`;
   const actions = related.map((href) => {
     const [name, translation] = href.endsWith("#loi-vao-nha-may") ? ["Find the showroom entrance", "Xem lối vào nhà may"] : pageLabels.get(href);
@@ -1011,10 +1013,19 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
   const rendered = `${original.slice(0, albumGrid.start)}${overview}${original.slice(albumGrid.start)}`
     .replace(originalCover, "").replace(headingMarkup, hero);
   const shell = findElementByClass(rendered, "div", "st-gallery-shell");
+  const albumPosition = galleryAlbums.findIndex((album) => album.id === id);
+  const previous = galleryAlbums[albumPosition - 1];
+  const next = galleryAlbums[albumPosition + 1];
+  const adjacentAlbumLink = ({ route, labels: [label, labelVi] }, [direction, directionVi]) =>
+    `<a class="st-gallery-album__guide" href="${route}"><small>${direction}<span lang="vi">${directionVi}</span></small>${xmlEscape(label)}<span lang="vi">${xmlEscape(labelVi)}</span></a>`;
   const markup = `${rendered.slice(0, shell.closeStart)}
-    <nav class="st-gallery-album__actions" aria-label="Related work and albums | Trang phục và album liên quan">
+    <nav class="st-gallery-album__actions" aria-label="Related work | Trang phục và bài viết liên quan">
       ${actions.join("\n      ")}
+    </nav>
+    <nav class="st-gallery-album__actions st-gallery-album__siblings" aria-label="Album navigation | Điều hướng album">
+      ${previous ? adjacentAlbumLink(previous, ["Previous album", "Album trước"]) : ""}
       <a class="st-gallery-album__guide" href="${galleryRoute}#gallery-chapters">All nine Gallery albums<span lang="vi">Xem cả chín album</span></a>
+      ${next ? adjacentAlbumLink(next, ["Next album", "Album tiếp theo"]) : ""}
     </nav>${rendered.slice(shell.closeStart)}`;
   return { markup, photos };
 }
@@ -1040,10 +1051,10 @@ function renderGallery(source) {
   const prepared = prepareGalleryPictures(source);
   const pages = new Map();
   const chapterCards = galleryAlbums.map((album) => {
-    const { id, route, labels: [english, vietnamese] } = album;
+    const { id, route, labels: [english, vietnamese], subjects: [subjects, subjectsVi] } = album;
     const { markup, photos } = galleryAlbumMarkup(prepared, album);
     pages.set(route, `<div class="st-gallery-page st-gallery-page--albums st-gallery-page--single">${markup}</div>`);
-    return `<a id="album-${id}" href="${route}" class="st-gallery-numpad__card" data-gallery-legacy><strong id="album-${id}-title">${xmlEscape(english)}</strong> <em lang="vi">${xmlEscape(vietnamese)}</em> <span class="st-gallery-numpad__count">${photos} ${photos === 1 ? "photo" : "photos"} <span lang="vi">${photos} ảnh</span></span><i aria-hidden="true">→</i></a>`;
+    return `<a id="album-${id}" href="${route}" class="st-gallery-numpad__card" data-gallery-legacy><strong id="album-${id}-title">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></strong> <span class="st-gallery-numpad__subjects">${xmlEscape(subjects)}<span lang="vi">${xmlEscape(subjectsVi)}</span></span> <span class="st-gallery-numpad__count">${photos} ${photos === 1 ? "photo" : "photos"} <span lang="vi">${photos} ảnh</span></span><i aria-hidden="true">→</i></a>`;
   });
   const archiveAliases = [
     ["album-archive", "jacket-craft", "Archive tailoring photographs", "Ảnh may đo lưu trữ"],
@@ -1749,11 +1760,14 @@ function copyIcons() {
 function buildImageManifest() {
   const shareImages = [...new Set(routes.map(([, , , , image]) => image.slice("/media/".length)))];
   const homeCards = [...transformHome(readSource("Home.html")).matchAll(/class="st-home-editorial__photo" src="\/media\/([^"]+)"/g)]
-    .flatMap(([, asset]) => ["--home-card", asset]);
+    .map(([, asset]) => asset);
   const guideHeroImages = routes.filter(([, file]) => usesGuideLayout(file)).map(([, , , , image]) => image);
-  const featureImages = [galleryHeroImage, ...galleryAlbums.map(({ cover }) => `/media/${cover}`), ...guideHeroImages, ...showcaseEntries.map(({ image }) => image)]
-    .flatMap((asset) => ["--feature-image", asset.slice("/media/".length)]);
-  const result = spawnSync("python", [path.join(root, "scripts", "build-image-manifest.py"), sourceMedia, path.join(dist, "image-manifest.json"), ...shareImages, ...homeCards, ...featureImages], { encoding: "utf8" });
+  const featureImages = [...new Set([galleryHeroImage, ...galleryAlbums.map(({ cover }) => `/media/${cover}`), ...guideHeroImages, ...showcaseEntries.map(({ image }) => image)])]
+    .map((asset) => asset.slice("/media/".length));
+  // Send the growing image list over stdin to stay within the Windows process limit.
+  const args = [path.join(root, "scripts", "build-image-manifest.py"), sourceMedia, path.join(dist, "image-manifest.json"), "--asset-plan-stdin"];
+  const result = spawnSync("python", args, { encoding: "utf8", input: JSON.stringify({ shareImages, homeCards, featureImages }) });
+  if (result.error) throw new Error("Could not run the image manifest generator", { cause: result.error });
   if (result.status !== 0) throw new Error(`Image manifest generation failed:\n${result.stderr || result.stdout}`);
   imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
   return Object.keys(imageManifest).length;
