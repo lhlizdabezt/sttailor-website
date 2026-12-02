@@ -67,7 +67,6 @@ const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 7
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
 const galleryTileWidths = new Set([360, 672, 768, 1200]);
-const showcaseHeroSizes = "(max-width: 760px) min(calc(100vw - 34px), 520px), min(calc(45vw - 36px), 490px)";
 const showcaseCardSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 1080px) calc(50vw - 30px), min(calc(33.33vw - 32px), 371px)";
 const suitFitGuide = tailoringPages.find(({ source }) => source === "GuideSuitFit.html");
 const suitFitHeroSizes = "(max-width: 560px) min(calc(100vw - 28px), 420px), (max-width: 860px) 420px, min(calc(44vw - 40px), 440px)";
@@ -92,6 +91,18 @@ function galleryAlbumCoverSizes({ width, height }) {
   const ratio = width / height;
   const fittedWidth = `clamp(${Math.ceil(225 * ratio)}px, ${(38 * ratio).toFixed(2)}vw, ${Math.ceil(445 * ratio)}px)`;
   return `(max-width: 700px) min(calc(100vw - 44px), ${fittedWidth}), (max-width: 1200px) min(44vw, ${fittedWidth}), min(550px, ${fittedWidth})`;
+}
+
+function showcaseHeroSizes(source, { width, height }) {
+  // Match the padded .st-showcase__portrait grid track and object-fit: contain.
+  const frameRatio = source.startsWith("/media/2026/11/st-tailor-marina-") ? 16 / 9 : 4 / 5;
+  const scale = Math.min(1, width / height / frameRatio).toFixed(5);
+  const fitted = (innerWidth) => `calc((${innerWidth}) * ${scale})`;
+  const phone = fitted("min(100vw - 34px, 520px) - 2px - clamp(10px, 2.4vw, 32px)");
+  // At this breakpoint the photograph spans .9 of the grid's 1.9 fractions.
+  const tablet = fitted("42.126vw - 24.737px");
+  const desktop = fitted("488px - clamp(10px, 2.4vw, 32px)");
+  return `(max-width: 760px) ${phone}, (max-width: 1080px) ${tablet}, ${desktop}`;
 }
 
 function fingerprintedAsset(href, contents) {
@@ -171,7 +182,7 @@ const mainRoutes = [
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
   [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore nine bilingual photo albums of bespoke suits, eveningwear, womenswear, fabrics and fittings at S.T Tailor in Ho Chi Minh City.", galleryHeroImage, galleryHeroAlt],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
-  ["/bang-gia/", "Pricing.html", "Bespoke Tailoring Prices in HCMC | S.T Tailor", "Review starting prices for bespoke suits, shirts, formalwear and clothing alterations before consulting S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
+  ["/bang-gia/", "Pricing.html", "Bespoke Suit & Tailoring Prices in HCMC | S.T Tailor", "Compare starting prices in VND for bespoke suits, wedding suits, blazers, trousers and shirts, and see how alterations are quoted in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   ["/phuong-thuc-thanh-toan/", "Payment.html", "Payment Methods | S.T Tailor HCMC", "Pay S.T Tailor in VND cash, by bank transfer or QR, with international credit/debit cards, or via Apple Pay, Google Pay and Samsung Pay NFC payments.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
   ["/lien-he/", "Contact.html", "Contact S.T Tailor HCMC | Private Consultation", "Contact S.T Tailor by telephone, email, Messenger, Zalo, Instagram or WhatsApp and arrange a private tailoring consultation.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"],
   ["/cam-nang-may-do/", "GuideHub.html", "Tailoring Guide in HCMC | S.T Tailor", "Read practical bilingual guidance from S.T Tailor on choosing cloth, fittings, alterations and caring for tailored garments in Ho Chi Minh City.", "/media/2026/09/fabric-focus-swatch-books.jpg", "Tailoring cloth swatches at S.T Tailor | Mẫu vải may đo tại S.T Tailor"],
@@ -249,7 +260,7 @@ const vietnameseDescriptions = new Map([
   ["/gallery/", "Xem ảnh chất liệu, buổi thử đồ, suit, lễ phục, trang phục nữ, chi tiết đường may và không gian S.T Tailor."],
   ...galleryAlbums.map(({ route, descriptionVi }) => [route, descriptionVi]),
   [fittingFilmRoute, "Xem khách thử độ rủ và chuyển động của chân váy đen dài trong một buổi thử đồ tại S.T Tailor."],
-  ["/bang-gia/", "Xem giá khởi điểm khi may đo suit, sơ mi, lễ phục hoặc chỉnh sửa trang phục trước buổi tư vấn tại S.T Tailor."],
+  ["/bang-gia/", "Xem giá khởi điểm bằng VND cho suit, lễ phục cưới, blazer, quần tây và sơ mi may đo, cùng cách nhà may báo giá chỉnh sửa."],
   ["/phuong-thuc-thanh-toan/", "Thanh toán bằng tiền mặt VND, chuyển khoản, mã QR, thẻ quốc tế hoặc Apple Pay, Google Pay và Samsung Pay qua NFC."],
   ["/lien-he/", "Liên hệ qua điện thoại, email, Messenger, Zalo, Instagram hoặc WhatsApp để hẹn tư vấn may đo riêng."],
   ["/cam-nang-may-do/", "Đọc hướng dẫn song ngữ về chọn vải, thử đồ, chỉnh sửa và chăm sóc trang phục may đo."],
@@ -1332,7 +1343,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
         : /\bst-gallery-album__cover-image\b/.test(output) ? galleryAlbumCoverSizes(metadata)
         : isSuitFitHero ? suitFitHeroSizes
-        : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes
+        : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes(src, metadata)
         : responsiveSizes;
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);

@@ -671,6 +671,7 @@ for (const removedPricingHero of ["stpr-hero", "BESPOKE PRICING", "BẢNG GIÁ M
   if (pricing.includes(removedPricingHero)) failures.push(`Removed Pricing hero content remains: ${removedPricingHero}`);
 }
 if ((pricing.match(/<h1\b/g) ?? []).length !== 1) failures.push("Pricing must contain exactly one primary H1 heading.");
+if (/\bVND<small\b/.test(pricing)) failures.push("Pricing needs a space between VND amounts and USD estimates for readable search snippets.");
 if (!/<a\b[^>]*href="\/lien-he\/"[^>]*>\s*BOOK A CONSULTATION\b/.test(pricing)) {
   failures.push("Pricing’s consultation CTA must link to Contact.");
 }

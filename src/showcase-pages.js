@@ -41,6 +41,17 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-nu-mau-nga-ru-cheo/lai-cheo-vien-ren/",
+    section: "womenswear",
+    source: "ShowcaseIvoryTopScallopedHem.html",
+    labels: ["Scalloped lace on the slanted hem of an ivory top", "Viền ren lượn sóng trên lai chéo của áo màu ngà"],
+    title: "Scalloped Lace on an Asymmetric Hem | S.T Tailor",
+    description: "See how scalloped lace traces the long diagonal of an ivory top by S.T Tailor, and compare its outline over dark and tonal separates at a fitting.",
+    summary: ["At a S.T Tailor fitting in Ho Chi Minh City, dark trousers make the scalloped lace on an ivory top easy to see. The diagonal grows longer across the front, and the lace shows the colour beneath it.", "Trong buổi thử tại S.T Tailor ở TP. Hồ Chí Minh, nền quần tối làm rõ viền ren lượn sóng trên áo màu ngà. Đường lai buông dài dần theo thân trước, để màu quần hiện qua lớp ren."],
+    image: "/media/2026/09/st-tailor-client-womens-fitting.jpg",
+    imageAlt: "Side view of an ivory tailored top with a curved scalloped lace edge over dark wide-leg trousers | Góc nghiêng của áo màu ngà may đo có viền ren lượn sóng buông trên quần ống rộng tối màu"
+  },
+  {
     route: "/san-pham/so-mi-le-phuc-xep-ly/mang-xep-ly-va-phu-kien-eo/",
     section: "shirts-and-trousers",
     source: "ShowcasePleatedDressShirtWaistCovering.html",

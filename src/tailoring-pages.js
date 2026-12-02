@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-khoa-keo-bi-ket/",
+    source: "GuideGarmentZipRepair.html",
+    labels: ["Checking a jammed or separating garment zip", "Kiểm tra khóa kéo bị kẹt hoặc bung"],
+    title: "Repair a Jammed or Separating Zip | S.T Tailor",
+    description: "Prepare a zip repair assessment at S.T Tailor. See what to show us when a jacket, dress or trouser zip catches fabric, stops or opens after closing.",
+    descriptionVi: "Chuẩn bị kiểm tra khóa kéo tại S.T Tailor. Xem cần cho thợ may thấy gì khi khóa áo khoác, đầm hoặc quần vướng vải, kẹt hoặc tự bung sau khi kéo.",
+    image: "/media/2026/11/st-tailor-longline-grey-jacket-patterned-blue-lining.webp",
+    imageAlt: "Gold-toned zip partly open against the patterned blue lining of a tailored grey jacket | Khóa kéo tông vàng mở hé trên lớp lót xanh họa tiết của áo khoác xám may đo"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/thieu-hoac-nham-mon/",
     source: "GuideMissingOrderPiece.html",
     labels: ["Missing or incorrect items", "Khi nhận thiếu hoặc nhầm món"],

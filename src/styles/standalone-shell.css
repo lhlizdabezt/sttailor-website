@@ -155,6 +155,17 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-breadcrumb a:hover { background: #f1dec4; }
 .st-breadcrumb [lang="vi"] { font-size: var(--st-control-translation-size); font-weight: 500; }
 .st-breadcrumb a:focus-visible { outline: 2px solid #663819; outline-offset: 3px; }
+/* On nested phone pages the H1 carries the current title alongside the parent path. */
+@media (max-width: 600px) {
+  .st-breadcrumb li:nth-child(n + 3):last-child {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .st-site-frame { width: 100%; overflow: clip; }
 .st-skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; max-width: calc(100% - 20px); clip-path: inset(50%); padding: 10px 14px; border: 1px solid #ead1ad; background: #6c371e; color: #fffaf4; font: 700 15px/1.4 var(--st-vietnamese); text-decoration: none; }
 .st-skip-link:focus { clip-path: none; }
