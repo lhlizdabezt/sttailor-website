@@ -304,7 +304,6 @@ html body .st-gallery-numpad__heading h2 { margin: 0 !important; color: #321b12 
 html body .st-gallery-numpad__heading h2 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #754629 !important; -webkit-text-fill-color: #754629 !important; font-size: .43em !important; line-height: 1.15 !important; letter-spacing: .01em !important; }
 html body .st-gallery-numpad__heading > p:last-child { max-width: 640px !important; margin: 18px auto 0 !important; color: #62402f !important; -webkit-text-fill-color: #62402f !important; font: 400 16px/1.65 var(--st-vietnamese) !important; }
 html body .st-gallery-numpad__heading > p:last-child span[lang="vi"] { display: block !important; margin-top: 7px !important; color: #7b533d !important; -webkit-text-fill-color: #7b533d !important; }
-html body .st-gallery-hero--index .st-gallery-hero__copy > p:last-child span[lang="vi"] { font-size: inherit !important; line-height: 1.65 !important; }
 @media (max-width: 560px) {
   html body #main-content .st-gallery-hero--index { padding-block: 20px 28px !important; }
   html body #main-content .st-gallery-hero--index .st-gallery-hero__grid { gap: 16px !important; }
@@ -314,7 +313,6 @@ html body .st-gallery-hero--index .st-gallery-hero__copy > p:last-child span[lan
     font-size: clamp(38px, 10vw, 50px) !important;
     line-height: 1.02 !important;
   }
-  html body #main-content .st-gallery-hero--index .st-gallery-hero__copy > p:last-child { margin-top: 15px !important; }
 }
 html body .st-gallery-numpad__grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; max-width: 1120px !important; margin: 0 auto !important; }
 html body .st-gallery-numpad__card { position: relative !important; display: grid !important; min-height: 128px !important; grid-template-columns: minmax(0, 1fr) 22px !important; grid-template-rows: auto auto auto !important; column-gap: 12px !important; align-content: center !important; padding: 18px 22px !important; border: 1px solid #8a5f44 !important; background: #fffaf2 !important; box-shadow: 3px 3px 0 rgba(117, 71, 43, .18) !important; color: #382017 !important; -webkit-text-fill-color: #382017 !important; text-decoration: none !important; transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease !important; }
@@ -3032,7 +3030,7 @@ html body #main-content .st-lux-about .st-lux-person-copy h3 {
 }
 html body #main-content .st-lux-about .st-lux-person-role { font-size: 1rem !important; font-weight: 650 !important; }
 html body #main-content .st-lux-about .st-lux-person-description { inline-size: 100%; }
-html body #main-content .st-lux-about .st-lux-founder-signature > span { font-size: 14px !important; }
+html body #main-content .st-lux-about .st-lux-founder-signature > span { font-size: 16px !important; }
 html body #main-content .st-lux-about .st-lux-founder-signature > span > [lang="vi"] { font-size: .94em !important; }
 html body #main-content .st-lux-about .st-lux-text-link { font-size: 15px !important; }
 @media (min-width: 761px) {
@@ -3060,7 +3058,7 @@ html body #main-content .st-gallery-hero--index .st-gallery-hero__grid {
 html body .st-gallery-hero--index .st-gallery-hero__copy { grid-area: heading; }
 html body .st-gallery-hero--index .st-gallery-hero__summary { grid-area: lead; }
 html body .st-gallery-hero--index .st-gallery-hero__story { grid-area: image; }
-html body .st-gallery-page--albums .st-gallery-hero__story figcaption > [lang="vi"] { margin-block-start: 11px !important; }
+html body .st-gallery-page--albums .st-gallery-hero__story figcaption > [lang="vi"] { margin-block-start: 6px !important; }
 html body #main-content .st-gallery-hero--index .st-gallery-hero__copy h1 {
   max-width: none !important;
   font-size: clamp(38px, 5vw, 70px) !important;
@@ -3086,23 +3084,23 @@ html body #main-content .st-gallery-hero__jump {
   max-inline-size: 100%;
   inline-size: min(100%, 19rem);
   min-block-size: 58px;
-  margin-block-start: 16px;
+  margin-block-start: clamp(16px, 2.2vw, 28px);
   padding: 8px 16px;
   border: 1px solid #5e3926;
-  background: #fff6e9;
-  color: #3e2419 !important;
+  background: #5e3926;
+  color: #fff7eb !important;
   -webkit-text-fill-color: currentColor !important;
   font: 650 16px/1.35 var(--st-vietnamese);
   text-align: center;
   text-decoration: none !important;
 }
-html body #main-content .st-gallery-hero__jump:is(:hover, :focus-visible) { background: #f2debf; }
+html body #main-content .st-gallery-hero__jump:is(:hover, :focus-visible) { background: #774c34; }
 html body #main-content .st-gallery-hero__jump:focus-visible { outline: 2px solid #5e3926; outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
   html body #main-content .st-gallery-hero__jump { transition: background-color var(--st-control-duration) var(--st-control-easing); }
 }
 @media (max-width: 899px) {
-  html body #main-content .st-gallery-hero--index .st-gallery-hero__copy { padding-block: 8px 0 !important; }
+  html body #main-content .st-gallery-hero--index .st-gallery-hero__copy { padding-block: 10px !important; }
   html body #main-content .st-gallery-hero__summary { padding-block-start: 12px; border-block-start: 1px solid #a6724e; }
 }
 html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) {
@@ -3171,7 +3169,7 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
   html body #main-content .st-gallery-hero--index .st-gallery-hero__grid {
     grid-template-areas: "heading image" "lead lead";
     grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
-    row-gap: clamp(24px, 3vw, 42px) !important;
+    row-gap: clamp(22px, 2.2vw, 32px) !important;
   }
   html body #main-content .st-gallery-hero__summary { padding-block-start: 20px; border-block-start: 1px solid #a6724e; }
 }

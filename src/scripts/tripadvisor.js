@@ -67,7 +67,20 @@ function updateWidget() {
   for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) :is(dl, dt)")) {
     if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
-  const reviewTitle = reviewSnippets.querySelector(".widSSPReviews > .widSSPH11");
+  const reviews = reviewSnippets.querySelector(".widSSPReviews");
+  const reviewList = reviews?.querySelector(".widSSPBullet");
+  hasReviews = Boolean(reviewList && [...reviewList.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim()));
+  const providerTitle = reviews?.querySelector(":scope > .widSSPH11:not([data-review-heading-fallback])");
+  const fallbackTitle = reviews?.querySelector(":scope > [data-review-heading-fallback]");
+  if (providerTitle) fallbackTitle?.remove();
+  let reviewTitle = providerTitle ?? fallbackTitle;
+  if (hasReviews && !reviewTitle) {
+    reviewTitle = document.createElement(reviews.tagName === "DL" ? "dt" : "div");
+    reviewTitle.className = "widSSPH11";
+    reviewTitle.setAttribute("data-review-heading-fallback", "");
+    reviewTitle.textContent = "Recent Tripadvisor reviews";
+    reviews.prepend(reviewTitle);
+  }
   if (reviewTitle && !reviewTitle.querySelector(".st-tripadvisor__review-heading")) {
     const heading = document.createElement("span");
     heading.className = "st-tripadvisor__review-heading";
@@ -78,7 +91,6 @@ function updateWidget() {
     addVietnameseLabel(heading, "Đánh giá gần đây của khách");
     reviewTitle.append(heading);
   }
-  const reviewList = reviewSnippets.querySelector(".widSSPReviews .widSSPBullet");
   if (reviewList) {
     // Safari can omit a list's role when its visual bullets are suppressed.
     reviewList.setAttribute("role", "list");
@@ -126,7 +138,6 @@ function updateWidget() {
   }
   // Reviews can arrive even if the provider's separate logo request is delayed or blocked.
   branding?.toggleAttribute("data-logo-ready", Boolean(logo?.complete && logo.naturalWidth));
-  hasReviews = Boolean(reviewList && [...reviewList.querySelectorAll(".widSSPQuote")].some(review => review.textContent.trim()));
   const hasProviderAction = action?.href === listing;
   const focused = document.activeElement;
   if ((hasReviews && hasProviderAction && focused === fallback) || (!hasReviews && reviewSnippets.contains(focused))) {
