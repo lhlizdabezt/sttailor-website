@@ -26,6 +26,7 @@
     }
     body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
     .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
+    .st-tripadvisor__widget[data-ready] { min-height: 0; }
     .st-tripadvisor__widget-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); border: 0; }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
     #TA_selfserveprop383 { visibility: hidden; }

@@ -11,6 +11,7 @@ let previousUnavailable;
 let providerUnavailable = false;
 let hasReviews = false;
 let widgetUpdatePending = false;
+let waitingForReviewFonts = false;
 
 function addVietnameseLabel(element, translation) {
   if (!element || element.querySelector('[lang="vi"]')) return;
@@ -33,11 +34,21 @@ function shareReviewStatus(force = false) {
   }
   let height = null;
   if (ready) {
-    const style = getComputedStyle(widget);
-    const snippetHeight = Math.max(reviewSnippets.scrollHeight, reviewSnippets.getBoundingClientRect().height);
-    const listingHeight = fallback.offsetHeight === 0 ? 0 :
-      fallback.getBoundingClientRect().height + parseFloat(getComputedStyle(fallback).marginBlockStart);
-    height = Math.ceil(snippetHeight + listingHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+    // The ready widget is intrinsically sized. Measuring it includes the
+    // listing fallback and keeps the result independent of the iframe height.
+    height = Math.ceil(Math.max(widget.scrollHeight, widget.getBoundingClientRect().height));
+    // Newly added Vietnamese labels can start a font request during layout.
+    // Keep the outer fallback visible until those labels have settled.
+    if (!previousReady && document.fonts?.status === "loading") {
+      if (!waitingForReviewFonts) {
+        waitingForReviewFonts = true;
+        document.fonts.ready.then(() => {
+          waitingForReviewFonts = false;
+          shareReviewStatus(true);
+        });
+      }
+      return;
+    }
   }
   if (!force && ready === previousReady && height === previousHeight && unavailable === previousUnavailable) return;
   previousReady = ready;
@@ -156,8 +167,8 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   subtree: true,
   attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label"],
 });
-// New review excerpts or reflow at a narrower width can change the preview size.
-if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(reviewSnippets);
+// Observe the entire layout, including the fallback in a partial response.
+if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);
 document.fonts?.addEventListener("loadingdone", () => shareReviewStatus());
 window.addEventListener("resize", () => shareReviewStatus());
 updateWidget();
