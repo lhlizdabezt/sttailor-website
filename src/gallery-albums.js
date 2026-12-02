@@ -41,7 +41,7 @@ export const galleryAlbums = [
       "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. Embroidered silk, wrap shapes and jacquard show how the cut and placement of a pattern can change a garment for an occasion.",
       "Quan sát cách suit trắng định hình đường vai và độ rủ của quần ống rộng khi mặc. Các mẫu lụa thêu, đầm quấn và jacquard cho thấy đường cắt và vị trí họa tiết tạo nên dáng vẻ riêng cho trang phục dự tiệc."
     ],
-    related: ["/dich-vu/trang-phuc-nu/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/"]
+    related: ["/dich-vu/trang-phuc-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/"]
   },
   {
     id: "shirts-trousers",

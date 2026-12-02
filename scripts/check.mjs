@@ -838,6 +838,22 @@ for (const image of galleryContentImages) {
     if (variants.length > 4 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
   }
 }
+const avifGalleryTiles = [...galleryArchive.matchAll(/<picture><source type="image\/avif" srcset="([^"]+)" sizes="(auto, [^"]+)">(<img\b[^>]+>)<\/picture>/g)];
+if (!avifGalleryTiles.some(([, , , image]) => image.includes("st-tailor-ivory-jacket-fitting-adjusting-lapel.webp"))) {
+  failures.push("The ivory lapel Gallery tile must offer the measured smaller AVIF and a WebP fallback.");
+}
+for (const [, avifSrcset, sizes, image] of avifGalleryTiles) {
+  const webpSrcset = image.match(/\bsrcset="([^"]+)"/)?.[1] ?? "";
+  const assets = (srcset) => [...srcset.matchAll(/(\/media\/[^,\s]+) (\d+)w/g)]
+    .map(([, asset, width]) => ({ width: Number(width), bytes: statSync(path.join(dist, asset.slice(1))).size }));
+  const avifs = assets(avifSrcset);
+  const webps = assets(webpSrcset);
+  if (!image.includes(`sizes="${sizes}"`) || !image.includes('loading="lazy"') ||
+      avifs.length !== webps.length || avifs.some(({ width, bytes }, index) => width !== webps[index].width || bytes > webps[index].bytes * 0.9) ||
+      !avifs.some(({ width, bytes }, index) => width <= 768 && webps[index].bytes - bytes >= 8 * 1024)) {
+    failures.push(`Gallery AVIF source must preserve responsive WebP sizes and save transfer bytes: ${image.match(/\bsrc="([^"]+)"/)?.[1]}`);
+  }
+}
 const galleryStoryHeaders = [...galleryArchive.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];
 if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span>\s+<span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {
   failures.push("Every Gallery story introduction must place its English and Vietnamese copy in the full-width prose row.");

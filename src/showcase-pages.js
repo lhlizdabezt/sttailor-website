@@ -52,6 +52,17 @@ export const showcaseEntries = [
     imageAlt: "Angled close-up of a white spread-collar shirt showing the curved seam between the shoulder and sleeve | Ảnh cận góc nghiêng sơ mi trắng cổ mở rộng, thấy đường ráp cong giữa vai và tay áo"
   },
   {
+    route: "/san-pham/ao-tim-nhat-hoa-tiet/nep-co-xe-va-khuy/",
+    section: "womenswear",
+    source: "ShowcaseLilacBlouseNeckline.html",
+    labels: ["The split neckline of a lilac blouse", "Cổ xẻ của áo tím nhạt"],
+    title: "Split Neckline and Placket on a Lilac Blouse | S.T Tailor",
+    description: "Look closely at the curved collar band, narrow placket and tonal buttons on a finished lilac blouse by S.T Tailor in Ho Chi Minh City.",
+    summary: ["The curved collar band ends at a short front opening, with small tonal buttons against a repeating fan motif.", "Dải cổ cong dừng ở đường xẻ ngắn giữa thân trước, với các khuy nhỏ cùng tông trên nền họa tiết cánh quạt lặp lại."],
+    image: photoSource("lilac-blouse-neckline-fan-pattern"),
+    imageAlt: "Close view of a curved lilac collar band and small tonal buttons on a blouse patterned with fans | Cận dải cổ cong và các khuy nhỏ cùng tông trên áo tím nhạt họa tiết cánh quạt"
+  },
+  {
     route: "/san-pham/dam-mau-dao-theu-la/lai-tay-ngan/",
     section: "womenswear",
     source: "ShowcasePeachDressSleeveHem.html",

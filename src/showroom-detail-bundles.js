@@ -55,7 +55,7 @@ const bundles = [
       ["Give embroidered foliage breathing room", "Chừa khoảng nền quanh cành lá thêu", "The bare peach cloth makes the edges of the leaves easy to see. If a similar branch needs to cross a shaping seam, agree where the strongest part of the motif should sit. A fitting lets you judge its position when the fabric is on the body.", "Khoảng vải màu đào để trống giúp nhìn rõ đường viền từng chiếc lá. Nếu cành thêu tương tự đi qua đường may tạo dáng, hãy thống nhất vị trí của phần họa tiết nổi bật nhất. Buổi thử giúp bạn đánh giá vị trí đó khi vải lên dáng trên người."],
       ["Carry the accent to the wrist", "Đặt điểm nhấn ở cổ tay", "The gold-orange panel concentrates the pattern at the end of a plain sleeve. Compare the cuff at rest and with the elbow bent. If you will wear a bracelet or a watch, bring it to the fitting to check how much of the panel stays visible.", "Mảng vàng cam tập trung họa tiết ở phần cuối tay áo trơn. Hãy so sánh cửa tay khi thả lỏng và khi gập khuỷu tay. Nếu thường đeo vòng tay hoặc đồng hồ, hãy mang theo khi thử để xem còn nhìn thấy bao nhiêu phần họa tiết."]
     ],
-    related: [patternStudy, "/san-pham/ao-tim-nhat-hoa-tiet/", "/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/dich-vu/trang-phuc-nu/", clothInLight]
+    related: [patternStudy, "/san-pham/ao-tim-nhat-hoa-tiet/", "/san-pham/ao-tim-nhat-hoa-tiet/nep-co-xe-va-khuy/", "/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/dich-vu/trang-phuc-nu/", clothInLight]
   },
   {
     id: "satin-xanh-co-vit-va-den",

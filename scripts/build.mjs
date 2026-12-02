@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { transform as minifyCss } from "lightningcss";
 import path from "node:path";
@@ -1065,7 +1065,7 @@ function transformAbout(html) {
   html = removeElementByClass(html, "section", "st-lux-gallery-redirect");
   html = removeElementByClass(html, "section", "st-lux-appointment");
   html = html
-    .replace(/ aria-label="Open S\.T Tailor address in Google Maps[^\"]*"/, "")
+    .replace("{{SHOWROOM_PLACE_URL}}", showroomPlaceUrl)
     .replace('<div aria-label="Fabric selection"', '<div role="group" aria-label="Fabric selection"')
     .replace('<div aria-label="S.T Tailor work record"', '<div role="group" aria-label="S.T Tailor work record"')
     .replace(/\s*<p class="st-lux-provenance__archive-note[^"]*">[\s\S]*?<\/p>/, "")
@@ -1082,8 +1082,8 @@ function transformAbout(html) {
   <div class="st-lux-shell">
     <header class="st-cloth-heritage__head st-motion st-motion-1">
       <p class="st-lux-eyebrow">THE CLOTH LIBRARY <span lang="vi">/ THƯ VIỆN CHẤT LIỆU</span></p>
-      <h2 id="st-cloth-heritage-title">British character. Italian expression.<span lang="vi">Khí chất Anh. Dấu ấn Ý.</span></h2>
-      <p>Cloth is chosen by hand for the line it creates, the climate it serves and the life the garment will lead.<span lang="vi">Chất liệu được chọn trực tiếp theo đường nét tạo nên, khí hậu sử dụng và nhịp sống của trang phục.</span></p>
+      <h2 id="st-cloth-heritage-title">British and Italian suiting, Vietnamese silk<span lang="vi">Vải may suit của Anh và Ý, lụa Việt Nam</span></h2>
+      <p>At the showroom, compare how each cloth drapes, how it looks over a lining and how it feels when you move. We consider all three alongside the climate and how often you expect to wear the garment.<span lang="vi">Tại nhà may, bạn có thể so độ rủ, xem vải khi đặt trên lớp lót và thử cảm giác khi cử động. Chúng tôi cân nhắc cả ba yếu tố cùng khí hậu và tần suất bạn dự định mặc trang phục.</span></p>
     </header>
     <div class="st-cloth-heritage__gallery">
       <figure class="st-motion st-motion-1"><img src="/media/2026/09/fabric-focus-cloth-books.jpg" alt="Selection of tailoring cloth books at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor" loading="lazy" decoding="async"><figcaption><b>British cloth</b><span lang="vi">Vải Anh tuyển chọn</span><small>Structure, resilience and a composed finish.<span lang="vi">Cấu trúc rõ nét, bền dáng và vẻ hoàn thiện điềm đạm.</span></small></figcaption></figure>
@@ -1254,6 +1254,22 @@ function leadImagePreload(html) {
   return attributes ? `<link rel="preload" as="image" ${type ? `type="${type}" ` : ""}${attributes} fetchpriority="high">` : "";
 }
 
+function galleryTileAvifs(webpCandidates, avifCandidates) {
+  if (!avifCandidates?.length) return [];
+  const paired = webpCandidates.map((webp) => [webp, avifCandidates.find(({ width }) => width === webp.width)]);
+  if (paired.some(([, avif]) => !avif)) return [];
+  const transfers = paired.map(([webp, avif]) => ({
+    webp: statSync(path.join(dist, webp.src.slice(1))).size,
+    avif: statSync(path.join(dist, avif.src.slice(1))).size,
+    width: webp.width
+  }));
+  // Reuse existing encodes when all widths save at least 10% and at least one
+  // phone-sized variant saves 8 KiB. Both formats follow the same layout sizes.
+  if (transfers.some(({ webp, avif }) => avif > webp * 0.9) ||
+      !transfers.some(({ webp, avif, width }) => width <= 768 && webp - avif >= 8 * 1024)) return [];
+  return paired.map(([, avif]) => avif);
+}
+
 function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages = false, isGallery = false } = {}) {
   const localImages = html.replace(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi, (tag, src) => {
     const asset = decodeURIComponent(src.replace(/^\/media\//, ""));
@@ -1289,8 +1305,10 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         : responsiveSizes;
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
-      if (!isHomeHero && metadata.responsive_avif?.length && (isLeadImage || /\bst-showcase-card__photo\b/.test(output))) {
-        return `<picture><source type="image/avif" srcset="${imageSourceSet(metadata.responsive_avif)}" sizes="${lazyAuto}${sizes}">${output}</picture>`;
+      const avifCandidates = galleryTile ? galleryTileAvifs(candidates, metadata.responsive_avif)
+        : !isHomeHero && (isLeadImage || /\bst-showcase-card__photo\b/.test(output)) ? metadata.responsive_avif : [];
+      if (avifCandidates?.length) {
+        return `<picture><source type="image/avif" srcset="${imageSourceSet(avifCandidates)}" sizes="${lazyAuto}${sizes}">${output}</picture>`;
       }
     }
     if (src === homeHeroImage && metadata.portrait && /\bst-home-v6__hero-media\b/.test(output)) {

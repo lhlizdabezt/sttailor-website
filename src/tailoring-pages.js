@@ -500,6 +500,16 @@ export const tailoringPages = [
     imageAlt: "A tailor and client holding a garment bag at the S.T Tailor showroom | Thợ may và khách cầm túi đựng trang phục tại showroom S.T Tailor"
   },
   {
+    route: "/cam-nang-may-do/thu-dam-va-chan-vay/",
+    source: "GuideDressSkirtFitting.html",
+    labels: ["Fitting a dress or skirt", "Thử đầm và chân váy"],
+    title: "Dress and Skirt Fitting Guide | S.T Tailor",
+    description: "Prepare for a dress or skirt fitting at S.T Tailor in Ho Chi Minh City. Check waist and hip ease, hem length, lining and closures in the intended shoes.",
+    descriptionVi: "Chuẩn bị thử đầm và chân váy tại S.T Tailor ở TP. Hồ Chí Minh. Kiểm tra độ rộng ở eo và hông, chiều dài lai, lớp lót và khóa khi mang giày dự định phối.",
+    image: "/media/2026/11/st-tailor-peach-dress-embroidered-leaves.webp",
+    imageAlt: "Short-sleeved peach dress with scattered leaf embroidery near the neckline and waist | Đầm màu đào tay ngắn với họa tiết lá thêu gần cổ và eo"
+  },
+  {
     route: "/cam-nang-may-do/thu-suit-nu-voi-ao-trong/",
     source: "GuideWomensSuitLayers.html",
     labels: ["Fitting a women’s suit with different tops", "Thử suit nữ với các kiểu áo mặc trong"],

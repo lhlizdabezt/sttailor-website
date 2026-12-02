@@ -84,6 +84,12 @@ export function showroomMapFailures(html, footer, route) {
       !html.includes(`href="${showroomDirectionsUrl.replaceAll("&", "&amp;")}"`))) {
     failures.push("Contact must provide the showroom map description and a direct Google Maps directions link");
   }
+  if (route === "/gioi-thieu/") {
+    const facts = html.match(/<section\b[^>]*id="st-business-information"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    if (!facts.includes(`href="${showroomPlaceUrl}"`) || !facts.includes(englishAddress) || !facts.includes(vietnameseAddress)) {
+      failures.push("About must link the official bilingual address to the same showroom pin as the footer and LocalBusiness");
+    }
+  }
   if (!contact && (!frame.includes('aria-describedby="st-footer-showroom-address"') || !footer.includes('id="st-footer-showroom-address"'))) {
     failures.push("The footer map must reference the bilingual showroom address");
   }
