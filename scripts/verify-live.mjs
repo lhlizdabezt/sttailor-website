@@ -536,6 +536,18 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 console.log(`Checked the direct and negotiated bilingual Markdown representations of ${routes.length} pages against the release.`);
+for (const [accept, expectedFormat] of [
+  ["text/*", "text/html"],
+  ["text/html;q=0, text/*;q=0.8", "text/markdown"],
+  ["text/html;q=0, */*;q=0.8", "text/markdown"],
+  ["text/markdown;q=0, */*;q=0.8", "text/html"]
+]) {
+  const response = await fetchWithRetry(`${origin}/lien-he/`, { headers: { Accept: accept }, redirect: "manual" });
+  expect(response.status === 200 && response.headers.get("content-type") === `${expectedFormat}; charset=utf-8` &&
+    response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value)),
+    `Contact returned the wrong format for Accept: ${accept}`);
+  await response.body?.cancel();
+}
 const agentMeta = pages.get("/").match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
 const agentUrl = URL.parse(agentMeta?.match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "", origin);
 // Reading the homepage does not spend the hosted index's query quota.

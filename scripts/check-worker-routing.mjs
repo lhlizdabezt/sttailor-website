@@ -246,9 +246,14 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
     });
   } } };
   for (const [accept, type] of [
-    [null, "text/html"], ["*/*", "text/html"], ["text/html, text/markdown;q=0.2", "text/html"],
+    [null, "text/html"], ["*/*", "text/html"], ["text/*", "text/html"],
+    ["text/html, text/markdown;q=0.2", "text/html"],
     ["text/markdown;q=0, */*", "text/html"], ["text/markdown", "text/markdown"],
-    ["TEXT/MARKDOWN; q=0.8, text/html; q=0.5, */*", "text/markdown"]
+    ["TEXT/MARKDOWN; q=0.8, text/html; q=0.5, */*", "text/markdown"],
+    ["text/html;q=0, text/*;q=0.8", "text/markdown"],
+    ["text/html;q=0, */*;q=0.8", "text/markdown"],
+    ["text/html;q=0.8, text/*;q=0.9", "text/markdown"],
+    ["text/markdown;q=0.5, text/*;q=0.8", "text/html"]
   ]) {
     const varied = await worker.fetch(new Request(url, { headers: accept ? { Accept: accept } : {} }), textEnv);
     assert.equal(varied.status, 200, accept);

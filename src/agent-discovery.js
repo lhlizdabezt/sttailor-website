@@ -84,7 +84,7 @@ export function markdownAssetPath(route) {
 }
 
 export function prefersMarkdown(accept) {
-  let markdown = 0;
+  let markdown;
   let html;
   let text;
   let any = 0;
@@ -93,10 +93,15 @@ export function prefersMarkdown(accept) {
     const qualityParameter = parameters.find((parameter) => /^q\s*=/.test(parameter));
     const quality = qualityParameter === undefined ? 1 : Number(qualityParameter.split("=")[1]);
     if (!Number.isFinite(quality) || quality < 0 || quality > 1) continue;
-    if (type === "text/markdown") markdown = Math.max(markdown, quality);
+    if (type === "text/markdown") markdown = Math.max(markdown ?? 0, quality);
     if (type === "text/html") html = Math.max(html ?? 0, quality);
     if (type === "text/*") text = Math.max(text ?? 0, quality);
     if (type === "*/*") any = Math.max(any, quality);
   }
-  return markdown > 0 && markdown >= (html ?? text ?? any);
+  const htmlQuality = html ?? text ?? any;
+  const markdownQuality = markdown ?? text ?? any;
+  // A more specific range wins for each format, even when it forbids that
+  // format. Wildcard-only ties keep HTML as the browser default.
+  return markdownQuality > 0 && (markdownQuality > htmlQuality ||
+    (markdown !== undefined && markdownQuality === htmlQuality));
 }
