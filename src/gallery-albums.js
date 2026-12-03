@@ -59,7 +59,7 @@ export const galleryAlbums = [
       "Start with the collar and cuff, then follow the placket and the line of the shirt hem. The trouser photographs move from pleats and side pockets to the inside of the waistband, where the fastening and lining are easier to see.",
       "Bắt đầu từ cổ áo và măng-sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh quần tây đi từ ly và túi bên đến mặt trong cạp, nơi có thể thấy rõ khuy cài và lớp lót."
     ],
-    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
   },
   {
     id: "jacket-craft",
@@ -74,7 +74,7 @@ export const galleryAlbums = [
       "Basting stitches make parts of the construction visible before the garment is finished. Compare them with a finished lapel, a jetted pocket and a patterned lining to see where those choices appear on the finished jacket.",
       "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu với ve áo, túi viền và lớp lót họa tiết đã làm xong để nhận ra những chi tiết đó trên chiếc áo thành phẩm."
     ],
-    related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/so-mi-soc-nho-co-trang/"]
+    related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/"]
   },
   {
     id: "cloth",
@@ -104,7 +104,7 @@ export const galleryAlbums = [
       "These photographs follow the adjustments a tailor can judge with the wearer present. Look for the way a shoulder settles, the way a jacket hangs when the client is seated and the distances between a cuff, sleeve and hand in motion.",
       "Những bức ảnh ghi lại các điểm thợ may có thể đánh giá trực tiếp trên người mặc. Hãy quan sát vai áo đặt lên vai người mặc ra sao, thân áo rủ thế nào khi khách ngồi và khoảng cách giữa măng-sét, tay áo khoác và bàn tay khi cử động."
     ],
-    related: ["/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/"]
+    related: ["/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
   },
   {
     id: "appointments",

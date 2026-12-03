@@ -184,7 +184,7 @@ const mainRoutes = [
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
   ["/bang-gia/", "Pricing.html", "Bespoke Suit & Tailoring Prices in HCMC | S.T Tailor", "Compare starting prices in VND for bespoke suits, wedding suits, blazers, trousers and shirts, and see how alterations are quoted in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   ["/phuong-thuc-thanh-toan/", "Payment.html", "Payment Methods | S.T Tailor HCMC", "Pay S.T Tailor in VND cash, by bank transfer or QR, with international credit/debit cards, or via Apple Pay, Google Pay and Samsung Pay NFC payments.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
-  ["/lien-he/", "Contact.html", "Contact S.T Tailor HCMC | Private Consultation", "Contact S.T Tailor by telephone, email, Messenger, Zalo, Instagram or WhatsApp and arrange a private tailoring consultation.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"],
+  ["/lien-he/", "Contact.html", "Visit S.T Tailor in Tan Dinh | Contact & Directions", "Visit S.T Tailor at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Get directions, check hours or book a private tailoring consultation.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"],
   ["/cam-nang-may-do/", "GuideHub.html", "Tailoring Guide in HCMC | S.T Tailor", "Read practical bilingual guidance from S.T Tailor on choosing cloth, fittings, alterations and caring for tailored garments in Ho Chi Minh City.", "/media/2026/09/fabric-focus-swatch-books.jpg", "Tailoring cloth swatches at S.T Tailor | Mẫu vải may đo tại S.T Tailor"],
   ["/chon-vai-may-do/", "GuideCloth.html", "How to Choose Suit Fabric in HCMC | S.T Tailor", "Choose suit and formalwear cloth by occasion, climate, drape and care with practical bilingual guidance from S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg", "Vitale Barberis Canonico cloth books at S.T Tailor | Sổ mẫu vải Vitale Barberis Canonico tại S.T Tailor"],
   ["/quy-trinh-thu-do/", "GuideFitting.html", "Quy trình thử đồ may đo | Bespoke Fittings at S.T Tailor", "Thử đồ may đo tại TP. Hồ Chí Minh. See what to bring to a bespoke fitting, how we check fit as you move, and when to allow for adjustments.", "/media/2026/09/st-tailor-client-measurement-session.jpg", "Tailor measuring a client during a fitting at S.T Tailor | Thợ may lấy số đo khách trong buổi thử đồ tại S.T Tailor"],
@@ -2061,8 +2061,6 @@ The page links below open bilingual Markdown. The same content is available from
 
 Các liên kết bên dưới mở bản Markdown song ngữ. Bạn cũng có thể gửi trường tiêu đề HTTP \`Accept: text/markdown\` tới URL chính thức của từng trang để đọc cùng nội dung.
 
-${llmsSections}
-
 ## Direct contact / Liên hệ trực tiếp
 
 - [Telephone / Điện thoại](tel:+84909556258): +84 909 556 258
@@ -2080,6 +2078,8 @@ ${llmsSections}
 ## Official profiles / Kênh chính thức
 
 ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
+
+${llmsSections}
 `.normalize("NFC"), "utf8");
 const assetHeaders = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: ${strictTransportSecurity}\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/fonts/${vietnameseFont}\n  Access-Control-Allow-Origin: *\n\n/media/sources/*\n  X-Robots-Tag: noindex\n`;
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");

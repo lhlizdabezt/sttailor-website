@@ -15504,6 +15504,23 @@ html body #main-content .st-guide-sources > a {
 }
 html body #main-content .st-guide-sources > a:is(:hover, :focus-visible) { background: #f4e5d0; }
 
+/* Let keyboard users reach written directions without traversing the map. */
+html body #main-content .st-contact-map { position: relative; }
+html body #main-content .st-contact-map__skip {
+  position: absolute;
+  z-index: 1;
+  inset: 8px auto auto 8px;
+  display: grid;
+  max-inline-size: calc(100% - 16px);
+  padding: 8px 12px;
+  border: 1px solid #815c40;
+  background: #fff6e9;
+  color: #4e3020;
+  clip-path: inset(50%);
+}
+html body #main-content .st-contact-map__skip:focus { clip-path: none; }
+html body #main-content #st-showroom-map-directions { scroll-margin-block-start: 100px; }
+
 /* Retain Google's native map controls in the shared footer and on Contact. */
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
   height: clamp(210px, 17vw, 240px) !important;
@@ -15770,6 +15787,27 @@ html body #main-content .st-gallery-series-index [lang="vi"],
 .st-gallery-archive-link:target,
 .st-gallery-numpad__card { scroll-margin-top: 110px; }
 .st-gallery-archive-link { display: none; }
+
+html body #main-content .st-gallery-page .st-gallery-numpad__grid {
+  grid-auto-rows: 1fr;
+}
+
+html body #main-content .st-gallery-page .st-gallery-numpad__card {
+  position: relative;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html body #main-content .st-gallery-page .st-gallery-numpad__count {
+  padding-inline-end: 24px;
+}
+
+html body #main-content .st-gallery-page .st-gallery-numpad__card > i {
+  position: absolute;
+  inset-inline-end: 18px;
+  inset-block-end: 17px;
+  grid-area: auto !important;
+}
 
 .st-gallery-series-index ul {
   display: grid;

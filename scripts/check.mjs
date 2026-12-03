@@ -305,6 +305,9 @@ for (const route of expectedRoutes) {
   if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`) || !mainContent.includes(`class="st-tripadvisor__link" href="${tripadvisorUrl}"`) || !mainContent.includes(`href="${galleryAlbumRoute("fitting")}"`) || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
   if (route === "/gioi-thieu/" && !/<\/a>\s*<p class="st-tripadvisor__status" role="status" aria-atomic="true"><\/p>/.test(mainContent)) failures.push("The Tripadvisor preview status must be announced separately from the listing link.");
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
+  if (route === "/lien-he/" && !/href="#st-showroom-map-directions"[\s\S]*?<iframe src="https:\/\/www\.google\.com\/maps\/embed[\s\S]*?<a id="st-showroom-map-directions"\s/.test(mainContent)) {
+    failures.push("Contact needs a native keyboard bypass before its direct Google Maps frame.");
+  }
   if (businessSchema?.currenciesAccepted !== "VND") failures.push(`LocalBusiness currency must match the payment page: ${route}`);
   for (const marker of ['rel="manifest" href="/site.webmanifest"', 'rel="describedby" href="/llms.txt" type="text/plain"', 'property="og:image:alt"', 'name="google-site-verification"', 'name="p:domain_verify"']) {
     if (!html.includes(marker)) failures.push(`SEO/discovery marker is missing on ${route}: ${marker}`);
@@ -1010,6 +1013,9 @@ for (const contact of ["tel:+84909556258", "mailto:contact.sttailor@gmail.com", 
   if (!llmsText.includes(`](${contact})`)) failures.push(`llms.txt is missing a direct contact channel: ${contact}`);
 }
 const llmsEntries = [...llmsText.matchAll(/^- \[[^\]]+\]\(https:\/\/sttailor\.com(\/[^)]*)\): ([^\r\n]+)$/gm)];
+if (llmsEntries.length && llmsText.indexOf("## Official profiles / Kênh chính thức") > llmsEntries[0].index) {
+  failures.push("llms.txt must expose showroom contact and profiles ahead of the full page directory.");
+}
 const llmsPaths = new Set(llmsEntries.map(([, linkPath]) => linkPath));
 if (llmsEntries.length !== expectedRoutes.length || llmsPaths.size !== expectedRoutes.length || expectedRoutes.some((route) => !llmsPaths.has(markdownPublicPath(route)))) {
   failures.push("llms.txt must describe and link to the Markdown representation of every canonical page exactly once.");

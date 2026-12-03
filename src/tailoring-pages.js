@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-gia-va-dat-may/len-lich-thu-do-truoc-su-kien/",
+    source: "GuideEventFittingSchedule.html",
+    labels: ["Planning a fitting before an event or departure", "Lên lịch thử đồ trước sự kiện hoặc chuyến đi"],
+    title: "Plan a Fitting Before an Event or Departure | S.T Tailor",
+    description: "Plan your S.T Tailor fittings around an event or a short stay in Ho Chi Minh City. Compare fitting dates, collection and delivery before ordering.",
+    descriptionVi: "Sắp xếp lịch thử tại S.T Tailor trước sự kiện hoặc trong chuyến đi ngắn đến TP. Hồ Chí Minh. Xem ngày thử, lịch nhận và phương án giao đồ trước khi đặt may.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Two people holding a garment bag at the S.T Tailor showroom after a fitting | Hai người cầm túi đựng trang phục tại nhà may S.T Tailor sau buổi thử"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-duong-xe-ao-khoac/",
     source: "GuideJacketVentAssessment.html",
     labels: ["Checking a jacket vent that pulls open", "Kiểm tra đường xẻ áo khoác bị kéo mở"],

@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/",
+    section: "suits-and-jackets",
+    source: "ShowcaseCrimsonLiningInsidePocket.html",
+    labels: ["A jetted inside pocket on a black jacket", "Túi trong viền trên áo khoác đen"],
+    title: "Jetted Inside Pocket on a Black Jacket | S.T Tailor",
+    description: "See a slim jetted pocket set into the crimson lining of a finished black jacket. Learn how to choose an inside pocket for what you carry.",
+    summary: ["A slim dark welt outlines the inside pocket of this black jacket. The close-up shows the opening alongside the S.T Tailor label and the bird-and-flower pattern in the crimson lining.", "Viền tối mảnh tạo đường nét cho túi trong của chiếc áo khoác đen. Ảnh cận cho thấy miệng túi cạnh nhãn S.T Tailor và họa tiết chim, hoa trên nền lót đỏ thẫm."],
+    image: photoSource("black-jacket-inside-pocket-and-label"),
+    imageAlt: "Jetted inside pocket and S.T Tailor label against crimson bird-and-flower jacket lining | Túi trong viền và nhãn S.T Tailor trên lớp lót áo khoác đỏ thẫm họa tiết chim và hoa"
+  },
+  {
+    route: "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/",
+    section: "fittings",
+    source: "ShowcasePaleGreyFittingArmhole.html",
+    labels: ["Checking the armhole before the sleeve is set", "Kiểm tra vòng nách trước khi tra tay áo"],
+    title: "Checking an Open Armhole at a Suit Fitting | S.T Tailor",
+    description: "See what a pale grey fitting jacket reveals before the sleeve is set, and what S.T Tailor checks again once the sleeve is in place.",
+    summary: ["The side view of a pale grey fitting jacket shows the open armhole and the hem above the matching trousers. At this stage the tailor can assess the shape of the body before moving on to the sleeve.", "Ảnh nghiêng của áo thử xám nhạt cho thấy vòng nách chưa tra tay và lai áo phía trên quần đồng bộ. Ở bước này, thợ may có thể xem dáng thân áo trước khi chuyển sang phần tay."],
+    image: photoSource("pale-grey-fitting-side-profile"),
+    imageAlt: "Side view of a pale grey fitting jacket with an open armhole and matching trousers | Góc nghiêng áo thử xám nhạt với vòng nách chưa tra tay và quần đồng bộ"
+  },
+  {
+    route: "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseLightBlueShirtSleeveOpening.html",
+    labels: ["Sleeve opening and drape on a light blue shirt", "Cửa tay và độ rủ của sơ mi xanh nhạt"],
+    title: "Sleeve Opening on a Light Blue Short-Sleeve Shirt | S.T Tailor",
+    description: "See the sleeve opening and side drape of a light blue S.T Tailor shirt. Compare sleeve length and room at the upper arm before ordering.",
+    summary: ["The profile view of this short-sleeve shirt shows the edge of the sleeve and the way the cloth falls when the wearer’s arm is relaxed. It is a useful point of comparison when choosing the length and opening of your own shirt sleeves.", "Ảnh nghiêng của chiếc sơ mi tay ngắn này cho thấy mép cửa tay và cách vải buông khi người mặc thả lỏng tay. Đây là góc tham khảo để chọn chiều dài và độ rộng cửa tay cho chiếc sơ mi của bạn."],
+    image: photoSource("light-blue-short-sleeve-shirt-left-profile"),
+    imageAlt: "Side profile of a light blue short-sleeve shirt with the wearer’s arm relaxed | Góc nghiêng sơ mi xanh nhạt tay ngắn khi người mặc thả lỏng tay"
+  },
+  {
     route: "/san-pham/dam-quan-hoa-hong-tim/dat-hoa-tiet-tren-vat-cheo/",
     section: "womenswear",
     source: "ShowcaseWrapDressPrintPlacement.html",

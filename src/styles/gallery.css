@@ -221,6 +221,27 @@ html body #main-content .st-gallery-series-index [lang="vi"],
 .st-gallery-numpad__card { scroll-margin-top: 110px; }
 .st-gallery-archive-link { display: none; }
 
+html body #main-content .st-gallery-page .st-gallery-numpad__grid {
+  grid-auto-rows: 1fr;
+}
+
+html body #main-content .st-gallery-page .st-gallery-numpad__card {
+  position: relative;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html body #main-content .st-gallery-page .st-gallery-numpad__count {
+  padding-inline-end: 24px;
+}
+
+html body #main-content .st-gallery-page .st-gallery-numpad__card > i {
+  position: absolute;
+  inset-inline-end: 18px;
+  inset-block-end: 17px;
+  grid-area: auto !important;
+}
+
 .st-gallery-series-index ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
