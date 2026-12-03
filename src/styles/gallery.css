@@ -113,6 +113,11 @@ html body #main-content .st-gallery-album__intro > p {
   font: 400 clamp(17px, 1.45vw, 20px)/1.6 var(--st-vietnamese);
 }
 
+html body #main-content .st-gallery-album__intro > .st-gallery-album__guide {
+  justify-self: start;
+  margin: 0;
+}
+
 html body #main-content .st-gallery-album__photos-title {
   scroll-margin-block-start: 128px;
   margin: 0 0 16px;

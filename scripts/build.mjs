@@ -733,13 +733,13 @@ const galleryAltText = {
   "st-tailor-gallery-navy-formal-front.jpg": "Client in a navy formal suit, front view | Khách hàng mặc suit lễ phục xanh navy, góc chính diện",
   "st-tailor-archive-navy-formal-back.jpg": "Client in a navy formal suit, back view | Khách hàng mặc suit lễ phục xanh navy, góc phía sau",
   "st-tailor-archive-navy-formal-profile.jpg": "Client in a navy formal suit, side profile | Khách hàng mặc suit lễ phục xanh navy, góc nghiêng",
-  "st-tailor-navy-double-breasted-front.jpeg": "Navy double-breasted suit on a mannequin | Suit xanh navy hai hàng nút trên mannequin",
+  "st-tailor-navy-double-breasted-front.jpeg": "Front view of a navy double-breasted jacket with flap pockets over a white shirt on a dress form | Mặt trước áo khoác xanh navy hai hàng khuy, túi có nắp, phối với sơ mi trắng trên ma-nơ-canh",
   "st-tailor-archive-navy-coastal-suit.jpg": "Navy tailored suit on a mannequin by the coast | Suit xanh navy may đo trên mannequin bên bờ biển",
   "st-tailor-archive-grey-double-breasted-suit.jpg": "Grey double-breasted suit in a tailoring room | Suit xám hai hàng nút trong không gian nhà may",
   "st-tailor-gallery-grey-suit.jpg": "Grey tailored suit on a mannequin by a window | Suit xám may đo trên mannequin cạnh cửa sổ",
   "st-tailor-gallery-beige-double-breasted-suit.png": "Cream double-breasted suit on a mannequin | Suit kem hai hàng nút trên mannequin",
   "st-tailor-gallery-gray-double-breasted-suit.png": "Light grey double-breasted suit on a mannequin | Suit xám nhạt hai hàng nút trên mannequin",
-  "st-tailor-gallery-navy-suit-mannequin.png": "Navy double-breasted suit on a mannequin | Suit xanh navy hai hàng nút trên mannequin",
+  "st-tailor-gallery-navy-suit-mannequin.png": "Navy double-breasted suit with peak lapels, jetted pockets and matching trousers on a dress form | Bộ suit xanh navy hai hàng khuy có ve nhọn, túi viền không nắp và quần đồng bộ trên ma-nơ-canh",
   "st-tailor-gallery-navy-suit-mannequin-editorial.jpg": "Navy blazer with patterned tie and pocket square | Blazer xanh navy với cà vạt hoa văn và khăn túi áo",
   "st-tailor-black-suit-full-length.jpeg": "Black suit with notch lapels and matching straight-leg trousers, shown full length on a tailoring form with a white shirt | Suit đen ve chữ K, quần ống suông đồng bộ, chụp toàn thân trên ma-nơ-canh cùng sơ mi trắng",
   "st-tailor-navy-lapel-detail.jpeg": "Navy double-breasted suit lapel detail | Chi tiết ve áo suit xanh navy hai hàng nút",
@@ -954,7 +954,7 @@ function prepareGalleryPictures(html) {
 <section class="st-gallery-film" aria-labelledby="st-gallery-film-title">
   <div class="st-gallery-film__copy">
     <p class="st-gallery-film__kicker">FITTING NOTES <span lang="vi">/ GHI CHÉP BUỔI THỬ ĐỒ</span></p>
-    <h3 id="st-gallery-film-title" tabindex="-1">A fitting in motion<span lang="vi">Thử phom qua chuyển động</span></h3>
+    <h2 id="st-gallery-film-title" tabindex="-1">A fitting in motion<span lang="vi">Thử phom qua chuyển động</span></h2>
   </div>
   ${bilingualProse(`<p id="st-gallery-film-description">${galleryFilm.description}<span lang="vi">Khách hàng xem lại đường nét và độ chuyển động của chân váy đen dài trong buổi thử đồ tại S.T Tailor, TP. Hồ Chí Minh.</span></p>`)}
   <div class="st-gallery-film__actions">
@@ -1005,12 +1005,12 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
         <p class="st-gallery-album__kicker">${photos} ${photos === 1 ? "photograph" : "photographs"}<span lang="vi">${photos} ảnh</span></p>
         <h1 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h1>
         <a class="st-gallery-album__guide" href="#album-photographs">View the photographs<span lang="vi">Xem hình ảnh</span></a>
-        ${originalLink}
       </div>
       <figure class="st-gallery-album__cover">${image}${coverCaption}</figure>
     </header>
     <div class="st-gallery-album__intro">
       ${bilingualProse(`<p class="st-gallery-album__context">${context}</p><p>${details}<span lang="vi">${detailsVi}</span></p>`)}
+      ${originalLink}
     </div>
     <h2 id="album-photographs" class="st-gallery-album__photos-title" tabindex="-1">Photographs<span lang="vi">Hình ảnh</span></h2>
     ${gallerySeriesIndex(id)}`;

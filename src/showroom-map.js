@@ -3,7 +3,7 @@ export const showroomPlaceUrl = "https://maps.app.goo.gl/j8N26uiQUC4J95vT6";
 const showroomPlaceId = "ChIJ7ZRB9LQvdTER6kEMBdTRvEE";
 export const showroomDirectionsUrl = `https://www.google.com/maps/dir/?${new URLSearchParams({
   api: "1",
-  destination: "Nhà May S.T Tailor, 258 Lê Thánh Tôn, Ho Chi Minh City",
+  destination: "S.T Tailor, Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
   destination_place_id: showroomPlaceId
 })}`;
 

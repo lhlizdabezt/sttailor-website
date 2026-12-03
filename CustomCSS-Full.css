@@ -13853,6 +13853,10 @@ html body .st-footer .st-footer-directory h2 {
   list-style: none;
   font: 600 16px/1.4 var(--st-vietnamese);
 }
+.st-footer-directory summary > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .st-footer-directory summary::-webkit-details-marker { display: none; }
 .st-footer-directory summary::after {
   content: "";
@@ -13876,7 +13880,6 @@ html body .st-footer .st-footer-directory h2 {
 }
 .st-footer-directory__groups > details[open] > summary,
 .st-footer-directory__groups > details > summary:hover { background: #f3e3cf; }
-.st-footer-directory__groups > details > ul { margin: 12px 0 0; }
 .st-footer-directory__collection { margin-block-start: 8px; }
 .st-footer-directory__collection:first-of-type { margin-block-start: 14px; }
 .st-footer-directory__collection > summary {
@@ -13885,7 +13888,6 @@ html body .st-footer .st-footer-directory h2 {
   border-inline-start-width: 3px;
 }
 .st-footer-directory__collection[open] > summary { background: #f3e3cf; }
-.st-footer-directory__collection > ul { margin: 8px 0 16px; }
 .st-footer-directory h2 span[lang="vi"],
 .st-footer-directory summary span[lang="vi"] {
   display: block;
@@ -13898,10 +13900,9 @@ html body .st-footer .st-footer-directory h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 8px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
 }
+/* Clear the summary's focus ring before the first row of links. */
+.st-footer .st-footer-directory ul { margin-block-start: 12px !important; }
 html body .st-footer .st-footer-directory__groups li { min-width: 0; margin: 0 !important; }
 html body .st-footer .st-footer-directory__groups li > a {
   display: grid !important;
@@ -14228,29 +14229,23 @@ html body .st-gallery-page--albums .st-gallery-film__copy { grid-area: title; }
 html body .st-gallery-page--albums .st-gallery-film__kicker {
   margin: 0 0 18px !important;
   color: #75452d !important;
-  font-size: 14px !important;
+  font-size: var(--st-eyebrow-size) !important;
   font-weight: 700 !important;
   letter-spacing: .065em !important;
   line-height: 1.5 !important;
 }
-html body .st-gallery-page--albums .st-gallery-film__copy h3 {
+html body .st-gallery-page--albums .st-gallery-film__copy h2 {
   margin: 0 0 22px !important;
   color: #352016 !important;
-  font-family: Georgia, "Times New Roman", serif !important;
-  font-size: clamp(30px, 3.6vw, 52px) !important;
-  font-weight: 500 !important;
+  font: 500 clamp(28px, 3.45vw, 44px)/1.1 var(--st-wordmark) !important;
   letter-spacing: -.03em !important;
-  line-height: 1.06 !important;
 }
-html body .st-gallery-page--albums .st-gallery-film__copy h3 span[lang="vi"] {
+html body .st-gallery-page--albums .st-gallery-film__copy h2 span[lang="vi"] {
   display: block !important;
   margin-top: 12px !important;
   color: #70432c !important;
-  font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif !important;
-  font-size: .42em !important;
-  font-weight: 600 !important;
+  font: 500 clamp(17px, 1.6vw, 21px)/1.35 var(--st-vietnamese) !important;
   letter-spacing: 0 !important;
-  line-height: 1.4 !important;
 }
 html body .st-gallery-page--albums .st-gallery-film > #st-gallery-film-description {
   grid-area: synopsis;
@@ -15666,6 +15661,11 @@ html body #main-content .st-gallery-album__intro > p {
   margin: 0;
   color: var(--album-text);
   font: 400 clamp(17px, 1.45vw, 20px)/1.6 var(--st-vietnamese);
+}
+
+html body #main-content .st-gallery-album__intro > .st-gallery-album__guide {
+  justify-self: start;
+  margin: 0;
 }
 
 html body #main-content .st-gallery-album__photos-title {

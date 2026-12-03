@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/suit-xam-nhat-ve-chu-k/tui-nap-va-tui-vien/",
+    section: "suits-and-jackets",
+    source: "ShowcaseLightGreySuitPocketStyles.html",
+    labels: ["Flap and jetted pockets on a light grey suit", "Túi nắp và túi viền trên suit xám nhạt"],
+    title: "Flap and Jetted Pockets on a Light Grey Suit | S.T Tailor",
+    description: "Compare a flap pocket and a jetted pocket on S.T Tailor’s light grey suit. See how each finish meets the shaped front of the jacket.",
+    summary: ["A flap pocket and a jetted pocket are visible on the same light grey suit jacket. The pale cloth makes it easy to follow each opening and the shaping lines around it.", "Cùng một áo khoác suit xám nhạt có cả túi nắp và túi viền không nắp. Nền vải sáng giúp dễ quan sát miệng túi và các đường may tạo dáng quanh đó."],
+    image: photoSource("light-grey-notch-lapel-jacket-front-pocket-detail"),
+    imageAlt: "Front of a light grey notch-lapel jacket showing curved shaping seams, a flap pocket and a jetted pocket | Thân trước áo khoác xám nhạt ve chữ K, có đường may tạo dáng cong, một túi nắp và một túi viền không nắp"
+  },
+  {
+    route: "/san-pham/blazer-xanh-hai-hang-khuy/phoi-voi-quan-xam/",
+    section: "suits-and-jackets",
+    source: "ShowcaseBlueBlazerGreyTrousers.html",
+    labels: ["A blue double-breasted blazer with grey trousers", "Blazer xanh hai hàng khuy phối quần xám"],
+    title: "Blue Double-Breasted Blazer With Grey Trousers | S.T Tailor",
+    description: "See a blue double-breasted blazer paired with grey trousers and black shoes. Learn how to choose the weight and proportions of tailored separates.",
+    summary: ["A blue double-breasted blazer, grey trousers and black shoes form a tailored outfit in three tones. The full-length photograph shows how the overlapping jacket front sits above the trouser crease.", "Blazer xanh hai hàng khuy, quần xám và giày đen tạo thành một bộ phối may đo ba tông. Ảnh toàn thân cho thấy thân áo chồng vạt nằm như thế nào phía trên đường ly là của quần."],
+    image: photoSource("double-breasted-blue-blazer-grey-trousers"),
+    imageAlt: "Full-length view of a blue double-breasted blazer with grey tailored trousers and black shoes | Ảnh toàn thân blazer xanh hai hàng khuy phối quần tây xám và giày đen"
+  },
+  {
+    route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/dua-tay-ra-truoc/",
+    section: "fittings",
+    source: "ShowcaseNavyBlazerForwardReach.html",
+    labels: ["Reaching forward in a navy blazer fitting", "Thử blazer navy khi đưa tay ra trước"],
+    title: "Forward Reach at a Navy Blazer Fitting | S.T Tailor",
+    description: "See the sleeve and cuff of a navy blazer while the client stands and brings his forearm forward. Try the same checks at a showroom fitting.",
+    summary: ["One photograph shows the client standing with an arm relaxed. In the other, he brings his forearm forward and looks down towards his watch. Compare the sleeve and cuff in the two positions before trying a similar movement at your own fitting.", "Một ảnh ghi lại khách đứng với một tay buông tự nhiên. Trong ảnh còn lại, khách đưa cẳng tay ra trước và nhìn xuống đồng hồ. Hãy so sánh tay áo và cửa tay ở hai tư thế trước khi thử động tác tương tự trong buổi thử đồ của bạn."],
+    image: photoSource("navy-blazer-fitting-forward-reach"),
+    imageAlt: "Client in a navy blazer seen from the side, looking towards his watch with his forearm raised | Góc nghiêng khách mặc blazer navy, đưa cẳng tay lên và nhìn về phía đồng hồ"
+  },
+  {
     route: "/san-pham/ao-nu-mau-nga-ru-cheo/lai-cheo-vien-ren/",
     section: "womenswear",
     source: "ShowcaseIvoryTopScallopedHem.html",

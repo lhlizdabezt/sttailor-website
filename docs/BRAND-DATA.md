@@ -42,7 +42,7 @@ The Contact page has six direct channels: telephone, email, Messenger, Zalo, Ins
 - Website content remains Vietnamese and English. WhatsApp business copy is English.
 - Preserve original logo colors. Use Tailor or Tailoring in brand copy.
 - Describe European cloth, including Vitale Barberis Canonico, and Vietnamese silk without claiming unverified supplier partnerships.
-- Payment keeps its single approved method band: VND cash, bank transfer / QR, credit and debit cards, and Apple Pay / Google Pay / Samsung Pay through supported NFC cards and terminals. Do not reintroduce PayPal, Wise or international transfer-wallet services.
+- Payment uses one method band for VND cash, bank transfer or QR, cards, and Apple Pay, Google Pay or Samsung Pay through supported NFC cards and terminals. Card types include credit, debit, prepaid and charge cards. The showroom list includes Visa (Visa Debit and Visa Electron), Mastercard (Debit Mastercard and Maestro), American Express, JCB, UnionPay, Discover, Diners Club International, RuPay and NAPAS. Do not reintroduce PayPal, Wise or international transfer-wallet services.
 - Client Care remains concise and bilingual; preserve the approved policy essentials without a references section or mandatory written-confirmation wording.
 - The Gallery includes the public editorial images in the website media source, including the six red-waistcoat photographs and the November 2026 garment and fitting series. Photos also used on garment and project pages retain a single appearance in the Gallery. The logo, signatures, platform icon and film poster have separate roles.
 

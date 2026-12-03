@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-duong-may-bi-ho/",
+    source: "GuideOpenGarmentSeam.html",
+    labels: ["Checking a seam that has opened", "Kiểm tra đường may bị hở"],
+    title: "Repair an Open Seam | S.T Tailor Client Care",
+    description: "Show S.T Tailor where a jacket, dress or trouser seam has opened. Learn what to photograph and how a lining split differs from damage to the outer cloth.",
+    descriptionVi: "Cho S.T Tailor xem chỗ đường may bị hở trên áo khoác, đầm hoặc quần. Biết cần chụp gì và cách phân biệt đường may lót bị bung với hư hỏng ở vải ngoài.",
+    image: "/media/2026/11/st-tailor-dark-jacket-cuff-turned-back-to-show-lining.webp",
+    imageAlt: "Turned-back dark jacket cuff showing its pale lining and the fold at the edge | Cửa tay áo khoác tối màu được lật lên, để lộ lớp lót sáng và nếp gập ở mép"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-khoa-keo-bi-ket/",
     source: "GuideGarmentZipRepair.html",
     labels: ["Checking a jammed or separating garment zip", "Kiểm tra khóa kéo bị kẹt hoặc bung"],

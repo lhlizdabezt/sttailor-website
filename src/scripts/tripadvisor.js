@@ -118,6 +118,11 @@ function updateWidget() {
     if (quote.getAttribute("role") !== "blockquote") quote.setAttribute("role", "blockquote");
     if (quote.dir !== "auto") quote.dir = "auto";
   }
+  // Identify the listing link when it is read out of context in a links menu.
+  const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
+  if (listingSummary && listingSummary.getAttribute("aria-label") !== "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor") {
+    listingSummary.setAttribute("aria-label", "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor");
+  }
   const action = reviewSnippets.querySelector("#allreviews[href]");
   if (action) {
     if (action.href !== listing) action.href = listing;
