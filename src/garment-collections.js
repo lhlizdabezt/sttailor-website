@@ -5,14 +5,12 @@ export const sandPatchPocketJacket = {
   route: "/san-pham/ao-khoac-mau-cat-tui-dap/",
   album: "suits",
   labels: ["The sand jacket from different angles", "Các góc nhìn áo khoác màu cát"],
-  summary: ["Seven views show the notch lapels, dark front button and rounded patch pockets of a sand-coloured jacket worn over a white shirt on the form.", "Bảy góc ảnh cho thấy ve chữ K, khuy trước tối màu và túi đắp bo tròn của áo khoác màu cát phối sơ mi trắng trên ma-nơ-canh."],
+  summary: ["Front and side views show the notch lapels, dark front button and rounded patch pockets of a sand-coloured jacket worn over a white shirt on the form.", "Góc chính diện và góc nghiêng cho thấy ve chữ K, khuy trước tối màu và túi đắp bo tròn của áo khoác màu cát phối sơ mi trắng trên ma-nơ-canh."],
   photos: [
     ["sand-patch-pocket-jacket-03", "Straight-on view of a sand jacket with balanced notch lapels, a dark front button and two rounded patch pockets.", "Mặt trước áo khoác màu cát với hai ve chữ K cân đối, khuy tối màu và hai túi đắp bo tròn."],
-    ["sand-patch-pocket-jacket-01", "Three-quarter view of the sand jacket against a textured wall, with the near patch pocket and white shirt cuff visible.", "Góc nghiêng áo khoác màu cát trước tường có vân, thấy túi đắp phía gần máy và măng sét sơ mi trắng."],
-    ["sand-patch-pocket-jacket-02", "Slightly more front-facing view of the sand jacket, showing the lapel opening and shadow below the near pocket.", "Góc áo khoác màu cát gần chính diện hơn, thấy khoảng mở giữa hai ve và bóng dưới túi phía gần máy."],
+    ["sand-patch-pocket-jacket-01", "Three-quarter view of the sand jacket against a textured wall, showing the gap between the lapels, the shadow under the near patch pocket and a white shirt cuff.", "Góc nghiêng áo khoác màu cát trước tường có vân, thấy khoảng mở giữa hai ve, bóng dưới túi đắp phía gần máy và măng sét sơ mi trắng."],
     ["sand-patch-pocket-jacket-04", "Close three-quarter view from the opposite side, showing the near sleeve, dark cuff buttons and curved jacket fronts.", "Góc nghiêng cận từ phía đối diện, thấy tay áo phía gần máy, khuy tay tối màu và đường cong hai vạt áo."],
-    ["sand-patch-pocket-jacket-05", "Wider view of the sand jacket on its stand, showing the slope of the shoulder and the lower curve of the patch pocket.", "Góc rộng áo khoác màu cát trên giá, thấy độ xuôi vai và đường cong đáy túi đắp."],
-    ["sand-patch-pocket-jacket-06", "Wider three-quarter view with more of the stand and lit wall, and the white shirt cuffs visible below the sleeves.", "Góc nghiêng rộng cho thấy thêm phần giá và tường được chiếu sáng, với cổ tay sơ mi trắng lộ dưới tay áo khoác."],
+    ["sand-patch-pocket-jacket-05", "Wider view of the sand jacket on its stand against a lit wall, showing the shoulder slope, rounded pocket base and the white shirt cuff below the sleeve.", "Góc rộng áo khoác màu cát trên giá trước tường sáng, thấy độ xuôi vai, đáy túi bo tròn và măng sét sơ mi trắng lộ dưới tay áo khoác."],
     ["sand-patch-pocket-jacket-07", "Tighter view of the sand jacket, centred on the notch lapels, front button and lower edges of the patch pockets.", "Góc chụp cận áo khoác màu cát, tập trung vào ve chữ K, khuy trước và mép dưới túi đắp."],
     ["/media/2026/11/st-tailor-sand-jacket-rounded-patch-pocket.webp", "Close-up of the sand jacket’s rounded patch pocket and dark cuff buttons beside a white shirt cuff.", "Cận túi đắp bo tròn và khuy tay tối màu của áo khoác màu cát cạnh măng sét sơ mi trắng."]
   ]

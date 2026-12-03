@@ -102,6 +102,19 @@ test("retired query endpoints return a non-indexable 404 without redirecting", a
   }
 });
 
+test("retired sand jacket photos redirect to the matching published views", async () => {
+  const origin = "https://sttailor.com";
+  for (const prefix of ["/media", "/wp-content/uploads"]) {
+    for (const [retired, published] of [["02", "01"], ["06", "05"]]) {
+      const path = `${prefix}/2026/11/st-tailor-sand-patch-pocket-jacket-${retired}.webp?preview=full`;
+      const response = await worker.fetch(new Request(`${origin}${path}`, { method: "HEAD" }), env);
+      assert.equal(response.status, 301, path);
+      assert.equal(response.headers.get("Location"), `${origin}/media/2026/11/st-tailor-sand-patch-pocket-jacket-${published}.webp?preview=full`, path);
+      assert.ok(existsSync(new URL(`../source/media/2026/11/st-tailor-sand-patch-pocket-jacket-${published}.webp`, import.meta.url)));
+    }
+  }
+});
+
 test("the internal error documents and asset headers are not public routes", async () => {
   const requestedAssets = [];
   const errorEnv = { ASSETS: { fetch: async (request) => {
@@ -169,6 +182,9 @@ test("campaign parameters remain on published pages and legacy redirects", async
   const legacy = await worker.fetch(new Request("https://sttailor.com/contact/?utm_source=instagram"), env);
   assert.equal(legacy.status, 301);
   assert.equal(legacy.headers.get("Location"), "https://sttailor.com/lien-he/?utm_source=instagram");
+  const icon = await worker.fetch(new Request("https://sttailor.com/favicon.ico", { method: "HEAD" }), env);
+  assert.equal(icon.status, 301);
+  assert.equal(icon.headers.get("Location"), "https://sttailor.com/icons/sttailor-favicon-48.png");
 });
 
 test("nested canonical redirects retain query parameters and unknown child paths return 404", async () => {

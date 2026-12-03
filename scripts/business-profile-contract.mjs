@@ -51,7 +51,8 @@ export function businessProfileFailures(footer, schemaGraph) {
 
   if (business.geo?.latitude !== showroomCoordinates.latitude || business.geo?.longitude !== showroomCoordinates.longitude ||
       business.hasMap !== showroomPlaceUrl ||
-      !visit.includes(`class="st-footer-v7__address-link" href="${business.hasMap}"`) || !visit.includes(`class="st-footer-v7__map" href="${business.hasMap}"`)) {
+      !visit.includes(`class="st-footer-v7__address-link" href="${business.hasMap}"`) ||
+      !visit.match(/<a\b[^>]*\bclass="st-footer-v7__map"[^>]*>/)?.[0].includes(` href="${business.hasMap}"`)) {
     failures.push("LocalBusiness and both footer map links must identify the same showroom");
   }
 
@@ -93,6 +94,18 @@ export function showroomMapFailures(html, footer, route) {
   }
   if (!contact && (!frame.includes('aria-describedby="st-footer-showroom-address"') || !footer.includes('id="st-footer-showroom-address"'))) {
     failures.push("The footer map must reference the bilingual showroom address");
+  }
+  const footerFragments = [...footer.matchAll(/<a\b[^>]*\bhref="([^"]*#[^"]*)"[^>]*>/g)];
+  if (footerFragments.length !== 1 || footerFragments[0][1] !== "#st-footer-showroom-map-link") {
+    failures.push("Footer page links must use canonical paths. Only the keyboard shortcut for the footer map may use a fragment");
+  }
+  const figure = footer.match(/<figure class="st-footer-v7__map-preview">[\s\S]*?<\/figure>/)?.[0] ?? "";
+  const shortcut = figure.match(/<a\b(?=[^>]*\bclass="st-skip-link")(?=[^>]*\bhref="#st-footer-showroom-map-link")[^>]*>\s*<span lang="en">[^<]+<\/span>\s*<br>\s*<span lang="vi">[^<]+<\/span>\s*<\/a>/);
+  const mapLink = figure.match(/<a\b(?=[^>]*\bclass="st-footer-v7__map")(?=[^>]*\bid="st-footer-showroom-map-link")[^>]*>/);
+  const framePosition = figure.indexOf(frame);
+  if (!shortcut || !mapLink || shortcut.index >= mapLink.index ||
+      (!contact && !(shortcut.index < framePosition && framePosition < mapLink.index))) {
+    failures.push("The footer needs a bilingual keyboard shortcut before its map link and any embedded map");
   }
   return failures;
 }

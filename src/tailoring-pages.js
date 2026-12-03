@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/dich-vu/so-mi-may-do/so-mi-tay-ngan/",
+    source: "ServiceShortSleeveShirts.html",
+    labels: ["Made-to-measure short-sleeve shirts", "Sơ mi tay ngắn may đo"],
+    title: "Tailored Short-Sleeve Shirts in Ho Chi Minh City | S.T Tailor",
+    description: "Commission a short-sleeve shirt at S.T Tailor. Compare collars, sleeve openings and hems and choose cloth for the way you dress in Ho Chi Minh City.",
+    descriptionVi: "Đặt may sơ mi tay ngắn tại S.T Tailor. So sánh cổ, cửa tay, lai áo và chọn vải phù hợp với cách bạn mặc tại TP. Hồ Chí Minh.",
+    image: "/media/2026/11/st-tailor-light-blue-short-sleeve-shirt-front.webp",
+    imageAlt: "Light blue short-sleeve shirt with an open collar and a button front | Sơ mi xanh nhạt tay ngắn với cổ mở và hàng khuy trước"
+  },
+  {
+    route: "/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/",
+    source: "GuideShowroomAppointmentByMessage.html",
+    labels: ["Arranging a fitting by message", "Hẹn thử đồ qua tin nhắn"],
+    title: "Arrange a Tailoring Appointment by Message | S.T Tailor",
+    description: "Arrange an S.T Tailor visit by email or message. See what to share about your garment, available dates, preferred language and any showroom access needs.",
+    descriptionVi: "Hẹn đến S.T Tailor qua email hoặc tin nhắn. Xem nên gửi thông tin gì về trang phục, lịch rảnh, ngôn ngữ và nhu cầu hỗ trợ tại nhà may.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and garments on display at the S.T Tailor showroom | Bàn tư vấn và trang phục trưng bày tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-vai-sau-khi-dat-may/",
     source: "GuideChangeClothAfterOrdering.html",
     labels: ["Changing cloth after placing an order", "Đổi vải sau khi đặt may"],

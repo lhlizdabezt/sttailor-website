@@ -337,7 +337,7 @@ for (const route of expectedRoutes) {
     const target = new URL(href, `https://sttailor.com${route}`);
     if (target.origin === "https://sttailor.com" && contextualLinks.has(target.pathname)) contextualLinks.get(route).add(target.pathname);
   }
-  if (footer.includes('st-footer-sections') || /Browse sections|Xem các mục/i.test(footer) || /href="[^"]*#/.test(footer)) failures.push(`Footer must contain canonical page links without anchor shortcuts: ${route}`);
+  if (footer.includes('st-footer-sections') || /Browse sections|Xem các mục/i.test(footer)) failures.push(`Footer must use the canonical page directory: ${route}`);
   if (html.includes("\uFFFD") || !html.includes('<meta charset="utf-8">')) failures.push(`Page has invalid Unicode or lacks UTF-8: ${route}`);
   if ((footer.match(/href="https:\/\/www\.tripadvisor\.com\/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City\.html"/g) ?? []).length !== 1 || footer.includes("st-footer-v7__tripadvisor") || footer.includes("socialButtonRate") || footer.includes("Rate us on Tripadvisor")) failures.push(`Footer Tripadvisor link is missing, duplicated, or still includes the removed rate widget: ${route}`);
   const footerLinks = new Set([...footer.matchAll(/\bhref="(\/[^"]*)"/g)].map((match) => match[1]));
