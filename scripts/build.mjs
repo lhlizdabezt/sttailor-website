@@ -1211,10 +1211,10 @@ function transformAbout(html) {
         <div>
           <p class="st-tripadvisor__hours">Open daily, 09:00–20:00<span lang="vi">Mở cửa mỗi ngày, 09:00–20:00</span></p>
           <p>Look for the number 258 and the illuminated tailoring sign at street level.<span lang="vi">Tìm số nhà 258 và biển hiệu nhà may có đèn ở mặt đường.</span></p>
-          <div class="st-tripadvisor__arrival-links">
-            <a href="${galleryAlbumRoute("fitting")}">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a>
-            <a href="${fittingDetailsRoute}">Inside a jacket fitting <span lang="vi">Chi tiết một buổi thử áo khoác</span></a>
-          </div>
+        </div>
+        <div class="st-tripadvisor__arrival-links">
+          <a href="${galleryAlbumRoute("fitting")}">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a>
+          <a href="${fittingDetailsRoute}">Inside a jacket fitting <span lang="vi">Chi tiết một buổi thử áo khoác</span></a>
         </div>
       </div>
       <div class="st-tripadvisor__actions">

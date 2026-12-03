@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-vai-sau-khi-dat-may/",
+    source: "GuideChangeClothAfterOrdering.html",
+    labels: ["Changing cloth after placing an order", "Đổi vải sau khi đặt may"],
+    title: "Changing Cloth After Placing a Tailoring Order | S.T Tailor",
+    description: "Ask S.T Tailor what can still change after you order. Check the original cloth, available alternatives, revised costs and fitting dates before deciding.",
+    descriptionVi: "Hỏi S.T Tailor về khả năng đổi vải sau khi đặt may. Xem tình trạng vải cũ, vải thay thế, chi phí và lịch thử trước khi quyết định.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "A hand comparing dark cloth swatches at the S.T Tailor showroom | Tay so các mẫu vải tối màu tại nhà may S.T Tailor"
+  },
+  {
+    route: "/cam-nang-may-do/chon-lot-ao-khoac/lot-toan-phan-va-ban-phan/",
+    source: "GuideJacketLiningCoverage.html",
+    labels: ["Fully lined and partially lined jackets", "Áo khoác lót toàn phần và bán phần"],
+    title: "Full vs Partial Jacket Lining in Humid Weather | S.T Tailor",
+    description: "Compare where full and partial jacket linings sit, how each feels over a shirt, and what to check before choosing a jacket for Ho Chi Minh City.",
+    descriptionVi: "So sánh phần vải lót của hai kiểu áo khoác, cảm giác khi mặc ngoài sơ mi và những điểm nên thử khi may áo cho thời tiết TP. Hồ Chí Minh.",
+    image: "/media/2026/09/st-tailor-gallery-jacket-lining-mannequin.jpg",
+    imageAlt: "Dark jacket opened over a white shirt to show the lining and inside pockets | Áo khoác tối màu mở trên sơ mi trắng để thấy lớp lót và túi trong"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/cham-soc-suit-sau-khi-dinh-mua/",
     source: "GuideRainDampSuit.html",
     labels: ["Caring for a tailored suit after rain", "Chăm sóc suit may đo sau khi dính mưa"],

@@ -1,5 +1,37 @@
 const collections = [
   {
+    id: "ca-vat-xanh-nhat-va-khan-vang",
+    route: "/san-pham/ao-khoac-navy-ve-chu-k/ca-vat-xanh-nhat-va-khan-vang/",
+    album: "suits", section: "suits-and-jackets", includeReferencedPhotos: true,
+    labels: ["A pale blue tie and gold square on a navy jacket", "Áo khoác navy phối cà vạt xanh nhạt và khăn vàng"],
+    summary: ["In this straight-on photograph, a white shirt and pale blue tie sit between the navy lapels. A gold pocket square brings out the line of the chest pocket, while the full view shows where that detail sits in the jacket’s proportions.", "Trong ảnh chính diện, sơ mi trắng và cà vạt xanh nhạt nằm giữa hai ve áo navy. Khăn vàng làm nổi đường miệng túi ngực. Góc chụp trọn thân áo giúp thấy vị trí của điểm nhấn này trong tổng thể."],
+    description: "See a navy notch-lapel jacket straight on with a white shirt, pale blue patterned tie and gold pocket square. Compare the fold and the visible colours.",
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-gold-square-pale-blue-tie-front.webp", "Straight-on photograph of a navy jacket with notch lapels, a pale blue tie and a gold pocket square on a dress form.", "Ảnh chính diện áo khoác navy ve chữ K trên ma-nơ-canh, phối cà vạt xanh nhạt và khăn túi ngực vàng."]
+    ],
+    details: [
+      ["Judge the fold at jacket distance", "Xem nếp gấp khi nhìn cả áo khoác", "The peaks of the gold square are distinct from a few steps away. Try a low fold first if you want just a line of colour, then lift the cloth a little to compare. Check that the pocket still lies flat after the cloth is in place.", "Các chóp khăn vàng hiện rõ khi nhìn từ vài bước chân. Nếu chỉ muốn một đường màu mảnh, hãy thử nếp gấp thấp rồi nâng khăn lên một chút để so sánh. Sau khi đặt khăn, kiểm tra xem miệng túi có còn nằm phẳng không."],
+      ["Compare the tie with the shirt", "So cà vạt với sơ mi", "The pale tie is easiest to read against the white shirt inside the dark lapels. Bring the shirt and tie you plan to wear. Look at both together in daylight and under indoor light before deciding how much of the gold square to show.", "Cà vạt xanh nhạt hiện rõ trên nền sơ mi trắng giữa hai ve áo tối. Hãy mang theo sơ mi và cà vạt dự định mặc. Xem cả hai dưới ánh sáng tự nhiên lẫn đèn trong nhà trước khi chọn phần khăn vàng muốn để lộ."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-ve-chu-k/", "/du-an/phoi-khan-tui-nguc/", "/du-an/phoi-ca-vat-hoa-tiet/", "/cam-nang-may-do/chon-ve-ao-khoac/"]
+  },
+  {
+    id: "xem-vai-ao-khi-gap-khuyu",
+    route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/xem-vai-ao-khi-gap-khuyu/",
+    album: "fitting", section: "fittings", includeReferencedPhotos: true,
+    labels: ["Checking a suit shoulder with the elbow raised", "Kiểm tra vai áo suit khi nâng khuỷu tay"],
+    summary: ["A client lifts his hand to adjust his glasses during a navy suit fitting. The photograph shows how the sleeve bends at the elbow and how the jacket sits across the shoulders during a familiar movement.", "Khách đưa tay chỉnh kính trong buổi thử suit navy. Ảnh cho thấy tay áo gập ở khuỷu và phần vai áo nằm ra sao khi người mặc thực hiện một động tác quen thuộc."],
+    description: "See how a navy suit sleeve and shoulder move when the wearer raises an elbow. Use the photograph to prepare for a fitting at S.T Tailor.",
+    photos: [
+      ["/media/2026/12/st-tailor-navy-suit-bent-elbow-fitting.webp", "A client wearing a navy suit and striped tie lifts his elbow to adjust his glasses at an S.T Tailor fitting.", "Khách mặc suit navy phối cà vạt sọc, nâng khuỷu tay để chỉnh kính trong buổi thử tại S.T Tailor."]
+    ],
+    details: [
+      ["Watch the collar as the sleeve bends", "Quan sát cổ áo khi gập tay", "Start with both arms relaxed. Bend one elbow and lift your hand as you would to adjust your glasses. Look for movement at the back of the collar and feel for pressure around the upper arm. Tell the tailor where you feel resistance as you repeat the movement.", "Bắt đầu khi thả lỏng hai tay. Gập một khuỷu rồi đưa tay lên như khi chỉnh kính. Quan sát cổ áo phía sau và để ý xem bắp tay có bị cấn không. Khi lặp lại động tác, cho thợ may biết vị trí bạn thấy vướng."],
+      ["Lower the arm before judging the drape", "Hạ tay rồi mới xem độ rủ", "Cloth naturally folds at the elbow while the arm is bent. Lower your hand and check whether the sleeve and jacket front settle back into place. Try the movement in the shirt you intend to wear so its cuff and sleeve are part of the fitting.", "Vải thường gấp nếp ở khuỷu khi gập tay. Hạ tay rồi xem tay áo và thân trước có trở về vị trí tự nhiên không. Hãy thử động tác với chiếc sơ mi dự định mặc để thợ may kiểm tra cả tay áo và măng sét sơ mi."]
+    ],
+    related: ["/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/dua-tay-ra-truoc/", "/quy-trinh-thu-do/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  },
+  {
     id: "so-mi-xanh-co-vit-hoa-tiet",
     route: "/san-pham/so-mi-xanh-co-vit-hoa-tiet/",
     album: "shirts-trousers", section: "shirts-and-trousers", includeReferencedPhotos: true,
