@@ -80,7 +80,7 @@ def fingerprinted_variant(data: bytes, relative: Path, output_root: Path) -> str
 
 
 def build_variant(image: Image.Image, source_relative: Path, width: int, output_root: Path, *, avif_quality: int | None = None) -> str:
-    height = round(image.height * width / image.width)
+    height = max(1, round(image.height * width / image.width))
     stem = source_relative.stem.lower()
     compact = width <= 672 and stem in GALLERY_COMPACT_THUMBNAILS
     # Keep the compact encodes at their own URLs for existing browser caches.
@@ -89,8 +89,9 @@ def build_variant(image: Image.Image, source_relative: Path, width: int, output_
     target_relative = source_relative.with_name(f"{source_relative.stem}-{suffix}.{extension}")
     target = output_root / target_relative
     target.parent.mkdir(parents=True, exist_ok=True)
-    variant = image.copy()
-    variant.thumbnail((width, height), Image.Resampling.LANCZOS)
+    # Resizing to the exact dimensions keeps the encoded width consistent with
+    # its srcset descriptor when rounding the proportional height down.
+    variant = image.resize((width, height), Image.Resampling.LANCZOS, reducing_gap=2.0)
     if variant.mode not in {"RGB", "RGBA"}:
         variant = variant.convert("RGBA" if "A" in variant.getbands() else "RGB")
     encoded = BytesIO()

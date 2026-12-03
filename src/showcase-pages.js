@@ -1522,6 +1522,17 @@ export const showcaseEntries = [
     image: photoSource("nina-campos-light-suit-stage-group"),
     imageAlt: "Niña Campos standing between two people on stage in an open pale jacket, matching trousers and a dark top | Niña Campos đứng giữa hai người trên sân khấu, mặc áo khoác sáng mở vạt, quần đồng bộ và áo trong tối màu"
   },
+  {
+    route: "/san-pham/quan-tay-toi-mau/khoa-cai-cap-va-cua-quan/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseDarkTrouserFastening.html",
+    labels: ["Waistband fastening and fly on dark tailored trousers", "Khóa cài cạp và cửa quần tây tối màu"],
+    title: "Waistband Fastening on Dark Tailored Trousers | S.T Tailor",
+    description: "Inspect the open waistband of S.T Tailor’s dark tailored trousers and learn how to check the fastening, fly and front line while standing and sitting.",
+    summary: ["The dark trousers are photographed with the waistband open, so the inside facing and the fastening can be examined together. At a fitting, check how the closure sits over the shirt you intend to wear.", "Quần tây tối màu được chụp khi mở cạp để thấy nẹp trong và phần cài. Khi thử, hãy sơ vin chiếc áo bạn dự định mặc cùng để xem cạp và cửa quần nằm thế nào."],
+    image: photoSource("dark-trousers-waistband-open"),
+    imageAlt: "Dark tailored trousers laid flat with the waistband open to show the inside facing and front fastening | Quần tây tối màu trải phẳng, mở cạp để thấy nẹp trong và phần cài phía trước"
+  },
   ...photoStoryPages
 ];
 

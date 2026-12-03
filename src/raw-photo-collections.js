@@ -1,5 +1,23 @@
 const collections = [
   {
+    id: "so-mi-xanh-co-vit-hoa-tiet",
+    route: "/san-pham/so-mi-xanh-co-vit-hoa-tiet/",
+    album: "shirts-trousers", section: "shirts-and-trousers", includeReferencedPhotos: true,
+    labels: ["Teal patterned shirt with a pointed collar", "Sơ mi xanh cổ vịt họa tiết, cổ nhọn"],
+    summary: ["Front, three-quarter and side views show a long-sleeved teal shirt with a small repeating pattern. Indoors, the front catches the light, while the profile brings the shoulder line and the fall of the sleeve into view.", "Ba góc chụp chính diện, chếch và nghiêng cho thấy chiếc sơ mi dài tay màu xanh cổ vịt với họa tiết nhỏ lặp lại. Dưới ánh đèn trong nhà, thân trước bắt sáng, còn góc nghiêng cho thấy đường vai và độ rủ của tay áo."],
+    description: "See a teal patterned shirt at S.T Tailor from three angles, with fitting notes on the pointed collar, sleeve length and the way the cloth catches light.",
+    photos: [
+      ["/media/2026/12/st-tailor-teal-patterned-shirt-front.webp", "Front view of a visitor wearing a teal patterned shirt with a pointed collar and dark buttons.", "Góc chính diện của khách mặc sơ mi xanh cổ vịt có họa tiết, cổ nhọn và khuy tối màu."],
+      ["/media/2026/12/st-tailor-teal-patterned-shirt-three-quarter.webp", "Three-quarter view of a teal patterned shirt with the front hem, long sleeves and cuffs visible.", "Góc chếch của sơ mi xanh cổ vịt có họa tiết, thấy lai trước, tay dài và măng sét."],
+      ["/media/2026/12/st-tailor-teal-patterned-shirt-profile.webp", "Side view of a teal patterned shirt showing the shoulder and the sleeve falling towards the wrist.", "Góc nghiêng của sơ mi xanh cổ vịt có họa tiết, thấy đường vai và tay áo rủ về phía cổ tay."]
+    ],
+    details: [
+      ["How the pattern reads in the light", "Họa tiết hiện lên thế nào dưới ánh đèn", "The pattern reflects more light across the chest than along the side of the sleeve. To choose a similar cloth, hold a sample upright by a window and under the light where you expect to wear the shirt. Compare it beside the jacket or trousers you plan to pair it with.", "Họa tiết bắt sáng rõ hơn ở ngực so với mặt bên tay áo. Nếu chọn vải tương tự, hãy giữ mẫu vải thẳng đứng cạnh cửa sổ rồi xem dưới ánh đèn ở nơi bạn định mặc. Đặt cạnh áo khoác hoặc quần dự định phối để dễ so màu."],
+      ["Where to check sleeve length", "Kiểm tra chiều dài tay áo ở đâu", "Start with both arms relaxed. The side view helps you see the line from the shoulder to the cuff, while the front shows how the collar points and button row sit. Bend an elbow and reach forward to check whether the cuff shifts comfortably before deciding the final sleeve length.", "Bắt đầu bằng cách thả lỏng hai tay. Góc nghiêng giúp nhìn đường từ vai đến măng sét, còn góc chính diện cho thấy vị trí hai đầu cổ và hàng khuy. Gập khuỷu rồi đưa tay ra trước để xem măng sét dịch chuyển có thoải mái không trước khi chốt chiều dài tay áo."]
+    ],
+    related: ["/dich-vu/so-mi-may-do/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+  },
+  {
     id: "ao-khoac-navy-hai-hang-khuy-tren-ke",
     route: "/san-pham/suit-navy-hai-hang-khuy/duong-ve-va-hang-khuy/",
     album: "suits", section: "suits-and-jackets", includeReferencedPhotos: true,

@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/cham-soc-suit-sau-khi-dinh-mua/",
+    source: "GuideRainDampSuit.html",
+    labels: ["Caring for a tailored suit after rain", "Chăm sóc suit may đo sau khi dính mưa"],
+    title: "Care for a Tailored Suit After Rain | S.T Tailor",
+    description: "Learn what to do when a tailored suit gets wet in Ho Chi Minh City, how to dry it gently, and what signs to show S.T Tailor before pressing or cleaning.",
+    descriptionVi: "Xem cách xử lý suit may đo bị ướt mưa ở TP. Hồ Chí Minh, hong đồ nhẹ nhàng và nhận biết dấu hiệu cần hỏi S.T Tailor trước khi là hoặc giặt.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailored garment bag held by two people at the S.T Tailor showroom | Hai người cầm túi đựng trang phục may đo tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/ghi-chu-chinh-tay-trai-va-tay-phai/",
     source: "GuideLeftRightSleeveNotes.html",
     labels: ["Recording separate left and right sleeve adjustments", "Ghi riêng phần chỉnh tay áo trái và phải"],
