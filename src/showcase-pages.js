@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-khoac-navy-lot-vang/chon-sac-lot-canh-vai-ngoai/",
+    section: "suits-and-jackets",
+    source: "ShowcaseNavyGoldLiningContrast.html",
+    labels: ["Gold lining against navy suiting", "Lót vàng trên nền vải suit navy"],
+    title: "Gold Lining Against Navy Suiting | S.T Tailor",
+    description: "Compare the gold lining and navy facings of a finished S.T Tailor jacket. See how much colour shows at the edges with the jacket open or fastened.",
+    summary: ["When this navy jacket is turned inside out on the dress form, the gold lining sits between dark facings. Laid flat, the jacket shows only a narrow strip of gold at the front.", "Khi lộn mặt trong chiếc áo khoác navy trên ma-nơ-canh, lớp lót vàng nằm giữa hai nẹp tối. Khi trải áo, chỉ một dải vàng hẹp hiện ở thân trước."],
+    image: photoSource("navy-jacket-flat-with-glimpse-of-gold"),
+    imageAlt: "Navy jacket laid flat with a narrow strip of gold lining visible at the front | Áo khoác navy trải phẳng, để lộ một dải lót vàng hẹp ở thân trước"
+  },
+  {
+    route: "/du-an/thu-suit-xanh-la-dam/thu-mau-vai-voi-ao-lop-trong/",
+    section: "fittings",
+    source: "ShowcaseGreenSuitColourFitting.html",
+    labels: ["Checking the colour of a deep green suit at a fitting", "Xem sắc xanh lá đậm của bộ suit khi thử đồ"],
+    title: "Colour at a Deep Green Suit Fitting | S.T Tailor",
+    description: "Compare the deep green suit and white inner layer at an S.T Tailor fitting, then see how to assess the cloth with your own shirt and under different lighting.",
+    summary: ["At this showroom fitting, a white crew neck gives a clear reference against the green jacket and trousers. The angled photograph shows how light and shadow change what you can see of the cloth.", "Trong buổi thử tại nhà may, áo cổ tròn trắng làm nền để quan sát sắc xanh của áo khoác và quần. Ảnh nghiêng cho thấy ánh sáng và bóng đổ làm thay đổi cách nhìn bề mặt vải."],
+    image: photoSource("deep-green-suit-fitting-angle"),
+    imageAlt: "Angled showroom fitting of a deep green suit over a white crew-neck shirt | Góc nghiêng khi thử suit xanh lá đậm phối áo cổ tròn trắng tại nhà may"
+  },
+  {
     route: "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/",
     section: "suits-and-jackets",
     source: "ShowcaseCrimsonLiningInsidePocket.html",

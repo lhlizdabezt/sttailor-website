@@ -16,7 +16,7 @@ from io import BytesIO
 from os import cpu_count
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageCms, ImageOps
 
 
 SOURCE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -53,6 +53,21 @@ def check_public_metadata(image: Image.Image, relative: Path) -> None:
     has_camera_id = any(details.get(tag) or exif.get(tag) for tag in camera_fields)
     if has_coordinates or has_camera_id or any(field in xmp for field in private_xmp):
         raise ValueError(f"Remove location or camera identity metadata before publishing {relative}")
+
+
+def web_color(image: Image.Image) -> Image.Image:
+    profile = image.info.get("icc_profile")
+    if not profile:
+        return image
+    alpha = image.convert("RGBA").getchannel("A") if "A" in image.getbands() or "transparency" in image.info else None
+    color_channels = image if image.mode in {"RGB", "CMYK", "L", "LAB"} else image.convert("RGB")
+    rgb = ImageCms.profileToProfile(
+        color_channels, BytesIO(profile), ImageCms.createProfile("sRGB"),
+        renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC, outputMode="RGB",
+    )
+    if alpha is not None:
+        rgb.putalpha(alpha)
+    return rgb
 
 
 def fingerprinted_variant(data: bytes, relative: Path, output_root: Path) -> str:
@@ -132,14 +147,16 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[
     try:
         with Image.open(source) as opened:
             check_public_metadata(opened, relative)
-            image = ImageOps.exif_transpose(opened)
+            image = web_color(ImageOps.exif_transpose(opened))
             width, height = image.size
             candidates = ICON_WIDTHS if "logo" in source.stem.lower() else CONTENT_WIDTHS
             variants = [
                 {"src": build_variant(image, relative, candidate, responsive_root), "width": candidate}
                 for candidate in candidates if candidate < width
             ]
-            if asset in {HOME_HERO, GALLERY_HERO}:
+            # Small photos need their native width in the source set. Otherwise
+            # a high-density display can select only a downsampled derivative.
+            if asset in {HOME_HERO, GALLERY_HERO} or ("logo" not in source.stem.lower() and width <= 1200):
                 variants.append({"src": build_variant(image, relative, width, responsive_root), "width": width})
             # Compare the rendered pixels after applying the stored orientation.
             decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
@@ -164,7 +181,7 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[
                     for candidate in CONTENT_WIDTHS if candidate <= 768 and candidate < width
                 ]
             return asset, entry
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, ImageCms.PyCMSError) as error:
         raise RuntimeError(f"Could not inspect {relative}: {error}") from error
 
 
@@ -193,7 +210,7 @@ def main() -> int:
     if Path(HOME_HERO) in relative_paths:
         hero = Path(HOME_HERO)
         output_names.append(hero.with_name(f"{hero.stem}-portrait").as_posix())
-    worker_count = min(4, cpu_count() or 1, len(tasks))
+    worker_count = min(8, cpu_count() or 1, len(tasks))
     # When source extensions share a stem, preserve the serial write order of stable URLs.
     if worker_count > 1 and len(set(output_names)) == len(output_names):
         with ProcessPoolExecutor(max_workers=worker_count) as pool:
@@ -204,7 +221,7 @@ def main() -> int:
     for asset in sorted(share_images):
         relative = Path(asset)
         with Image.open(output_manifest.parent / "media" / relative) as opened:
-            image = ImageOps.exif_transpose(opened)
+            image = web_color(ImageOps.exif_transpose(opened))
             entry = metadata.setdefault(asset, {"width": image.width, "height": image.height, "responsive": []})
             entry["share"] = build_share_preview(image, relative, responsive_root)
 

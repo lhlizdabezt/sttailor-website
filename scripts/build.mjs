@@ -473,7 +473,7 @@ function bilingualProse(markup) {
   return markup.replace(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g, (paragraph, content) => {
     const pair = /^([\s\S]+?)<span lang="vi">([\s\S]+)<\/span>\s*$/.exec(content);
     const opening = paragraph.slice(0, paragraph.indexOf(">"));
-    if (!pair || /class="[^"]*(?:kicker|eyebrow)/.test(opening)) return paragraph;
+    if (!pair || /class="[^"]*(?:kicker|eyebrow|st-prose-pair)/.test(opening)) return paragraph;
     const english = pair[1].trim().replace(/<br\s*\/?\s*>$/i, "").trim();
     const attributes = opening.includes(' class="')
       ? opening.replace(/ class="([^"]+)"/, ' class="$1 st-prose-pair"')
@@ -521,9 +521,14 @@ function layoutEditorialCopy(html) {
     ["section", "st-payment-methods"]
   ];
   for (const [tag, name, format = bilingualProse] of regions) {
-    const range = findElementByClass(html, tag, name);
-    if (!range) continue;
-    html = html.slice(0, range.start) + format(html.slice(range.start, range.end)) + html.slice(range.end);
+    let cursor = 0;
+    for (let range = findElementByClass(html, tag, name); range; range = findElementByClass(html.slice(cursor), tag, name)) {
+      const start = cursor + range.start;
+      const end = cursor + range.end;
+      const replacement = format(html.slice(start, end));
+      html = html.slice(0, start) + replacement + html.slice(end);
+      cursor = start + replacement.length;
+    }
   }
   const heroCopy = /(<div class="st-guide-hero__copy">)([\s\S]*?)(<\/div>\s*)(?=<figure class="st-guide-hero__media(?:\s[^"]*)?")/;
   if (!html.includes("st-guide-hero__intro")) {
@@ -680,7 +685,7 @@ function transformPricing(html) {
         <span id="st-pricing-gallery-suite-description">VIEW THE GALLERY <b lang="vi">XEM THƯ VIỆN HÌNH ẢNH</b><i aria-hidden="true">→</i></span>
       </span>
       <span class="st-pricing-gallery-suite__media">
-        <figure class="st-motion st-motion-2"><img src="/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg" alt="Vitale Barberis Canonico cloth books at S.T Tailor | Bộ mẫu vải Vitale Barberis Canonico tại S.T Tailor" width="3024" height="4032" loading="lazy" decoding="async"></figure>
+        <figure class="st-motion st-motion-2"><img src="/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg" alt="Vitale Barberis Canonico cloth books at S.T Tailor | Bộ mẫu vải Vitale Barberis Canonico tại S.T Tailor" loading="lazy" decoding="async"></figure>
         <figure class="st-motion st-motion-3"><img src="/media/2026/09/st-tailor-gallery-shoulder-lapel-detail.jpg" alt="Tailored grey jacket shoulder and lapel detail | Chi tiết vai và ve áo khoác xám may đo" width="1152" height="1440" loading="lazy" decoding="async"></figure>
       </span>
     </a>
@@ -724,8 +729,8 @@ const galleryAltText = {
   [path.posix.basename(galleryHeroImage)]: galleryHeroAlt,
   "st-tailor-gallery-brocade-dinner-jacket.jpg": "Black textured dinner jacket on a mannequin | Áo khoác dự tiệc đen dệt vân trên mannequin",
   "st-tailor-gallery-ceremonial-jacket-frame.jpg": "Burgundy stand-collar jacket with red dragon motifs on an ochre front panel | Áo lễ phục đỏ rượu cổ đứng với họa tiết rồng đỏ trên mảng thân trước màu vàng đất",
-  "st-tailor-gallery-duk-0010.jpg": "Black tuxedo with white shirt on a mannequin | Tuxedo đen cùng sơ mi trắng trên mannequin",
-  "st-tailor-gallery-duk-0012.jpg": "Black tuxedo with tailored satin lapel | Tuxedo đen với ve satin may đo",
+  "st-tailor-gallery-duk-0010.jpg": "Front view of a black one-button tuxedo with a white dress shirt and flap pockets | Mặt trước tuxedo đen một khuy với sơ mi lễ phục trắng và túi nắp",
+  "st-tailor-gallery-duk-0012.jpg": "Three-quarter view of a black tuxedo with a satin shawl lapel and white shirt cuff | Góc ba phần tư tuxedo đen với ve sam satin và măng sét sơ mi trắng",
   "st-tailor-gallery-duk-9733.jpg": "White pleated-front dress shirt and black trousers on a tailoring form, with brown shoes beside it | Sơ mi lễ phục trắng xếp ly cùng quần đen trên ma-nơ-canh, bên cạnh là đôi giày nâu",
   "sttailorhcm_3971189422263494295.jpg": "Black jacket with pale basting stitches and red patterned lining | Áo khoác đen có đường chỉ lược sáng màu và lớp lót đỏ họa tiết",
   "sttailorhcm_3971191631789221081.jpg": "Two-button navy jacket with a flap pocket and a jetted pocket | Áo khoác navy hai khuy với một túi nắp và một túi viền",
@@ -764,18 +769,18 @@ const galleryAltText = {
   "tailored-trouser-check.jpg": "Grey checked tailored trousers folded on wood | Quần may đo caro xám gấp trên nền gỗ",
   "st-tailor-archive-occasion-editorial.jpg": "Tailoring consultation editorial with white shirt and navy suit | Hình ảnh tư vấn may đo với sơ mi trắng và suit navy",
   "st-tailor-gallery-duk-9905.jpg": "White tailored shirt folded on navy cloth | Sơ mi trắng may đo gấp trên nền vải navy",
-  "st-tailor-gallery-duk-9907.jpg": "White tailored shirt with checked inner collar detail | Sơ mi trắng may đo với chi tiết cổ trong caro",
-  "st-tailor-gallery-duk-9908.jpg": "White tailored shirt cuff with checked trim | Cổ tay sơ mi trắng may đo với viền caro",
-  "st-tailor-gallery-duk-9910.jpg": "White tailored shirt collar with checked trim | Cổ sơ mi trắng may đo với viền caro",
-  "st-tailor-gallery-duk-9913.jpg": "Folded white shirt with pale front buttons and blue checked fabric inside the cuff | Sơ mi trắng gấp gọn, có khuy sáng và vải ca rô xanh bên trong măng sét",
-  "st-tailor-gallery-duk-9920.jpg": "Light blue tailored trousers folded on white cloth | Quần xanh nhạt may đo gấp trên nền trắng",
+  "st-tailor-gallery-duk-9907.jpg": "White shirt folded at an angle on navy cloth, with a checked inner collar and a cuff across the front | Sơ mi trắng gấp đặt chéo trên nền navy, lộ cổ trong ca rô và măng sét đặt ngang thân áo",
+  "st-tailor-gallery-duk-9908.jpg": "Close-up of a white shirt cuff with a dark-edged buttonhole and pale buttons | Cận cảnh măng sét sơ mi trắng với khuyết viền sẫm và khuy sáng màu",
+  "st-tailor-gallery-duk-9910.jpg": "Close view of the pointed white shirt collar with blue checked fabric inside the collar band | Cận cảnh cổ nhọn sơ mi trắng có vải ca rô xanh bên trong chân cổ",
+  "st-tailor-gallery-duk-9913.jpg": "Folded white shirt with its cuff turned towards the camera to show the contrast buttonhole | Sơ mi trắng gấp với măng sét hướng về máy ảnh, để lộ khuyết có viền tương phản",
+  "st-tailor-gallery-duk-9920.jpg": "Folded blue-grey trousers showing the waistband, front pleat and slanted pocket | Quần tây xanh xám gấp gọn, thấy cạp, ly trước và túi xéo",
   "st-tailor-gallery-duk-9926.jpg": "Black tailored trouser interior and waistband detail | Chi tiết cạp và mặt trong quần đen may đo",
   "st-tailor-gallery-shoulder-lapel-detail.jpg": "Grey suit shoulder and notch lapel detail | Chi tiết vai và ve chữ K của suit xám",
   "navy-notch-lapel.jpg": "Navy blazer with notch lapel and yellow pocket square | Blazer xanh navy với ve chữ K và khăn túi vàng",
-  "navy-suit-construction.jpeg": "Navy suit showing front, side, back and lapel views | Suit xanh navy với các góc chính diện, nghiêng, sau và ve áo",
+  "navy-suit-construction.jpeg": "Four views of a navy jacket showing its front, profile, back and lapel with a yellow pocket square | Bốn góc áo khoác navy gồm mặt trước, góc nghiêng, mặt sau và ve áo phối khăn túi vàng",
   "st-tailor-archive-gold-jacket-detail.jpg": "Client opening a jacket to show gold lining | Khách hàng mở áo khoác để thể hiện lớp lót vàng",
   "st-tailor-archive-grey-patterned-jacket.jpg": "Grey patterned jacket on a mannequin in the tailoring room | Áo khoác xám họa tiết trên mannequin trong không gian nhà may",
-  "st-tailor-gallery-jacket-lining-mannequin.jpg": "Open tailored jacket showing patterned lining and inner labels | Áo khoác may đo mở thân, thể hiện lớp lót hoa văn và nhãn bên trong",
+  "st-tailor-gallery-jacket-lining-mannequin.jpg": "Open navy jacket showing the lining and inside pockets over a white shirt and patterned tie | Áo khoác navy mở hai vạt, để lộ lớp lót và túi trong, phối sơ mi trắng cùng cà vạt họa tiết",
   "fabric-focus-swatch-books.jpg": "Tailoring swatch books with blue and red cloth samples | Sách mẫu vải may đo với các mẫu xanh navy và đỏ",
   "fabric-focus-catalogue.jpg": "Tailoring cloth catalogue and blue fabric book | Catalogue chất liệu may đo và sổ vải xanh",
   "fabric-focus-colour-reference.jpg": "Cloth colour reference book with fabric swatches | Sổ tham khảo màu vải cùng các mẫu vải",
@@ -814,9 +819,9 @@ const galleryAltText = {
   "st-tailor-showroom-exterior-evening.jpg": "S.T Tailor illuminated upper-storey storefront at night | Mặt tiền S.T Tailor tầng trên khi lên đèn vào buổi tối",
   "st-tailor-gallery-showroom-tailoring-display.jpg": "Tailoring display with suit and dress forms at S.T Tailor | Khu trưng bày may đo với suit và mannequin tại S.T Tailor",
   "st-tailor-garment-rack.jpeg": "Garments on a showroom rail | Trang phục trên giá treo tại showroom",
-  "st-tailor-gallery-duk-0058.jpg": "S.T Tailor showroom interior with garments on display | Không gian S.T Tailor với trang phục trưng bày",
-  "st-tailor-gallery-duk-0038.jpg": "Tailoring accessories displayed on a shelf | Phụ kiện may đo trưng bày trên kệ",
-  "st-tailor-gallery-duk-0064.jpg": "S.T Tailor showroom interior with garment rail | Không gian S.T Tailor với giá treo trang phục",
+  "st-tailor-gallery-duk-0058.jpg": "View down the S.T Tailor showroom aisle towards the reception desk, with tailoring forms on each side | Góc dọc lối đi tại S.T Tailor hướng về bàn tiếp khách, hai bên là ma-nơ-canh trưng bày",
+  "st-tailor-gallery-duk-0038.jpg": "White shirt-collar samples in different shapes displayed on a recessed shelf | Các mẫu cổ sơ mi trắng với nhiều dáng đặt trên kệ âm",
+  "st-tailor-gallery-duk-0064.jpg": "S.T Tailor showroom aisle with jacket rails, shoe displays and a seating area beside the fitting curtain | Lối đi tại nhà may S.T Tailor, với giá treo áo, kệ giày và ghế cạnh rèm phòng thử",
   "st-tailor-archive-founder-one.jpeg": "Brown tailored trouser cuff with leather shoes | Gấu quần nâu may đo cùng giày da",
   "st-tailor-archive-founder-two.jpeg": "Tailored jacket, tie and lapel pin detail | Chi tiết áo khoác may đo, cà vạt và ghim ve áo",
   "st-tailor-archive-founder-three.jpeg": "Brown tailored suit shoulder and lapel detail | Chi tiết vai và ve áo suit nâu may đo",
@@ -1178,13 +1183,13 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>See the titles of recent reviews below. On Tripadvisor, you can read the full reviews, see our current rating and view photos shared by clients.<span lang="vi">Xem tiêu đề các đánh giá gần đây bên dưới. Trên Tripadvisor, bạn có thể đọc đánh giá đầy đủ, xem điểm đánh giá hiện tại và ảnh do khách chia sẻ.</span></p>
+          <p>Browse the titles of recent reviews below. The Tripadvisor listing shows the full reviews, current rating and photos shared by clients.<span lang="vi">Xem các tiêu đề đánh giá gần đây bên dưới. Trang Tripadvisor có nội dung đầy đủ, điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
         <div class="st-tripadvisor__placeholder">
           <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
             <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
-            <span class="st-tripadvisor__embed-caption">Open S.T Tailor’s Tripadvisor listing<span lang="vi">Xem trang S.T Tailor trên Tripadvisor</span></span>
+            <span class="st-tripadvisor__embed-caption">View reviews, ratings and photos<span lang="vi">Xem đánh giá, điểm số và hình ảnh</span></span>
           </a>
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
         </div>

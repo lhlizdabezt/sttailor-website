@@ -659,7 +659,7 @@ html body #main-content .st-tripadvisor__card h3 > span[lang="vi"] { display: bl
 html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: #4e3527; font: 400 16px/1.6 var(--st-vietnamese); }
 html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; font-size: .94em; }
 html body .st-tripadvisor__embed {
-  --st-review-preview-height: 296px;
+  --st-review-preview-height: 306px;
   display: grid;
   align-self: start;
   min-width: 0;
@@ -674,8 +674,7 @@ html body #main-content .st-tripadvisor__placeholder {
   padding: clamp(12px, 4%, 24px);
   place-items: center;
   align-content: center;
-  background: #fff8ec;
-  box-shadow: inset 0 0 0 6px #fffbf3;
+  background: #fffbf3;
 }
 html body #main-content .st-tripadvisor__embed-link {
   display: grid;
@@ -740,13 +739,13 @@ html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__frame { vi
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder { visibility: hidden; }
 html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px solid #764225; outline-offset: 4px; }
 @container st-reviews (max-width: 460px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 314px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 324px; }
 }
 @container st-reviews (max-width: 411px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 338px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 348px; }
 }
 @container st-reviews (max-width: 268px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 376px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 396px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-self: end; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }
@@ -762,7 +761,7 @@ html body #main-content .st-tripadvisor__actions .st-tripadvisor__link:focus-vis
 html body .st-tripadvisor__arrival {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   align-self: start;
   gap: clamp(12px, 1.55vw, 20px);
 }
@@ -2995,7 +2994,7 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview .st-footer-v7__m
 html body #main-content .st-prose-pair {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(10px, 1.1vw, 16px);
+  gap: clamp(12px, 1.25vw, 18px);
   width: 100% !important;
   max-width: none !important;
   text-align: start !important;
@@ -3357,15 +3356,24 @@ html body #main-content .st-contact-map__skip {
   position: absolute;
   z-index: 1;
   inset: 8px auto auto 8px;
-  display: grid;
+  display: grid !important;
+  justify-items: start;
+  row-gap: 3px;
   max-inline-size: calc(100% - 16px);
-  padding: 8px 12px;
-  border: 1px solid #815c40;
-  background: #fff6e9;
-  color: #4e3020;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--st-control-outline) !important;
+  background: #fff6e9 !important;
+  color: #4e3020 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 650 16px/1.4 var(--st-vietnamese) !important;
   clip-path: inset(50%);
 }
 html body #main-content .st-contact-map__skip:focus { clip-path: none; }
+html body #main-content .st-contact-map__skip:focus-visible {
+  outline: 2px solid var(--st-control-outline) !important;
+  outline-offset: 2px !important;
+}
 html body #main-content #st-showroom-map-directions { scroll-margin-block-start: 100px; }
 
 /* Retain Google's native map controls in the shared footer and on Contact. */
@@ -3383,7 +3391,7 @@ html body #main-content .st-contact-map__note {
   font: 400 16px/1.6 var(--st-vietnamese) !important;
 }
 html body #main-content .st-contact-map__note > [lang] { display: block; }
-html body #main-content .st-contact-map__note > [lang="vi"] { margin-block-start: 5px; }
+html body #main-content .st-contact-map__note > [lang="vi"] { margin-block-start: 9px; }
 html body #main-content .st-contact-map__note a:any-link {
   display: inline-block !important;
   margin: 0 !important;

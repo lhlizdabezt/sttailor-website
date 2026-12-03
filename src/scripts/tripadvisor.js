@@ -126,6 +126,7 @@ function updateWidget() {
   }
   // Identify the listing link when it is read out of context in a links menu.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
+  addVietnameseLabel(listingSummary?.querySelector(".widSSPH18"), "Trang nhà may");
   if (listingSummary && listingSummary.getAttribute("aria-label") !== "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor") {
     listingSummary.setAttribute("aria-label", "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor");
   }

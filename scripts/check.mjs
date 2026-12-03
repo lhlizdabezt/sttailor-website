@@ -843,7 +843,7 @@ for (const asset of sourceImages) {
   if (!existsSync(path.join(dist, "media", asset))) failures.push(`Source image original is absent from the public build: ${asset}`);
 }
 const exteriorPhoto = imageManifest["2026/09/st-tailor-showroom-exterior-evening.jpg"];
-if (exteriorPhoto?.width !== 3000 || exteriorPhoto?.height !== 4000) failures.push("Evening storefront image must render upright in its responsive variants.");
+if (!exteriorPhoto || exteriorPhoto.width * 4 !== exteriorPhoto.height * 3) failures.push("Evening storefront image must preserve its upright 3:4 aspect ratio.");
 const galleryExempt = new Set([
   // Signatures belong to their About profiles. The shared logo and social icon are branding.
   "2026/06/chu-ky-Son.webp",
@@ -879,6 +879,9 @@ for (const image of galleryContentImages) {
   if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) failures.push(`Gallery image is missing intrinsic dimensions: ${image[1]}`);
   const variants = [...(image[0].match(/\bsrcset="([^"]+)"/)?.[1] ?? "").matchAll(/\.webp (\d+)w/g)];
   if (!variants.length) failures.push(`Gallery image is missing responsive WebP candidates: ${image[1]}`);
+  if (metadata?.width <= 1200 && !variants.some(([, width]) => Number(width) === metadata.width)) {
+    failures.push(`Gallery image needs a native-width WebP for high-density displays: ${source}`);
+  }
   if (/\bloading="lazy"/i.test(image[0])) {
     if (!/\bsizes="auto, /i.test(image[0])) failures.push(`Lazy Gallery image must use its rendered width with a fallback size: ${image[1]}`);
     if (variants.length > 4 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);

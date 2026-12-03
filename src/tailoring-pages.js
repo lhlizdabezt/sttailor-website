@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/nhan-tai-nha-may-va-gui-phan-con-lai/",
+    source: "GuideSplitCollectionDelivery.html",
+    labels: ["Collect part of an order and have the rest delivered", "Nhận một phần đơn tại nhà may và gửi phần còn lại"],
+    title: "Collect and Ship Parts of a Tailoring Order | S.T Tailor",
+    description: "Plan which finished garments to collect in Ho Chi Minh City and which to have delivered later. Check the packing list, balance and tracking details with S.T Tailor.",
+    descriptionVi: "Sắp xếp món nào nhận tại TP. Hồ Chí Minh và món nào gửi sau. Đối chiếu danh sách đóng gói, số tiền còn lại và mã vận đơn với S.T Tailor.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Two people holding a brown garment bag at S.T Tailor after a fitting | Hai người cầm túi đựng trang phục màu nâu tại S.T Tailor sau buổi thử"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-gia-va-dat-may/len-lich-thu-do-truoc-su-kien/",
     source: "GuideEventFittingSchedule.html",
     labels: ["Planning a fitting before an event or departure", "Lên lịch thử đồ trước sự kiện hoặc chuyến đi"],
