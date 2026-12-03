@@ -966,15 +966,29 @@ if (strictTransportSecurity !== "max-age=31536000" || !assetHeaders.includes(`St
 for (const staticFile of ["robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", indexNowKeyFile]) {
   if (!existsSync(path.join(dist, staticFile))) failures.push(`Missing production discovery file: ${staticFile}`);
 }
+const markdownSummariesVi = new Map();
+const uniqueSummariesVi = new Set();
 for (const route of expectedRoutes) {
   const markdownFile = path.join(dist, markdownAssetPath(route).slice(1));
   const markdown = existsSync(markdownFile) ? utf8.decode(readFileSync(markdownFile)) : "";
+  const summaryVi = markdown.match(/^description_vi: ("\S[^\n]*")$/m)?.[1];
   if (!markdown.includes(`\ncanonical: "https://sttailor.com${route}"\nlanguages: ["en","vi"]\n`) || !/^# \S/m.test(markdown) ||
-      !/^description_vi: "\S[^\n]*"$/m.test(markdown) || markdown !== markdown.normalize("NFC") ||
+      !summaryVi || markdown !== markdown.normalize("NFC") ||
       !markdown.split("\n---\n", 1)[0].endsWith(`\n${agentSearchFrontMatter}`) ||
       /\uFFFD|<script\b|<iframe\b|\]\(\/?__markdown\b/i.test(markdown)) {
     failures.push(`Missing or invalid bilingual Markdown representation: ${route}`);
   }
+  if (summaryVi) {
+    const vietnamese = JSON.parse(summaryVi);
+    if (uniqueSummariesVi.has(vietnamese)) failures.push(`Markdown repeats another page's Vietnamese description: ${route}`);
+    uniqueSummariesVi.add(vietnamese);
+    markdownSummariesVi.set(markdownPublicPath(route), vietnamese);
+  }
+  if (/\]\(<[^>\n]+>\)\[/.test(markdown)) failures.push(`Markdown merges adjacent links: ${route}`);
+}
+const galleryMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath(galleryRoute).slice(1))));
+if (!/\n\nBrowse individual photo series \/ Xem từng bộ ảnh\n\n- /.test(galleryMarkdown)) {
+  failures.push("Gallery Markdown must place the photo series directory label on its own line.");
 }
 const contactMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/lien-he/").slice(1))));
 if (!/^# CONTACT DETAILS \/ THÔNG TIN LIÊN HỆ$/m.test(contactMarkdown) ||
@@ -1024,8 +1038,11 @@ if (llmsEntries.length !== expectedRoutes.length || llmsPaths.size !== expectedR
   failures.push("llms.txt must describe and link to the Markdown representation of every canonical page exactly once.");
 }
 for (const [, route, summary] of llmsEntries) {
-  const [english, vietnamese] = summary.split(" / ");
-  if (!english?.trim() || !vietnamese?.trim()) failures.push(`llms.txt must summarize ${route} in English and Vietnamese.`);
+  const vietnamese = markdownSummariesVi.get(route);
+  const vietnameseSuffix = ` / ${vietnamese}`;
+  if (!vietnamese || !summary.endsWith(vietnameseSuffix) || !summary.slice(0, -vietnameseSuffix.length).trim()) {
+    failures.push(`llms.txt must summarize ${route} in English and match its Markdown description in Vietnamese.`);
+  }
 }
 if (existsSync(path.join(dist, indexNowKeyFile)) && readFileSync(path.join(dist, indexNowKeyFile), "utf8") !== `${indexNowKey}\n`) {
   failures.push("IndexNow ownership key file does not contain the expected key.");

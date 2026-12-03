@@ -137,7 +137,7 @@ main { display: block; width: 100%; overflow: hidden; }
   font: 600 var(--st-control-label-size)/1.35 var(--st-vietnamese);
 }
 .st-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
-.st-breadcrumb li { position: relative; display: grid; min-width: 0; }
+.st-breadcrumb li { position: relative; display: grid; min-width: 0; overflow-wrap: anywhere; }
 .st-breadcrumb li + li::before {
   position: absolute; top: 16px; left: -12px; width: 5px; height: 5px;
   border-top: 1px solid #825536; border-right: 1px solid #825536;
@@ -159,11 +159,12 @@ main { display: block; width: 100%; overflow: hidden; }
 @media (max-width: 600px) {
   .st-breadcrumb li:nth-child(n + 3):last-child {
     position: absolute;
+    inset: 0 auto auto 0;
     inline-size: 1px;
     block-size: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-    white-space: nowrap;
+    white-space: normal;
   }
 }
 .st-site-frame { width: 100%; overflow: clip; }
@@ -659,7 +660,7 @@ html body #main-content .st-tripadvisor__card h3 > span[lang="vi"] { display: bl
 html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: #4e3527; font: 400 16px/1.6 var(--st-vietnamese); }
 html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; font-size: .94em; }
 html body .st-tripadvisor__embed {
-  --st-review-preview-height: 306px;
+  --st-review-preview-height: 246px;
   display: grid;
   align-self: start;
   min-width: 0;
@@ -739,13 +740,13 @@ html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__frame { vi
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder { visibility: hidden; }
 html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px solid #764225; outline-offset: 4px; }
 @container st-reviews (max-width: 460px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 324px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 266px; }
 }
 @container st-reviews (max-width: 411px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 348px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 290px; }
 }
 @container st-reviews (max-width: 268px) {
-  html body .st-tripadvisor__embed { --st-review-preview-height: 396px; }
+  html body .st-tripadvisor__embed { --st-review-preview-height: 338px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-self: end; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }
@@ -3215,11 +3216,12 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
 }
 @media (min-width: 1025px) {
   html body #main-content .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-hero-grid {
-    grid-template-areas: "heading process" "lead lead";
+    grid-template-areas: "heading" "lead" "process";
+    grid-template-columns: minmax(0, 1fr) !important;
     min-height: 0 !important;
   }
   html body #main-content .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-hero-copy h1 {
-    max-width: 16ch !important;
+    max-width: 24ch !important;
     font-size: clamp(49px, 4.85vw, 72px) !important;
     line-height: 1.02 !important;
   }
@@ -3228,10 +3230,21 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
     min-height: 0 !important;
     padding: clamp(30px, 3vw, 42px) !important;
   }
-  html body #main-content .st-lux-about .st-about-atelier-panel__eyebrow { max-width: none !important; }
-  html body #main-content .st-lux-about .st-about-atelier-panel__sequence { margin-block: 21px !important; }
-  html body #main-content .st-lux-about .st-about-atelier-panel__step { min-height: 62px !important; }
+  html body #main-content .st-lux-about .st-about-atelier-panel__sequence {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 32px) !important;
+    margin-block: 21px !important;
+  }
+  html body #main-content .st-lux-about .st-about-atelier-panel__step {
+    min-height: 84px !important;
+    border-block-end: 1px solid rgba(255, 238, 214, .28) !important;
+  }
   html body #main-content .st-lux-about .st-about-atelier-panel__step p { font-size: clamp(29px, 2.3vw, 35px) !important; }
+}
+html body #main-content .st-lux-about .st-about-atelier-panel__eyebrow {
+  max-width: none !important;
+  font-size: var(--st-eyebrow-size) !important;
+  font-weight: 650 !important;
 }
 
 html body #main-content .st-about-discovery__links strong { font-size: 16px !important; }

@@ -273,7 +273,7 @@ const stories = [
       ["Pattern placement and neckline", "Bố cục hoa văn và đường cổ", "Light, looping motifs run across the front and sleeves. A short opening breaks the neckline at the centre, where a narrow lilac trim follows the edge of the split. When choosing a patterned cloth, hold it at the neckline to see how the scale looks against your shoulders.", "Họa tiết uốn lượn màu sáng trải trên thân trước và tay áo. Cổ áo có đường xẻ ngắn ở giữa, viền tím nhạt chạy dọc mép xẻ. Khi chọn vải có hoa văn, hãy ướm mẫu lên cổ để nhìn rõ tỷ lệ họa tiết so với vai."],
       ["Sleeve fullness and cuffs", "Độ phồng tay áo và măng sét", "The sleeves keep their fullness through the forearm before gathering at the cuffs. If you commission a similar blouse, try it with the skirt or trousers you intend to wear. Check where the hem sits when standing and whether the cuffs feel comfortable as you bend your arms.", "Tay áo giữ độ phồng dọc cẳng tay rồi nhún gọn vào măng sét. Nếu đặt may áo tương tự, hãy thử cùng chân váy hoặc quần dự định phối. Xem lai áo nằm ở đâu khi đứng và măng sét có thoải mái khi gập tay hay không."]
     ],
-    related: [`${lilacPatternedBlouse}nep-co-xe-va-khuy/`, "/dich-vu/trang-phuc-nu/", "/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/", dress, "/chon-vai-may-do/"]
+    related: [`${lilacPatternedBlouse}nep-co-xe-va-khuy/`, `${lilacPatternedBlouse}do-phong-tay-va-mang-set/`, "/dich-vu/trang-phuc-nu/", "/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/", dress, "/chon-vai-may-do/"]
   },
   {
     route: tealSetFitting, section: "fittings",
@@ -283,7 +283,7 @@ const stories = [
       ["The shirt and trousers from the front", "Áo và quần qua góc chính diện", "Pale trim traces the open collar above the line of front buttons. The shirt is worn over a crew-neck top, with matching trousers falling straight beneath. The full-length photograph lets you compare the open neckline, the shirt hem and the proportion of the trouser leg.", "Đường viền sáng chạy quanh cổ áo mở, ngay trên hàng khuy trước. Áo mặc ngoài một lớp áo cổ tròn, đi cùng quần đồng màu có ống rủ thẳng. Ảnh toàn thân cho thấy tương quan giữa cổ mở, lai áo và chiều dài ống quần."],
       ["What the side view shows", "Chi tiết có thể xem từ góc nghiêng", "With the client’s arms relaxed, the side view shows where the sleeve ends, how the shirt hangs over the hip and where the trouser hem meets the foot. At your fitting, bring the shoes you plan to wear and take a few steps to check trouser length and ease in motion.", "Khi khách thả lỏng tay, góc nghiêng cho thấy vị trí cửa tay, độ rủ của áo qua hông và điểm lai quần chạm bàn chân. Khi đến thử, hãy mang theo đôi giày dự định phối và đi vài bước để kiểm tra chiều dài quần cùng độ thoải mái khi di chuyển."]
     ],
-    related: [`${tealSetFitting}thu-co-ao-va-lop-ao-trong/`, "/quy-trinh-thu-do/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", greenSuitFitting, "/dich-vu/quan-tay-may-do/"]
+    related: [`${tealSetFitting}thu-co-ao-va-lop-ao-trong/`, `${tealSetFitting}can-doi-lai-ao-va-cap-quan/`, "/quy-trinh-thu-do/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", greenSuitFitting, "/dich-vu/quan-tay-may-do/"]
   },
   {
     route: lightGreyNotchSuit, section: "suits-and-jackets",

@@ -21,6 +21,8 @@ The Worker uses `Vary: Accept` and distinct asset validators for HTML and Markdo
 
 Cloudflare Search for Agents uses the existing `sttailor-public-search` hosted index. The release check reads the homepage's endpoint advertisement. After release verification, check the instance's active crawl and indexing jobs before starting a new sync. A replacement sync can cancel a running crawl. Let that crawl finish or retry before refreshing the index again. Test retrieval in English and Vietnamese at `/.well-known/search?q=…`, checking the source URLs for the updated pages. An HTTP 200 confirms that the endpoint responds. Retrieval is confirmed when the expected canonical URL appears in the response.
 
+The instance uses **Sitemaps** as its crawl source. It discovers the canonical sitemap from `robots.txt`, so each release adds its public pages to the same crawl inventory. Indexed and outdated item counts come from the Cloudflare dashboard. If a job repeatedly stalls at crawl initiation or reports Vectorize rate limits, record its status and retest the affected URLs after the job finishes.
+
 The fitting film is playable in the womenswear album at `/gallery/trang-phuc-nu/` and on its dedicated `/phim-thu-do/` watch page. The video sitemap and `VideoObject` point to the watch page, where the player is the primary content. The image sitemap lists the Gallery photographs and associates the same image URLs with relevant service, garment and project pages. Image descriptions remain in the visible page content and alt text.
 
 If Bing is unavailable, GitHub Actions retries three times and adds a warning without failing a verified deployment. Re-run the workflow when Bing is reachable. Do not repeatedly submit unchanged URLs by hand.

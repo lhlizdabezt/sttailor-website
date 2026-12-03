@@ -29,11 +29,12 @@
     body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
     .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
     .st-tripadvisor__widget[data-ready] { min-height: 0; }
-    .st-tripadvisor__widget-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); border: 0; }
+    .st-tripadvisor__widget-title { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: normal; overflow-wrap: anywhere; clip-path: inset(50%); border: 0; }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
     #TA_selfserveprop383 { visibility: hidden; }
     [data-ready] #TA_selfserveprop383 { visibility: visible; }
     [data-ready][data-provider-action] .st-tripadvisor__fallback { display: none; }
+    [data-embedded] :is(.widSSPAll, .st-tripadvisor__fallback) { display: none !important; }
     [data-ready] .st-tripadvisor__fallback { grid-area: 2 / 1; margin-block-start: 12px; }
     .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 270px; min-height: 84px; padding: 10px; border: 1px solid #815c40; color: var(--review-ink); background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 var(--review-copy); }
     .st-tripadvisor__fallback span[lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.35 var(--review-vietnamese); }

@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-tim-nhat-hoa-tiet/do-phong-tay-va-mang-set/",
+    section: "womenswear",
+    source: "ShowcaseLilacBlouseGatheredCuffs.html",
+    labels: ["Gathered sleeves on a lilac blouse", "Tay áo nhún trên áo kiểu tím nhạt"],
+    title: "Gathered Sleeves and Cuffs on a Lilac Blouse | S.T Tailor",
+    description: "See how a finished lilac S.T Tailor blouse gathers at the cuffs. Check sleeve fullness and wrist clearance when commissioning a similar blouse.",
+    summary: ["The looping pattern follows the full sleeve down to a narrow cuff. See how the gathers meet the cuff, then try the shape with your jacket, watch or bracelet.", "Họa tiết uốn lượn chạy dọc tay áo rộng đến măng sét hẹp. Xem phần nhún ở cửa tay rồi thử dáng tay áo cùng áo khoác, đồng hồ hoặc vòng tay bạn thường đeo."],
+    image: photoSource("lilac-patterned-long-sleeve-blouse"),
+    imageAlt: "Lilac patterned blouse on a hanger, with full sleeves gathered into narrow cuffs | Áo kiểu tím nhạt họa tiết treo trên móc, tay rộng nhún vào măng sét hẹp"
+  },
+  {
+    route: "/du-an/thu-trang-phuc-xanh-co-vit/can-doi-lai-ao-va-cap-quan/",
+    section: "fittings",
+    source: "ShowcaseTealSetShirtTrouserProportions.html",
+    labels: ["Balancing the shirt and trouser line on a teal set", "Cân đối lai áo và dáng quần của bộ xanh cổ vịt"],
+    title: "Shirt and Trouser Proportions at a Teal Set Fitting | S.T Tailor",
+    description: "Use two views from this S.T Tailor fitting to compare an untucked dark teal shirt with matching trousers through the hip, seat and hem.",
+    summary: ["The untucked dark teal shirt meets trousers in the same colour. The front and profile photographs show how the shirt hem sets the proportions of the outfit.", "Áo xanh cổ vịt mặc ngoài quần đồng màu. Hai ảnh chụp chính diện và góc nghiêng cho thấy vị trí lai áo ảnh hưởng thế nào đến tỷ lệ của cả bộ."],
+    image: photoSource("dark-teal-matching-set-fitting-front"),
+    imageAlt: "Front view at a fitting of a dark teal shirt worn untucked over matching trousers | Góc chính diện khi thử áo xanh cổ vịt mặc ngoài quần đồng màu"
+  },
+  {
     route: "/san-pham/ao-khoac-navy-lot-vang/chon-sac-lot-canh-vai-ngoai/",
     section: "suits-and-jackets",
     source: "ShowcaseNavyGoldLiningContrast.html",

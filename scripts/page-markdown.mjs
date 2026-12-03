@@ -7,6 +7,10 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
     filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
     replacement: (content, node) => `\n\n${"#".repeat(Number(node.nodeName.slice(1)))} ${content.replace(/\s+/g, " ").trim()}\n\n`
   });
+  converter.addRule("disclosureSummary", {
+    filter: "summary",
+    replacement: (content) => `\n\n${content.trim()}\n\n`
+  });
   converter.addRule("supportingCopy", {
     filter: (node) => node.nodeName === "SMALL" && node.getAttribute("lang") !== "vi",
     replacement: (content, node) => {
@@ -42,7 +46,7 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
       if (!url || !["http:", "https:", "mailto:", "tel:"].includes(url.protocol)) return label;
       const destination = url.href.replaceAll("<", "%3C").replaceAll(">", "%3E");
       const link = `[${label}](<${destination}>)`;
-      if (!isImage) return link;
+      if (!isImage) return node.previousSibling?.nodeName === "A" ? ` ${link}` : link;
 
       const media = node.parentNode.nodeName === "PICTURE" ? node.parentNode : node;
       const image = `!${link}`;

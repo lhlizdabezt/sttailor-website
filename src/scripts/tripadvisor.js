@@ -5,6 +5,9 @@ const previewStatus = widget.querySelector(".st-tripadvisor__fallback-note");
 const unavailableNote = widget.querySelector("[data-review-unavailable]");
 const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
+const isEmbedded = window.parent !== window;
+// About supplies its own permanent listing action below the official preview.
+widget.toggleAttribute("data-embedded", isEmbedded);
 let previousReady;
 let previousHeight;
 let previousUnavailable;
@@ -24,7 +27,7 @@ function addVietnameseLabel(element, translation) {
 function shareReviewStatus(force = false) {
   const ready = widget.hasAttribute("data-ready");
   const unavailable = !ready && !hasReviews && providerUnavailable;
-  if (window.parent === window) {
+  if (!isEmbedded) {
     if (unavailable !== previousUnavailable) {
       previousUnavailable = unavailable;
       if (unavailable) previewStatus.replaceChildren(unavailableNote.content.cloneNode(true));

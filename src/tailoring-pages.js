@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/ghi-chu-chinh-tay-trai-va-tay-phai/",
+    source: "GuideLeftRightSleeveNotes.html",
+    labels: ["Recording separate left and right sleeve adjustments", "Ghi riêng phần chỉnh tay áo trái và phải"],
+    title: "Record Left and Right Sleeve Alterations | S.T Tailor",
+    description: "Report a difference between your jacket sleeves, identify the wearer’s left and right, and check each sleeve after an alteration at S.T Tailor.",
+    descriptionVi: "Báo chênh lệch giữa hai tay áo khoác, ghi đúng bên trái và phải của người mặc rồi kiểm tra từng tay áo sau khi sửa tại S.T Tailor.",
+    image: "/media/2026/11/st-tailor-grey-jacket-cuff-dark-buttons.webp",
+    imageAlt: "Four dark buttons and stitched detail at a grey jacket cuff | Bốn khuy tối và chi tiết thùa chỉ ở cửa tay áo khoác xám"
+  },
+  {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/nhan-tai-nha-may-va-gui-phan-con-lai/",
     source: "GuideSplitCollectionDelivery.html",
     labels: ["Collect part of an order and have the rest delivered", "Nhận một phần đơn tại nhà may và gửi phần còn lại"],

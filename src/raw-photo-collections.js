@@ -1,5 +1,69 @@
 const collections = [
   {
+    id: "ao-khoac-navy-hai-hang-khuy-tren-ke",
+    route: "/san-pham/suit-navy-hai-hang-khuy/duong-ve-va-hang-khuy/",
+    album: "suits", section: "suits-and-jackets", includeReferencedPhotos: true,
+    labels: ["Peak lapels and button stance on a navy jacket", "Ve nhọn và cách bố trí khuy trên áo khoác navy"],
+    summary: ["On the showroom stand, a pale pink shirt sits inside the navy jacket’s peak lapels. A measuring tape hangs at the collar. The front view shows how the dark buttons follow the overlap above a pair of jetted pockets.", "Trên ma-nơ-canh tại nhà may, sơ mi hồng nhạt nằm giữa đôi ve nhọn của áo khoác navy. Thước dây vắt qua cổ áo. Góc chính diện cho thấy các khuy sẫm nằm dọc phần vạt chồng nhau, phía trên hai túi viền."],
+    description: "See the peak lapels, two rows of dark buttons and jetted pockets on a navy double-breasted jacket in the S.T Tailor showroom.",
+    photos: [
+      ["/media/2026/12/st-tailor-navy-double-breasted-jacket-on-showroom-stand.webp", "Navy double-breasted jacket with a pale pink shirt and yellow measuring tape on a showroom stand.", "Áo khoác navy hai hàng khuy phối sơ mi hồng nhạt và thước dây vàng trên ma-nơ-canh tại nhà may."]
+    ],
+    details: [
+      ["The line from shoulder to lapel", "Đường nét từ vai đến ve áo", "The pointed tips lead the eye out towards the shoulders, while the pale pink shirt makes the inner edges easier to see. At a fitting, bring the shirt you plan to wear and compare how different lapel widths frame the collar.", "Đầu ve nhọn hướng ra đường vai, còn sơ mi hồng nhạt làm rõ hai mép ve trong. Khi đi thử, hãy mang chiếc sơ mi dự định mặc để so cách các độ rộng ve khác nhau ôm lấy cổ áo."],
+      ["The overlapping front", "Độ chồng của hai vạt trước", "The two rows of dark buttons trace the overlap. Try the jacket fastened over the shirt and tie you plan to wear. Look at how the fabric lies across the chest and whether the two front hems hang level.", "Hai hàng khuy sẫm đánh dấu phần vạt chồng nhau. Hãy cài áo khoác khi mặc cùng sơ mi và cà vạt dự định phối. Quan sát độ phẳng của vải qua ngực và xem hai lai trước có rủ ngang nhau không."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  },
+  {
+    id: "suit-nu-trang-nga-ben-bo-nuoc",
+    route: "/san-pham/suit-nu-trang/phoi-ao-hong-san-ho-ngoai-troi/",
+    album: "womenswear", section: "womenswear", includeReferencedPhotos: true,
+    labels: ["Ivory suit with a coral-pink top", "Suit trắng ngà phối áo hồng san hô"],
+    summary: ["The ivory suit is worn with a coral-pink top outdoors. With the jacket held open, the photograph shows the lapel, flap pocket and light lining in daylight.", "Bộ suit trắng ngà phối áo hồng san hô ngoài trời. Khi người mặc mở vạt áo, ảnh cho thấy ve áo, túi nắp và lớp lót sáng dưới ánh sáng tự nhiên."],
+    description: "See an ivory women’s suit styled outdoors with a coral-pink top. The photograph shows the jacket lapel, lining and flap pocket in daylight.",
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-womens-suit-coral-top-outdoors.webp", "Ivory women’s suit with a coral-pink top, photographed outdoors with one jacket front open to reveal the lining.", "Suit nữ trắng ngà phối áo hồng san hô ngoài trời, một vạt áo khoác mở để thấy lớp lót."]
+    ],
+    details: [
+      ["Colour in daylight", "Màu vải dưới ánh sáng tự nhiên", "Under the open sky, the ivory cloth sits between the bright top and the pale lining. Bring your intended top to the fitting and look at the fabrics together by a window. The light makes it easier to judge how distinct the layers look and whether the inner colour shows through.", "Dưới ánh sáng ngoài trời, sắc trắng ngà nằm giữa màu áo trong nổi bật và lớp lót sáng. Hãy mang áo trong dự định phối đến buổi thử rồi xem các lớp vải cạnh cửa sổ. Ánh sáng tự nhiên giúp nhận rõ độ tương phản và xem màu áo trong có hiện xuyên qua vải không."],
+      ["Jacket drape when open", "Độ rủ của áo khi mở vạt", "The open front shows how the lapel leads into the side of the jacket above the flap pocket. At a fitting, try the same outfit with the jacket open and closed to see where the inner hem sits in relation to the trousers.", "Khi mở vạt, có thể thấy đường ve chạy xuống thân bên phía trên túi nắp. Trong buổi thử, hãy mặc cùng một bộ với áo khoác mở rồi cài khuy để xem lai áo trong nằm ở đâu so với quần."]
+    ],
+    related: ["/san-pham/suit-nu-trang/", "/san-pham/suit-trang-nga-quan-ong-rong/", "/cam-nang-may-do/thu-suit-nu-voi-ao-trong/", "/dich-vu/trang-phuc-nu/"]
+  },
+  {
+    id: "suit-navy-phoi-ao-toi-tai-nha-may",
+    route: "/du-an/suit-navy-phoi-ao-toi-tai-nha-may/",
+    album: "appointments", section: "client-work", includeReferencedPhotos: true,
+    labels: ["A navy suit worn with a dark crew neck", "Suit navy phối áo cổ tròn tối tại nhà may"],
+    summary: ["A full-length showroom portrait shows a navy suit over a dark crew-neck top. With the jacket open, the straight front of the top and the line of the matching trousers are visible together.", "Ảnh toàn thân tại nhà may cho thấy bộ suit navy mặc ngoài áo cổ tròn tối màu. Khi áo khoác mở vạt, có thể thấy thân áo trong và đường quần đồng bộ cùng lúc."],
+    description: "See a finished navy suit styled with a dark crew-neck top in a full-length S.T Tailor showroom photograph.",
+    photos: [
+      ["/media/2026/12/st-tailor-navy-suit-dark-crew-neck-showroom-portrait.webp", "Two people at the S.T Tailor showroom, one wearing an open navy suit over a dark crew-neck top.", "Hai người đứng trong nhà may S.T Tailor, một người mặc suit navy mở vạt bên ngoài áo cổ tròn tối màu."]
+    ],
+    details: [
+      ["Look at the whole outfit", "Xem tỷ lệ của cả bộ", "From the shoulders to the trouser hems, the navy cloth gives the outfit one continuous colour. With the jacket open, the dark top creates a narrow break at the centre. Check the outfit from a few steps back to judge where the jacket hem and trouser crease fall.", "Từ vai đến gấu quần, vải navy tạo một đường màu liền mạch. Khi mở áo khoác, áo trong tối tạo một khoảng hẹp ở giữa. Hãy lùi lại vài bước để xem vị trí lai áo và đường ly quần trong tổng thể."],
+      ["Bring the intended top", "Mang theo áo trong dự định mặc", "Try the jacket over the top you expect to wear most. A crew neck changes the amount of cloth visible between the lapels, and its thickness matters when the jacket is fastened.", "Hãy thử áo khoác với chiếc áo trong bạn thường định phối. Áo cổ tròn thay đổi phần vải nhìn thấy giữa đôi ve, còn độ dày của áo trong ảnh hưởng đến cảm giác khi cài khuy."]
+    ],
+    related: ["/du-an/buoi-thu-suit-navy/", "/san-pham/suit-navy-mot-hang-khuy/", "/quy-trinh-thu-do/"]
+  },
+  {
+    id: "suit-toi-mau-ca-vat-do-ben-bo-nuoc",
+    route: "/du-an/suit-toi-mau-ca-vat-do-ben-bo-nuoc/",
+    album: "tuxedo", section: "client-work", includeReferencedPhotos: true,
+    labels: ["A dark suit and red tie after dusk", "Suit tối màu phối cà vạt đỏ lúc lên đèn"],
+    summary: ["In an evening waterfront portrait, a white shirt and red tie frame the lapels of a dark suit. Light from the waterfront catches the shoulders, while the darker background lets the colour at the collar stand out.", "Trong ảnh chân dung bên bờ nước lúc lên đèn, sơ mi trắng và cà vạt đỏ làm nổi đôi ve của bộ suit tối màu. Ánh đèn chiếu lên phần vai, còn nền tối giúp màu ở cổ áo nổi rõ."],
+    description: "See a dark suit worn with a white shirt and red tie in an evening waterfront portrait, with guidance on judging contrast after dusk.",
+    photos: [
+      ["/media/2026/12/st-tailor-dark-suit-red-tie-evening-waterfront-portrait.webp", "Person in a dark suit, white shirt and red tie holding flowers beside a lit waterfront at night.", "Người mặc suit tối màu, sơ mi trắng và cà vạt đỏ, cầm bó hoa bên bờ nước lúc lên đèn."]
+    ],
+    details: [
+      ["Contrast after dark", "Độ tương phản khi lên đèn", "The white collar catches the light and separates the red tie from the dark lapels. If an event continues after sunset, compare the intended shirt and tie under daylight and warm indoor lighting before you make your choice.", "Cổ sơ mi trắng bắt sáng và tách sắc đỏ của cà vạt khỏi đôi ve sẫm màu. Nếu sự kiện kéo dài sau khi trời tối, hãy so sơ mi và cà vạt dự định mặc dưới ánh sáng tự nhiên và đèn trong nhà tông ấm trước khi chọn."],
+      ["How the upper body reads in a portrait", "Đường nét phần thân trên trong ảnh chân dung", "A jacket’s shoulder and lapel line matter when a portrait is framed above the knee. Try a sample photograph at your fitting to see whether the collar and tie remain in proportion with the jacket.", "Đường vai và ve áo hiện rõ khi ảnh chân dung lấy khung hình trên đầu gối. Hãy thử chụp một ảnh trong buổi thử để xem cổ áo và cà vạt có cân đối với áo khoác không."]
+    ],
+    related: ["/du-an/suit-le-phuc-navy/", "/san-pham/suit-den-ve-chu-k/", "/dich-vu/suit-may-do/"]
+  },
+  {
     id: "mat-tien-le-thanh-ton", route: "/du-an/mat-tien-nha-may-le-thanh-ton/", album: "showroom", section: "client-work",
     labels: ["The Lê Thánh Tôn showroom from the street", "Mặt tiền nhà may trên đường Lê Thánh Tôn"],
     summary: ["Street photographs show S.T Tailor’s first-floor windows, projecting signs and slatted frontage in daylight and after dusk.", "Ảnh từ đường phố cho thấy ô cửa tầng một, các biển hiệu nhô ra và mặt tiền nan gỗ của S.T Tailor ban ngày lẫn lúc lên đèn."],
@@ -217,8 +281,8 @@ const collections = [
   }
 ];
 
-export const rawPhotoCollections = collections.map(({ id, route, album, labels, summary, photos }) => ({
-  id, route, album, labels, summary, photos
+export const rawPhotoCollections = collections.map(({ id, route, album, labels, summary, photos, includeReferencedPhotos }) => ({
+  id, route, album, labels, summary, photos, includeReferencedPhotos
 }));
 
 export const rawPhotoStories = collections.map(({ route, section, description, cover, details, related }) => ({
