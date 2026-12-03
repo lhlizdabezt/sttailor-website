@@ -240,7 +240,8 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  if (destination.origin === window.location.origin && destination.pathname === "/lien-he/") {
+  const opensConsultation = !destination.hash || destination.hash === "#st-contact-channel-title";
+  if (destination.origin === window.location.origin && destination.pathname === "/lien-he/" && opensConsultation) {
     sendEvent("consultation_intent", { link_placement: placement, page_type: pageType });
   }
 });

@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-duong-xe-ao-khoac/",
+    source: "GuideJacketVentAssessment.html",
+    labels: ["Checking a jacket vent that pulls open", "Kiểm tra đường xẻ áo khoác bị kéo mở"],
+    title: "Check a Jacket Vent That Pulls Open | S.T Tailor",
+    description: "Check how the vent of a tailored jacket sits at rest and after movement. See what to photograph and what to bring to S.T Tailor for an assessment.",
+    descriptionVi: "Kiểm tra đường xẻ áo khoác may đo khi đứng yên và sau khi cử động. Xem nên chụp ảnh gì và mang gì đến S.T Tailor để thợ may xem áo.",
+    image: "/media/2026/09/st-tailor-client-fitting-suit-back.jpg",
+    imageAlt: "Rear view of a black tailored jacket at a relaxed fitting in the S.T Tailor showroom | Mặt sau áo khoác đen may đo khi khách đứng thả lỏng tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/chon-trang-phuc-mau/",
+    source: "GuideRemoteReferenceGarment.html",
+    labels: ["Choosing a reference garment for a remote consultation", "Chọn trang phục mẫu khi tư vấn từ xa"],
+    title: "A Reference Garment for Remote Tailoring | S.T Tailor",
+    description: "Show S.T Tailor what you like about a garment you already wear. Learn what to photograph, how to describe the fit and what to agree before sending it.",
+    descriptionVi: "Cho S.T Tailor xem những chi tiết bạn thích trên món đồ đang mặc. Xem cách chụp ảnh, mô tả độ vừa và những điểm cần trao đổi trước khi gửi đồ mẫu.",
+    image: "/media/2026/11/st-tailor-silver-grey-waistcoat-welt-pocket.webp",
+    imageAlt: "Slim welt pocket and shaping seam on a silver-grey S.T Tailor waistcoat | Túi viền hẹp và đường may tạo dáng trên ghi-lê xám bạc của S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-duong-may-bi-ho/",
     source: "GuideOpenGarmentSeam.html",
     labels: ["Checking a seam that has opened", "Kiểm tra đường may bị hở"],

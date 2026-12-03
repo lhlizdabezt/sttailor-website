@@ -81,8 +81,9 @@ function updateWidget() {
   const providerTitle = reviews?.querySelector(":scope > .widSSPH11:not([data-review-heading-fallback])");
   const fallbackTitle = reviews?.querySelector(":scope > [data-review-heading-fallback]");
   const providerHeading = providerTitle?.querySelector(".st-tripadvisor__review-heading");
-  const providerHasTitle = Boolean([...((providerHeading ?? providerTitle)?.childNodes ?? [])]
-    .some((node) => node.lang !== "vi" && node.textContent.trim()));
+  const titleNodes = [...(providerTitle?.childNodes ?? [])].flatMap(node =>
+    node === providerHeading ? [...node.childNodes] : [node]);
+  const providerHasTitle = titleNodes.some(node => node.lang !== "vi" && node.textContent.trim());
   providerTitle?.toggleAttribute("hidden", !providerHasTitle);
   if (providerHasTitle) fallbackTitle?.remove();
   else providerHeading?.removeAttribute("id");
@@ -101,12 +102,17 @@ function updateWidget() {
     heading.setAttribute("role", "heading");
     heading.setAttribute("aria-level", "2");
     heading.append(...reviewTitle.childNodes);
-    addVietnameseLabel(heading, "Đánh giá gần đây của khách");
     reviewTitle.append(heading);
   }
   const visibleHeading = reviewTitle?.querySelector(".st-tripadvisor__review-heading");
-  if (visibleHeading && visibleHeading.id !== "st-tripadvisor-recent-reviews") {
-    visibleHeading.id = "st-tripadvisor-recent-reviews";
+  if (visibleHeading) {
+    if (visibleHeading.id !== "st-tripadvisor-recent-reviews") visibleHeading.id = "st-tripadvisor-recent-reviews";
+    // The provider can replace or append title text after the first render.
+    const vietnamese = visibleHeading.querySelector(':scope > [lang="vi"]');
+    for (const node of [...reviewTitle.childNodes]) {
+      if (node !== visibleHeading) visibleHeading.insertBefore(node, vietnamese);
+    }
+    addVietnameseLabel(visibleHeading, "Đánh giá gần đây của khách");
   }
   if (reviewList) {
     // Safari can omit a list's role when its visual bullets are suppressed.

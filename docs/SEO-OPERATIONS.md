@@ -19,9 +19,9 @@ The build compares each page's content signature with the previous production re
 
 The Worker uses `Vary: Accept` and distinct asset validators for HTML and Markdown at canonical URLs. The HTML links to the direct Markdown version, and both formats advertise the discovery guide. The release check compares every direct and negotiated Markdown response to the verified build. The `Content-Signal` in `robots.txt` and the page and guide responses permits search and AI input.
 
-Cloudflare Search for Agents is a separate hosted index. The release check reads the homepage's endpoint advertisement. Enablement and its usage terms are managed in the Cloudflare zone dashboard.
+Cloudflare Search for Agents uses the existing `sttailor-public-search` hosted index. The release check reads the homepage's endpoint advertisement. After release verification, check the instance's active crawl and indexing jobs before starting a new sync. A replacement sync can cancel a running crawl. Let that crawl finish or retry before refreshing the index again. Test retrieval in English and Vietnamese at `/.well-known/search?q=…`, checking the source URLs for the updated pages. An HTTP 200 confirms that the endpoint responds. Retrieval is confirmed when the expected canonical URL appears in the response.
 
-The fitting film is playable on the Gallery and on its dedicated `/phim-thu-do/` watch page. The video sitemap and `VideoObject` point to the watch page, where the player is the primary content. The image sitemap lists the Gallery photographs and associates the same image URLs with relevant service, garment and project pages. Image descriptions remain in the visible page content and alt text.
+The fitting film is playable in the womenswear album at `/gallery/trang-phuc-nu/` and on its dedicated `/phim-thu-do/` watch page. The video sitemap and `VideoObject` point to the watch page, where the player is the primary content. The image sitemap lists the Gallery photographs and associates the same image URLs with relevant service, garment and project pages. Image descriptions remain in the visible page content and alt text.
 
 If Bing is unavailable, GitHub Actions retries three times and adds a warning without failing a verified deployment. Re-run the workflow when Bing is reachable. Do not repeatedly submit unchanged URLs by hand.
 

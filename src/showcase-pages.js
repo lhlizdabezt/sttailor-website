@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/dam-quan-hoa-hong-tim/dat-hoa-tiet-tren-vat-cheo/",
+    section: "womenswear",
+    source: "ShowcaseWrapDressPrintPlacement.html",
+    labels: ["Placing a floral print across a wrap front", "Bố trí hoa văn trên vạt đầm quấn"],
+    title: "Floral Print Placement on a Wrap Dress | S.T Tailor",
+    description: "See the violet floral print at the overlapping front of a finished S.T Tailor wrap dress. Compare pattern placement before cutting your own dress.",
+    summary: ["A close view of the magenta wrap dress shows where the overlapping edge crosses the violet floral print. If you bring a print to the showroom, use the example to discuss what stays visible after the dress is tied.", "Ảnh cận đầm quấn hồng tím cho thấy mép vạt chéo chạy qua họa tiết hoa tím. Nếu mang vải in đến nhà may, bạn có thể dùng mẫu này để trao đổi những bông hoa nào sẽ còn hiện rõ sau khi buộc đầm."],
+    image: "/media/2026/09/st-tailor-magenta-floral-wrap-dress-detail.jpg",
+    imageAlt: "Violet floral motifs beside the overlapping edge of a magenta wrap dress | Họa tiết hoa tím cạnh mép vạt bắt chéo của đầm quấn hồng tím"
+  },
+  {
+    route: "/san-pham/ao-ghi-le-xam-bac/hang-khuy-va-dau-vat/",
+    section: "suits-and-jackets",
+    source: "ShowcaseSilverGreyWaistcoatFastening.html",
+    labels: ["Buttonholes and front points on a silver-grey waistcoat", "Khuyết áo và đầu vạt trên ghi-lê xám bạc"],
+    title: "Buttonholes on a Silver-Grey Waistcoat | S.T Tailor",
+    description: "See the stitching around two buttonholes on a silver-grey waistcoat and check how the fastening sits above its pointed fronts and matching trousers.",
+    summary: ["Two stitched buttonholes sit close to the folded front edge of this finished silver-grey waistcoat. The lower front shows how the fastening leads into two points above the matching trousers.", "Hai khuyết áo được may sát mép gập thân trước ghi-lê xám bạc. Phần dưới thân áo cho thấy hàng khuy dẫn xuống hai đầu vạt phía trên quần đồng bộ."],
+    image: photoSource("silver-grey-waistcoat-stitched-buttonholes"),
+    imageAlt: "Two stitched buttonholes beside the folded edge of a silver-grey waistcoat, with the fine weave visible | Hai khuyết may cạnh mép gập ghi-lê xám bạc, thấy rõ vân dệt mịn"
+  },
+  {
+    route: "/du-an/thu-suit-den-tai-showroom/ghi-lai-phom-truoc-va-sau/",
+    section: "fittings",
+    source: "ShowcaseBlackSuitFittingPhotoNotes.html",
+    labels: ["Recording front and rear views at a black suit fitting", "Ghi lại phom suit đen từ trước và sau"],
+    title: "Front and Rear Fitting Photos of a Black Suit | S.T Tailor",
+    description: "Compare the front and rear archive views from a black suit fitting at S.T Tailor and learn which photographs help when discussing an adjustment.",
+    summary: ["The rear photograph records a relaxed stance at the showroom mirror. The front catches the client with both arms extended. The two images show why a fitting note should record how the person was standing or moving.", "Ảnh sau ghi lại tư thế thả lỏng trước gương tại nhà may. Ảnh chính diện chụp lúc khách dang hai tay. Hai ảnh cho thấy vì sao ghi chú thử đồ nên nêu rõ khách đang đứng hay cử động thế nào."],
+    image: "/media/2026/09/st-tailor-client-fitting-suit-back.jpg",
+    imageAlt: "Client in a black suit viewed from behind in a relaxed stance at the S.T Tailor showroom mirror | Góc sau khách mặc suit đen đứng thả lỏng trước gương tại nhà may S.T Tailor"
+  },
+  {
     route: "/san-pham/suit-xam-nhat-ve-chu-k/tui-nap-va-tui-vien/",
     section: "suits-and-jackets",
     source: "ShowcaseLightGreySuitPocketStyles.html",
