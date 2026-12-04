@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { clientCareHubRoute, clientCarePage } from "../src/client-care-pages.js";
-import { tailoringPages } from "../src/tailoring-pages.js";
+import { paymentNetworkMarks, tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
@@ -179,6 +179,9 @@ gtag("config","G-BQDKE20XR0");
   else window.addEventListener("load",schedule,{once:true});
 })();</script>`;
 
+const paymentMethodsRoute = "/phuong-thuc-thanh-toan/";
+const paymentGuides = tailoringPages.filter(({ route }) => route.startsWith(paymentMethodsRoute));
+
 const mainRoutes = [
   ["/", "Home.html", "S.T Tailor | Bespoke Tailoring in Ho Chi Minh City", "Bespoke suits, shirts, formalwear and alterations at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Private consultations available.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
   ["/gioi-thieu/", "About.html", "About S.T Tailor | Bespoke Tailoring & Alterations in HCMC", "Meet S.T Tailor in Ho Chi Minh City for bespoke suits, formalwear, clothing alterations, British and Italian cloth, Vietnamese silk and private fittings.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor"],
@@ -186,7 +189,7 @@ const mainRoutes = [
   [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore twelve photo albums from S.T Tailor in Ho Chi Minh City, covering bespoke garments, Vietnamese silk, jacket construction, fittings and stagewear.", galleryHeroImage, galleryHeroAlt],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
   ["/bang-gia/", "Pricing.html", "Bespoke Suit & Tailoring Prices in HCMC | S.T Tailor", "Compare starting prices in VND for bespoke suits, wedding suits, blazers, trousers and shirts, and see how alterations are quoted in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
-  ["/phuong-thuc-thanh-toan/", "Payment.html", "Payment Methods | S.T Tailor HCMC", "Pay S.T Tailor in VND cash, by bank transfer or QR, with international credit/debit cards, or via Apple Pay, Google Pay and Samsung Pay NFC payments.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
+  [paymentMethodsRoute, "Payment.html", "Payment Methods & Card Guides | S.T Tailor HCMC", "See accepted cards, VND cash, bank transfer and QR at S.T Tailor. Read step-by-step guides for Visa, Mastercard, Apple Pay, Samsung Wallet and Google Wallet.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
   ["/lien-he/", "Contact.html", "Visit S.T Tailor in Tan Dinh | Contact & Directions", "Visit S.T Tailor at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Get directions, check hours or book a private tailoring consultation.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"],
   ["/cam-nang-may-do/", "GuideHub.html", "Tailoring Guide in HCMC | S.T Tailor", "Read practical bilingual guidance from S.T Tailor on choosing cloth, fittings, alterations and caring for tailored garments in Ho Chi Minh City.", "/media/2026/09/fabric-focus-swatch-books.jpg", "Tailoring cloth swatches at S.T Tailor | Mẫu vải may đo tại S.T Tailor"],
   ["/chon-vai-may-do/", "GuideCloth.html", "How to Choose Suit Fabric in HCMC | S.T Tailor", "Choose suit and formalwear cloth by occasion, climate, drape and care with practical bilingual guidance from S.T Tailor in Ho Chi Minh City.", "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg", "Vitale Barberis Canonico cloth books at S.T Tailor | Sổ mẫu vải Vitale Barberis Canonico tại S.T Tailor"],
@@ -214,7 +217,8 @@ const guideRoutes = [
   ["/quy-trinh-thu-do/", "The fitting process", "Quy trình thử đồ"],
   ["/chinh-sua-trang-phuc/", "Clothing alterations", "Chỉnh sửa trang phục"],
   ["/bao-quan-giat-la/", "Garment care and cleaning", "Bảo quản và giặt là"],
-  ...tailoringPages.filter(({ route, source }) => source.startsWith("Guide") && !route.startsWith(clientCareHubRoute) && !route.startsWith("/lien-he/"))
+  ...tailoringPages.filter(({ route, source }) => source.startsWith("Guide") &&
+    ![clientCareHubRoute, paymentMethodsRoute, "/lien-he/"].some((prefix) => route.startsWith(prefix)))
     .map(({ route, labels }) => [route, ...labels])
 ];
 const guideDirectory = [
@@ -233,7 +237,7 @@ const serviceCatalog = [
   { route: "/chinh-sua-trang-phuc/", labels: ["Clothing alterations", "Chỉnh sửa trang phục"] },
   { route: "/chon-vai-may-do/", labels: ["Cloth consultation", "Tư vấn chọn vải"] }
 ];
-const policyRoutes = ["/phuong-thuc-thanh-toan/", "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/"];
+const policyRoutes = [paymentMethodsRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/"];
 const clientCareGuides = tailoringPages.filter(({ route }) => route.startsWith(clientCareHubRoute));
 const showroomGuides = tailoringPages.filter(({ route }) => route.startsWith("/lien-he/"));
 
@@ -247,7 +251,8 @@ const pageLabels = new Map([
   ...galleryAlbums.map(({ route, labels }) => [route, labels]),
   ...showcasePages.map(({ route, labels }) => [route, labels]),
   [fittingFilmRoute, ["A fitting in motion", "Thử phom qua chuyển động"]],
-  ["/phuong-thuc-thanh-toan/", ["Payment methods", "Phương thức thanh toán"]],
+  [paymentMethodsRoute, ["Payment methods", "Phương thức thanh toán"]],
+  ...paymentGuides.map(({ route, labels }) => [route, labels]),
   [clientCareHubRoute, ["Client Care overview", "Thông tin chăm sóc khách hàng"]],
   ["/cam-nang-may-do/", ["Tailoring guide", "Cẩm nang may đo"]],
   ["/doi-tra-hoan-tien/", ["Returns and refunds", "Đổi trả và hoàn tiền"]],
@@ -264,7 +269,7 @@ const vietnameseDescriptions = new Map([
   ...galleryAlbums.map(({ route, descriptionVi }) => [route, descriptionVi]),
   [fittingFilmRoute, "Xem khách thử độ rủ và chuyển động của chân váy đen dài trong một buổi thử đồ tại S.T Tailor."],
   ["/bang-gia/", "Xem giá khởi điểm bằng VND cho suit, lễ phục cưới, blazer, quần tây và sơ mi may đo, cùng cách nhà may báo giá chỉnh sửa."],
-  ["/phuong-thuc-thanh-toan/", "Thanh toán bằng tiền mặt VND, chuyển khoản, mã QR, thẻ quốc tế hoặc Apple Pay, Google Pay và Samsung Pay qua NFC."],
+  [paymentMethodsRoute, "Xem các cách thanh toán tại S.T Tailor và đọc hướng dẫn dùng thẻ Visa, Mastercard, Apple Pay, Samsung Wallet và Google Wallet."],
   ["/lien-he/", "Liên hệ qua điện thoại, email, Messenger, Zalo, Instagram hoặc WhatsApp để hẹn tư vấn may đo riêng."],
   ["/cam-nang-may-do/", "Đọc hướng dẫn song ngữ về chọn vải, thử đồ, chỉnh sửa và chăm sóc trang phục may đo."],
   ["/chon-vai-may-do/", "Chọn vải may suit và lễ phục theo dịp sử dụng, khí hậu, độ rủ và cách chăm sóc."],
@@ -292,7 +297,7 @@ function breadcrumbTrail(route) {
   const trail = ["/"];
   if (serviceRoutes.some((page) => page.route === route)) trail.push("/dich-vu/");
   if (guideRoutes.some(([guideRoute]) => guideRoute === route)) trail.push("/cam-nang-may-do/");
-  if (policyRoutes.includes(route)) trail.push(clientCareHubRoute);
+  if (policyRoutes.includes(route) || route.startsWith(paymentMethodsRoute)) trail.push(clientCareHubRoute);
   if (route === fittingFilmRoute) trail.push("/gallery/");
   let ancestor = "/";
   for (const segment of route.slice(1, -1).split("/").slice(0, -1)) {
@@ -1545,7 +1550,8 @@ function footer(route) {
       ["Orders and appointments", "Đơn may và lịch hẹn", carePaths.filter((href) => !collectionPaths.includes(href) && !aftercarePaths.includes(href))],
       ["Collection and delivery", "Nhận đồ và giao hàng", collectionPaths],
       ["Care and repairs", "Bảo quản và sửa chữa", aftercarePaths],
-      ["Payment and policies", "Thanh toán và chính sách", policyRoutes]
+      ["Payment and policies", "Thanh toán và chính sách", policyRoutes],
+      ["Card and wallet guides", "Hướng dẫn dùng thẻ và ví", paymentGuides.map(({ route: href }) => href)]
     ]],
     ...showcaseHubs.map(({ route: hubRoute, labels, sections }) => {
       const entries = showcaseItemsFor(hubRoute);
@@ -1577,7 +1583,8 @@ function footer(route) {
 function documentFor(route, sourceFile, title, description, shareImage, shareImageAlt) {
   const showcasePage = showcasePages.find((page) => page.route === route);
   const showcaseHub = showcaseHubs.find(({ route: href }) => href === route);
-  const hasEditorialGuideHero = editorialGuideHeroes.some((page) => page.route === route);
+  const isPaymentGuide = paymentGuides.some((page) => page.route === route);
+  const hasEditorialGuideHero = isPaymentGuide || editorialGuideHeroes.some((page) => page.route === route);
   const responsiveSizes = {
     "/": homeEditorialSizes,
     // The square guide photo covers a 560px-tall frame on desktop.
@@ -1715,7 +1722,17 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     });
     webPage.mainEntity = { "@id": careListId };
   }
-  if (guideRoutes.some(([guideRoute]) => guideRoute === route) ||
+  if (route === paymentMethodsRoute) {
+    const listId = `${canonical}#st-payment-guides`;
+    graph.push({
+      "@type": "ItemList", "@id": listId, name: "Card and wallet guides", alternateName: "Hướng dẫn dùng thẻ và ví",
+      numberOfItems: paymentGuides.length, itemListElement: paymentGuides.map(({ route: href, labels: [name, alternateName] }, index) => ({
+        "@type": "ListItem", position: index + 1, name, alternateName, url: `https://sttailor.com${href}`
+      }))
+    });
+    webPage.mainEntity = { "@id": listId };
+  }
+  if (guideRoutes.some(([guideRoute]) => guideRoute === route) || isPaymentGuide ||
     clientCareGuides.some((page) => page.route === route) || showroomGuides.some((page) => page.route === route)) {
     graph.push({ "@type": "Article", "@id": `${canonical}#article`, headline: title.split(" | ")[0], alternativeHeadline: alternateName, description, image: `https://sttailor.com${shareImage}`, author: { "@id": "https://sttailor.com/#business" }, publisher: { "@id": "https://sttailor.com/#business" }, mainEntityOfPage: { "@id": `${canonical}#webpage` }, dateModified: lastModified, inLanguage: ["en", "vi"] });
     webPage.mainEntity = { "@id": `${canonical}#article` };
@@ -1865,7 +1882,9 @@ function buildImageManifest() {
     .map((asset) => asset.slice("/media/".length)).concat(galleryCovers))];
   // Send the growing image list over stdin to stay within the Windows process limit.
   const args = [path.join(root, "scripts", "build-image-manifest.py"), sourceMedia, path.join(dist, "image-manifest.json"), "--asset-plan-stdin"];
-  const result = spawnSync("python", args, { encoding: "utf8", input: JSON.stringify({ shareImages, homeCards, featureImages, galleryCovers }) });
+  const result = spawnSync("python", args, {
+    encoding: "utf8", input: JSON.stringify({ shareImages, homeCards, featureImages, galleryCovers, unscaledImages: paymentNetworkMarks })
+  });
   if (result.error) throw new Error("Could not run the image manifest generator", { cause: result.error });
   if (result.status !== 0) throw new Error(`Image manifest generation failed:\n${result.stderr || result.stdout}`);
   imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
@@ -1875,7 +1894,8 @@ function buildImageManifest() {
 function assertGalleryPhotoCoverage(assets) {
   const brandAssets = new Set([
     "2026/06/chu-ky-Son.webp", "2026/06/chu-ky-thinh.webp",
-    "2026/09/LinkedInLogo.png", "2026/09/logo-sttailor-1000x1024.png", "2026/09/logo-sttailor.png"
+    "2026/09/LinkedInLogo.png", "2026/09/logo-sttailor-1000x1024.png", "2026/09/logo-sttailor.png",
+    ...paymentNetworkMarks
   ]);
   const gallery = [...galleryPages.values()].join("\n");
   const refs = imagePaths(gallery).map((src) => decodeURIComponent(src.slice("/media/".length)));
@@ -2013,21 +2033,23 @@ const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Ta
 // content-addressed URL. The complete site.css supports the 404 page.
 const routeStyles = {};
 const routeProjectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
-const guideMarkup = routes.filter(([, file]) => usesGuideLayout(file))
-  .map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
 const legacyPageSymbols = ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5"];
-const guideStyles = minifyCss({
-  filename: "site.css",
-  code: Buffer.from(fullCustomCss),
-  minify: true,
-  unusedSymbols: [...legacyPageSymbols, ...unusedProjectSymbols,
-    ...routeProjectSymbols.filter((symbol) => !guideMarkup.includes(symbol)),
-    ...retiredThemeSymbols]
-}).code;
+function buildGuideStyles(pages) {
+  const markup = pages.map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
+  return minifyCss({
+    filename: "site.css", code: Buffer.from(fullCustomCss), minify: true,
+    unusedSymbols: [...legacyPageSymbols, ...unusedProjectSymbols, ...retiredThemeSymbols,
+      ...routeProjectSymbols.filter((symbol) => !markup.includes(symbol))]
+  }).code;
+}
+const guidePages = routes.filter(([, file]) => usesGuideLayout(file));
+const guideStyles = buildGuideStyles(guidePages.filter(([route]) => !route.startsWith(paymentMethodsRoute)));
+const paymentGuideStyles = buildGuideStyles(guidePages.filter(([route]) => route.startsWith(paymentMethodsRoute)));
 for (const [route, sourceFile] of routes) {
   const pagePath = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const pageHtml = readFileSync(pagePath, "utf8");
-  const pageCss = usesGuideLayout(sourceFile) ? guideStyles : minifyCss({
+  const sharedGuideStyles = route.startsWith(paymentMethodsRoute) ? paymentGuideStyles : guideStyles;
+  const pageCss = usesGuideLayout(sourceFile) ? sharedGuideStyles : minifyCss({
     filename: "site.css",
     // Start from the globally cleaned bundle. Re-reading the editable source
     // here restores legacy rules whose symbols were already removed above.
@@ -2116,7 +2138,7 @@ const llmsLink = ([route, , , description]) => {
 };
 const guidePaths = new Set(["/cam-nang-may-do/", ...guideRoutes.map(([route]) => route)]);
 const showcasePaths = new Set(showcasePages.map(({ route }) => route));
-const clientCarePaths = new Set([clientCareHubRoute, ...policyRoutes, ...clientCareGuides.map(({ route }) => route)]);
+const clientCarePaths = new Set([clientCareHubRoute, ...policyRoutes, ...clientCareGuides.map(({ route }) => route), ...paymentGuides.map(({ route }) => route)]);
 const galleryPaths = new Set([galleryRoute, ...galleryAlbums.map(({ route }) => route)]);
 const llmsSections = [
   ["Showroom and services / Nhà may và dịch vụ", routes.filter(([route]) => !clientCarePaths.has(route) && !guidePaths.has(route) && !showcasePaths.has(route) && !galleryPaths.has(route))],

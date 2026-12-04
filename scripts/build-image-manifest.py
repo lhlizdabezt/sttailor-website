@@ -15,6 +15,7 @@ from hashlib import sha256
 from io import BytesIO
 from os import cpu_count
 from pathlib import Path
+from struct import pack
 
 from PIL import Image, ImageCms, ImageOps
 
@@ -44,6 +45,7 @@ GALLERY_TILE_AVIF_QUALITY = {
 ICON_WIDTHS = (96, 160, 240, 320)
 BRAND_ICON_SIZES = {"favicon": 48, "apple-touch": 180, "app": 192, "app-large": 512}
 BRAND_MARK_STEMS = {"logo-sttailor", "logo-sttailor-1000x1024"}
+GENERATED_SRGB_DATE = pack(">6H", 2000, 1, 1, 0, 0, 0)
 
 
 def public_path(path: Path) -> str:
@@ -74,6 +76,11 @@ def web_color(image: Image.Image) -> Image.Image:
         color_channels, BytesIO(profile), ImageCms.createProfile("sRGB"),
         renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC, outputMode="RGB",
     )
+    # Little CMS timestamps generated profiles. Keep AVIF fingerprints stable
+    # without altering the color data or invalidating a calculated profile ID.
+    generated_profile = rgb.info["icc_profile"]
+    if generated_profile[84:100] == bytes(16):
+        rgb.info["icc_profile"] = generated_profile[:24] + GENERATED_SRGB_DATE + generated_profile[36:]
     if alpha is not None:
         rgb.putalpha(alpha)
     return rgb
@@ -152,14 +159,17 @@ def build_share_preview(image: Image.Image, relative: Path, output_root: Path) -
     return {"src": public_path(target_relative), "width": preview.width, "height": preview.height}
 
 
-def inspect_image(task: tuple[Path, Path, Path, bool, bool, bool]) -> tuple[str, dict[str, object]]:
-    source, relative, responsive_root, home_card, feature_image, gallery_cover = task
+def inspect_image(task: tuple[Path, Path, Path, bool, bool, bool, bool]) -> tuple[str, dict[str, object]]:
+    source, relative, responsive_root, home_card, feature_image, gallery_cover, unscaled = task
     asset = relative.as_posix()
     try:
         with Image.open(source) as opened:
             check_public_metadata(opened, relative)
             image = web_color(ImageOps.exif_transpose(opened))
             width, height = image.size
+            decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
+            if unscaled:
+                return asset, {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": []}
             if gallery_cover:
                 candidates = GALLERY_COVER_WIDTHS
             elif "logo" in source.stem.lower():
@@ -174,8 +184,6 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool, bool]) -> tuple[str,
             # a high-density display can select only a downsampled derivative.
             if asset in {HOME_HERO, GALLERY_HERO} or ("logo" not in source.stem.lower() and width <= 1200):
                 variants.append({"src": build_variant(image, relative, width, responsive_root), "width": width})
-            # Compare the rendered pixels after applying the stored orientation.
-            decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
             entry = {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": variants}
             if asset == HOME_HERO:
                 entry.update(build_mobile_hero(image, relative, responsive_root))
@@ -217,6 +225,7 @@ def main() -> int:
     home_cards = set(args.home_card).union(asset_plan.get("homeCards", ()))
     feature_images = set(args.feature_image).union(asset_plan.get("featureImages", ()))
     gallery_covers = set(asset_plan.get("galleryCovers", ()))
+    unscaled_images = set(asset_plan.get("unscaledImages", ()))
     share_images = set(args.share_images).union(asset_plan.get("shareImages", ()))
     responsive_root = output_manifest.parent / "media" / "_responsive"
     brand_icon_root = output_manifest.parent / "icons"
@@ -224,7 +233,7 @@ def main() -> int:
                       if source.is_file() and source.suffix.lower() in SOURCE_EXTENSIONS]
     tasks = [(source_root / relative, relative, responsive_root,
               relative.as_posix() in home_cards, relative.as_posix() in feature_images,
-              relative.as_posix() in gallery_covers) for relative in relative_paths]
+              relative.as_posix() in gallery_covers, relative.as_posix() in unscaled_images) for relative in relative_paths]
     output_names = [relative.with_suffix("").as_posix().casefold() for relative in relative_paths]
     if Path(HOME_HERO) in relative_paths:
         hero = Path(HOME_HERO)

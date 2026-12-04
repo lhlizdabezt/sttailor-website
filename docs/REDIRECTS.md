@@ -26,6 +26,14 @@
 | `/bao-hanh-sua-chua/` | `/dich-vu/` | 301 | Closest existing service page |
 | `/wp-content/uploads/YYYY/MM/<image>` | `/media/YYYY/MM/<image>` | 301 | An exact matching, published JPEG, PNG or WebP exists. The redirect preserves query parameters. |
 
-Unknown paths return a real 404 and are not redirected to the homepage. There is one redirect authority for `www`: the dedicated redirect Worker.
+Unknown paths return HTTP `404`. The zone's `www` Redirect Rule preserves the path and query string. The dedicated `www` Worker implements the same redirect when a request reaches it.
 
-Retired WordPress attachment (`attachment_id`) and WooCommerce AJAX (`wc-ajax`) query URLs return `404` with `noindex, follow` and no redirect. The standalone website does not implement these endpoints. UTM and other campaign parameters continue to work on published pages and mapped redirects.
+## Retired WordPress query URLs
+
+The normal Worker returns `404` with `noindex, follow` for retired WordPress attachment (`attachment_id`) and WooCommerce AJAX (`wc-ajax`) query URLs. Static recovery serves published HTML directly. The Cloudflare zone's URL Rewrite Rule **Retire WordPress attachment and checkout query URLs** covers the former homepage endpoints in both deployment modes.
+
+```text
+(http.host eq "sttailor.com" and http.request.uri.path eq "/" and http.request.method in {"GET" "HEAD"} and any(url_decode(http.request.uri.args.names[*])[*] in {"attachment_id" "wc-ajax"}))
+```
+
+The rule rewrites the path to `/retired-wordpress-request/` and preserves the query. Keep that destination unpublished so the original request receives the bilingual 404 with `noindex, follow`. In the normal Worker, the 404 also carries `Cache-Control: no-store`. To verify the rule, test `/?attachment_id=3263` and `/?wc-ajax=get_refreshed_fragments` for `404`, `/?utm_source=release-check` for `200`, and a `www` URL for a path- and query-preserving `301`. Disable this individual rule in Cloudflare's Rules overview to undo the rewrite.

@@ -276,6 +276,7 @@ const sectionPageTypes = {
   "cam-nang-may-do": "guide_article",
   "chon-vai-may-do": "guide_article",
   "cham-soc-khach-hang": "client_care_guide",
+  "phuong-thuc-thanh-toan": "payment_guide",
   "dich-vu": "service",
   "san-pham": "showcase_garment",
   "du-an": "showcase_project"

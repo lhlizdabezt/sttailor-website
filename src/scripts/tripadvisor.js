@@ -127,11 +127,16 @@ function updateWidget() {
     if (quote.getAttribute("role") !== "blockquote") quote.setAttribute("role", "blockquote");
     if (quote.dir !== "auto") quote.dir = "auto";
   }
-  // Identify the listing link when it is read out of context in a links menu.
+  // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
-  addVietnameseLabel(listingSummary?.querySelector(".widSSPH18"), "Trang nhà may");
-  if (listingSummary && listingSummary.getAttribute("aria-label") !== "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor") {
-    listingSummary.setAttribute("aria-label", "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor");
+  if (listingSummary) {
+    const listingTitle = listingSummary.querySelector(".widSSPH18");
+    if (listingTitle?.textContent.trim()) addVietnameseLabel(listingTitle, "Trang nhà may");
+    if (listingSummary.textContent.trim()) {
+      if (listingSummary.hasAttribute("aria-label")) listingSummary.removeAttribute("aria-label");
+    } else if (listingSummary.getAttribute("aria-label") !== "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor") {
+      listingSummary.setAttribute("aria-label", "S.T Tailor on Tripadvisor / S.T Tailor trên Tripadvisor");
+    }
   }
   const action = reviewSnippets.querySelector("#allreviews[href]");
   if (action) {
@@ -148,8 +153,9 @@ function updateWidget() {
     if (link.hasAttribute("onclick")) link.removeAttribute("onclick");
     if (link.target !== "_blank") link.target = "_blank";
     if (link.rel !== "nofollow noopener noreferrer") link.rel = "nofollow noopener noreferrer";
-    if (link.getAttribute("aria-describedby") !== "st-tripadvisor-new-tab") {
-      link.setAttribute("aria-describedby", "st-tripadvisor-new-tab");
+    const description = link === listingSummary ? "st-tripadvisor-listing-context st-tripadvisor-new-tab" : "st-tripadvisor-new-tab";
+    if (link.getAttribute("aria-describedby") !== description) {
+      link.setAttribute("aria-describedby", description);
     }
     if (link.href === `${listingOrigin}/` && !link.textContent.trim() && !link.hasAttribute("aria-label")) {
       link.setAttribute("aria-label", "Tripadvisor homepage / Trang chủ Tripadvisor");

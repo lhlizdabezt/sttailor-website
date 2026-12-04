@@ -1,3 +1,6 @@
+// Acceptance artwork uses its original on-screen colors and is not a Gallery photo.
+export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/mastercard-symbol.webp"];
+
 export const tailoringPages = [
   {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-toi-dia-diem-su-kien/",
@@ -678,6 +681,56 @@ export const tailoringPages = [
     descriptionVi: "Hướng dẫn thanh toán thẻ tại S.T Tailor ở TP. Hồ Chí Minh, từ cách kiểm tra số tiền và loại tiền trên máy đến việc giữ lại biên lai.",
     image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
     imageAlt: "Consultation desk and clothing display at the S.T Tailor showroom | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
+  },
+  {
+    route: "/phuong-thuc-thanh-toan/visa/",
+    source: "GuideVisaPayment.html",
+    labels: ["Paying with Visa", "Thanh toán bằng thẻ Visa"],
+    title: "Pay With Visa in Ho Chi Minh City | S.T Tailor",
+    description: "Use Visa at the S.T Tailor showroom. Check currency and fees, pay by tap or chip, and learn how to protect your card and banking account.",
+    descriptionVi: "Thanh toán thẻ Visa tại S.T Tailor. Xem cách kiểm tra loại tiền và phí, thanh toán chạm hoặc bằng chip, đồng thời bảo vệ thẻ và tài khoản ngân hàng.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and clothing display at the S.T Tailor showroom | Bàn tư vấn và khu trưng bày trang phục tại S.T Tailor"
+  },
+  {
+    route: "/phuong-thuc-thanh-toan/mastercard/",
+    source: "GuideMastercardPayment.html",
+    labels: ["Paying with Mastercard", "Thanh toán bằng thẻ Mastercard"],
+    title: "Pay With Mastercard in Ho Chi Minh City | S.T Tailor",
+    description: "Learn how to pay by Mastercard at S.T Tailor, compare currency choices, check a pending charge and report unusual card activity.",
+    descriptionVi: "Xem cách thanh toán Mastercard tại S.T Tailor, so sánh lựa chọn loại tiền, đối chiếu khoản đang chờ và báo giao dịch bất thường.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "A hand comparing dark cloth swatches at the S.T Tailor showroom | So sánh các mẫu vải tối màu tại nhà may S.T Tailor"
+  },
+  {
+    route: "/phuong-thuc-thanh-toan/apple-pay/",
+    source: "GuideApplePay.html",
+    labels: ["Paying with Apple Pay", "Thanh toán bằng Apple Pay"],
+    title: "Pay With Apple Pay at S.T Tailor in Ho Chi Minh City",
+    description: "Add an eligible card to Apple Wallet, pay for your tailoring on iPhone or Apple Watch, and learn how to suspend Apple Pay if a device is lost.",
+    descriptionVi: "Thêm thẻ vào Ví Apple, thanh toán đơn may tại S.T Tailor bằng iPhone hoặc Apple Watch và biết cách tạm ngưng Apple Pay khi mất thiết bị.",
+    image: "/media/2026/06/store-sttailor-2.webp",
+    imageAlt: "Interior of the S.T Tailor showroom in Ho Chi Minh City | Bên trong nhà may S.T Tailor tại TP. Hồ Chí Minh"
+  },
+  {
+    route: "/phuong-thuc-thanh-toan/samsung-wallet/",
+    source: "GuideSamsungWallet.html",
+    labels: ["Paying with Samsung Wallet", "Thanh toán bằng Samsung Wallet"],
+    title: "Pay With Samsung Wallet in Ho Chi Minh City | S.T Tailor",
+    description: "Set up Samsung Pay in Samsung Wallet, tap to pay on a compatible Galaxy device at S.T Tailor, and secure your account if your phone goes missing.",
+    descriptionVi: "Thiết lập Samsung Pay trong Samsung Wallet, chạm để thanh toán tại S.T Tailor bằng Galaxy tương thích và bảo vệ tài khoản khi mất điện thoại.",
+    image: "/media/2026/06/store-sttailor-1.webp",
+    imageAlt: "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"
+  },
+  {
+    route: "/phuong-thuc-thanh-toan/google-wallet/",
+    source: "GuideGoogleWallet.html",
+    labels: ["Paying with Google Wallet", "Thanh toán bằng Google Wallet"],
+    title: "Pay With Google Wallet in Ho Chi Minh City | S.T Tailor",
+    description: "Set up Google Wallet for contactless Google Pay at S.T Tailor. Check card eligibility and NFC, pay on Android and secure a lost phone.",
+    descriptionVi: "Thiết lập Google Wallet để thanh toán chạm qua Google Pay tại S.T Tailor. Kiểm tra thẻ và NFC, thanh toán bằng Android và bảo vệ thiết bị bị mất.",
+    image: "/media/2026/09/st-tailor-client-fabric-consultation.jpg",
+    imageAlt: "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"
   },
   {
     route: "/cham-soc-khach-hang/doi-chieu-thanh-toan/",

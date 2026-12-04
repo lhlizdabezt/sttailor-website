@@ -17,6 +17,13 @@ export function clientCareFailures(html, payment = false) {
     for (const route of ["/dieu-khoan-dieu-kien/#payment", "/doi-tra-hoan-tien/#refund"]) {
       if (!main.includes(`href="${route}"`)) failures.push(`Payment page is missing its policy link: ${route}`);
     }
+    const guideIndex = main.match(/<nav\b[^>]*id="st-payment-guides"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    for (const method of ["visa", "mastercard", "apple-pay", "samsung-wallet", "google-wallet"]) {
+      if (!guideIndex.includes(`href="/phuong-thuc-thanh-toan/${method}/"`)) failures.push(`Payment guide is missing from the method index: ${method}`);
+    }
+    for (const mark of ["visa-brand-mark.webp", "mastercard-symbol.webp"]) {
+      if (!guideIndex.includes(`/media/payments/${mark}`)) failures.push(`Payment network artwork is missing: ${mark}`);
+    }
   } else {
     const sections = [...main.matchAll(/<section\b[^>]*class="st-info-section"[^>]*>([\s\S]*?)<\/section>/g)];
     if (sections.length < 5 || sections.length > 6) failures.push("Client care must remain concise: five or six topics");

@@ -132,6 +132,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Inside a tailored trouser waistband](https://sttailor.com/du-an/ben-trong-cap-quan-tay/)
 - [Embroidery and jacquard](https://sttailor.com/du-an/chi-tiet-theu-va-jacquard/)
 - [Client Care for tailored orders](https://sttailor.com/cham-soc-khach-hang/)
+- [Showroom payment methods, card and wallet guides](https://sttailor.com/phuong-thuc-thanh-toan/)
 - [Review your tailoring quotation](https://sttailor.com/cham-soc-khach-hang/bao-gia-va-dat-may/)
 - [Comparing two tailoring options](https://sttailor.com/cham-soc-khach-hang/bao-gia-va-dat-may/so-sanh-hai-phuong-an/)
 - [Planning a group tailoring order](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/)

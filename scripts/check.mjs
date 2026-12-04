@@ -9,7 +9,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { legacyRoutes } from "../src/legacy-routes.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
-import { tailoringPages } from "../src/tailoring-pages.js";
+import { paymentNetworkMarks, tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages, showcaseThumbnailKey } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
@@ -115,8 +115,9 @@ for (const route of expectedRoutes) {
       const hash = createHash("sha256").update(contents).digest("hex").slice(0, 12);
       if (stylesheet.href !== `/styles/page-${hash}.css`) failures.push(`Stylesheet content hash is incorrect: ${route}`);
       if (contents.length !== stylesheet.bytes || contents.length > statSync(path.join(dist, "styles", "site.css")).size) failures.push(`Page stylesheet size is incorrect or larger than the site bundle: ${route}`);
+      const sharedGuideStyleRoute = route.startsWith("/phuong-thuc-thanh-toan/") ? "/phuong-thuc-thanh-toan/visa/" : "/cam-nang-may-do/";
       if (html.includes('class="st-guide-page ') && (
-        stylesheet.href !== manifest.routeStyles?.["/cam-nang-may-do/"]?.href ||
+        stylesheet.href !== manifest.routeStyles?.[sharedGuideStyleRoute]?.href ||
         contents.length > 80000 || !contents.includes(Buffer.from(".st-guide-hero"))
       )) failures.push(`Guide stylesheet must be shared, complete and under 80 KB: ${route}`);
       if (!contents.includes(Buffer.from(".st-site-header")) || !contents.includes(Buffer.from(".st-site-nav"))) failures.push(`Page stylesheet lost common navigation: ${route}`);
@@ -377,9 +378,13 @@ for (const route of expectedRoutes) {
   if (!/<nav class="st-footer-v7__nav"[\s\S]*?<a href="\/">Home <span lang="vi">Trang chủ<\/span><\/a>/i.test(footer)) failures.push(`Footer on ${route} lacks a visible Home navigation link.`);
   if (html.includes("https://sttailor.com/wp-content/uploads/")) failures.push(`Remote WordPress upload remains: ${route}`);
   if (/https:\/\/(?:api\.iconify\.design|cdn\.simpleicons\.org)\//i.test(html)) failures.push(`Third-party icon remains in built page: ${route}`);
-  for (const image of html.matchAll(/<img\b[^>]*\bsrc="\/media\/[^"]+"[^>]*>/gi)) {
-    if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) failures.push(`Local image is missing intrinsic dimensions: ${route}`);
-    if (!/\bsrcset="[^"]+\.webp \d+w/i.test(image[0])) failures.push(`Local image is missing responsive WebP candidates: ${route}`);
+  for (const [image, asset] of html.matchAll(/<img\b[^>]*\bsrc="\/media\/([^"]+)"[^>]*>/gi)) {
+    if (!/\bwidth="\d+"/i.test(image) || !/\bheight="\d+"/i.test(image)) failures.push(`Local image is missing intrinsic dimensions: ${route}`);
+    if (paymentNetworkMarks.includes(asset)) {
+      if (/\bsrcset=/i.test(image)) failures.push(`Payment artwork must use its lossless original: ${asset}`);
+    } else if (!/\bsrcset="[^"]+\.webp \d+w/i.test(image)) {
+      failures.push(`Local image is missing responsive WebP candidates: ${route}`);
+    }
   }
   for (const image of html.matchAll(/<img\b[^>]*\bsrc="(\/icons\/[^"]+)"[^>]*>/gi)) {
     if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) failures.push(`Local icon is missing intrinsic dimensions: ${route}`);
@@ -912,7 +917,8 @@ const galleryExempt = new Set([
   "2026/06/chu-ky-thinh.webp",
   "2026/09/LinkedInLogo.png",
   "2026/09/logo-sttailor.png",
-  "2026/09/logo-sttailor-1000x1024.png"
+  "2026/09/logo-sttailor-1000x1024.png",
+  ...paymentNetworkMarks
 ]);
 for (const asset of sourceImages) {
   if (!galleryExempt.has(asset) && !galleryImageSources.has(`/media/${asset}`) && !galleryCloseUpSources.has(`/media/${asset}`)) {
