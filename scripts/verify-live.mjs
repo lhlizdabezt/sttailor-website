@@ -347,7 +347,11 @@ for (const route of gallerySitemapRoutes) {
   if (route !== galleryRoute) expect(galleryHtml.includes(`href="${route}" class="st-gallery-numpad__card"`), `Gallery hub does not link directly to ${route}`);
   builtGalleryImages.set(route, builtPhotos);
 }
-expect(builtGalleryImages.get(galleryRoute).size === 1 && galleryAlbums.length === 9, "Gallery hub must present its own cover and nine dedicated albums");
+const liveAlbumLinks = [...galleryHtml.matchAll(/<a\b[^>]*href="([^"]+)" class="st-gallery-numpad__card"/g)]
+  .map(([, href]) => href);
+expect(builtGalleryImages.get(galleryRoute).size === 1 && liveAlbumLinks.length === galleryAlbums.length &&
+  liveAlbumLinks.every((href, index) => href === galleryAlbums[index].route),
+  "Gallery hub must present its own cover and the complete ordered set of dedicated albums");
 for (const asset of ["st-tailor-made-to-measure-stories-gallery.jpg", "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg", "st-tailor-magenta-floral-wrap-dress-full-length.jpg", "st-tailor-magenta-floral-wrap-dress-detail.jpg", "st-tailor-showroom-exterior-evening.jpg"]) {
   const path = `/media/2026/09/${asset}`;
   expect(liveGalleryImages.has(path), `Gallery must show ${asset}`);
@@ -393,7 +397,7 @@ const publicAssets = readdirSync(dist, { recursive: true })
   .filter((file) => /^(media|icons|fonts|styles|scripts)[\\/]/.test(file) && statSync(path.join(dist, file)).isFile())
   .map((file) => `/${file.replaceAll("\\", "/")}`);
 const operationalManifests = ["/build-manifest.json", "/image-manifest.json"];
-publicAssets.push(...operationalManifests, "/n31x/");
+publicAssets.push(...operationalManifests);
 let assetCursor = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (assetCursor < publicAssets.length) {
@@ -407,7 +411,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       const contentType = response.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
       const extension = path.extname(asset).toLowerCase();
       const expectedType = assetTypes.get(extension);
-      const isJavascript = extension === ".js" || asset === "/n31x/";
+      const isJavascript = extension === ".js";
       const validType = isJavascript
         ? /^(?:application|text)\/javascript$/.test(contentType ?? "")
         : contentType && contentType !== "text/html" && (!expectedType || contentType === expectedType);
@@ -445,7 +449,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     }
   }
 }));
-console.log(`Audited ${publicAssets.length} public assets: originals, responsive images, icons, CSS, JavaScript, public build metadata and the first-party measurement gateway.`);
+console.log(`Audited ${publicAssets.length} public assets: originals, responsive images, icons, CSS, JavaScript and public build metadata.`);
 for (const asset of ["/media/sources/2026/11/unpublished.heic", "/media/%73ources/2026/11/unpublished.pdf"]) {
   const response = await fetchWithRetry(`${origin}${asset}`, { method: "HEAD", redirect: "manual" });
   expect(response.status === 404 && response.headers.get("cache-control") === "no-store" && response.headers.get("x-robots-tag") === "noindex, follow",
