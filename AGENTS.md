@@ -2,5 +2,6 @@
 
 - Use [the approved brand data](docs/BRAND-DATA.md) for public business details, bilingual copy, payment methods and social profiles. Keep private business records, customer data, credentials and internal media references outside this repository.
 - Edit the source page fragments, route registries and shared assets. Follow [the build and preview workflow](README.md#build-and-preview) to regenerate the public site. Keep each approved photograph unique across the Gallery albums and preserve the original logo files and colors.
+- When moving a canonical page, update internal links and keep permanent redirects for the old HTML and Markdown URLs. Verify both serving modes and the new sitemap entry before publishing.
 - Run `npm run build` and `npm run check` before publishing. Check affected pages in Microsoft Edge at phone and desktop widths. For Vietnamese typography changes, verify glyph coverage and record the Safari or WebKit environment used.
 - Publish through [GitHub Actions](README.md#automated-production-deployment). Verify the deployed revision and use [the search operations guide](docs/SEO-OPERATIONS.md) to check crawler access, sitemap processing and reported indexing status.

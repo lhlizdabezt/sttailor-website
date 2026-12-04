@@ -612,7 +612,8 @@ const [, portraitMedia, portraitSource, portraitSizes, portraitFallback, landsca
 const landscapePreload = heroPreloads.find((tag) => tag.includes(`media="not all and ${portraitMedia}"`)) ?? "";
 const portraitPreload = heroPreloads.find((tag) => tag.includes(`media="${portraitMedia}"`)) ?? "";
 const fullWidthHero = heroImage.match(/\/media\/_responsive\/2026\/06\/background-hero-trang-lien-he-sttailor-1717-[a-f0-9]{12}\.webp/)?.[0] ?? "";
-if (!fullWidthHero || !heroImage.includes('sizes="(max-width: 760px) 1400px, 1717px"') || !heroImage.includes(`${fullWidthHero} 1717w`)) failures.push("Home hero image must offer a compressed native-width candidate for sharp rendering.");
+const expectedLandscapeSizes = "(max-width: 760px) 1400px, (max-width: 850px) 1200px, max(1360px, 100vw)";
+if (!fullWidthHero || landscapeSizes !== expectedLandscapeSizes || !heroImage.includes(`sizes="${landscapeSizes}"`) || !heroImage.includes(`${fullWidthHero} 1717w`)) failures.push("Home hero landscape sources must size for cover and retain a compressed native-width candidate.");
 if (heroPreloads.length !== 2 || [[portraitSource, portraitSizes, portraitPreload], [landscapeSource, landscapeSizes, landscapePreload]]
   .some(([sources, sizes, preload]) => !sources || !preload.includes('type="image/avif"') ||
     !preload.includes(`imagesrcset="${sources}"`) || !preload.includes(`imagesizes="${sizes}"`) || /\shref=/.test(preload))) {

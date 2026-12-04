@@ -189,6 +189,12 @@ test("campaign parameters remain on published pages and legacy redirects", async
   const legacy = await worker.fetch(new Request("https://sttailor.com/contact/?utm_source=instagram"), env);
   assert.equal(legacy.status, 301);
   assert.equal(legacy.headers.get("Location"), "https://sttailor.com/lien-he/?utm_source=instagram");
+  for (const suffix of ["", "/", "/index.md"]) {
+    const oldShirtAlbum = await worker.fetch(new Request(`https://sttailor.com/gallery/so-mi-va-quan-tay${suffix}?utm_source=instagram`), env);
+    const destination = suffix === "/index.md" ? "index.md" : "";
+    assert.equal(oldShirtAlbum.status, 301);
+    assert.equal(oldShirtAlbum.headers.get("Location"), `https://sttailor.com/gallery/so-mi-may-do/${destination}?utm_source=instagram`);
+  }
   const icon = await worker.fetch(new Request("https://sttailor.com/favicon.ico", { method: "HEAD" }), env);
   assert.equal(icon.status, 301);
   assert.equal(icon.headers.get("Location"), "https://sttailor.com/icons/sttailor-favicon-48.png");

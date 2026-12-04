@@ -6,6 +6,8 @@ export const legacyRoutes = new Map([
   ["/about/", "/gioi-thieu/"],
   ["/services/", "/dich-vu/"],
   ["/gallery-page/", "/gallery/"],
+  ["/gallery/so-mi-va-quan-tay/", "/gallery/so-mi-may-do/"],
+  ["/gallery/so-mi-va-quan-tay/index.md/", "/gallery/so-mi-may-do/index.md"],
   ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
   ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
   ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],

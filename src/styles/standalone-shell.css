@@ -3599,7 +3599,8 @@ html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus-
   outline: 2px solid var(--st-control-outline) !important;
   outline-offset: 2px !important;
 }
-html body #main-content :is(#st-showroom-map-directions, #st-contact-channel-title, #st-tripadvisor-full-reviews) { scroll-margin-block-start: 110px; }
+html body #main-content .st-contact-page :is(#st-showroom-map-directions, #st-contact-channel-title),
+html body #main-content .st-tripadvisor #st-tripadvisor-full-reviews { scroll-margin-block-start: 110px; }
 
 /* Retain Google's native map controls in the shared footer and on Contact. */
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {

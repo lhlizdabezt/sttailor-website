@@ -41,6 +41,17 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-xanh-nhat-tay-ngan/lai-ao-khi-mac-ngoai/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseLightBlueShirtUntucked.html",
+    labels: ["Untucked hem on a light blue shirt", "Lai sơ mi xanh nhạt khi mặc ngoài quần"],
+    title: "Untucked Hem on a Light Blue Tailored Shirt | S.T Tailor",
+    description: "Study the side profile of a finished blue short-sleeve shirt. Check how the untucked hem sits against the waistband when standing, seated and reaching.",
+    summary: ["The side view shows where the light blue shirt ends against the beige shorts. Bring trousers or shorts with the rise you normally wear and check the hem with your hands at rest and when reaching for a pocket.", "Góc nhìn bên cho thấy vị trí lai sơ mi xanh nhạt so với quần short be. Hãy mang quần có độ cao cạp tương tự quần bạn thường mặc và xem lai áo khi thả tay cũng như lúc đưa tay vào túi."],
+    image: photoSource("light-blue-short-sleeve-shirt-right-profile"),
+    imageAlt: "Right-side view of a light blue short-sleeve shirt worn untucked over beige shorts | Góc bên phải của sơ mi xanh nhạt tay ngắn mặc ngoài quần short be"
+  },
+  {
     route: "/san-pham/suit-nu-trang/tui-va-chieu-dai-ao/",
     section: "womenswear",
     source: "ShowcaseWhiteSuitPocketAndLength.html",

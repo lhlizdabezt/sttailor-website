@@ -55,9 +55,9 @@ let imageManifest = {};
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
 const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
-// The portrait cover is up to 740px tall: 740 * 1717 / 916 needs ~1387 source pixels.
-// A viewport-width hint would upscale the 480px derivative and blur the fitting.
-const homeHeroSizes = "(max-width: 760px) 1400px, 1717px";
+// Object-fit: cover needs a wider source where the hero is taller than its landscape photograph.
+// Keep headroom for the full bilingual heading, then let wide screens request their native width.
+const homeHeroSizes = "(max-width: 760px) 1400px, (max-width: 850px) 1200px, max(1360px, 100vw)";
 const homeHeroPortraitMedia = "(max-width: 600px) and (orientation: portrait)";
 const homeHeroLandscapeMedia = `not all and ${homeHeroPortraitMedia}`;
 // The crop is 1.05 times as wide as it is tall. Account for object-fit: cover

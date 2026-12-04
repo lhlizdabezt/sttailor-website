@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/chon-vai-may-do/doc-thong-tin-mau-vai/",
+    source: "GuideClothSwatchDetails.html",
+    labels: ["Reading a cloth swatch label", "Đọc thông tin trên mẫu vải"],
+    title: "How to Read a Tailoring Cloth Swatch Label | S.T Tailor",
+    description: "Check a swatch’s reference, fibre percentages and origin before ordering at S.T Tailor. See what to ask about linings, finishes and care.",
+    descriptionVi: "Kiểm tra mã mẫu, tỷ lệ thành phần sợi và nguồn gốc vải trước khi đặt may tại S.T Tailor. Xem nên hỏi gì về lớp lót, chất hoàn tất và cách bảo quản.",
+    image: "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg",
+    imageAlt: "Vitale Barberis Canonico cloth books in the S.T Tailor showroom | Sổ mẫu vải Vitale Barberis Canonico tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-toi-dia-diem-su-kien/",
     source: "GuideEventVenueDelivery.html",
     labels: ["Arranging delivery to an event venue", "Giao trang phục tới địa điểm sự kiện"],
