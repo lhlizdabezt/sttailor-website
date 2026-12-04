@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/suit-nu-trang/tui-va-chieu-dai-ao/",
+    section: "womenswear",
+    source: "ShowcaseWhiteSuitPocketAndLength.html",
+    labels: ["Pocket and jacket length on a white women’s suit", "Túi và chiều dài áo khoác trên bộ suit nữ trắng"],
+    title: "White Women’s Suit Pocket and Jacket Length | S.T Tailor",
+    description: "See the narrow pocket opening, notch lapels and jacket length on a finished white women’s suit. Learn how to check pocket position at a fitting.",
+    summary: ["A narrow horizontal pocket sits below the fastening on this white jacket. The side view shows how the pocket relates to the hem and how much of the red top the lapels reveal.", "Miệng túi ngang hẹp nằm thấp hơn điểm cài áo trên chiếc áo khoác trắng. Góc nghiêng cho thấy vị trí túi so với lai áo và phần áo đỏ lộ ra giữa hai ve."],
+    image: "/media/2026/09/st-tailor-womens-white-suit.jpg",
+    imageAlt: "Side view of a white women’s suit on a dress form with notch lapels, a narrow hip pocket and a red top | Góc nghiêng bộ suit nữ trắng trên ma-nơ-canh, thấy ve chữ K, miệng túi hẹp ngang hông và áo đỏ bên trong"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/trang-phuc-cho-nu-dai-bieu/",
+    section: "client-work",
+    source: "ShowcaseConferenceWomenswear.html",
+    labels: ["Conference tailoring for women delegates", "May đo trang phục hội nghị cho nữ đại biểu"],
+    title: "Conference Tailoring for Women Delegates | S.T Tailor",
+    description: "Plan a tailored suit, dress or separates for a conference in Ho Chi Minh City. Use the host’s dress code and try the complete outfit seated and standing.",
+    summary: ["Start with the host’s dress code and the work you will do during the session. At the fitting, try the full outfit with your own shoes and check the jacket, skirt or trousers in both seated and standing positions.", "Hãy bắt đầu từ quy định trang phục của đơn vị chủ trì và nhiệm vụ của bạn trong phiên họp. Khi thử, hãy mang giày dự định sử dụng, mặc đủ các món rồi kiểm tra áo khoác, chân váy hoặc quần ở cả tư thế ngồi lẫn đứng."],
+    image: "/media/2026/09/st-tailor-client-womens-white-suit.jpg",
+    imageAlt: "Client in a white trouser suit and pink top on a palm-lined promenade | Khách mặc suit quần trắng và áo hồng trên lối đi có hàng cọ"
+  },
+  {
     route: "/san-pham/so-mi-xanh-nhat-tay-ngan/co-ao-va-hang-khuy/",
     section: "shirts-and-trousers",
     source: "ShowcaseLightBlueShirtCollar.html",

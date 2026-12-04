@@ -617,7 +617,7 @@ if (landscapeAvifCandidates.length === 0 || landscapeAvifCandidates.at(-1)?.[2] 
 })) failures.push("The matched landscape AVIF candidates must be smaller than their WebP fallbacks.");
 const portraitAvifCandidates = [...(portraitSource ?? "").matchAll(/(\/media\/[^, ]+\.avif) (\d+)w/g)];
 const portraitWebpCandidates = new Map([...(portraitFallback ?? "").matchAll(/(\/media\/[^, ]+\.webp) (\d+)w/g)].map(([, src, width]) => [width, src]));
-if (portraitAvifCandidates.map(([, , width]) => width).join(",") !== "672,860" || portraitWebpCandidates.size !== 2 ||
+if (portraitAvifCandidates.map(([, , width]) => width).join(",") !== "672,780,860" || portraitWebpCandidates.size !== 3 ||
     !existsSync(fullWidthHeroFile) || portraitAvifCandidates.some(([, src, width]) => {
       const webp = portraitWebpCandidates.get(width);
       if (!webp) return true;

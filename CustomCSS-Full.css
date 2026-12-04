@@ -13888,13 +13888,12 @@ html body .st-footer .st-footer-directory h2 {
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
-.st-footer-directory summary,
+.st-footer-directory :is(summary, input, button),
 .st-footer-directory__groups a {
   box-sizing: border-box;
   border: 1px solid var(--st-control-outline);
   background: #fff9ee;
   color: #452b20;
-  text-decoration: none;
 }
 .st-footer-directory summary {
   display: flex;
@@ -13922,18 +13921,26 @@ html body .st-footer .st-footer-directory h2 {
   transform: rotate(45deg);
 }
 .st-footer-directory details[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
-.st-footer-directory :is(summary, a):hover { background: #f3e3cf; }
-.st-footer-directory :is(summary, a):focus-visible { outline: 2px solid #613a24; outline-offset: 3px; }
-.st-footer-directory__groups { display: grid; gap: 8px; }
+.st-footer-directory :is(summary, a, button:enabled):hover { background: #f3e3cf; }
+.st-footer-directory :focus-visible { outline: 2px solid #613a24; outline-offset: 3px; }
+.st-footer-directory [hidden] { display: none !important; }
+.st-footer-directory__finder { margin-bottom: 12px; font: 500 16px/1.4 var(--st-vietnamese); }
+.st-footer-directory label { display: block; margin-bottom: 6px; }
+.st-footer-directory__finder span { display: block; font-size: 15px; }
+.st-footer-directory__finder p:empty { margin: 0; }
+.st-footer-directory :is(input, button) { min-height: 56px; padding: 6px; vertical-align: middle; font: inherit; border-radius: 0; }
+.st-footer-directory input { width: min(32rem, calc(100% - 84px)); margin-inline-end: 4px; }
+nav.st-footer-directory__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .st-footer-directory__groups > details { min-width: 0; }
 .st-footer-directory__groups > details > summary { background: #f8eddd; }
-.st-footer-directory__groups > details[open] { padding-block-end: 14px; }
+.st-footer-directory__groups > details[open] { grid-column: 1 / -1; padding-block-end: 14px; }
+.st-footer-directory__groups > details:not([open]) > summary { height: 100%; }
+.st-footer-directory__groups > details[open] > summary { border-block-end-width: 2px; }
 .st-footer-directory__groups > details[data-current-group] > summary {
   border-inline-start: 3px solid #70432a;
   padding-inline-start: 16px;
 }
-.st-footer-directory__groups > details[open] > summary,
-.st-footer-directory__groups > details > summary:hover { background: #f3e3cf; }
+.st-footer-directory__groups > details[open] > summary { background: #f3e3cf; }
 .st-footer-directory__collection { margin-block-start: 8px; }
 .st-footer-directory__collection:first-of-type { margin-block-start: 14px; }
 .st-footer-directory__collection > summary {
@@ -13942,8 +13949,7 @@ html body .st-footer .st-footer-directory h2 {
   border-inline-start-width: 3px;
 }
 .st-footer-directory__collection[open] > summary { background: #f3e3cf; }
-.st-footer-directory h2 span[lang="vi"],
-.st-footer-directory summary span[lang="vi"] {
+.st-footer-directory :is(h2, summary) span[lang="vi"] {
   display: block;
   margin-top: 3px !important;
   color: #6d4935 !important;
@@ -15678,12 +15684,8 @@ html body #main-content .st-contact-map__actions > a:is(:hover, :focus-visible) 
 }
 
 html body .st-footer.st-footer-v8 .st-footer-directory h2 > span[lang="vi"] { font-size: 16px !important; }
-.st-footer-directory__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.st-footer-directory__groups > details[open] { grid-column: 1 / -1; }
-.st-footer-directory__groups > details:not([open]) > summary { height: 100%; }
-.st-footer-directory__groups > details[open] > summary { border-block-end-width: 2px; }
-@media (max-width: 820px) { .st-footer-directory__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .st-footer-directory__groups { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) { nav.st-footer-directory__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { nav.st-footer-directory__groups { grid-template-columns: minmax(0, 1fr); } }
 
 .st-gallery-numpad__group {
   max-width: 1120px;

@@ -112,6 +112,66 @@ if (reviewFrame) {
   requestReviewStatus();
 }
 
+const directoryFinder = document.querySelector("[data-directory-finder]");
+if (directoryFinder) {
+  const directory = directoryFinder.closest(".st-footer-directory");
+  const groups = directory.querySelector("nav.st-footer-directory__groups");
+  const input = directoryFinder.querySelector("input");
+  const clear = directoryFinder.querySelector("[data-directory-clear]");
+  const status = directoryFinder.querySelector("[role='status']");
+  const results = directory.querySelector("[data-directory-results]");
+  const links = results.querySelector("ul");
+  const limit = 12;
+  const searchable = (text) => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
+    .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  let pages;
+
+  const updateDirectory = () => {
+    const value = input.value.trim().replace(/^https?:\/\/(?:www\.)?sttailor\.com(?=\/|$)/i, "");
+    const query = value === "/" ? "home" : searchable(value);
+    clear.disabled = input.value.length === 0;
+    groups.hidden = Boolean(query);
+    results.hidden = true;
+    links.replaceChildren();
+    status.replaceChildren();
+    if (!query) return;
+
+    pages ??= [...groups.querySelectorAll("li > a")].map((link) => {
+      const fields = [link.firstChild.textContent, link.querySelector("[lang='vi']").textContent, link.pathname].map(searchable);
+      return { item: link.parentElement, fields, text: fields.join(" ") };
+    });
+    const terms = query.split(" ");
+    const matches = pages.filter(({ text }) => terms.every((term) => text.includes(term)));
+    const matchRank = ({ fields }) => fields.includes(query) ? 0 : fields.some((field) => field.startsWith(query)) ? 1 : 2;
+    matches.sort((left, right) => matchRank(left) - matchRank(right));
+    links.replaceChildren(...matches.slice(0, limit).map(({ item }) => item.cloneNode(true)));
+    results.hidden = matches.length === 0;
+
+    const translatedStatus = document.createElement("span");
+    translatedStatus.lang = "vi";
+    const count = matches.length;
+    let message = `${count} ${count === 1 ? "page found" : "pages found"}.`;
+    translatedStatus.textContent = `Tìm thấy ${count} trang.`;
+    if (count > limit) {
+      message = `Showing ${limit} of ${count} pages. Refine your search to see more.`;
+      translatedStatus.textContent = `Hiển thị ${limit} trong ${count} trang. Hãy nhập từ khóa cụ thể hơn.`;
+    }
+    status.append(message, " ", translatedStatus);
+  };
+
+  input.addEventListener("input", updateDirectory);
+  clear.addEventListener("click", () => {
+    input.value = "";
+    input.focus();
+    updateDirectory();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted && input.value) updateDirectory();
+  });
+  updateDirectory();
+  directoryFinder.hidden = false;
+}
+
 if (toggle && nav) {
   const links = [...nav.querySelectorAll("a")];
   const mobile = window.matchMedia("(max-width: 980px)");

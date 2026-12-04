@@ -1405,6 +1405,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const isHomeHero = src === homeHeroImage && /\bst-home-v6__hero-media\b/.test(output);
       const isGalleryHero = /\bst-gallery-hero__story-image\b/.test(output);
       const isSuitFitHero = /\bst-suit-fit__hero-image\b/.test(output);
+      const isShowcaseCard = /\bst-showcase-card__photo\b/.test(output);
       const galleryTile = isGallery && !isLeadImage && /\bloading="lazy"/i.test(output);
       let candidates = metadata.responsive;
       if (galleryTile) {
@@ -1413,6 +1414,10 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         const tileCandidates = candidates.filter(({ width }) => width <= 1200);
         const largest = tileCandidates.at(-1);
         candidates = tileCandidates.filter((candidate) => galleryTileWidths.has(candidate.width) || candidate === largest);
+      } else if (isShowcaseCard) {
+        // The listing frame is at most about 570 CSS pixels wide. The full
+        // resolution variants are reserved for the garment and project pages.
+        candidates = candidates.filter(({ width }) => width <= 1200);
       }
       const srcset = imageSourceSet(candidates);
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
@@ -1423,7 +1428,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
       const avifCandidates = galleryTile ? galleryTileAvifs(candidates, metadata.responsive_avif)
-        : !isHomeHero && (isLeadImage || /\bst-showcase-card__photo\b/.test(output)) ? metadata.responsive_avif : [];
+        : !isHomeHero && (isLeadImage || isShowcaseCard) ? metadata.responsive_avif : [];
       if (avifCandidates?.length) {
         return `<picture><source type="image/avif" srcset="${imageSourceSet(avifCandidates)}" sizes="${lazyAuto}${sizes}">${output}</picture>`;
       }

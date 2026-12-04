@@ -123,8 +123,9 @@ def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> 
     left = round((image.width - width) * 0.62)
     crop = image.crop((left, 0, left + width, image.height))
     name = relative.with_stem(f"{relative.stem}-portrait")
-    # Smaller CSS viewports at 1x can use a lighter encode of the same crop.
-    portrait_widths = sorted({min(width, candidate) for candidate in (672, 860)})
+    # At 1x the hero requires at most 777px of the crop. Keep the larger
+    # source for higher-density screens and match the hero preload in the HTML.
+    portrait_widths = sorted({min(width, candidate) for candidate in (672, 780, 860)})
     return {
         "portrait": [{"src": build_variant(crop, name, candidate, output_root), "width": candidate}
                      for candidate in portrait_widths],

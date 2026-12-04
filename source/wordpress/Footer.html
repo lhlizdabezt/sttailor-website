@@ -69,9 +69,18 @@
 
   <section class="st-footer-v7__shell st-footer-directory" aria-labelledby="st-footer-directory-title">
     <h2 id="st-footer-directory-title">All pages and paths <span lang="vi">Toàn bộ trang và đường dẫn</span></h2>
+    <div class="st-footer-directory__finder" data-directory-finder hidden>
+      <label for="st-footer-directory-query">Find a page by name or path <span lang="vi">Tìm trang theo tên hoặc đường dẫn</span></label>
+      <input id="st-footer-directory-query" type="search" autocomplete="off" spellcheck="false" aria-controls="st-footer-directory-results">
+      <button type="button" data-directory-clear disabled>Clear <span lang="vi">Xóa</span></button>
+      <p class="st-footer-directory__status" role="status"></p>
+    </div>
     <nav class="st-footer-directory__groups" aria-labelledby="st-footer-directory-title">
       <!-- SITE_DIRECTORY -->
     </nav>
+    <div class="st-footer-directory__groups" data-directory-results hidden>
+      <ul id="st-footer-directory-results" aria-label="Matching pages / Trang phù hợp"></ul>
+    </div>
   </section>
 
   <div class="st-footer-v7__bottom st-footer-v8__legal">
