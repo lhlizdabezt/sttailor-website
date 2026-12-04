@@ -5,7 +5,7 @@
 Every successful push to `main` follows this order:
 
 1. Save the current production build manifest and sitemap, then build the public static assets and validate technical SEO.
-2. Deploy the apex Worker and the `www` redirect Worker from GitHub Actions.
+2. Deploy from GitHub Actions. A Cloudflare quota outage selects static recovery behind the existing apex and `www` routes.
 3. Verify that production serves the exact Git revision, HTTPS canonical URLs, `robots.txt`, `sitemap.xml`, and the IndexNow ownership key.
 4. Compare the prior and current release manifests. Send new, meaningfully updated and retired canonical URLs to Bing IndexNow in one batch. The script verifies that the current release still matches `dist/sitemap.xml`. The first release after introducing these signatures seeds the baseline. Later releases skip the submission when no URLs change.
 
@@ -15,9 +15,9 @@ Submitted URLs are canonical `https://sttailor.com` page addresses from either t
 
 The build compares each page's content signature with the previous production release. An unchanged page keeps its published `lastmod`, even when it shares source files with new stories. New or changed pages receive a current content or release date, which is also used in structured data. Local builds fall back to source history. Historical records with a known day use a calendar date.
 
-`https://sttailor.com/llms.txt` summarizes every canonical page in both languages and links to the direct Markdown version of each page. It includes direct contact, directions, reviews and the ten official profiles listed in the site's `LocalBusiness` data. The Worker serves `robots.txt`, `sitemap.xml` and `llms.txt` with explicitly declared UTF-8. Read the same Markdown at `/index.md` under the page path or send `Accept: text/markdown` to the canonical URL. The direct Markdown response identifies the canonical page in its HTTP `Link` header. Sitemaps and IndexNow continue to use canonical URLs.
+`https://sttailor.com/llms.txt` summarizes every canonical page in both languages and links to the direct Markdown version of each page. It includes direct contact, directions, reviews and the ten official profiles listed in the site's `LocalBusiness` data. The site serves `robots.txt`, `sitemap.xml` and `llms.txt` with explicitly declared UTF-8. Use `/index.md` under the page path for direct Markdown in either serving mode. Its HTTP `Link` header identifies the canonical HTML page. Sitemaps and IndexNow continue to use canonical URLs.
 
-The Worker uses `Vary: Accept` and distinct asset validators for HTML and Markdown at canonical URLs. The HTML links to the direct Markdown version, and both formats advertise the discovery guide. The release check compares every direct and negotiated Markdown response to the verified build. The `Content-Signal` in `robots.txt` and the page and guide responses permits search and AI input.
+The regular Worker also accepts `Accept: text/markdown` at canonical URLs. It uses `Vary: Accept` and distinct asset validators for HTML and Markdown. The HTML links to the direct Markdown version, and both formats advertise the discovery guide. The regular deployment compares direct and negotiated Markdown to the build. Static recovery verifies direct Markdown and its canonical link. The `Content-Signal` in `robots.txt` and the page and guide responses permits search and AI input.
 
 Cloudflare Search for Agents uses the existing `sttailor-public-search` hosted index. The release check reads the homepage's endpoint advertisement. After release verification, check the instance's active crawl and indexing jobs before starting a new sync. A replacement sync can cancel a running crawl. Let that crawl finish or retry before refreshing the index again. Test retrieval in English and Vietnamese at `/.well-known/search?q=…`, checking the source URLs for the updated pages. An HTTP 200 confirms that the endpoint responds. Retrieval is confirmed when the expected canonical URL appears in the response.
 

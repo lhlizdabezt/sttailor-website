@@ -34,7 +34,7 @@ assert.match(await read("/llms.txt", "text/plain"), /S\.T Tailor/);
 assert.ok(JSON.parse(await read(agentApiCatalogPath, "application/linkset+json")).linkset.length);
 assert.ok(JSON.parse(await read(agentSearchDescriptionPath, "application/json")).openapi);
 
-const coreRoutes = ["/", "/gallery/", "/lien-he/", "/san-pham/", "/du-an/"];
+const coreRoutes = ["/", "/gallery/", "/lien-he/", "/san-pham/", "/du-an/", "/phuong-thuc-thanh-toan/visa/"];
 for (const route of coreRoutes) {
   const response = await request(route);
   assert.equal(response.headers.get("content-security-policy"), contentSecurityPolicy(route));
@@ -42,7 +42,12 @@ for (const route of coreRoutes) {
   const html = utf8.decode(await response.arrayBuffer());
   assert.ok(html.includes(`name="sttailor-build-revision" content="${expected}"`), route);
   assert.ok(html.includes(`href="${canonical}${route}"`), route);
-  const markdown = await read(markdownPublicPath(route), "text/markdown");
+  const alternate = await request(markdownPublicPath(route));
+  assert.equal(alternate.headers.get("content-type"), "text/markdown; charset=utf-8", route);
+  // Wrangler rewrites canonical response headers to the preview origin in local mode.
+  const canonicalLink = `<${new URL(route, origin)}>; rel=canonical`;
+  assert.ok(alternate.headers.get("link")?.includes(canonicalLink), `Missing Markdown canonical link for ${route}`);
+  const markdown = utf8.decode(await alternate.arrayBuffer());
   assert.match(markdown, /[à-ỹ]/u, route);
 }
 

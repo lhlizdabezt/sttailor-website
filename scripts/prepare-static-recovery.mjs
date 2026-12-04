@@ -80,10 +80,12 @@ ${tripadvisorEmbedPath}
 /*/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
+  Link: <https://sttailor.com/:splat/>; rel=canonical
 
 /index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
+  Link: <https://sttailor.com/>; rel=canonical
 
 ${agentApiCatalogPath}
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"

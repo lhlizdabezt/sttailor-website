@@ -68,9 +68,9 @@ The Cloudflare Redirect Rule for `http.host eq "www.sttailor.com"` runs at the z
 
 Cloudflare's Workers Free request quota is account-wide and resets at 00:00 UTC. The production configuration serves existing photographs, responsive images, icons, stylesheets, scripts and fonts through Static Assets. This reduces demand on the Worker. Fingerprinted styles and scripts cache for one year, stable aliases revalidate, and responsive files cache for one day. Page requests still use the Worker for content negotiation, security headers, redirects and film byte ranges. If a new top-level page is added, include its paths in the Worker routing list so its HTML and Markdown keep their canonical behavior.
 
-If a public request fails with Cloudflare Error 1027, open **Build, verify and deploy S.T Tailor** in GitHub Actions. Select **Run workflow** on the reviewed `main` revision and enable `static_recovery`. The workflow builds from that revision and verifies the sitemap, public HTML, direct Markdown, crawler files, review embed and static readiness endpoint. It publishes the verified assets to the existing Worker domain. It keeps the production DNS records and uses the existing deployment credentials.
+The deployment workflow checks Worker capacity before publication. Cloudflare Error 1027 automatically selects static recovery. To select that mode manually, dispatch **Build, verify and deploy S.T Tailor** on the reviewed `main` revision with `static_recovery` enabled. The workflow uses the existing domain and deployment credentials. It verifies the sitemap, public HTML, direct Markdown, crawler files, review embed and static readiness endpoint.
 
-While static recovery is active, `/healthz` identifies the release and reports `static-recovery`. The canonical pages and explicit `/index.md` representations remain public. Accept-based Markdown negotiation, Worker-specific redirects and film byte-range handling resume with a regular Worker release. Once the quota resets, dispatch the workflow with the default settings and confirm **Verify production website** passes. A preflight probe stops an ordinary release while Cloudflare still reports Error 1027.
+While static recovery is active, `/healthz` identifies the release and reports `static-recovery`. The canonical pages and explicit `/index.md` representations remain public. Direct Markdown responses link to their canonical HTML pages. Once the quota resets, a push or dispatch with the default settings can deploy the regular Worker and restore header-based Markdown negotiation. Confirm **Verify production website** passes when that mode is selected.
 
 ## Before pushing
 
@@ -78,6 +78,6 @@ Check the Actions run after each push:
 
 1. Open the repository **Actions** tab.
 2. Open **Build, verify and deploy S.T Tailor**.
-3. Confirm the run is green, including **Verify production website**.
+3. Confirm the run is green, including **Verify production website** or **Verify static recovery**, whichever was selected.
 
-If an ordinary run fails, fix the checked-in source, push the correction, and let GitHub Actions deploy the same revision it verified. Use the static recovery workflow for a confirmed Worker quota outage.
+If a run fails, fix the checked-in source, push the correction, and let GitHub Actions deploy the same revision it verified.

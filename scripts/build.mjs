@@ -2171,9 +2171,9 @@ The OpenAPI description also specifies the \`QUERY\` method. Send the search ter
 
 Bản mô tả OpenAPI cũng nêu cách dùng phương thức \`QUERY\`. Gửi nội dung tìm kiếm dưới dạng văn bản thuần UTF-8 hoặc trong trường \`q\` của đối tượng JSON.
 
-The page links below open bilingual Markdown. The same content is available from each canonical URL with the HTTP request header \`Accept: text/markdown\`.
+Use the direct links below to read each page in bilingual Markdown. When available, the canonical page URL also serves Markdown in response to the HTTP header \`Accept: text/markdown\`.
 
-Các liên kết bên dưới mở bản Markdown song ngữ. Bạn cũng có thể gửi trường tiêu đề HTTP \`Accept: text/markdown\` tới URL chính thức của từng trang để đọc cùng nội dung.
+Dùng các liên kết bên dưới để mở bản Markdown song ngữ của từng trang. Khi tính năng này khả dụng, URL chính thức của trang cũng trả về bản Markdown khi nhận tiêu đề HTTP \`Accept: text/markdown\`.
 
 ## Direct contact / Liên hệ trực tiếp
 

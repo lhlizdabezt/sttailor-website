@@ -111,17 +111,31 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Check Cloudflare Worker capacity
-        if: inputs.static_recovery != true
+      - name: Select the production serving mode
+        id: serving-mode
+        env:
+          FORCE_STATIC_RECOVERY: ${{ inputs.static_recovery == true }}
         run: |
           node --input-type=module <<'NODE'
-          const url = 'https://sttailor.com/__markdown/';
-          const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
-          if (response.status === 429) {
-            if (/\b1027\b/.test(await response.text())) {
-              throw new Error('Cloudflare Workers has reached its daily quota. Leave the current release active and retry after the reset.');
+          import { appendFileSync } from 'node:fs';
+
+          let staticRecovery = process.env.FORCE_STATIC_RECOVERY === 'true';
+          if (!staticRecovery) {
+            const probe = await fetch('https://sttailor.com/__markdown/', {
+              redirect: 'manual',
+              signal: AbortSignal.timeout(15000)
+            });
+            if (probe.status === 429 && /\b1027\b/.test(await probe.text())) {
+              staticRecovery = true;
+              console.log('::warning title=Cloudflare Worker quota reached::Deploying and verifying the static release. HTML and direct Markdown remain available.');
+            } else {
+              if (!probe.bodyUsed) await probe.body?.cancel();
+              if (!probe.ok && probe.status !== 404) {
+                throw new Error(`Worker capacity probe returned HTTP ${probe.status}. The active release has been left in place.`);
+              }
             }
-          } else await response.body?.cancel();
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, `static_recovery=${staticRecovery}\n`);
           NODE
 
       - name: Ensure production DNS records
@@ -130,14 +144,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - name: Deploy apex website
-        if: inputs.static_recovery != true
+        if: steps.serving-mode.outputs.static_recovery == 'false'
         run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 10000 -- npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Deploy static recovery
-        if: inputs.static_recovery == true
+        if: steps.serving-mode.outputs.static_recovery == 'true'
         run: |
           node scripts/prepare-static-recovery.mjs "$RUNNER_TEMP/sttailor-static-recovery" "$GITHUB_SHA"
           npx wrangler deploy --keep-vars --config "$RUNNER_TEMP/sttailor-static-recovery/wrangler.json"
@@ -146,7 +160,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Deploy www redirect
-        if: inputs.static_recovery != true
+        if: steps.serving-mode.outputs.static_recovery == 'false'
         run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 10000 -- npx wrangler deploy --config wrangler.www.jsonc
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -160,13 +174,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - name: Verify production website
-        if: inputs.static_recovery != true
+        if: steps.serving-mode.outputs.static_recovery == 'false'
         run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 15000 -- npm run verify:live
         env:
           EXPECTED_BUILD_REVISION: ${{ github.sha }}
 
       - name: Verify static recovery
-        if: inputs.static_recovery == true
+        if: steps.serving-mode.outputs.static_recovery == 'true'
         run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 10000 -- node scripts/verify-static-recovery.mjs
         env:
           EXPECTED_BUILD_REVISION: ${{ github.sha }}
