@@ -63,10 +63,9 @@ if (reviewFrame) {
     // Preserve a visitor's focus during passive updates. An explicit retry can
     // transfer focus into the title preview that replaces the fallback.
     if (focusOutgoing && !focusPreview) return;
+    if (focusPreview) tripadvisorEmbed.focus({ preventScroll: true });
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
-    if (reviewsReady) reviewStatus.replaceChildren();
-    if (focusPreview) tripadvisorEmbed.focus({ preventScroll: true });
   };
   fallback.addEventListener("blur", () => { restoreReviewFocus = false; });
   for (const item of [fallback, reviewFrame]) {
@@ -84,9 +83,12 @@ if (reviewFrame) {
     if (reviewsReady || status.unavailable === true) {
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
-      if (reviewsReady && !wasReady && document.activeElement === fallback) {
+      if (reviewsReady && !wasReady && reachedReviewPreview) {
         reviewStatus.replaceChildren(loadedNote.content.cloneNode(true));
       }
+    } else if (wasReady && reachedReviewPreview) {
+      reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
+      armReviewDeadline();
     }
     updateReviewVisibility();
   });

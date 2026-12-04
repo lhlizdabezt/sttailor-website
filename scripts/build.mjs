@@ -1244,8 +1244,8 @@ function transformAbout(html) {
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
           <button class="st-tripadvisor__retry" type="button" hidden>Reload review preview<span lang="vi">Tải lại phần xem trước</span></button>
         </div>
-        <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
-        <template data-review-unavailable>The preview is unavailable. You can still read the reviews on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Bạn vẫn có thể đọc đánh giá trên Tripadvisor.</span></template>
+        <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <template data-review-unavailable>Preview unavailable. Full reviews are on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Xem đánh giá đầy đủ trên Tripadvisor.</span></template>
         <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
         <template data-review-loaded>The review preview is ready.<span lang="vi">Phần xem trước đánh giá đã tải xong.</span></template>
       </div>
@@ -1854,12 +1854,13 @@ function buildImageManifest() {
   const shareImages = [...new Set(routes.map(([, , , , image]) => image.slice("/media/".length)))];
   const homeCards = [...transformHome(readSource("Home.html")).matchAll(/class="st-home-editorial__photo" src="\/media\/([^"]+)"/g)]
     .map(([, asset]) => asset);
+  const galleryCovers = galleryAlbums.map(({ cover }) => cover);
   const guideHeroImages = routes.filter(([, file]) => usesGuideLayout(file)).map(([, , , , image]) => image);
-  const featureImages = [...new Set([galleryHeroImage, ...galleryAlbums.map(({ cover }) => `/media/${cover}`), ...guideHeroImages, ...showcaseEntries.map(({ image }) => image)])]
-    .map((asset) => asset.slice("/media/".length));
+  const featureImages = [...new Set([galleryHeroImage, ...guideHeroImages, ...showcaseEntries.map(({ image }) => image)]
+    .map((asset) => asset.slice("/media/".length)).concat(galleryCovers))];
   // Send the growing image list over stdin to stay within the Windows process limit.
   const args = [path.join(root, "scripts", "build-image-manifest.py"), sourceMedia, path.join(dist, "image-manifest.json"), "--asset-plan-stdin"];
-  const result = spawnSync("python", args, { encoding: "utf8", input: JSON.stringify({ shareImages, homeCards, featureImages }) });
+  const result = spawnSync("python", args, { encoding: "utf8", input: JSON.stringify({ shareImages, homeCards, featureImages, galleryCovers }) });
   if (result.error) throw new Error("Could not run the image manifest generator", { cause: result.error });
   if (result.status !== 0) throw new Error(`Image manifest generation failed:\n${result.stderr || result.stdout}`);
   imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
@@ -2138,6 +2139,10 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 Search in English or Vietnamese with \`GET ${agentSearchEndpoint}\`. Results include relevant passages and page links in Markdown.
 
 Tìm kiếm bằng tiếng Anh hoặc tiếng Việt qua \`GET ${agentSearchEndpoint}\`. Kết quả ở định dạng Markdown, gồm các đoạn nội dung liên quan và đường dẫn đến từng trang.
+
+The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
+
+Bản mô tả OpenAPI cũng nêu cách dùng phương thức \`QUERY\`. Gửi nội dung tìm kiếm dưới dạng văn bản thuần UTF-8 hoặc trong trường \`q\` của đối tượng JSON.
 
 The page links below open bilingual Markdown. The same content is available from each canonical URL with the HTTP request header \`Accept: text/markdown\`.
 

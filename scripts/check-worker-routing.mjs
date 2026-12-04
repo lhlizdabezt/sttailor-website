@@ -35,10 +35,17 @@ test("public discovery advertises a read-only site search API", async () => {
   assert.equal(description.status, 200);
   assert.equal(description.headers.get("Content-Type"), "application/json");
   const spec = await description.json();
+  assert.equal(spec.openapi, "3.2.1");
   assert.equal(spec.servers[0].url, origin);
-  const search = spec.paths["/.well-known/search"].get;
-  assert.ok(search.parameters.some(({ name, in: location, required }) => name === "q" && location === "query" && required));
-  assert.equal(search.responses["200"].content["text/markdown"].schema.type, "string");
+  const { get, query } = spec.paths["/.well-known/search"];
+  assert.ok(get.parameters.some(({ name, in: location, required }) => name === "q" && location === "query" && required));
+  assert.equal(get.responses["200"].content["text/markdown"].schema.type, "string");
+  assert.equal(query.requestBody.required, true);
+  const requestFormats = query.requestBody.content;
+  assert.deepEqual(requestFormats["text/plain"].schema, { type: "string", minLength: 1 });
+  assert.deepEqual(requestFormats["application/json"].schema.required, ["q"]);
+  assert.deepEqual(requestFormats["application/json"].schema.properties.q, requestFormats["text/plain"].schema);
+  assert.deepEqual(query.responses, get.responses);
 
   for (const route of [catalogUrl, descriptionUrl]) {
     const head = await fetchRoute(route, "HEAD");

@@ -12837,7 +12837,7 @@ html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: bloc
 html body .st-tripadvisor__embed {
   container: st-reviews / inline-size;
   display: grid;
-  align-self: center;
+  align-self: start;
   min-width: 0;
   background: #fffbf3;
   border: 1px solid #9b7250;
@@ -12891,13 +12891,13 @@ html body #main-content .st-tripadvisor__embed-link [lang="vi"] {
 }
 html body #main-content .st-tripadvisor__status {
   justify-self: stretch;
-  margin: 0;
-  color: #624330;
-  font: 400 15px/1.5 var(--st-vietnamese);
+  margin: 0 !important;
+  color: #624330 !important;
+  font: 400 16px/1.4 var(--st-vietnamese) !important;
   text-align: center;
 }
-html body #main-content .st-tripadvisor__status:not(:empty) { margin-block-start: 12px; padding: 8px; border-block-start: 1px solid #d0ad86; }
-html body #main-content .st-tripadvisor__status > [lang="vi"] { display: block; margin-block-start: 2px; }
+html body #main-content .st-tripadvisor__status:not(:empty) { margin-block-start: 10px !important; padding: 8px 0; border-block-start: 1px solid #d0ad86; }
+html body #main-content .st-tripadvisor__status > [lang="vi"] { display: block; margin-block-start: 5px; }
 html body #main-content .st-tripadvisor__embed[data-reviews-unavailable] .st-tripadvisor__embed-link { border-color: #795035; background: #f6e8d4; }
 html body #main-content .st-tripadvisor__embed-link:is(:hover, :focus-visible) { background: #f2e2cb; }
 html body #main-content .st-tripadvisor__embed-link:focus-visible { outline: 3px solid #764225 !important; outline-offset: 3px !important; }
@@ -12930,7 +12930,18 @@ html body .st-tripadvisor__frame {
   visibility: hidden;
 }
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__frame { visibility: visible; }
-html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder { visibility: hidden; }
+/* Leave the status in the accessibility tree after the preview replaces its controls. */
+html body #main-content .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder :is(a, button) { display: none !important; }
 html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px solid #764225; outline-offset: 4px; }
 @container st-reviews (max-width: 460px) {
   html body .st-tripadvisor__frame { --st-review-preview-height: 266px; }
@@ -15619,10 +15630,11 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
   height: clamp(210px, 17vw, 240px) !important;
 }
 html body #main-content .st-contact-map__note {
+  grid-column: 1 / -1;
   margin: 0 !important;
-  padding: 12px 14px;
+  padding: clamp(12px, 2vw, 22px) clamp(14px, 2.2vw, 25px);
   border: 1px solid #b99672;
-  border-block-start: 0;
+  border-block-start: 2px solid #9b7250;
   background: #fff6e9;
   color: #4e3020 !important;
   -webkit-text-fill-color: #4e3020 !important;

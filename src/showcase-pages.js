@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-xanh-nhat-tay-ngan/co-ao-va-hang-khuy/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseLightBlueShirtCollar.html",
+    labels: ["Collar and button front on a light blue shirt", "Cổ áo và hàng khuy của sơ mi xanh nhạt"],
+    title: "Light Blue Short-Sleeve Shirt Collar and Front | S.T Tailor",
+    description: "See the open collar and button front of a finished light blue S.T Tailor shirt, with practical fitting checks for everyday wear in Ho Chi Minh City.",
+    summary: ["In this front view of the finished light blue shirt, the open neckline frames the neck and the visible buttons lead down the front. At a fitting, try your usual collar opening and see how the front sits when you sit down.", "Trong góc nhìn từ trước của chiếc sơ mi xanh nhạt đã hoàn thiện, cổ áo để mở và hàng khuy hiện rõ dọc thân trước. Khi thử, hãy mở số khuy như bạn thường mặc rồi ngồi xuống để xem thân áo nằm thế nào."],
+    image: photoSource("light-blue-short-sleeve-shirt-front"),
+    imageAlt: "Client wearing a light blue short-sleeve shirt with an open collar, visible front buttons and beige shorts | Khách mặc sơ mi xanh nhạt tay ngắn mở cổ, thấy hàng khuy trước, phối quần short be"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-trang-phuc-mang-theo/",
+    section: "client-work",
+    source: "ShowcaseConferenceExistingWardrobe.html",
+    labels: ["Fitting the formalwear you bring to a conference", "Thử lễ phục mang theo khi dự hội nghị"],
+    title: "Conference Attire Alterations in HCMC | S.T Tailor",
+    description: "Find out what to bring to an alterations fitting in Ho Chi Minh City when you plan to wear your existing suit or formalwear to a conference.",
+    summary: ["If you already own the clothes you plan to wear, bring the full outfit to the showroom before the event. We can check the pieces together and explain which adjustments are practical in the time available.", "Nếu đã có sẵn trang phục dự hội nghị, hãy mang cả bộ đến nhà may trước sự kiện. Chúng tôi có thể kiểm tra từng món khi mặc cùng nhau và trao đổi những chỉnh sửa khả thi trong thời gian còn lại."],
+    image: photoSource("navy-blazer-seated-with-cloth-at-table"),
+    imageAlt: "Client wearing a navy blazer and leaning towards cloth samples at the S.T Tailor showroom | Khách mặc blazer navy, nghiêng người xem mẫu vải tại nhà may S.T Tailor"
+  },
+  {
     route: "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/",
     section: "shirts-and-trousers",
     source: "ShowcaseTealShirtStyling.html",

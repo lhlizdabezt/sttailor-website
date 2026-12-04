@@ -823,6 +823,12 @@ for (const { id, route, cover } of galleryAlbums) {
   if (!imageAlt || decodeAttributes(imageAlt) !== decodeAttributes(albumMetaAlt) || !/\bst-gallery-album__cover-image\b/.test(image) || !/fetchpriority="high"/.test(image)) {
     failures.push(`Album lead photograph and share preview must use the same bilingual description: ${route}`);
   }
+  const coverSources = album.match(/<picture><source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)">(?=<img\b[^>]*class="st-gallery-album__cover-image")/);
+  const coverPreload = album.match(/<link rel="preload" as="image" type="image\/avif"[^>]+>/)?.[0];
+  if (!coverSources || !coverPreload?.includes(`imagesrcset="${coverSources[1]}"`) || !coverPreload.includes(`imagesizes="${coverSources[2]}"`) ||
+    [240, 288].some((width) => !coverSources[1].includes(`.avif ${width}w`) || !image?.includes(`.webp ${width}w`))) {
+    failures.push(`Album cover needs matching AVIF and WebP candidates for small portrait frames: ${route}`);
+  }
   const albumIntro = album.match(/<div class="st-gallery-album__intro">([\s\S]*?)<\/div>/)?.[1] ?? "";
   const albumIntroPairs = [...albumIntro.matchAll(/<p class="[^"]*\bst-prose-pair\b[^"]*"><span lang="en">[\s\S]*?<\/span>\s*<span lang="vi">[\s\S]*?<\/span><\/p>/g)];
   if (!album.includes(`href="${galleryRoute}#gallery-chapters"`) || !album.includes(`id="album-${id}"`) ||

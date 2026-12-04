@@ -23,6 +23,9 @@ SOURCE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 # At 1.75 DPR, a 412px mobile Gallery uses roughly 325px and 665px
 # for its two-column and full-width tiles.
 CONTENT_WIDTHS = (360, 480, 672, 768, 1200, 1600)
+# Album covers are contained in a fixed-height frame. On phones and tablets,
+# the portrait photograph can be narrower than a 360-pixel source candidate.
+GALLERY_COVER_WIDTHS = (240, 288, *CONTENT_WIDTHS)
 HOME_HERO = "2026/06/background-hero-trang-lien-he-sttailor.webp"
 GALLERY_HERO = "2026/09/st-tailor-made-to-measure-stories-gallery.jpg"
 # Mobile Lighthouse flagged these densely textured photos in the first album.
@@ -148,15 +151,20 @@ def build_share_preview(image: Image.Image, relative: Path, output_root: Path) -
     return {"src": public_path(target_relative), "width": preview.width, "height": preview.height}
 
 
-def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[str, object]]:
-    source, relative, responsive_root, home_card, feature_image = task
+def inspect_image(task: tuple[Path, Path, Path, bool, bool, bool]) -> tuple[str, dict[str, object]]:
+    source, relative, responsive_root, home_card, feature_image, gallery_cover = task
     asset = relative.as_posix()
     try:
         with Image.open(source) as opened:
             check_public_metadata(opened, relative)
             image = web_color(ImageOps.exif_transpose(opened))
             width, height = image.size
-            candidates = ICON_WIDTHS if "logo" in source.stem.lower() else CONTENT_WIDTHS
+            if gallery_cover:
+                candidates = GALLERY_COVER_WIDTHS
+            elif "logo" in source.stem.lower():
+                candidates = ICON_WIDTHS
+            else:
+                candidates = CONTENT_WIDTHS
             variants = [
                 {"src": build_variant(image, relative, candidate, responsive_root), "width": candidate}
                 for candidate in candidates if candidate < width
@@ -207,13 +215,15 @@ def main() -> int:
     asset_plan = json.load(sys.stdin.buffer) if args.asset_plan_stdin else {}
     home_cards = set(args.home_card).union(asset_plan.get("homeCards", ()))
     feature_images = set(args.feature_image).union(asset_plan.get("featureImages", ()))
+    gallery_covers = set(asset_plan.get("galleryCovers", ()))
     share_images = set(args.share_images).union(asset_plan.get("shareImages", ()))
     responsive_root = output_manifest.parent / "media" / "_responsive"
     brand_icon_root = output_manifest.parent / "icons"
     relative_paths = [source.relative_to(source_root) for source in sorted(source_root.rglob("*"))
                       if source.is_file() and source.suffix.lower() in SOURCE_EXTENSIONS]
     tasks = [(source_root / relative, relative, responsive_root,
-              relative.as_posix() in home_cards, relative.as_posix() in feature_images) for relative in relative_paths]
+              relative.as_posix() in home_cards, relative.as_posix() in feature_images,
+              relative.as_posix() in gallery_covers) for relative in relative_paths]
     output_names = [relative.with_suffix("").as_posix().casefold() for relative in relative_paths]
     if Path(HOME_HERO) in relative_paths:
         hero = Path(HOME_HERO)

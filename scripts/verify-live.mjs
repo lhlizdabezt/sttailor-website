@@ -398,10 +398,15 @@ const [apiCatalog, apiDescription] = await Promise.all([catalog.json(), descript
 expect(catalog.status === 200 && catalog.headers.get("content-type") === 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' &&
   apiCatalog.linkset?.some(({ anchor, item }) => anchor === catalogUrl && item?.some(({ href }) => href === searchUrl)) &&
   apiCatalog.linkset?.some(({ anchor, "service-desc": service }) => anchor === searchUrl && service?.some(({ href }) => href === descriptionUrl)), "The API catalog does not describe the hosted site search");
-const searchOperation = apiDescription.paths?.[searchPath]?.get;
+const searchOperations = apiDescription.paths?.[searchPath];
+const searchRequest = searchOperations?.query?.requestBody;
 expect(description.status === 200 && description.headers.get("content-type") === "application/json" &&
-  searchOperation?.parameters?.some(({ name, in: location, required }) => name === "q" && location === "query" && required) &&
-  searchOperation?.responses?.["200"]?.content?.["text/markdown"], "The public search API description does not match the live query contract");
+  apiDescription.openapi === "3.2.1" &&
+  searchOperations?.get?.parameters?.some(({ name, in: location, required }) => name === "q" && location === "query" && required) &&
+  searchOperations?.get?.responses?.["200"]?.content?.["text/markdown"] &&
+  searchRequest?.required && searchRequest.content?.["text/plain"]?.schema?.type === "string" &&
+  searchRequest.content?.["application/json"]?.schema?.required?.includes("q") &&
+  searchOperations?.query?.responses?.["200"]?.content?.["text/markdown"], "The public search API description does not match the GET and QUERY contracts");
 
 // Inspect every shipped image derivative, icon, font, stylesheet and script, rather
 // than inferring accessibility from a few sampled gallery images.

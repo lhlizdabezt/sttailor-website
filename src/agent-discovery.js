@@ -29,9 +29,18 @@ const apiCatalog = {
     }
   ]
 };
+const searchTerm = { type: "string", minLength: 1 };
+const searchResponses = {
+  "200": {
+    description: "Search results in Markdown. Matching passages include canonical source URLs and relevance scores.",
+    content: { "text/markdown": { schema: { type: "string" } } }
+  },
+  default: { description: "Search service error." }
+};
+
 const searchDescription = {
-  openapi: "3.1.0",
-  info: { title: searchTitle, version: "1.0.0" },
+  openapi: "3.2.1",
+  info: { title: searchTitle, version: "1.1.0" },
   servers: [{ url: siteOrigin }],
   paths: {
     [searchPath]: {
@@ -42,15 +51,24 @@ const searchDescription = {
         parameters: [{
           name: "q", in: "query", required: true,
           description: "Search words or a question in English or Vietnamese.",
-          schema: { type: "string", minLength: 1 }
+          schema: searchTerm
         }],
-        responses: {
-          "200": {
-            description: "Search results with canonical source URLs and relevance scores.",
-            content: { "text/markdown": { schema: { type: "string" } } }
-          },
-          default: { description: "Search service error." }
-        }
+        responses: searchResponses
+      },
+      query: {
+        operationId: "queryPublicTailoringPages",
+        summary: "Find public tailoring content with a request body",
+        requestBody: {
+          required: true,
+          description: "Search words or a question in English or Vietnamese, encoded as UTF-8 text or a JSON object.",
+          content: {
+            "text/plain": { schema: searchTerm },
+            "application/json": {
+              schema: { type: "object", required: ["q"], properties: { q: searchTerm } }
+            }
+          }
+        },
+        responses: searchResponses
       }
     }
   }
