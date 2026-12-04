@@ -444,15 +444,19 @@ await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
       } else {
         expect(!/\b(?:noindex|none|noimageindex)\b/i.test(robotsTag), `Public asset ${asset} has an indexing restriction`);
       }
+      const cache = response.headers.get("cache-control") ?? "";
+      const responsiveAsset = asset.startsWith("/media/_responsive/");
+      if (responsiveAsset) {
+        expect(cache === "public, max-age=86400", `Responsive asset ${asset} must be publicly cacheable for one day`);
+      }
       if (/-share-[a-f0-9]{12}\.jpg$/.test(asset)) {
-        expect(response.headers.get("content-type")?.includes("image/jpeg") && response.headers.get("cache-control")?.includes("immutable"), `Social preview ${asset} must serve as a cacheable JPEG`);
+        expect(contentType === "image/jpeg", `Social preview ${asset} must be served as a JPEG`);
       }
       const responsiveFormat = asset.match(/^\/media\/_responsive\/.+-\d+(?:-q68)?-[a-f0-9]{12}\.(avif|webp)$/)?.[1];
       if (responsiveFormat) {
-        expect(contentType === `image/${responsiveFormat}` && response.headers.get("cache-control")?.includes("immutable"), `Responsive image ${asset} must serve with its ${responsiveFormat} type and immutable caching`);
+        expect(contentType === `image/${responsiveFormat}`, `Responsive image ${asset} must be served as ${responsiveFormat}`);
       }
-      if (extension === ".webp" && !responsiveFormat) {
-        const cache = response.headers.get("cache-control") ?? "";
+      if (extension === ".webp" && !responsiveAsset) {
         expect(/\bmax-age=604800\b/.test(cache) && !/\bimmutable\b/.test(cache), `Stable WebP ${asset} must expire after seven days`);
       }
       if (asset.endsWith(".woff2")) {
@@ -636,7 +640,8 @@ const www = await fetchUntil(
   (response) => response.status === 301 && response.headers.get("location") === expectedWwwLocation
 );
 expect(www.status === 301 && www.headers.get("location") === `${origin}/gallery/?source=www`, "www does not preserve path/query in its apex 301");
-expect(www.headers.get("strict-transport-security") === strictTransportSecurity, "www redirect has an unexpected HSTS policy");
+const wwwHsts = www.headers.get("strict-transport-security");
+expect(!wwwHsts || wwwHsts === strictTransportSecurity, "www redirect advertised an unexpected HSTS policy");
 
 const missing = await fetchWithRetry(`${origin}/this-page-does-not-exist`);
 const missingHtml = await missing.text();

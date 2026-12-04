@@ -4,39 +4,11 @@ import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } 
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
 import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
+import { legacyRoutes } from "./legacy-routes.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
 const routes = new Set(buildManifest.routes);
-// Legacy paths have an intentional, permanent destination. Any
-// path outside this table and the published routes remains a true 404.
-const legacyRoutes = new Map([
-  ["/favicon.ico/", "/icons/sttailor-favicon-48.png"],
-  ["/en/", "/"],
-  ["/en/gioi-thieu/", "/gioi-thieu/"],
-  ["/about/", "/gioi-thieu/"],
-  ["/services/", "/dich-vu/"],
-  ["/gallery-page/", "/gallery/"],
-  ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
-  ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
-  ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
-  ["/pricing/", "/bang-gia/"],
-  ["/payment/", "/phuong-thuc-thanh-toan/"],
-  ["/payment-methods/", "/phuong-thuc-thanh-toan/"],
-  ["/contact/", "/lien-he/"],
-  ["/tailoring-guide/", "/cam-nang-may-do/"],
-  ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
-  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
-  ["/fabric-guide/", "/chon-vai-may-do/"],
-  ["/suit-fabrics-the-key-element-that-defines-true-elegance/", "/chon-vai-may-do/"],
-  ["/fitting-process/", "/quy-trinh-thu-do/"],
-  ["/how-to-choose-the-right-mens-suit-for-your-body-type/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
-  ["/alterations/", "/chinh-sua-trang-phuc/"],
-  ["/garment-care/", "/bao-quan-giat-la/"],
-  ["/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/", "/bao-quan-giat-la/"],
-  ["/refund_returns/", "/doi-tra-hoan-tien/"],
-  ["/bao-hanh-sua-chua/", "/dich-vu/"]
-]);
 const archiveMedia = {
   one: { name: "navy-coastal-suit", widths: [360, 480, 672, 768] },
   two: { name: "grey-double-breasted-suit", widths: [360, 480] },

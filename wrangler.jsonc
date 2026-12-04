@@ -6,7 +6,33 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/", "/index.md",
+      "/bang-gia", "/bang-gia/*",
+      "/bao-quan-giat-la", "/bao-quan-giat-la/*",
+      "/cam-nang-may-do", "/cam-nang-may-do/*",
+      "/cham-soc-khach-hang", "/cham-soc-khach-hang/*",
+      "/chinh-sach-bao-mat", "/chinh-sach-bao-mat/*",
+      "/chinh-sach-van-chuyen", "/chinh-sach-van-chuyen/*",
+      "/chinh-sua-trang-phuc", "/chinh-sua-trang-phuc/*",
+      "/chon-vai-may-do", "/chon-vai-may-do/*",
+      "/dich-vu", "/dich-vu/*",
+      "/dieu-khoan-dieu-kien", "/dieu-khoan-dieu-kien/*",
+      "/doi-tra-hoan-tien", "/doi-tra-hoan-tien/*",
+      "/du-an", "/du-an/*",
+      "/gallery", "/gallery/*",
+      "/gioi-thieu", "/gioi-thieu/*",
+      "/lien-he", "/lien-he/*",
+      "/phim-thu-do", "/phim-thu-do/*",
+      "/phuong-thuc-thanh-toan", "/phuong-thuc-thanh-toan/*",
+      "/quy-trinh-thu-do", "/quy-trinh-thu-do/*",
+      "/san-pham", "/san-pham/*",
+      "/robots.txt", "/sitemap.xml", "/llms.txt", "/security.txt",
+      "/build-manifest.json", "/image-manifest.json", "/site.webmanifest",
+      "/healthz", "/search.openapi.json", "/.well-known/*", "/embed/*",
+      "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html",
+      "/media/sources/*", "/media/2026/09/st-tailor-womenswear-fitting-film.mp4"
+    ]
   },
   "routes": [
     {

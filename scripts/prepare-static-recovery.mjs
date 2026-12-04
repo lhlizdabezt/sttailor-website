@@ -1,0 +1,149 @@
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { legacyRoutes } from "../src/legacy-routes.js";
+import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
+import { agentApiResponse, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
+
+const [destination, revision] = process.argv.slice(2);
+if (!destination) throw new Error("Choose a new output directory for the static recovery build.");
+if (!/^[a-f0-9]{40}$/.test(revision ?? "")) throw new Error("Use a full source revision.");
+const root = fileURLToPath(new URL("../", import.meta.url));
+const source = join(root, "dist");
+const recovery = resolve(destination);
+const assets = join(recovery, "site");
+const manifest = JSON.parse(await readFile(join(source, "build-manifest.json"), "utf8"));
+if (manifest.revision !== revision) throw new Error("Build dist with STTAILOR_BUILD_REVISION set to the same Git revision.");
+if (!manifest.routes.includes("/") || manifest.routes.some((route) => !/^\/(?:[a-z0-9-]+\/)*$/.test(route))) {
+  throw new Error("The verified sitemap route manifest is required.");
+}
+await mkdir(recovery);
+await cp(source, assets, { recursive: true, force: false, errorOnExist: true });
+
+for (const route of manifest.routes) {
+  const markdownRelative = `${route.slice(1)}index.md`;
+  await cp(join(assets, "__markdown", markdownRelative), join(assets, markdownRelative));
+}
+await writeFile(join(assets, "healthz"), JSON.stringify({ ok: true, site: "S.T Tailor", mode: "static-recovery", revision }));
+
+for (const endpoint of [agentApiCatalogPath, agentSearchDescriptionPath]) {
+  const path = join(assets, endpoint.slice(1));
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, await agentApiResponse(endpoint, "GET").text(), "utf8");
+}
+
+const redirects = [...legacyRoutes].flatMap(([from, to]) => [
+  `${from.slice(0, -1)} ${to} 301`, `${from} ${to} 301`
+]);
+await writeFile(join(assets, "_redirects"), `${redirects.join("\n")}\n`, "utf8");
+
+const revalidate = "public, max-age=0, must-revalidate";
+const immutable = "public, max-age=31536000, immutable";
+const headers = `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: ${strictTransportSecurity}
+  Content-Security-Policy: ${contentSecurityPolicy("/")}
+  Content-Language: en, vi
+  Content-Signal: ${contentSignal}
+  Link: ${discoveryGuideLink}, ${agentApiCatalogLink}
+
+${tripadvisorEmbedPath}
+  ! Content-Security-Policy
+  Content-Security-Policy: ${contentSecurityPolicy(tripadvisorEmbedPath)}
+  X-Robots-Tag: noindex, follow
+  Cache-Control: ${revalidate}, no-transform
+
+/404.html
+  X-Robots-Tag: noindex, follow
+  Cache-Control: no-store
+
+/healthz
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: ${revalidate}
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: ${revalidate}
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: ${revalidate}
+
+/*/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: ${revalidate}
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: ${revalidate}
+
+${agentApiCatalogPath}
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Cache-Control: ${revalidate}
+
+${agentSearchDescriptionPath}
+  Content-Type: application/json
+  Cache-Control: ${revalidate}
+
+/build-manifest.json
+  X-Robots-Tag: noindex
+  Cache-Control: ${revalidate}
+
+/image-manifest.json
+  X-Robots-Tag: noindex
+  Cache-Control: ${revalidate}
+
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: ${immutable}
+
+/styles/*
+  Cache-Control: ${immutable}
+
+/styles/site.css
+  ! Cache-Control
+  Cache-Control: ${revalidate}
+
+/scripts/*
+  Cache-Control: ${immutable}
+
+/scripts/site.js
+  ! Cache-Control
+  Cache-Control: ${revalidate}
+
+/scripts/tripadvisor.js
+  ! Cache-Control
+  Cache-Control: ${revalidate}
+
+/media/*
+  Cache-Control: public, max-age=604800
+
+/media/_responsive/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/media/sources/*
+  X-Robots-Tag: noindex
+
+/icons/*
+  Cache-Control: public, max-age=604800
+`;
+await writeFile(join(assets, "_headers"), headers, "utf8");
+
+const config = JSON.parse(await readFile(join(root, "wrangler.jsonc"), "utf8"));
+delete config.$schema;
+config.main = join(root, config.main);
+config.assets.directory = assets;
+config.assets.run_worker_first = ["/__markdown", "/__markdown/*", "/not-found", "/not-found.html"];
+config.assets.not_found_handling = "404-page";
+config.assets.html_handling = "auto-trailing-slash";
+await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));
+console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, legacyRedirects: redirects.length, assets, revision }));

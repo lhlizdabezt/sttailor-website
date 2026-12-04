@@ -6,6 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
+import { legacyRoutes } from "../src/legacy-routes.js";
+import { fittingFilm } from "../src/fitting-film.js";
 import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages, showcaseThumbnailKey } from "../src/showcase-pages.js";
@@ -1179,7 +1181,7 @@ if (!mobileNavRule?.includes("left:50%!important") || !mobileNavLinkRule) failur
 
 const worker = readFileSync(path.join(root, "src", "worker.js"), "utf8");
 for (const legacyPath of ["/en/", "/en/gioi-thieu/", "/about/", "/services/", "/pricing/", "/payment-methods/", "/contact/", "/refund_returns/", "/suit-fabrics-the-key-element-that-defines-true-elegance/"]) {
-  if (!worker.includes(legacyPath)) failures.push(`Legacy 301 mapping is missing: ${legacyPath}`);
+  if (!manifest.routes.includes(legacyRoutes.get(legacyPath))) failures.push(`Legacy 301 mapping has no published target: ${legacyPath}`);
 }
 if (!worker.includes('new URL("/not-found", url)')) failures.push("404 worker fallback does not fetch the canonical HTML asset body.");
 for (const header of ["Strict-Transport-Security", "Content-Security-Policy", "X-Robots-Tag", "max-age=31536000, immutable", "max-age=604800"]) {
@@ -1204,8 +1206,35 @@ const wwwDnsScript = readFileSync(path.join(root, "scripts", "ensure-www-dns.mjs
 for (const marker of ["CLOUDFLARE_API_TOKEN", "www.sttailor.com", 'type: "AAAA"', "proxied: true", 'type: "TXT"', "apple-domain-verification=yQzSEAR1bU9DtwAF"]) {
   if (!wwwDnsScript.includes(marker)) failures.push(`www DNS automation is missing: ${marker}`);
 }
-const wranglerConfig = readFileSync(path.join(root, "wrangler.jsonc"), "utf8");
-if (!wranglerConfig.includes('"run_worker_first": true')) failures.push("Asset requests bypass the Worker header and cache policy.");
+const wranglerConfig = JSON.parse(readFileSync(path.join(root, "wrangler.jsonc"), "utf8"));
+const workerPaths = wranglerConfig.assets.run_worker_first;
+if (!Array.isArray(workerPaths) || workerPaths.some(pattern => !/^\/(?:[^*!]*\*?)$/.test(pattern) || pattern === "/*")) {
+  failures.push("Published pages and operational endpoints require explicit Worker routes.");
+} else {
+  const runsWorker = (path) => workerPaths.some(pattern => pattern === path || pattern.endsWith("*") && path.startsWith(pattern.slice(0, -1)));
+  for (const route of manifest.routes) {
+    if (!runsWorker(route) || (route !== "/" && !runsWorker(route.slice(0, -1)))) failures.push(`Worker negotiation or canonical redirect can be bypassed for ${route}`);
+  }
+  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath]) {
+    if (!runsWorker(path)) failures.push(`The Worker must handle ${path}`);
+  }
+  for (const path of ["/media/_responsive/photo.webp", "/media/2026/09/photo.webp", "/icons/icon.svg", "/styles/file.css", "/scripts/file.js", "/fonts/file.woff2"]) {
+    if (runsWorker(path)) failures.push(`Static assets must bypass the Worker at ${path}`);
+  }
+}
+const staticHeaders = readFileSync(path.join(dist, "_headers"), "utf8");
+for (const [path, cache] of [
+  ["/media/*", "public, max-age=604800"],
+  ["/media/_responsive/*", "public, max-age=86400"],
+  ["/styles/*", "public, max-age=31536000, immutable"],
+  ["/scripts/*", "public, max-age=31536000, immutable"],
+  ["/styles/site.css", "public, max-age=0, must-revalidate"],
+  ["/scripts/site.js", "public, max-age=0, must-revalidate"],
+  ["/scripts/tripadvisor.js", "public, max-age=0, must-revalidate"]
+]) {
+  const block = staticHeaders.split(/\r?\n\r?\n/).find(value => value.split(/\r?\n/)[0] === path);
+  if (!block?.split(/\r?\n/).includes(`  Cache-Control: ${cache}`)) failures.push(`Missing static cache policy for ${path}`);
+}
 
 if (failures.length) throw new Error(`Migration checks failed:\n${failures.join("\n")}`);
 console.log(`PASS: ${manifest.routes.length} WordPress-source routes, ${manifest.localUploadAssets} local uploads, shared footer/map, approved removals, gallery placement, 404 action and legacy mappings verified.`);

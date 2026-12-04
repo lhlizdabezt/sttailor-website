@@ -2173,7 +2173,49 @@ ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
 
 ${llmsSections}
 `.normalize("NFC"), "utf8");
-const assetHeaders = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: ${strictTransportSecurity}\n  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests\n\n/fonts/${vietnameseFont}\n  Access-Control-Allow-Origin: *\n\n/media/sources/*\n  X-Robots-Tag: noindex\n`;
+const assetHeaders = `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: ${strictTransportSecurity}
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/fonts/${vietnameseFont}
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+/styles/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/styles/site.css
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/scripts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/scripts/site.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/scripts/tripadvisor.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/media/*
+  Cache-Control: public, max-age=604800
+
+/media/_responsive/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/media/sources/*
+  X-Robots-Tag: noindex
+`;
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");
 writeFileSync(path.join(dist, "build-manifest.json"), JSON.stringify({ source: "source/wordpress", sourceMedia: "source/media", revision: buildRevision, routes: routes.map(([route]) => route), routeStyles, indexNowPageSignatures, localUploadAssets: assets.length, imageMetadata: imageCount, galleryDuplicateCheck: "passed" }, null, 2), "utf8");
 console.log(`Built ${routes.length} routes from the versioned WordPress reference with ${assets.length} local upload assets and dimensions for ${imageCount} images.`);
