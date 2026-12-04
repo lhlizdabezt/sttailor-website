@@ -70,7 +70,7 @@ Cloudflare's Workers Free request quota is account-wide and resets at 00:00 UTC.
 
 The deployment workflow checks Worker capacity before publication. Cloudflare Error 1027 automatically selects static recovery. To select that mode manually, dispatch **Build, verify and deploy S.T Tailor** on the reviewed `main` revision with `static_recovery` enabled. The workflow uses the existing domain and deployment credentials. It verifies the sitemap, public HTML, direct Markdown, crawler files, review embed and static readiness endpoint.
 
-While static recovery is active, `/healthz` identifies the release and reports `static-recovery`. The canonical pages and explicit `/index.md` representations remain public. Direct Markdown responses link to their canonical HTML pages. Once the quota resets, a push or dispatch with the default settings can deploy the regular Worker and restore header-based Markdown negotiation. Confirm **Verify production website** passes when that mode is selected.
+While static recovery is active, `/healthz` identifies the release and reports `static-recovery`. Subsequent pushes stay in that mode, which avoids putting every HTML request back on the same quota after a daily reset. The canonical pages and explicit `/index.md` representations remain public. Direct Markdown responses link to their canonical HTML pages, and deployment verifies both representations for every sitemap entry. Top-level pages retain an HTTP preload hint for their versioned stylesheets. Once the account has sufficient request capacity, dispatch the workflow with `restore_worker` enabled to restore header-based Markdown negotiation. The capacity probe still runs and **Verify production website** checks the result.
 
 ## Before pushing
 

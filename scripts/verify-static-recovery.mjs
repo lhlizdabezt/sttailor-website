@@ -5,7 +5,7 @@ import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } 
 
 const canonical = "https://sttailor.com";
 const origin = process.env.STTAILOR_RECOVERY_ORIGIN || canonical;
-const { revision, routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url), "utf8"));
+const { revision, routes, routeStyles } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url), "utf8"));
 const expected = process.env.EXPECTED_BUILD_REVISION ?? revision;
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 
@@ -34,14 +34,18 @@ assert.match(await read("/llms.txt", "text/plain"), /S\.T Tailor/);
 assert.ok(JSON.parse(await read(agentApiCatalogPath, "application/linkset+json")).linkset.length);
 assert.ok(JSON.parse(await read(agentSearchDescriptionPath, "application/json")).openapi);
 
-const coreRoutes = ["/", "/gallery/", "/lien-he/", "/san-pham/", "/du-an/", "/phuong-thuc-thanh-toan/visa/"];
-for (const route of coreRoutes) {
+async function verifyRoute(route) {
   const response = await request(route);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html(?:;|$)/i, route);
   assert.equal(response.headers.get("content-security-policy"), contentSecurityPolicy(route));
   assert.equal(response.headers.get("strict-transport-security"), strictTransportSecurity);
+  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /\b(?:noindex|noimageindex)\b/i, route);
+  if (/^\/(?:[a-z0-9-]+\/)?$/.test(route)) {
+    assert.ok(response.headers.get("link")?.includes(`<${routeStyles[route].href}>; rel=preload; as=style`), `Missing stylesheet hint for ${route}`);
+  }
   const html = utf8.decode(await response.arrayBuffer());
   assert.ok(html.includes(`name="sttailor-build-revision" content="${expected}"`), route);
-  assert.ok(html.includes(`href="${canonical}${route}"`), route);
+  assert.ok(html.includes(`<link rel="canonical" href="${canonical}${route}">`), route);
   const alternate = await request(markdownPublicPath(route));
   assert.equal(alternate.headers.get("content-type"), "text/markdown; charset=utf-8", route);
   // Wrangler rewrites canonical response headers to the preview origin in local mode.
@@ -50,6 +54,11 @@ for (const route of coreRoutes) {
   const markdown = utf8.decode(await alternate.arrayBuffer());
   assert.match(markdown, /[à-ỹ]/u, route);
 }
+
+let nextRoute = 0;
+await Promise.all(Array.from({ length: 8 }, async () => {
+  while (nextRoute < routes.length) await verifyRoute(routes[nextRoute++]);
+}));
 
 const widget = await request(tripadvisorEmbedPath);
 assert.equal(widget.headers.get("content-security-policy"), contentSecurityPolicy(tripadvisorEmbedPath));

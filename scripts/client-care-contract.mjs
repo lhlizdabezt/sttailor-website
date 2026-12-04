@@ -3,16 +3,21 @@ export function clientCareFailures(html, payment = false) {
   const failures = [];
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
   if (!main) return ["Main content is missing"];
-  for (const removed of ["st-info-law", "Legal reference", "Căn cứ tham khảo", "congbao.chinhphu.vn", "kimbespoke.com.vn", "in writing", "bằng văn bản"]) {
-    if (main.includes(removed)) failures.push(`Removed reference or formal wording remains: ${removed}`);
+  const plainMain = main.toLowerCase();
+  for (const removed of ["st-info-law", "legal reference", "căn cứ tham khảo", "congbao.chinhphu.vn", "kimbespoke.com.vn", "written confirmation", "in writing", "bằng văn bản"]) {
+    if (plainMain.includes(removed)) failures.push(`Removed reference or formal wording remains: ${removed}`);
   }
   if (payment) {
     if ((main.match(/class="st-payment-methods"/g) ?? []).length !== 1 || (main.match(/class="st-payment-card"/g) ?? []).length !== 3) failures.push("Payment must keep one method band with three cards: showroom/bank, international cards and NFC");
     for (const removed of ["st-payment-hero", "st-payment-intro", "st-payment-compliance", "st-payment-gallery-suite", "st-payment-security", "st-payment-terms", "st-policy-refund-link"]) {
       if (main.includes(removed)) failures.push(`Removed payment band remains: ${removed}`);
     }
-    for (const expected of ['<h1 id="st-methods-title">PAYMENT METHODS', "PHƯƠNG THỨC THANH TOÁN", "Vietnamese dong (VND) only", "chỉ nhận tiền mặt bằng đồng Việt Nam (VND)", "Visa", "Mastercard", "Maestro", "American Express", "JCB", "UnionPay", "Discover", "Diners Club", "RuPay", "NAPAS", "credit and debit", "thẻ tín dụng", "thẻ ghi nợ", "prepaid cards", "thẻ trả trước", "NFC MOBILE PAYMENTS", "Apple Pay", "Google Pay", "Samsung Pay"]) {
+    for (const expected of ['<h1 id="st-methods-title">PAYMENT METHODS', "PHƯƠNG THỨC THANH TOÁN", "Vietnamese dong (VND) only", "chỉ nhận tiền mặt bằng đồng Việt Nam (VND)", 'id="st-payment-wallets"', "NFC MOBILE PAYMENTS", "Apple Pay", "Google Pay", "Samsung Pay"]) {
       if (!main.includes(expected)) failures.push(`Payment channel or bilingual cash information missing: ${expected}`);
+    }
+    const cards = main.match(/<article\b[^>]* id="st-payment-cards"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+    for (const expected of ["Visa Debit", "Visa Electron", "Debit Mastercard", "Maestro", "American Express", "JCB", "UnionPay", "Discover", "Diners Club International", "RuPay", "NAPAS", "credit and debit", "thẻ tín dụng", "thẻ ghi nợ", "prepaid cards", "thẻ trả trước", "charge cards", "thẻ thanh toán toàn bộ dư nợ khi đến hạn"]) {
+      if (!cards.includes(expected)) failures.push(`Showroom card network or type missing: ${expected}`);
     }
     for (const route of ["/dieu-khoan-dieu-kien/#payment", "/doi-tra-hoan-tien/#refund"]) {
       if (!main.includes(`href="${route}"`)) failures.push(`Payment page is missing its policy link: ${route}`);

@@ -39,6 +39,12 @@ await writeFile(join(assets, "_redirects"), `${redirects.join("\n")}\n`, "utf8")
 
 const revalidate = "public, max-age=0, must-revalidate";
 const immutable = "public, max-age=31536000, immutable";
+// A rule per top-level page keeps its stylesheet hint in the assets-first release.
+const landingStyles = manifest.routes.filter(route => /^\/(?:[a-z0-9-]+\/)?$/.test(route));
+const styleHints = landingStyles.map(route => {
+  const { href } = manifest.routeStyles[route];
+  return `${route}\n  Link: <${href}>; rel=preload; as=style`;
+}).join("\n\n");
 const headers = `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -49,6 +55,8 @@ const headers = `/*
   Content-Language: en, vi
   Content-Signal: ${contentSignal}
   Link: ${discoveryGuideLink}, ${agentApiCatalogLink}
+
+${styleHints}
 
 ${tripadvisorEmbedPath}
   ! Content-Security-Policy

@@ -9,6 +9,10 @@ on:
         description: Serve the static release during a Cloudflare Worker quota outage
         type: boolean
         default: false
+      restore_worker:
+        description: Re-enable Worker routing after verifying sufficient request capacity
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -115,11 +119,28 @@ jobs:
         id: serving-mode
         env:
           FORCE_STATIC_RECOVERY: ${{ inputs.static_recovery == true }}
+          RESTORE_WORKER_ROUTING: ${{ inputs.restore_worker == true }}
         run: |
           node --input-type=module <<'NODE'
           import { appendFileSync } from 'node:fs';
 
           let staticRecovery = process.env.FORCE_STATIC_RECOVERY === 'true';
+          if (!staticRecovery && process.env.RESTORE_WORKER_ROUTING !== 'true') {
+            try {
+              const health = await fetch('https://sttailor.com/healthz', {
+                cache: 'no-store', signal: AbortSignal.timeout(8000)
+              });
+              if (health.ok) {
+                const site = await health.json();
+                staticRecovery = site.site === 'S.T Tailor' && site.mode === 'static-recovery';
+              } else {
+                await health.body?.cancel();
+              }
+              if (staticRecovery) console.log('Keeping the active static release mode.');
+            } catch {
+              console.log('Checking Worker capacity because the active serving mode could not be read.');
+            }
+          }
           if (!staticRecovery) {
             const probe = await fetch('https://sttailor.com/__markdown/', {
               redirect: 'manual',

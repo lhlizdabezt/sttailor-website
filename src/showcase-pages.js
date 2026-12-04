@@ -13,7 +13,7 @@ export const showcaseHubs = [
     source: "ShowcaseGarments.html",
     labels: ["Finished garments", "Trang phục hoàn thiện"],
     title: "Finished Bespoke Garments in Ho Chi Minh City | S.T Tailor",
-    description: "Explore finished S.T Tailor garments by collection, from bespoke suits and dinner jackets to tailored womenswear, shirts and trousers.",
+    description: "Compare finished bespoke garments by S.T Tailor in Ho Chi Minh City, from double-breasted suits and silk occasionwear to tailored shirts and trousers.",
     image: "/media/2026/09/st-tailor-gallery-beige-double-breasted-suit.png",
     imageAlt: "Beige double-breasted blazer and trousers on a tailoring form | Blazer be hai hàng khuy và quần đồng bộ trên ma-nơ-canh",
     sections: [
@@ -27,7 +27,7 @@ export const showcaseHubs = [
     source: "ShowcaseProjects.html",
     labels: ["Projects and collaborations", "Dự án và hợp tác"],
     title: "Tailoring Projects and Collaborations | S.T Tailor",
-    description: "Explore S.T Tailor’s client fittings, finished commissions and collaboration with singer Niña Campos in Ho Chi Minh City.",
+    description: "See S.T Tailor’s finished commissions, conference formalwear, client fittings and collaboration with singer Niña Campos in Ho Chi Minh City.",
     image: photoSource(ninaCover),
     imageAlt: ninaCoverAlt.join(" | "),
     sections: [
@@ -61,6 +61,17 @@ export const showcaseEntries = [
     summary: ["Start with the host’s dress code and the work you will do during the session. At the fitting, try the full outfit with your own shoes and check the jacket, skirt or trousers in both seated and standing positions.", "Hãy bắt đầu từ quy định trang phục của đơn vị chủ trì và nhiệm vụ của bạn trong phiên họp. Khi thử, hãy mang giày dự định sử dụng, mặc đủ các món rồi kiểm tra áo khoác, chân váy hoặc quần ở cả tư thế ngồi lẫn đứng."],
     image: "/media/2026/09/st-tailor-client-womens-white-suit.jpg",
     imageAlt: "Client in a white trouser suit and pink top on a palm-lined promenade | Khách mặc suit quần trắng và áo hồng trên lối đi có hàng cọ"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/trang-phuc-cho-bo-phan-le-tan/",
+    section: "client-work",
+    source: "ShowcaseConferenceReceptionTeam.html",
+    labels: ["Conference attire for the reception team", "Trang phục hội nghị cho bộ phận lễ tân"],
+    title: "Conference Reception Team Tailoring | S.T Tailor",
+    description: "Plan coordinated suits and separates for a conference reception team in Ho Chi Minh City. Check the palette, movement, badge placement and handover.",
+    summary: ["The reception desk, door and guest escort can call for different movements within one dress code. Use the showroom rail above to discuss a shared palette, then try each piece in the way it will be worn on duty.", "Người trực quầy, đón khách tại cửa và dẫn khách có thể cần cử động khác nhau dù cùng theo một quy định trang phục. Hãy tham khảo dãy áo tại nhà may trong ảnh để chọn bảng màu chung, rồi thử từng món theo cách sẽ mặc khi làm việc."],
+    image: photoSource("cloth-room-suits-along-the-rail"),
+    imageAlt: "Blue, grey, lilac and ivory tailored jackets arranged on a rail at the S.T Tailor showroom | Áo khoác may đo màu xanh, xám, tím nhạt và trắng ngà treo trên thanh tại nhà may S.T Tailor"
   },
   {
     route: "/san-pham/so-mi-xanh-nhat-tay-ngan/co-ao-va-hang-khuy/",
@@ -833,6 +844,17 @@ export const showcaseEntries = [
     summary: ["Light grey tailoring with wide lapels, an overlapping front and matching trousers.", "Suit xám nhạt với ve bản rộng, hai vạt áo chồng lên nhau và quần đồng bộ."],
     image: "/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png",
     imageAlt: "Light grey double-breasted suit with wide lapels and matching trousers on a tailoring form | Suit xám nhạt hai hàng khuy, ve bản rộng và quần đồng bộ trên ma-nơ-canh"
+  },
+  {
+    route: "/san-pham/suit-hai-hang-khuy/",
+    section: "suits-and-jackets",
+    source: "ShowcaseDoubleBreastedCollection.html",
+    labels: ["Double-breasted tailoring in three colours", "Suit hai hàng khuy trong ba tông màu"],
+    title: "Double-Breasted Tailoring in Three Colours | S.T Tailor",
+    description: "Compare beige, light grey and navy double-breasted tailoring from S.T Tailor. See how shirt colour, button contrast and trouser pairing change each look.",
+    summary: ["Compare three finished S.T Tailor looks in beige, light grey and navy. Start with the jacket and trousers together, then consider the shirt, buttons and shoes you would wear with each.", "So sánh ba mẫu trang phục hoàn thiện của S.T Tailor với các tông be, xám nhạt và navy. Trước hết, hãy xem áo khoác và quần trong cùng một bộ, rồi cân nhắc sơ mi, khuy áo và giày sẽ phối cùng từng mẫu."],
+    image: "/media/2026/09/st-tailor-gallery-beige-double-breasted-suit.png",
+    imageAlt: "Beige double-breasted blazer on a tailoring form with pointed lapels, warm-toned buttons and matching trousers | Blazer be hai hàng khuy trên ma-nơ-canh, với ve nhọn, khuy tông ấm và quần đồng màu"
   },
   {
     route: "/san-pham/tuxedo-den-ve-sam/",
@@ -1739,9 +1761,11 @@ export const showcasePages = [...showcaseHubs, ...showcaseEntries];
 const thumbnailSpacing = 3;
 
 const navyFormalPortrait = "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg";
+const doubleBreastedLook = "/media/2026/09/st-tailor-gallery-beige-double-breasted-suit.png";
 const similarThumbnailKeys = new Map([
   ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait],
+  ["/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png", doubleBreastedLook],
   ["/media/2026/12/st-tailor-teal-patterned-shirt-three-quarter.webp", "/media/2026/12/st-tailor-teal-patterned-shirt-front.webp"]
 ]);
 
@@ -1782,7 +1806,9 @@ export function showcaseItemsFor(hubRoute) {
 
   const ordered = [];
   for (const { id } of sections) {
-    const group = entries.filter(({ section }) => section === id);
+    // Let visitors see each garment or commission before opening its individual studies.
+    const group = entries.filter(({ section }) => section === id)
+      .sort((first, second) => first.route.split("/").length - second.route.split("/").length);
     const previousThumbnails = ordered.slice(-thumbnailSpacing).map(({ image }) => showcaseThumbnailKey(image));
     ordered.push(...separateNearbyThumbnails(group, previousThumbnails));
   }

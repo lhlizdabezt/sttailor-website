@@ -14226,6 +14226,44 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6
   text-shadow: 0 2px 14px rgba(15, 9, 7, .25) !important;
 }
 html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6__hero-copy h1 span[lang="vi"] { max-width: 24ch !important; }
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-inline-size: 475px;
+  margin-block-start: clamp(18px, 3vw, 30px);
+}
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 66px;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  background: #281b16 !important;
+  color: #fff7ea !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-align: center;
+}
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump span {
+  color: inherit !important;
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+}
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump span[lang="vi"] { font-size: 15px !important; }
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump:is(:hover, :focus-visible) { background: #463025 !important; }
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump:focus-visible { outline-color: #fae6c7 !important; }
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump--consult {
+  border-color: #f0d3a9 !important;
+  background: #f0d3a9 !important;
+  color: #27170f !important;
+}
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump--consult:is(:hover, :focus-visible) { background: #fae6c7 !important; }
 @media (max-width: 760px) {
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission {
     display: block !important;
@@ -14404,6 +14442,7 @@ html body .st-payment-page--focused .st-payment-card h2 span[lang="vi"] { displa
 html body .st-payment-page--focused .st-payment-grid { grid-template-columns: minmax(0, 1fr) !important; }
 html body .st-payment-page--focused .st-payment-card {
   min-height: 0 !important;
+  scroll-margin-block-start: 110px;
   padding: clamp(18px, 2.5vw, 36px) !important;
 }
 html body .st-payment-page--focused .st-payment-card:hover { transform: none; }
@@ -14499,6 +14538,7 @@ html body .st-client-care__header > p:last-child { margin: 0 !important; color: 
 html body .st-client-care__header > p:last-child span { display: block !important; margin-top: 8px !important; color: #674c3d !important; }
 html body .st-client-care .st-info-body { padding: 32px 0 64px !important; }
 html body .st-client-care .st-info-section { padding: 28px 0 !important; gap: 24px !important; grid-template-columns: minmax(0, 1fr) !important; }
+html body .st-client-care .st-info-section[id] { scroll-margin-block-start: 110px; }
 html body .st-client-care .st-info-section h2 { font-size: clamp(27px, 2.6vw, 36px) !important; font-weight: 500 !important; line-height: 1.15 !important; }
 html body .st-client-care .st-info-section h2 span[lang="vi"] { font-size: .62em !important; font-weight: 500 !important; }
 html body .st-client-care .st-info-section__copy p { margin-bottom: 14px !important; font-size: var(--st-reading-size) !important; line-height: 1.72 !important; overflow-wrap: anywhere; }
