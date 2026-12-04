@@ -15205,6 +15205,32 @@ html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__signature 
   border: 0 !important;
   border-block-start: 1px solid #bd926c !important;
 }
+html body #main-content .st-lux-provenance__link {
+  display: grid;
+  align-content: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: .45em;
+  padding: .3em .65em;
+  border: 1px solid #c79b6c;
+  background: #45291c;
+  color: #ffdc9f !important;
+  -webkit-text-fill-color: currentColor !important;
+  line-height: 1.45;
+  text-decoration: none !important;
+  text-wrap: pretty;
+}
+html body #main-content .st-lux-provenance__link:is(:hover, :focus-visible) {
+  background: #623d29;
+  color: #fff1d5 !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body #main-content .st-lux-provenance__link {
+    transition: color var(--st-control-duration) var(--st-control-easing),
+      background-color var(--st-control-duration) var(--st-control-easing);
+  }
+}
 html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__note, .st-lux-person-description) {
   font-size: var(--st-reading-size) !important;
   line-height: 1.72 !important;

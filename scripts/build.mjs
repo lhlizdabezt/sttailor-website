@@ -1189,7 +1189,7 @@ function transformAbout(html) {
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
         <div class="st-tripadvisor__placeholder">
           <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
-            <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
+            <span class="st-tripadvisor__embed-brand"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
             <span class="st-tripadvisor__embed-caption">View reviews, ratings and photos<span lang="vi">Xem đánh giá, điểm số và hình ảnh</span></span>
           </a>
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>

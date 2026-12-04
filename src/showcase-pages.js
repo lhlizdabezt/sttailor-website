@@ -52,6 +52,17 @@ export const showcaseEntries = [
     imageAlt: "Open showroom cloth books with grey, charcoal and navy suiting swatches on a wooden table | Sổ mẫu vải suit xám, xám than và navy mở trên bàn gỗ tại nhà may"
   },
   {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/",
+    section: "client-work",
+    source: "ShowcaseConferenceDelegation.html",
+    labels: ["Planning conference attire for a delegation", "Chuẩn bị trang phục hội nghị cho đoàn"],
+    title: "Planning Conference Attire for a Delegation | S.T Tailor",
+    description: "Use the host’s dress code and a multi-day itinerary to coordinate clothing, individual fittings and collection for a visiting delegation in Ho Chi Minh City.",
+    summary: ["For a delegation with several engagements, bring the host’s dress code and programme to the showroom. We can use them to identify what needs to coordinate across the group and what each person needs for their own schedule.", "Nếu đoàn có nhiều hoạt động, hãy mang theo quy định về trang phục và lịch trình của đơn vị chủ trì. Từ đó, nhà may cùng bạn xác định những điểm cần đồng bộ cho cả đoàn và những món đồ từng người cần theo lịch riêng."],
+    image: "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg",
+    imageAlt: "Full-length portrait of a navy suit with a white shirt and burgundy tie | Chân dung toàn thân trong suit navy, sơ mi trắng và cà vạt đỏ rượu"
+  },
+  {
     route: "/san-pham/suit-navy-mot-hang-khuy/khuy-cai-va-do-mo-vat/",
     section: "suits-and-jackets",
     source: "ShowcaseNavySingleBreastedFastening.html",
@@ -160,6 +171,17 @@ export const showcaseEntries = [
     summary: ["Two stitched buttonholes sit close to the folded front edge of this finished silver-grey waistcoat. The lower front shows how the fastening leads into two points above the matching trousers.", "Hai khuyết áo được may sát mép gập thân trước ghi-lê xám bạc. Phần dưới thân áo cho thấy hàng khuy dẫn xuống hai đầu vạt phía trên quần đồng bộ."],
     image: photoSource("silver-grey-waistcoat-stitched-buttonholes"),
     imageAlt: "Two stitched buttonholes beside the folded edge of a silver-grey waistcoat, with the fine weave visible | Hai khuyết may cạnh mép gập ghi-lê xám bạc, thấy rõ vân dệt mịn"
+  },
+  {
+    route: "/san-pham/ao-ghi-le-xam-bac/vong-nach-khi-mac-cung-so-mi/",
+    section: "suits-and-jackets",
+    source: "ShowcaseSilverGreyWaistcoatArmhole.html",
+    labels: ["The armhole of a silver-grey waistcoat", "Vòng nách áo ghi-lê xám bạc"],
+    title: "Armhole Fit on a Silver-Grey Waistcoat | S.T Tailor",
+    description: "See the armhole edge of a silver-grey waistcoat over a peach shirt and learn what to check with your own shirt and jacket at a fitting.",
+    summary: ["This fitting close-up shows where the silver-grey waistcoat meets the sleeve of a peach shirt. The edge is easiest to assess with the waistcoat buttoned and the shirt you intend to wear underneath.", "Ảnh cận buổi thử cho thấy vị trí vòng nách ghi-lê xám bạc tiếp giáp với tay sơ mi màu đào. Để xem rõ độ vừa ở mép này, hãy cài khuy ghi-lê và mặc chiếc sơ mi bạn định phối bên trong."],
+    image: photoSource("silver-grey-waistcoat-armhole-edge"),
+    imageAlt: "Close-up of the silver-grey waistcoat armhole beside a peach shirt at a fitting | Cận vòng nách ghi-lê xám bạc bên cạnh sơ mi màu đào trong buổi thử"
   },
   {
     route: "/du-an/thu-suit-den-tai-showroom/ghi-lai-phom-truoc-va-sau/",
