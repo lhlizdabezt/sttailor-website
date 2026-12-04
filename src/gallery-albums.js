@@ -74,7 +74,7 @@ export const galleryAlbums = [
       "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder.",
       "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống."
     ],
-    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
   },
   {
     id: "trousers",
@@ -104,7 +104,7 @@ export const galleryAlbums = [
       "Basting stitches make parts of the construction visible before the garment is finished. Compare them with a finished lapel, a jetted pocket and a patterned lining to see where those choices appear on the finished jacket.",
       "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu với ve áo, túi viền và lớp lót họa tiết đã làm xong để nhận ra những chi tiết đó trên chiếc áo thành phẩm."
     ],
-    related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/"]
+    related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
   },
   {
     id: "cloth",

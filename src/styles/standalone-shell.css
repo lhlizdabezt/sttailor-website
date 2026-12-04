@@ -3110,6 +3110,13 @@ html body #main-content .st-lux-provenance__link:is(:hover, :focus-visible) {
   background: #623d29;
   color: #fff1d5 !important;
 }
+html body #main-content .st-lux-provenance__cloth > p:last-of-type {
+  margin-block-end: 14px !important;
+}
+html body #main-content .st-lux-provenance__cloth > .st-lux-provenance__link {
+  inline-size: 100%;
+  margin-block-start: auto;
+}
 @media (prefers-reduced-motion: no-preference) {
   html body #main-content .st-lux-provenance__link {
     transition: color var(--st-control-duration) var(--st-control-easing),

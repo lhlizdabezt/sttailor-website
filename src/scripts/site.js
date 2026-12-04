@@ -15,6 +15,7 @@ if (reviewFrame) {
   let reviewDeadline;
   let reachedReviewPreview = false;
   let reviewUnavailable = false;
+  let restoreReviewFocus = false;
   const announceReviewUnavailable = () => {
     retryButton.hidden = false;
     reviewStatus.replaceChildren(unavailableNote.content.cloneNode(true));
@@ -24,6 +25,7 @@ if (reviewFrame) {
     reviewUnavailable = unavailable;
     tripadvisorEmbed.toggleAttribute("data-reviews-unavailable", unavailable);
     if (unavailable) {
+      restoreReviewFocus = false;
       if (reachedReviewPreview) announceReviewUnavailable();
       return;
     }
@@ -55,13 +57,18 @@ if (reviewFrame) {
     watchReviewPreview();
   }
   const updateReviewVisibility = () => {
-    // Let keyboard users finish with the active control before switching views.
     const outgoing = reviewsReady ? fallback : reviewFrame;
-    if (document.activeElement === outgoing) return;
+    const focusOutgoing = document.activeElement === outgoing;
+    const focusPreview = focusOutgoing && reviewsReady && restoreReviewFocus;
+    // Preserve a visitor's focus during passive updates. An explicit retry can
+    // transfer focus into the title preview that replaces the fallback.
+    if (focusOutgoing && !focusPreview) return;
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
     if (reviewsReady) reviewStatus.replaceChildren();
+    if (focusPreview) tripadvisorEmbed.focus({ preventScroll: true });
   };
+  fallback.addEventListener("blur", () => { restoreReviewFocus = false; });
   for (const item of [fallback, reviewFrame]) {
     item?.addEventListener("blur", () => requestAnimationFrame(updateReviewVisibility));
   }
@@ -90,8 +97,9 @@ if (reviewFrame) {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) requestReviewStatus();
   });
-  const retryReviewPreview = () => {
+  const retryReviewPreview = (event) => {
     if (!reachedReviewPreview || !reviewUnavailable || reviewsReady) return;
+    restoreReviewFocus = event.type === "click" && document.activeElement === retryButton;
     setReviewUnavailable(false);
     reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
     armReviewDeadline();

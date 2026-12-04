@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseTealShirtStyling.html",
+    labels: ["Styling a teal patterned shirt", "Phối sơ mi xanh cổ vịt có họa tiết"],
+    title: "Styling a Teal Patterned Shirt | S.T Tailor",
+    description: "See the small repeat and untucked hem of a teal S.T Tailor shirt. Compare trouser colours, jacket textures and how much of the pattern remains visible.",
+    summary: ["The teal shirt’s small repeat is visible across the chest, while the long sleeves and untucked front let more of the cloth show. Compare this look with the same shirt tucked in or under a plain jacket.", "Họa tiết nhỏ trên sơ mi xanh cổ vịt hiện rõ ở thân trước, còn tay dài và lai thả ngoài quần để lộ nhiều diện tích vải hơn. Hãy so cách mặc này với lúc sơ vin hoặc phối cùng áo khoác trơn."],
+    image: "/media/2026/12/st-tailor-teal-patterned-shirt-three-quarter.webp",
+    imageAlt: "Three-quarter view of a client in a teal patterned shirt worn untucked over dark trousers | Góc chếch của khách mặc sơ mi xanh cổ vịt họa tiết thả ngoài quần tối màu"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/",
+    section: "client-work",
+    source: "ShowcaseConferenceDelegationAccessories.html",
+    labels: ["Coordinating accessories for a delegation", "Phối phụ kiện cho đoàn dự hội nghị"],
+    title: "Coordinating Conference Delegation Accessories | S.T Tailor",
+    description: "Plan ties, scarves, pocket squares and name badges for a conference delegation. See how to agree a common palette and check it at a fitting.",
+    summary: ["When a delegation needs a coordinated appearance, choose the shared colour and the accessory that will carry it. The navy and grey jackets in this showroom photograph are examples for comparing backgrounds before choosing ties, scarves or pocket squares.", "Khi đoàn cần trang phục đồng bộ, hãy chọn màu chung và xác định phụ kiện nào sẽ sử dụng màu ấy. Hai áo khoác navy và xám trong ảnh tại nhà may là ví dụ để so màu nền trước khi chọn cà vạt, khăn quàng hay khăn túi ngực."],
+    image: photoSource("showroom-navy-and-grey-jackets-on-rail"),
+    imageAlt: "Navy and checked grey jackets hanging side by side at S.T Tailor, with a gold lining visible on the navy jacket | Áo khoác navy và áo xám ca rô treo cạnh nhau tại S.T Tailor, chiếc áo navy để lộ lớp lót vàng"
+  },
+  {
     route: "/san-pham/quan-tay-xanh-xam-xep-ly/tui-va-duong-vien/",
     section: "shirts-and-trousers",
     source: "ShowcaseSlateTrouserPocket.html",
@@ -1675,7 +1697,8 @@ const thumbnailSpacing = 3;
 const navyFormalPortrait = "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg";
 const similarThumbnailKeys = new Map([
   ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],
-  ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait]
+  ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait],
+  ["/media/2026/12/st-tailor-teal-patterned-shirt-three-quarter.webp", "/media/2026/12/st-tailor-teal-patterned-shirt-front.webp"]
 ]);
 
 export function showcaseThumbnailKey(image) {

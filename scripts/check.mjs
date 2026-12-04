@@ -911,22 +911,25 @@ for (const asset of sourceImages) {
     failures.push(`Source editorial image is absent from Gallery: ${asset}`);
   }
 }
-const galleryImageDigests = new Map();
 if (!gallery.includes('class="st-gallery-hero__jump" href="#gallery-chapters"') ||
     !/<section[^>]+id="gallery-chapters"[^>]+tabindex="-1"/.test(gallery)) {
   failures.push("The Gallery introduction needs a direct, focusable link to its album index.");
 }
-for (const image of galleryContentImages) {
-  const [, source] = image;
+const galleryImageDigests = new Map();
+for (const source of [...galleryContentImages.map(([, src]) => src), ...galleryCloseUpLinks.map(([, src]) => src)]) {
   const metadata = imageManifest[source.slice("/media/".length)];
   if (!metadata || !/^[a-f0-9]{64}$/.test(metadata.decoded_sha256 ?? "")) {
     failures.push(`Gallery image is missing a decoded pixel digest: ${source}`);
-  } else {
-    const identity = `${metadata.width}x${metadata.height}:${metadata.decoded_sha256}`;
-    const firstSource = galleryImageDigests.get(identity);
-    if (firstSource) failures.push(`Gallery repeats the same decoded image at ${firstSource} and ${source}.`);
-    galleryImageDigests.set(identity, source);
+    continue;
   }
+  const identity = `${metadata.width}x${metadata.height}:${metadata.decoded_sha256}`;
+  const firstSource = galleryImageDigests.get(identity);
+  if (firstSource) failures.push(`Gallery repeats the same decoded image at ${firstSource} and ${source}.`);
+  galleryImageDigests.set(identity, source);
+}
+for (const image of galleryContentImages) {
+  const [, source] = image;
+  const metadata = imageManifest[source.slice("/media/".length)];
   const alt = /\balt="([^\"]*)"/i.exec(image[0])?.[1] ?? "";
   const [altEn, altVi] = alt.split(" | ");
   if (!altEn?.trim() || !altVi?.trim()) failures.push(`Gallery image is missing a bilingual alt text: ${source}`);
