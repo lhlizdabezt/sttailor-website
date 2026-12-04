@@ -877,7 +877,8 @@ function captionGalleryOverview(html) {
     const alt = figure.match(/<img\b[^>]*\balt="([^"]+)"/i)?.[1];
     const [english, vietnamese] = alt?.split(" | ") ?? [];
     if (!english || !vietnamese) throw new Error(`Missing bilingual Gallery caption source: ${alt}`);
-    return figure.replace(/<\/figure>$/i, `<figcaption>${english}<span lang="vi">${vietnamese}</span></figcaption></figure>`);
+    // The image alt already contains this exact description in both languages.
+    return figure.replace(/<\/figure>$/i, `<figcaption aria-hidden="true">${english}<span lang="vi">${vietnamese}</span></figcaption></figure>`);
   });
 }
 
