@@ -577,7 +577,12 @@ const assetHeaderRules = assetHeaders.split(/\r?\n/).filter((line) => /^(?:\/|ht
 if (assetHeaderRules.length > 100) failures.push("Static asset headers exceed the Cloudflare Workers rule limit.");
 if (assetHeaders.includes("rel=preload; as=style")) failures.push("The Worker must provide per-page stylesheet preload headers.");
 if (home.includes("st-home-v6__gallery")) failures.push("The removed home gallery strip is still present.");
-if (!home.includes("ARRANGE A PRIVATE CONSULTATION") || !home.includes("ĐẶT LỊCH TƯ VẤN RIÊNG")) failures.push("Home consultation CTA is missing.");
+const homeHeroActions = home.match(/<div class="st-home-v6__hero-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+const homeHeroDestinations = [...homeHeroActions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href);
+if (homeHeroDestinations.join(" ") !== "/lien-he/#st-contact-channel-title /gallery/" ||
+    !homeHeroActions.includes("Đặt lịch tư vấn riêng") || !homeHeroActions.includes("Xem thư viện ảnh")) {
+  failures.push("Home hero must offer distinct consultation and Gallery links in both languages.");
+}
 for (const removedHomeRouteText of ["Five ways into the atelier", "Five ways to begin with S.T Tailor", "Năm lối để bước vào không gian atelier", "Năm lối để bắt đầu cùng S.T Tailor", "st-home-v6__routes"]) {
   if (home.includes(removedHomeRouteText)) failures.push(`Removed home route strip remains: ${removedHomeRouteText}`);
 }

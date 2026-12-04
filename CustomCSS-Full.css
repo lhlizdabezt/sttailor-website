@@ -14237,7 +14237,7 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6_
   display: flex !important;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 66px;
@@ -14246,7 +14246,6 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6_
   background: #281b16 !important;
   color: #fff7ea !important;
   -webkit-text-fill-color: currentColor !important;
-  text-align: center;
 }
 html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6__hero-jump span {
   color: inherit !important;

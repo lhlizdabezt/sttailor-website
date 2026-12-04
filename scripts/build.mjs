@@ -585,11 +585,7 @@ function replaceVisibleAtelier(html) {
 function transformHome(html) {
   html = html
     .replace('Bespoke tailoring in Ho Chi Minh City<span lang="vi">', 'Bespoke tailoring in <span class="st-home-v6__city">Ho Chi Minh City</span><span lang="vi">')
-    .replace("S.T TAILOR / THÀNH PHỐ HỒ CHÍ MINH</span></p>", "S.T TAILOR / TP. HỒ CHÍ MINH</span></p>")
-    .replace(
-      /<a class="st-home-v6__hero-jump"[^>]*>[\s\S]*?<\/a>/,
-      '<a class="st-home-v6__hero-jump" href="/lien-he/"><span>ARRANGE A PRIVATE CONSULTATION</span><span lang="vi">ĐẶT LỊCH TƯ VẤN RIÊNG</span></a>'
-    );
+    .replace("S.T TAILOR / THÀNH PHỐ HỒ CHÍ MINH</span></p>", "S.T TAILOR / TP. HỒ CHÍ MINH</span></p>");
   html = removeElementByClass(html, "nav", "st-home-v6__routes");
   html = removeElementByClass(html, "section", "st-home-v6__gallery");
   const destinations = [
