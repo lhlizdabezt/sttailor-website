@@ -260,6 +260,21 @@ const collections = [
     related: ["/du-an/chi-tiet-so-mi-may-do/", "/du-an/ben-trong-cap-quan-tay/", "/san-pham/quan-tay-xanh-xam-xep-ly/"]
   },
   {
+    id: "so-mi-trang-va-mau-kem", route: "/du-an/chi-tiet-so-mi-may-do/so-mi-trang-va-mau-kem/", album: "shirts-trousers", section: "craft-and-style",
+    labels: ["White and cream shirts with checked trim", "Sơ mi trắng và màu kem phối vải ca rô"],
+    summary: ["Seen from the front, these two folded shirts show how checked fabric frames the inside of a pointed collar. On the cream shirt, the folded cuff leaves a narrow line of dark trim beside the pale buttons.", "Hai chiếc sơ mi gấp gọn được chụp chính diện để thấy rõ phần vải ca rô ở mặt trong cổ nhọn. Trên chiếc sơ mi màu kem, măng sét gấp để lộ một đường viền sẫm cạnh hàng khuy sáng."],
+    description: "Compare white and cream shirts from the S.T Tailor photo archive. See the checked collar trim, button colour and cuff finish.",
+    photos: [
+      ["cream-shirt-checked-inner-collar-front", "Front view of a folded cream shirt with a checked inner collar, pale buttons and narrow dark trim at the cuff.", "Ảnh chính diện sơ mi màu kem gấp gọn, có mặt trong cổ ca rô, khuy sáng và viền sẫm ở măng sét."],
+      ["/media/2026/09/st-tailor-gallery-duk-9905.jpg", "Folded white shirt with blue checks inside the collar and one cuff laid across the front on navy cloth.", "Sơ mi trắng gấp trên nền xanh navy, có vải ca rô xanh ở mặt trong cổ và một măng sét đặt ngang thân trước."]
+    ],
+    details: [
+      ["See where the pattern shows", "Xem họa tiết lộ ra ở đâu", "Fasten the top button, then open it while looking in a mirror. Checked fabric along the inner collar becomes more visible as the collar opens. If you wear the shirt with a tie, check the collar again with your usual knot.", "Hãy cài khuy trên cùng rồi mở ra khi soi gương. Lớp vải ca rô ở mặt trong hiện rõ hơn khi cổ mở. Nếu thường đeo cà vạt, hãy thử lại với kiểu thắt nút bạn hay dùng."],
+      ["Compare the two shades in daylight", "So hai màu dưới ánh sáng tự nhiên", "Hold the shirting and buttons against the jacket you plan to wear. Compare them by a window, then under indoor light. At the fitting, turn back the cuff to see how much of the inner fabric shows when the sleeve is rolled.", "Đặt vải sơ mi và khuy cạnh chiếc áo khoác dự định mặc. Hãy so màu cạnh cửa sổ rồi xem lại dưới đèn trong nhà. Khi thử áo, lật măng sét để xem lớp vải bên trong hiện ra nhiều hay ít lúc xắn tay."]
+    ],
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-trang-vien-ca-ro/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+  },
+  {
     id: "lot-vang-tu-tren-phom", route: "/san-pham/ao-khoac-navy-lot-vang/mat-trong-tren-ma-no-canh/", album: "jacket-craft", section: "suits-and-jackets",
     labels: ["Navy jacket lining on the dress form", "Mặt lót áo khoác navy trên ma-nơ-canh"],
     summary: ["See the navy jacket on a form from the front and side, then look inside to see where the gold lining meets the navy facings and pocket openings.", "Xem áo khoác navy trên ma-nơ-canh từ góc chính diện và góc nghiêng, rồi quan sát vị trí lót vàng tiếp giáp nẹp navy và miệng túi ở mặt trong."],

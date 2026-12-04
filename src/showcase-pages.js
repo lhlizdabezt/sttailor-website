@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/du-an/trang-phuc-hoi-nghi/",
+    section: "client-work",
+    source: "ShowcaseConferenceTailoring.html",
+    labels: ["Tailoring for conferences and official occasions", "May đo trang phục hội nghị và công vụ"],
+    title: "Conference and Official-Occasion Tailoring | S.T Tailor",
+    description: "Explore S.T Tailor’s experience making formalwear for conferences in Vietnam, and plan cloth, fittings and collection around a working itinerary.",
+    summary: ["S.T Tailor has made suits and formalwear for public-sector occasions in Vietnam, including ASEAN conference occasions. At the Ho Chi Minh City showroom, we plan the garment around the dress code, the wearer’s itinerary and the time available for fittings.", "S.T Tailor từng may suit và lễ phục cho các dịp công vụ tại Việt Nam, trong đó có các dịp hội nghị ASEAN. Tại nhà may ở TP. Hồ Chí Minh, chúng tôi tư vấn trang phục theo quy định về lễ phục, lịch trình của người mặc và thời gian có thể đến thử."],
+    image: photoSource("grey-and-navy-cloth-books"),
+    imageAlt: "Open showroom cloth books with grey, charcoal and navy suiting swatches on a wooden table | Sổ mẫu vải suit xám, xám than và navy mở trên bàn gỗ tại nhà may"
+  },
+  {
+    route: "/san-pham/suit-navy-mot-hang-khuy/khuy-cai-va-do-mo-vat/",
+    section: "suits-and-jackets",
+    source: "ShowcaseNavySingleBreastedFastening.html",
+    labels: ["The front fastening of a single-breasted navy suit", "Khuy cài và độ mở vạt của suit navy một hàng khuy"],
+    title: "Single-Breasted Navy Suit Front Fastening | S.T Tailor",
+    description: "See the front closure on a finished navy suit by S.T Tailor and check how the jacket falls when worn fastened and open.",
+    summary: ["A client checks the front fastening of this navy suit. The white pocket square gives a reference point for reading the breast pocket and lapel against the dark cloth.", "Khách kiểm tra khuy cài thân trước của bộ suit navy. Khăn túi ngực trắng tạo mốc để quan sát vị trí túi ngực và đường ve trên nền vải sẫm."],
+    image: photoSource("navy-single-breasted-suit-fastening"),
+    imageAlt: "A client in a single-breasted navy suit checking the front fastening, with his white pocket square visible | Khách mặc suit navy một hàng khuy đang kiểm tra khuy cài thân trước, phía trên thấy khăn túi ngực trắng"
+  },
+  {
     route: "/san-pham/ao-tim-nhat-hoa-tiet/do-phong-tay-va-mang-set/",
     section: "womenswear",
     source: "ShowcaseLilacBlouseGatheredCuffs.html",

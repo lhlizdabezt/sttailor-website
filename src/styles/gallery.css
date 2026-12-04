@@ -76,6 +76,12 @@ html body #main-content .st-gallery-page--single figure.st-gallery-album__cover 
 
 .st-gallery-album__cover > picture { display: block; }
 
+html body #so-mi-trang-va-mau-kem .st-gallery-series__grid img {
+  aspect-ratio: 2 / 3;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
 html body #main-content .st-gallery-album__cover .st-gallery-album__cover-image {
   display: block;
   width: 100%;

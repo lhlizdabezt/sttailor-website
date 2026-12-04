@@ -15512,9 +15512,9 @@ html body #main-content .st-guide-sources > a {
 }
 html body #main-content .st-guide-sources > a:is(:hover, :focus-visible) { background: #f4e5d0; }
 
-/* Let keyboard users reach written directions without traversing the map. */
-html body #main-content .st-contact-map { position: relative; }
-html body #main-content .st-contact-map__skip {
+/* Let keyboard users reach the direct links before entering either embed. */
+html body #main-content :is(.st-contact-map, .st-tripadvisor__embed) { position: relative; }
+html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip) {
   position: absolute;
   z-index: 1;
   inset: 8px auto auto 8px;
@@ -15531,12 +15531,12 @@ html body #main-content .st-contact-map__skip {
   font: 650 16px/1.4 var(--st-vietnamese) !important;
   clip-path: inset(50%);
 }
-html body #main-content .st-contact-map__skip:focus { clip-path: none; }
-html body #main-content .st-contact-map__skip:focus-visible {
+html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus { clip-path: none; }
+html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus-visible {
   outline: 2px solid var(--st-control-outline) !important;
   outline-offset: 2px !important;
 }
-html body #main-content #st-showroom-map-directions { scroll-margin-block-start: 100px; }
+html body #main-content :is(#st-showroom-map-directions, #st-tripadvisor-full-reviews) { scroll-margin-block-start: 100px; }
 
 /* Retain Google's native map controls in the shared footer and on Contact. */
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
@@ -15659,6 +15659,12 @@ html body #main-content .st-gallery-page--single figure.st-gallery-album__cover 
 }
 
 .st-gallery-album__cover > picture { display: block; }
+
+html body #so-mi-trang-va-mau-kem .st-gallery-series__grid img {
+  aspect-ratio: 2 / 3;
+  height: auto !important;
+  object-fit: contain !important;
+}
 
 html body #main-content .st-gallery-album__cover .st-gallery-album__cover-image {
   display: block;

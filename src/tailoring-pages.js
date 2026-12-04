@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/dau-moi-va-thong-tin-thu-do/",
+    source: "GuideGroupFittingCoordinator.html",
+    labels: ["Coordinating fittings for a group", "Điều phối lịch thử đồ theo nhóm"],
+    title: "How to Coordinate a Group Fitting | S.T Tailor Client Care",
+    description: "Plan a group fitting with S.T Tailor, from what the coordinator should share to how each wearer can send fit notes and measurements privately.",
+    descriptionVi: "Chuẩn bị buổi thử đồ theo nhóm tại S.T Tailor. Xem đầu mối nên gửi thông tin nào và cách từng người gửi số đo, ghi chú thử đồ riêng.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and garments on display at the S.T Tailor showroom | Bàn tư vấn và trang phục trưng bày tại nhà may S.T Tailor"
+  },
+  {
     route: "/dich-vu/so-mi-may-do/so-mi-tay-ngan/",
     source: "ServiceShortSleeveShirts.html",
     labels: ["Made-to-measure short-sleeve shirts", "Sơ mi tay ngắn may đo"],

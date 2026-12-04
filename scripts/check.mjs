@@ -178,7 +178,7 @@ for (const route of expectedRoutes) {
     failures.push(`HTML must advertise its direct Markdown representation once: ${route}`);
   }
   if (!html.includes('application/ld+json') || !html.includes('LocalBusiness')) failures.push(`LocalBusiness structured data is missing: ${route}`);
-  if (!html.includes('SiteNavigationElement') || !html.includes('OfferCatalog')) failures.push(`Expanded navigation or service structured data is missing: ${route}`);
+  if (!html.includes('SiteNavigationElement')) failures.push(`Navigation structured data is missing: ${route}`);
   if ((html.match(/'GTM-TQSDB6XT'/g) ?? []).length !== 1 || (html.match(/googletagmanager\.com\/gtm\.js\?id=/g) ?? []).length !== 1 || !/<head>[^]*?<!-- Google Tag Manager -->[^]*?<\/head>/.test(html)) failures.push(`Google Tag Manager head snippet is missing or duplicated: ${route}`);
   if ((html.match(/googletagmanager\.com\/ns\.html\?id=GTM-TQSDB6XT/g) ?? []).length !== 1 || !html.includes('<body><!-- Google Tag Manager (noscript) -->')) failures.push(`Google Tag Manager body fallback is missing or duplicated: ${route}`);
   if ((html.match(/g\.src="\/n31x\/"/g) ?? []).length !== 1 || !html.includes('gtag("config","G-BQDKE20XR0")') || html.includes('googletagmanager.com/gtag/js')) failures.push(`First-party Google Analytics 4 tag is missing or duplicated: ${route}`);
@@ -288,14 +288,19 @@ for (const route of expectedRoutes) {
   if (["AboutPage", "ContactPage"].includes(pageSchema?.["@type"]) && pageSchema?.mainEntity?.["@id"] !== businessSchema?.["@id"]) {
     failures.push(`The About or Contact page schema must identify the showroom: ${route}`);
   }
-  if (businessSchema?.hasOfferCatalog?.["@type"] !== "OfferCatalog" || businessSchema?.makesOffer) failures.push(`LocalBusiness service catalog uses the wrong Schema.org property: ${route}`);
-  const catalogItems = businessSchema?.hasOfferCatalog?.itemListElement ?? [];
-  const catalogUrls = new Set(catalogItems.map(({ itemOffered }) => itemOffered?.url));
-  if (catalogItems.length !== expectedCatalogRoutes.length || catalogUrls.size !== expectedCatalogRoutes.length ||
-      catalogItems.some(({ itemOffered }) => !itemOffered?.alternateName) ||
-      expectedCatalogRoutes.some((serviceRoute) => !catalogUrls.has(`https://sttailor.com${serviceRoute}`))) {
-    failures.push(`LocalBusiness offer catalog must link directly to every bilingual service page: ${route}`);
+  const catalog = businessSchema?.hasOfferCatalog;
+  if (["/", "/gioi-thieu/", "/dich-vu/", "/lien-he/"].includes(route)) {
+    const catalogItems = catalog?.itemListElement ?? [];
+    const catalogUrls = new Set(catalogItems.map(({ itemOffered }) => itemOffered?.url));
+    if (catalog?.["@type"] !== "OfferCatalog" || catalogItems.length !== expectedCatalogRoutes.length ||
+        catalogUrls.size !== expectedCatalogRoutes.length || catalogItems.some(({ itemOffered }) => !itemOffered?.alternateName) ||
+        expectedCatalogRoutes.some((serviceRoute) => !catalogUrls.has(`https://sttailor.com${serviceRoute}`))) {
+      failures.push(`LocalBusiness offer catalog must link directly to every bilingual service page: ${route}`);
+    }
+  } else if (catalog) {
+    failures.push(`Unrelated pages must not repeat the business offer catalog: ${route}`);
   }
+  if (businessSchema?.makesOffer) failures.push(`LocalBusiness service catalog uses the wrong Schema.org property: ${route}`);
   if (/https?:\/\/(?:[a-z0-9-]+\.)*(?:x|twitter)\.com(?:[\/:?"\s]|$)|name=["']twitter:/i.test(html)) failures.push(`Retired social integration remains on ${route}`);
   if ((html.match(/href="https:\/\/www\.threads\.com\/@sttailorhcm"/g) ?? []).length !== 1 || (businessSchema?.sameAs ?? []).filter((url) => url === "https://www.threads.com/@sttailorhcm").length !== 1) failures.push(`Official Threads profile is missing or duplicated in social links/schema: ${route}`);
   const tripadvisorUrl = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";
@@ -304,6 +309,9 @@ for (const route of expectedRoutes) {
   if (html.includes("www.jscache.com/wejs") || widgets.length !== Number(route === "/gioi-thieu/")) failures.push(`Tripadvisor widget placement or isolation is incorrect: ${route}`);
   if (route === "/gioi-thieu/" && (!widgets[0]?.[0].includes('loading="lazy"') || !widgets[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') || !mainContent.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorUrl}"`) || !mainContent.includes(`class="st-tripadvisor__link" href="${tripadvisorUrl}"`) || !mainContent.includes(`href="${galleryAlbumRoute("fitting")}"`) || !html.includes('https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html') || !mainContent.includes('href="/lien-he/#st-showroom-map"'))) failures.push("The Tripadvisor panel needs its sandboxed lazy review snippets, independent review links, fitting album and showroom map.");
   if (route === "/gioi-thieu/" && !/<\/a>\s*<p class="st-tripadvisor__status" role="status" aria-atomic="true"><\/p>/.test(mainContent)) failures.push("The Tripadvisor preview status must be announced separately from the listing link.");
+  if (route === "/gioi-thieu/" && !/class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"[\s\S]*?<iframe class="st-tripadvisor__frame"[\s\S]*?<a class="st-tripadvisor__link"[^>]+id="st-tripadvisor-full-reviews"/.test(mainContent)) {
+    failures.push("The Tripadvisor preview needs a keyboard bypass to the direct review link.");
+  }
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
   if (route === "/lien-he/" && !/href="#st-showroom-map-directions"[\s\S]*?<iframe src="https:\/\/www\.google\.com\/maps\/embed[\s\S]*?<a id="st-showroom-map-directions"\s/.test(mainContent)) {
     failures.push("Contact needs a native keyboard bypass before its direct Google Maps frame.");

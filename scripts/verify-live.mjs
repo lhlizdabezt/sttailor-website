@@ -131,10 +131,14 @@ for (const route of routes) {
   expect(description && !descriptions.has(description), `${route} has a missing or duplicate description`);
   titles.add(title);
   descriptions.add(description);
-  expect(pageHtml.includes('"hasOfferCatalog":{"@type":"OfferCatalog"') && !pageHtml.includes('"makesOffer":{"@type":"OfferCatalog"'), `${route} has an invalid LocalBusiness service catalog relationship`);
   const footer = pageHtml.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? "";
   const schemaText = pageHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
   const schemaGraph = schemaText ? JSON.parse(schemaText)["@graph"] : [];
+  const businessSchema = schemaGraph.find((entity) => [entity["@type"]].flat().includes("LocalBusiness"));
+  const hasCatalog = ["/", "/gioi-thieu/", "/dich-vu/", "/lien-he/"].includes(route);
+  expect(businessSchema && !businessSchema.makesOffer && (hasCatalog
+    ? businessSchema.hasOfferCatalog?.["@type"] === "OfferCatalog" && businessSchema.hasOfferCatalog.itemListElement?.length > 0
+    : !businessSchema.hasOfferCatalog), `${route} has an invalid LocalBusiness service catalog relationship`);
   const pageSchema = schemaGraph.find((entity) => entity["@id"] === `${origin}${route}#webpage`);
   expect(pageSchema?.url === `${origin}${route}` && pageSchema.inLanguage?.includes("en") && pageSchema.inLanguage.includes("vi"), `${route} has inconsistent bilingual WebPage schema`);
   pageDates.set(route, pageSchema?.dateModified);

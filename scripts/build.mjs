@@ -1186,6 +1186,7 @@ function transformAbout(html) {
           <p>Browse the titles of recent reviews below. The Tripadvisor listing shows the full reviews, current rating and photos shared by clients.<span lang="vi">Xem các tiêu đề đánh giá gần đây bên dưới. Trang Tripadvisor có nội dung đầy đủ, điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed">
+        <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
         <div class="st-tripadvisor__placeholder">
           <a class="st-tripadvisor__embed-link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note">
             <span class="st-tripadvisor__embed-brand" aria-hidden="true"><img src="/icons/tripadvisor-logomark.svg" alt="" width="36" height="23" decoding="async">Tripadvisor</span>
@@ -1197,7 +1198,7 @@ function transformAbout(html) {
         <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
       </div>
       <div class="st-tripadvisor__actions">
-        <a class="st-tripadvisor__link" href="${tripadvisorListing}" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read the full reviews</span><span lang="vi">Đọc đánh giá đầy đủ</span></a>
+        <a class="st-tripadvisor__link" href="${tripadvisorListing}" id="st-tripadvisor-full-reviews" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read the full reviews</span><span lang="vi">Đọc đánh giá đầy đủ</span></a>
         <a class="st-tripadvisor__link st-tripadvisor__link--outline" href="https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Write a Tripadvisor review</span><span lang="vi">Viết đánh giá trên Tripadvisor</span></a>
       </div>
     </article>
@@ -1548,15 +1549,18 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     knowsAbout: ["Bespoke tailoring", "Clothing alterations", "European suiting cloth", "Vietnamese silk", "Fittings and pattern cutting"],
     sameAs: officialProfiles.map(([, url]) => url)
   };
-  business.hasOfferCatalog = {
-    "@type": "OfferCatalog",
-    name: "S.T Tailor services",
-    alternateName: "Dịch vụ may đo S.T Tailor",
-    itemListElement: serviceCatalog.map(({ route: serviceRoute, labels: [name, alternateName] }) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name, alternateName, url: `https://sttailor.com${serviceRoute}`, provider: { "@id": business["@id"] } }
-    }))
-  };
+  // A change to the service directory should only update its landing pages.
+  if (["/", "/gioi-thieu/", "/dich-vu/", "/lien-he/"].includes(route)) {
+    business.hasOfferCatalog = {
+      "@type": "OfferCatalog",
+      name: "S.T Tailor services",
+      alternateName: "Dịch vụ may đo S.T Tailor",
+      itemListElement: serviceCatalog.map(({ route: serviceRoute, labels: [name, alternateName] }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, alternateName, url: `https://sttailor.com${serviceRoute}`, provider: { "@id": business["@id"] } }
+      }))
+    };
+  }
   const isCollection = showcaseHub || isGallery || ["/cam-nang-may-do/", clientCareHubRoute].includes(route);
   const pageType = route === "/gioi-thieu/" ? "AboutPage" : route === "/lien-he/" ? "ContactPage" : isCollection ? "CollectionPage" : "WebPage";
   const alternateName = pageLabels.get(route)[1];
