@@ -15629,6 +15629,21 @@ html body #main-content :is(#st-showroom-map-directions, #st-contact-channel-tit
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
   height: clamp(210px, 17vw, 240px) !important;
 }
+@media (min-width: 1025px) {
+  html body #main-content .st-contact-info-map { row-gap: 28px !important; }
+  html body #main-content .st-contact-info { display: grid; gap: 12px; }
+  html body #main-content .st-contact-map { align-self: center; }
+  html body #main-content .st-contact-info > .st-contact-item { margin: 0 !important; }
+  html body #main-content .st-contact-info .st-contact-item h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-block-end: 5px !important;
+    font-size: 16px !important;
+  }
+  html body #main-content .st-contact-info .st-contact-item h2 > [lang="vi"] { margin: 0 !important; }
+}
 html body #main-content .st-contact-map__note {
   grid-column: 1 / -1;
   margin: 0 !important;
