@@ -16,13 +16,18 @@ if (reviewFrame) {
   const setReviewUnavailable = (unavailable) => {
     if (reviewUnavailable === unavailable) return;
     reviewUnavailable = unavailable;
+    tripadvisorEmbed.toggleAttribute("data-reviews-unavailable", unavailable);
     if (!unavailable) reviewStatus.replaceChildren();
     else if (reachedReviewPreview) announceReviewUnavailable();
+  };
+  const armReviewDeadline = () => {
+    window.clearTimeout(reviewDeadline);
+    reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
   };
   const watchReviewPreview = () => {
     reachedReviewPreview = true;
     if (reviewUnavailable) announceReviewUnavailable();
-    else if (!reviewsReady) reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
+    else if (!reviewsReady) armReviewDeadline();
   };
   // A blocked frame cannot send status, and some browsers never report its error.
   if (typeof IntersectionObserver === "function") {
@@ -65,6 +70,12 @@ if (reviewFrame) {
   reviewFrame.addEventListener("load", requestReviewStatus);
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) requestReviewStatus();
+  });
+  window.addEventListener("online", () => {
+    if (!reachedReviewPreview || !reviewUnavailable || reviewsReady) return;
+    setReviewUnavailable(false);
+    armReviewDeadline();
+    reviewFrame.src = reviewFrame.src;
   });
   requestReviewStatus();
 }

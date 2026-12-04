@@ -1,5 +1,15 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/doi-dau-moi-lien-he/",
+    source: "GuideGroupContactChange.html",
+    labels: ["Changing the contact for a group order", "Đổi đầu mối liên hệ cho đơn may nhóm"],
+    title: "Change the Contact for a Group Tailoring Order | S.T Tailor",
+    description: "Hand over fitting, collection and payment updates when a new person takes over a group tailoring order at S.T Tailor.",
+    descriptionVi: "Bàn giao lịch thử, lịch nhận đồ và thông tin thanh toán khi thay đầu mối phụ trách đơn may nhóm tại S.T Tailor.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and garments on display at the S.T Tailor showroom | Bàn tư vấn và trang phục trưng bày tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/dau-moi-va-thong-tin-thu-do/",
     source: "GuideGroupFittingCoordinator.html",
     labels: ["Coordinating fittings for a group", "Điều phối lịch thử đồ theo nhóm"],

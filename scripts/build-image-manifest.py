@@ -30,6 +30,12 @@ GALLERY_COMPACT_THUMBNAILS = {
     "st-tailor-gallery-brocade-dinner-jacket",
     "st-tailor-gallery-ceremonial-jacket-frame",
 }
+# This textured cloth appears in the first mobile row of the jacket album.
+# At its responsive widths, AVIF q64 is smaller than WebP q78 and retains
+# more reference detail by PSNR. WebP remains available for all widths.
+GALLERY_TILE_AVIF_QUALITY = {
+    "2026/11/st-tailor-slate-jacket-rounded-pocket-flap.webp": 64,
+}
 # Keep a 240px candidate so high-DPR mobile headers do not jump from 160px
 # straight to a 320px logo for a roughly 70–100px rendered mark.
 ICON_WIDTHS = (96, 160, 240, 320)
@@ -171,9 +177,10 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool]) -> tuple[str, dict[
                      "width": variant["width"]}
                     for variant in variants if variant["width"] >= min(1200, width)
                 ]
-            elif feature_image:
+            elif feature_image or asset in GALLERY_TILE_AVIF_QUALITY:
+                avif_quality = GALLERY_TILE_AVIF_QUALITY.get(asset, 58)
                 entry["responsive_avif"] = [
-                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=58), "width": variant["width"]}
+                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=avif_quality), "width": variant["width"]}
                     for variant in variants if variant["width"] <= 1200
                 ]
             if home_card:

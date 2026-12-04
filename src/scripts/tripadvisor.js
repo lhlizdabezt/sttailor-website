@@ -95,7 +95,7 @@ function updateWidget() {
     reviewTitle = document.createElement(reviews.tagName === "DL" ? "dt" : "div");
     reviewTitle.className = "widSSPH11";
     reviewTitle.setAttribute("data-review-heading-fallback", "");
-    reviewTitle.textContent = "Recent Tripadvisor reviews";
+    reviewTitle.textContent = "Recent Tripadvisor review titles";
     reviews.prepend(reviewTitle);
   }
   if (reviewTitle && !reviewTitle.querySelector(".st-tripadvisor__review-heading")) {
@@ -115,7 +115,7 @@ function updateWidget() {
     for (const node of [...reviewTitle.childNodes]) {
       if (node !== visibleHeading) visibleHeading.insertBefore(node, vietnamese);
     }
-    addVietnameseLabel(visibleHeading, "Đánh giá gần đây của khách");
+    addVietnameseLabel(visibleHeading, "Tiêu đề đánh giá gần đây");
   }
   if (reviewList) {
     // Safari can omit a list's role when its visual bullets are suppressed.

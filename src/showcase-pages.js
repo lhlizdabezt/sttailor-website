@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/du-an/trang-phuc-hoi-nghi/tu-phien-hop-den-tiec-chieu-dai/",
+    section: "client-work",
+    source: "ShowcaseConferenceReception.html",
+    labels: ["From a conference session to a reception", "Từ phiên họp đến tiệc chiêu đãi"],
+    title: "Conference and Reception Attire in Ho Chi Minh City | S.T Tailor",
+    description: "Plan a tailored outfit for daytime sessions and an evening reception in Ho Chi Minh City. Check the invitation, layers and fitting before you travel.",
+    summary: ["When a conference day ends with a reception, compare the two dress codes before deciding what to pack and what to commission. This showroom portrait shows a navy suit as an example of daytime business dress.", "Khi một ngày hội nghị kết thúc bằng tiệc chiêu đãi, hãy so yêu cầu về trang phục của hai dịp trước khi quyết định mang theo hay đặt may món nào. Ảnh chụp tại nhà may minh họa trang phục công vụ ban ngày với bộ suit navy."],
+    image: "/media/2026/09/st-tailor-archive-navy-formal-profile.jpg",
+    imageAlt: "Profile portrait of a navy suit with a white shirt and burgundy tie | Chân dung góc nghiêng trong suit navy phối sơ mi trắng và cà vạt đỏ rượu"
+  },
+  {
+    route: "/san-pham/suit-nau-nhat-lai-lat/nep-lat-tren-giay-buoc-day/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseLightBrownTrouserTurnUp.html",
+    labels: ["A trouser turn-up above a leather lace-up", "Lai lật quần tây trên giày da buộc dây"],
+    title: "Trouser Turn-Up on a Light Brown Suit | S.T Tailor",
+    description: "Look closely at the folded hem of this light brown S.T Tailor suit. Compare turn-up depth and how the crease meets a leather lace-up at a fitting.",
+    summary: ["The light brown trouser leg ends in a visible fold above a brown lace-up. This close view lets you compare the depth of the fold with the space between the trouser hem and the shoe.", "Ống quần nâu nhạt kết thúc bằng nếp lật rõ phía trên giày buộc dây màu nâu. Ảnh cận giúp so độ cao của nếp lật với khoảng cách từ lai quần đến giày."],
+    image: "/media/2026/09/st-tailor-archive-founder-one.jpeg",
+    imageAlt: "Turned-up brown trouser hems above brown lace-up leather shoes | Lai lật của quần nâu phía trên giày da buộc dây màu nâu"
+  },
+  {
     route: "/du-an/trang-phuc-hoi-nghi/",
     section: "client-work",
     source: "ShowcaseConferenceTailoring.html",

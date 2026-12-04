@@ -1,7 +1,7 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
 import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, webcrypto } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
@@ -470,14 +470,22 @@ if (!robotsText.includes(`User-agent: *\nAllow: /\nContent-Signal: ${contentSign
 // race must not insert a second container (which would duplicate vendor tags).
 const gtmInline = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .find((match) => match[1].includes("'gtm.start'"))?.[1];
+const pageEventIds = new Set();
 if (!gtmInline) failures.push("Built GTM loader is missing.");
 else for (const useIdle of [true, false]) {
   const handlers = {}, scheduled = [], inserted = [];
   const addEventListener = (event, callback) => { handlers[event] = callback; };
-  const browserWindow = { addEventListener, setTimeout: (callback) => scheduled.push(callback), requestAnimationFrame: (callback) => callback() };
+  const browserWindow = { crypto: webcrypto, addEventListener, setTimeout: (callback) => scheduled.push(callback), requestAnimationFrame: (callback) => callback() };
   if (useIdle) browserWindow.requestIdleCallback = (callback) => scheduled.push(callback);
   const browserDocument = { readyState: "loading", visibilityState: "visible", addEventListener, createElement: () => ({}), getElementsByTagName: () => [{ parentNode: { insertBefore: (script) => inserted.push(script) } }] };
-  runInNewContext(gtmInline, { window: browserWindow, document: browserDocument });
+  class SameMillisecond extends Date { constructor() { super(0); } }
+  runInNewContext(gtmInline, { window: browserWindow, document: browserDocument, Date: SameMillisecond });
+  const [pageStart] = browserWindow.dataLayer;
+  if (pageStart.event !== "gtm.js" || pageStart["gtm.start"] !== 0 ||
+      !/^[a-f0-9]{32}$/.test(pageStart.st_page_event_id) || pageEventIds.has(pageStart.st_page_event_id)) {
+    failures.push("GTM must queue a unique page event ID before loading, even when documents start in the same millisecond.");
+  }
+  pageEventIds.add(pageStart.st_page_event_id);
   const earlyEvent = { event: "contact_click", contact_method: "whatsapp" };
   browserWindow.dataLayer.push(earlyEvent);
   if (inserted.length) failures.push("GTM downloads before load or visitor interaction.");
@@ -497,6 +505,7 @@ if (galleryGtm) {
   const handlers = {}, timers = new Map(), inserted = [];
   const addEventListener = (event, callback) => { handlers[event] = callback; };
   const browserWindow = {
+    crypto: webcrypto,
     addEventListener,
     setTimeout: (callback, delay) => timers.set(delay, callback),
     requestAnimationFrame: (callback) => callback(),

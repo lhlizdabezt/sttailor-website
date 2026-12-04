@@ -12875,6 +12875,7 @@ html body #main-content .st-tripadvisor__status {
 }
 html body #main-content .st-tripadvisor__status:not(:empty) { margin-block-start: 12px; padding: 8px; border-block-start: 1px solid #d0ad86; }
 html body #main-content .st-tripadvisor__status > [lang="vi"] { display: block; margin-block-start: 2px; }
+html body #main-content .st-tripadvisor__embed[data-reviews-unavailable] .st-tripadvisor__embed-link { border-color: #795035; background: #f6e8d4; }
 html body #main-content .st-tripadvisor__embed-link:is(:hover, :focus-visible) { background: #f2e2cb; }
 html body #main-content .st-tripadvisor__embed-link:focus-visible { outline: 3px solid #764225 !important; outline-offset: 3px !important; }
 html body .st-tripadvisor__frame {

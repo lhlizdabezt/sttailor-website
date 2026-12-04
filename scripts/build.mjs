@@ -112,8 +112,11 @@ function fingerprintedAsset(href, contents) {
 }
 
 const googleTagManagerHead = (paintWindow) => `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i,p){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var started=false;function load(){if(started)return;started=true;var f=d.getElementsByTagName(s)[0],
+<script>(function(w,d,s,l,i,p){
+// Concurrent documents can start in the same millisecond and share GTM's event sequence.
+const pageEventId=Array.from(w.crypto.getRandomValues(new Uint32Array(4)),word=>word.toString(16).padStart(8,'0')).join('');
+w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),st_page_event_id:pageEventId,event:'gtm.js'});
+var started=false;function load(){if(started)return;started=true;var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;j.fetchPriority='low';f.parentNode.insertBefore(j,f);
 }function schedule(){
@@ -1195,7 +1198,7 @@ function transformAbout(html) {
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
         </div>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
-        <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
+        <template data-review-unavailable>The preview is unavailable. You can still read the reviews on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Bạn vẫn có thể đọc đánh giá trên Tripadvisor.</span></template>
       </div>
       <div class="st-tripadvisor__actions">
         <a class="st-tripadvisor__link" href="${tripadvisorListing}" id="st-tripadvisor-full-reviews" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read the full reviews</span><span lang="vi">Đọc đánh giá đầy đủ</span></a>
@@ -1285,7 +1288,23 @@ function editorialImagePaths(html) {
 }
 
 function galleryDetailImagePaths(html) {
-  return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
+  return galleryDetailLinks(html).map(([, src]) => src);
+}
+
+function galleryDetailLinks(html) {
+  return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
+}
+
+function galleryCloseUpMetadata(html) {
+  return galleryDetailLinks(html).map(([, src, english, vietnamese]) => {
+    const { width, height } = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+    return {
+      "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`,
+      name: xmlUnescape(english), alternateName: xmlUnescape(vietnamese),
+      width: { "@type": "QuantitativeValue", value: width, unitText: "px" },
+      height: { "@type": "QuantitativeValue", value: height, unitText: "px" }
+    };
+  });
 }
 
 function leadImagePreload(html) {
@@ -1587,6 +1606,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
   if (isGallery) {
+    const closeUpImages = galleryCloseUpMetadata(body);
+    if (closeUpImages.length) webPage.associatedMedia = closeUpImages;
     const album = galleryAlbums.find((entry) => entry.route === route);
     const entries = album ? galleryAlbumSections(album.id).map((section) => ({ ...section, route: `${route}#${section.id}` })) : galleryAlbums;
     const items = entries.map(({ route: href, labels: [name, alternateName] }, index) => ({
