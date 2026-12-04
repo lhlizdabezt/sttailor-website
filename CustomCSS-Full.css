@@ -15633,6 +15633,53 @@ html body .st-footer.st-footer-v8 .st-footer-directory h2 > span[lang="vi"] { fo
 @media (max-width: 820px) { .st-footer-directory__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .st-footer-directory__groups { grid-template-columns: minmax(0, 1fr); } }
 
+.st-gallery-numpad__group {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.st-gallery-numpad__group + .st-gallery-numpad__group {
+  margin-block-start: clamp(28px, 4vw, 54px);
+}
+
+html body #main-content .st-gallery-numpad__group > h3 {
+  margin: 0 0 clamp(12px, 2vw, 22px);
+  padding-block-start: 12px;
+  border-block-start: 1px solid #b99672;
+  color: #382017 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 500 clamp(23px, 2.3vw, 34px)/1.2 var(--st-wordmark) !important;
+}
+
+html body #main-content .st-gallery-numpad__group > h3 > [lang="vi"] {
+  display: block;
+  margin-block-start: 5px;
+  color: #624330 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 500 16px/1.4 var(--st-vietnamese) !important;
+}
+
+.st-gallery-close-up-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  flex-basis: 100%;
+  color: inherit;
+  font: 500 15px/1.45 var(--st-vietnamese);
+}
+
+.st-gallery-close-up-count > [lang="vi"] { font-size: 14px; }
+
+.st-gallery-album__title > .st-gallery-close-up-count {
+  margin-block-start: 12px;
+  color: var(--album-accent);
+}
+
+html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption > [lang="vi"] {
+  font-size: .94em;
+}
+
 .st-gallery-page--single .st-gallery-album {
   --album-text: #3a2015;
   --album-accent: #693d29;

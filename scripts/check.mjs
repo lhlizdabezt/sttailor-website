@@ -11,7 +11,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
-import { galleryAlbumRoute, galleryAlbums, galleryRoute, gallerySeriesMoves } from "../src/gallery-albums.js";
+import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute, gallerySeriesMoves } from "../src/gallery-albums.js";
 import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
@@ -758,6 +758,12 @@ for (const removedBlock of ["album-archive", "album-client-feedback", "st-galler
 if (galleryAlbums.length !== 12 || (gallery.match(/st-gallery-numpad__card/g) ?? []).length !== galleryAlbums.length) {
   failures.push("The Gallery navigator must link to exactly twelve albums.");
 }
+const chapterGroups = [...gallery.matchAll(/<section class="st-gallery-numpad__group" aria-labelledby="gallery-([\w-]+)">([\s\S]*?)<\/section>/g)];
+if (chapterGroups.length !== galleryGroups.length || chapterGroups.some(([, id, markup], index) => {
+  const group = galleryGroups[index];
+  const albums = [...markup.matchAll(/<a id="album-([\w-]+)"/g)].map(([, album]) => album);
+  return id !== group.id || !markup.includes(`<h3 id="gallery-${id}">`) || albums.join() !== group.albums.join();
+})) failures.push("Each Gallery subject heading must introduce its complete set of albums in order.");
 if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Explore twelve albums ') || !gallery.includes('<span lang="vi">Khám phá mười hai album ')) {
   failures.push("The Gallery introduction must describe the twelve albums in both languages.");
 }
@@ -774,6 +780,10 @@ const galleryImageTags = [...galleryArchive.matchAll(/<img\b[^>]*\bsrc="(\/media
 const galleryContentImages = galleryImageTags.filter((match) => !match[1].includes("logo-sttailor") && !match[1].endsWith("/LinkedInLogo.png"));
 const galleryImageSources = new Set(galleryContentImages.map((image) => image[1]));
 if (galleryImageSources.size !== galleryContentImages.length) failures.push("Gallery repeats an editorial image.");
+const overviewFigures = [...galleryArchive.matchAll(/<figure\b[^>]*\bclass="[^"]*\bst-album-grid__item\b[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
+if (overviewFigures.some(([figure]) => !/<figcaption\b[^>]*>[\s\S]+?<span lang="vi">[^<]+<\/span>[\s\S]*?<\/figcaption>/i.test(figure))) {
+  failures.push("Each overview photograph needs a visible bilingual caption.");
+}
 const galleryCloseUpLinks = [...galleryArchive.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
 const galleryCloseUpSources = new Set(galleryCloseUpLinks.map(([, src]) => src));
 if (galleryCloseUpLinks.length !== showroomDetailCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
@@ -798,6 +808,15 @@ if (chapterCounts.size !== galleryAlbums.length || galleryAlbums.some(({ route }
 }
 for (const { id, route, cover } of galleryAlbums) {
   const album = publishedAlbums.get(id);
+  const card = gallery.match(new RegExp(`<a id="album-${id}"[^>]*>(.*?)<\\/a>`))?.[1] ?? "";
+  const detailCount = (album.match(/data-gallery-close-up>/g) ?? []).length;
+  const printedCloseUps = (markup) => {
+    const match = markup.match(/class="st-gallery-close-up-count"><span lang="en">(\d+) close-ups?<\/span>\s*<span lang="vi">(\d+) ảnh cận cảnh<\/span>/);
+    return match ? (match[1] === match[2] ? Number(match[1]) : NaN) : 0;
+  };
+  if (printedCloseUps(card) !== detailCount || printedCloseUps(album) !== detailCount) {
+    failures.push(`Gallery must account for linked close-ups in both languages on the card and album: ${route}`);
+  }
   const image = galleryContentImages.find(([, src]) => src === `/media/${cover}`)?.[0];
   const imageAlt = image?.match(/\salt="([^"]+)"/)?.[1];
   const albumMetaAlt = album.match(/<meta property="og:image:alt" content="([^"]+)"/i)?.[1];
@@ -829,6 +848,12 @@ for (const { id, route, cover } of galleryAlbums) {
   const schema = JSON.parse(album.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] ?? "{}")["@graph"] ?? [];
   const seriesList = schema.find((entity) => entity["@id"] === `${canonical}#photo-series`);
   const page = schema.find((entity) => entity["@id"] === `${canonical}#webpage`);
+  const details = page?.associatedMedia ?? [];
+  if (details.length !== detailCount || details.some(({ contentUrl, name, alternateName, caption }) =>
+    !album.includes(`href="${contentUrl?.replace("https://sttailor.com", "")}" data-gallery-close-up`) ||
+    !name || !alternateName || caption !== `${name} | ${alternateName}`)) {
+    failures.push(`Gallery must describe each linked close-up in structured data: ${route}`);
+  }
   const seriesItems = seriesList?.itemListElement ?? [];
   if (seriesList?.["@type"] !== "ItemList" || page?.mainEntity?.["@id"] !== seriesList["@id"] ||
     seriesList.numberOfItems !== sections.size || seriesItems.length !== seriesLinks.length ||

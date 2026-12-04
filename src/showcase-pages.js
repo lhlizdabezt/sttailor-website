@@ -41,6 +41,39 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseIvoryShirtUntucked.html",
+    labels: ["The curved hem of the ivory point-collar shirt", "Lai cong của sơ mi màu ngà cổ nhọn"],
+    title: "Ivory Point-Collar Shirt with a Curved Hem | S.T Tailor",
+    description: "See the curved hem on a finished ivory S.T Tailor shirt. Use its side view to compare the length worn untucked, tucked in or under a jacket.",
+    summary: ["The angled view of this finished ivory shirt shows the line from the side seam to the lower front. That curve is especially easy to see when the shirt is worn outside the trousers.", "Ảnh chụp nghiêng chiếc sơ mi màu ngà đã hoàn thiện cho thấy đường lai từ sườn xuống thân trước. Đường cong này hiện rõ nhất khi thả áo ngoài quần."],
+    image: "/media/2026/11/st-tailor-ivory-point-collar-shirt-three-quarter.jpg",
+    imageAlt: "Ivory point-collar shirt on a form, seen at an angle showing the curved hem and long button cuffs | Sơ mi màu ngà cổ nhọn trên ma-nơ-canh, nhìn nghiêng để thấy lai cong và măng sét cài khuy"
+  },
+  {
+    route: "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/",
+    section: "client-work",
+    source: "ShowcaseShowroomHandoverPieces.html",
+    labels: ["Collecting several tailored pieces at the showroom", "Đối chiếu từng món khi nhận đồ tại nhà may"],
+    title: "Collecting Bespoke Garments at the Showroom | S.T Tailor",
+    description: "See a handover in the S.T Tailor client archive and learn how to check several tailored pieces before leaving the Le Thanh Ton showroom.",
+    summary: ["A second photograph from the handover shows the client and an S.T Tailor team member holding the garment bag together. If you are collecting more than one outfit, use the time before packing to match each item to its set.", "Ảnh thứ hai của buổi bàn giao ghi lại khách và đại diện S.T Tailor cùng cầm túi đựng trang phục. Nếu nhận nhiều bộ, hãy dành thời gian trước khi đóng túi để đối chiếu từng món với bộ tương ứng."],
+    image: "/media/2026/09/st-tailor-gallery-international-client-two.jpg",
+    imageAlt: "A client and an S.T Tailor team member facing the camera with a garment bag at the showroom | Khách và đại diện S.T Tailor nhìn về phía máy ảnh, tay cầm túi đựng trang phục tại nhà may"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/",
+    section: "client-work",
+    source: "ShowcaseConferenceGroupPhoto.html",
+    labels: ["Tailoring for an official group photograph", "May đo trang phục cho ảnh tập thể chính thức"],
+    title: "Tailored Attire for Official Delegation Photographs | S.T Tailor",
+    description: "Plan a coherent suit palette, visible details and fitting checks for official delegation photographs in Ho Chi Minh City.",
+    summary: ["For an official group photograph, agree on the degree of coordination before anyone orders cloth. The grey, charcoal and navy swatches shown here are examples from our showroom for comparing tone under the same light.", "Với ảnh tập thể chính thức, hãy thống nhất mức độ đồng bộ trước khi mỗi người chọn vải. Các mẫu xám, xám than và navy trong hình là ví dụ tại nhà may để so sắc độ dưới cùng nguồn sáng."],
+    image: photoSource("grey-and-navy-cloth-books"),
+    imageAlt: "Open cloth books with grey, navy and charcoal suiting swatches under the same light at S.T Tailor | Các sổ mẫu vải suit xám, navy và xám than mở dưới cùng nguồn sáng tại S.T Tailor"
+  },
+  {
     route: "/san-pham/quan-tay-toi-mau/nep-ly-la-than-truoc/",
     section: "shirts-and-trousers",
     source: "ShowcaseDarkTrouserCrease.html",

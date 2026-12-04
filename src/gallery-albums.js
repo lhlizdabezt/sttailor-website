@@ -74,7 +74,7 @@ export const galleryAlbums = [
       "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder.",
       "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống."
     ],
-    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
   },
   {
     id: "trousers",
@@ -119,7 +119,7 @@ export const galleryAlbums = [
       "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. The album brings together Vitale Barberis Canonico sample books, silk, linings and the references the showroom uses when discussing colour and drape.",
       "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Album tập hợp sổ mẫu Vitale Barberis Canonico, lụa, vải lót và những mẫu nhà may dùng khi trao đổi về màu sắc và độ rủ."
     ],
-    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/"]
+    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
   },
   {
     id: "fitting",
@@ -149,7 +149,7 @@ export const galleryAlbums = [
       "From a private consultation to the moment a garment leaves the showroom, these photographs show the people involved in the work. The client portraits are a chance to see how a tailored jacket, shirt or suit looks in the setting it was made for.",
       "Từ buổi tư vấn riêng đến lúc bàn giao trang phục, những bức ảnh này ghi lại những người tham gia vào quá trình may đo. Ảnh chân dung cho thấy áo khoác, sơ mi và suit khi khách mặc trong bối cảnh sử dụng."
     ],
-    related: ["/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/gallery/trang-phuc-bieu-dien/"]
   },
   {
     id: "stagewear",
@@ -182,6 +182,12 @@ export const galleryAlbums = [
     related: ["/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
+
+export const galleryGroups = [
+  { id: "garments", labels: ["Garments", "Trang phục"], albums: ["tuxedo", "suits", "womenswear", "occasionwear", "shirts-trousers", "trousers"] },
+  { id: "cloth-and-fitting", labels: ["Cloth, construction and fitting", "Chất liệu, kỹ thuật may và thử đồ"], albums: ["jacket-craft", "cloth", "fitting"] },
+  { id: "clients-and-showroom", labels: ["Clients, collaborations and the showroom", "Khách hàng, dự án hợp tác và nhà may"], albums: ["appointments", "stagewear", "showroom"] }
+];
 
 // Series keep their original fragment when moving to a more specific album.
 export const gallerySeriesMoves = new Map([

@@ -7,6 +7,7 @@ if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
   const unavailableNote = tripadvisorEmbed.querySelector("[data-review-unavailable]");
   const loadingNote = tripadvisorEmbed.querySelector("[data-review-loading]");
+  const loadedNote = tripadvisorEmbed.querySelector("[data-review-loaded]");
   const reviewStatus = tripadvisorEmbed.querySelector("[role='status']");
   const retryButton = tripadvisorEmbed.querySelector(".st-tripadvisor__retry");
   let reviewsReady = false;
@@ -56,6 +57,7 @@ if (reviewFrame) {
     if (document.activeElement === outgoing) return;
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
+    if (reviewsReady) reviewStatus.replaceChildren();
   };
   for (const item of [fallback, reviewFrame]) {
     item?.addEventListener("blur", () => requestAnimationFrame(updateReviewVisibility));
@@ -65,13 +67,16 @@ if (reviewFrame) {
     const status = event.data;
     if (status?.type !== "st-tailor-tripadvisor-status" || typeof status.ready !== "boolean") return;
     if (status.ready && (!Number.isSafeInteger(status.height) || status.height < 1)) return;
+    const wasReady = reviewsReady;
     reviewsReady = status.ready;
     // Allow longer excerpts and enlarged text to reflow without a nested scroll area.
     reviewHeight = reviewsReady ? Math.min(status.height, 3200) : 0;
     if (reviewsReady || status.unavailable === true) {
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
-      if (reviewsReady) reviewStatus.replaceChildren();
+      if (reviewsReady && !wasReady && document.activeElement === fallback) {
+        reviewStatus.replaceChildren(loadedNote.content.cloneNode(true));
+      }
     }
     updateReviewVisibility();
   });

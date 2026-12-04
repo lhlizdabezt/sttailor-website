@@ -11,8 +11,8 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
-import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-albums.js";
-import { showroomDetailCloseUps } from "../src/showroom-detail-bundles.js";
+import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute } from "../src/gallery-albums.js";
+import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
@@ -870,6 +870,17 @@ function applyGalleryAltText(html) {
   return rendered;
 }
 
+function captionGalleryOverview(html) {
+  const overviewFigure = /<figure\b[^>]*\bclass="[^"]*\bst-album-grid__item\b[^"]*"[^>]*>[\s\S]*?<\/figure>/gi;
+  return html.replace(overviewFigure, (figure) => {
+    if (/<figcaption\b/i.test(figure)) return figure;
+    const alt = figure.match(/<img\b[^>]*\balt="([^"]+)"/i)?.[1];
+    const [english, vietnamese] = alt?.split(" | ") ?? [];
+    if (!english || !vietnamese) throw new Error(`Missing bilingual Gallery caption source: ${alt}`);
+    return figure.replace(/<\/figure>$/i, `<figcaption>${english}<span lang="vi">${vietnamese}</span></figcaption></figure>`);
+  });
+}
+
 function figureForAsset(html, filename) {
   const matcher = new RegExp(`<figure\\b[^>]*>(?:(?!<\\/figure>)[\\s\\S])*?${escapeRegex(filename)}(?:(?!<\\/figure>)[\\s\\S])*?<\\/figure>`, "i");
   const match = matcher.exec(html);
@@ -980,7 +991,7 @@ function prepareGalleryPictures(html) {
 </section>`;
   const filmInsertAt = womenswear.start + womenswearGrid.end;
   html = `${html.slice(0, filmInsertAt)}${filmMarkup}${html.slice(filmInsertAt)}`;
-  return appendGalleryCollections(applyGalleryAltText(html));
+  return appendGalleryCollections(captionGalleryOverview(applyGalleryAltText(html)));
 }
 
 const galleryOverview = { id: "album-overview", labels: ["Album overview", "Ảnh tổng quan"] };
@@ -997,11 +1008,17 @@ function galleryAlbumSections(id, hasOverview) {
   ];
 }
 
+function galleryCloseUpCount(count) {
+  if (!count) return "";
+  return `<span class="st-gallery-close-up-count"><span lang="en">${count} ${count === 1 ? "close-up" : "close-ups"}</span><span lang="vi">${count} ảnh cận cảnh</span></span>`;
+}
+
 function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, introduction, related }) {
   const fullAlbum = findElementById(source, "section", `album-${id}`);
   if (!fullAlbum) throw new Error(`Missing Gallery album: ${id}`);
   const original = source.slice(fullAlbum.start, fullAlbum.end);
   const photos = localImageTags(original).length;
+  const closeUps = galleryDetailImagePaths(original).length;
   const originalCover = figureForAsset(original, path.posix.basename(cover));
   const originalHeading = findElementByClass(original, "header", "st-gallery-album__heading");
   const headingMarkup = original.slice(originalHeading.start, originalHeading.end);
@@ -1023,6 +1040,7 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
       <div class="st-gallery-album__title">
         <p class="st-gallery-album__kicker">${photos} ${photos === 1 ? "photograph" : "photographs"}<span lang="vi">${photos} ảnh</span></p>
         <h1 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h1>
+        ${galleryCloseUpCount(closeUps)}
         <a class="st-gallery-album__guide" href="#album-photographs">View the photographs<span lang="vi">Xem hình ảnh</span></a>
       </div>
       <figure class="st-gallery-album__cover">${image}${coverCaption}</figure>
@@ -1056,7 +1074,7 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
       <a class="st-gallery-album__guide" href="${galleryRoute}#gallery-chapters">All Gallery albums<span lang="vi">Xem tất cả album</span></a>
       ${next ? adjacentAlbumLink(next, ["Next album", "Album tiếp theo"]) : ""}
     </nav>${rendered.slice(shell.closeStart)}`;
-  return { markup, photos };
+  return { markup, photos, closeUps };
 }
 
 function gallerySeriesIndex(albumId, hasOverview) {
@@ -1083,11 +1101,24 @@ function gallerySeriesIndex(albumId, hasOverview) {
 function renderGallery(source) {
   const prepared = prepareGalleryPictures(source);
   const pages = new Map();
-  const chapterCards = galleryAlbums.map((album) => {
+  const chapterCards = new Map(galleryAlbums.map((album) => {
     const { id, route, labels: [english, vietnamese], subjects: [subjects, subjectsVi] } = album;
-    const { markup, photos } = galleryAlbumMarkup(prepared, album);
+    const { markup, photos, closeUps } = galleryAlbumMarkup(prepared, album);
     pages.set(route, `<div class="st-gallery-page st-gallery-page--albums st-gallery-page--single">${markup}</div>`);
-    return `<a id="album-${id}" href="${route}" class="st-gallery-numpad__card" data-gallery-legacy><strong id="album-${id}-title">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></strong> <span class="st-gallery-numpad__subjects">${xmlEscape(subjects)}<span lang="vi">${xmlEscape(subjectsVi)}</span></span> <span class="st-gallery-numpad__count">${photos} ${photos === 1 ? "photo" : "photos"} <span lang="vi">${photos} ảnh</span></span><i aria-hidden="true">→</i></a>`;
+    const card = `<a id="album-${id}" href="${route}" class="st-gallery-numpad__card" data-gallery-legacy><strong id="album-${id}-title">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></strong> <span class="st-gallery-numpad__subjects">${xmlEscape(subjects)}<span lang="vi">${xmlEscape(subjectsVi)}</span></span> <span class="st-gallery-numpad__count">${photos} ${photos === 1 ? "photo" : "photos"} <span lang="vi">${photos} ảnh</span> ${galleryCloseUpCount(closeUps)}</span><i aria-hidden="true">→</i></a>`;
+    return [id, card];
+  }));
+  const groupedAlbums = galleryGroups.flatMap(({ albums }) => albums);
+  if (groupedAlbums.length !== chapterCards.size || new Set(groupedAlbums).size !== chapterCards.size ||
+      groupedAlbums.some((id) => !chapterCards.has(id))) {
+    throw new Error("Every Gallery album must appear in exactly one subject group.");
+  }
+  const groups = galleryGroups.map(({ id, labels: [english, vietnamese], albums }) => {
+    const headingId = `gallery-${id}`;
+    return `<section class="st-gallery-numpad__group" aria-labelledby="${headingId}">
+      <h3 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h3>
+      <div class="st-gallery-numpad__grid">${albums.map((album) => chapterCards.get(album)).join("\n      ")}</div>
+    </section>`;
   });
   const archiveAliases = [
     ["album-archive", "jacket-craft", "Archive tailoring photographs", "Ảnh may đo lưu trữ"],
@@ -1103,8 +1134,8 @@ function renderGallery(source) {
       <h2 id="st-gallery-numpad-title">Browse the albums<span lang="vi">Khám phá các album</span></h2>
       <p>Open an album to see finished garments, fabric details, fittings or photographs from the showroom.<span lang="vi">Mở từng album để xem trang phục hoàn thiện, chi tiết chất liệu, buổi thử đồ hoặc ảnh không gian nhà may.</span></p>
     </header>
-    <nav class="st-gallery-numpad__grid" aria-label="Gallery chapters | Các album ảnh">
-      ${chapterCards.join("\n      ")}
+    <nav aria-labelledby="st-gallery-numpad-title">
+      ${groups.join("\n      ")}
     </nav>
     ${archiveAliases}
     ${gallerySeriesIndex()}
@@ -1215,6 +1246,7 @@ function transformAbout(html) {
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
         <template data-review-unavailable>The preview is unavailable. You can still read the reviews on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Bạn vẫn có thể đọc đánh giá trên Tripadvisor.</span></template>
         <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
+        <template data-review-loaded>The review preview is ready.<span lang="vi">Phần xem trước đánh giá đã tải xong.</span></template>
       </div>
       <div class="st-tripadvisor__actions">
         <a class="st-tripadvisor__link" href="${tripadvisorListing}" id="st-tripadvisor-full-reviews" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read the full reviews</span><span lang="vi">Đọc đánh giá đầy đủ</span></a>
@@ -1304,19 +1336,20 @@ function editorialImagePaths(html) {
 }
 
 function galleryDetailImagePaths(html) {
-  return galleryDetailLinks(html).map(([, src]) => src);
+  return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
 }
 
-function galleryDetailLinks(html) {
-  return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
-}
+const galleryDetailDescriptions = new Map(showroomDetailCollections.flatMap(({ photos }) => photos)
+  .filter(([file]) => showroomDetailCloseUps.has(file))
+  .map(([file, english, vietnamese]) => [photoSource(file), [english, vietnamese]]));
 
 function galleryCloseUpMetadata(html) {
-  return galleryDetailLinks(html).map(([, src, english, vietnamese]) => {
+  return galleryDetailImagePaths(html).map((src) => {
     const { width, height } = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+    const [name, alternateName] = galleryDetailDescriptions.get(src);
     return {
       "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`,
-      name: xmlUnescape(english), alternateName: xmlUnescape(vietnamese),
+      name, alternateName, caption: `${name} | ${alternateName}`,
       width: { "@type": "QuantitativeValue", value: width, unitText: "px" },
       height: { "@type": "QuantitativeValue", value: height, unitText: "px" }
     };
