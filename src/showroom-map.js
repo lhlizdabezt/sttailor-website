@@ -1,9 +1,14 @@
 export const showroomCoordinates = { latitude: 10.7720874, longitude: 106.6957664 };
-export const showroomPlaceUrl = "https://maps.app.goo.gl/j8N26uiQUC4J95vT6";
 const showroomPlaceId = "ChIJ7ZRB9LQvdTER6kEMBdTRvEE";
+const showroomAddress = "S.T Tailor, Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
+export const showroomPlaceUrl = `https://www.google.com/maps/search/?${new URLSearchParams({
+  api: "1",
+  query: showroomAddress,
+  query_place_id: showroomPlaceId
+})}`;
 export const showroomDirectionsUrl = `https://www.google.com/maps/dir/?${new URLSearchParams({
   api: "1",
-  destination: "S.T Tailor, Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+  destination: showroomAddress,
   destination_place_id: showroomPlaceId
 })}`;
 

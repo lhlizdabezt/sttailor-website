@@ -2,6 +2,7 @@ import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomM
 
 const englishAddress = "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward";
 const vietnameseAddress = "Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
+const showroomPlaceHref = showroomPlaceUrl.replaceAll("&", "&amp;");
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const followHosts = ["www.facebook.com", "www.instagram.com", "wa.me", "zalo.me", "www.linkedin.com", "www.youtube.com", "www.tiktok.com", "www.pinterest.com", "www.threads.com", "www.tripadvisor.com"];
 
@@ -51,8 +52,8 @@ export function businessProfileFailures(footer, schemaGraph) {
 
   if (business.geo?.latitude !== showroomCoordinates.latitude || business.geo?.longitude !== showroomCoordinates.longitude ||
       business.hasMap !== showroomPlaceUrl ||
-      !visit.includes(`class="st-footer-v7__address-link" href="${business.hasMap}"`) ||
-      !visit.match(/<a\b[^>]*\bclass="st-footer-v7__map"[^>]*>/)?.[0].includes(` href="${business.hasMap}"`)) {
+      !visit.includes(`class="st-footer-v7__address-link" href="${showroomPlaceHref}"`) ||
+      !visit.match(/<a\b[^>]*\bclass="st-footer-v7__map"[^>]*>/)?.[0].includes(` href="${showroomPlaceHref}"`)) {
     failures.push("LocalBusiness and both footer map links must identify the same showroom");
   }
 
@@ -88,7 +89,7 @@ export function showroomMapFailures(html, footer, route) {
   }
   if (route === "/gioi-thieu/") {
     const facts = html.match(/<section\b[^>]*id="st-business-information"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-    if (!facts.includes(`href="${showroomPlaceUrl}"`) || !facts.includes(englishAddress) || !facts.includes(vietnameseAddress)) {
+    if (!facts.includes(`href="${showroomPlaceHref}"`) || !facts.includes(englishAddress) || !facts.includes(vietnameseAddress)) {
       failures.push("About must link the official bilingual address to the same showroom pin as the footer and LocalBusiness");
     }
   }

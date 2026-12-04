@@ -11,7 +11,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
-import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-albums.js";
+import { galleryAlbumRoute, galleryAlbums, galleryRoute, gallerySeriesMoves } from "../src/gallery-albums.js";
 import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
@@ -755,8 +755,20 @@ if (galleryArchive.includes("st-tailor-client-red-dinner-jacket.jpg")) failures.
 for (const removedBlock of ["album-archive", "album-client-feedback", "st-gallery-closing"]) {
   if (new RegExp(`<section[^>]+${removedBlock}`).test(galleryArchive)) failures.push(`Removed Gallery block remains: ${removedBlock}`);
 }
-if ((gallery.match(/st-gallery-numpad__card/g) ?? []).length !== 9) failures.push("Gallery 3x3 chapter navigator must contain exactly nine cards.");
-if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Nine chapters ') || !gallery.includes('<span lang="vi">Chín chương ảnh ')) failures.push("The Gallery introduction must describe its nine chapters in both languages.");
+if (galleryAlbums.length !== 12 || (gallery.match(/st-gallery-numpad__card/g) ?? []).length !== galleryAlbums.length) {
+  failures.push("The Gallery navigator must link to exactly twelve albums.");
+}
+if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Explore twelve albums ') || !gallery.includes('<span lang="vi">Khám phá mười hai album ')) {
+  failures.push("The Gallery introduction must describe the twelve albums in both languages.");
+}
+for (const [id, newAlbum] of gallerySeriesMoves) {
+  const entry = photoCollections.find((series) => series.id === id);
+  const link = 'id="' + id + '" href="' + galleryAlbumRoute(newAlbum) + '#' + id + '" data-gallery-legacy';
+  if (entry?.album !== newAlbum || !publishedAlbums.get(entry.previousAlbum)?.includes(link) ||
+      !gallery.includes(link) || !publishedAlbums.get(newAlbum)?.includes('id="' + id + '" aria-labelledby=')) {
+    failures.push('Moved Gallery series must preserve its links and have a focusable destination: ' + id);
+  }
+}
 if (pageEditorialImages.get(galleryRoute).size !== 1) failures.push("Gallery hub must show only its own cover photograph.");
 const galleryImageTags = [...galleryArchive.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi)];
 const galleryContentImages = galleryImageTags.filter((match) => !match[1].includes("logo-sttailor") && !match[1].endsWith("/LinkedInLogo.png"));
@@ -781,7 +793,7 @@ for (const { route, photos } of showroomDetailCollections) {
 }
 const chapterCounts = new Map([...gallery.matchAll(/<a id="album-[\w-]+" href="(\/gallery\/[\w-]+\/)" class="st-gallery-numpad__card" data-gallery-legacy>[^\n]*?class="st-gallery-numpad__count">(\d+) photos? <span lang="vi">(\d+) ảnh<\/span>/g)]
   .map(([, route, english, vietnamese]) => [route, english === vietnamese ? Number(english) : NaN]));
-if (chapterCounts.size !== 9 || galleryAlbums.some(({ route }) => chapterCounts.get(route) !== pageEditorialImages.get(route).size)) {
+if (chapterCounts.size !== galleryAlbums.length || galleryAlbums.some(({ route }) => chapterCounts.get(route) !== pageEditorialImages.get(route).size)) {
   failures.push("Gallery chapter cards must show the actual number of photographs in both languages.");
 }
 for (const { id, route, cover } of galleryAlbums) {
@@ -804,7 +816,7 @@ for (const { id, route, cover } of galleryAlbums) {
   const seriesIndex = album.match(/<details class="st-gallery-series-index st-gallery-series-index--album">([\s\S]*?)<\/details>/)?.[1] ?? "";
   const seriesLinks = [...seriesIndex.matchAll(/<a href="(#[^"]+)"><span lang="en">([^<]+)<\/span>\s*<span lang="vi">([^<]+)<\/span><\/a>/g)];
   const sections = new Set(photoCollections.filter(({ album }) => album === id).map((section) => `#${section.id}`));
-  sections.add("#album-overview");
+  if (album.includes('class="st-album-grid ')) sections.add("#album-overview");
   if (id === "tuxedo") sections.add("#st-gallery-client-series-title");
   if (id === "womenswear") sections.add("#st-gallery-film-title");
   const focusableTargets = new Set([...album.matchAll(/\bid="([^"]+)"[^>]*\btabindex="-1"/g)].map(([, target]) => `#${target}`));
@@ -944,7 +956,7 @@ if (Buffer.byteLength(galleryJsonLd) > 16_000 || galleryImageList?.["@type"] !==
   const { route, labels: [english, vietnamese] } = galleryAlbums[index];
   return item?.["@type"] !== "ListItem" || item.position !== index + 1 ||
     item.url !== `https://sttailor.com${route}` || item.name !== english || item.alternateName !== vietnamese;
-})) failures.push("Gallery structured data must list the nine canonical album pages and their bilingual titles.");
+})) failures.push("Gallery structured data must list all twelve canonical album pages and their bilingual titles.");
 for (const { id, route, cover } of galleryAlbums) {
   const json = publishedAlbums.get(id).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}";
   const graph = JSON.parse(json)["@graph"] ?? [];

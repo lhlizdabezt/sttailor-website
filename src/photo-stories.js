@@ -5,6 +5,7 @@ import { novemberPhotoCollections, novemberPhotoStories } from "./november-photo
 import { rawPhotoCollections, rawPhotoStories } from "./raw-photo-collections.js";
 import { fittingDetailCollections, fittingDetailsRoute, fittingDetailStories } from "./fitting-detail-stories.js";
 import { showroomDetailCollections, showroomDetailStories } from "./showroom-detail-bundles.js";
+import { gallerySeriesMoves } from "./gallery-albums.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
 const navyBlazer = "/du-an/phoi-blazer-xanh-navy/";
@@ -241,7 +242,10 @@ export const photoCollections = [
   ...portfolioCollections,
   ...garmentCollections,
   ...commissionCollections
-];
+].map((collection) => {
+  const album = gallerySeriesMoves.get(collection.id);
+  return album ? { ...collection, album, previousAlbum: collection.album } : collection;
+});
 
 const stories = [
   {

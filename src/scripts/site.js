@@ -6,19 +6,29 @@ const reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
   const unavailableNote = tripadvisorEmbed.querySelector("[data-review-unavailable]");
+  const loadingNote = tripadvisorEmbed.querySelector("[data-review-loading]");
   const reviewStatus = tripadvisorEmbed.querySelector("[role='status']");
+  const retryButton = tripadvisorEmbed.querySelector(".st-tripadvisor__retry");
   let reviewsReady = false;
   let reviewHeight = 0;
   let reviewDeadline;
   let reachedReviewPreview = false;
   let reviewUnavailable = false;
-  const announceReviewUnavailable = () => reviewStatus.replaceChildren(unavailableNote.content.cloneNode(true));
+  const announceReviewUnavailable = () => {
+    retryButton.hidden = false;
+    reviewStatus.replaceChildren(unavailableNote.content.cloneNode(true));
+  };
   const setReviewUnavailable = (unavailable) => {
     if (reviewUnavailable === unavailable) return;
     reviewUnavailable = unavailable;
     tripadvisorEmbed.toggleAttribute("data-reviews-unavailable", unavailable);
-    if (!unavailable) reviewStatus.replaceChildren();
-    else if (reachedReviewPreview) announceReviewUnavailable();
+    if (unavailable) {
+      if (reachedReviewPreview) announceReviewUnavailable();
+      return;
+    }
+    if (document.activeElement === retryButton) fallback.focus({ preventScroll: true });
+    retryButton.hidden = true;
+    reviewStatus.replaceChildren();
   };
   const armReviewDeadline = () => {
     window.clearTimeout(reviewDeadline);
@@ -61,6 +71,7 @@ if (reviewFrame) {
     if (reviewsReady || status.unavailable === true) {
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
+      if (reviewsReady) reviewStatus.replaceChildren();
     }
     updateReviewVisibility();
   });
@@ -71,12 +82,15 @@ if (reviewFrame) {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) requestReviewStatus();
   });
-  window.addEventListener("online", () => {
+  const retryReviewPreview = () => {
     if (!reachedReviewPreview || !reviewUnavailable || reviewsReady) return;
     setReviewUnavailable(false);
+    reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
     armReviewDeadline();
     reviewFrame.src = reviewFrame.src;
-  });
+  };
+  retryButton.addEventListener("click", retryReviewPreview);
+  window.addEventListener("online", retryReviewPreview);
   requestReviewStatus();
 }
 
@@ -192,8 +206,8 @@ const sectionPageTypes = {
 // guide or showcase path, so use the published document's canonical path.
 const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
 const canonicalPath = canonicalUrl ? new URL(canonicalUrl).pathname : null;
-if (canonicalPath === "/gallery/") {
-  // An old fragment can name either an album or a series inside an album.
+if (canonicalPath?.startsWith("/gallery/")) {
+  // The hub and previous album can both receive older series links.
   // The matching link also works directly when JavaScript is unavailable.
   const followOldGalleryLink = () => {
     const link = document.getElementById(window.location.hash.slice(1))?.closest("a[data-gallery-legacy]");

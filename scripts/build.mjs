@@ -183,7 +183,7 @@ const mainRoutes = [
   ["/", "Home.html", "S.T Tailor | Bespoke Tailoring in Ho Chi Minh City", "Bespoke suits, shirts, formalwear and alterations at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Private consultations available.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
   ["/gioi-thieu/", "About.html", "About S.T Tailor | Bespoke Tailoring & Alterations in HCMC", "Meet S.T Tailor in Ho Chi Minh City for bespoke suits, formalwear, clothing alterations, British and Italian cloth, Vietnamese silk and private fittings.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor"],
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
-  [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore nine bilingual photo albums of bespoke suits, eveningwear, womenswear, fabrics and fittings at S.T Tailor in Ho Chi Minh City.", galleryHeroImage, galleryHeroAlt],
+  [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore twelve photo albums from S.T Tailor in Ho Chi Minh City, covering bespoke garments, Vietnamese silk, jacket construction, fittings and stagewear.", galleryHeroImage, galleryHeroAlt],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
   ["/bang-gia/", "Pricing.html", "Bespoke Suit & Tailoring Prices in HCMC | S.T Tailor", "Compare starting prices in VND for bespoke suits, wedding suits, blazers, trousers and shirts, and see how alterations are quoted in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   ["/phuong-thuc-thanh-toan/", "Payment.html", "Payment Methods | S.T Tailor HCMC", "Pay S.T Tailor in VND cash, by bank transfer or QR, with international credit/debit cards, or via Apple Pay, Google Pay and Samsung Pay NFC payments.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
@@ -506,6 +506,7 @@ function layoutEditorialCopy(html) {
     ["header", "st-service-commission-map__head"],
     ["header", "st-bespoke-process__head"],
     ["aside", "st-service-booking"],
+    ["nav", "st-guide-next", (markup) => markup.replace(/<span lang="vi">\s*\/\s*/g, '<span lang="vi">')],
     ["aside", "st-guide-cta--visit"],
     ["aside", "st-guide-cta", (markup) => markup.replace(
       /(<a\b[^>]*>[^<]*?)(?:<span class="st-label-separator" aria-hidden="true">\/<\/span>\s*)?<span lang="vi">\s*\/?\s*/,
@@ -631,7 +632,7 @@ function transformFooter(html, route) {
       '<section class="st-footer-v7__about" aria-labelledby="st-footer-title">\n        <a class="st-footer-v7__crest" href="/" aria-label="S.T Tailor home"><img src="/media/2026/09/logo-sttailor-1000x1024.png" alt="S.T Tailor" width="1000" height="1024" loading="lazy" decoding="async"></a>'
     );
   html = html
-    .replaceAll("{{SHOWROOM_PLACE_URL}}", showroomPlaceUrl)
+    .replaceAll("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
     .replace("<!-- SHOWROOM_MAP -->", route === "/lien-he/" ? "" : showroomMapFrame(330, 234, "st-footer-showroom-address"));
   return replaceVisibleAtelier(html);
 }
@@ -841,9 +842,12 @@ const galleryAltText = {
 };
 
 function galleryPhotoAlt(cover) {
-  const alt = galleryAltText[path.posix.basename(cover)];
-  if (!alt?.includes(" | ")) throw new Error(`Gallery image needs a verified bilingual description: ${cover}`);
-  return alt;
+  const archivedAlt = galleryAltText[path.posix.basename(cover)];
+  if (archivedAlt?.includes(" | ")) return archivedAlt;
+  const photo = photoCollections.flatMap(({ photos }) => photos)
+    .find(([file]) => photoSource(file) === `/media/${cover}`);
+  if (photo?.[1] && photo?.[2]) return photo.slice(1).join(" | ");
+  throw new Error(`Gallery image needs a verified bilingual description: ${cover}`);
 }
 
 const routes = [
@@ -931,7 +935,7 @@ function prepareGalleryPictures(html) {
   const archiveDetail = figureForAsset(archive, "st-tailor-archive-red-patterned-lining.jpg");
   const archiveFabric = figureForAsset(archive, "st-tailor-gallery-partner-certificate.jpg");
   const archivePlacement = [
-    ["st-tailor-archive-founder-one.jpeg", "album-shirts-trousers"],
+    ["st-tailor-archive-founder-one.jpeg", "album-trousers"],
     ["st-tailor-archive-founder-two.jpeg", "album-jacket-craft"],
     ["st-tailor-archive-founder-three.jpeg", "album-jacket-craft"],
     ["st-tailor-archive-founder-four.jpeg", "album-suits"],
@@ -985,9 +989,12 @@ const galleryHighlights = [
   { album: "womenswear", id: "st-gallery-film-title", labels: ["A fitting in motion", "Thử phom qua chuyển động"] }
 ];
 
-function galleryAlbumSections(id) {
-  return [...photoCollections, galleryOverview, ...galleryHighlights]
-    .filter((section) => section === galleryOverview || section.album === id);
+function galleryAlbumSections(id, hasOverview) {
+  return [
+    ...photoCollections.filter(({ album }) => album === id),
+    ...(hasOverview ? [galleryOverview] : []),
+    ...galleryHighlights.filter(({ album }) => album === id)
+  ];
 }
 
 function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, introduction, related }) {
@@ -1008,6 +1015,10 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
   const coverCaption = originalCover.match(/<figcaption\b[\s\S]*?<\/figcaption>/i)?.[0] ??
     `<figcaption>${xmlEscape(caption)}<span lang="vi">${xmlEscape(captionVi)}</span></figcaption>`;
   const [details, detailsVi] = introduction.map(xmlEscape);
+  const withoutCover = original.replace(originalCover, "");
+  const albumGrid = findElementByClass(withoutCover, "div", "st-album-grid");
+  if (!albumGrid) throw new Error(`Missing overview grid for Gallery album: ${id}`);
+  const hasOverview = localImageTags(withoutCover.slice(albumGrid.start, albumGrid.end)).length > 0;
   const hero = `<header class="st-gallery-album__hero">
       <div class="st-gallery-album__title">
         <p class="st-gallery-album__kicker">${photos} ${photos === 1 ? "photograph" : "photographs"}<span lang="vi">${photos} ảnh</span></p>
@@ -1021,16 +1032,15 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
       ${originalLink}
     </div>
     <h2 id="album-photographs" class="st-gallery-album__photos-title" tabindex="-1">Photographs<span lang="vi">Hình ảnh</span></h2>
-    ${gallerySeriesIndex(id)}`;
+    ${gallerySeriesIndex(id, hasOverview)}`;
   const actions = related.map((href) => {
     const [name, translation] = href.endsWith("#loi-vao-nha-may") ? ["Find the showroom entrance", "Xem lối vào nhà may"] : pageLabels.get(href);
     return `<a class="st-gallery-album__guide" href="${href}">${xmlEscape(name)}<span lang="vi">${xmlEscape(translation)}</span></a>`;
   });
-  const albumGrid = findElementByClass(original, "div", "st-album-grid");
-  if (!albumGrid) throw new Error(`Missing overview grid for Gallery album: ${id}`);
   const overview = `<h3 class="st-gallery-album__overview" id="${galleryOverview.id}" tabindex="-1">${galleryOverview.labels[0]}<span lang="vi">${galleryOverview.labels[1]}</span></h3>`;
-  const rendered = `${original.slice(0, albumGrid.start)}${overview}${original.slice(albumGrid.start)}`
-    .replace(originalCover, "").replace(headingMarkup, hero);
+  const rendered = (withoutCover.slice(0, albumGrid.start) +
+    (hasOverview ? overview + withoutCover.slice(albumGrid.start, albumGrid.end) : "") +
+    withoutCover.slice(albumGrid.end)).replace(headingMarkup, hero);
   const shell = findElementByClass(rendered, "div", "st-gallery-shell");
   const albumPosition = galleryAlbums.findIndex((album) => album.id === id);
   const previous = galleryAlbums[albumPosition - 1];
@@ -1043,23 +1053,27 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
     </nav>
     <nav class="st-gallery-album__actions st-gallery-album__siblings" aria-label="Album navigation | Điều hướng album">
       ${previous ? adjacentAlbumLink(previous, ["Previous album", "Album trước"]) : ""}
-      <a class="st-gallery-album__guide" href="${galleryRoute}#gallery-chapters">All nine Gallery albums<span lang="vi">Xem cả chín album</span></a>
+      <a class="st-gallery-album__guide" href="${galleryRoute}#gallery-chapters">All Gallery albums<span lang="vi">Xem tất cả album</span></a>
       ${next ? adjacentAlbumLink(next, ["Next album", "Album tiếp theo"]) : ""}
     </nav>${rendered.slice(shell.closeStart)}`;
   return { markup, photos };
 }
 
-function gallerySeriesIndex(albumId) {
-  const series = albumId ? galleryAlbumSections(albumId) : [
+function gallerySeriesIndex(albumId, hasOverview) {
+  const series = albumId ? [
+    ...galleryAlbumSections(albumId, hasOverview),
+    ...photoCollections.filter(({ previousAlbum }) => previousAlbum === albumId)
+  ] : [
     ...galleryAlbums.flatMap(({ id }) => photoCollections.filter(({ album }) => album === id)),
     ...galleryHighlights
   ];
-  const links = series.map(({ id, album, labels: [english, vietnamese] }) => {
-    const destination = albumId ? `href="#${id}"` : `id="${id}" href="${galleryAlbumRoute(album)}#${id}" data-gallery-legacy`;
-    const legacyHeading = !albumId && !galleryHighlights.some((highlight) => highlight.id === id) ? ` id="${id}-title"` : "";
+  const links = series.map(({ id, album, previousAlbum, labels: [english, vietnamese] }) => {
+    const external = !albumId || albumId === previousAlbum;
+    const destination = external ? `id="${id}" href="${galleryAlbumRoute(album)}#${id}" data-gallery-legacy` : `href="#${id}"`;
+    const legacyHeading = external && !galleryHighlights.some((highlight) => highlight.id === id) ? ` id="${id}-title"` : "";
     return `<li><a ${destination}><span lang="en"${legacyHeading}>${xmlEscape(english)}</span><span lang="vi">${xmlEscape(vietnamese)}</span></a></li>`;
   });
-  if (albumId) links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All nine Gallery albums</span><span lang="vi">Xem cả chín album</span></a></li>`);
+  if (albumId) links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All Gallery albums</span><span lang="vi">Xem tất cả album</span></a></li>`);
   return `<details class="st-gallery-series-index${albumId ? " st-gallery-series-index--album" : ""}">
     <summary><span lang="en">${albumId ? "Find a photo series" : "Browse individual photo series"}</span><span lang="vi">${albumId ? "Tìm theo bộ ảnh" : "Xem từng bộ ảnh"}</span></summary>
     <ul>${links.join("\n")}</ul>
@@ -1115,7 +1129,7 @@ function transformAbout(html) {
   html = removeElementByClass(html, "section", "st-lux-gallery-redirect");
   html = removeElementByClass(html, "section", "st-lux-appointment");
   html = html
-    .replace("{{SHOWROOM_PLACE_URL}}", showroomPlaceUrl)
+    .replace("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
     .replace('<div aria-label="Fabric selection"', '<div role="group" aria-label="Fabric selection"')
     .replace('<div aria-label="S.T Tailor work record"', '<div role="group" aria-label="S.T Tailor work record"')
     .replace(/\s*<p class="st-lux-provenance__archive-note[^"]*">[\s\S]*?<\/p>/, "")
@@ -1196,9 +1210,11 @@ function transformAbout(html) {
             <span class="st-tripadvisor__embed-caption">View reviews, ratings and photos<span lang="vi">Xem đánh giá, điểm số và hình ảnh</span></span>
           </a>
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
+          <button class="st-tripadvisor__retry" type="button" hidden>Reload review preview<span lang="vi">Tải lại phần xem trước</span></button>
         </div>
         <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor reviews for S.T Tailor / Đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
         <template data-review-unavailable>The preview is unavailable. You can still read the reviews on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Bạn vẫn có thể đọc đánh giá trên Tripadvisor.</span></template>
+        <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
       </div>
       <div class="st-tripadvisor__actions">
         <a class="st-tripadvisor__link" href="${tripadvisorListing}" id="st-tripadvisor-full-reviews" target="_blank" rel="noopener noreferrer" aria-describedby="st-tripadvisor-link-note"><span>Read the full reviews</span><span lang="vi">Đọc đánh giá đầy đủ</span></a>
@@ -1609,7 +1625,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     const closeUpImages = galleryCloseUpMetadata(body);
     if (closeUpImages.length) webPage.associatedMedia = closeUpImages;
     const album = galleryAlbums.find((entry) => entry.route === route);
-    const entries = album ? galleryAlbumSections(album.id).map((section) => ({ ...section, route: `${route}#${section.id}` })) : galleryAlbums;
+    const entries = album
+      ? galleryAlbumSections(album.id, body.includes(`id="${galleryOverview.id}"`)).map((section) => ({ ...section, route: `${route}#${section.id}` }))
+      : galleryAlbums;
     const items = entries.map(({ route: href, labels: [name, alternateName] }, index) => ({
       "@type": "ListItem", position: index + 1, name, alternateName,
       url: `https://sttailor.com${href}`

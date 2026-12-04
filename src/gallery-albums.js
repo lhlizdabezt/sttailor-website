@@ -35,31 +35,61 @@ export const galleryAlbums = [
     id: "womenswear",
     slug: "trang-phuc-nu",
     labels: ["Womenswear", "Trang phục nữ"],
-    subjects: ["Women’s suits, wide-leg trousers and silk occasionwear", "Suit nữ, quần ống rộng và trang phục lụa dự tiệc"],
+    subjects: ["Women’s suits, wide-leg trousers and separates", "Suit nữ, quần ống rộng và áo may đo"],
     title: "Made-to-Measure Womenswear Photos | S.T Tailor",
-    description: "Browse women’s suits, wide-leg trousers, embroidered silk and occasion wear, with fitting photographs and film from S.T Tailor.",
-    descriptionVi: "Xem suit nữ, quần ống rộng, lụa thêu và trang phục dự tiệc qua ảnh và phim thử đồ của S.T Tailor.",
+    description: "Browse women’s suits, wide-leg trousers and tailored separates. See how S.T Tailor checks shoulder, hem and movement during a fitting.",
+    descriptionVi: "Xem suit nữ, quần ống rộng và áo may đo. Quan sát cách S.T Tailor kiểm tra đường vai, lai và độ chuyển động khi thử đồ.",
     cover: "2026/09/st-tailor-womens-white-suit.jpg",
     introduction: [
-      "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. Embroidered silk, wrap shapes and jacquard show how the cut and placement of a pattern can change a garment for an occasion.",
-      "Quan sát cách suit trắng định hình đường vai và độ rủ của quần ống rộng khi mặc. Các mẫu lụa thêu, đầm quấn và jacquard cho thấy đường cắt và vị trí họa tiết tạo nên dáng vẻ riêng cho trang phục dự tiệc."
+      "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. The fitting photographs and film show how the hem and balance change as the wearer moves. For embroidered dresses and jacquard jackets, see the silk and occasionwear album.",
+      "Quan sát đường vai của suit trắng và độ rủ của quần ống rộng khi mặc. Ảnh và phim thử đồ cho thấy lai và độ cân bằng thay đổi ra sao khi người mặc cử động. Album lụa và trang phục dự tiệc có thêm ảnh đầm thêu và áo khoác jacquard."
     ],
-    related: ["/dich-vu/trang-phuc-nu/", "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/"]
+    related: ["/dich-vu/trang-phuc-nu/", "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
+  },
+  {
+    id: "occasionwear",
+    slug: "lua-va-trang-phuc-du-tiec",
+    labels: ["Silk and occasionwear", "Lụa và trang phục dự tiệc"],
+    subjects: ["Wrap dresses, silk satin and jacquard", "Đầm quấn, lụa satin và vải jacquard"],
+    title: "Vietnamese Silk & Occasionwear Photos | S.T Tailor",
+    description: "Explore embroidered dresses, patterned silk satin sets and floral jacquard jackets made by S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Xem đầm thêu, bộ trang phục lụa satin họa tiết và áo khoác jacquard hoa do S.T Tailor thực hiện tại TP. Hồ Chí Minh.",
+    cover: "2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
+    introduction: [
+      "The blush silk dress places leaf embroidery at the neckline and along the skirt. On the floral wrap dress, compare the full silhouette with the close view of the overlap. The silk satin sets and jacquard jackets show two other ways to work with pattern.",
+      "Đầm lụa hồng phấn điểm họa tiết lá thêu ở cổ và dọc thân váy. Với đầm quấn hoa, hãy đối chiếu phom toàn thân với ảnh cận phần vạt chồng. Các bộ lụa satin và áo khoác jacquard cho thấy hai cách xử lý họa tiết khác."
+    ],
+    related: ["/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
   },
   {
     id: "shirts-trousers",
     slug: "so-mi-va-quan-tay",
-    labels: ["Shirts and trousers", "Sơ mi và quần tây"],
-    subjects: ["Collars, cuffs, pleats and tailoring details", "Cổ áo, măng-sét, ly quần và chi tiết may"],
-    title: "Tailored Shirts and Trousers in Photographs | S.T Tailor",
-    description: "Compare shirt collars, cuffs and plackets, alongside trouser waistbands, pleats and hems in S.T Tailor’s bilingual Gallery.",
-    descriptionVi: "So sánh cổ áo, măng-sét, nẹp khuy sơ mi và các chi tiết cạp, ly, lai quần tây trong thư viện song ngữ của S.T Tailor.",
+    labels: ["Tailored shirts", "Sơ mi may đo"],
+    subjects: ["Collars, cuffs, plackets and shirting details", "Cổ áo, măng sét, nẹp khuy và chi tiết sơ mi"],
+    title: "Made-to-Measure Shirt Photos | S.T Tailor",
+    description: "Compare collars, cuffs, plackets and fabrics on made-to-measure shirts from S.T Tailor, from folded details to full views on the wearer.",
+    descriptionVi: "So sánh cổ áo, măng sét, nẹp khuy và chất vải sơ mi may đo qua thư viện ảnh S.T Tailor.",
     cover: "2026/09/st-tailor-gallery-patterned-shirt.jpg",
     introduction: [
-      "Start with the collar and cuff, then follow the placket and the line of the shirt hem. The trouser photographs move from pleats and side pockets to the inside of the waistband, where the fastening and lining are easier to see.",
-      "Bắt đầu từ cổ áo và măng-sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh quần tây đi từ ly và túi bên đến mặt trong cạp, nơi có thể thấy rõ khuy cài và lớp lót."
+      "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder.",
+      "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống."
     ],
-    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+  },
+  {
+    id: "trousers",
+    slug: "quan-tay",
+    labels: ["Tailored trousers", "Quần tây may đo"],
+    subjects: ["Waistbands, pockets, pleats and pressed creases", "Cạp, túi, ly xếp và nếp ly ủi"],
+    title: "Tailored Trousers and Waistband Photos | S.T Tailor",
+    description: "Compare grey checked and dark tailored trousers, with close views of waistbands, pocket openings, pleats and pressed creases.",
+    descriptionVi: "So sánh quần tây ca rô xám và quần tông tối qua ảnh cận cạp, miệng túi, ly xếp và nếp ly ủi.",
+    cover: "2026/09/tailored-trouser-check.jpg",
+    introduction: [
+      "Follow the crease from the front of the leg to where it meets the folded cloth. The open waistband shows the fastening and its inner finish. Use the checked trousers and darker pairs to compare how pocket openings read in different cloths.",
+      "Quan sát nếp ly ủi dọc thân trước đến chỗ vải gấp. Ảnh cạp mở cho thấy cách cài và đường hoàn thiện bên trong. Hãy đối chiếu quần ca rô với quần tông tối để thấy miệng túi hiện ra khác nhau trên từng chất vải."
+    ],
+    related: ["/dich-vu/quan-tay-may-do/", "/san-pham/quan-tay-ca-ro-xam/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/gallery/so-mi-va-quan-tay/"]
   },
   {
     id: "jacket-craft",
@@ -110,16 +140,31 @@ export const galleryAlbums = [
     id: "appointments",
     slug: "khach-hang-va-lich-hen",
     labels: ["People and appointments", "Khách hàng và lịch hẹn"],
-    subjects: ["Consultations, garment handovers and stagewear", "Buổi tư vấn, bàn giao trang phục và đồ biểu diễn"],
+    subjects: ["Client portraits, consultations and garment handovers", "Chân dung khách hàng, tư vấn và bàn giao trang phục"],
     title: "Client Portraits and Tailoring Appointments | S.T Tailor",
-    description: "See client portraits, private consultations, garment handovers and S.T Tailor’s stagewear collaboration with Niña Campos.",
-    descriptionVi: "Xem chân dung khách hàng, buổi tư vấn riêng, ảnh bàn giao trang phục và dự án may đồ diễn cùng Niña Campos tại S.T Tailor.",
+    description: "See client portraits, consultations, garment handovers and ways clients wear their S.T Tailor garments in Ho Chi Minh City.",
+    descriptionVi: "Xem chân dung khách hàng, buổi tư vấn, bàn giao và cách khách mặc trang phục S.T Tailor tại TP. Hồ Chí Minh.",
     cover: "2026/09/st-tailor-client-private-consultation.jpg",
     introduction: [
-      "From a private consultation to the moment a garment leaves the showroom, these photographs show the people involved in the work. Portraits and the Niña Campos stagewear series let you see the clothes in the settings for which they were made.",
-      "Từ buổi tư vấn riêng tới lúc bàn giao trang phục, những bức ảnh này ghi lại những người tham gia vào quá trình may đo. Các ảnh chân dung và loạt ảnh trang phục biểu diễn của Niña Campos cho thấy quần áo trong chính bối cảnh sử dụng."
+      "From a private consultation to the moment a garment leaves the showroom, these photographs show the people involved in the work. The client portraits are a chance to see how a tailored jacket, shirt or suit looks in the setting it was made for.",
+      "Từ buổi tư vấn riêng đến lúc bàn giao trang phục, những bức ảnh này ghi lại những người tham gia vào quá trình may đo. Ảnh chân dung cho thấy áo khoác, sơ mi và suit khi khách mặc trong bối cảnh sử dụng."
     ],
-    related: ["/du-an/nina-campos/", "/du-an/trang-phuc-san-khau/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/du-an/nina-campos/thu-suit-khi-bieu-dien-ngoi/"]
+    related: ["/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/gallery/trang-phuc-bieu-dien/"]
+  },
+  {
+    id: "stagewear",
+    slug: "trang-phuc-bieu-dien",
+    labels: ["Stagewear and collaborations", "Trang phục biểu diễn và hợp tác"],
+    subjects: ["Niña Campos in portraits and on stage", "Chân dung và ảnh biểu diễn của Niña Campos"],
+    title: "Stagewear & Niña Campos Collaboration | S.T Tailor",
+    description: "See S.T Tailor’s stagewear collaboration with Niña Campos in performance, group photographs and portraits. Explore the pale suit from jacket to trouser hem.",
+    descriptionVi: "Xem dự án trang phục biểu diễn của S.T Tailor cùng Niña Campos qua ảnh sân khấu, ảnh nhóm và chân dung. Quan sát bộ suit sáng từ áo khoác đến lai quần.",
+    cover: "2026/11/st-tailor-nina-campos-light-suit-on-stage.webp",
+    introduction: [
+      "The same light suit appears in portraits, with the other performers and under blue and red stage lights. Compare the open jacket and the fall of the trousers in each setting. The project notes describe how seating, shoes and microphone placement informed the fit.",
+      "Bộ suit sáng màu xuất hiện trong ảnh chân dung, ảnh cùng các nghệ sĩ và dưới đèn sân khấu xanh đỏ. Hãy so độ mở vạt áo và độ rủ quần ở từng bối cảnh. Ghi chép dự án giải thích cách tư thế ngồi, giày và vị trí micro ảnh hưởng đến phom."
+    ],
+    related: ["/du-an/nina-campos/", "/du-an/nina-campos/thu-suit-khi-bieu-dien-ngoi/", "/du-an/nina-campos/thu-do-voi-micro/", "/du-an/trang-phuc-san-khau/", "/du-an/trang-phuc-hoi-nghi/"]
   },
   {
     id: "showroom",
@@ -137,6 +182,19 @@ export const galleryAlbums = [
     related: ["/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
+
+// Series keep their original fragment when moving to a more specific album.
+export const gallerySeriesMoves = new Map([
+  ["hoa-tiet-o-co-va-cua-tay", "occasionwear"],
+  ["dam-mau-dao-theu-la", "occasionwear"],
+  ["duong-ve-va-nap-tui-ao-jacquard", "occasionwear"],
+  ["chi-tiet-theu-va-jacquard", "occasionwear"],
+  ["trang-phuc-lua-satin-hoa-tiet", "occasionwear"],
+  ["khuyet-mang-set-va-ly-quan", "trousers"],
+  ["quan-tay-toi-mau", "trousers"],
+  ["nina-campos-chan-dung-ao-khoac-sang", "stagewear"],
+  ["suit-san-khau-nina-campos", "stagewear"]
+]);
 
 export function galleryAlbumRoute(id) {
   const album = galleryAlbums.find((candidate) => candidate.id === id);

@@ -1,5 +1,25 @@
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-toi-dia-diem-su-kien/",
+    source: "GuideEventVenueDelivery.html",
+    labels: ["Arranging delivery to an event venue", "Giao trang phục tới địa điểm sự kiện"],
+    title: "Garment Delivery to an Event Venue | S.T Tailor",
+    description: "Plan delivery to a venue in Ho Chi Minh City. Check the receiving window, entrance and person who will accept the garment before the event.",
+    descriptionVi: "Sắp xếp giao trang phục tới địa điểm tổ chức tại TP. Hồ Chí Minh. Kiểm tra giờ nhận, lối giao hàng và người nhận trước sự kiện.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A client and tailor hold a garment bag at S.T Tailor | Khách và thợ may cầm túi đựng trang phục tại S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-khuy-ghi-le/",
+    source: "GuideWaistcoatFasteningCare.html",
+    labels: ["Checking a waistcoat fastening after collection", "Kiểm tra hàng khuy ghi-lê sau khi nhận đồ"],
+    title: "Checking a Waistcoat Fastening After Collection | S.T Tailor",
+    description: "See how to check a waistcoat button, buttonhole and front edge before asking S.T Tailor to assess repair or fit.",
+    descriptionVi: "Xem cách kiểm tra khuy, khuyết và mép vạt ghi-lê trước khi nhờ S.T Tailor đánh giá đường may hoặc phom.",
+    image: "/media/2026/11/st-tailor-silver-grey-waistcoat-stitched-buttonholes.webp",
+    imageAlt: "Two stitched buttonholes on a silver-grey waistcoat | Hai khuyết may trên ghi-lê xám bạc"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/doi-dau-moi-lien-he/",
     source: "GuideGroupContactChange.html",
     labels: ["Changing the contact for a group order", "Đổi đầu mối liên hệ cho đơn may nhóm"],

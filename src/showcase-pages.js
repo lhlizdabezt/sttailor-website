@@ -41,6 +41,17 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/quan-tay-toi-mau/nep-ly-la-than-truoc/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseDarkTrouserCrease.html",
+    labels: ["The pressed crease on dark tailored trousers", "Nếp ly ủi thân trước quần tây tối màu"],
+    title: "A Pressed Front Crease on Tailored Trousers | S.T Tailor",
+    description: "Look at the pressed line on folded dark trousers from S.T Tailor. See how to judge the crease, leg and hem together during a fitting.",
+    summary: ["In the folded photograph, light picks out the pressed front crease of a dark pair. A fitting shows how that line sits once the leg is upright and the hem meets the shoe.", "Trong ảnh quần gấp, ánh sáng làm nổi nếp ly ủi thân trước trên nền vải tối. Khi thử, có thể nhìn đường ly lúc ống quần rủ thẳng và lai tiếp xúc với giày."],
+    image: photoSource("dark-trouser-fold-waist-and-front-crease"),
+    imageAlt: "Dark tailored trousers folded to show the waistband and pressed front crease | Quần tây tối màu gấp để lộ cạp và nếp ly ủi thân trước"
+  },
+  {
     route: "/du-an/trang-phuc-hoi-nghi/tu-phien-hop-den-tiec-chieu-dai/",
     section: "client-work",
     source: "ShowcaseConferenceReception.html",

@@ -1,5 +1,21 @@
 const collections = [
   {
+    id: "hai-phom-ao-va-giay-den",
+    route: "/du-an/khong-gian-trung-bay-le-thanh-ton/hai-phom-ao-va-giay-den/",
+    album: "showroom", section: "client-work", includeReferencedPhotos: true,
+    labels: ["A dark suit and navy jacket on display", "Suit tối màu và áo khoác navy trưng bày tại nhà may"],
+    summary: ["A dark two-piece suit and a navy jacket stand on separate forms at the Lê Thánh Tôn showroom. The black shoes beside the suit draw the eye down the trouser line, while the second display shows the navy jacket on its own.", "Tại nhà may trên đường Lê Thánh Tôn, bộ suit hai mảnh tối màu và áo khoác navy được trưng bày trên hai ma-nơ-canh riêng. Đôi giày đen cạnh bộ suit giúp hình dung đường rủ của ống quần, còn góc trưng bày phía sau cho thấy dáng riêng của áo khoác navy."],
+    description: "See a dark two-piece suit, black shoes and a navy jacket displayed together at S.T Tailor’s Lê Thánh Tôn showroom in Ho Chi Minh City.",
+    photos: [
+      ["/media/2026/12/st-tailor-dark-suit-navy-jacket-showroom-display.webp", "Dark two-piece suit over a white shirt beside black shoes, with a navy jacket on a separate form behind it at S.T Tailor.", "Suit hai mảnh tối màu phối sơ mi trắng cạnh đôi giày đen, phía sau là áo khoác navy trên ma-nơ-canh riêng tại S.T Tailor."]
+    ],
+    details: [
+      ["Look at the jacket and trousers together", "Quan sát áo khoác cùng quần tây", "The pale collar and cuffs make it easier to read the edges of the dark jacket. Step back from the display to see where the jacket ends relative to the trousers. At a fitting, bring the shoes you plan to wear so the tailor can check where the trouser hems meet them.", "Cổ áo và măng sét sáng giúp nhìn rõ các đường viền của áo khoác tối màu. Hãy lùi lại để nhìn chiều dài áo khoác trong tương quan với quần. Khi thử đồ, mang đôi giày dự định sử dụng để thợ may kiểm tra vị trí lai quần trên giày."],
+      ["Compare dark cloths side by side", "Đặt hai tông vải tối cạnh nhau", "The showroom lighting brings out different undertones in the suit and the navy jacket. Hold the cloths side by side under the same light, then look at them again in daylight. Compare them with the shirt and shoes you expect to wear.", "Ánh đèn nhà may làm hiện rõ sắc độ riêng của bộ suit và áo khoác navy. Hãy đặt hai mẫu vải cạnh nhau dưới cùng một nguồn sáng, rồi xem lại dưới ánh sáng ban ngày. So màu vải với sơ mi và giày bạn dự định phối."]
+    ],
+    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/", "/san-pham/ao-khoac-xanh-tren-ma-no-canh/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/lien-he/"]
+  },
+  {
     id: "ca-vat-xanh-nhat-va-khan-vang",
     route: "/san-pham/ao-khoac-navy-ve-chu-k/ca-vat-xanh-nhat-va-khan-vang/",
     album: "suits", section: "suits-and-jackets", includeReferencedPhotos: true,
