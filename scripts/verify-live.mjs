@@ -21,6 +21,7 @@ const failures = [];
 const expect = (condition, message) => {
   if (!condition) failures.push(message);
 };
+const verificationConcurrency = 6;
 const revalidate = "public, max-age=0, must-revalidate";
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const assetTypes = new Map([
@@ -83,7 +84,7 @@ const pages = new Map();
 const pageDates = new Map();
 const titles = new Set();
 const descriptions = new Set();
-for (const route of routes) {
+async function verifyRoute(route) {
   const verifyingRevision = route === "/" && expectedBuildRevision;
   const { response, text: html } = verifyingRevision
     ? await fetchTextUntil(`${origin}${route}`, { redirect: "manual" }, (candidate, text) => candidate.status === 200 && text.includes(`name="sttailor-build-revision" content="${expectedBuildRevision}"`))
@@ -190,6 +191,17 @@ for (const route of routes) {
   expect(!/https?:\/\/(?:[a-z0-9-]+\.)*(?:x|twitter)\.com(?:[\/:?"\s]|$)|name=["']twitter:/i.test(pageHtml), `${route} still contains a retired social integration`);
   expect((pageHtml.match(/href="https:\/\/www\.threads\.com\/@sttailorhcm"/g) || []).length === 1 && pageHtml.includes('"https://www.threads.com/@sttailorhcm"'), `${route} has no single official Threads profile in social links/schema`);
 }
+
+// Wait for the homepage revision before checking the rest of the release.
+await verifyRoute("/");
+const remainingRoutes = routes.filter((route) => route !== "/");
+let routeCursor = 0;
+await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
+  while (routeCursor < remainingRoutes.length) {
+    await verifyRoute(remainingRoutes[routeCursor++]);
+  }
+}));
+console.log(`Audited ${routes.length} canonical HTML pages.`);
 
 const reviewWidget = await fetchWithRetry(`${origin}${tripadvisorEmbedPath}`);
 const reviewWidgetHtml = await reviewWidget.text();
@@ -399,7 +411,7 @@ const publicAssets = readdirSync(dist, { recursive: true })
 const operationalManifests = ["/build-manifest.json", "/image-manifest.json"];
 publicAssets.push(...operationalManifests);
 let assetCursor = 0;
-await Promise.all(Array.from({ length: 6 }, async () => {
+await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
   while (assetCursor < publicAssets.length) {
     const asset = publicAssets[assetCursor++];
     try {
@@ -525,7 +537,7 @@ const crawlerAgents = new Map([
 const crawlerRoutes = ["/", galleryRoute, galleryAlbumRoute("cloth"), "/lien-he/", "/du-an/nina-campos/", "/san-pham/suit-xam-nhat-ve-chu-k/", "/cam-nang-may-do/"];
 const discoveryResources = [["/robots.txt", robotsText], ["/sitemap.xml", sitemapText], ["/llms.txt", llmsText]];
 let markdownCursor = 0;
-await Promise.all(Array.from({ length: 6 }, async () => {
+await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
   while (markdownCursor < routes.length) {
     const route = routes[markdownCursor++];
     const canonical = `${origin}${route}`;

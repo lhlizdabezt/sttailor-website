@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/quan-tay-xanh-xam-xep-ly/tui-va-duong-vien/",
+    section: "shirts-and-trousers",
+    source: "ShowcaseSlateTrouserPocket.html",
+    labels: ["Pocket finish on slate-blue trousers", "Đường viền túi quần tây xanh xám"],
+    title: "Pocket Finish on Slate-Blue Tailored Trousers | S.T Tailor",
+    description: "Examine the narrow pocket opening on finished slate-blue trousers by S.T Tailor, and learn how to check pocket depth and drape during a fitting.",
+    summary: ["In the close photograph, a narrow pocket opening and dark stitching stand out against the smooth blue-grey cloth. At a fitting, look at the edge before and after placing an everyday item in the pocket.", "Trong ảnh cận, miệng túi hẹp và đường chỉ sẫm nổi trên nền vải xanh xám phẳng. Khi thử quần, hãy quan sát mép túi trước và sau khi đặt một vật thường mang vào túi."],
+    image: photoSource("blue-grey-trousers-folded-pocket-detail"),
+    imageAlt: "Folded slate-blue tailored trousers showing a narrow pocket opening and dark stitching | Quần tây xanh xám gấp gọn, thấy miệng túi hẹp và đường chỉ sẫm"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/",
+    section: "client-work",
+    source: "ShowcaseConferenceSpeakerFitting.html",
+    labels: ["Fitting formalwear for a conference speaker", "Thử trang phục cho người phát biểu tại hội nghị"],
+    title: "Conference Speaker Attire in Ho Chi Minh City | S.T Tailor",
+    description: "Prepare for a conference fitting in Ho Chi Minh City. Check how your jacket, shirt or blouse sits at the lectern, on a panel and under camera lighting.",
+    summary: ["A speaker may spend the same session behind a lectern and seated on a panel. Bring the event brief to your fitting, along with the shirt or blouse you intend to wear. This navy jacket is a showroom example for judging the lapels and colours at camera distance.", "Trong cùng một phiên, người phát biểu có thể đứng ở bục rồi ngồi tham gia tọa đàm. Hãy mang theo thông tin sự kiện và chiếc sơ mi hoặc áo kiểu dự định mặc khi đến thử đồ. Mẫu áo khoác navy tại nhà may giúp hình dung đường ve và màu sắc khi nhìn qua máy quay."],
+    image: "/media/2026/12/st-tailor-navy-jacket-gold-square-pale-blue-tie-front.webp",
+    imageAlt: "Navy notch-lapel jacket with a white shirt, pale blue tie and gold pocket square on an S.T Tailor dress form | Áo khoác navy ve chữ K phối sơ mi trắng, cà vạt xanh nhạt và khăn túi ngực vàng trên ma-nơ-canh S.T Tailor"
+  },
+  {
     route: "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/",
     section: "shirts-and-trousers",
     source: "ShowcaseIvoryShirtUntucked.html",
@@ -1650,29 +1672,38 @@ export const showcasePages = [...showcaseHubs, ...showcaseEntries];
 
 const thumbnailSpacing = 3;
 
-function separateNearbyThumbnails(entries, previousImages) {
-  const remaining = [...entries];
-  const counts = new Map();
-  for (const { image } of entries) counts.set(image, (counts.get(image) ?? 0) + 1);
+const navyFormalPortrait = "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg";
+const similarThumbnailKeys = new Map([
+  ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],
+  ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait]
+]);
 
-  // Leave space between repeat images in the one-, two- and three-column layouts.
-  const recentImages = [...previousImages];
-  const canPlace = (image) => !recentImages.includes(image);
+export function showcaseThumbnailKey(image) {
+  return similarThumbnailKeys.get(image) ?? image;
+}
+
+function separateNearbyThumbnails(entries, previousThumbnails) {
+  const remaining = entries.map((entry) => ({ entry, thumbnail: showcaseThumbnailKey(entry.image) }));
+  const counts = new Map();
+  for (const { thumbnail } of remaining) counts.set(thumbnail, (counts.get(thumbnail) ?? 0) + 1);
+
+  // Separate repeat images and closely matched views across the three grid widths.
+  const recentThumbnails = [...previousThumbnails];
+  const canPlace = (thumbnail) => !recentThumbnails.includes(thumbnail);
   const ordered = [];
   while (remaining.length) {
-    // Prioritize an image when its remaining repeats will use all the available space.
-    const requiredImage = [...counts].find(([image, count]) =>
-      canPlace(image) && (count - 1) * (thumbnailSpacing + 1) >= remaining.length - 1
+    const requiredThumbnail = [...counts].find(([thumbnail, count]) =>
+      canPlace(thumbnail) && (count - 1) * (thumbnailSpacing + 1) >= remaining.length - 1
     )?.[0];
-    let nextIndex = remaining.findIndex(({ image }) => requiredImage === undefined ? canPlace(image) : image === requiredImage);
+    let nextIndex = remaining.findIndex(({ thumbnail }) => requiredThumbnail === undefined ? canPlace(thumbnail) : thumbnail === requiredThumbnail);
     if (nextIndex === -1) {
-      const leastRecentImage = recentImages.find((image, index) => recentImages.lastIndexOf(image) === index && counts.get(image) > 0);
-      nextIndex = remaining.findIndex(({ image }) => image === leastRecentImage);
+      const leastRecentThumbnail = recentThumbnails.find((thumbnail, index) => recentThumbnails.lastIndexOf(thumbnail) === index && counts.get(thumbnail) > 0);
+      nextIndex = remaining.findIndex(({ thumbnail }) => thumbnail === leastRecentThumbnail);
     }
-    const [next] = remaining.splice(nextIndex, 1);
-    ordered.push(next);
-    counts.set(next.image, counts.get(next.image) - 1);
-    if (recentImages.push(next.image) > thumbnailSpacing) recentImages.shift();
+    const [{ entry, thumbnail }] = remaining.splice(nextIndex, 1);
+    ordered.push(entry);
+    counts.set(thumbnail, counts.get(thumbnail) - 1);
+    if (recentThumbnails.push(thumbnail) > thumbnailSpacing) recentThumbnails.shift();
   }
   return ordered;
 }
@@ -1685,8 +1716,8 @@ export function showcaseItemsFor(hubRoute) {
   const ordered = [];
   for (const { id } of sections) {
     const group = entries.filter(({ section }) => section === id);
-    const previousImages = ordered.slice(-thumbnailSpacing).map(({ image }) => image);
-    ordered.push(...separateNearbyThumbnails(group, previousImages));
+    const previousThumbnails = ordered.slice(-thumbnailSpacing).map(({ image }) => showcaseThumbnailKey(image));
+    ordered.push(...separateNearbyThumbnails(group, previousThumbnails));
   }
   return ordered;
 }

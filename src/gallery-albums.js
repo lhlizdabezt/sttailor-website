@@ -89,7 +89,7 @@ export const galleryAlbums = [
       "Follow the crease from the front of the leg to where it meets the folded cloth. The open waistband shows the fastening and its inner finish. Use the checked trousers and darker pairs to compare how pocket openings read in different cloths.",
       "Quan sát nếp ly ủi dọc thân trước đến chỗ vải gấp. Ảnh cạp mở cho thấy cách cài và đường hoàn thiện bên trong. Hãy đối chiếu quần ca rô với quần tông tối để thấy miệng túi hiện ra khác nhau trên từng chất vải."
     ],
-    related: ["/dich-vu/quan-tay-may-do/", "/san-pham/quan-tay-ca-ro-xam/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/gallery/so-mi-va-quan-tay/"]
+    related: ["/dich-vu/quan-tay-may-do/", "/san-pham/quan-tay-ca-ro-xam/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/san-pham/quan-tay-xanh-xam-xep-ly/tui-va-duong-vien/", "/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/gallery/so-mi-va-quan-tay/"]
   },
   {
     id: "jacket-craft",

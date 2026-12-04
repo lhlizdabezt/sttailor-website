@@ -559,14 +559,37 @@ html body .stpr-ledger .stpr-priceboard__head h1 { margin: 12px 0 0 !important; 
 html body .stpr-ledger .stpr-priceboard__head h1 span[lang="vi"] { display: block !important; margin-top: 10px !important; color: #7b452a !important; -webkit-text-fill-color: #7b452a !important; font-size: .5em !important; line-height: 1.14 !important; }
 html body .st-service-page .st-bespoke-process__head > p:last-child { max-width: 720px !important; margin: 0 auto !important; color: #ead8c7 !important; -webkit-text-fill-color: #ead8c7 !important; font-size: clamp(15px, 1.35vw, 18px) !important; line-height: 1.75 !important; }
 html body .st-service-page .st-bespoke-process__head > p:last-child span[lang="vi"] { display: block !important; margin-top: 7px !important; color: #d9b995 !important; -webkit-text-fill-color: #d9b995 !important; }
-html body .st-service-page .st-bespoke-process__steps { position: relative !important; display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
-html body .st-service-page .st-bespoke-process__steps::before { content: "" !important; position: absolute !important; top: 35px !important; right: 4% !important; left: 4% !important; height: 1px !important; background: linear-gradient(90deg, transparent, #d9a665 9%, #d9a665 91%, transparent) !important; }
-html body .st-service-page .st-bespoke-process__steps > li { position: relative !important; display: grid !important; align-content: start !important; min-height: 360px !important; padding: 0 clamp(15px, 2vw, 26px) 30px !important; border-right: 1px solid rgba(237, 194, 139, .18) !important; color: #fff7ec !important; }
-html body .st-service-page .st-bespoke-process__steps > li:last-child { border-right: 0 !important; }
-html body .st-service-page .st-bespoke-process__number { position: relative !important; z-index: 1 !important; display: grid !important; width: 70px !important; height: 70px !important; margin: 0 0 32px !important; place-items: center !important; border: 1px solid #d9a665 !important; border-radius: 50% !important; background: #2e1a12 !important; color: #f1ca94 !important; -webkit-text-fill-color: #f1ca94 !important; font: 500 16px/1 var(--st-wordmark) !important; letter-spacing: .08em !important; }
-html body .st-service-page .st-bespoke-process__steps h3 { margin: 0 0 17px !important; color: #fff9f0 !important; -webkit-text-fill-color: #fff9f0 !important; font-size: clamp(25px, 2vw, 34px) !important; font-weight: 500 !important; line-height: 1 !important; }
+html body .st-service-page .st-bespoke-process__steps {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-block-end: 1px solid #80583f;
+  list-style: none !important;
+}
+html body .st-service-page .st-bespoke-process__steps > li {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(13px, 2.4vw, 32px);
+  align-items: start;
+  padding-block: clamp(18px, 2.5vw, 32px) !important;
+  border-block-start: 1px solid #80583f;
+  color: #fff7ec !important;
+}
+html body .st-service-page .st-bespoke-process__number {
+  display: grid !important;
+  width: clamp(36px, 4.25vw, 60px) !important;
+  aspect-ratio: 1;
+  place-items: center !important;
+  border: 1px solid #d9a665 !important;
+  border-radius: 50% !important;
+  background: #2e1a12 !important;
+  color: #f1ca94 !important;
+  -webkit-text-fill-color: #f1ca94 !important;
+  font: 500 16px/1 var(--st-wordmark) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html body .st-service-page .st-bespoke-process__steps h3 { margin: 0 0 12px !important; color: #fff9f0 !important; -webkit-text-fill-color: #fff9f0 !important; font-size: clamp(25px, 2vw, 34px) !important; font-weight: 500 !important; line-height: 1.15 !important; }
 html body .st-service-page .st-bespoke-process__steps h3 span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #e7bd86 !important; -webkit-text-fill-color: #e7bd86 !important; font-size: max(16px, .55em) !important; line-height: 1.35 !important; }
-html body .st-service-page .st-bespoke-process__steps p { margin: 0 !important; color: #ead7c4 !important; -webkit-text-fill-color: #ead7c4 !important; font-size: 16px !important; line-height: 1.65 !important; }
+html body .st-service-page .st-bespoke-process__steps p { margin: 0 !important; color: #ead7c4 !important; -webkit-text-fill-color: #ead7c4 !important; font-size: var(--st-reading-size) !important; line-height: 1.65 !important; }
 html body .st-service-page .st-bespoke-process__steps p span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #e1bf9c !important; -webkit-text-fill-color: #e1bf9c !important; font-size: inherit !important; line-height: inherit !important; }
 html body .st-service-page .st-bespoke-process__actions { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px !important; gap: 12px !important; }
 html body .st-service-page .st-bespoke-process__actions a { display: grid !important; min-height: 64px !important; padding: 9px 14px !important; place-content: center !important; gap: 4px !important; border: 1px solid #e7bd86 !important; background: #f3d7ae !important; color: #3a2116 !important; -webkit-text-fill-color: #3a2116 !important; font: 650 15px/1.4 var(--st-vietnamese) !important; text-align: center !important; text-decoration: none !important; transition: transform .2s ease, background-color .2s ease !important; }
@@ -1189,11 +1212,6 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   .st-site-nav a { flex-shrink: 0; }
   .st-site-nav a, .st-site-nav a:visited { width: calc(100% - 32px); min-height: 54px; margin: 4px 16px; padding: 10px 14px; align-items: flex-start; color: #fffaf4; text-align: left; }
   .st-site-header .st-site-nav a:focus-visible { outline-color: #f0dbc0; outline-offset: -4px; }
-  html body .st-service-page .st-bespoke-process__steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 0 !important; }
-  html body .st-service-page .st-bespoke-process__steps::before { display: none !important; }
-  html body .st-service-page .st-bespoke-process__steps > li { min-height: 0 !important; padding: 0 24px 34px !important; }
-  html body .st-service-page .st-bespoke-process__steps > li:nth-child(even) { border-right: 0 !important; }
-  html body .st-service-page .st-bespoke-process__steps > li:nth-child(5) { grid-column: 1 / -1 !important; max-width: 50% !important; margin-inline: auto !important; border-right: 0 !important; }
   html body .st-cloth-heritage__head { grid-template-columns: 1fr !important; }
   html body .st-service-gallery-suite__frame,
   html body .st-pricing-gallery-suite__frame,
@@ -1248,11 +1266,6 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   html body #st-home-v6.st-home-v6--mission .st-home-v6__routes--mission .st-home-v6__routes-label { padding: 14px 16px !important; }
   html body .st-service-page .st-bespoke-process { padding: 68px 0 !important; }
   html body .st-service-page .st-bespoke-process::before { inset: 8px !important; }
-  html body .st-service-page .st-bespoke-process__steps { grid-template-columns: 1fr !important; }
-  html body .st-service-page .st-bespoke-process__steps > li,
-  html body .st-service-page .st-bespoke-process__steps > li:nth-child(5) { grid-column: auto !important; max-width: none !important; margin: 0 !important; padding: 0 8px 32px !important; border-right: 0 !important; border-bottom: 1px solid rgba(237, 194, 139, .18) !important; }
-  html body .st-service-page .st-bespoke-process__steps > li + li { padding-top: 28px !important; }
-  html body .st-service-page .st-bespoke-process__number { margin-bottom: 22px !important; }
   html body .st-service-page .st-bespoke-process__actions { grid-template-columns: minmax(0, 1fr); }
   html body .st-about-gallery-bridge__frame figure,
   html body .st-about-gallery-bridge__frame img { min-height: 395px !important; }
@@ -3365,6 +3378,7 @@ html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
     html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article {
       display: grid !important;
       grid-row: span 4;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: subgrid;
       row-gap: 0;
     }
@@ -3376,10 +3390,14 @@ html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
   }
 }
 @media (min-width: 1180px) {
-  html body #main-content .st-service-page--folio .st-service-commission-map__catalogue { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-  html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article { padding-inline: clamp(17px, 1.55vw, 25px) !important; }
-  html body #main-content .st-service-page--folio .st-service-commission-map__catalogue h2 { font-size: clamp(25px, 2vw, 34px) !important; }
-  html body #main-content .st-service-page--folio .st-service-commission-map__catalogue h2 > span[lang="vi"] { font-size: 16px !important; }
+  .st-service-commission-map__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @supports (grid-template-rows: subgrid) {
+    html body #main-content .st-service-page--folio .st-service-commission-map__catalogue > article { grid-row: span 3; }
+    .st-service-commission-map__links {
+      grid-row: auto;
+      grid-template-rows: none;
+    }
+  }
 }
 
 html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note) a:any-link {
@@ -3434,7 +3452,7 @@ html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus-
   outline: 2px solid var(--st-control-outline) !important;
   outline-offset: 2px !important;
 }
-html body #main-content :is(#st-showroom-map-directions, #st-tripadvisor-full-reviews) { scroll-margin-block-start: 100px; }
+html body #main-content :is(#st-showroom-map-directions, #st-contact-channel-title, #st-tripadvisor-full-reviews) { scroll-margin-block-start: 110px; }
 
 /* Retain Google's native map controls in the shared footer and on Contact. */
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {

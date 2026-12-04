@@ -38,7 +38,10 @@ if (reviewFrame) {
   const watchReviewPreview = () => {
     reachedReviewPreview = true;
     if (reviewUnavailable) announceReviewUnavailable();
-    else if (!reviewsReady) armReviewDeadline();
+    else if (!reviewsReady) {
+      reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
+      armReviewDeadline();
+    }
   };
   // A blocked frame cannot send status, and some browsers never report its error.
   if (typeof IntersectionObserver === "function") {

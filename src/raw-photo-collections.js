@@ -1,3 +1,17 @@
+const foldedShirtsAndTrousersRoute = "/du-an/chi-tiet-so-mi-may-do/khuyet-mang-set-va-ly-quan/";
+
+const foldedTrouserDetails = {
+  // The source album supplies the legacy fragment redirect after the split.
+  id: "khuyet-mang-set-va-ly-quan", route: foldedShirtsAndTrousersRoute, album: "shirts-trousers",
+  labels: ["Pressed creases and pocket openings", "Nếp ly ủi và miệng túi quần"],
+  summary: ["Three views of folded trousers show the pressed line at the front of a leg and the narrow pocket opening on the blue-grey pair.", "Ba góc chụp quần tây gấp gọn cho thấy nếp ly ủi dọc thân trước và miệng túi hẹp trên chiếc quần xanh xám."],
+  photos: [
+    ["dark-trouser-fold-waist-and-front-crease", "Dark trousers folded to show the waistband and front crease.", "Quần tây tối màu gấp để lộ cạp và ly giữa thân trước."],
+    ["blue-grey-trousers-folded-pocket-detail", "Folded blue-grey trousers with a close view of the pocket and pressed cloth.", "Quần tây xanh xám gấp gọn, chụp cận túi và bề mặt vải đã là."],
+    ["black-trousers-folded-pair-from-above", "Black tailored trousers folded lengthwise on a pale surface.", "Quần tây đen may đo gấp dọc trên nền sáng."]
+  ]
+};
+
 const collections = [
   {
     id: "hai-phom-ao-va-giay-den",
@@ -257,18 +271,17 @@ const collections = [
     related: ["/quy-trinh-thu-do/", "/du-an/chi-tiet-phong-thu-do/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
   },
   {
-    id: "khuyet-mang-set-va-ly-quan", route: "/du-an/chi-tiet-so-mi-may-do/khuyet-mang-set-va-ly-quan/", album: "shirts-trousers", section: "craft-and-style",
-    labels: ["Shirt cuffs and trouser creases", "Măng sét sơ mi và ly quần tây"],
-    summary: ["Folded shirts and trousers reveal details that can be easy to miss when the garments are worn, from a contrasting buttonhole to the pressed trouser crease.", "Khi gấp sơ mi và quần tây, có thể thấy những chi tiết ít để ý lúc mặc, từ khuyết viền tương phản đến đường ly được là phẳng."],
+    id: "co-ao-va-mang-set-so-mi-da-gap", route: foldedShirtsAndTrousersRoute, album: "shirts-trousers", section: "craft-and-style",
+    labels: ["Collars and cuffs on folded shirts", "Cổ áo và măng sét sơ mi gấp gọn"],
+    summary: ["A pointed collar, checked inner trim and a contrasting cuff buttonhole are easier to see when the shirts lie flat on the worktable.", "Khi sơ mi trải phẳng trên bàn, có thể quan sát rõ cổ nhọn, vải ca rô lót bên trong cổ và đường chỉ tương phản quanh khuyết măng sét."],
+    storyLabels: ["Shirt cuffs and trouser creases", "Măng sét sơ mi và ly quần tây"],
+    storySummary: ["Folded shirts and trousers reveal details that can be easy to miss when the garments are worn, from a contrasting buttonhole to the pressed trouser crease.", "Khi gấp sơ mi và quần tây, có thể thấy những chi tiết ít để ý lúc mặc, từ khuyết viền tương phản đến đường ly được là phẳng."],
     description: "Look closely at folded S.T Tailor shirts and trousers, including a checked inner collar, dark-trimmed cuff buttonhole and trouser crease.",
     photos: [
       ["white-shirt-dark-trousers-on-worktable", "Folded white shirt and dark trousers laid side by side on a worktable.", "Sơ mi trắng và quần tối đã gấp, đặt cạnh nhau trên bàn làm việc."],
       ["folded-pale-shirt-on-navy-surface", "Pale folded shirt with a pointed collar and cuff against a navy surface.", "Sơ mi sáng gấp gọn với cổ nhọn và măng sét trên nền navy."],
       ["folded-shirt-and-checked-collar-overhead", "Overhead view of a folded pale shirt with a checked inner collar and cuff laid across the front.", "Góc từ trên xuống của sơ mi sáng gấp gọn, cổ trong ca rô và măng sét đặt ngang thân."],
-      ["shirt-cuff-buttonhole-and-tonal-buttons", "Close-up of a dark-trimmed buttonhole and pale buttons on a white shirt cuff.", "Cận khuyết viền tối và các khuy sáng trên măng sét sơ mi trắng."],
-      ["dark-trouser-fold-waist-and-front-crease", "Dark trousers folded to show the waistband and front crease.", "Quần tây tối màu gấp để lộ cạp và ly giữa thân trước."],
-      ["blue-grey-trousers-folded-pocket-detail", "Folded blue-grey trousers with a close view of the pocket and pressed cloth.", "Quần tây xanh xám gấp gọn, chụp cận túi và bề mặt vải đã là."],
-      ["black-trousers-folded-pair-from-above", "Black tailored trousers folded lengthwise on a pale surface.", "Quần tây đen may đo gấp dọc trên nền sáng."]
+      ["shirt-cuff-buttonhole-and-tonal-buttons", "Close-up of a dark-trimmed buttonhole and pale buttons on a white shirt cuff.", "Cận khuyết viền tối và các khuy sáng trên măng sét sơ mi trắng."]
     ],
     details: [
       ["Decide where contrast belongs", "Chọn vị trí dùng chi tiết tương phản", "A contrast detail can sit discreetly inside the collar or appear on the cuff at the wrist. If you like a restrained effect, try the shirt with the jacket and check which details show when you wear them together.", "Chi tiết tương phản có thể nằm kín trong cổ hoặc hiện ở măng sét nơi cổ tay. Nếu thích cách phối tiết chế, hãy mặc thử sơ mi cùng áo khoác để xem chi tiết nào lộ ra khi phối cả hai."]
@@ -362,10 +375,10 @@ const collections = [
   }
 ];
 
-export const rawPhotoCollections = collections.map(({ id, route, album, labels, summary, photos, includeReferencedPhotos }) => ({
+export const rawPhotoCollections = [...collections, foldedTrouserDetails].map(({ id, route, album, labels, summary, photos, includeReferencedPhotos }) => ({
   id, route, album, labels, summary, photos, includeReferencedPhotos
 }));
 
-export const rawPhotoStories = collections.map(({ route, section, description, cover, details, related }) => ({
-  route, section, description, cover, details, related
+export const rawPhotoStories = collections.map(({ route, section, description, cover, details, related, storyLabels, storySummary }) => ({
+  route, section, description, cover, details, related, labels: storyLabels, summary: storySummary
 }));

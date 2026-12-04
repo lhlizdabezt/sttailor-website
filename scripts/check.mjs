@@ -8,7 +8,7 @@ import { runInNewContext } from "node:vm";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { tailoringPages } from "../src/tailoring-pages.js";
-import { showcaseHubs, showcasePages } from "../src/showcase-pages.js";
+import { showcaseHubs, showcasePages, showcaseThumbnailKey } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { photoCollections, photoSource } from "../src/photo-stories.js";
 import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute, gallerySeriesMoves } from "../src/gallery-albums.js";
@@ -268,7 +268,7 @@ for (const route of expectedRoutes) {
       const list = schemaGraph.find((entity) => entity["@id"] === webPage?.mainEntity?.["@id"] && entity["@type"] === "ItemList");
       const expectedWork = showcasePages.filter((page) => page.route !== route && page.route.startsWith(route)).map(({ route: child }) => child);
       const cardLinks = [...mainContent.matchAll(/href="([^"]+)" aria-describedby="st-showcase-item-\d+"/g)].map(([, href]) => href);
-      const cardThumbnails = [...mainContent.matchAll(/<img\b[^>]*\bclass="st-showcase-card__photo"[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => src);
+      const cardThumbnails = [...mainContent.matchAll(/<img\b[^>]*\bclass="st-showcase-card__photo"[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => showcaseThumbnailKey(src));
       if (webPage?.["@type"] !== "CollectionPage" ||
           JSON.stringify(cardLinks.toSorted()) !== JSON.stringify(expectedWork.toSorted()) ||
           JSON.stringify(list?.itemListElement.map(({ url }) => url)) !== JSON.stringify(cardLinks.map((href) => `https://sttailor.com${href}`))) {
@@ -276,7 +276,7 @@ for (const route of expectedRoutes) {
       }
       if (cardThumbnails.length !== cardLinks.length || cardThumbnails.some((src, index) =>
         [1, 2, 3].some((offset) => src === cardThumbnails[index - offset]))) {
-        failures.push(`Showcase index has missing or nearby identical thumbnails at a responsive grid width: ${route}`);
+        failures.push(`Showcase index has missing or closely repeated thumbnails at a responsive grid width: ${route}`);
       }
     }
     if (showcasePage && (!mainContent.includes(`src="${showcasePage.image}"`) || !mainContent.includes(showcasePage.labels[1]) ||
