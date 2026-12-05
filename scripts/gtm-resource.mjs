@@ -1,3 +1,8 @@
+import { fetchWithRetry } from "./fetch-with-retry.mjs";
+
+const publishedGtmUrl = "https://www.googletagmanager.com/gtm.js?id=GTM-TQSDB6XT";
+const metaPixelId = "2294442874726399";
+
 // Inspect the published container's JSON resource without executing its code.
 // The runtime after this object is JavaScript and must never be evaluated here.
 export function parseGtmResource(script) {
@@ -67,9 +72,37 @@ export function metaEventIdFailures(resource, pixelId) {
     const nativeKeys = new Set([...eventId.macros.values()]
       .filter((macro) => macro.function === "__v")
       .map((macro) => macro.vtp_name));
-    if (!nativeKeys.has("gtm.start") || !nativeKeys.has("gtm.uniqueEventId")) {
-      failures.push("The Meta event ID must combine native GTM page-start and event IDs so separate events cannot share a constant ID.");
+    if (!nativeKeys.has("st_page_event_id") || !nativeKeys.has("gtm.uniqueEventId")) {
+      failures.push("The Meta event ID must combine the native page nonce (st_page_event_id) and GTM's unique event ID.");
     }
+  }
+  return failures;
+}
+export async function publishedGtmFailures(fetchContainer = fetchWithRetry) {
+  const response = await fetchContainer(publishedGtmUrl);
+  if (response.status !== 200) {
+    await response.body?.cancel();
+    return [`Published GTM container returned HTTP ${response.status}.`];
+  }
+  const script = await response.text();
+  const failures = [];
+  if ((script.match(/ymcn0kdqo0/g) ?? []).length !== 1) {
+    failures.push("Published GTM container must load the Microsoft Clarity project exactly once.");
+  }
+  if (script.includes("G-BQDKE20XR0") || script.includes("GT-M3SPT65W")) {
+    failures.push("Published GTM container would duplicate the first-party GA4 tag.");
+  }
+  if (script.indexOf(metaPixelId) < 0 || script.indexOf(metaPixelId) !== script.lastIndexOf(metaPixelId) ||
+      !script.includes("connect.facebook.net/en_US/fbevents.js")) {
+    failures.push("Published GTM container must contain the approved Meta Pixel exactly once.");
+  }
+  if (!script.includes('"arg1":"^(gtm|gtag)\\\\."')) {
+    failures.push("Published GTM must exclude internal gtm/gtag events from Meta custom-event tracking.");
+  }
+  try {
+    failures.push(...metaEventIdFailures(parseGtmResource(script), metaPixelId));
+  } catch {
+    failures.push("Could not inspect the published GTM resource for CSP-compatible Meta event IDs.");
   }
   return failures;
 }

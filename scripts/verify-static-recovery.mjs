@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, agentSearchEndpoint, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
@@ -39,6 +40,31 @@ const health = await request("/healthz");
 assert.equal(health.headers.get("cache-control"), "no-store");
 assert.equal(health.headers.get("x-robots-tag"), "noindex");
 assert.deepEqual(await health.json(), { ok: true, site: "S.T Tailor", mode: "static-recovery", revision: expected });
+
+if (origin === canonical) {
+  const tagFailures = await publishedGtmFailures();
+  assert.equal(tagFailures.length, 0, tagFailures.join("\n"));
+
+  const imageManifest = JSON.parse(readFileSync(new URL("../dist/image-manifest.json", import.meta.url), "utf8"));
+  const heroPath = "2026/06/background-hero-trang-lien-he-sttailor.webp";
+  const hero = imageManifest[heroPath];
+  const webp = hero.responsive[0].src;
+  const immutable = "public, max-age=31536000, immutable";
+  const probes = [
+    [webp, 200, "image/webp", immutable],
+    [hero.responsive_avif[0].src, 200, "image/avif", immutable],
+    [hero.share.src, 200, "image/jpeg", immutable],
+    [webp.replace(/-[a-f0-9]{12}\.webp$/, ".webp"), 200, "image/webp", "public, max-age=86400"],
+    [`/media/${heroPath}`, 200, "image/webp", "public, max-age=604800"],
+    ["/media/_responsive/sttailor-missing-responsive-probe.webp", 404, "text/html", "no-store"]
+  ];
+  await Promise.all(probes.map(async ([path, status, type, cache]) => {
+    const response = await request(path, status);
+    assert.equal(response.headers.get("content-type")?.split(";")[0], type, path);
+    assert.equal(response.headers.get("cache-control"), cache, path);
+    await response.body?.cancel();
+  }));
+}
 
 const [, , llmsHeaders] = await Promise.all([
   verifyDiscovery("/sitemap.xml", "application/xml"),

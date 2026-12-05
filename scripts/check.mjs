@@ -16,7 +16,7 @@ import { photoCollections, photoSource } from "../src/photo-stories.js";
 import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute, gallerySeriesMoves } from "../src/gallery-albums.js";
 import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
-import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
@@ -1072,6 +1072,24 @@ for (const [asset, expectedHash] of publicPhotoArchives) {
   if (!existsSync(file) || createHash("sha256").update(readFileSync(file)).digest("hex") !== expectedHash) {
     failures.push(`The published archive is missing or differs from the approved bytes: ${asset}`);
   }
+}
+const galleryDownloads = new Set();
+for (const [figure] of galleryArchive.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)) {
+  const match = figure.match(/<a\b[^>]*\bhref="(\/media\/sources\/[^"]+)"[^>]*>[\s\S]*?<\/a>/);
+  if (!match) continue;
+  const [link, original] = match;
+  const photo = figure.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+  const descriptionId = link.match(/aria-describedby="([^"]+)"/)?.[1];
+  if (!publicPhotoArchives.has(original) || publicPhotoArchiveDownloads.get(photo) !== original ||
+      !link.includes('type="image/heic" download ') || !figure.includes(`id="${descriptionId}"`) ||
+      !link.includes('lang="en">Download original HEIC</span>') || !link.includes('lang="vi">Tải ảnh HEIC gốc</span>')) {
+    failures.push(`Gallery original needs a bilingual download link in the matching photograph: ${original}`);
+  }
+  galleryDownloads.add(original);
+}
+const galleryDownloadCount = [...galleryArchive.matchAll(/<a\b[^>]*\bhref="\/media\/sources\//g)].length;
+if (galleryDownloadCount !== publicPhotoArchives.size || galleryDownloads.size !== publicPhotoArchives.size) {
+  failures.push("Every approved full-resolution photo needs exactly one Gallery download link.");
 }
 if (strictTransportSecurity !== "max-age=31536000" || !assetHeaders.includes(`Strict-Transport-Security: ${strictTransportSecurity}\n`)) failures.push("Production HSTS must use the one-year host-only policy.");
 for (const staticFile of ["robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", indexNowKeyFile]) {

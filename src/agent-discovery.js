@@ -14,6 +14,7 @@ export const agentSearchFrontMatter = `agent:
   instructions: "Search the site in English or Vietnamese. Results contain relevant passages and page URLs in Markdown."
   endpoint: "${agentSearchEndpoint}"
   method: "GET"
+  fallback: "${siteOrigin}/llms.txt"
   documentation: "${searchDocumentation}"`;
 
 const apiCatalog = {
@@ -34,6 +35,12 @@ const searchResponses = {
   "200": {
     description: "Search results in Markdown. Matching passages include canonical source URLs and relevance scores.",
     content: { "text/markdown": { schema: { type: "string" } } }
+  },
+  "503": {
+    description: `The hosted index is temporarily unavailable. Read the bilingual page directory at ${siteOrigin}/llms.txt while waiting to retry.`,
+    headers: {
+      "Retry-After": { description: "Minimum delay before attempting the request again.", schema: { type: "string" } }
+    }
   },
   default: { description: "Search service error." }
 };

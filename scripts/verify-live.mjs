@@ -9,7 +9,8 @@ import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } 
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-albums.js";
 import { fittingFilm } from "../src/fitting-film.js";
-import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
+import { publishedGtmFailures } from "./gtm-resource.mjs";
+import { fetchWithRetry } from "./fetch-with-retry.mjs";
 import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
@@ -41,22 +42,6 @@ async function readUtf8(response, route) {
 
 function pageMain(html) {
   return html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
-}
-
-// Cloudflare may need a short DNS propagation window immediately after a
-// custom-domain Worker deployment. Retry transient network failures only;
-// status assertions below still fail immediately for an incorrect response.
-async function fetchWithRetry(resource, options = {}, attempts = 5) {
-  let lastError;
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      return await fetch(resource, { ...options, signal: AbortSignal.timeout(15_000) });
-    } catch (error) {
-      lastError = error;
-      if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
-    }
-  }
-  throw lastError;
 }
 
 async function fetchUntil(resource, options, predicate, attempts = 20) {
@@ -215,20 +200,7 @@ const gatewayScript = await fetchWithRetry(`${origin}/n31x/`);
 expect(gatewayScript.status === 200 && gatewayScript.headers.get("content-type")?.includes("javascript"), "First-party Google tag script is unavailable");
 const gatewayScriptBody = await gatewayScript.text();
 expect(gatewayScriptBody.includes("GT-M3SPT65W") && gatewayScriptBody.includes("G-BQDKE20XR0"), "Existing Google tag and GA4 measurement IDs are missing from the first-party gateway");
-const tagManagerScript = await fetchWithRetry("https://www.googletagmanager.com/gtm.js?id=GTM-TQSDB6XT");
-expect(tagManagerScript.status === 200, "Published GTM container is unavailable");
-const tagManagerScriptBody = await tagManagerScript.text();
-expect((tagManagerScriptBody.match(/ymcn0kdqo0/g) ?? []).length === 1, "Published GTM container must load the Microsoft Clarity project exactly once");
-expect(!tagManagerScriptBody.includes("G-BQDKE20XR0") && !tagManagerScriptBody.includes("GT-M3SPT65W"), "Published GTM container would duplicate the first-party GA4 tag");
-expect((tagManagerScriptBody.match(/2294442874726399/g) ?? []).length === 1 && tagManagerScriptBody.includes("connect.facebook.net/en_US/fbevents.js"), "Published GTM container must contain the approved Meta Pixel exactly once");
-expect(tagManagerScriptBody.includes('"arg1":"^(gtm|gtag)\\\\."'), "Published GTM must exclude internal gtm/gtag events from Meta custom-event tracking");
-try {
-  for (const failure of metaEventIdFailures(parseGtmResource(tagManagerScriptBody), "2294442874726399")) {
-    expect(false, failure);
-  }
-} catch {
-  expect(false, "Could not inspect the published GTM resource for CSP-compatible Meta event IDs");
-}
+failures.push(...await publishedGtmFailures());
 
 const icon = await fetchWithRetry(`${origin}/icons/simple-instagram-e4405f.svg`);
 expect(icon.status === 200 && icon.headers.get("content-type")?.includes("image/svg+xml"), "First-party social icons are unavailable");
@@ -449,13 +421,16 @@ await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
       }
       const cache = response.headers.get("cache-control") ?? "";
       const responsiveAsset = asset.startsWith("/media/_responsive/");
+      const socialPreview = /-share-[a-f0-9]{12}\.jpg$/.test(asset);
+      const responsiveFormat = asset.match(/^\/media\/_responsive\/.+-\d+(?:-q68)?-[a-f0-9]{12}\.(avif|webp)$/)?.[1];
       if (responsiveAsset) {
-        expect(cache === "public, max-age=86400", `Responsive asset ${asset} must be publicly cacheable for one day`);
+        const expectedCache = socialPreview || responsiveFormat
+          ? "public, max-age=31536000, immutable" : "public, max-age=86400";
+        expect(cache === expectedCache, `Responsive asset ${asset} must serve ${expectedCache}`);
       }
-      if (/-share-[a-f0-9]{12}\.jpg$/.test(asset)) {
+      if (socialPreview) {
         expect(contentType === "image/jpeg", `Social preview ${asset} must be served as a JPEG`);
       }
-      const responsiveFormat = asset.match(/^\/media\/_responsive\/.+-\d+(?:-q68)?-[a-f0-9]{12}\.(avif|webp)$/)?.[1];
       if (responsiveFormat) {
         expect(contentType === `image/${responsiveFormat}`, `Responsive image ${asset} must be served as ${responsiveFormat}`);
       }

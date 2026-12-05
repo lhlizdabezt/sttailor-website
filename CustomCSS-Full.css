@@ -15882,6 +15882,18 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   font-size: .94em;
 }
 
+.st-gallery-original-caption > [lang="vi"] {
+  display: block;
+  margin-block-start: 8px;
+  font-size: .94em;
+}
+
+html body #main-content .st-gallery-series__link.st-gallery-original-link {
+  min-height: 44px;
+  margin-block-start: 12px;
+  -webkit-text-fill-color: currentColor;
+}
+
 .st-gallery-page--single .st-gallery-album {
   --album-text: #3a2015;
   --album-accent: #693d29;

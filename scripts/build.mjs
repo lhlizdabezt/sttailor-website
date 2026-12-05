@@ -16,7 +16,7 @@ import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showro
 import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
-import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
@@ -902,6 +902,18 @@ function appendToGalleryAlbum(html, id, figure) {
   return `${html.slice(0, at)}${figure}${html.slice(at)}`;
 }
 
+function galleryEditorialPhoto(photo) {
+  const figure = editorialPhoto(photo);
+  const original = publicPhotoArchiveDownloads.get(photoSource(photo[0]));
+  if (!original) return figure;
+
+  const captionId = `caption-${path.posix.basename(original, ".heic")}`;
+  const link = `<a class="st-gallery-series__link st-gallery-original-link" href="${original}" type="image/heic" download aria-describedby="${captionId}"><span lang="en">Download original HEIC</span><span lang="vi">Tải ảnh HEIC gốc</span></a>`;
+  return figure
+    .replace('<figcaption aria-hidden="true">', `<figcaption><span class="st-gallery-original-caption" id="${captionId}" aria-hidden="true">`)
+    .replace("</figcaption>", `</span> ${link}</figcaption>`);
+}
+
 function appendGalleryCollections(html) {
   for (const album of new Set(photoCollections.map(({ album }) => album))) {
     const series = photoCollections.filter((collection) => collection.album === album);
@@ -924,7 +936,7 @@ function appendGalleryCollections(html) {
           ? `<a class="st-gallery-series__link" href="${route}#${id}">Find the showroom<span lang="vi">Xem lối vào nhà may</span></a>`
           : `<a class="st-gallery-series__link" href="${route}" aria-describedby="${id}-title">View story<span lang="vi">Xem bài và ảnh</span></a>`}
       </header>
-      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(editorialPhoto).join("\n")}</div>` : ""}
+      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(galleryEditorialPhoto).join("\n")}</div>` : ""}
       ${closeUps.length ? `<div class="st-gallery-album__actions">${closeUps.join("\n")}</div>` : ""}
     </section>`;
     }).join("\n");
@@ -2207,6 +2219,10 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 Search in English or Vietnamese with \`GET ${agentSearchEndpoint}\`. Results include relevant passages and page links in Markdown.
 
 Tìm kiếm bằng tiếng Anh hoặc tiếng Việt qua \`GET ${agentSearchEndpoint}\`. Kết quả ở định dạng Markdown, gồm các đoạn nội dung liên quan và đường dẫn đến từng trang.
+
+If the search service is temporarily unavailable, use the bilingual Markdown page links below. Retry after the interval in the \`Retry-After\` header if provided.
+
+Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy dùng các đường dẫn Markdown song ngữ bên dưới. Thử lại sau khoảng thời gian trong tiêu đề phản hồi \`Retry-After\` nếu có.
 
 The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
 
