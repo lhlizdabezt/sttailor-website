@@ -33,15 +33,22 @@ const results = await Promise.all(queries.map(async ({ language, text, route, co
     const response = await fetch(url, {
       method, headers, body, redirect: "error", signal: AbortSignal.timeout(15000)
     });
-    if (!response.ok || !/^text\/markdown(?:;|$)/i.test(response.headers.get("Content-Type") ?? "")) {
+    if (!response.ok) {
+      const retryAfter = response.headers.get("Retry-After");
+      const retry = retryAfter && /^\d+$/.test(retryAfter) ? ` (retry after ${retryAfter} seconds)` : "";
       await response.body?.cancel();
-      return { ...probe, state: `unexpected response (HTTP ${response.status})` };
+      return { ...probe, state: `hosted search returned HTTP ${response.status}${retry}` };
+    }
+    if (!/^text\/markdown(?:;|$)/i.test(response.headers.get("Content-Type") ?? "")) {
+      await response.body?.cancel();
+      return { ...probe, state: "hosted search response lacks the Markdown media type" };
     }
     const markdown = new TextDecoder("utf-8", { fatal: true }).decode(await response.arrayBuffer());
     const expected = new URL(route, url).href;
     const matches = [...markdown.matchAll(/^##\s+(https:\/\/[^\s]+)(?:\s+\(score:|\s*$)/gm)];
     const found = matches.some(([, source]) => source === expected);
-    return { ...probe, state: found ? "retrieved canonical source" : "canonical source missing from results", found };
+    const state = found ? "retrieved canonical source" : `canonical source missing from ${new Set(matches.map(([, source]) => source)).size} distinct results`;
+    return { ...probe, state, found };
   } catch (error) {
     return { ...probe, state: `request or UTF-8 check failed (${error.name})` };
   }

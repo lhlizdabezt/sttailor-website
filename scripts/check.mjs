@@ -777,8 +777,8 @@ if (galleryArchive.includes("st-tailor-client-red-dinner-jacket.jpg")) failures.
 for (const removedBlock of ["album-archive", "album-client-feedback", "st-gallery-closing"]) {
   if (new RegExp(`<section[^>]+${removedBlock}`).test(galleryArchive)) failures.push(`Removed Gallery block remains: ${removedBlock}`);
 }
-if (galleryAlbums.length !== 12 || (gallery.match(/st-gallery-numpad__card/g) ?? []).length !== galleryAlbums.length) {
-  failures.push("The Gallery navigator must link to exactly twelve albums.");
+if (galleryAlbums.length !== 15 || (gallery.match(/st-gallery-numpad__card/g) ?? []).length !== galleryAlbums.length) {
+  failures.push("The Gallery navigator must link to exactly fifteen albums.");
 }
 const chapterGroups = [...gallery.matchAll(/<section class="st-gallery-numpad__group" aria-labelledby="gallery-([\w-]+)">([\s\S]*?)<\/section>/g)];
 if (chapterGroups.length !== galleryGroups.length || chapterGroups.some(([, id, markup], index) => {
@@ -786,8 +786,8 @@ if (chapterGroups.length !== galleryGroups.length || chapterGroups.some(([, id, 
   const albums = [...markup.matchAll(/<a id="album-([\w-]+)"/g)].map(([, album]) => album);
   return id !== group.id || !markup.includes(`<h3 id="gallery-${id}">`) || albums.join() !== group.albums.join();
 })) failures.push("Each Gallery subject heading must introduce its complete set of albums in order.");
-if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Explore twelve albums ') || !gallery.includes('<span lang="vi">Khám phá mười hai album ')) {
-  failures.push("The Gallery introduction must describe the twelve albums in both languages.");
+if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Explore fifteen photo albums ') || !gallery.includes('<span lang="vi">Khám phá mười lăm album ảnh ')) {
+  failures.push("The Gallery introduction must describe the fifteen albums in both languages.");
 }
 for (const [id, newAlbum] of gallerySeriesMoves) {
   const entry = photoCollections.find((series) => series.id === id);
@@ -1041,7 +1041,7 @@ if (Buffer.byteLength(galleryJsonLd) > 16_000 || galleryImageList?.["@type"] !==
   const { route, labels: [english, vietnamese] } = galleryAlbums[index];
   return item?.["@type"] !== "ListItem" || item.position !== index + 1 ||
     item.url !== `https://sttailor.com${route}` || item.name !== english || item.alternateName !== vietnamese;
-})) failures.push("Gallery structured data must list all twelve canonical album pages and their bilingual titles.");
+})) failures.push("Gallery structured data must list all canonical album pages and their bilingual titles.");
 for (const { id, route, cover } of galleryAlbums) {
   const json = publishedAlbums.get(id).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}";
   const graph = JSON.parse(json)["@graph"] ?? [];

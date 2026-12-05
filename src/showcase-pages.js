@@ -41,6 +41,28 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-co-cao-trang-hoa-thuc-vat/chon-quan-mac-cung/",
+    section: "womenswear",
+    source: "ShowcaseBotanicalTunicTrousers.html",
+    labels: ["Choosing trousers for a botanical-print tunic", "Chọn quần mặc cùng áo dáng dài họa tiết hoa lá"],
+    title: "Trousers for a White Botanical-Print Tunic | S.T Tailor",
+    description: "Use S.T Tailor’s white botanical-print tunic to compare trouser width, hem length and cloth opacity at a fitting in Ho Chi Minh City.",
+    summary: ["Pale trousers let the red and blue print set the colour of this outfit. At a fitting, compare two trouser widths with the tunic on and check how the two hems fall when you walk and sit.", "Quần sáng màu làm nổi hoa văn đỏ và xanh của chiếc áo dáng dài. Khi thử đồ, hãy so hai độ rộng ống quần cùng áo rồi xem lai áo và lai quần rủ ra sao khi đi và ngồi."],
+    image: "/media/2026/09/st-tailor-gallery-womenswear-window-frame.jpg",
+    imageAlt: "White botanical-print tunic worn over pale trousers in the S.T Tailor showroom window | Áo trắng dáng dài họa tiết hoa lá phối quần sáng màu tại cửa kính nhà may S.T Tailor"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/chuyen-trang-phuc-giua-hai-dia-diem/",
+    section: "client-work",
+    source: "ShowcaseConferenceVenueHandover.html",
+    labels: ["Moving formalwear between conference venues", "Chuyển lễ phục giữa các địa điểm hội nghị"],
+    title: "Formalwear Between Conference Venues | S.T Tailor",
+    description: "Plan which tailored pieces to carry and which to send ahead when a conference delegation changes venues in Ho Chi Minh City.",
+    summary: ["A conference programme can put the day’s second outfit at a different venue from the first. Agree who will carry or receive each garment, allow a place to hang it and keep the first outfit available until the second has arrived.", "Lịch hội nghị có thể yêu cầu bộ trang phục thứ hai ở một địa điểm khác. Hãy thống nhất ai mang hoặc nhận từng món, dành chỗ treo đồ và giữ bộ đang mặc cho đến khi bộ tiếp theo đã đến nơi."],
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Client and tailor holding a garment bag at the S.T Tailor showroom | Khách và thợ may cầm túi đựng trang phục tại nhà may S.T Tailor"
+  },
+  {
     route: "/san-pham/so-mi-xanh-nhat-tay-ngan/lai-ao-khi-mac-ngoai/",
     section: "shirts-and-trousers",
     source: "ShowcaseLightBlueShirtUntucked.html",

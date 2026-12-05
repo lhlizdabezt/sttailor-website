@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/chia-khoan-thanh-toan/",
+    source: "GuideGroupSplitPayment.html",
+    labels: ["Splitting payment for a group tailoring order", "Chia khoản thanh toán cho đơn may theo nhóm"],
+    title: "Splitting Payment for a Group Tailoring Order | S.T Tailor",
+    description: "Ask S.T Tailor how to divide a group order between payers, identify the deposit and balance for each part, and request the correct payment records.",
+    descriptionVi: "Hỏi S.T Tailor cách phân chia khoản thanh toán của đơn may nhóm, đối chiếu tiền cọc và số tiền còn lại của từng phần, rồi yêu cầu chứng từ phù hợp.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and tailoring display at S.T Tailor | Bàn tư vấn và khu trưng bày trang phục tại nhà may S.T Tailor"
+  },
+  {
     route: "/chon-vai-may-do/doc-thong-tin-mau-vai/",
     source: "GuideClothSwatchDetails.html",
     labels: ["Reading a cloth swatch label", "Đọc thông tin trên mẫu vải"],

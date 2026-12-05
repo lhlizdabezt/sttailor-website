@@ -14944,8 +14944,8 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   gap: clamp(14px, 2vw, 28px);
   padding-block: clamp(26px, 5vw, 65px) 0;
 }
-.st-showcase__section { padding-block: 20px 12px; border-top: 1px solid var(--showcase-rule); }
-.st-showcase__section p { max-width: none; margin: 14px 0 0; font-size: var(--st-reading-size); line-height: 1.75; }
+.st-showcase__section { min-inline-size: 0; padding-block: clamp(18px, 2.4vw, 30px) 12px; border-block-start: 1px solid var(--showcase-rule); }
+.st-showcase__section p { inline-size: 100%; max-inline-size: none; margin: 14px 0 0; font-size: var(--st-reading-size); line-height: 1.75; }
 .st-showcase__photo-grid { grid-column: 1 / -1; }
 .st-showcase__detail-photo { width: min(100%, 440px); grid-column: 1 / -1; justify-self: center; }
 .st-showcase :is(.st-showcase__detail-photo, .st-showcase__photo-grid) figcaption { padding: 12px 16px; }

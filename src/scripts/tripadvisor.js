@@ -78,6 +78,7 @@ function updateWidget() {
     const quote = item.querySelector(".widSSPQuote");
     const empty = !quote?.textContent.trim();
     item.toggleAttribute("data-review-empty", empty);
+    item.toggleAttribute("data-review-linked", Boolean(quote?.querySelector("a[href]") || quote?.matches("a[href]")));
     if (!empty && !item.hidden) visibleReviews += 1;
   }
   hasReviews = visibleReviews > 0;
@@ -124,12 +125,7 @@ function updateWidget() {
     else reviewList.removeAttribute("aria-labelledby");
   }
   for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
-    // A provider-supplied review link still needs its native link semantics.
-    if (!quote.matches("a[href]") && quote.getAttribute("role") !== "blockquote") {
-      quote.setAttribute("role", "blockquote");
-    } else if (quote.matches("a[href]") && quote.getAttribute("role") === "blockquote") {
-      quote.removeAttribute("role");
-    }
+    // The provider sends review titles, with links when available.
     if (quote.dir !== "auto") quote.dir = "auto";
   }
   // Keep the visible bilingual name available to speech input and screen readers.

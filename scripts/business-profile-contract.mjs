@@ -3,6 +3,7 @@ import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomM
 const englishAddress = "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward";
 const vietnameseAddress = "Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
 const showroomPlaceHref = showroomPlaceUrl.replaceAll("&", "&amp;");
+const showroomDirectionsHref = showroomDirectionsUrl.replaceAll("&", "&amp;");
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const followHosts = ["www.facebook.com", "www.instagram.com", "wa.me", "zalo.me", "www.linkedin.com", "www.youtube.com", "www.tiktok.com", "www.pinterest.com", "www.threads.com", "www.tripadvisor.com"];
 
@@ -53,8 +54,8 @@ export function businessProfileFailures(footer, schemaGraph) {
   if (business.geo?.latitude !== showroomCoordinates.latitude || business.geo?.longitude !== showroomCoordinates.longitude ||
       business.hasMap !== showroomPlaceUrl ||
       !visit.includes(`class="st-footer-v7__address-link" href="${showroomPlaceHref}"`) ||
-      !visit.match(/<a\b[^>]*\bclass="st-footer-v7__map"[^>]*>/)?.[0].includes(` href="${showroomPlaceHref}"`)) {
-    failures.push("LocalBusiness and both footer map links must identify the same showroom");
+      !visit.match(/<a\b[^>]*\bclass="st-footer-v7__map"[^>]*>/)?.[0].includes(` href="${showroomDirectionsHref}"`)) {
+    failures.push("LocalBusiness and the footer place and directions links must identify the same showroom");
   }
 
   const follow = footer.match(/<nav class="st-footer-v7__social"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
@@ -84,7 +85,7 @@ export function showroomMapFailures(html, footer, route) {
   }
   if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||
       !frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||
-      !html.includes(`href="${showroomDirectionsUrl.replaceAll("&", "&amp;")}"`))) {
+      !html.includes(`href="${showroomDirectionsHref}"`))) {
     failures.push("Contact must provide a named map region, a map description and a direct Google Maps directions link");
   }
   if (route === "/gioi-thieu/") {

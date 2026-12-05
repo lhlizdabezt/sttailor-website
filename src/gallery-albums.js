@@ -95,16 +95,31 @@ export const galleryAlbums = [
     id: "jacket-craft",
     slug: "ky-thuat-may-ao-khoac",
     labels: ["Jacket construction", "Kỹ thuật may áo khoác"],
-    subjects: ["Basting, shoulder shape, pockets and linings", "Đường lược, dáng vai, túi áo và lớp lót"],
+    subjects: ["Basting, shoulder shape, lapels and outer pockets", "Đường lược, dáng vai, ve áo và túi ngoài"],
     title: "Jacket Construction and Tailoring Details | S.T Tailor",
-    description: "Look inside tailored jackets at S.T Tailor. Photographs show basted seams, shoulder shape, lapel rolls, pockets and linings.",
-    descriptionVi: "Xem cận cảnh kết cấu áo khoác tại S.T Tailor, từ đường lược, đường vai và độ cuộn ve đến túi áo và lớp lót.",
+    description: "See how S.T Tailor shapes a jacket, from basted seams and the shoulder line to rolled lapels, sleeve buttons and outer pockets.",
+    descriptionVi: "Xem cách S.T Tailor tạo dáng áo khoác, từ đường chỉ lược, đường vai và độ cuộn ve đến khuy tay và túi ngoài.",
     cover: "2026/09/st-tailor-gallery-shoulder-lapel-detail.jpg",
     introduction: [
-      "Basting stitches make parts of the construction visible before the garment is finished. Compare them with a finished lapel, a jetted pocket and a patterned lining to see where those choices appear on the finished jacket.",
-      "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu với ve áo, túi viền và lớp lót họa tiết đã làm xong để nhận ra những chi tiết đó trên chiếc áo thành phẩm."
+      "Basting stitches make parts of the construction visible before the garment is finished. Compare the temporary stitches with the line of a completed lapel and the edge of a jetted pocket. The lining album shows how the inside of a jacket is finished.",
+      "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu đường lược với đường nét của ve áo đã làm xong và mép túi viền. Album lớp lót cho thấy cách hoàn thiện mặt trong áo khoác."
     ],
-    related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
+    related: ["/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
+  },
+  {
+    id: "jacket-linings",
+    slug: "lop-lot-va-tui-trong",
+    labels: ["Jacket linings and inside pockets", "Lớp lót và túi trong áo khoác"],
+    subjects: ["Patterned linings, facings and pocket welts", "Lót họa tiết, nẹp đáp và viền miệng túi"],
+    title: "Jacket Linings and Inside Pockets | S.T Tailor Gallery",
+    description: "See gold, crimson and floral jacket linings, facings and welted inside pockets in photographs from S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Xem lớp lót ánh vàng, đỏ thẫm và họa tiết hoa, cùng nẹp đáp và túi trong viền của áo khoác S.T Tailor tại TP. Hồ Chí Minh.",
+    cover: "2026/09/st-tailor-gallery-jacket-lining-mannequin.jpg",
+    introduction: [
+      "See how a gold-toned lining meets the navy facing and how a light pocket welt sits against figured cloth. The photographs show the scale of floral and crane motifs across a full lining and their placement at seams and pocket openings.",
+      "Quan sát lớp lót ánh vàng tiếp giáp với nẹp đáp xanh navy và cách viền túi sáng nằm trên nền vải dệt hoa văn. Ảnh cho thấy tỷ lệ họa tiết hoa và chim hạc trên cả tấm lót, cũng như vị trí của chúng ở đường ráp và miệng túi."
+    ],
+    related: ["/gallery/ky-thuat-may-ao-khoac/", "/gallery/thu-vien-chat-lieu/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/"]
   },
   {
     id: "cloth",
@@ -125,31 +140,61 @@ export const galleryAlbums = [
     id: "fitting",
     slug: "phong-thu-do",
     labels: ["The fitting room", "Phòng thử đồ"],
-    subjects: ["Taking measurements and checking fit in motion", "Lấy số đo và kiểm tra phom khi cử động"],
+    subjects: ["Measurements, pinning and fitting adjustments", "Lấy số đo, ghim vải và chỉnh phom"],
     title: "Inside a Bespoke Tailoring Fitting | S.T Tailor Gallery",
-    description: "See S.T Tailor’s fittings in Ho Chi Minh City, from taking measurements and checking jacket balance to reviewing fit in motion.",
-    descriptionVi: "Xem các buổi thử đồ tại S.T Tailor, từ lấy số đo, kiểm tra cân bằng áo khoác đến quan sát phom khi cử động.",
+    description: "See S.T Tailor’s fittings in Ho Chi Minh City, from taking measurements to checking jacket balance and adjusting the first fit.",
+    descriptionVi: "Xem các buổi thử đồ tại S.T Tailor, từ lấy số đo, kiểm tra cân bằng áo khoác đến những lần chỉnh phom đầu tiên.",
     cover: "2026/09/st-tailor-client-fitted-suit.jpg",
     introduction: [
-      "These photographs follow the adjustments a tailor can judge with the wearer present. Look for the way a shoulder settles, the way a jacket hangs when the client is seated and the distances between a cuff, sleeve and hand in motion.",
-      "Những bức ảnh ghi lại các điểm thợ may có thể đánh giá trực tiếp trên người mặc. Hãy quan sát vai áo đặt lên vai người mặc ra sao, thân áo rủ thế nào khi khách ngồi và khoảng cách giữa măng-sét, tay áo khoác và bàn tay khi cử động."
+      "These photographs show the tailor comparing measurements with the garment on the wearer. Look at how the shoulder settles, how the two front edges fall and where the tailor marks a change. For seated and reaching checks, see the companion album.",
+      "Các ảnh cho thấy thợ may đối chiếu số đo với trang phục khi khách mặc thử. Hãy quan sát đường vai, độ rủ của hai vạt trước và vị trí thợ may đánh dấu để chỉnh. Album kế bên ghi lại bước kiểm tra khi ngồi và đưa tay."
     ],
-    related: ["/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
+    related: ["/gallery/thu-do-khi-cu-dong/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
+  },
+  {
+    id: "fit-in-motion",
+    slug: "thu-do-khi-cu-dong",
+    labels: ["Fit in motion", "Thử phom khi cử động"],
+    subjects: ["Seated fit, forward reach and sleeve movement", "Phom khi ngồi, đưa tay và cử động tay áo"],
+    title: "Suit Fittings in Motion | S.T Tailor Gallery",
+    description: "See what changes when a client sits, reaches or turns during a tailored jacket or waistcoat fitting at S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Quan sát phom áo khoác và ghi-lê thay đổi thế nào khi khách ngồi, đưa tay hoặc xoay người trong buổi thử tại S.T Tailor.",
+    cover: "2026/11/st-tailor-navy-blazer-fitting-forward-reach.webp",
+    introduction: [
+      "Compare the navy blazer at rest and with the wearer’s arm extended. The pale grey suit and waistcoat studies show what happens at the armhole, hem and front opening when the client reaches, sits or turns.",
+      "Hãy so sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Loạt ảnh suit xám nhạt và ghi-lê cho thấy những thay đổi ở vòng nách, lai và hai vạt trước khi khách đưa tay, ngồi hoặc xoay người."
+    ],
+    related: ["/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
   },
   {
     id: "appointments",
     slug: "khach-hang-va-lich-hen",
-    labels: ["People and appointments", "Khách hàng và lịch hẹn"],
-    subjects: ["Client portraits, consultations and garment handovers", "Chân dung khách hàng, tư vấn và bàn giao trang phục"],
-    title: "Client Portraits and Tailoring Appointments | S.T Tailor",
-    description: "See client portraits, consultations, garment handovers and ways clients wear their S.T Tailor garments in Ho Chi Minh City.",
-    descriptionVi: "Xem chân dung khách hàng, buổi tư vấn, bàn giao và cách khách mặc trang phục S.T Tailor tại TP. Hồ Chí Minh.",
+    labels: ["Consultations and handovers", "Tư vấn và bàn giao"],
+    subjects: ["Cloth conversations, private appointments and collection", "Trao đổi về vải, buổi hẹn riêng và nhận đồ"],
+    title: "Tailoring Consultations and Handovers | S.T Tailor",
+    description: "See a private tailoring consultation, cloth selection and finished garments being handed over at S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Xem buổi tư vấn may đo riêng, trao đổi về mẫu vải và bàn giao trang phục hoàn thiện tại S.T Tailor, TP. Hồ Chí Minh.",
     cover: "2026/09/st-tailor-client-private-consultation.jpg",
     introduction: [
-      "From a private consultation to the moment a garment leaves the showroom, these photographs show the people involved in the work. The client portraits are a chance to see how a tailored jacket, shirt or suit looks in the setting it was made for.",
-      "Từ buổi tư vấn riêng đến lúc bàn giao trang phục, những bức ảnh này ghi lại những người tham gia vào quá trình may đo. Ảnh chân dung cho thấy áo khoác, sơ mi và suit khi khách mặc trong bối cảnh sử dụng."
+      "These photographs follow the people involved, from a private consultation and an exchange over fabric swatches to the moment a garment leaves the showroom. Use the collection guide to see what you can check when you pick up the finished pieces.",
+      "Những bức ảnh ghi lại người tham gia từ buổi tư vấn riêng, lúc trao đổi quanh các mẫu vải đến khi trang phục rời nhà may. Hướng dẫn nhận đồ nêu những điểm bạn có thể kiểm tra khi đến lấy trang phục hoàn thiện."
     ],
-    related: ["/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
+  },
+  {
+    id: "client-portraits",
+    slug: "chan-dung-khach-hang",
+    labels: ["Client portraits and styling", "Chân dung và cách phối đồ"],
+    subjects: ["Finished garments on clients, with shoes and accessories", "Trang phục khách mặc, phối cùng giày và phụ kiện"],
+    title: "Client Portraits and Bespoke Styling | S.T Tailor",
+    description: "See S.T Tailor garments worn by clients, from a grey jacket over a roll-neck to navy blazers styled with ties, shoes and trousers.",
+    descriptionVi: "Xem khách hàng mặc trang phục S.T Tailor, từ áo khoác xám phối áo cổ lọ đến blazer xanh navy phối cà vạt, giày và quần tây.",
+    cover: "2026/09/st-tailor-gallery-client-white-jacket.jpg",
+    introduction: [
+      "See how clients wear tailored jackets, shirts and suits in the showroom and outdoors. A roll-neck changes the neckline of a grey jacket, while a patterned tie or a different pair of shoes can shift the balance of the whole outfit.",
+      "Xem cách khách phối áo khoác, sơ mi và suit may đo tại nhà may và ngoài trời. Áo cổ lọ làm thay đổi đường nét quanh cổ áo khoác xám, còn cà vạt họa tiết hoặc một đôi giày khác có thể thay đổi tỷ lệ của cả bộ trang phục."
+    ],
+    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/san-pham/"]
   },
   {
     id: "stagewear",
@@ -185,8 +230,9 @@ export const galleryAlbums = [
 
 export const galleryGroups = [
   { id: "garments", labels: ["Garments", "Trang phục"], albums: ["tuxedo", "suits", "womenswear", "occasionwear", "shirts-trousers", "trousers"] },
-  { id: "cloth-and-fitting", labels: ["Cloth, construction and fitting", "Chất liệu, kỹ thuật may và thử đồ"], albums: ["jacket-craft", "cloth", "fitting"] },
-  { id: "clients-and-showroom", labels: ["Clients, collaborations and the showroom", "Khách hàng, dự án hợp tác và nhà may"], albums: ["appointments", "stagewear", "showroom"] }
+  { id: "cloth-and-fitting", labels: ["Cloth and construction", "Chất liệu và kỹ thuật may"], albums: ["jacket-craft", "jacket-linings", "cloth"] },
+  { id: "fittings-and-appointments", labels: ["Fittings and appointments", "Buổi thử đồ và lịch hẹn"], albums: ["fitting", "fit-in-motion", "appointments"] },
+  { id: "clients-and-showroom", labels: ["Clients, collaborations and the showroom", "Khách hàng, dự án hợp tác và nhà may"], albums: ["client-portraits", "stagewear", "showroom"] }
 ];
 
 // Series keep their original fragment when moving to a more specific album.
@@ -199,7 +245,32 @@ export const gallerySeriesMoves = new Map([
   ["khuyet-mang-set-va-ly-quan", "trousers"],
   ["quan-tay-toi-mau", "trousers"],
   ["nina-campos-chan-dung-ao-khoac-sang", "stagewear"],
-  ["suit-san-khau-nina-campos", "stagewear"]
+  ["suit-san-khau-nina-campos", "stagewear"],
+  ["nep-dap-va-vien-tui-trong", "jacket-linings"],
+  ["lot-vang-tu-tren-phom", "jacket-linings"],
+  ["tui-trong-va-khuy-tay", "jacket-linings"],
+  ["ao-khoac-xanh-dam-lot-vang", "jacket-linings"],
+  ["ao-khoac-xam-bac-mat-trong-lot-hoa", "jacket-linings"],
+  ["ao-khoac-den-lot-do", "jacket-linings"],
+  ["ao-khoac-navy-lot-vang", "jacket-linings"],
+  ["chi-tiet-ve-va-lop-lot", "jacket-linings"],
+  ["ao-khoac-navy-lot-xanh", "jacket-linings"],
+  ["ao-khoac-xam-lot-hoa", "jacket-linings"],
+  ["xem-vai-ao-khi-gap-khuyu", "fit-in-motion"],
+  ["ao-khoac-tu-dung-den-ngoi", "fit-in-motion"],
+  ["ghi-chep-phom-xam-nhat", "fit-in-motion"],
+  ["thu-do-qua-chuyen-dong", "fit-in-motion"],
+  ["lan-thu-ghi-le-dau", "fit-in-motion"],
+  ["anh-thai-ao-khoac-xam", "client-portraits"],
+  ["suit-navy-phoi-ao-toi-tai-nha-may", "client-portraits"],
+  ["ghi-le-do-bo-hoa-ben-bo-nuoc", "client-portraits"],
+  ["phoi-blazer-xanh-navy", "client-portraits"],
+  ["suit-nau-nhat-qua-anh-chan-dung", "client-portraits"],
+  ["phoi-ca-vat-hoa-tiet", "client-portraits"],
+  ["phoi-giay-voi-suit", "client-portraits"],
+  ["trang-phuc-khi-mac", "client-portraits"],
+  ["trang-phuc-sang-mau", "client-portraits"],
+  ["so-mi-xanh-o-liu-khi-mac", "client-portraits"]
 ]);
 
 export function galleryAlbumRoute(id) {

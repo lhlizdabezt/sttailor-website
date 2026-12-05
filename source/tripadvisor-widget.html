@@ -93,7 +93,7 @@
       display: grid;
       align-content: center;
       min-width: 0;
-      min-height: 58px;
+      min-height: 56px;
       margin: 0 !important;
       padding: 11px clamp(10px, 3vw, 16px) !important;
       border: 1px solid var(--review-rule) !important;
@@ -102,6 +102,7 @@
       list-style: none;
     }
     #TA_selfserveprop383 .widSSPBullet > li:is([hidden], [data-review-empty]) { display: none !important; }
+    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] { align-content: stretch; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPQuote {
       display: block !important;
       max-block-size: none !important;
@@ -130,6 +131,17 @@
       overflow-wrap: anywhere;
     }
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap):hover { background: #f2e2cb; }
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:not(.widSSPClickWrap) {
+      display: flex !important;
+      width: 100%;
+      min-height: 56px !important;
+      padding: 11px clamp(10px, 3vw, 16px);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      background: transparent;
+      border: 0;
+    }
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:focus-visible { outline-offset: -3px !important; }
     #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPSummary) a {
       width: 100%;
       min-block-size: 58px !important;

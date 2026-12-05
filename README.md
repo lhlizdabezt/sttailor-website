@@ -4,7 +4,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## What is migrated
 
-- Public routes include the homepage, service catalogue, twelve Gallery albums, tailoring guides and Client Care. Each Gallery album has a dedicated page, and the main Gallery index links to the albums and individual photo series. The footer's site directory lists all canonical page paths.
+- Public routes include the homepage, service catalogue, fifteen Gallery albums, tailoring guides and Client Care. Each Gallery album has a dedicated page, and the main Gallery index links to the albums and individual photo series. The footer's site directory lists all canonical page paths.
 - Shared responsive header, mobile navigation and footer.
 - Versioned page fragments and the complete approved WordPress CSS in `source/wordpress`.
 - Versioned approved website uploads in `source/media` and first-party interface icons in `source/icons`. The repository contains no database export, WordPress core, plugins, SSL certificates, API tokens or private keys.
@@ -42,7 +42,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Choosing a two-piece or three-piece suit](https://sttailor.com/cam-nang-may-do/chon-suit-hai-manh-ba-manh/)
 - [Planning your wedding attire and fittings](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/)
 - [Choosing a suit for an outdoor wedding](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/chon-suit-cho-le-cuoi-ngoai-troi/)
-- [Gallery of cloth, garments and fittings](https://sttailor.com/gallery/), with twelve dedicated albums and links to individual photo series.
+- [Gallery of cloth, garments and fittings](https://sttailor.com/gallery/), with fifteen dedicated albums and links to individual photo series.
 - [A fitting in motion, with a bilingual description of the skirt fitting](https://sttailor.com/phim-thu-do/)
 - [Finding the first-floor S.T Tailor showroom](https://sttailor.com/lien-he/loi-vao-nha-may/)
 - [Inside a navy jacket fitting](https://sttailor.com/du-an/chi-tiet-may-do-va-buoi-thu/)

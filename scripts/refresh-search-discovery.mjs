@@ -1,10 +1,56 @@
+import { readFile } from "node:fs/promises";
+
 const api = "https://api.cloudflare.com/client/v4";
 const origin = "https://sttailor.com";
-const token = process.env.CLOUDFLARE_API_TOKEN;
+const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt"];
 
-if (!token) throw new Error("CLOUDFLARE_API_TOKEN is required to refresh the search discovery cache.");
+const statuses = await Promise.all(discoveryPaths.map(async (path) => {
+  const expected = await readFile(new URL(`../dist${path}`, import.meta.url));
+  try {
+    const response = await fetch(`${origin}${path}`, {
+      redirect: "manual", signal: AbortSignal.timeout(10000)
+    });
+    if (response.status !== 200) {
+      await response.body?.cancel();
+      return { path, state: "unreachable" };
+    }
+    const live = Buffer.from(await response.arrayBuffer());
+    return { path, state: live.equals(expected) ? "current" : "stale" };
+  } catch {
+    return { path, state: "unreachable" };
+  }
+}));
 
-async function request(path, options) {
+const unreachable = statuses.filter(({ state }) => state === "unreachable");
+if (unreachable.length) {
+  throw new Error(`Could not read ${unreachable.map(({ path }) => path).join(", ")} before production verification.`);
+}
+
+const files = statuses.filter(({ state }) => state === "stale").map(({ path }) => `${origin}${path}`);
+if (files.length) {
+  await purgeFiles(files);
+  console.log(`Cloudflare accepted the discovery cache refresh for ${files.map((url) => new URL(url).pathname).join(", ")}.`);
+} else {
+  console.log("The live sitemap, robots.txt and llms.txt already match the release.");
+}
+
+async function purgeFiles(files) {
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  if (!token) throw new Error("CLOUDFLARE_API_TOKEN is required to refresh stale search discovery files.");
+
+  const zones = await request("/zones?name=sttailor.com&status=active", token);
+  if (!Array.isArray(zones) || zones.length !== 1 || zones[0].name !== "sttailor.com" || !/^[a-f0-9]{32}$/.test(zones[0].id)) {
+    throw new Error("Could not resolve the active Cloudflare zone for sttailor.com.");
+  }
+
+  // Purge only stale URLs so fingerprinted images, scripts and styles stay warm.
+  await request(`/zones/${zones[0].id}/purge_cache`, token, {
+    method: "POST",
+    body: JSON.stringify({ files })
+  });
+}
+
+async function request(path, token, options) {
   const response = await fetch(`${api}${path}`, {
     ...options,
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -17,17 +63,3 @@ async function request(path, options) {
   }
   return payload.result;
 }
-
-const zones = await request("/zones?name=sttailor.com&status=active");
-if (!Array.isArray(zones) || zones.length !== 1 || zones[0].name !== "sttailor.com" || !/^[a-f0-9]{32}$/.test(zones[0].id)) {
-  throw new Error("Could not resolve the active Cloudflare zone for sttailor.com.");
-}
-
-// Release-critical discovery documents have stable public URLs. A URL purge
-// leaves the existing cache of fingerprinted images, styles and scripts warm.
-const files = ["/sitemap.xml", "/robots.txt", "/llms.txt"].map((path) => `${origin}${path}`);
-await request(`/zones/${zones[0].id}/purge_cache`, {
-  method: "POST",
-  body: JSON.stringify({ files })
-});
-console.log("Cloudflare accepted the URL cache refresh for the sitemap, robots.txt and llms.txt.");

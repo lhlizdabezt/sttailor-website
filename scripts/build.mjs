@@ -186,7 +186,7 @@ const mainRoutes = [
   ["/", "Home.html", "S.T Tailor | Bespoke Tailoring in Ho Chi Minh City", "Bespoke suits, shirts, formalwear and alterations at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Private consultations available.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
   ["/gioi-thieu/", "About.html", "About S.T Tailor | Bespoke Tailoring & Alterations in HCMC", "Meet S.T Tailor in Ho Chi Minh City for bespoke suits, formalwear, clothing alterations, British and Italian cloth, Vietnamese silk and private fittings.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor"],
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
-  [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore twelve photo albums from S.T Tailor in Ho Chi Minh City, covering bespoke garments, Vietnamese silk, jacket construction, fittings and stagewear.", galleryHeroImage, galleryHeroAlt],
+  [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore fifteen photo albums from S.T Tailor in Ho Chi Minh City, covering bespoke garments, Vietnamese silk, jacket construction, fittings and stagewear.", galleryHeroImage, galleryHeroAlt],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
   ["/bang-gia/", "Pricing.html", "Bespoke Suit & Tailoring Prices in HCMC | S.T Tailor", "Compare starting prices in VND for bespoke suits, wedding suits, blazers, trousers and shirts, and see how alterations are quoted in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   [paymentMethodsRoute, "Payment.html", "Payment Methods & Card Guides | S.T Tailor HCMC", "See accepted cards, VND cash, bank transfer and QR at S.T Tailor. Read step-by-step guides for Visa, Mastercard, Apple Pay, Samsung Wallet and Google Wallet.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
@@ -636,6 +636,7 @@ function transformFooter(html, route) {
     );
   html = html
     .replaceAll("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
+    .replace("{{SHOWROOM_DIRECTIONS_URL}}", xmlEscape(showroomDirectionsUrl))
     .replace("<!-- SHOWROOM_MAP -->", route === "/lien-he/" ? "" : showroomMapFrame(330, 234, "st-footer-showroom-address"));
   return replaceVisibleAtelier(html);
 }
@@ -950,17 +951,21 @@ function prepareGalleryPictures(html) {
   const archiveDetail = figureForAsset(archive, "st-tailor-archive-red-patterned-lining.jpg");
   const archivePlacement = [
     ["st-tailor-archive-founder-one.jpeg", "album-trousers"],
-    ["st-tailor-archive-founder-two.jpeg", "album-jacket-craft"],
-    ["st-tailor-archive-founder-three.jpeg", "album-jacket-craft"],
-    ["st-tailor-archive-founder-four.jpeg", "album-suits"],
+    ["st-tailor-archive-founder-two.jpeg", "album-client-portraits"],
+    ["st-tailor-archive-founder-three.jpeg", "album-client-portraits"],
+    ["st-tailor-archive-founder-four.jpeg", "album-client-portraits"],
     ["st-tailor-archive-founder-five.jpeg", "album-appointments"],
-    ["st-tailor-archive-founder-six.jpeg", "album-appointments"],
+    ["st-tailor-archive-founder-six.jpeg", "album-client-portraits"],
     ["st-tailor-archive-founder-seven.jpeg", "album-appointments"]
   ];
-  const feedbackFigures = [...feedback.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)].map((match) => match[0]);
   for (const [asset, album] of archivePlacement) html = appendToGalleryAlbum(html, album, figureForAsset(archive, asset));
-  html = appendToGalleryAlbum(html, "album-jacket-craft", archiveDetail);
-  for (const figure of feedbackFigures) html = appendToGalleryAlbum(html, "album-appointments", figure);
+  html = appendToGalleryAlbum(html, "album-jacket-linings", archiveDetail);
+  for (const asset of ["st-tailor-gallery-international-client-one.jpg", "st-tailor-gallery-international-client-two.jpg"]) {
+    html = appendToGalleryAlbum(html, "album-appointments", figureForAsset(feedback, asset));
+  }
+  for (const asset of ["mr-Thinh.webp", "mr-Son.webp"]) {
+    html = appendToGalleryAlbum(html, "album-client-portraits", figureForAsset(feedback, asset));
+  }
   html = removeElementById(html, "section", "album-archive");
   html = removeElementById(html, "section", "album-client-feedback");
   // Keep the existing deep links and let the browser focus the named album.
@@ -1244,7 +1249,7 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Browse the titles of recent reviews below. The Tripadvisor listing shows the full reviews, current rating and photos shared by clients.<span lang="vi">Xem các tiêu đề đánh giá gần đây bên dưới. Trang Tripadvisor có nội dung đầy đủ, điểm đánh giá hiện tại và ảnh do khách hàng chia sẻ.</span></p>
+          <p>Tripadvisor supplies the recent review titles below. Open the listing for the full reviews, current rating and client photos.<span lang="vi">Các tiêu đề đánh giá gần đây được lấy từ Tripadvisor. Mở trang nhà may để đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh của khách hàng.</span></p>
       </div>
       <div class="st-tripadvisor__embed" role="group" aria-label="Tripadvisor review preview / Xem trước đánh giá trên Tripadvisor" tabindex="-1">
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
@@ -1272,7 +1277,7 @@ function transformAbout(html) {
         <address>1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City, Vietnam<span lang="vi">Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam</span></address>
       </div>
       <div class="st-tripadvisor__arrival">
-        <figure class="st-tripadvisor__entrance"><img src="${photoSource(entrancePhoto)}" alt="${xmlEscape(`${entranceAlt} | ${entranceAltVi}`)}" loading="lazy" decoding="async" fetchpriority="low"></figure>
+        <figure class="st-tripadvisor__entrance"><img class="st-tripadvisor__entrance-photo" src="${photoSource(entrancePhoto)}" alt="${xmlEscape(`${entranceAlt} | ${entranceAltVi}`)}" loading="lazy" decoding="async" fetchpriority="low"></figure>
         <div>
           <p class="st-tripadvisor__hours">Open daily, 09:00–20:00<span lang="vi">Mở cửa mỗi ngày, 09:00–20:00</span></p>
           <p>Look for the number 258 and the illuminated tailoring sign at street level.<span lang="vi">Tìm số nhà 258 và biển hiệu nhà may có đèn ở mặt đường.</span></p>
@@ -1446,6 +1451,8 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         : /\bst-gallery-album__cover-image\b/.test(output) ? galleryAlbumCoverSizes(metadata)
         : isSuitFitHero ? suitFitHeroSizes
         : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes(src, metadata)
+        : /\bst-tripadvisor__entrance-photo\b/.test(output)
+          ? "(max-width: 480px) calc(100vw - 66px), (max-width: 980px) calc(42.5vw - 47px), 210px"
         : responsiveSizes;
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
