@@ -835,13 +835,13 @@ const galleryAltText = {
   "st-tailor-archive-founder-three.jpeg": "Brown tailored suit shoulder and lapel detail | Chi tiết vai và ve áo suit nâu may đo",
   "st-tailor-archive-founder-four.jpeg": "Man in a taupe suit looking down at cloth swatches in the showroom | Người mặc suit nâu xám cúi xem mẫu vải tại nhà may",
   "st-tailor-archive-founder-five.jpeg": "Watch and measuring tape during a tailoring appointment | Đồng hồ và thước dây trong buổi hẹn may đo",
-  "st-tailor-archive-founder-six.jpeg": "Portrait of a client in a brown tailored suit | Chân dung khách hàng trong suit nâu may đo",
+  "st-tailor-archive-founder-six.jpeg": "Portrait in a light brown notch-lapel suit with a dark brown tie and small lapel pin | Chân dung trong suit nâu nhạt ve chữ K, phối cà vạt nâu đậm và ghim ve áo nhỏ",
   "st-tailor-archive-founder-seven.jpeg": "Man in a taupe suit looking ahead while holding cloth swatches and a measuring tape | Người mặc suit nâu xám nhìn về phía trước, tay cầm mẫu vải và thước dây",
   "st-tailor-archive-red-patterned-lining.jpg": "Red patterned jacket lining and S.T Tailor label | Lớp lót áo khoác đỏ hoa văn và nhãn S.T Tailor",
   "st-tailor-gallery-international-client-one.jpg": "An S.T Tailor team member and a client shake hands while holding a garment bag at the showroom | Đại diện S.T Tailor và khách bắt tay khi đang cầm túi đựng trang phục tại showroom",
   "st-tailor-gallery-international-client-two.jpg": "An S.T Tailor team member and a client face the camera while holding a garment bag at the showroom | Đại diện S.T Tailor và khách nhìn về phía máy ảnh khi đang cầm túi đựng trang phục tại showroom",
-  "mr-Thinh.webp": "Client portrait in a black tailored suit | Chân dung khách hàng trong suit đen may đo",
-  "mr-Son.webp": "Client portrait in a navy tailored suit | Chân dung khách hàng trong suit xanh navy may đo"
+  "mr-Thinh.webp": "Hồ Tấn Thịnh, tailoring consultant, in a dark suit beside a dress form at S.T Tailor | Chuyên viên tư vấn may đo Hồ Tấn Thịnh mặc suit tông tối, đứng cạnh ma-nơ-canh tại S.T Tailor",
+  "mr-Son.webp": "S.T Tailor founder Trịnh Hoành Sơn in a navy suit with a red tie at the showroom | Nhà sáng lập S.T Tailor Trịnh Hoành Sơn mặc suit xanh navy phối cà vạt đỏ tại nhà may"
 };
 
 function galleryPhotoAlt(cover) {
@@ -960,11 +960,11 @@ function prepareGalleryPictures(html) {
   ];
   for (const [asset, album] of archivePlacement) html = appendToGalleryAlbum(html, album, figureForAsset(archive, asset));
   html = appendToGalleryAlbum(html, "album-jacket-linings", archiveDetail);
-  for (const asset of ["st-tailor-gallery-international-client-one.jpg", "st-tailor-gallery-international-client-two.jpg"]) {
+  for (const asset of [
+    "st-tailor-gallery-international-client-one.jpg", "st-tailor-gallery-international-client-two.jpg",
+    "mr-Thinh.webp", "mr-Son.webp"
+  ]) {
     html = appendToGalleryAlbum(html, "album-appointments", figureForAsset(feedback, asset));
-  }
-  for (const asset of ["mr-Thinh.webp", "mr-Son.webp"]) {
-    html = appendToGalleryAlbum(html, "album-client-portraits", figureForAsset(feedback, asset));
   }
   html = removeElementById(html, "section", "album-archive");
   html = removeElementById(html, "section", "album-client-feedback");
@@ -1140,7 +1140,7 @@ function renderGallery(source) {
   });
   const archiveAliases = [
     ["album-archive", "jacket-craft", "Archive tailoring photographs", "Ảnh may đo lưu trữ"],
-    ["album-client-feedback", "appointments", "Client photographs", "Ảnh khách hàng"]
+    ["album-client-feedback", "appointments", "Client and team photographs", "Ảnh khách hàng và đội ngũ nhà may"]
   ].map(([id, album, english, vietnamese]) =>
     `<a class="st-gallery-archive-link" id="${id}" href="${galleryAlbumRoute(album)}" data-gallery-legacy>${english}<span lang="vi">${vietnamese}</span></a>`).join("");
   const heroRange = findElementByClass(prepared, "header", "st-gallery-hero--index");

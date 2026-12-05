@@ -170,16 +170,16 @@ export const galleryAlbums = [
     id: "appointments",
     slug: "khach-hang-va-lich-hen",
     labels: ["Consultations and handovers", "Tư vấn và bàn giao"],
-    subjects: ["Cloth conversations, private appointments and collection", "Trao đổi về vải, buổi hẹn riêng và nhận đồ"],
+    subjects: ["Tailoring consultants, cloth selection, private appointments and handovers", "Đội ngũ tư vấn, chọn vải, buổi hẹn riêng và bàn giao trang phục"],
     title: "Tailoring Consultations and Handovers | S.T Tailor",
-    description: "See a private tailoring consultation, cloth selection and finished garments being handed over at S.T Tailor in Ho Chi Minh City.",
-    descriptionVi: "Xem buổi tư vấn may đo riêng, trao đổi về mẫu vải và bàn giao trang phục hoàn thiện tại S.T Tailor, TP. Hồ Chí Minh.",
+    description: "Meet the tailoring team and see private consultations, cloth selection and finished-garment handovers at S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Gặp đội ngũ may đo và xem các buổi tư vấn riêng, chọn vải và bàn giao trang phục hoàn thiện tại S.T Tailor, TP. Hồ Chí Minh.",
     cover: "2026/09/st-tailor-client-private-consultation.jpg",
     introduction: [
-      "These photographs follow the people involved, from a private consultation and an exchange over fabric swatches to the moment a garment leaves the showroom. Use the collection guide to see what you can check when you pick up the finished pieces.",
-      "Những bức ảnh ghi lại người tham gia từ buổi tư vấn riêng, lúc trao đổi quanh các mẫu vải đến khi trang phục rời nhà may. Hướng dẫn nhận đồ nêu những điểm bạn có thể kiểm tra khi đến lấy trang phục hoàn thiện."
+      "Meet the showroom’s tailoring consultants and follow a commission from a private appointment and a look through fabric swatches to the handover. The collection guide explains what to check when you pick up the finished pieces.",
+      "Album giới thiệu đội ngũ tư vấn may đo và ghi lại các bước từ buổi hẹn riêng, trao đổi về mẫu vải đến bàn giao trang phục. Cẩm nang nhận đồ hướng dẫn bạn kiểm tra từng món đã hoàn thiện khi đến lấy."
     ],
-    related: ["/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
   },
   {
     id: "client-portraits",

@@ -1486,6 +1486,7 @@ html body .st-guide-article__body > section {
   border-top: 1px solid rgba(96, 51, 31, .32) !important;
 }
 html body .st-guide-article__body > section > .st-guide-kicker { margin: 0 0 -8px !important; }
+.st-guide-article__body > section[id] { scroll-margin-block-start: 110px; }
 html body .st-guide-article__body > section h2 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(32px, 4vw, 52px)/1.1 var(--st-wordmark) !important; }
 html body .st-guide-article__body > section h2 span[lang="vi"] { display: block !important; margin-top: 11px !important; color: #75452c !important; font-size: max(16px, .48em) !important; line-height: 1.2 !important; }
 html body .st-guide-article__body > section p a:any-link,

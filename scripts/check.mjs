@@ -1112,9 +1112,12 @@ if (!/\[[^\r\n]*First tailoring consultation \/ Buổi tư vấn may đo đầu 
   failures.push("A bilingual guide card must remain one Markdown link with labeled languages.");
 }
 const pricingMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/bang-gia/").slice(1))));
-if (!/^From [\d,]+ VND\n\nApprox\. US\$\d+$/m.test(pricingMarkdown) ||
-    !/^Quoted individually\n\nBáo giá riêng theo hạng mục$/m.test(pricingMarkdown) || /VNDApprox\.|individuallyBáo/.test(pricingMarkdown)) {
-  failures.push("Pricing Markdown must separate the VND amounts, reference conversions and bilingual alterations quote.");
+const pricingListNumbers = [...pricingMarkdown.matchAll(/^- {3}(0[1-6]) \/ [A-Z]+\n\n {4}## .+ \/ .+$/gm)]
+  .map(([, number]) => number);
+if (pricingListNumbers.join(" ") !== "01 02 03 04 05 06" ||
+    (pricingMarkdown.match(/^ {4}From [\d,]+ VND\n\n {4}Approx\. US\$\d+$/gm) ?? []).length !== 5 ||
+    !/^ {4}Quoted individually\n\n {4}Báo giá riêng theo hạng mục$/m.test(pricingMarkdown) || /VNDApprox\.|individuallyBáo/.test(pricingMarkdown)) {
+  failures.push("Pricing Markdown must preserve all six bilingual list headings and separate the VND amounts, reference conversions and alterations quote.");
 }
 const aboutMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/gioi-thieu/").slice(1))));
 if (!/^Vải Ý tinh tế\n\nSupple handle,/m.test(aboutMarkdown)) {

@@ -6933,11 +6933,15 @@ html body #st-pricing-v5.stpr-ledger .stpr-grid {
   display:grid !important;
   grid-template-columns:repeat(12,minmax(0,1fr)) !important;
   gap:16px !important;
+  margin:0 !important;
+  padding:0 !important;
+  list-style:none !important;
 }
 html body #st-pricing-v5.stpr-ledger .stpr-card {
   position:relative !important;
   grid-column:span 4 !important;
   min-width:0 !important;
+  margin:0 !important;
   padding:29px 27px 25px !important;
   background:var(--stpr-panel) !important;
   border:1px solid var(--stpr-rule) !important;
