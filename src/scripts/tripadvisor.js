@@ -124,7 +124,12 @@ function updateWidget() {
     else reviewList.removeAttribute("aria-labelledby");
   }
   for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
-    if (quote.getAttribute("role") !== "blockquote") quote.setAttribute("role", "blockquote");
+    // A provider-supplied review link still needs its native link semantics.
+    if (!quote.matches("a[href]") && quote.getAttribute("role") !== "blockquote") {
+      quote.setAttribute("role", "blockquote");
+    } else if (quote.matches("a[href]") && quote.getAttribute("role") === "blockquote") {
+      quote.removeAttribute("role");
+    }
     if (quote.dir !== "auto") quote.dir = "auto";
   }
   // Keep the visible bilingual name available to speech input and screen readers.

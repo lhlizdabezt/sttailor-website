@@ -97,16 +97,15 @@ export function showroomMapFailures(html, footer, route) {
     failures.push("The footer map must reference the bilingual showroom address");
   }
   const footerFragments = [...footer.matchAll(/<a\b[^>]*\bhref="([^"]*#[^"]*)"[^>]*>/g)];
-  if (footerFragments.length !== 1 || footerFragments[0][1] !== "#st-footer-showroom-map-link") {
+  if (footerFragments.length !== (contact ? 0 : 1) || footerFragments.some(([, href]) => href !== "#st-footer-showroom-map-link")) {
     failures.push("Footer page links must use canonical paths. Only the keyboard shortcut for the footer map may use a fragment");
   }
   const figure = footer.match(/<figure class="st-footer-v7__map-preview">[\s\S]*?<\/figure>/)?.[0] ?? "";
   const shortcut = figure.match(/<a\b(?=[^>]*\bclass="st-skip-link")(?=[^>]*\bhref="#st-footer-showroom-map-link")[^>]*>\s*<span lang="en">[^<]+<\/span>\s*<br>\s*<span lang="vi">[^<]+<\/span>\s*<\/a>/);
   const mapLink = figure.match(/<a\b(?=[^>]*\bclass="st-footer-v7__map")(?=[^>]*\bid="st-footer-showroom-map-link")[^>]*>/);
   const framePosition = figure.indexOf(frame);
-  if (!shortcut || !mapLink || shortcut.index >= mapLink.index ||
-      (!contact && !(shortcut.index < framePosition && framePosition < mapLink.index))) {
-    failures.push("The footer needs a bilingual keyboard shortcut before its map link and any embedded map");
+  if (!mapLink || (contact ? Boolean(shortcut) : !(shortcut && shortcut.index < framePosition && framePosition < mapLink.index))) {
+    failures.push("The footer must offer its map link on every page and a bilingual skip link wherever it embeds the map");
   }
   return failures;
 }

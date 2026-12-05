@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { agentApiCatalogPath, agentSearchDescriptionPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, agentSearchEndpoint, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
+import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 
 const canonical = "https://sttailor.com";
@@ -9,6 +10,8 @@ const origin = process.env.STTAILOR_RECOVERY_ORIGIN || canonical;
 const { revision, routes, routeStyles } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url), "utf8"));
 const expected = process.env.EXPECTED_BUILD_REVISION ?? revision;
 const utf8 = new TextDecoder("utf-8", { fatal: true });
+const revalidate = "public, max-age=0, must-revalidate";
+const indexExclusion = /\b(?:noindex|noimageindex|none)\b/i;
 
 async function request(path, expectedStatus = 200) {
   const response = await fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
@@ -22,18 +25,37 @@ async function read(path, type, expectedStatus = 200) {
   return utf8.decode(await response.arrayBuffer());
 }
 
+async function verifyDiscovery(path, type) {
+  const response = await request(path);
+  assert.equal(response.headers.get("content-type"), `${type}; charset=utf-8`, path);
+  assert.equal(response.headers.get("cache-control"), revalidate, path);
+  const body = utf8.decode(await response.arrayBuffer());
+  const release = readFileSync(new URL(`../dist${path}`, import.meta.url), "utf8");
+  assert.ok(body === release, `${path} differs from the release`);
+  return response.headers;
+}
+
 const health = await request("/healthz");
 assert.equal(health.headers.get("cache-control"), "no-store");
 assert.equal(health.headers.get("x-robots-tag"), "noindex");
 assert.deepEqual(await health.json(), { ok: true, site: "S.T Tailor", mode: "static-recovery", revision: expected });
 
-const sitemap = await read("/sitemap.xml", "application/xml");
-assert.deepEqual([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map(([, url]) => url).sort(),
-  routes.map(path => `${canonical}${path}`).sort());
-assert.ok((await read("/robots.txt", "text/plain")).includes(`Sitemap: ${canonical}/sitemap.xml`));
-assert.match(await read("/llms.txt", "text/plain"), /S\.T Tailor/);
-assert.ok(JSON.parse(await read(agentApiCatalogPath, "application/linkset+json")).linkset.length);
-assert.ok(JSON.parse(await read(agentSearchDescriptionPath, "application/json")).openapi);
+const [, , llmsHeaders] = await Promise.all([
+  verifyDiscovery("/sitemap.xml", "application/xml"),
+  verifyDiscovery("/robots.txt", "text/plain"),
+  verifyDiscovery("/llms.txt", "text/plain")
+]);
+assert.equal(llmsHeaders.get("content-language"), "en, vi");
+assert.equal(llmsHeaders.get("content-signal"), contentSignal);
+assert.ok(llmsHeaders.get("link")?.includes(agentApiCatalogLink), "llms.txt must advertise the public API catalog");
+assert.equal((await read(`/${indexNowKeyFile}`, "text/plain")).trim(), indexNowKey);
+
+for (const path of [agentApiCatalogPath, agentSearchDescriptionPath]) {
+  const response = await request(path);
+  const release = agentApiResponse(path, "GET");
+  assert.equal(response.headers.get("content-type"), release.headers.get("content-type"), path);
+  assert.ok(await response.text() === await release.text(), `${path} differs from the release`);
+}
 
 const filmFallback = await fetch(new URL(fittingFilm.src, origin), { method: "HEAD", signal: AbortSignal.timeout(15_000) });
 assert.equal(filmFallback.status, 200);
@@ -53,20 +75,32 @@ async function verifyRoute(route) {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html(?:;|$)/i, route);
   assert.equal(response.headers.get("content-security-policy"), contentSecurityPolicy(route));
   assert.equal(response.headers.get("strict-transport-security"), strictTransportSecurity);
-  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /\b(?:noindex|noimageindex)\b/i, route);
+  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", indexExclusion, route);
   if (/^\/(?:[a-z0-9-]+\/)?$/.test(route)) {
     assert.ok(response.headers.get("link")?.includes(`<${routeStyles[route].href}>; rel=preload; as=style`), `Missing stylesheet hint for ${route}`);
   }
   const html = utf8.decode(await response.arrayBuffer());
   assert.ok(html.includes(`name="sttailor-build-revision" content="${expected}"`), route);
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}${route}">`), route);
-  const alternate = await request(markdownPublicPath(route));
+  const alternatePath = markdownPublicPath(route);
+  assert.ok(html.includes(`<link rel="alternate" href="${canonical}${alternatePath}" type="text/markdown">`), route);
+  if (origin === canonical) {
+    const agentMetadata = html.match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
+    assert.equal(agentMetadata?.match(/\bcontent=["']([^"']+)["']/i)?.[1], agentSearchEndpoint, route);
+  }
+  const alternate = await request(alternatePath);
   assert.equal(alternate.headers.get("content-type"), "text/markdown; charset=utf-8", route);
+  assert.equal(alternate.headers.get("content-language"), "en, vi", route);
+  assert.equal(alternate.headers.get("content-signal"), contentSignal, route);
+  assert.equal(alternate.headers.get("cache-control"), revalidate, route);
+  assert.doesNotMatch(alternate.headers.get("x-robots-tag") ?? "", indexExclusion, route);
   // Wrangler rewrites canonical response headers to the preview origin in local mode.
   const canonicalLink = `<${new URL(route, origin)}>; rel=canonical`;
-  assert.ok(alternate.headers.get("link")?.includes(canonicalLink), `Missing Markdown canonical link for ${route}`);
+  const links = alternate.headers.get("link");
+  assert.ok([canonicalLink, discoveryGuideLink, agentApiCatalogLink].every(link => links?.includes(link)), `Markdown discovery links are incomplete for ${route}`);
   const markdown = utf8.decode(await alternate.arrayBuffer());
-  assert.match(markdown, /[à-ỹ]/u, route);
+  const release = readFileSync(new URL(`../dist${markdownAssetPath(route)}`, import.meta.url), "utf8");
+  assert.ok(markdown === release, `${alternatePath} differs from the release`);
 }
 
 let nextRoute = 0;

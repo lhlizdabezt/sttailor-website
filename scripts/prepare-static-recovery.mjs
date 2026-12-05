@@ -141,9 +141,6 @@ ${agentSearchDescriptionPath}
   ! Cache-Control
   Cache-Control: public, max-age=86400
 
-/media/sources/*
-  X-Robots-Tag: noindex
-
 /icons/*
   Cache-Control: public, max-age=604800
 `;

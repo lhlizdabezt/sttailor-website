@@ -151,6 +151,28 @@ export const showcaseEntries = [
     imageAlt: "Navy notch-lapel jacket with a white shirt, pale blue tie and gold pocket square on an S.T Tailor dress form | Áo khoác navy ve chữ K phối sơ mi trắng, cà vạt xanh nhạt và khăn túi ngực vàng trên ma-nơ-canh S.T Tailor"
   },
   {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-voi-may-thu-phien-dich/",
+    section: "client-work",
+    source: "ShowcaseConferenceReceiver.html",
+    labels: ["Fitting a jacket for an interpretation receiver", "Thử áo khoác với máy thu phiên dịch"],
+    title: "Fitting a Jacket for an Interpretation Receiver | S.T Tailor",
+    description: "Plan where to carry an interpretation receiver during a conference. Check jacket pockets, headset leads and access to the controls while seated.",
+    summary: ["At a multilingual conference, a delegate may need to listen through a headset and change channels while seated. The jacket pocket pictured here gives us a starting point for checking how a receiver sits against the body.", "Tại hội nghị đa ngôn ngữ, đại biểu có thể cần nghe qua tai nghe và chuyển kênh ngay tại chỗ ngồi. Với kiểu túi trong áo khoác như trong ảnh, thợ may có thể cùng bạn thử vị trí đặt máy sao cho thoải mái."],
+    image: photoSource("inside-pocket-with-gold-patterned-trim"),
+    imageAlt: "Hand opening a dark jacket’s inside pocket trimmed with gold-patterned cloth | Bàn tay mở túi trong của áo khoác sẫm màu, để lộ mép túi viền vải hoa văn vàng"
+  },
+  {
+    route: "/san-pham/ao-khoac-mau-cat-tui-dap/khuy-tay-va-mang-set/",
+    section: "suits-and-jackets",
+    source: "ShowcaseSandJacketSleeve.html",
+    labels: ["Dark cuff buttons on the sand jacket", "Hàng khuy tay trên áo khoác màu cát"],
+    title: "Sand Jacket Cuff Buttons and Sleeve Length | S.T Tailor",
+    description: "See the dark cuff buttons and white shirt cuff on a finished sand-coloured jacket. Compare both sleeves at a fitting before deciding their length.",
+    summary: ["The close view shows three finishes together: dark buttons at the end of the sand sleeve, the edge of a white shirt cuff and the rounded corner of the patch pocket. Looking at the full jacket shows where those details sit when the arm hangs naturally.", "Ảnh cận cho thấy hàng khuy sẫm ở cuối tay áo màu cát, mép măng sét trắng và góc bo tròn của túi đắp. Ở ảnh toàn thân áo, bạn có thể thấy tương quan giữa các chi tiết này khi tay buông tự nhiên."],
+    image: "/media/2026/11/st-tailor-sand-jacket-rounded-patch-pocket.webp",
+    imageAlt: "Dark sleeve buttons beside the rounded patch pocket of a sand jacket, with a white shirt cuff below | Hàng khuy tay sẫm cạnh túi đắp bo tròn trên áo khoác màu cát, bên dưới lộ măng sét trắng"
+  },
+  {
     route: "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/",
     section: "shirts-and-trousers",
     source: "ShowcaseIvoryShirtUntucked.html",

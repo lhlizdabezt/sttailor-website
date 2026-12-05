@@ -93,7 +93,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
     headers.set("Content-Security-Policy", contentSecurityPolicy(pathname));
     if (!isPage) headers.set("X-Robots-Tag", "noindex, follow");
   }
-  if (cacheable && (buildManifests.has(pathname) || publicPhotoArchives.has(pathname))) {
+  if (cacheable && buildManifests.has(pathname)) {
     headers.set("X-Robots-Tag", "noindex");
   }
   if (response.status >= 400) {

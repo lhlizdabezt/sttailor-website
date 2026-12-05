@@ -13,6 +13,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Sleeve and cuff details on the sand jacket](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/khuy-tay-va-mang-set/)
+- [Conference fitting with an interpretation receiver](https://sttailor.com/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-voi-may-thu-phien-dich/)
 - [Bespoke suits in Ho Chi Minh City](https://sttailor.com/dich-vu/suit-may-do/)
 - [Wedding and formalwear tailoring](https://sttailor.com/dich-vu/le-phuc-cuoi/)
 - [Made-to-measure womenswear](https://sttailor.com/dich-vu/trang-phuc-nu/)

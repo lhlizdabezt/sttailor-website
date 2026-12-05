@@ -208,6 +208,14 @@ for (const route of expectedRoutes) {
         size?.["@type"] === "QuantitativeValue" && size.unitText === "px" && Number.isInteger(size.value) && size.value > 0)) {
     failures.push(`The page schema needs a bilingual primary photo and valid dimensions: ${route}`);
   }
+  if (route.startsWith(galleryRoute)) {
+    const declaredPhotos = (pageSchema?.image ?? []).map((image) =>
+      image?.["@id"] === primaryPhoto?.["@id"] ? primaryPhoto?.url : image);
+    const visiblePhotos = [...pageEditorialImages.get(route)].map((src) => `https://sttailor.com${src}`);
+    if (JSON.stringify(declaredPhotos) !== JSON.stringify(visiblePhotos)) {
+      failures.push(`Gallery structured data must list the visible photographs once and in order: ${route}`);
+    }
+  }
   const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
   const openGraphType = mainEntity?.["@type"] === "Article" ? "article" : mainEntity?.["@type"] === "VideoObject" ? "video.other" : "website";
   if (!html.includes(`<meta property="og:type" content="${openGraphType}">`) ||
@@ -1022,6 +1030,11 @@ const galleryJsonLd = gallery.match(/<script type="application\/ld\+json">([\s\S
 const galleryGraph = JSON.parse(galleryJsonLd)["@graph"] ?? [];
 const galleryImageList = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images");
 const galleryAlbumItems = galleryImageList?.itemListElement ?? [];
+const galleryPageId = "https://sttailor.com/gallery/#webpage";
+const galleryPartIds = galleryGraph.find((entity) => entity["@id"] === galleryPageId)?.hasPart?.map((part) => part["@id"]) ?? [];
+if (galleryPartIds.length !== galleryAlbums.length || galleryAlbums.some(({ route }) => !galleryPartIds.includes(`https://sttailor.com${route}#webpage`))) {
+  failures.push("Gallery structured data must identify each canonical album as part of the collection.");
+}
 if (Buffer.byteLength(galleryJsonLd) > 16_000 || galleryImageList?.["@type"] !== "ItemList" ||
     galleryAlbumItems.length !== galleryAlbums.length ||
     galleryImageList.numberOfItems !== galleryAlbumItems.length || galleryAlbumItems.some((item, index) => {
@@ -1033,7 +1046,7 @@ for (const { id, route, cover } of galleryAlbums) {
   const json = publishedAlbums.get(id).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}";
   const graph = JSON.parse(json)["@graph"] ?? [];
   const webPage = graph.find((entity) => entity["@id"] === `https://sttailor.com${route}#webpage`);
-  if (webPage?.["@type"] !== "CollectionPage" || webPage.primaryImageOfPage?.contentUrl !== `https://sttailor.com/media/${cover}` ||
+  if (webPage?.["@type"] !== "CollectionPage" || webPage.isPartOf?.["@id"] !== galleryPageId || webPage.primaryImageOfPage?.contentUrl !== `https://sttailor.com/media/${cover}` ||
     graph.some((entity) => entity["@type"] === "VideoObject")) failures.push(`Gallery album must report a collection with its own representative photograph: ${route}`);
 }
 const watchGraph = JSON.parse(watchPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
@@ -1047,9 +1060,7 @@ for (const requiredAsset of ["st-tailor-archive-red-patterned-lining.jpg", "st-t
 const notFound = readFileSync(path.join(dist, "404.html"), "utf8");
 if (!notFound.includes("Back to Home") || !notFound.includes("Về trang chủ")) failures.push("404 page is missing the required Back to Home action.");
 
-const sourcePhotoHeaderRule = /^\/media\/sources\/\*\r?\n[ \t]+X-Robots-Tag: noindex$/m;
-if (!sourcePhotoHeaderRule.test(assetHeaders)) failures.push("The full-resolution source photo downloads must not create duplicate image search entries.");
-if (/X-Robots-Tag:\s*noindex/i.test(assetHeaders.replace(sourcePhotoHeaderRule, ""))) failures.push("Production headers still prevent search indexing.");
+if (/X-Robots-Tag:[^\n]*\b(?:noindex|noimageindex|none)\b/i.test(assetHeaders)) failures.push("Public asset headers prevent search indexing.");
 const archiveRoot = path.join(dist, "media", "sources");
 const archivePaths = readdirSync(archiveRoot, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile())
   .map((entry) => `/media/sources/${path.relative(archiveRoot, path.join(entry.parentPath, entry.name)).split(path.sep).join("/")}`);

@@ -4,7 +4,7 @@ The build generates public routes with unique titles and descriptions, a product
 
 Public pages, editorial media, responsive images, icons, stylesheets, scripts and the public build manifest are crawlable. `/image-manifest.json` publishes dimensions and responsive URLs for approved public images. Production verification checks delivery status, file types and indexing directives. Search engines decide which eligible resources to index. Error pages and retired account and admin endpoints return HTTP 404 with `noindex`. Private credentials and business identity scans stay outside the public website and GitHub source backup.
 
-Approved full-resolution HEIC downloads have their own inventory in `src/public-photo-archives.js`. The build checks each approved file's SHA-256 before copying it, and its download URL sends `X-Robots-Tag: noindex`. Sanitize and review any new archive copy before adding its path and hash. The editorial versions remain discoverable in the image sitemap.
+Approved full-resolution HEIC downloads have their own inventory in `src/public-photo-archives.js`. The build checks each approved file's SHA-256 before copying it to its publicly indexable download URL. Sanitize and review any new archive copy before adding its path and hash. The editorial versions remain discoverable in the image sitemap.
 
 The generated JSON-LD describes the business, website, navigation, service catalog, and page breadcrumbs. The Client Care page also publishes an `ItemList` with English and Vietnamese names for each guide and policy it links to.
 

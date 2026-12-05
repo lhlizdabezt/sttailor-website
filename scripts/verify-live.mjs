@@ -437,7 +437,7 @@ await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
         : contentType && contentType !== "text/html" && (!expectedType || contentType === expectedType);
       expect(validType, `Public asset ${asset} returned the wrong content type: ${contentType ?? "missing"}`);
       if (sourcePhoto) {
-        expect(robotsTag === "noindex" && contentType === "image/heic", `Source photo ${asset} must serve as a HEIC download excluded from indexing`);
+        expect(!/\b(?:noindex|noimageindex|none)\b/i.test(robotsTag) && contentType === "image/heic", `Source photo ${asset} must serve as an indexable HEIC download`);
         const releasePhoto = readFileSync(path.join(dist, asset.slice(1)));
         expect(Buffer.from(await response.arrayBuffer()).equals(releasePhoto), `Source photo ${asset} differs from the release file`);
         continue;

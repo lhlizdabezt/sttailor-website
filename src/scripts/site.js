@@ -351,11 +351,36 @@ if (canonicalPath?.startsWith("/gallery/")) {
 const fittingFilmFallback = document.querySelector("video > source[data-film-fallback]");
 if (fittingFilmFallback) {
   const film = fittingFilmFallback.parentElement;
+  let playbackRequested = false;
+  film.addEventListener("play", () => { playbackRequested = true; });
+  film.addEventListener("pause", () => {
+    if (!film.error) playbackRequested = false;
+  });
   // A failure after playback starts needs an explicit switch to the static source.
-  film.addEventListener("error", () => {
+  film.addEventListener("error", async () => {
     if (film.currentSrc === fittingFilmFallback.src) return;
-    film.src = fittingFilmFallback.src;
-    film.play().catch(() => {});
+    const position = film.currentTime;
+    const resume = playbackRequested;
+    let source = fittingFilmFallback.src;
+    if (position > 0) {
+      // Static recovery can return the whole film without HTTP range support.
+      // A local copy lets the player seek back to the interrupted frame.
+      try {
+        const response = await fetch(source);
+        if (response.ok) source = URL.createObjectURL(await response.blob());
+      } catch {
+        // The native player can retry the original URL on a transient failure.
+      }
+    }
+    film.preload = "metadata";
+    film.src = source;
+    film.addEventListener("loadedmetadata", () => {
+      if (position > 0 && Number.isFinite(film.duration)) {
+        film.currentTime = Math.min(position, film.duration);
+      }
+    }, { once: true });
+    film.load();
+    if (resume) film.play().catch(() => {});
   }, { once: true });
 }
 

@@ -625,6 +625,8 @@ function showroomMapFrame(width, height, descriptionId) {
 }
 
 function transformFooter(html, route) {
+  // Contact already shows the map in its main content. Its footer has no iframe to skip.
+  if (route === "/lien-he/") html = removeElementByClass(html, "a", "st-skip-link");
   html = removeElementByClass(html, "div", "st-footer-v7__top")
     .replace('loading="eager"', 'loading="lazy"')
     .replaceAll('alt="" aria-hidden="true">', 'alt="" aria-hidden="true" width="20" height="20">')
@@ -919,7 +921,7 @@ function appendGalleryCollections(html) {
         ${bilingualProse(`<p>${summary[0]}<span lang="vi">${summary[1]}</span></p>`)}
         ${id === showroomEntrance.id
           ? `<a class="st-gallery-series__link" href="${route}#${id}">Find the showroom<span lang="vi">Xem lối vào nhà may</span></a>`
-          : `<a class="st-gallery-series__link" href="${route}">View story<span lang="vi">Xem bài và ảnh</span></a>`}
+          : `<a class="st-gallery-series__link" href="${route}" aria-describedby="${id}-title">View story<span lang="vi">Xem bài và ảnh</span></a>`}
       </header>
       ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(editorialPhoto).join("\n")}</div>` : ""}
       ${closeUps.length ? `<div class="st-gallery-album__actions">${closeUps.join("\n")}</div>` : ""}
@@ -1683,9 +1685,24 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
   if (isGallery) {
+    webPage.image = editorialImagePaths(body).map((src) => src === shareImage
+      ? { "@id": primaryImageOfPage["@id"] }
+      : `https://sttailor.com${src}`);
     const closeUpImages = galleryCloseUpMetadata(body);
     if (closeUpImages.length) webPage.associatedMedia = closeUpImages;
     const album = galleryAlbums.find((entry) => entry.route === route);
+    if (album) {
+      const galleryUrl = `https://sttailor.com${galleryRoute}`;
+      graph.push({
+        "@type": "CollectionPage", "@id": `${galleryUrl}#webpage`, url: galleryUrl,
+        name: "Gallery", alternateName: "Thư viện ảnh", isPartOf: webPage.isPartOf
+      });
+      webPage.isPartOf = { "@id": `${galleryUrl}#webpage` };
+    } else {
+      webPage.hasPart = galleryAlbums.map(({ route: albumRoute }) => ({
+        "@id": `https://sttailor.com${albumRoute}#webpage`
+      }));
+    }
     const entries = album
       ? galleryAlbumSections(album.id, body.includes(`id="${galleryOverview.id}"`)).map((section) => ({ ...section, route: `${route}#${section.id}` }))
       : galleryAlbums;
@@ -2252,8 +2269,6 @@ const assetHeaders = `/*
   ! Cache-Control
   Cache-Control: public, max-age=86400
 
-/media/sources/*
-  X-Robots-Tag: noindex
 `;
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");
 writeFileSync(path.join(dist, "build-manifest.json"), JSON.stringify({ source: "source/wordpress", sourceMedia: "source/media", revision: buildRevision, routes: routes.map(([route]) => route), routeStyles, indexNowPageSignatures, localUploadAssets: assets.length, imageMetadata: imageCount, galleryDuplicateCheck: "passed" }, null, 2), "utf8");

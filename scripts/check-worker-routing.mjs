@@ -148,7 +148,7 @@ test("the internal error documents and asset headers are not public routes", asy
   assert.deepEqual([...new Set(requestedAssets)], ["/not-found"]);
 });
 
-test("only approved photo archives are served and their indexing is disabled", async () => {
+test("approved photo archives are indexable and unapproved archives return 404", async () => {
   const requestedAssets = [];
   const archiveEnv = { ASSETS: { fetch: async (request) => {
     const { pathname } = new URL(request.url);
@@ -158,7 +158,7 @@ test("only approved photo archives are served and their indexing is disabled", a
   for (const asset of publicPhotoArchives.keys()) {
     const response = await worker.fetch(new Request(`https://sttailor.com${asset}`, { method: "HEAD" }), archiveEnv);
     assert.equal(response.status, 200, asset);
-    assert.equal(response.headers.get("X-Robots-Tag"), "noindex", asset);
+    assert.doesNotMatch(response.headers.get("X-Robots-Tag") ?? "", /\b(?:noindex|noimageindex|none)\b/i, asset);
   }
   const blocked = [
     "/media/sources/2026/11/unpublished.heic",
