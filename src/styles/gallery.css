@@ -274,6 +274,70 @@ html body #main-content .st-gallery-series-index [lang="vi"],
 .st-gallery-numpad__card { scroll-margin-top: 110px; }
 .st-gallery-archive-link { display: none; }
 
+.st-gallery-preview {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 768px);
+  max-height: calc(100% - 24px);
+  padding: clamp(12px, 2.5vw, 24px);
+  border: 1px solid #855d41;
+  background: #fcf5e9;
+  color: #43291d;
+}
+
+.st-gallery-preview::backdrop { background: rgb(35 21 16 / .76); }
+
+.st-gallery-preview__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html body #main-content .st-gallery-preview h2 {
+  margin: 0;
+  color: inherit;
+  font: 600 clamp(23px, 4vw, 32px)/1.15 var(--st-wordmark);
+}
+
+html body #main-content .st-gallery-preview h2 > [lang="vi"] {
+  display: block;
+  margin-top: 4px;
+  color: inherit;
+  font: 500 17px/1.4 var(--st-vietnamese);
+}
+
+html body #main-content .st-gallery-preview .st-gallery-album__guide {
+  margin: 0;
+  background: #f7ead8;
+  color: #603822;
+  cursor: pointer;
+}
+
+html body #main-content .st-gallery-preview__figure {
+  margin: 12px 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+html body #main-content .st-gallery-preview__figure > img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 60vh;
+  margin-inline: auto;
+  object-fit: contain !important;
+}
+
+html body #main-content .st-gallery-preview__figure > figcaption {
+  margin-top: 8px;
+  color: inherit;
+  font-size: 16px;
+}
+
+.st-gallery-preview__figure > figcaption > span { display: block; }
+.st-gallery-preview__figure > figcaption > [lang="vi"] { margin-top: 4px; font-size: .94em; }
+
 html body #main-content .st-gallery-page .st-gallery-numpad__grid {
   grid-auto-rows: 1fr;
 }

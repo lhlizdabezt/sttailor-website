@@ -323,6 +323,16 @@ export const tailoringPages = [
     imageAlt: "A client and an S.T Tailor team member hold a garment bag at the showroom | Khách và đại diện S.T Tailor cầm túi trang phục tại nhà may"
   },
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/",
+    source: "GuideGroupClothConsistency.html",
+    labels: ["Matching cloth across a group order", "Đồng bộ màu vải qua các đợt đặt may"],
+    title: "Match Cloth and Colour Across a Group Order | S.T Tailor",
+    description: "Keep fabric consistent when group tailoring is ordered in stages. Record the swatch and dye lot, compare samples in daylight and agree on alternatives before cutting.",
+    descriptionVi: "Giữ màu vải đồng đều khi đặt may theo nhiều đợt. Lưu mã mẫu và lô nhuộm, so vải dưới ánh sáng tự nhiên và thống nhất phương án thay thế trước khi cắt.",
+    image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
+    imageAlt: "A hand comparing dark suiting swatches against an open cloth book at S.T Tailor | Bàn tay đặt các mẫu vải suit tối màu cạnh sổ vải mở để so sánh tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/gui-so-do-va-ghi-chu/",
     source: "GuideSharingFitMeasurements.html",
     labels: ["Sharing measurements with your tailor", "Gửi số đo cho thợ may"],

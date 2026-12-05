@@ -835,7 +835,6 @@ const galleryAltText = {
   "st-tailor-archive-founder-six.jpeg": "Portrait of a client in a brown tailored suit | Chân dung khách hàng trong suit nâu may đo",
   "st-tailor-archive-founder-seven.jpeg": "Man in a taupe suit looking ahead while holding cloth swatches and a measuring tape | Người mặc suit nâu xám nhìn về phía trước, tay cầm mẫu vải và thước dây",
   "st-tailor-archive-red-patterned-lining.jpg": "Red patterned jacket lining and S.T Tailor label | Lớp lót áo khoác đỏ hoa văn và nhãn S.T Tailor",
-  "st-tailor-gallery-partner-certificate.jpg": "Official partner certificate displayed at S.T Tailor | Chứng nhận đối tác chính thức trưng bày tại S.T Tailor",
   "st-tailor-gallery-international-client-one.jpg": "An S.T Tailor team member and a client shake hands while holding a garment bag at the showroom | Đại diện S.T Tailor và khách bắt tay khi đang cầm túi đựng trang phục tại showroom",
   "st-tailor-gallery-international-client-two.jpg": "An S.T Tailor team member and a client face the camera while holding a garment bag at the showroom | Đại diện S.T Tailor và khách nhìn về phía máy ảnh khi đang cầm túi đựng trang phục tại showroom",
   "mr-Thinh.webp": "Client portrait in a black tailored suit | Chân dung khách hàng trong suit đen may đo",
@@ -946,7 +945,6 @@ function prepareGalleryPictures(html) {
   const archive = html.slice(archiveRange.start, archiveRange.end);
   const feedback = html.slice(feedbackRange.start, feedbackRange.end);
   const archiveDetail = figureForAsset(archive, "st-tailor-archive-red-patterned-lining.jpg");
-  const archiveFabric = figureForAsset(archive, "st-tailor-gallery-partner-certificate.jpg");
   const archivePlacement = [
     ["st-tailor-archive-founder-one.jpeg", "album-trousers"],
     ["st-tailor-archive-founder-two.jpeg", "album-jacket-craft"],
@@ -959,7 +957,6 @@ function prepareGalleryPictures(html) {
   const feedbackFigures = [...feedback.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)].map((match) => match[0]);
   for (const [asset, album] of archivePlacement) html = appendToGalleryAlbum(html, album, figureForAsset(archive, asset));
   html = appendToGalleryAlbum(html, "album-jacket-craft", archiveDetail);
-  html = appendToGalleryAlbum(html, "album-cloth", archiveFabric);
   for (const figure of feedbackFigures) html = appendToGalleryAlbum(html, "album-appointments", figure);
   html = removeElementById(html, "section", "album-archive");
   html = removeElementById(html, "section", "album-client-feedback");
@@ -1014,6 +1011,17 @@ function galleryCloseUpCount(count) {
   if (!count) return "";
   return `<span class="st-gallery-close-up-count"><span lang="en">${count} ${count === 1 ? "close-up" : "close-ups"}</span><span lang="vi">${count} ảnh cận cảnh</span></span>`;
 }
+
+const galleryCloseUpViewer = `<dialog class="st-gallery-preview" aria-labelledby="st-gallery-preview-title">
+      <header class="st-gallery-preview__header">
+        <h2 id="st-gallery-preview-title">Photograph detail<span lang="vi">Ảnh cận cảnh</span></h2>
+        <form method="dialog"><button class="st-gallery-album__guide" autofocus>Close<span lang="vi">Đóng</span></button></form>
+      </header>
+      <figure class="st-gallery-preview__figure">
+        <figcaption aria-hidden="true"><span lang="en"></span><span lang="vi"></span></figcaption>
+      </figure>
+      <a class="st-gallery-album__guide" data-gallery-original>Open the full-size photograph<span lang="vi">Mở ảnh kích thước đầy đủ</span></a>
+    </dialog>`;
 
 function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, introduction, related }) {
   const fullAlbum = findElementById(source, "section", `album-${id}`);
@@ -1075,7 +1083,7 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
       ${previous ? adjacentAlbumLink(previous, ["Previous album", "Album trước"]) : ""}
       <a class="st-gallery-album__guide" href="${galleryRoute}#gallery-chapters">All Gallery albums<span lang="vi">Xem tất cả album</span></a>
       ${next ? adjacentAlbumLink(next, ["Next album", "Album tiếp theo"]) : ""}
-    </nav>${rendered.slice(shell.closeStart)}`;
+    </nav>${closeUps ? galleryCloseUpViewer : ""}${rendered.slice(shell.closeStart)}`;
   return { markup, photos, closeUps };
 }
 
@@ -1345,6 +1353,16 @@ const galleryDetailDescriptions = new Map(showroomDetailCollections.flatMap(({ p
   .filter(([file]) => showroomDetailCloseUps.has(file))
   .map(([file, english, vietnamese]) => [photoSource(file), [english, vietnamese]]));
 
+function enrichGalleryCloseUpLinks(html) {
+  return html.replace(/href="(\/media\/[^" ]+)" data-gallery-close-up>/g, (link, src) => {
+    const { width, height, responsive } = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+    const candidates = responsive.filter((candidate) => candidate.width <= 1200);
+    const sizes = `min(calc(100vw - 56px), 720px, ${(60 * width / height).toFixed(2)}vh)`;
+    const alt = xmlEscape(galleryDetailDescriptions.get(src).join(" | "));
+    return `data-preview-width="${width}" data-preview-height="${height}" data-preview-sizes="${sizes}" data-preview-srcset="${imageSourceSet(candidates)}" data-preview-alt="${alt}" ${link}`;
+  });
+}
+
 function galleryCloseUpMetadata(html) {
   return galleryDetailImagePaths(html).map((src) => {
     const { width, height } = imageManifest[decodeURIComponent(src.slice("/media/".length))];
@@ -1592,7 +1610,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const isGallery = sourceFile === "Gallery.html";
   const markup = transformPage(sourceFile, isGallery ? galleryPages.get(route) : readSource(sourceFile), showcasePage);
-  const body = enrichImageAttributes(markup, {
+  const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(markup) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
     deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || isGallery,
     isGallery
@@ -2032,10 +2050,12 @@ const routeProjectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|
 const legacyPageSymbols = ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5"];
 function buildGuideStyles(pages) {
   const markup = pages.map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
+  // A path or longer class name can mention a symbol that never matches any guide.
+  const guideTokens = new Set([...markup.matchAll(/\b(?:class|id)=(['"])(.*?)\1/gs)]
+    .flatMap((match) => match[2].split(/\s+/)));
   return minifyCss({
-    filename: "site.css", code: Buffer.from(fullCustomCss), minify: true,
-    unusedSymbols: [...legacyPageSymbols, ...unusedProjectSymbols, ...retiredThemeSymbols,
-      ...routeProjectSymbols.filter((symbol) => !markup.includes(symbol))]
+    filename: "site.css", code: Buffer.from(productionCss), minify: true,
+    unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...routeProjectSymbols.filter((symbol) => !guideTokens.has(symbol))]
   }).code;
 }
 const guidePages = routes.filter(([, file]) => usesGuideLayout(file));

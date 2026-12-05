@@ -27,11 +27,11 @@
       --review-vietnamese: "S.T Vietnamese", var(--review-copy);
     }
     body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
-    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
+    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
     .st-tripadvisor__widget[data-ready] { min-height: 0; }
     .st-tripadvisor__widget-title { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: normal; overflow-wrap: anywhere; clip-path: inset(50%); border: 0; }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
-    #TA_selfserveprop383 { visibility: hidden; }
+    #TA_selfserveprop383 { min-width: 0; visibility: hidden; }
     [data-ready] #TA_selfserveprop383 { visibility: visible; }
     [data-ready][data-provider-action] .st-tripadvisor__fallback { display: none; }
     [data-embedded] :is(.widSSPAll, .st-tripadvisor__fallback) { display: none !important; }
@@ -46,7 +46,7 @@
     .st-tripadvisor__widget a:focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
     #TA_selfserveprop383 #CDSWIDSSP { width: 100% !important; margin: 0 !important; border: 0 !important; background: transparent !important; }
     #TA_selfserveprop383 .widSSPData {
-      display: grid;
+      display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
       gap: clamp(8px, 2.8vw, 12px);
@@ -88,13 +88,14 @@
     #TA_selfserveprop383 .widSSPH11[hidden] { display: none !important; }
     #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 4px; text-wrap: balance; }
     #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-vietnamese); }
-    #TA_selfserveprop383 .widSSPBullet { display: grid; grid-auto-rows: 1fr; gap: 9px; padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPBullet { display: grid !important; grid-auto-rows: 1fr; gap: 9px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
       display: grid;
-      align-content: start;
+      align-content: center;
       min-width: 0;
+      min-height: 58px;
       margin: 0 !important;
-      padding: 10px 12px !important;
+      padding: 11px clamp(10px, 3vw, 16px) !important;
       border: 1px solid var(--review-rule) !important;
       border-inline-start: 2px solid #966448 !important;
       background: var(--review-quote) !important;

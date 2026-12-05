@@ -140,6 +140,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Review your tailoring quotation](https://sttailor.com/cham-soc-khach-hang/bao-gia-va-dat-may/)
 - [Comparing two tailoring options](https://sttailor.com/cham-soc-khach-hang/bao-gia-va-dat-may/so-sanh-hai-phuong-an/)
 - [Planning a group tailoring order](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/)
+- [Match cloth and colour across a group tailoring order](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/)
 - [Changing the details of a tailoring order](https://sttailor.com/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/)
 - [Pausing or cancelling a tailoring order](https://sttailor.com/cham-soc-khach-hang/tam-dung-hoac-huy-don/)
 - [Having someone collect your garment](https://sttailor.com/cham-soc-khach-hang/nho-nguoi-nhan-trang-phuc/)

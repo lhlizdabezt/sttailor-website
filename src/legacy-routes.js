@@ -6,6 +6,8 @@ export const legacyRoutes = new Map([
   ["/about/", "/gioi-thieu/"],
   ["/services/", "/dich-vu/"],
   ["/gallery-page/", "/gallery/"],
+  ["/media/2026/09/st-tailor-gallery-partner-certificate.jpg/", "/gallery/thu-vien-chat-lieu/"],
+  ["/wp-content/uploads/2026/09/st-tailor-gallery-partner-certificate.jpg/", "/gallery/thu-vien-chat-lieu/"],
   ["/gallery/so-mi-va-quan-tay/", "/gallery/so-mi-may-do/"],
   ["/gallery/so-mi-va-quan-tay/index.md/", "/gallery/so-mi-may-do/index.md"],
   ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],

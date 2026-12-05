@@ -24,6 +24,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(root, "source", "wordpress");
 const dist = path.join(root, "dist");
 const manifest = JSON.parse(readFileSync(path.join(dist, "build-manifest.json"), "utf8"));
+const imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
 const failures = [];
 const expectedRoutes = ["/", "/gioi-thieu/", "/dich-vu/", galleryRoute, "/phim-thu-do/", "/bang-gia/", "/phuong-thuc-thanh-toan/", "/lien-he/", "/cam-nang-may-do/", "/chon-vai-may-do/", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/", "/bao-quan-giat-la/", clientCareHubRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/", ...[...tailoringPages, ...showcasePages, ...galleryAlbums].map(({ route }) => route)];
 const contextualLinks = new Map(expectedRoutes.map((route) => [route, new Set()]));
@@ -802,6 +803,15 @@ const galleryCloseUpSources = new Set(galleryCloseUpLinks.map(([, src]) => src))
 if (galleryCloseUpLinks.length !== showroomDetailCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
   failures.push("Gallery must link to each registered close-up with one bilingual link.");
 }
+for (const [link, src] of galleryCloseUpLinks) {
+  const metadata = imageManifest[src.slice("/media/".length)];
+  const previewSources = link.match(/\bdata-preview-srcset="([^"]+)"/)?.[1];
+  const [english, vietnamese] = (link.match(/\bdata-preview-alt="([^"]+)"/)?.[1] ?? "").split(" | ");
+  if (!metadata || !english || !vietnamese || !link.includes(`data-preview-width="${metadata.width}" data-preview-height="${metadata.height}"`) ||
+      previewSources !== metadata.responsive.filter(({ width }) => width <= 1200).map(({ src, width }) => `${src} ${width}w`).join(", ")) {
+    failures.push(`Gallery detail needs a documented, responsive preview and a full-size link: ${src}.`);
+  }
+}
 for (const [detail, [overview]] of showroomDetailCloseUps) {
   const detailPath = photoSource(detail);
   if (!galleryCloseUpSources.has(detailPath) || galleryImageSources.has(detailPath) || !galleryImageSources.has(photoSource(overview))) {
@@ -823,6 +833,11 @@ for (const { id, route, cover } of galleryAlbums) {
   const album = publishedAlbums.get(id);
   const card = gallery.match(new RegExp(`<a id="album-${id}"[^>]*>(.*?)<\\/a>`))?.[1] ?? "";
   const detailCount = (album.match(/data-gallery-close-up>/g) ?? []).length;
+  const dialogs = [...album.matchAll(/<dialog class="st-gallery-preview"[^>]*>[\s\S]*?<\/dialog>/g)];
+  if (dialogs.length !== Number(detailCount > 0) || dialogs.some(([dialog]) =>
+    !dialog.includes('<form method="dialog">') || !dialog.includes("data-gallery-original") || /<img\b/i.test(dialog))) {
+    failures.push(`Gallery detail viewer must be keyboard closable and load images on request: ${route}.`);
+  }
   const printedCloseUps = (markup) => {
     const match = markup.match(/class="st-gallery-close-up-count"><span lang="en">(\d+) close-ups?<\/span>\s*<span lang="vi">(\d+) ảnh cận cảnh<\/span>/);
     return match ? (match[1] === match[2] ? Number(match[1]) : NaN) : 0;
@@ -888,7 +903,6 @@ if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.w
 const coverAlt = galleryCover.match(/\salt="([^"]+)"/)?.[1];
 const coverShareAlt = gallery.match(/<meta property="og:image:alt" content="([^"]+)"/i)?.[1];
 if (!coverAlt || coverAlt !== coverShareAlt) failures.push("The Gallery cover and share preview must use the same bilingual description.");
-const imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
 const modernImagePaths = new Set();
 for (const image of Object.values(imageManifest)) {
   for (const { src } of [...(image.portrait_avif ?? []), ...(image.portrait ?? []), ...(image.mobile_avif ?? []), ...(image.responsive_avif ?? [])]) {
@@ -1017,7 +1031,7 @@ const watchGraph = JSON.parse(watchPage.match(/<script type="application\/ld\+js
 const watchVideos = watchGraph.filter((item) => item["@type"] === "VideoObject");
 if (galleryGraph.some((item) => item["@type"] === "VideoObject") || watchVideos.length !== 1 || watchVideos[0]?.contentUrl !== `https://sttailor.com${filmPath}` || watchVideos[0]?.thumbnailUrl !== `https://sttailor.com${posterPath}` || watchVideos[0]?.duration !== "PT34S") failures.push("The fitting watch page must own the VideoObject.");
 if (!womenswearAlbum.includes('href="/phim-thu-do/"') || !watchPage.includes(`src="${filmPath}"`)) failures.push("The fitting watch page or its Gallery link is incomplete.");
-for (const requiredAsset of ["st-tailor-archive-red-patterned-lining.jpg", "st-tailor-gallery-partner-certificate.jpg", "st-tailor-made-to-measure-stories-gallery.jpg", "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg", "st-tailor-magenta-floral-wrap-dress-full-length.jpg", "st-tailor-magenta-floral-wrap-dress-detail.jpg", "st-tailor-showroom-exterior-evening.jpg"]) {
+for (const requiredAsset of ["st-tailor-archive-red-patterned-lining.jpg", "st-tailor-made-to-measure-stories-gallery.jpg", "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg", "st-tailor-magenta-floral-wrap-dress-full-length.jpg", "st-tailor-magenta-floral-wrap-dress-detail.jpg", "st-tailor-showroom-exterior-evening.jpg"]) {
   if (galleryContentImages.filter((image) => image[1].endsWith(`/${requiredAsset}`)).length !== 1) failures.push(`Gallery retained image must appear exactly once: ${requiredAsset}`);
 }
 

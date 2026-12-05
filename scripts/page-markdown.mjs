@@ -2,7 +2,7 @@ import TurndownService from "turndown";
 
 export function pageMarkdown(main, { canonical, title, description, descriptionVi }) {
   const converter = new TurndownService({ headingStyle: "atx", bulletListMarker: "-" });
-  converter.remove(["script", "style", "iframe", "source"]);
+  converter.remove(["script", "style", "iframe", "source", "dialog"]);
   converter.addRule("singleLineHeadings", {
     filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
     replacement: (content, node) => `\n\n${"#".repeat(Number(node.nodeName.slice(1)))} ${content.replace(/\s+/g, " ").trim()}\n\n`
