@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { agentApiCatalogPath, agentSearchDescriptionPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 
 const canonical = "https://sttailor.com";
@@ -33,6 +34,19 @@ assert.ok((await read("/robots.txt", "text/plain")).includes(`Sitemap: ${canonic
 assert.match(await read("/llms.txt", "text/plain"), /S\.T Tailor/);
 assert.ok(JSON.parse(await read(agentApiCatalogPath, "application/linkset+json")).linkset.length);
 assert.ok(JSON.parse(await read(agentSearchDescriptionPath, "application/json")).openapi);
+
+const filmFallback = await fetch(new URL(fittingFilm.src, origin), { method: "HEAD", signal: AbortSignal.timeout(15_000) });
+assert.equal(filmFallback.status, 200);
+assert.equal(filmFallback.headers.get("content-type")?.split(";")[0], "video/mp4");
+const filmPlayback = await fetch(new URL(fittingFilm.playback, origin), { headers: { Range: "bytes=0-1" }, signal: AbortSignal.timeout(15_000) });
+if (filmPlayback.status === 429) {
+  assert.match(await filmPlayback.text(), /\b1027\b/);
+  console.log("Worker request quota exhausted. The film's static MP4 fallback is available.");
+} else {
+  assert.equal(filmPlayback.status, 206);
+  assert.match(filmPlayback.headers.get("content-range") ?? "", /^bytes 0-1\/\d+$/);
+  assert.equal((await filmPlayback.arrayBuffer()).byteLength, 2);
+}
 
 async function verifyRoute(route) {
   const response = await request(route);

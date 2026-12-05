@@ -41,6 +41,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Planning your wedding attire and fittings](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/)
 - [Choosing a suit for an outdoor wedding](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/chon-suit-cho-le-cuoi-ngoai-troi/)
 - [Gallery of cloth, garments and fittings](https://sttailor.com/gallery/), with twelve dedicated albums and links to individual photo series.
+- [A fitting in motion, with a bilingual description of the skirt fitting](https://sttailor.com/phim-thu-do/)
+- [Finding the first-floor S.T Tailor showroom](https://sttailor.com/lien-he/loi-vao-nha-may/)
 - [Inside a navy jacket fitting](https://sttailor.com/du-an/chi-tiet-may-do-va-buoi-thu/)
 - [Fitting a deep green suit with a crew-neck](https://sttailor.com/du-an/thu-suit-xanh-la-dam/thu-voi-ao-co-tron/)
 - [Shirt seams and waistcoat buttons](https://sttailor.com/du-an/chi-tiet-may-do-va-buoi-thu/so-mi-va-ghi-le/)
@@ -140,6 +142,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Review your tailoring quotation](https://sttailor.com/cham-soc-khach-hang/bao-gia-va-dat-may/)
 - [Comparing two tailoring options](https://sttailor.com/cham-soc-khach-hang/bao-gia-va-dat-may/so-sanh-hai-phuong-an/)
 - [Planning a group tailoring order](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/)
+- [First sample fitting for a wedding party, delegation or team](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/kiem-tra-mau-dau-tien/)
 - [Match cloth and colour across a group tailoring order](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/)
 - [Changing the details of a tailoring order](https://sttailor.com/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/)
 - [Pausing or cancelling a tailoring order](https://sttailor.com/cham-soc-khach-hang/tam-dung-hoac-huy-don/)

@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { legacyRoutes } from "../src/legacy-routes.js";
+import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { agentApiResponse, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
 
@@ -152,7 +153,8 @@ const config = JSON.parse(await readFile(join(root, "wrangler.jsonc"), "utf8"));
 delete config.$schema;
 config.main = join(root, config.main);
 config.assets.directory = assets;
-config.assets.run_worker_first = ["/__markdown", "/__markdown/*", "/not-found", "/not-found.html"];
+// The original video stays available from Static Assets during Worker quota exhaustion.
+config.assets.run_worker_first = ["/__markdown", "/__markdown/*", "/not-found", "/not-found.html", fittingFilm.playback];
 config.assets.not_found_handling = "404-page";
 config.assets.html_handling = "auto-trailing-slash";
 await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));

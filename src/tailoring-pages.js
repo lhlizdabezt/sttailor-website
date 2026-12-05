@@ -323,6 +323,16 @@ export const tailoringPages = [
     imageAlt: "A client and an S.T Tailor team member hold a garment bag at the showroom | Khách và đại diện S.T Tailor cầm túi trang phục tại nhà may"
   },
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/kiem-tra-mau-dau-tien/",
+    source: "GuideGroupSampleFitting.html",
+    labels: ["Review the first garment in a group order", "Kiểm tra mẫu may đầu tiên của nhóm"],
+    title: "First Sample Fitting for Group Tailoring | S.T Tailor",
+    description: "Review the first garment for a wedding party, delegation or team. Check cloth, trim and ease of movement before the rest of your group order is cut.",
+    descriptionVi: "Kiểm tra mẫu may đầu tiên cho nhóm phụ dâu và phụ rể, đoàn đại biểu hoặc đội ngũ. Xem vải, chi tiết trang trí và độ thoải mái khi cử động trước khi cắt vải cho các món còn lại.",
+    image: "/media/2026/09/sttailorhcm_3971189422263494295.jpg",
+    imageAlt: "Black tailored jacket with light basting stitches and red patterned lining | Áo khoác đen may đo có đường chỉ lược sáng và lớp lót đỏ họa tiết"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/",
     source: "GuideGroupClothConsistency.html",
     labels: ["Matching cloth across a group order", "Đồng bộ màu vải qua các đợt đặt may"],

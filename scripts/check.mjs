@@ -998,11 +998,21 @@ const galleryStoryHeaders = [...galleryArchive.matchAll(/<header class="st-galle
 if (!galleryStoryHeaders.length || galleryStoryHeaders.some(([, header]) => !/<p class="st-prose-pair"><span lang="en">[\s\S]+?<\/span>\s+<span lang="vi">[\s\S]+?<\/span><\/p>/.test(header))) {
   failures.push("Every Gallery story introduction must place its English and Vietnamese copy in the full-width prose row.");
 }
-const filmPath = "/media/2026/09/st-tailor-womenswear-fitting-film.mp4";
-const posterPath = "/media/2026/09/st-tailor-womenswear-fitting-poster.webp";
+const { src: filmPath, playback: playbackPath, poster: posterPath } = fittingFilm;
 const womenswearAlbum = publishedAlbums.get("womenswear");
-const filmTag = womenswearAlbum.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
-if ((galleryArchive.match(/<video\b/gi) ?? []).length !== 1 || !/\bcontrols\b/.test(filmTag) || !/\bplaysinline\b/.test(filmTag) || !/\bpreload="none"/.test(filmTag) || /\bautoplay\b/.test(filmTag) || !filmTag.includes(`poster="${posterPath}"`) || !filmTag.includes(`src="${filmPath}"`)) failures.push("Gallery fitting film must be accessible, user-controlled, and load only on demand in the womenswear album.");
+const watchPage = readFileSync(path.join(dist, "phim-thu-do", "index.html"), "utf8");
+if ((galleryArchive.match(/<video\b/gi) ?? []).length !== 1) failures.push("Only the womenswear album should contain the fitting film in the Gallery.");
+for (const [label, page] of [["Womenswear album", womenswearAlbum], ["Fitting film", watchPage]]) {
+  const filmTag = page.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
+  const sources = filmTag.match(/<source\b[^>]+>/gi) ?? [];
+  if (!/\bcontrols\b/.test(filmTag) || !/\bplaysinline\b/.test(filmTag) || !/\bpreload="none"/.test(filmTag) ||
+    /\bautoplay\b/.test(filmTag) || !filmTag.includes(`poster="${posterPath}"`) || sources.length !== 2 ||
+    sources[0] !== `<source src="${playbackPath}" type="video/mp4">` ||
+    sources[1] !== `<source src="${filmPath}" type="video/mp4" data-film-fallback>`) {
+    failures.push(`${label} must use on-demand film playback and the original MP4 as a fallback.`);
+  }
+}
+if (existsSync(path.join(dist, playbackPath.slice(1)))) failures.push("The fitting film playback URL must reuse the original MP4.");
 if (!womenswearAlbum.includes("A fitting in motion") || !womenswearAlbum.includes("Thử phom qua chuyển động") || !womenswearAlbum.includes("Buổi thử trang phục nữ")) failures.push("Gallery fitting film is missing its bilingual editorial copy.");
 for (const [asset, minimum, maximum] of [[filmPath, 100_000, 8_000_000], [posterPath, 10_000, 200_000]]) {
   const file = path.join(dist, asset.slice(1));
@@ -1026,7 +1036,6 @@ for (const { id, route, cover } of galleryAlbums) {
   if (webPage?.["@type"] !== "CollectionPage" || webPage.primaryImageOfPage?.contentUrl !== `https://sttailor.com/media/${cover}` ||
     graph.some((entity) => entity["@type"] === "VideoObject")) failures.push(`Gallery album must report a collection with its own representative photograph: ${route}`);
 }
-const watchPage = readFileSync(path.join(dist, "phim-thu-do", "index.html"), "utf8");
 const watchGraph = JSON.parse(watchPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] ?? "{}")["@graph"] ?? [];
 const watchVideos = watchGraph.filter((item) => item["@type"] === "VideoObject");
 if (galleryGraph.some((item) => item["@type"] === "VideoObject") || watchVideos.length !== 1 || watchVideos[0]?.contentUrl !== `https://sttailor.com${filmPath}` || watchVideos[0]?.thumbnailUrl !== `https://sttailor.com${posterPath}` || watchVideos[0]?.duration !== "PT34S") failures.push("The fitting watch page must own the VideoObject.");
@@ -1244,6 +1253,7 @@ if (!Array.isArray(workerPaths) || workerPaths.some(pattern => !/^\/(?:[^*!]*\*?
   for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath]) {
     if (!runsWorker(path)) failures.push(`The Worker must handle ${path}`);
   }
+  if (!workerPaths.includes(fittingFilm.playback)) failures.push("The video playback URL requires an exact Worker route.");
   for (const path of ["/media/_responsive/photo.webp", "/media/2026/09/photo.webp", "/icons/icon.svg", "/styles/file.css", "/scripts/file.js", "/fonts/file.woff2"]) {
     if (runsWorker(path)) failures.push(`Static assets must bypass the Worker at ${path}`);
   }

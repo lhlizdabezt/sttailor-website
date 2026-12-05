@@ -1,6 +1,7 @@
 export const fittingFilmRoute = "/phim-thu-do/";
 export const fittingFilm = {
   src: "/media/2026/09/st-tailor-womenswear-fitting-film.mp4",
+  playback: "/media/2026/09/st-tailor-womenswear-fitting-stream.mp4",
   poster: "/media/2026/09/st-tailor-womenswear-fitting-poster.webp",
   name: "A fitting in motion | Thử phom qua chuyển động",
   description: "A client reviews the line and movement of a long black skirt during a fitting at S.T Tailor in Ho Chi Minh City.",
@@ -9,7 +10,9 @@ export const fittingFilm = {
 };
 
 export async function fetchFittingFilm(request, assets) {
-  const source = await assets.fetch(request);
+  const assetUrl = new URL(request.url);
+  assetUrl.pathname = fittingFilm.src;
+  const source = await assets.fetch(new Request(assetUrl, request));
   if (source.status !== 200) return source;
 
   const headers = new Headers(source.headers);

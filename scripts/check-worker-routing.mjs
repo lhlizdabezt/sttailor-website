@@ -64,13 +64,16 @@ test("the fitting film supports media seeking on Workers Static Assets", async (
   const file = new Uint8Array([0, 1, 2, 3, 4, 5]);
   const filmEnv = {
     ASSETS: {
-      fetch: async (request) => new Response(request.method === "HEAD" ? null : file, {
-        headers: { "Content-Type": "video/mp4", "Content-Length": String(file.length), ETag: '"film-revision"' }
-      })
+      fetch: async (request) => {
+        assert.equal(new URL(request.url).pathname, fittingFilm.src);
+        return new Response(request.method === "HEAD" ? null : file, {
+          headers: { "Content-Type": "video/mp4", "Content-Length": String(file.length), ETag: '"film-revision"' }
+        });
+      }
     }
   };
-  const fetchFilm = (headers, method = "GET") =>
-    worker.fetch(new Request(`https://sttailor.com${fittingFilm.src}`, { headers, method }), filmEnv);
+  const fetchFilm = (headers, method = "GET", path = fittingFilm.src) =>
+    worker.fetch(new Request(`https://sttailor.com${path}`, { headers, method }), filmEnv);
 
   const head = await fetchFilm({}, "HEAD");
   assert.equal(head.status, 200);
@@ -90,6 +93,11 @@ test("the fitting film supports media seeking on Workers Static Assets", async (
   const stale = await fetchFilm({ Range: "bytes=0-1", "If-Range": '"previous-revision"' });
   assert.equal(stale.status, 200);
   assert.deepEqual(new Uint8Array(await stale.arrayBuffer()), file);
+
+  const playback = await fetchFilm({ Range: "bytes=2-3", "If-Range": '"film-revision"' }, "GET", fittingFilm.playback);
+  assert.equal(playback.status, 206);
+  assert.equal(playback.headers.get("Content-Range"), "bytes 2-3/6");
+  assert.deepEqual(new Uint8Array(await playback.arrayBuffer()), file.subarray(2, 4));
 
   for (const range of ["bytes=6-", "bytes=3-2", "bytes=-0"]) {
     const unsatisfiable = await fetchFilm({ Range: range });

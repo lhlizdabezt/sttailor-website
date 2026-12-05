@@ -75,7 +75,7 @@ const suitPiecesGuide = tailoringPages.find(({ source }) => source === "GuideSui
 const liningHeroSizes = "(max-width: 860px) min(calc(100vw - 48px), 480px), min(calc(45vw - 46px), 480px)";
 const editorialGuideHeroes = tailoringPages.filter(({ source }) =>
   ["GuideFirstConsultation.html", "GuideGarmentCollection.html", "GuideWeddingPlanning.html", "GuideAftercare.html", "GuideShirtCollars.html", "GuideReferencePhotos.html",
-    "GuideOrderQuotation.html", "GuideArrangeDelivery.html", "GuidePackingSuit.html", "GuideBlackTie.html", "GuideShirtCuffs.html",
+    "GuideOrderQuotation.html", "GuideGroupSampleFitting.html", "GuideArrangeDelivery.html", "GuidePackingSuit.html", "GuideBlackTie.html", "GuideShirtCuffs.html",
     "GuideShirtFit.html", "GuideTrouserHem.html", "GuideJacketLapels.html", "GuideJacketPockets.html", "GuideWorkWardrobe.html", "GuideTrouserRise.html",
     "GuideHumidWeatherSuiting.html", "ServiceShirts.html", "ServiceTrousers.html", "ServiceWomensTrousers.html", "ServiceJackets.html"].includes(source)
 );
@@ -933,7 +933,8 @@ function appendGalleryCollections(html) {
 
 function fittingFilmPlayer(descriptionId, { lazy = false } = {}) {
   return `<video controls playsinline preload="none"${lazy ? ' loading="lazy"' : ""} width="720" height="1280" poster="${galleryFilm.poster}" aria-describedby="${descriptionId}">
-      <source src="${galleryFilm.src}" type="video/mp4">
+      <source src="${galleryFilm.playback}" type="video/mp4">
+      <source src="${galleryFilm.src}" type="video/mp4" data-film-fallback>
       <a href="${galleryFilm.src}">Watch the fitting film <span lang="vi">/ Xem video thử đồ</span></a>
     </video>`;
 }

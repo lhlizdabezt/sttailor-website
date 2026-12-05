@@ -205,7 +205,7 @@ export default {
     if (pathname !== "/" && !pathname.endsWith("/") && routes.has(`${pathname}/`)) {
       return Response.redirect(new URL(`${pathname}/${url.search}`, url), 301);
     }
-    if (pathname === fittingFilm.src) {
+    if (pathname === fittingFilm.src || pathname === fittingFilm.playback) {
       return securityHeaders(await fetchFittingFilm(request, env.ASSETS), pathname);
     }
     if (!publicPhotoArchives.has(pathname) && isPhotoArchivePath(pathname, url)) {

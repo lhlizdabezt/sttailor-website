@@ -126,23 +126,43 @@ if (directoryFinder) {
     .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   let pages;
 
+  const directoryPath = (value) => {
+    const site = value.match(/^(?:https?:\/\/)?(?:www\.)?sttailor\.com(?=[/?#]|$)/i);
+    if (!site && (!value.startsWith("/") || value.startsWith("//"))) return null;
+    const path = value.slice(site?.[0].length ?? 0).split(/[?#]/, 1)[0] || "/";
+    try {
+      return decodeURIComponent(path).toLowerCase().replace(/\/index\.(?:html?|md)$/i, "/").replace(/\/?$/, "/");
+    } catch {
+      return null;
+    }
+  };
+
   const updateDirectory = () => {
-    const value = input.value.trim().replace(/^https?:\/\/(?:www\.)?sttailor\.com(?=\/|$)/i, "");
-    const query = value === "/" ? "home" : searchable(value);
+    const value = input.value.trim();
+    const path = directoryPath(value);
+    const query = searchable(path ?? value);
+    const hasQuery = Boolean(path || query);
     clear.disabled = input.value.length === 0;
-    groups.hidden = Boolean(query);
+    groups.hidden = hasQuery;
     results.hidden = true;
     links.replaceChildren();
     status.replaceChildren();
-    if (!query) return;
+    if (!hasQuery) return;
 
     pages ??= [...groups.querySelectorAll("li > a")].map((link) => {
       const fields = [link.firstChild.textContent, link.querySelector("[lang='vi']").textContent, link.pathname].map(searchable);
-      return { item: link.parentElement, fields, text: fields.join(" ") };
+      return { item: link.parentElement, path: link.pathname, fields, words: fields.join(" ").split(" ") };
     });
+    const exactPage = pages.find((page) => page.path === path);
+    const matchRank = ({ fields }) => {
+      if (fields.includes(query)) return 0;
+      if (fields.some((field) => field.startsWith(`${query} `))) return 1;
+      if (fields.some((field) => ` ${field} `.includes(` ${query} `))) return 2;
+      return 3;
+    };
     const terms = query.split(" ");
-    const matches = pages.filter(({ text }) => terms.every((term) => text.includes(term)));
-    const matchRank = ({ fields }) => fields.includes(query) ? 0 : fields.some((field) => field.startsWith(query)) ? 1 : 2;
+    const matches = exactPage ? [exactPage] : pages.filter(({ words }) =>
+      query && terms.every((term) => words.some((word) => word.startsWith(term))));
     matches.sort((left, right) => matchRank(left) - matchRank(right));
     links.replaceChildren(...matches.slice(0, limit).map(({ item }) => item.cloneNode(true)));
     results.hidden = matches.length === 0;
@@ -328,6 +348,17 @@ if (canonicalPath?.startsWith("/gallery/")) {
     });
   }
 }
+const fittingFilmFallback = document.querySelector("video > source[data-film-fallback]");
+if (fittingFilmFallback) {
+  const film = fittingFilmFallback.parentElement;
+  // A failure after playback starts needs an explicit switch to the static source.
+  film.addEventListener("error", () => {
+    if (film.currentSrc === fittingFilmFallback.src) return;
+    film.src = fittingFilmFallback.src;
+    film.play().catch(() => {});
+  }, { once: true });
+}
+
 const canonicalSection = canonicalPath?.split("/", 2)[1];
 const pageType = canonicalPath
   ? pageTypes[canonicalPath] ?? sectionPageTypes[canonicalSection] ?? "other"

@@ -8,6 +8,7 @@ import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-albums.js";
+import { fittingFilm } from "../src/fitting-film.js";
 import { metaEventIdFailures, parseGtmResource } from "./gtm-resource.mjs";
 import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
@@ -325,8 +326,7 @@ expect(pages.get("/dich-vu/").includes('"Service"'), "Services structured data i
 
 const galleryHtml = pages.get(galleryRoute);
 const womenswearAlbumHtml = pages.get(galleryAlbumRoute("womenswear"));
-const filmPath = "/media/2026/09/st-tailor-womenswear-fitting-film.mp4";
-const posterPath = "/media/2026/09/st-tailor-womenswear-fitting-poster.webp";
+const { src: filmPath, playback: playbackPath, poster: posterPath } = fittingFilm;
 const filmTag = womenswearAlbumHtml.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
 expect((womenswearAlbumHtml.match(/<video\b/gi) || []).length === 1 && !galleryHtml.includes("<video ") && /\bcontrols\b/.test(filmTag) && /\bpreload="none"/.test(filmTag) && !/\bautoplay\b/.test(filmTag) && filmTag.includes(`poster="${posterPath}"`) && filmTag.includes(`src="${filmPath}"`), "Womenswear album fitting film is missing or loads without user intent");
 const watchHtml = pages.get("/phim-thu-do/");
@@ -370,11 +370,14 @@ for (const asset of ["st-tailor-made-to-measure-stories-gallery.jpg", "st-tailor
   const image = await fetchWithRetry(`${origin}${path}`);
   expect(image.status === 200 && image.headers.get("content-type")?.includes("image/jpeg"), `Gallery image is unavailable: ${asset}`);
 }
-const film = await fetchWithRetry(`${origin}${filmPath}`, { method: "HEAD" });
-expect(film.status === 200 && film.headers.get("content-type")?.includes("video/mp4") && film.headers.get("accept-ranges") === "bytes", "Gallery fitting film is unavailable or does not advertise byte ranges");
-const filmSample = await fetchWithRetry(`${origin}${filmPath}`, { headers: { Range: "bytes=0-1" } });
-expect(filmSample.status === 206 && /^bytes 0-1\/\d+$/.test(filmSample.headers.get("content-range") ?? "") &&
-  (await filmSample.arrayBuffer()).byteLength === 2, "Gallery fitting film does not serve partial requests for seeking and Safari playback");
+for (const mediaPath of [filmPath, playbackPath]) {
+  const film = await fetchWithRetry(`${origin}${mediaPath}`, { method: "HEAD" });
+  expect(film.status === 200 && film.headers.get("content-type")?.includes("video/mp4") &&
+    film.headers.get("accept-ranges") === "bytes", `Fitting film cannot advertise byte ranges at ${mediaPath}`);
+  const filmSample = await fetchWithRetry(`${origin}${mediaPath}`, { headers: { Range: "bytes=0-1" } });
+  expect(filmSample.status === 206 && /^bytes 0-1\/\d+$/.test(filmSample.headers.get("content-range") ?? "") &&
+    (await filmSample.arrayBuffer()).byteLength === 2, `Fitting film does not serve a partial response at ${mediaPath}`);
+}
 const poster = await fetchWithRetry(`${origin}${posterPath}`, { method: "HEAD" });
 expect(poster.status === 200 && poster.headers.get("content-type")?.includes("image/webp"), "Gallery fitting poster is unavailable");
 
