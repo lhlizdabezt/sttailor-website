@@ -178,7 +178,7 @@ npm run dev
 
 Page CSS is derived from the globally cleaned production bundle, so route-specific builds cannot restore retired rules from the editable source. `npm run check` verifies this for every published route. Guide pages retain their existing common CSS baseline.
 
-Vietnamese text uses a self-hosted Latin and Vietnamese Noto Sans subset from Google Fonts revision `8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5`. The variable subset keeps weights 400–800 at normal width. The [SIL Open Font License](source/fonts/OFL-Noto-Sans.txt) accompanies the font.
+Vietnamese text uses a self-hosted Latin and Vietnamese Noto Sans subset from Google Fonts revision `8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5`. The variable subset keeps weights 400–800 at normal width and includes Vietnamese combining marks for decomposed text. The [SIL Open Font License](source/fonts/OFL-Noto-Sans.txt) accompanies the font.
 
 ## Automated production deployment
 

@@ -30,7 +30,7 @@ const sourceMedia = path.join(root, "source", "media");
 const sourcePhotoArchive = path.join(root, "source", "media-sources");
 const sourceIcons = path.join(root, "source", "icons");
 const sourceFonts = path.join(root, "source", "fonts");
-const vietnameseFont = "noto-sans-vi-8b0a1d0.woff2";
+const vietnameseFont = "noto-sans-vi-8b0a1d0-e12f32fc44c4.woff2";
 const tripadvisorListing = "https://www.tripadvisor.com/Attraction_Review-g293925-d34701232-Reviews-S_T_Tailor-Ho_Chi_Minh_City.html";
 const officialProfiles = [
   ["Facebook", "https://www.facebook.com/sttailor.hcm/"],
@@ -1850,9 +1850,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
   const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
-  // Image-led landing pages get a short paint window before vendor scripts.
+  // Give image-led landing pages and garment or project covers a short paint window.
   // An early interaction still starts GTM immediately, and the deadline still applies.
-  const tagManager = googleTagManagerHead(sourceFile === "Home.html" || showcaseHub || isGallery ? 1000 : 0);
+  const tagManager = googleTagManagerHead(sourceFile === "Home.html" || showcaseHub || showcasePage || isGallery ? 1000 : 0);
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";

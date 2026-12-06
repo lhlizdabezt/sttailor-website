@@ -65,7 +65,7 @@ if (generatedHtml.length !== expectedHtml.size || generatedHtml.some((file) => !
   failures.push("Generated HTML must match the canonical route inventory, Tripadvisor embed and 404 documents.");
 }
 const tripadvisorEmbed = readFileSync(path.join(dist, tripadvisorEmbedPath.slice(1), "index.html"), "utf8");
-if (!tripadvisorEmbed.includes('name="robots" content="noindex, follow"') || !tripadvisorEmbed.includes('class="st-tripadvisor__fallback"') || !tripadvisorEmbed.includes('<script async src="https://www.jscache.com/wejs?wtype=selfserveprop') || !tripadvisorEmbed.includes("&amp;nreviews=2")) failures.push("The Tripadvisor embed needs its official review snippets, fallback and noindex directive.");
+if (!tripadvisorEmbed.includes('name="robots" content="noindex, follow"') || !tripadvisorEmbed.includes('class="st-tripadvisor__fallback"') || !tripadvisorEmbed.includes('<template data-review-provider="https://www.jscache.com/wejs?wtype=selfserveprop') || !tripadvisorEmbed.includes("&amp;nreviews=2")) failures.push("The Tripadvisor embed needs its official review snippets, fallback and noindex directive.");
 const fingerprints = new Map();
 for (const asset of ["/scripts/site.js", "/scripts/tripadvisor.js", "/styles/site.css"]) {
   const contents = readFileSync(path.join(dist, asset.slice(1)));

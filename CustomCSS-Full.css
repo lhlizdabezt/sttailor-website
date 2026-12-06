@@ -12157,7 +12157,7 @@ html body .st-lux-text-link:focus-visible {
 /* Cloudflare Worker standalone shell. WordPress page CSS above remains the visual source of truth. */
 @font-face {
   font-family: "S.T Vietnamese";
-  src: url("/fonts/noto-sans-vi-8b0a1d0.woff2") format("woff2");
+  src: url("/fonts/noto-sans-vi-8b0a1d0-e12f32fc44c4.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;

@@ -209,7 +209,6 @@ function showUnavailableNotice() {
 widget.addEventListener("focusout", scheduleWidgetUpdate);
 reviewSnippets.addEventListener("load", scheduleWidgetUpdate, true);
 reviewSnippets.addEventListener("error", scheduleWidgetUpdate, true);
-document.querySelector("script[data-review-provider]")?.addEventListener("error", showUnavailableNotice, { once: true });
 // The official script can load successfully without returning any excerpts.
 window.setTimeout(showUnavailableNotice, 8000);
 new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
@@ -223,3 +222,11 @@ if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewSt
 document.fonts?.addEventListener("loadingdone", () => shareReviewStatus());
 window.addEventListener("resize", () => shareReviewStatus());
 updateWidget();
+
+// Attach the failure handler before requesting the provider. Its script uses
+// the iframe's load event, so start it during this deferred initialization.
+const provider = document.createElement("script");
+provider.async = true;
+provider.src = document.querySelector("[data-review-provider]").dataset.reviewProvider;
+provider.addEventListener("error", showUnavailableNotice, { once: true });
+document.body.append(provider);
