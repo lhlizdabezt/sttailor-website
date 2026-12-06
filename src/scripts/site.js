@@ -340,9 +340,12 @@ if (canonicalPath?.startsWith("/gallery/")) {
   const preview = document.querySelector(".st-gallery-preview");
   if (typeof preview?.showModal === "function") {
     const figure = preview.querySelector("figure");
-    const captionEn = figure.querySelector('[lang="en"]');
-    const captionVi = figure.querySelector('[lang="vi"]');
+    const caption = figure.querySelector("figcaption");
+    const captionEn = caption.querySelector('[lang="en"]');
+    const captionVi = caption.querySelector('[lang="vi"]');
     const original = preview.querySelector("[data-gallery-original]");
+    const status = preview.querySelector(".st-gallery-preview__status");
+    const errorMessage = preview.querySelector("[data-gallery-preview-error]").content;
     for (const link of document.querySelectorAll("[data-gallery-close-up]")) {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", (event) => {
@@ -354,10 +357,19 @@ if (canonicalPath?.startsWith("/gallery/")) {
         image.decoding = "async";
         image.sizes = previewSizes;
         image.addEventListener("error", () => {
-          if (image.currentSrc !== image.src) image.removeAttribute("srcset");
-        }, { once: true });
+          if (!preview.open || !image.isConnected) return;
+          if (image.hasAttribute("srcset") && image.currentSrc !== image.src) {
+            image.removeAttribute("srcset");
+            return;
+          }
+          image.remove();
+          caption.removeAttribute("aria-hidden");
+          status.replaceChildren(errorMessage.cloneNode(true));
+        });
         image.srcset = previewSrcset;
         image.src = link.href;
+        status.replaceChildren();
+        caption.setAttribute("aria-hidden", "true");
         [captionEn.textContent, captionVi.textContent] = previewAlt.split(" | ");
         original.href = link.href;
         figure.querySelector("img")?.remove();

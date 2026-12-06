@@ -1044,6 +1044,10 @@ const galleryCloseUpViewer = `<dialog class="st-gallery-preview" aria-labelledby
         <h2 id="st-gallery-preview-title">Photograph detail<span lang="vi">Ảnh cận cảnh</span></h2>
         <form method="dialog"><button class="st-gallery-album__guide" autofocus>Close<span lang="vi">Đóng</span></button></form>
       </header>
+      <div class="st-gallery-preview__status" role="status"></div>
+      <template data-gallery-preview-error>
+        <span lang="en">The close-up could not load. You can try the link below.</span><span lang="vi">Chưa tải được ảnh cận cảnh. Bạn có thể thử mở lại ảnh qua liên kết bên dưới.</span>
+      </template>
       <figure class="st-gallery-preview__figure">
         <figcaption aria-hidden="true"><span lang="en"></span><span lang="vi"></span></figcaption>
       </figure>

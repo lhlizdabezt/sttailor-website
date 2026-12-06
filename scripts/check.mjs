@@ -847,6 +847,10 @@ for (const { id, route, cover } of galleryAlbums) {
     !dialog.includes('<form method="dialog">') || !dialog.includes("data-gallery-original") || /<img\b/i.test(dialog))) {
     failures.push(`Gallery detail viewer must be keyboard closable and load images on request: ${route}.`);
   }
+  if (dialogs.some(([dialog]) => !dialog.includes('class="st-gallery-preview__status" role="status"') ||
+    !/<template data-gallery-preview-error>\s*<span lang="en">[^<]+<\/span>\s*<span lang="vi">[^<]+<\/span>\s*<\/template>/.test(dialog))) {
+    failures.push(`Gallery detail viewer must announce an unavailable photo in both languages: ${route}.`);
+  }
   const printedCloseUps = (markup) => {
     const match = markup.match(/class="st-gallery-close-up-count"><span lang="en">(\d+) close-ups?<\/span>\s*<span lang="vi">(\d+) ảnh cận cảnh<\/span>/);
     return match ? (match[1] === match[2] ? Number(match[1]) : NaN) : 0;

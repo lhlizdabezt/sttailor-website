@@ -326,6 +326,16 @@ html body #main-content .st-gallery-preview .st-gallery-album__guide {
   cursor: pointer;
 }
 
+.st-gallery-preview__status:not(:empty) {
+  margin-block: 12px;
+  padding: 10px 12px;
+  border: 1px solid #855d41;
+  font: 500 16px/1.55 var(--st-vietnamese);
+}
+
+.st-gallery-preview__status > span { display: block; }
+.st-gallery-preview__status > [lang="vi"] { margin-block-start: 4px; font-size: .94em; }
+
 html body #main-content .st-gallery-preview__figure {
   margin: 12px 0 !important;
   overflow: visible !important;
