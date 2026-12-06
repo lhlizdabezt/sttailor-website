@@ -265,9 +265,9 @@ export const showcaseEntries = [
     section: "client-work",
     source: "ShowcaseConferenceTailoring.html",
     labels: ["Tailoring for conferences and official occasions", "May đo trang phục hội nghị và công vụ"],
-    title: "Conference and Official-Occasion Tailoring | S.T Tailor",
-    description: "Explore S.T Tailor’s experience making formalwear for conferences in Vietnam, and plan cloth, fittings and collection around a working itinerary.",
-    summary: ["S.T Tailor has made suits and formalwear for public-sector occasions in Vietnam, including ASEAN conference occasions. At the Ho Chi Minh City showroom, we plan the garment around the dress code, the wearer’s itinerary and the time available for fittings.", "S.T Tailor từng may suit và lễ phục cho các dịp công vụ tại Việt Nam, trong đó có các dịp hội nghị ASEAN. Tại nhà may ở TP. Hồ Chí Minh, chúng tôi tư vấn trang phục theo quy định về lễ phục, lịch trình của người mặc và thời gian có thể đến thử."],
+    title: "Tailoring for Conferences and Official Events | S.T Tailor",
+    description: "Explore S.T Tailor’s formalwear experience for ASEAN and other official events in Vietnam. Plan cloth, fittings and collection in Ho Chi Minh City.",
+    summary: ["Our archive includes suits and formalwear prepared for guests attending ASEAN conferences in Vietnam. We have also tailored for Vietnamese and international guests attending other Southeast Asian meetings, national-level events and government conferences. At our Ho Chi Minh City showroom, we plan the garment around the host’s dress code, the wearer’s itinerary and the time available for fittings.", "Hồ sơ nhà may ghi nhận các đơn may suit và lễ phục cho khách dự hội nghị ASEAN tại Việt Nam. Chúng tôi cũng từng may cho khách Việt Nam và quốc tế dự các cuộc họp khác trong khu vực Đông Nam Á, sự kiện cấp quốc gia và hội nghị của cơ quan nhà nước. Tại nhà may ở TP. Hồ Chí Minh, chúng tôi cùng khách chọn trang phục theo quy định của đơn vị chủ trì, lịch trình và thời gian có thể đến thử."],
     image: photoSource("grey-and-navy-cloth-books"),
     imageAlt: "Open showroom cloth books with grey, charcoal and navy suiting swatches on a wooden table | Sổ mẫu vải suit xám, xám than và navy mở trên bàn gỗ tại nhà may"
   },

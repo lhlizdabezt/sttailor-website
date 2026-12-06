@@ -178,8 +178,9 @@ export default {
       destination.search = url.search;
       return Response.redirect(destination, 301);
     }
-    if (pathname !== "/" && !pathname.endsWith("/") && routes.has(`${pathname}/`)) {
-      return Response.redirect(new URL(`${pathname}/${url.search}`, url), 301);
+    const canonicalPage = pathname.endsWith("/index.html") ? pathname.slice(0, -"index.html".length) : pathWithSlash;
+    if (canonicalPage !== pathname && routes.has(canonicalPage)) {
+      return Response.redirect(new URL(`${canonicalPage}${url.search}`, url), 301);
     }
     if (pathname === fittingFilm.src || pathname === fittingFilm.playback) {
       return securityHeaders(await fetchFittingFilm(request, env.ASSETS), pathname);

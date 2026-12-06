@@ -39,7 +39,7 @@
 
   .st-site-frame .st-prose-pair > [lang="en"] { font-size: max(16px, 1em) !important; }
   .st-site-frame .st-prose-pair > [lang="vi"] { font-size: max(15px, .94em) !important; }
-  .st-site-frame .st-about-atelier-panel__step p > [lang="vi"] { font-size: .76em !important; }
+  .st-site-frame .st-about-tailoring-panel__step p > [lang="vi"] { font-size: .76em !important; }
   .st-site-frame :is(.st-lux-provenance__cloth, .st-lux-value) p[lang="vi"] { font-size: 15px !important; }
 
   .st-site-frame :is(blockquote, .st-guide-cta:not(.st-guide-cta--visit) p) > [lang="vi"] {
@@ -66,7 +66,7 @@
   }
 
   .st-site-frame :is(
-    .st-home-v6__kicker, .st-lux-eyebrow, .st-about-atelier-panel__eyebrow,
+    .st-home-v6__kicker, .st-lux-eyebrow, .st-about-tailoring-panel__eyebrow,
     .st-page-kicker, .st-service-folio__eyebrow, .st-gallery-kicker, .st-gallery-film__kicker,
     .st-guide-kicker, .st-info-kicker, .stpr-eyebrow, .st-contact-cta .st-contact-heading > span,
     .st-contact-details-kicker, .st-contact-gallery-redirect__eyebrow, .st-policy-refund-link__eyebrow,
@@ -775,7 +775,8 @@ html body #main-content .st-tripadvisor__retry:not([hidden]) {
   text-align: center;
   overflow-wrap: anywhere;
 }
-html body #main-content .st-tripadvisor__retry:is(:hover, :focus-visible) { background: #f2e2cb; }
+html body #main-content .st-tripadvisor__retry:not([aria-disabled]):is(:hover, :focus-visible) { background: #f2e2cb; }
+html body #main-content .st-tripadvisor__retry[aria-disabled] { cursor: not-allowed; }
 html body #main-content .st-tripadvisor__retry:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
 html body .st-tripadvisor__frame {
   --st-review-preview-height: 246px;
@@ -2434,7 +2435,7 @@ html body .st-client-care :is(.st-client-care__header, .st-info-section__copy) a
 /* Keep editorial labels readable and the contact heading hierarchy consistent. */
 html body #st-home-v6.st-home-v6--mission .st-home-v6__kicker,
 html body .st-lux-about .st-lux-eyebrow,
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow,
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__eyebrow,
 html body #main-content .st-service-page .st-service-commission-map__head .st-page-kicker,
 html body .st-service-page .st-page-kicker,
 html body .st-service-page .st-bespoke-process__head .st-page-kicker,
@@ -3237,7 +3238,7 @@ html body #main-content .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-her
 }
 html body .st-about-lux-hero .st-lux-hero-copy { grid-area: heading; }
 html body .st-about-hero__details { grid-area: lead; }
-html body .st-about-lux-hero .st-about-atelier-panel { grid-area: process; }
+html body .st-about-lux-hero .st-about-tailoring-panel { grid-area: process; }
 html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-lead {
   max-width: none !important;
   margin: 0 !important;
@@ -3291,7 +3292,7 @@ html body #main-content .st-lux-provenance__cloth > .st-lux-provenance__link {
       background-color var(--st-control-duration) var(--st-control-easing);
   }
 }
-html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__note, .st-lux-person-description) {
+html body #main-content .st-lux-page.st-lux-about :is(.st-about-tailoring-panel__note, .st-lux-person-description) {
   font-size: var(--st-reading-size) !important;
   line-height: 1.72 !important;
 }
@@ -3320,7 +3321,7 @@ html body #main-content .st-lux-about .st-lux-text-link { font-size: 15px !impor
     aspect-ratio: 4 / 5;
   }
 }
-html body #main-content .st-lux-page.st-lux-about :is(.st-about-atelier-panel__note, .st-lux-person-description) > [lang="vi"] {
+html body #main-content .st-lux-page.st-lux-about :is(.st-about-tailoring-panel__note, .st-lux-person-description) > [lang="vi"] {
   display: block;
   margin-block-start: 7px !important;
   font-size: inherit !important;
@@ -3461,22 +3462,22 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
     line-height: 1.02 !important;
   }
   html body #main-content .st-about-hero__details { padding-block-start: 12px; }
-  html body #main-content .st-lux-about .st-about-atelier-panel {
+  html body #main-content .st-lux-about .st-about-tailoring-panel {
     min-height: 0 !important;
     padding: clamp(30px, 3vw, 42px) !important;
   }
-  html body #main-content .st-lux-about .st-about-atelier-panel__sequence {
+  html body #main-content .st-lux-about .st-about-tailoring-panel__sequence {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 2.4vw, 32px) !important;
     margin-block: 21px !important;
   }
-  html body #main-content .st-lux-about .st-about-atelier-panel__step {
+  html body #main-content .st-lux-about .st-about-tailoring-panel__step {
     min-height: 84px !important;
     border-block-end: 1px solid rgba(255, 238, 214, .28) !important;
   }
-  html body #main-content .st-lux-about .st-about-atelier-panel__step p { font-size: clamp(29px, 2.3vw, 35px) !important; }
+  html body #main-content .st-lux-about .st-about-tailoring-panel__step p { font-size: clamp(29px, 2.3vw, 35px) !important; }
 }
-html body #main-content .st-lux-about .st-about-atelier-panel__eyebrow {
+html body #main-content .st-lux-about .st-about-tailoring-panel__eyebrow {
   max-width: none !important;
   font-size: var(--st-eyebrow-size) !important;
   font-weight: 650 !important;
@@ -3533,8 +3534,8 @@ html body #main-content #st-pricing-v5.stpr-ledger .stpr-card h2 > [lang="vi"] {
   letter-spacing: 0 !important;
   line-height: 1.4 !important;
 }
-html body #main-content .st-lux-page.st-lux-about .st-about-atelier-panel__note { max-width: none !important; }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__step p > span[lang="vi"] { margin-block-start: 10px !important; }
+html body #main-content .st-lux-page.st-lux-about .st-about-tailoring-panel__note { max-width: none !important; }
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step p > span[lang="vi"] { margin-block-start: 10px !important; }
 
 html body #main-content .st-showcase__section > .st-prose-pair + .st-prose-pair {
   margin-block-start: 24px;

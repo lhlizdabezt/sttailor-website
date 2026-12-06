@@ -6,6 +6,7 @@ const reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
   const unavailableNote = tripadvisorEmbed.querySelector("[data-review-unavailable]");
+  const offlineNote = tripadvisorEmbed.querySelector("[data-review-offline]");
   const loadingNote = tripadvisorEmbed.querySelector("[data-review-loading]");
   const loadedNote = tripadvisorEmbed.querySelector("[data-review-loaded]");
   const reviewStatus = tripadvisorEmbed.querySelector("[role='status']");
@@ -17,11 +18,18 @@ if (reviewFrame) {
   let reviewUnavailable = false;
   let restoreReviewFocus = false;
   const announceReviewUnavailable = () => {
+    const offline = navigator.onLine === false;
+    const note = offline ? offlineNote : unavailableNote;
     retryButton.hidden = false;
-    reviewStatus.replaceChildren(unavailableNote.content.cloneNode(true));
+    if (offline) retryButton.setAttribute("aria-disabled", "true");
+    else retryButton.removeAttribute("aria-disabled");
+    reviewStatus.replaceChildren(note.content.cloneNode(true));
   };
   const setReviewUnavailable = (unavailable) => {
-    if (reviewUnavailable === unavailable) return;
+    if (reviewUnavailable === unavailable) {
+      if (unavailable && reachedReviewPreview) announceReviewUnavailable();
+      return;
+    }
     reviewUnavailable = unavailable;
     tripadvisorEmbed.toggleAttribute("data-reviews-unavailable", unavailable);
     if (unavailable) {
@@ -109,14 +117,14 @@ if (reviewFrame) {
     reachedReviewPreview = true;
     loadReviewPreview();
   };
-  // Start the review provider when its panel enters view. The direct listing
+  // Start the review provider shortly before its panel enters view. The direct listing
   // and review links work immediately, including when JavaScript is disabled.
   if (typeof IntersectionObserver === "function") {
     const reviewVisibility = new IntersectionObserver(([entry], observer) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       watchReviewPreview();
-    });
+    }, { rootMargin: "160px 0px" });
     reviewVisibility.observe(tripadvisorEmbed);
   } else {
     watchReviewPreview();
@@ -345,6 +353,9 @@ if (canonicalPath?.startsWith("/gallery/")) {
         image.alt = previewAlt;
         image.decoding = "async";
         image.sizes = previewSizes;
+        image.addEventListener("error", () => {
+          if (image.currentSrc !== image.src) image.removeAttribute("srcset");
+        }, { once: true });
         image.srcset = previewSrcset;
         image.src = link.href;
         [captionEn.textContent, captionVi.textContent] = previewAlt.split(" | ");

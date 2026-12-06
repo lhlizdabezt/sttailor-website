@@ -39,6 +39,11 @@ for (const [from, to] of legacyRoutes) {
   redirects.set(from.slice(0, -1), to);
   redirects.set(from, to);
 }
+// Static Assets otherwise uses temporary redirects for permanent canonical URLs.
+for (const route of manifest.routes) {
+  if (route !== "/") redirects.set(route.slice(0, -1), route);
+  redirects.set(`${route}index.html`, route);
+}
 // Use exact published filenames so missing uploads and private paths still return 404.
 const mediaRoot = join(assets, "media");
 for (const entry of await readdir(mediaRoot, { recursive: true, withFileTypes: true })) {
@@ -169,4 +174,4 @@ config.assets.run_worker_first = ["/__markdown", "/__markdown/*", "/not-found", 
 config.assets.not_found_handling = "404-page";
 config.assets.html_handling = "auto-trailing-slash";
 await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));
-console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, legacyRedirects: redirects.size, assets, revision }));
+console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, redirects: redirects.size, assets, revision }));

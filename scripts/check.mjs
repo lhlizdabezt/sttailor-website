@@ -1281,7 +1281,7 @@ if (!Array.isArray(workerPaths) || workerPaths.some(pattern => !/^\/(?:[^*!]*\*?
 } else {
   const runsWorker = (path) => workerPaths.some(pattern => pattern === path || pattern.endsWith("*") && path.startsWith(pattern.slice(0, -1)));
   for (const route of manifest.routes) {
-    if (!runsWorker(route) || (route !== "/" && !runsWorker(route.slice(0, -1)))) failures.push(`Worker negotiation or canonical redirect can be bypassed for ${route}`);
+    if (!runsWorker(route) || !runsWorker(`${route}index.html`) || (route !== "/" && !runsWorker(route.slice(0, -1)))) failures.push(`Worker negotiation or canonical redirect can be bypassed for ${route}`);
   }
   for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath]) {
     if (!runsWorker(path)) failures.push(`The Worker must handle ${path}`);

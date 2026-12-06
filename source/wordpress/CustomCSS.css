@@ -7800,7 +7800,7 @@ html body .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-hero-copy {
   flex-direction:column !important;
   justify-content:center !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel {
   position:relative !important;
   min-height:446px !important;
   display:flex !important;
@@ -7813,17 +7813,17 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel {
   box-shadow:18px 21px 0 rgba(89,49,27,.21) !important;
   color:#fff8ee !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel::before,
-html body .st-lux-page.st-lux-about .st-about-atelier-panel::after {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel::before,
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel::after {
   content:"" !important;
   position:absolute !important;
   pointer-events:none !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel::before {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel::before {
   inset:15px !important;
   border:1px solid rgba(244,205,149,.3) !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel::after {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel::after {
   width:230px !important;
   height:230px !important;
   right:-95px !important;
@@ -7831,7 +7831,7 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel::after {
   border:1px solid rgba(255,239,214,.25) !important;
   border-radius:50% !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__weave {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__weave {
   position:absolute !important;
   inset:0 !important;
   opacity:.78 !important;
@@ -7841,13 +7841,13 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__weave {
     repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 11px),
     radial-gradient(circle at 76% 24%,rgba(224,169,101,.2),transparent 30%) !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow,
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__note,
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__sequence {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__eyebrow,
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__note,
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__sequence {
   position:relative !important;
   z-index:1 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__eyebrow {
   max-width:29ch !important;
   margin:0 !important;
   color:#f3c98f !important;
@@ -7856,7 +7856,7 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow {
   letter-spacing:.105em !important;
   line-height:1.6 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow span[lang="vi"] {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__eyebrow span[lang="vi"] {
   display:block !important;
   margin-top:5px !important;
   color:#fff2df !important;
@@ -7865,12 +7865,12 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow span[lang="
   font-weight:650 !important;
   letter-spacing:0 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__sequence {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__sequence {
   display:grid !important;
   gap:0 !important;
   margin:clamp(26px,4vw,48px) 0 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__step {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step {
   min-width:0 !important;
   display:grid !important;
   grid-template-columns:48px minmax(0,1fr) !important;
@@ -7879,17 +7879,17 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__step {
   min-height:80px !important;
   border-top:1px solid rgba(255,238,214,.28) !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__step:last-child {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step:last-child {
   border-bottom:1px solid rgba(255,238,214,.28) !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__number {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__number {
   color:#e9b878 !important;
   font-family:var(--st-v4-display) !important;
   font-size:31px !important;
   font-weight:600 !important;
   line-height:1 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__step p {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step p {
   margin:0 !important;
   color:#fff9f0 !important;
   font-family:var(--st-v4-display) !important;
@@ -7898,7 +7898,7 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__step p {
   letter-spacing:-.025em !important;
   line-height:1.04 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__step p span[lang="vi"] {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step p span[lang="vi"] {
   display:block !important;
   margin-top:5px !important;
   color:#f1c992 !important;
@@ -7908,7 +7908,7 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__step p span[lang="v
   letter-spacing:0 !important;
   line-height:1.45 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__note {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__note {
   max-width:52ch !important;
   margin:0 !important;
   color:#fff0dc !important;
@@ -7916,7 +7916,7 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__note {
   font-weight:600 !important;
   line-height:1.7 !important;
 }
-html body .st-lux-page.st-lux-about .st-about-atelier-panel__note span[lang="vi"] {
+html body .st-lux-page.st-lux-about .st-about-tailoring-panel__note span[lang="vi"] {
   display:block !important;
   margin-top:7px !important;
   color:#f2c893 !important;
@@ -7926,16 +7926,16 @@ html body .st-lux-page.st-lux-about .st-about-atelier-panel__note span[lang="vi"
   line-height:1.62 !important;
 }
 @media (prefers-reduced-motion:no-preference) {
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel__step {
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step {
     transition:padding-left .3s cubic-bezier(.2,.7,.2,1),background-color .3s ease !important;
   }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel:hover .st-about-atelier-panel__step {
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel:hover .st-about-tailoring-panel__step {
     padding-left:8px !important;
   }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel:hover .st-about-atelier-panel__step:nth-child(2) {
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel:hover .st-about-tailoring-panel__step:nth-child(2) {
     transition-delay:.06s !important;
   }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel:hover .st-about-atelier-panel__step:nth-child(3) {
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel:hover .st-about-tailoring-panel__step:nth-child(3) {
     transition-delay:.12s !important;
   }
 }
@@ -8005,22 +8005,22 @@ html body .st-lux-page.st-lux-about .st-lux-gallery-redirect p:not(.st-lux-eyebr
     min-height:0 !important;
     align-items:start !important;
   }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel {
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel {
     min-height:410px !important;
   }
 }
 @media (max-width:720px) {
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel {
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel {
     min-height:0 !important;
     padding:28px 24px !important;
     box-shadow:10px 12px 0 rgba(89,49,27,.2) !important;
   }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel::before { inset:10px !important; }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel__eyebrow { font-size:11px !important; }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel__sequence { margin:25px 0 !important; }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel__step { grid-template-columns:41px minmax(0,1fr) !important; gap:13px !important; min-height:73px !important; }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel__number { font-size:27px !important; }
-  html body .st-lux-page.st-lux-about .st-about-atelier-panel__step p { font-size:31px !important; }
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel::before { inset:10px !important; }
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel__eyebrow { font-size:11px !important; }
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel__sequence { margin:25px 0 !important; }
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step { grid-template-columns:41px minmax(0,1fr) !important; gap:13px !important; min-height:73px !important; }
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel__number { font-size:27px !important; }
+  html body .st-lux-page.st-lux-about .st-about-tailoring-panel__step p { font-size:31px !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth h3 { font-size:15px !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth p { font-size:14px !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth p[lang="vi"] { font-size:13px !important; }

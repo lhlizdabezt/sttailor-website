@@ -67,6 +67,7 @@ const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 7
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
 const galleryTileWidths = new Set([360, 672, 768, 1200]);
+const showcaseTileWidths = new Set([360, 480, 672, 768, 1200]);
 const showcaseCardSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 1080px) calc(50vw - 30px), min(calc(33.33vw - 32px), 371px)";
 const suitFitGuide = tailoringPages.find(({ source }) => source === "GuideSuitFit.html");
 const suitFitHeroSizes = "(max-width: 560px) min(calc(100vw - 28px), 420px), (max-width: 860px) 420px, min(calc(44vw - 40px), 440px)";
@@ -1281,6 +1282,7 @@ function transformAbout(html) {
         </div>
         <iframe class="st-tripadvisor__frame" data-src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
         <template data-review-unavailable>Preview unavailable. Full reviews are on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Xem đánh giá đầy đủ trên Tripadvisor.</span></template>
+        <template data-review-offline>Preview unavailable while you’re offline. It will reload when you reconnect.<span lang="vi">Chưa xem được đánh giá khi mất kết nối. Phần xem trước sẽ tự tải lại khi có mạng.</span></template>
         <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
         <template data-review-loaded>The review preview is ready.<span lang="vi">Phần xem trước đánh giá đã tải xong.</span></template>
       </div>
@@ -1416,7 +1418,7 @@ function leadImagePreload(html) {
   return attributes ? `<link rel="preload" as="image" ${type ? `type="${type}" ` : ""}${attributes} fetchpriority="high">` : "";
 }
 
-function galleryTileAvifs(webpCandidates, avifCandidates) {
+function efficientTileAvifs(webpCandidates, avifCandidates) {
   if (!avifCandidates?.length) return [];
   const paired = webpCandidates.map((webp) => [webp, avifCandidates.find(({ width }) => width === webp.width)]);
   if (paired.some(([, avif]) => !avif)) return [];
@@ -1453,16 +1455,13 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
       const isShowcaseCard = /\bst-showcase-card__photo\b/.test(output);
       const galleryTile = isGallery && !isLeadImage && /\bloading="lazy"/i.test(output);
       let candidates = metadata.responsive;
-      if (galleryTile) {
-        // Keep the common phone, tablet and high-density tile sizes. The
-        // largest eligible variant also serves photographs with smaller originals.
+      if (galleryTile || isShowcaseCard) {
+        // Keep phone, tablet and high-density variants within the tile's frame.
+        // The largest eligible variant also serves photographs with smaller originals.
         const tileCandidates = candidates.filter(({ width }) => width <= 1200);
         const largest = tileCandidates.at(-1);
-        candidates = tileCandidates.filter((candidate) => galleryTileWidths.has(candidate.width) || candidate === largest);
-      } else if (isShowcaseCard) {
-        // The listing frame is at most about 570 CSS pixels wide. The full
-        // resolution variants are reserved for the garment and project pages.
-        candidates = candidates.filter(({ width }) => width <= 1200);
+        const widths = galleryTile ? galleryTileWidths : showcaseTileWidths;
+        candidates = tileCandidates.filter((candidate) => widths.has(candidate.width) || candidate === largest);
       }
       const srcset = imageSourceSet(candidates);
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
@@ -1474,8 +1473,13 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         : responsiveSizes;
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
-      const avifCandidates = galleryTile ? galleryTileAvifs(candidates, metadata.responsive_avif)
-        : !isHomeHero && (isLeadImage || isShowcaseCard) ? metadata.responsive_avif : [];
+      let avifCandidates = [];
+      if (galleryTile || (isShowcaseCard && !isLeadImage)) {
+        avifCandidates = efficientTileAvifs(candidates, metadata.responsive_avif);
+      } else if (isLeadImage && !isHomeHero) {
+        avifCandidates = metadata.responsive_avif ?? [];
+        if (isShowcaseCard) avifCandidates = avifCandidates.filter(({ width }) => candidates.some((candidate) => candidate.width === width));
+      }
       if (avifCandidates?.length) {
         return `<picture><source type="image/avif" srcset="${imageSourceSet(avifCandidates)}" sizes="${lazyAuto}${sizes}">${output}</picture>`;
       }
@@ -1850,9 +1854,10 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
   const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
-  // Give image-led landing pages and garment or project covers a short paint window.
+  // Give key landing pages and garment or project covers a short paint window.
   // An early interaction still starts GTM immediately, and the deadline still applies.
-  const tagManager = googleTagManagerHead(sourceFile === "Home.html" || showcaseHub || showcasePage || isGallery ? 1000 : 0);
+  const landingPage = ["Home.html", "Services.html", "Pricing.html"].includes(sourceFile);
+  const tagManager = googleTagManagerHead(landingPage || showcaseHub || showcasePage || isGallery ? 1000 : 0);
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";

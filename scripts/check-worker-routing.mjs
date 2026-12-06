@@ -197,7 +197,7 @@ test("campaign parameters remain on published pages and legacy redirects", async
   const legacy = await worker.fetch(new Request("https://sttailor.com/contact/?utm_source=instagram"), env);
   assert.equal(legacy.status, 301);
   assert.equal(legacy.headers.get("Location"), "https://sttailor.com/lien-he/?utm_source=instagram");
-  for (const suffix of ["", "/", "/index.md"]) {
+  for (const suffix of ["", "/", "/index.html", "/index.md"]) {
     const oldShirtAlbum = await worker.fetch(new Request(`https://sttailor.com/gallery/so-mi-va-quan-tay${suffix}?utm_source=instagram`), env);
     const destination = suffix === "/index.md" ? "index.md" : "";
     assert.equal(oldShirtAlbum.status, 301);
@@ -209,12 +209,16 @@ test("campaign parameters remain on published pages and legacy redirects", async
 });
 
 test("nested canonical redirects retain query parameters and unknown child paths return 404", async () => {
-  for (const { route } of [...tailoringPages, ...showcasePages]) {
-    const response = await worker.fetch(new Request(`https://sttailor.com${route.slice(0, -1)}?utm_source=profile`), env);
-    assert.equal(response.status, 301);
-    assert.equal(response.headers.get("Location"), `https://sttailor.com${route}?utm_source=profile`);
+  const routes = ["/", ...[...tailoringPages, ...showcasePages].map(({ route }) => route)];
+  for (const route of routes) {
+    const aliases = route === "/" ? ["/index.html"] : [route.slice(0, -1), `${route}index.html`];
+    for (const alias of aliases) {
+      const response = await worker.fetch(new Request(`https://sttailor.com${alias}?utm_source=profile`), env);
+      assert.equal(response.status, 301, alias);
+      assert.equal(response.headers.get("Location"), `https://sttailor.com${route}?utm_source=profile`, alias);
+    }
   }
-  for (const route of ["/dich-vu/not-a-service/", "/san-pham/not-a-garment/", "/du-an/not-a-project/"]) {
+  for (const route of ["/dich-vu/not-a-service/", "/san-pham/not-a-garment/", "/du-an/not-a-project/index.html"]) {
     const missing = await worker.fetch(new Request(new URL(route, "https://sttailor.com")), env);
     assert.equal(missing.status, 404);
     assert.equal(missing.headers.get("Location"), null);

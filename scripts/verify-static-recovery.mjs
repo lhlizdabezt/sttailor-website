@@ -151,6 +151,19 @@ const legacy = await request("/contact/?source=smoke", 301);
 assert.equal(new URL(legacy.headers.get("location"), origin).href, `${origin}/lien-he/?source=smoke`);
 await legacy.body?.cancel();
 
+const canonicalAliases = [
+  ["/index.html", "/"],
+  ["/gallery", "/gallery/"],
+  ["/gallery/suit-va-blazer/index.html", "/gallery/suit-va-blazer/"],
+  ["/gallery/so-mi-va-quan-tay/index.html", "/gallery/so-mi-may-do/"],
+  ["/gallery/so-mi-va-quan-tay/index.md", "/gallery/so-mi-may-do/index.md"]
+];
+for (const [alias, destination] of canonicalAliases) {
+  const response = await request(`${alias}?source=smoke`, 301);
+  assert.equal(new URL(response.headers.get("location"), origin).href, `${origin}${destination}?source=smoke`, alias);
+  await response.body?.cancel();
+}
+
 const legacyPhotos = [...renamedMedia, ["/wp-content/uploads/2026/06/store-sttailor-1.webp", "/media/2026/06/store-sttailor-1.webp"]];
 let nextPhoto = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {

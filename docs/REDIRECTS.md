@@ -4,12 +4,13 @@
 | --- | --- | --- | --- |
 | `http://sttailor.com/*` | HTTPS equivalent | 301 | HTTPS normalization |
 | `https://www.sttailor.com/*` | `https://sttailor.com/*` | 301 | Canonical hostname; preserves query string |
+| Published paths without their trailing slash or ending in `index.html` | Corresponding canonical page | 301 | Both serving modes preserve query parameters |
 | `/en/` | `/` | 301 | Retired language directory; the homepage is bilingual |
 | `/en/gioi-thieu/` | `/gioi-thieu/` | 301 | Retired language directory |
 | `/about/` | `/gioi-thieu/` | 301 | Legacy English slug |
 | `/services/` | `/dich-vu/` | 301 | Legacy English slug |
 | `/gallery-page/` | `/gallery/` | 301 | Legacy gallery slug |
-| `/gallery/so-mi-va-quan-tay/`, `/gallery/so-mi-va-quan-tay/index.md` | `/gallery/so-mi-may-do/` and its Markdown representation | 301 | The shirts and trousers collections now have their own albums |
+| `/gallery/so-mi-va-quan-tay/`, `/gallery/so-mi-va-quan-tay/index.html`, `/gallery/so-mi-va-quan-tay/index.md` | `/gallery/so-mi-may-do/` and its Markdown representation | 301 | The shirts and trousers collections now have their own albums |
 | `/product-category/blazer/`, `/product/mens-formal-blazer-jacket/` | `/dich-vu/ao-khoac-may-do/` | 301 | Made-to-measure jackets and blazers |
 | `/product-category/trouser/trouser-women/` | `/dich-vu/quan-tay-may-do/quan-tay-nu/` | 301 | Made-to-measure trousers for women |
 | `/pricing/` | `/bang-gia/` | 301 | Legacy English slug |
