@@ -7692,18 +7692,17 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__cloth p[lang="vi"] {
 html body .st-lux-page.st-lux-about .st-lux-provenance__record {
   grid-column:1 / -1 !important;
   display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-template-columns:minmax(0,1fr) !important;
   gap:0 !important;
   margin-top:clamp(6px,1.8vw,17px) !important;
   border-top:1px solid rgba(240,195,133,.46) !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item {
   min-width:0 !important;
-  padding:30px clamp(19px,3vw,42px) 0 0 !important;
+  padding-block:clamp(24px,3vw,40px) !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item + .st-lux-provenance__record-item {
-  padding-left:clamp(19px,3vw,42px) !important;
-  border-left:1px solid rgba(240,195,133,.32) !important;
+  border-top:1px solid rgba(240,195,133,.32) !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-title {
   margin:0 !important;
@@ -7723,14 +7722,14 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__record-title > span[lang
   letter-spacing:0 !important;
   line-height:1.52 !important;
 }
-html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p:not(.st-lux-provenance__record-title) {
+html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p {
   margin:16px 0 0 !important;
   color:#fff0de !important;
   font-size:13px !important;
   line-height:1.72 !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p[lang="vi"] {
-  margin-top:7px !important;
+  margin-top:10px !important;
   color:#f0c993 !important;
   font-family:"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif !important;
   font-size:12px !important;
@@ -7776,10 +7775,7 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note > span[lang
   html body .st-lux-page.st-lux-about .st-lux-provenance__weave { padding:18px !important; box-shadow:10px 12px 0 rgba(18,8,4,.22) !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth-list { grid-template-columns:1fr !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth { min-height:0 !important; padding:25px 21px !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record { grid-template-columns:1fr !important; margin-top:0 !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item,
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item + .st-lux-provenance__record-item { padding:25px 0 !important; border-left:0 !important; border-bottom:1px solid rgba(240,195,133,.28) !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item:last-child { border-bottom:0 !important; }
+  html body .st-lux-page.st-lux-about .st-lux-provenance__record { margin-top:0 !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note { margin-top:27px !important; }
 }
 
@@ -7963,7 +7959,7 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__record-title > span[lang
   font-size:14px !important;
   line-height:1.56 !important;
 }
-html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p:not(.st-lux-provenance__record-title) {
+html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p {
   font-size:16px !important;
   line-height:1.75 !important;
 }
@@ -13155,11 +13151,11 @@ html body .st-service-gallery-suite__frame:focus-visible { outline: 3px solid #6
 
 /* Pricing: compact two-image editorial route, visually distinct from the price cards. */
 html body .st-pricing-gallery-suite { padding: clamp(66px, 8vw, 112px) clamp(20px, 5vw, 76px) !important; background: #f5e8d5 !important; }
-html body .st-pricing-gallery-suite__frame { display: grid !important; width: min(1160px, 100%) !important; min-height: 570px !important; margin: 0 auto !important; grid-template-columns: minmax(310px, .74fr) minmax(0, 1.26fr) !important; overflow: hidden !important; border: 1px solid #a06b45 !important; background: #2d1a12 !important; text-decoration: none !important; box-shadow: 0 28px 64px rgba(67, 37, 22, .18) !important; }
-html body .st-pricing-gallery-suite__copy { display: flex !important; min-width: 0 !important; padding: clamp(34px, 5.5vw, 74px) !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; background: radial-gradient(circle at 18% 10%, #623821, #281710 66%) !important; }
+html body .st-pricing-gallery-suite__frame { display: grid !important; width: min(1160px, 100%) !important; min-height: 570px !important; margin: 0 auto !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important; overflow: hidden !important; border: 1px solid #a06b45 !important; background: #2d1a12 !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; text-decoration: none !important; box-shadow: 0 28px 64px rgba(67, 37, 22, .18) !important; }
+html body .st-pricing-gallery-suite__copy { display: flex !important; min-width: 0 !important; padding: clamp(34px, 4vw, 56px) !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; background: radial-gradient(circle at 18% 10%, #623821, #281710 66%) !important; }
 html body .st-pricing-gallery-suite__copy > small { color: #e7bd86 !important; -webkit-text-fill-color: #e7bd86 !important; }
 html body .st-pricing-gallery-suite__copy > small span[lang="vi"] { display: block !important; margin-top: 7px !important; font-family: var(--st-vietnamese) !important; letter-spacing: .04em !important; }
-html body .st-pricing-gallery-suite__copy > strong { display: block !important; margin-top: 22px !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; font: 500 clamp(42px, 5vw, 72px)/.94 var(--st-wordmark) !important; text-wrap: balance !important; }
+html body .st-pricing-gallery-suite__copy > strong { display: block !important; margin-top: 22px !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; font: 500 clamp(42px, 4.4vw, 64px)/1.02 var(--st-wordmark) !important; text-wrap: balance !important; }
 html body .st-pricing-gallery-suite__copy > strong span[lang="vi"] { display: block !important; margin-top: 14px !important; color: #e6ba82 !important; -webkit-text-fill-color: #e6ba82 !important; font-size: .46em !important; line-height: 1.14 !important; }
 html body .st-pricing-gallery-suite__copy > span:last-child { display: inline-flex !important; flex-wrap: wrap; min-height: 50px !important; margin-top: 34px !important; padding: 13px 17px !important; align-items: center !important; gap: 6px 8px !important; border: 1px solid #e5bd88 !important; color: #fff9f0 !important; -webkit-text-fill-color: #fff9f0 !important; font: 700 15px/1.35 var(--st-vietnamese) !important; letter-spacing: .045em !important; }
 html body .st-pricing-gallery-suite__copy > span:last-child b { color: #edc999 !important; -webkit-text-fill-color: #edc999 !important; font: 700 14px/1.35 var(--st-vietnamese) !important; letter-spacing: 0 !important; }
@@ -15461,6 +15457,16 @@ html body #main-content .st-lux-provenance__cloth > p:last-of-type {
 html body #main-content .st-lux-provenance__cloth > .st-lux-provenance__link {
   inline-size: 100%;
   margin-block-start: auto;
+}
+html body #main-content .st-lux-provenance__record-item > .st-lux-provenance__link {
+  row-gap: 4px;
+  margin-block-start: 16px;
+  padding: 9px 14px;
+  font: 600 1rem/1.45 var(--st-vietnamese);
+}
+html body #main-content .st-lux-provenance__record-item > .st-lux-provenance__link:focus-visible {
+  outline: 2px solid var(--st-control-outline-light);
+  outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html body #main-content .st-lux-provenance__link {

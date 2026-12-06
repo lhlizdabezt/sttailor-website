@@ -135,8 +135,9 @@ function updateWidget() {
   }
   for (const link of reviewSnippets.querySelectorAll("a")) {
     // Keep only official links and use direct navigation within the sandbox.
-    if (link.origin !== listingOrigin || link.username || link.password) link.href = listing;
     if (link.hasAttribute("onclick")) link.removeAttribute("onclick");
+    if (!link.hasAttribute("href")) continue;
+    if (link.origin !== listingOrigin || link.username || link.password) link.href = listing;
     if (link.target !== "_blank") link.target = "_blank";
     if (link.rel !== "nofollow noopener noreferrer") link.rel = "nofollow noopener noreferrer";
     const description = link === listingSummary ? "st-tripadvisor-listing-context st-tripadvisor-new-tab" : "st-tripadvisor-new-tab";

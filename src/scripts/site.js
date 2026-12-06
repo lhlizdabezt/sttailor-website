@@ -17,13 +17,20 @@ if (reviewFrame) {
   let reachedReviewPreview = false;
   let reviewUnavailable = false;
   let restoreReviewFocus = false;
+  let currentReviewNote;
+  const showReviewNote = (note) => {
+    // Frame resize and load events can report the same status more than once.
+    if (note === currentReviewNote) return;
+    currentReviewNote = note;
+    if (note) reviewStatus.replaceChildren(note.content.cloneNode(true));
+    else reviewStatus.replaceChildren();
+  };
   const announceReviewUnavailable = () => {
     const offline = navigator.onLine === false;
-    const note = offline ? offlineNote : unavailableNote;
     retryButton.hidden = false;
     if (offline) retryButton.setAttribute("aria-disabled", "true");
     else retryButton.removeAttribute("aria-disabled");
-    reviewStatus.replaceChildren(note.content.cloneNode(true));
+    showReviewNote(offline ? offlineNote : unavailableNote);
   };
   const setReviewUnavailable = (unavailable) => {
     if (reviewUnavailable === unavailable) {
@@ -39,7 +46,7 @@ if (reviewFrame) {
     }
     if (document.activeElement === retryButton) fallback.focus({ preventScroll: true });
     retryButton.hidden = true;
-    reviewStatus.replaceChildren();
+    showReviewNote();
   };
   const showReviewUnavailable = () => {
     window.clearTimeout(reviewDeadline);
@@ -54,7 +61,7 @@ if (reviewFrame) {
       showReviewUnavailable();
       return;
     }
-    reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
+    showReviewNote(loadingNote);
     armReviewDeadline();
     reviewFrame.src = reviewFrame.dataset.src;
   };
@@ -86,10 +93,10 @@ if (reviewFrame) {
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
       if (reviewsReady && !wasReady && reachedReviewPreview) {
-        reviewStatus.replaceChildren(loadedNote.content.cloneNode(true));
+        showReviewNote(loadedNote);
       }
     } else if (wasReady && reachedReviewPreview) {
-      reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
+      showReviewNote(loadingNote);
       armReviewDeadline();
     }
     updateReviewVisibility();
@@ -324,6 +331,26 @@ const sectionPageTypes = {
 // guide or showcase path, so use the published document's canonical path.
 const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
 const canonicalPath = canonicalUrl ? new URL(canonicalUrl).pathname : null;
+if (/^\/(?:gallery|san-pham|du-an)\//.test(canonicalPath ?? "")) {
+  const archive = document.querySelector(".st-gallery-page, .st-showcase");
+  const responsivePhoto = 'img[src^="/media/"][srcset]';
+  const recoverPhoto = (image) => {
+    if (!(image instanceof HTMLImageElement) || !image.matches(responsivePhoto) || image.currentSrc === image.src) return;
+    const failedAvif = image.currentSrc.endsWith(".avif");
+    const avifSource = image.closest("picture")?.querySelector('source[type="image/avif"]');
+    avifSource?.remove();
+    // Step down to responsive WebP first, then let the existing src serve the original.
+    if (avifSource && failedAvif) return;
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+  };
+  archive?.addEventListener("error", (event) => recoverPhoto(event.target), { capture: true });
+  // A failed lead preload can precede execution of this deferred script.
+  for (const image of archive?.querySelectorAll(responsivePhoto) ?? []) {
+    if (image.complete && !image.naturalWidth) recoverPhoto(image);
+  }
+}
+
 if (canonicalPath?.startsWith("/gallery/")) {
   // The hub and previous album can both receive older series links.
   // The matching link also works directly when JavaScript is unavailable.
@@ -336,23 +363,6 @@ if (canonicalPath?.startsWith("/gallery/")) {
   };
   followOldGalleryLink();
   window.addEventListener("hashchange", followOldGalleryLink);
-
-  const gallery = document.querySelector(".st-gallery-page");
-  const responsivePhoto = 'img[src^="/media/"][srcset]';
-  const recoverPhoto = (image) => {
-    if (!(image instanceof HTMLImageElement) || !image.matches(responsivePhoto) || image.currentSrc === image.src) return;
-    const avifSource = image.closest("picture")?.querySelector('source[type="image/avif"]');
-    avifSource?.remove();
-    // Step down to responsive WebP first, then let the existing src serve the original.
-    if (avifSource && image.currentSrc.endsWith(".avif")) return;
-    image.removeAttribute("srcset");
-    image.removeAttribute("sizes");
-  };
-  gallery?.addEventListener("error", (event) => recoverPhoto(event.target), { capture: true });
-  // A failed lead preload can precede execution of this deferred script.
-  for (const image of gallery?.querySelectorAll(responsivePhoto) ?? []) {
-    if (image.complete && !image.naturalWidth) recoverPhoto(image);
-  }
 
   const preview = document.querySelector(".st-gallery-preview");
   if (typeof preview?.showModal === "function") {

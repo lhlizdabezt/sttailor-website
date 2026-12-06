@@ -7692,18 +7692,17 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__cloth p[lang="vi"] {
 html body .st-lux-page.st-lux-about .st-lux-provenance__record {
   grid-column:1 / -1 !important;
   display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-template-columns:minmax(0,1fr) !important;
   gap:0 !important;
   margin-top:clamp(6px,1.8vw,17px) !important;
   border-top:1px solid rgba(240,195,133,.46) !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item {
   min-width:0 !important;
-  padding:30px clamp(19px,3vw,42px) 0 0 !important;
+  padding-block:clamp(24px,3vw,40px) !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item + .st-lux-provenance__record-item {
-  padding-left:clamp(19px,3vw,42px) !important;
-  border-left:1px solid rgba(240,195,133,.32) !important;
+  border-top:1px solid rgba(240,195,133,.32) !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-title {
   margin:0 !important;
@@ -7723,14 +7722,14 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__record-title > span[lang
   letter-spacing:0 !important;
   line-height:1.52 !important;
 }
-html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p:not(.st-lux-provenance__record-title) {
+html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p {
   margin:16px 0 0 !important;
   color:#fff0de !important;
   font-size:13px !important;
   line-height:1.72 !important;
 }
 html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p[lang="vi"] {
-  margin-top:7px !important;
+  margin-top:10px !important;
   color:#f0c993 !important;
   font-family:"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif !important;
   font-size:12px !important;
@@ -7776,10 +7775,7 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note > span[lang
   html body .st-lux-page.st-lux-about .st-lux-provenance__weave { padding:18px !important; box-shadow:10px 12px 0 rgba(18,8,4,.22) !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth-list { grid-template-columns:1fr !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__cloth { min-height:0 !important; padding:25px 21px !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record { grid-template-columns:1fr !important; margin-top:0 !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item,
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item + .st-lux-provenance__record-item { padding:25px 0 !important; border-left:0 !important; border-bottom:1px solid rgba(240,195,133,.28) !important; }
-  html body .st-lux-page.st-lux-about .st-lux-provenance__record-item:last-child { border-bottom:0 !important; }
+  html body .st-lux-page.st-lux-about .st-lux-provenance__record { margin-top:0 !important; }
   html body .st-lux-page.st-lux-about .st-lux-provenance__archive-note { margin-top:27px !important; }
 }
 
@@ -7963,7 +7959,7 @@ html body .st-lux-page.st-lux-about .st-lux-provenance__record-title > span[lang
   font-size:14px !important;
   line-height:1.56 !important;
 }
-html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p:not(.st-lux-provenance__record-title) {
+html body .st-lux-page.st-lux-about .st-lux-provenance__record-item > p {
   font-size:16px !important;
   line-height:1.75 !important;
 }

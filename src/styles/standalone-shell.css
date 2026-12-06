@@ -998,11 +998,11 @@ html body .st-service-gallery-suite__frame:focus-visible { outline: 3px solid #6
 
 /* Pricing: compact two-image editorial route, visually distinct from the price cards. */
 html body .st-pricing-gallery-suite { padding: clamp(66px, 8vw, 112px) clamp(20px, 5vw, 76px) !important; background: #f5e8d5 !important; }
-html body .st-pricing-gallery-suite__frame { display: grid !important; width: min(1160px, 100%) !important; min-height: 570px !important; margin: 0 auto !important; grid-template-columns: minmax(310px, .74fr) minmax(0, 1.26fr) !important; overflow: hidden !important; border: 1px solid #a06b45 !important; background: #2d1a12 !important; text-decoration: none !important; box-shadow: 0 28px 64px rgba(67, 37, 22, .18) !important; }
-html body .st-pricing-gallery-suite__copy { display: flex !important; min-width: 0 !important; padding: clamp(34px, 5.5vw, 74px) !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; background: radial-gradient(circle at 18% 10%, #623821, #281710 66%) !important; }
+html body .st-pricing-gallery-suite__frame { display: grid !important; width: min(1160px, 100%) !important; min-height: 570px !important; margin: 0 auto !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important; overflow: hidden !important; border: 1px solid #a06b45 !important; background: #2d1a12 !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; text-decoration: none !important; box-shadow: 0 28px 64px rgba(67, 37, 22, .18) !important; }
+html body .st-pricing-gallery-suite__copy { display: flex !important; min-width: 0 !important; padding: clamp(34px, 4vw, 56px) !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; background: radial-gradient(circle at 18% 10%, #623821, #281710 66%) !important; }
 html body .st-pricing-gallery-suite__copy > small { color: #e7bd86 !important; -webkit-text-fill-color: #e7bd86 !important; }
 html body .st-pricing-gallery-suite__copy > small span[lang="vi"] { display: block !important; margin-top: 7px !important; font-family: var(--st-vietnamese) !important; letter-spacing: .04em !important; }
-html body .st-pricing-gallery-suite__copy > strong { display: block !important; margin-top: 22px !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; font: 500 clamp(42px, 5vw, 72px)/.94 var(--st-wordmark) !important; text-wrap: balance !important; }
+html body .st-pricing-gallery-suite__copy > strong { display: block !important; margin-top: 22px !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; font: 500 clamp(42px, 4.4vw, 64px)/1.02 var(--st-wordmark) !important; text-wrap: balance !important; }
 html body .st-pricing-gallery-suite__copy > strong span[lang="vi"] { display: block !important; margin-top: 14px !important; color: #e6ba82 !important; -webkit-text-fill-color: #e6ba82 !important; font-size: .46em !important; line-height: 1.14 !important; }
 html body .st-pricing-gallery-suite__copy > span:last-child { display: inline-flex !important; flex-wrap: wrap; min-height: 50px !important; margin-top: 34px !important; padding: 13px 17px !important; align-items: center !important; gap: 6px 8px !important; border: 1px solid #e5bd88 !important; color: #fff9f0 !important; -webkit-text-fill-color: #fff9f0 !important; font: 700 15px/1.35 var(--st-vietnamese) !important; letter-spacing: .045em !important; }
 html body .st-pricing-gallery-suite__copy > span:last-child b { color: #edc999 !important; -webkit-text-fill-color: #edc999 !important; font: 700 14px/1.35 var(--st-vietnamese) !important; letter-spacing: 0 !important; }
@@ -3304,6 +3304,16 @@ html body #main-content .st-lux-provenance__cloth > p:last-of-type {
 html body #main-content .st-lux-provenance__cloth > .st-lux-provenance__link {
   inline-size: 100%;
   margin-block-start: auto;
+}
+html body #main-content .st-lux-provenance__record-item > .st-lux-provenance__link {
+  row-gap: 4px;
+  margin-block-start: 16px;
+  padding: 9px 14px;
+  font: 600 1rem/1.45 var(--st-vietnamese);
+}
+html body #main-content .st-lux-provenance__record-item > .st-lux-provenance__link:focus-visible {
+  outline: 2px solid var(--st-control-outline-light);
+  outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html body #main-content .st-lux-provenance__link {

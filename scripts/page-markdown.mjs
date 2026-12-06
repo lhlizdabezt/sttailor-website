@@ -2,7 +2,7 @@ import TurndownService from "turndown";
 
 export function pageMarkdown(main, { canonical, title, description, descriptionVi }) {
   const converter = new TurndownService({ headingStyle: "atx", bulletListMarker: "-" });
-  converter.remove(["script", "style", "iframe", "source", "dialog"]);
+  converter.remove(["script", "style", "iframe", "source", "dialog", "template", "button"]);
   converter.addRule("singleLineHeadings", {
     filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
     replacement: (content, node) => `\n\n${"#".repeat(Number(node.nodeName.slice(1)))} ${content.replace(/\s+/g, " ").trim()}\n\n`
@@ -55,8 +55,9 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
       return `${image}${node.closest("a, p, figcaption, li") ? " " : "\n\n"}`;
     }
   });
-  converter.addRule("hiddenDecoration", {
-    filter: (node) => node.getAttribute("aria-hidden") === "true",
+  converter.addRule("nonContent", {
+    filter: (node) => node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true" ||
+      node.classList.contains("st-contact-map__skip") || node.classList.contains("st-tripadvisor__skip"),
     replacement: () => ""
   });
   const body = converter.turndown(main)

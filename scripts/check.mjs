@@ -1147,6 +1147,11 @@ if (pricingListNumbers.join(" ") !== "01 02 03 04 05 06" ||
   failures.push("Pricing Markdown must preserve all six bilingual list headings and separate the VND amounts, reference conversions and alterations quote.");
 }
 const aboutMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/gioi-thieu/").slice(1))));
+if (/Skip to directions|Opens in a new tab/.test(contactMarkdown) ||
+    /Skip to full reviews|Reload review preview|Opens in a new tab/.test(aboutMarkdown) ||
+    !/\[Read the full reviews \/ Đọc đánh giá đầy đủ\]\(<https:\/\/www\.tripadvisor\.com\//.test(aboutMarkdown)) {
+  failures.push("Contact and About Markdown must keep public directions and review links without browser-only controls or announcements.");
+}
 if (!/^Vải Ý tinh tế\n\nSupple handle,/m.test(aboutMarkdown)) {
   failures.push("About Markdown must separate the cloth caption from its supporting copy.");
 }

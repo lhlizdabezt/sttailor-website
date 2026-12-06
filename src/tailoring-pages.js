@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/bao-quan-giat-la/bao-quan-trang-phuc-lua/",
+    source: "GuideSilkGarmentCare.html",
+    labels: ["Caring for silk formalwear", "Bảo quản lễ phục lụa"],
+    title: "Care for Silk Formalwear After an Event | S.T Tailor",
+    description: "Learn how to air, store and prepare a lined or embroidered silk dress or áo dài for professional cleaning after an event.",
+    descriptionVi: "Tìm hiểu cách hong, cất giữ và chuẩn bị đầm lụa hoặc áo dài có lớp lót hay thêu để mang đi làm sạch chuyên nghiệp sau buổi lễ.",
+    image: "/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
+    imageAlt: "Leaf embroidery on a blush silk dress at S.T Tailor | Họa tiết lá thêu trên đầm lụa hồng phấn tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/chia-khoan-thanh-toan/",
     source: "GuideGroupSplitPayment.html",
     labels: ["Splitting payment for a group tailoring order", "Chia khoản thanh toán cho đơn may theo nhóm"],

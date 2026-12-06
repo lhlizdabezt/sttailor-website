@@ -1,4 +1,4 @@
-import { photoSource, photoStoryPages } from "./photo-stories.js";
+import { photoCollections, photoSource, photoStoryPages } from "./photo-stories.js";
 import { ninaCampos, ninaCamposPortraits } from "./commission-stories.js";
 import { sandPatchPocketJacket } from "./garment-collections.js";
 
@@ -6,6 +6,8 @@ const [ninaCover, ...ninaCoverAlt] = ninaCampos.photos[0];
 const [ninaGroupPortrait, ...ninaGroupPortraitAlt] = ninaCamposPortraits.photos[0];
 const [ninaMirrorPortrait, ...ninaMirrorPortraitAlt] = ninaCamposPortraits.photos[1];
 const [sandJacketCover, ...sandJacketCoverAlt] = sandPatchPocketJacket.photos[0];
+const sagePlacketShirt = photoCollections.find(({ id }) => id === "so-mi-xanh-xam-nep-mo");
+const [sageShirtFullView, sageShirtPlacket] = sagePlacketShirt.photos;
 
 export const showcaseHubs = [
   {
@@ -40,6 +42,25 @@ export const showcaseHubs = [
 ];
 
 export const showcaseEntries = [
+  {
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-ngan/",
+    section: "shirts-and-trousers",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Short open placket on a sage-green shirt", "Nẹp mở ngắn trên sơ mi xanh xám"],
+    title: "Short Open Placket on a Tailored Shirt | S.T Tailor",
+    description: "See how the collar and short placket meet on S.T Tailor’s sage-green shirt. Check the opening depth, stitching and layering at your fitting.",
+    summary: ["Two folds of sage-green cloth frame the opening below the pointed collar. The close view shows the stitching at the foot of the placket. The wider photograph shows where the opening ends on the chest and how the cloth falls below it.", "Hai nếp gấp của vải xanh xám tạo thành hai mép mở dưới cổ nhọn. Ảnh cận cho thấy đường chỉ ở chân nẹp. Ảnh toàn áo cho thấy miệng nẹp dừng ở đâu trên ngực và phần vải bên dưới rủ thế nào."],
+    image: photoSource(sageShirtPlacket[0]),
+    imageAlt: sageShirtPlacket.slice(1).join(" | "),
+    photoCollectionHeading: ["The opening in the full silhouette", "Vị trí miệng nẹp trên toàn thân áo"],
+    collections: [{ ...sagePlacketShirt, photos: [sageShirtFullView, sageShirtPlacket] }],
+    details: [
+      ["Where the opening ends", "Vị trí chân nẹp", "The edges narrow towards a short horizontal line of stitching at the base. Below that line, the front falls in one continuous panel. Try the shirt with your shoulders relaxed, then reach forward. If lines pull diagonally from the base, show the tailor the position in which they appear so the opening and the room across the chest can be assessed together.", "Hai mép mở thu dần về đường chỉ ngang ngắn ở chân nẹp. Bên dưới, thân trước là một mảng vải liền. Khi thử, hãy thả lỏng vai rồi đưa hai tay ra trước. Nếu nếp căng chạy chéo từ chân nẹp, hãy giữ tư thế đó để thợ may xem độ mở và độ rộng ngang ngực cùng lúc."],
+      ["Check the opening while sitting", "Kiểm tra độ mở khi ngồi", "Look at where the collar points sit and how much of the neckline shows when you sit at a table or lean slightly forward. Bring the undershirt you expect to wear. Its neckline can sit below the opening or show deliberately as a separate layer. Checking both positions makes it easier to decide where the placket should end.", "Khi ngồi vào bàn hoặc hơi nghiêng người về phía trước, hãy xem hai đầu cổ nằm ở đâu và cổ áo mở đến mức nào. Mang theo lớp áo dự định mặc trong. Chọn cổ áo trong thấp hơn miệng nẹp nếu muốn giấu lớp trong, hoặc để lộ lớp áo ấy như một phần của cách phối. Thử ở cả hai tư thế sẽ giúp chọn vị trí dừng của nẹp."],
+      ["Show the tailor your usual layers", "Thử cùng các lớp áo thường mặc", "Try putting on and taking off the shirt before settling on the opening. Then put on the jacket you plan to wear, if any, and see where its lapels cross the shirt opening. Ask the tailor to mark any adjustment on the fitting garment so you can check its effect on the collar and chest before the shirt is finished.", "Hãy thử mặc vào và cởi ra trước khi chốt độ mở. Nếu định mặc cùng áo khoác, hãy mặc thử để xem ve áo nằm ở đâu so với miệng nẹp. Bạn có thể nhờ thợ may đánh dấu chỗ cần chỉnh trên áo thử để xem thay đổi đó ảnh hưởng đến cổ và ngực thế nào trước khi hoàn thiện."]
+    ],
+    related: ["/san-pham/so-mi-xanh-xam-nep-mo/", "/san-pham/so-mi-trang-co-mo-rong/nep-khuy-ao-so-mi/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/dich-vu/so-mi-may-do/"]
+  },
   {
     route: "/san-pham/ao-ghi-le-mau-nga/",
     section: "suits-and-jackets",

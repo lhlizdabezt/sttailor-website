@@ -45,7 +45,9 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Gallery of cloth, garments and fittings](https://sttailor.com/gallery/), with fifteen dedicated albums and links to individual photo series.
 - [Silver-blue floral shirt with a pointed collar](https://sttailor.com/san-pham/so-mi-xanh-anh-bac-hoa-tiet/)
 - [Sage-green tailored shirt with an open placket](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/)
+- [The short open placket on the sage-green shirt](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-ngan/)
 - [Comparing floral and medallion patterns on fabric rolls](https://sttailor.com/du-an/thu-vien-vai/so-hoa-tiet-tren-cuon-vai/)
+- [Care for silk formalwear after an event](https://sttailor.com/bao-quan-giat-la/bao-quan-trang-phuc-lua/)
 - [A fitting in motion, with a bilingual description of the skirt fitting](https://sttailor.com/phim-thu-do/)
 - [Finding the first-floor S.T Tailor showroom](https://sttailor.com/lien-he/loi-vao-nha-may/)
 - [Inside a navy jacket fitting](https://sttailor.com/du-an/chi-tiet-may-do-va-buoi-thu/)
