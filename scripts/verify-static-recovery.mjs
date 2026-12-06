@@ -4,6 +4,7 @@ import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, agentSearchEndpoint, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
+import { renamedMedia } from "../src/legacy-media.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 
 const canonical = "https://sttailor.com";
@@ -149,6 +150,24 @@ await widget.body?.cancel();
 const legacy = await request("/contact/?source=smoke", 301);
 assert.equal(new URL(legacy.headers.get("location"), origin).href, `${origin}/lien-he/?source=smoke`);
 await legacy.body?.cancel();
+
+const legacyPhotos = [...renamedMedia, ["/wp-content/uploads/2026/06/store-sttailor-1.webp", "/media/2026/06/store-sttailor-1.webp"]];
+let nextPhoto = 0;
+await Promise.all(Array.from({ length: 6 }, async () => {
+  while (nextPhoto < legacyPhotos.length) {
+    const [from, to] = legacyPhotos[nextPhoto++];
+    const redirect = await request(`${from}?source=smoke`, 301);
+    assert.equal(new URL(redirect.headers.get("location"), origin).href, `${origin}${to}?source=smoke`, from);
+    await redirect.body?.cancel();
+    const photo = await request(to);
+    assert.match(photo.headers.get("content-type") ?? "", /^image\//, to);
+    await photo.body?.cancel();
+  }
+}));
+const missingUpload = await request("/wp-content/uploads/2026/06/sttailor-missing-recovery-probe.webp", 404);
+assert.equal(missingUpload.headers.get("location"), null);
+await missingUpload.body?.cancel();
+
 assert.ok((await read("/sttailor-missing-recovery-probe", "text/html", 404)).includes('name="robots" content="noindex, follow"'));
 
 if (origin === canonical) {

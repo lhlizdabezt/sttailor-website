@@ -5,20 +5,11 @@ import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
 import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 import { legacyRoutes } from "./legacy-routes.js";
+import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
 const routes = new Set(buildManifest.routes);
-const archiveMedia = {
-  one: { name: "navy-coastal-suit", widths: [360, 480, 672, 768] },
-  two: { name: "grey-double-breasted-suit", widths: [360, 480] },
-  three: { name: "grey-patterned-jacket", widths: [360, 480, 672] },
-  four: { name: "red-patterned-lining", widths: [360, 480, 672, 768] }
-};
-const retiredJacketPhotoViews = new Map([
-  ["02", "01"],
-  ["06", "05"]
-]);
 const staticPrefixes = ["/media/", "/icons/", "/styles/", "/scripts/", "/fonts/"];
 const discoveryTypes = new Map([
   ["/robots.txt", "text/plain"],
@@ -169,26 +160,11 @@ export default {
     if (url.searchParams.has("attachment_id") || url.searchParams.has("wc-ajax")) {
       return notFound(request, env, url);
     }
-    const archiveOriginal = /^\/(?:media|wp-content\/uploads)\/2026\/09\/st-tailor-archive-atelier-(one|two|three|four)\.jpg$/.exec(pathname);
-    const archiveVariant = /^\/media\/_responsive\/2026\/09\/st-tailor-archive-atelier-(one|two|three|four)-(\d+)\.webp$/.exec(pathname);
-    if (archiveOriginal) {
-      const { name } = archiveMedia[archiveOriginal[1]];
-      return Response.redirect(new URL(`/media/2026/09/st-tailor-archive-${name}.jpg${url.search}`, url), 301);
-    }
-    if (archiveVariant) {
-      const { name, widths } = archiveMedia[archiveVariant[1]];
-      if (widths.map(String).includes(archiveVariant[2])) {
-        return Response.redirect(new URL(`/media/_responsive/2026/09/st-tailor-archive-${name}-${archiveVariant[2]}.webp${url.search}`, url), 301);
-      }
-    }
-    const sandJacketPhoto = /^\/(?:media|wp-content\/uploads)\/2026\/11\/st-tailor-sand-patch-pocket-jacket-(\d{2})\.webp$/.exec(pathname);
-    const publishedJacketView = retiredJacketPhotoViews.get(sandJacketPhoto?.[1]);
-    if (publishedJacketView) {
-      return Response.redirect(new URL(`/media/2026/11/st-tailor-sand-patch-pocket-jacket-${publishedJacketView}.webp${url.search}`, url), 301);
-    }
-    const legacyUpload = /^\/wp-content\/uploads\/(\d{4}\/(?:0[1-9]|1[0-2])\/[a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp))$/i.exec(pathname);
+    const renamedPhoto = renamedMedia.get(pathname);
+    if (renamedPhoto) return Response.redirect(new URL(`${renamedPhoto}${url.search}`, url), 301);
+    const legacyUpload = legacyUploadTarget(pathname);
     if (legacyUpload) {
-      const destination = new URL(`/media/${legacyUpload[1]}`, url);
+      const destination = new URL(legacyUpload, url);
       const original = await env.ASSETS.fetch(new Request(destination, { method: "HEAD" }));
       if (original.status === 200 && original.headers.get("Content-Type")?.startsWith("image/")) {
         destination.search = url.search;

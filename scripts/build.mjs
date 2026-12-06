@@ -2053,22 +2053,25 @@ for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of
 const publishedMarkup = routes.map(([route]) => readFileSync(route === "/"
   ? path.join(dist, "index.html")
   : path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
-const usedSymbols = `${publishedMarkup}\n${readSource("Error.html")}\n${siteScript}`;
+function markupSymbols(markup) {
+  return new Set([...markup.matchAll(/\s(?:class|id)=(['"])(.*?)\1/gs)]
+    .flatMap((match) => match[2].split(/\s+/)));
+}
+const publishedTokens = markupSymbols(`${publishedMarkup}\n${readSource("Error.html")}`);
+const usedBySiteScript = (symbol) => siteScript.includes(`"${symbol}"`) || siteScript.includes(`'${symbol}'`);
 // Flatsome's retired WordPress chrome is absent from the standalone site.
 // Compare complete class/ID tokens: substring matching confuses `header`
 // with the retained `st-site-header` and keeps thousands of unused rules.
 // Keep the editable export intact; prune only these known theme selectors.
-const publishedTokens = new Set([...`${publishedMarkup}\n${readSource("Error.html")}`.matchAll(/\b(?:class|id)="([^"]*)"/g)]
-  .flatMap((match) => match[1].split(/\s+/)));
 const retiredThemeSymbols = ["header", "header-wrapper", "header-main", "header-bg", "header-bg-color", "logo",
   "header-logo-dark", "header-logo-sticky", "nav", "header-nav", "icon-menu", "icon-search", "icon-shopping-bag",
   "current-menu-item", "nav-dropdown", "sub-menu", "footer-wrapper", "header-bottom", "stuck", "mobile-nav",
   "header-logo", "footer", "footer-1", "footer-2", "section", "section-content", "section-bg", "bg-fill",
   "absolute-footer", "header-button", "menu-item", "button", "menu-item-button", "header-nav-main", "header-inner",
   "nav-spacing-xlarge", "nav-icon", "main-menu", "nav-left", "nav-right", "hide-for-medium", "flex-left",
-  "flex-right", "show-for-medium"].filter((symbol) => !publishedTokens.has(symbol) && !siteScript.includes(`"${symbol}"`) && !siteScript.includes(`'${symbol}'`));
+  "flex-right", "show-for-medium"].filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
 const projectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
-const unusedProjectSymbols = projectSymbols.filter((symbol) => !usedSymbols.includes(symbol));
+const unusedProjectSymbols = projectSymbols.filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
 const leanCss = minifyCss({
   filename: "site.css",
   code: Buffer.from(fullCustomCss),
@@ -2089,13 +2092,12 @@ const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Ta
 // use other prefixes and stay outside this pruning. Identical bundles share a
 // content-addressed URL. The complete site.css supports the 404 page.
 const routeStyles = {};
-const routeProjectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
+const routeProjectSymbols = projectSymbols.filter((symbol) => !usedBySiteScript(symbol));
 const legacyPageSymbols = ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5"];
 function buildGuideStyles(pages) {
   const markup = pages.map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
   // A path or longer class name can mention a symbol that never matches any guide.
-  const guideTokens = new Set([...markup.matchAll(/\b(?:class|id)=(['"])(.*?)\1/gs)]
-    .flatMap((match) => match[2].split(/\s+/)));
+  const guideTokens = markupSymbols(markup);
   return minifyCss({
     filename: "site.css", code: Buffer.from(productionCss), minify: true,
     unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...routeProjectSymbols.filter((symbol) => !guideTokens.has(symbol))]
@@ -2107,15 +2109,14 @@ const paymentGuideStyles = buildGuideStyles(guidePages.filter(([route]) => route
 for (const [route, sourceFile] of routes) {
   const pagePath = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const pageHtml = readFileSync(pagePath, "utf8");
-  const sharedGuideStyles = route.startsWith(paymentMethodsRoute) ? paymentGuideStyles : guideStyles;
-  const pageCss = usesGuideLayout(sourceFile) ? sharedGuideStyles : minifyCss({
-    filename: "site.css",
-    // Start from the globally cleaned bundle. Re-reading the editable source
-    // here restores legacy rules whose symbols were already removed above.
-    code: Buffer.from(productionCss),
-    minify: true,
-    unusedSymbols: [...legacyPageSymbols, ...routeProjectSymbols.filter((symbol) => !pageHtml.includes(symbol)), ...retiredThemeSymbols]
-  }).code;
+  let pageCss = route.startsWith(paymentMethodsRoute) ? paymentGuideStyles : guideStyles;
+  if (!usesGuideLayout(sourceFile)) {
+    const pageTokens = markupSymbols(pageHtml);
+    pageCss = minifyCss({
+      filename: "site.css", code: Buffer.from(productionCss), minify: true,
+      unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...routeProjectSymbols.filter((symbol) => !pageTokens.has(symbol))]
+    }).code;
+  }
   const href = fingerprintedAsset("/styles/page.css", pageCss);
   writeFileSync(path.join(dist, href.slice(1)), pageCss);
   writeFileSync(pagePath, pageHtml.replace(stylesheetHref, href), "utf8");

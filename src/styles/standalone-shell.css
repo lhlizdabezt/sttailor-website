@@ -2407,7 +2407,7 @@ html body .st-client-care__header > p:last-child { margin: 0 !important; color: 
 html body .st-client-care__header > p:last-child span { display: block !important; margin-top: 8px !important; color: #674c3d !important; }
 html body .st-client-care .st-info-body { padding: 32px 0 64px !important; }
 html body .st-client-care .st-info-section { padding: 28px 0 !important; gap: 24px !important; grid-template-columns: minmax(0, 1fr) !important; }
-html body .st-client-care .st-info-section[id] { scroll-margin-block-start: 110px; }
+html body .st-client-care :is(.st-info-section, .st-info-section__heading)[id] { scroll-margin-block-start: 110px; }
 html body .st-client-care .st-info-section h2 { font-size: clamp(27px, 2.6vw, 36px) !important; font-weight: 500 !important; line-height: 1.15 !important; }
 html body .st-client-care .st-info-section h2 span[lang="vi"] { font-size: .62em !important; font-weight: 500 !important; }
 html body .st-client-care .st-info-section__copy p { margin-bottom: 14px !important; font-size: var(--st-reading-size) !important; line-height: 1.72 !important; overflow-wrap: anywhere; }

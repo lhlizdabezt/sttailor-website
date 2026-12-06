@@ -4,6 +4,10 @@ export const clientCareHubRoute = "/cham-soc-khach-hang/";
 
 const contact = '<a href="/lien-he/">contact S.T Tailor</a>';
 const contactVi = '<a href="/lien-he/">liên hệ S.T Tailor</a>';
+const legacySections = {
+  "Shipping.html": { collection: "choices", delivery: "carriers", timing: "quote", customs: "international", concerns: "receipt" },
+  "Terms.html": { orders: "order", care: "issues" }
+};
 const pages = {
   "Returns.html": {
     title: "Returns & refunds.", vi: "Đổi trả & hoàn tiền.",
@@ -63,6 +67,7 @@ const pages = {
 export function clientCarePage(sourceFile) {
   const page = pages[sourceFile];
   if (!page) throw new Error(`Unknown client-care page: ${sourceFile}`);
+  const aliases = legacySections[sourceFile] ?? {};
   return `<article class="st-info-page st-client-care" aria-labelledby="st-care-title">
     <header class="st-client-care__header st-info-shell">
       <p class="st-info-kicker">S.T TAILOR / CLIENT CARE <span lang="vi">/ CHĂM SÓC KHÁCH HÀNG</span></p>
@@ -70,7 +75,7 @@ export function clientCarePage(sourceFile) {
       <p>${page.intro}<span lang="vi">${page.introVi}</span></p>
     </header>
     <div class="st-info-shell st-info-body">${page.sections.map(([id, enTitle, viTitle, en, vi]) => `<section class="st-info-section" id="${id}" aria-labelledby="st-care-${id}">
-      <div class="st-info-section__heading"><h2 id="st-care-${id}">${enTitle}<span lang="vi">${viTitle}</span></h2></div>
+      <div class="st-info-section__heading"${aliases[id] ? ` id="${aliases[id]}"` : ""}><h2 id="st-care-${id}">${enTitle}<span lang="vi">${viTitle}</span></h2></div>
       <div class="st-info-section__copy"><p lang="en">${en}</p><p lang="vi">${vi}</p></div>
     </section>`).join("\n")}</div>
   </article>`;

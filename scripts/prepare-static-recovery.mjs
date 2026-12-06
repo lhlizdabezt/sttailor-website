@@ -1,7 +1,8 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { legacyRoutes } from "../src/legacy-routes.js";
+import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { agentApiResponse, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
@@ -33,10 +34,23 @@ for (const endpoint of [agentApiCatalogPath, agentSearchDescriptionPath]) {
   await writeFile(path, await agentApiResponse(endpoint, "GET").text(), "utf8");
 }
 
-const redirects = [...legacyRoutes].flatMap(([from, to]) => [
-  `${from.slice(0, -1)} ${to} 301`, `${from} ${to} 301`
-]);
-await writeFile(join(assets, "_redirects"), `${redirects.join("\n")}\n`, "utf8");
+const redirects = new Map(renamedMedia);
+for (const [from, to] of legacyRoutes) {
+  redirects.set(from.slice(0, -1), to);
+  redirects.set(from, to);
+}
+// Use exact published filenames so missing uploads and private paths still return 404.
+const mediaRoot = join(assets, "media");
+for (const entry of await readdir(mediaRoot, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const mediaPath = relative(mediaRoot, join(entry.parentPath, entry.name)).split(sep).join("/");
+  const from = `${legacyUploadsPrefix}${mediaPath}`;
+  const to = legacyUploadTarget(from);
+  if (to && !redirects.has(from)) redirects.set(from, to);
+}
+const redirectRules = [...redirects].map(([from, to]) => `${from} ${to} 301`);
+if (redirectRules.length > 2000) throw new Error("The static release exceeds Cloudflare's exact redirect limit.");
+await writeFile(join(assets, "_redirects"), `${redirectRules.join("\n")}\n`, "utf8");
 
 const revalidate = "public, max-age=0, must-revalidate";
 const immutable = "public, max-age=31536000, immutable";
@@ -155,4 +169,4 @@ config.assets.run_worker_first = ["/__markdown", "/__markdown/*", "/not-found", 
 config.assets.not_found_handling = "404-page";
 config.assets.html_handling = "auto-trailing-slash";
 await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));
-console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, legacyRedirects: redirects.length, assets, revision }));
+console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, legacyRedirects: redirects.size, assets, revision }));
