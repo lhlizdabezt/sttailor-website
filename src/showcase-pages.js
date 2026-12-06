@@ -41,6 +41,50 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-ghi-le-mau-nga/",
+    section: "suits-and-jackets",
+    source: "ShowcaseIvoryWaistcoat.html",
+    labels: ["Textured ivory waistcoat", "Áo ghi-lê màu ngà có vân dệt"],
+    title: "Textured Ivory Tailored Waistcoat | S.T Tailor",
+    description: "See the shaping dart, welt pocket and dark buttons of an ivory S.T Tailor waistcoat, and learn what to check when fitting this style.",
+    summary: ["Two close views of this ivory waistcoat show a narrow welt pocket, a vertical shaping dart and dark buttons beside the stitched front edge. Compare those details with the shirt, trousers and jacket you plan to wear.", "Hai ảnh cận của ghi-lê màu ngà cho thấy túi viền hẹp, đường chiết dọc tạo dáng và khuy tối cạnh đường chỉ dọc mép thân trước. Hãy xem các chi tiết này cùng sơ mi, quần và áo khoác bạn dự định mặc."],
+    image: photoSource("ivory-waistcoat-front-dart-pocket-welt"),
+    imageAlt: "Welt pocket and shaping dart on an ivory tailored waistcoat | Túi viền và đường chiết trên áo ghi-lê may đo màu ngà"
+  },
+  {
+    route: "/san-pham/ao-khoac-xanh-tren-ma-no-canh/ao-khoac-xanh-khan-tui-nguc-vang/",
+    section: "suits-and-jackets",
+    source: "ShowcaseBlueJacketYellowSquare.html",
+    labels: ["Blue tailored jacket with a yellow pocket square", "Áo khoác xanh phối khăn túi ngực vàng"],
+    title: "Blue Tailored Jacket With Yellow Pocket Square | S.T Tailor",
+    description: "See a finished S.T Tailor jacket in blue with a yellow pocket square, shown with an open-collar shirt and with a pale blue tie.",
+    summary: ["A peaked yellow pocket square sets off the blue of this tailored jacket. The front photograph shows it with an open-collar shirt, while the three-quarter view pairs it with a pale blue tie and shows the shoulder and sleeve.", "Khăn túi ngực vàng xếp chóp làm nổi màu xanh của áo khoác may đo. Ảnh chính diện phối sơ mi mở cổ, còn góc ba phần tư phối cà vạt xanh nhạt và cho thấy đường vai, tay áo."],
+    image: photoSource("blue-jacket-with-yellow-square-close-front"),
+    imageAlt: "Blue jacket with a yellow pocket square and open-collar white shirt on a form | Áo khoác xanh phối khăn túi ngực vàng và sơ mi trắng mở cổ trên ma-nơ-canh"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-do-song-ngu/",
+    section: "client-work",
+    source: "ShowcaseConferenceBilingualFittings.html",
+    labels: ["Bilingual fittings for a conference delegation", "Thử đồ song ngữ cho đoàn dự hội nghị"],
+    title: "Bilingual Conference Fittings in Ho Chi Minh City | S.T Tailor",
+    description: "Prepare an English and Vietnamese fitting brief for a conference delegation in Ho Chi Minh City. Agree on cloth, timing and individual fit changes.",
+    summary: ["Agree on the dress code and shared cloth before the group arrives, then handle each wearer’s fitting separately. A brief in English and Vietnamese helps the coordinator, wearer and tailor use the same fabric references and dates.", "Hãy thống nhất quy định trang phục và chất liệu chung trước khi đoàn đến, sau đó thử đồ riêng cho từng người. Bản tóm tắt bằng tiếng Anh và tiếng Việt giúp đầu mối, người mặc và thợ may dùng chung mã vải và lịch hẹn."],
+    image: photoSource("navy-jacket-fitting-conversation"),
+    imageAlt: "Client in a navy jacket speaking with the tailor during a showroom fitting | Khách mặc áo khoác navy trao đổi với thợ may khi thử đồ tại nhà may"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/doan-den-lech-ngay/",
+    section: "client-work",
+    source: "ShowcaseConferenceStaggeredArrivals.html",
+    labels: ["Conference fittings when delegates arrive on different days", "Xếp lịch thử đồ khi đại biểu đến khác ngày"],
+    title: "Conference Fittings for Staggered Arrivals | S.T Tailor",
+    description: "Plan separate fittings for conference guests arriving on different dates in Ho Chi Minh City, with clear collection times and a fallback outfit.",
+    summary: ["When a delegation arrives over several days, work back from each wearer’s first appearance. A guest who lands last may need to wear their suit first. Use those two dates to plan the fitting and check which pieces can be ready in time.", "Khi thành viên trong đoàn đến vào nhiều ngày khác nhau, hãy xếp lịch từ thời điểm xuất hiện đầu tiên của từng người. Người đến sau cùng có thể cần mặc suit sớm nhất. Dựa vào hai mốc này để lên lịch thử và xem món nào có thể hoàn thiện kịp."],
+    image: photoSource("showroom-navy-and-grey-jackets-on-rail"),
+    imageAlt: "Navy and checked grey tailored jackets on a rail at S.T Tailor | Áo khoác may đo màu navy và xám ca rô trên sào tại nhà may S.T Tailor"
+  },
+  {
     route: "/san-pham/ao-co-cao-trang-hoa-thuc-vat/chon-quan-mac-cung/",
     section: "womenswear",
     source: "ShowcaseBotanicalTunicTrousers.html",

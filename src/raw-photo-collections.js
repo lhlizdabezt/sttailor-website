@@ -275,8 +275,8 @@ const collections = [
     description: "Compare blue tailored jackets shown straight on and in profile, with single- and double-breasted fronts, light shirts and pocket-square styling.",
     photos: [
       ["blue-double-breasted-jacket-three-quarter-on-form", "Three-quarter view of a blue double-breasted jacket and white shirt on a dress form.", "Góc ba phần tư áo khoác xanh hai hàng khuy và sơ mi trắng trên ma-nơ-canh."],
-      ["blue-jacket-with-yellow-square-close-front", "Blue jacket front with a yellow pocket square above a light shirt and tie.", "Thân trước áo khoác xanh với khăn túi ngực vàng, phối sơ mi và cà vạt sáng."],
-      ["blue-jacket-angled-shoulder-with-yellow-square", "Three-quarter profile of the blue jacket with shoulder, sleeve and yellow pocket square visible.", "Góc ba phần tư áo khoác xanh, thấy rõ vai, tay áo và khăn túi ngực vàng."],
+      ["blue-jacket-with-yellow-square-close-front", "Front of a blue jacket with a yellow pocket square and an open-collar white shirt.", "Thân trước áo khoác xanh phối khăn túi ngực vàng và sơ mi trắng mở cổ."],
+      ["blue-jacket-angled-shoulder-with-yellow-square", "Three-quarter view of the blue jacket with its shoulder, sleeve, pale blue tie and yellow pocket square visible.", "Góc ba phần tư của áo khoác xanh, thấy rõ vai áo, tay áo, cà vạt xanh nhạt và khăn túi ngực vàng."],
       ["blue-jacket-with-white-shirt-in-profile", "Side view of a dark blue jacket over a white shirt on the showroom form.", "Góc nghiêng áo khoác xanh đậm phối sơ mi trắng trên ma-nơ-canh."],
       ["blue-jacket-with-white-shirt-and-welt", "Front view of a dark blue jacket and white shirt, with the chest welt and cuffs visible.", "Mặt trước áo khoác xanh đậm và sơ mi trắng, thấy miệng túi ngực cùng măng sét."]
     ],

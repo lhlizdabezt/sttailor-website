@@ -82,46 +82,31 @@ function updateWidget() {
     if (!empty && !item.hidden) visibleReviews += 1;
   }
   hasReviews = visibleReviews > 0;
-  const providerTitle = reviews?.querySelector(":scope > .widSSPH11:not([data-review-heading-fallback])");
-  const fallbackTitle = reviews?.querySelector(":scope > [data-review-heading-fallback]");
-  const providerHeading = providerTitle?.querySelector(".st-tripadvisor__review-heading");
-  const titleNodes = [...(providerTitle?.childNodes ?? [])].flatMap(node =>
-    node === providerHeading ? [...node.childNodes] : [node]);
-  const providerHasTitle = titleNodes.some(node => node.lang !== "vi" && node.textContent.trim());
-  providerTitle?.toggleAttribute("hidden", !providerHasTitle);
-  if (providerHasTitle) fallbackTitle?.remove();
-  else providerHeading?.removeAttribute("id");
-  let reviewTitle = providerHasTitle ? providerTitle : fallbackTitle;
+  // This feed contains titles. Keep the bilingual heading precise even when
+  // Tripadvisor supplies its own broader "Recent Traveler Reviews" label.
+  for (const providerTitle of reviews?.querySelectorAll(":scope > .widSSPH11:not([data-review-heading])") ?? []) {
+    providerTitle.toggleAttribute("hidden", true);
+  }
+  let reviewTitle = reviews?.querySelector(":scope > [data-review-heading]");
   if (hasReviews && !reviewTitle) {
     reviewTitle = document.createElement(reviews.tagName === "DL" ? "dt" : "div");
     reviewTitle.className = "widSSPH11";
-    reviewTitle.setAttribute("data-review-heading-fallback", "");
-    reviewTitle.textContent = "Recent Tripadvisor review titles";
-    reviews.prepend(reviewTitle);
-  }
-  if (reviewTitle && !reviewTitle.querySelector(".st-tripadvisor__review-heading")) {
+    reviewTitle.setAttribute("data-review-heading", "");
     const heading = document.createElement("span");
     heading.className = "st-tripadvisor__review-heading";
     heading.id = "st-tripadvisor-recent-reviews";
     heading.setAttribute("role", "heading");
     heading.setAttribute("aria-level", "2");
-    heading.append(...reviewTitle.childNodes);
+    heading.textContent = "Recent review titles";
+    addVietnameseLabel(heading, "Tiêu đề đánh giá gần đây");
     reviewTitle.append(heading);
+    reviews.prepend(reviewTitle);
   }
-  const visibleHeading = reviewTitle?.querySelector(".st-tripadvisor__review-heading");
-  if (visibleHeading) {
-    if (visibleHeading.id !== "st-tripadvisor-recent-reviews") visibleHeading.id = "st-tripadvisor-recent-reviews";
-    // The provider can replace or append title text after the first render.
-    const vietnamese = visibleHeading.querySelector(':scope > [lang="vi"]');
-    for (const node of [...reviewTitle.childNodes]) {
-      if (node !== visibleHeading) visibleHeading.insertBefore(node, vietnamese);
-    }
-    addVietnameseLabel(visibleHeading, "Tiêu đề đánh giá gần đây");
-  }
+  reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {
     // Safari can omit a list's role when its visual bullets are suppressed.
     reviewList.setAttribute("role", "list");
-    if (visibleHeading) reviewList.setAttribute("aria-labelledby", visibleHeading.id);
+    if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
     else reviewList.removeAttribute("aria-labelledby");
   }
   for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {

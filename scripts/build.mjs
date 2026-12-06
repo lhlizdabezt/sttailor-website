@@ -389,7 +389,7 @@ function transformShowcase(page, html) {
       <div class="st-showcase-card__copy">
         <${cardHeading} id="st-showcase-item-${index + 1}">${title}<span lang="vi">${translation}</span></${cardHeading}>
         <p>${copy}<span lang="vi">${copyVi}</span></p>
-        <a class="st-showcase__action" href="${href}" aria-describedby="st-showcase-item-${index + 1}">View details <span lang="vi">Xem chi tiết</span></a>
+        <a class="st-showcase__action" href="${href}" id="st-showcase-action-${index + 1}" aria-labelledby="st-showcase-action-${index + 1} st-showcase-item-${index + 1}">View details <span lang="vi">Xem chi tiết</span></a>
       </div>
     </article>`
     }));
@@ -2265,6 +2265,16 @@ Dùng các liên kết bên dưới để mở bản Markdown song ngữ của t
 ## Official profiles / Kênh chính thức
 
 ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
+
+## Plan a visit or commission / Chuẩn bị đến nhà may hoặc đặt may
+
+- [Showroom and directions / Địa chỉ và chỉ đường](https://sttailor.com/lien-he/#st-showroom-map) for the first-floor entrance, hours and direct contact channels.
+- [Starting prices / Giá khởi điểm](https://sttailor.com/bang-gia/) for a budget in Vietnamese dong before choosing cloth and fittings.
+- [Finished garments / Trang phục hoàn thiện](https://sttailor.com/san-pham/) for photographs and construction details. [Projects and collaborations / Dự án và hợp tác](https://sttailor.com/du-an/) for fittings, conference formalwear and stagewear.
+- [Vietnamese silk / Lụa Việt Nam](https://sttailor.com/chon-vai-may-do/lua-viet-nam/) for mulberry silk, with guidance on drape, opacity and care. [Gallery / Thư viện ảnh](https://sttailor.com/gallery/) for the fifteen albums.
+- [Client Care / Chăm sóc khách hàng](https://sttailor.com/cham-soc-khach-hang/) for ordering, payment in VND, collection, alterations and aftercare.
+
+Các trang trên giúp bạn tìm lối lên nhà may, xem giá khởi điểm và tham khảo trang phục đã hoàn thiện. Trước khi đặt may, bạn có thể xem các album về chất liệu và buổi thử đồ, rồi đọc hướng dẫn về thanh toán, nhận đồ và bảo quản trang phục.
 
 ${llmsSections}
 `.normalize("NFC"), "utf8");

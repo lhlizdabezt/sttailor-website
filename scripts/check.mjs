@@ -280,7 +280,7 @@ for (const route of expectedRoutes) {
       const webPage = schemaGraph.find((entity) => entity["@id"]?.endsWith("#webpage"));
       const list = schemaGraph.find((entity) => entity["@id"] === webPage?.mainEntity?.["@id"] && entity["@type"] === "ItemList");
       const expectedWork = showcasePages.filter((page) => page.route !== route && page.route.startsWith(route)).map(({ route: child }) => child);
-      const cardLinks = [...mainContent.matchAll(/href="([^"]+)" aria-describedby="st-showcase-item-\d+"/g)].map(([, href]) => href);
+      const cardLinks = [...mainContent.matchAll(/href="([^"]+)" id="st-showcase-action-(\d+)" aria-labelledby="st-showcase-action-\2 st-showcase-item-\2"/g)].map(([, href]) => href);
       const cardThumbnails = [...mainContent.matchAll(/<img\b[^>]*\bclass="st-showcase-card__photo"[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => showcaseThumbnailKey(src));
       if (webPage?.["@type"] !== "CollectionPage" ||
           JSON.stringify(cardLinks.toSorted()) !== JSON.stringify(expectedWork.toSorted()) ||
@@ -433,7 +433,7 @@ if (!missingPage.includes('<meta name="robots" content="noindex, follow">') || !
 
 for (const [route, markers] of Object.entries({
   "/bang-gia/": ['<h2>Bespoke suit', '<h2>Wedding and formal suit', '<h2>Alterations and fitting'],
-  "/lien-he/": ['<h1 id="st-contact-details-title">', '<h2>ADDRESS <span lang="vi">Địa chỉ</span></h2>', '<h2>TELEPHONE <span lang="vi">Điện thoại</span></h2>', '<h2>EMAIL <span lang="vi">Thư điện tử</span></h2>', '<h2>OPENING HOURS <span lang="vi">Giờ hoạt động</span></h2>', '<h2>WEBSITE <span lang="vi">Trang web</span></h2>'],
+  "/lien-he/": ['<h1 id="st-contact-details-title">', '<h2 id="st-contact-channel-title"', '<h3>Telephone <span lang="vi">Điện thoại</span></h3>'],
   "/dich-vu/": ['<h1 id="st-service-commission-map-title">', '<h2>Suits and vests', '<h2 id="st-bespoke-process-title">', '<h3>Private consultation']
 })) {
   const html = readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8");
@@ -690,6 +690,10 @@ if (contact.includes("st-contact-hero") || contact.includes("Tell us what you ar
 if ((contact.match(/<h1\b/g) ?? []).length !== 1 || !contact.includes("CONTACT DETAILS")) failures.push("Contact page must retain one semantic H1 after its introduction band is removed.");
 if (!hasContactIntroduction(contact)) {
   failures.push("Contact must place its bilingual consultation guidance above the address and map columns.");
+}
+const contactFacts = contact.match(/<dl class="st-contact-info">([\s\S]*?)<\/dl>/)?.[1] ?? "";
+if ((contactFacts.match(/<dt\b[^>]*>[\s\S]*?<\/dt>\s*<dd\b[^>]*>/g) ?? []).length !== 5) {
+  failures.push("Contact must pair the address, telephone, email, hours and website labels with their values.");
 }
 
 const services = readFileSync(path.join(dist, "dich-vu", "index.html"), "utf8");

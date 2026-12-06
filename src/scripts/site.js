@@ -337,6 +337,23 @@ if (canonicalPath?.startsWith("/gallery/")) {
   followOldGalleryLink();
   window.addEventListener("hashchange", followOldGalleryLink);
 
+  const gallery = document.querySelector(".st-gallery-page");
+  const responsivePhoto = 'img[src^="/media/"][srcset]';
+  const recoverPhoto = (image) => {
+    if (!(image instanceof HTMLImageElement) || !image.matches(responsivePhoto) || image.currentSrc === image.src) return;
+    const avifSource = image.closest("picture")?.querySelector('source[type="image/avif"]');
+    avifSource?.remove();
+    // Step down to responsive WebP first, then let the existing src serve the original.
+    if (avifSource && image.currentSrc.endsWith(".avif")) return;
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+  };
+  gallery?.addEventListener("error", (event) => recoverPhoto(event.target), { capture: true });
+  // A failed lead preload can precede execution of this deferred script.
+  for (const image of gallery?.querySelectorAll(responsivePhoto) ?? []) {
+    if (image.complete && !image.naturalWidth) recoverPhoto(image);
+  }
+
   const preview = document.querySelector(".st-gallery-preview");
   if (typeof preview?.showModal === "function") {
     const figure = preview.querySelector("figure");

@@ -466,15 +466,35 @@ html body #main-content .st-contact-page--v2 .st-contact-card > a:is(:hover, :fo
   transform: none !important;
 }
 
-html body .st-contact-page--v2 .st-contact-item h2 {
+.st-contact-page .st-contact-info { margin: 0; }
+html body .st-contact-page .st-contact-item {
+  position: relative;
+  display: block !important;
+  padding-inline-start: 54px;
+}
+.st-contact-page .st-contact-item dt > img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+.st-contact-page .st-contact-item dt {
   margin: 0 0 8px !important;
+  color: #6c371e;
+  font-family: var(--st-wordmark);
   font-size: clamp(17px, 1.35vw, 20px) !important;
+  font-weight: 500;
+  letter-spacing: .055em;
   line-height: 1.4 !important;
 }
-html body .st-contact-page--v2 .st-contact-item h2 > [lang="vi"] {
+.st-contact-page .st-contact-item dt > [lang="vi"] {
   display: block;
   margin-top: 2px;
-  font-size: inherit !important;
+  font-size: max(15px, .92em);
+  letter-spacing: 0;
+}
+.st-contact-page .st-contact-item dd { margin: 0; }
+@media (max-width: 360px) {
+  .st-contact-page .st-contact-item dd { margin-inline-start: -54px; }
 }
 /* Contact hero is intentionally concise: the bilingual invitation carries the band without a paragraph wall. */
 html body .st-contact-page--v2 .st-contact-hero-content > p { display: none !important; }
@@ -1999,7 +2019,6 @@ html body .st-contact-page .st-contact-item img[src^="/icons/lucide-"] { width: 
 @media (prefers-reduced-motion: reduce) { html body .st-lux-value img[src^="/icons/lucide-"], html body #st-home-v5 .st5-step img[src^="/icons/lucide-"], html body .st-contact-page .st-contact-item img[src^="/icons/lucide-"] { transition: none !important; } }
 
 /* Keep direct showroom links readable and actionable at narrow widths. */
-html body .st-contact-page .st-contact-item > div { min-width: 0; }
 html body .st-contact-page .st-contact-item address > span[lang="vi"] { display: block; margin-top: 7px; }
 html body .st-contact-page .st-contact-item a:not(.st-contact-action),
 html body .st-lux-page.st-lux-about .st-lux-facts dd > a {
@@ -2464,7 +2483,6 @@ html body .st-fitting-film .st-lux-eyebrow { font-size: var(--st-eyebrow-size) !
   text-transform: uppercase;
 }
 .st-contact-details-kicker > [lang="vi"] { display: block; margin-block-start: .15em; letter-spacing: .04em; text-transform: none; }
-html body .st-contact-page--v2 .st-contact-item h2,
 html body .st-contact-page--v2 .st-contact-card h3,
 html body .st-contact-page--v2 :is(h2, h3),
 html body .st-contact-page--v2 :is(h2, h3) [lang="vi"] { font-weight: 500 !important; }
@@ -3607,7 +3625,9 @@ html body #main-content .st-guide-sources > a:is(:hover, :focus-visible) { backg
 
 /* Let keyboard users reach the direct links before entering either embed. */
 html body #main-content :is(.st-contact-map, .st-tripadvisor__embed) { position: relative; }
-html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip) {
+html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview { position: relative; }
+html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip),
+html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > .st-skip-link {
   position: absolute;
   z-index: 1;
   inset: 8px auto auto 8px;
@@ -3624,13 +3644,16 @@ html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip) {
   font: 650 16px/1.4 var(--st-vietnamese) !important;
   clip-path: inset(50%);
 }
-html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus { clip-path: none; }
+html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus,
+html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > .st-skip-link:focus { clip-path: none; }
 html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus-visible {
   outline: 2px solid var(--st-control-outline) !important;
   outline-offset: 2px !important;
 }
+html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > .st-skip-link > br { display: none; }
 html body #main-content .st-contact-page :is(#st-showroom-map-directions, #st-contact-channel-title),
-html body #main-content .st-tripadvisor #st-tripadvisor-full-reviews { scroll-margin-block-start: 110px; }
+html body #main-content .st-tripadvisor #st-tripadvisor-full-reviews,
+html body .st-footer-v7.st-footer-v8 #st-footer-showroom-map-link { scroll-margin-block-start: 110px; }
 
 /* Retain Google's native map controls in the shared footer and on Contact. */
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
@@ -3641,7 +3664,7 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
   html body #main-content .st-contact-info { display: grid; gap: 12px; }
   html body #main-content .st-contact-map { align-self: center; }
   html body #main-content .st-contact-info > .st-contact-item { margin: 0 !important; }
-  html body #main-content .st-contact-info .st-contact-item h2 {
+  html body #main-content .st-contact-info .st-contact-item dt {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -3649,7 +3672,7 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe {
     margin-block-end: 5px !important;
     font-size: 16px !important;
   }
-  html body #main-content .st-contact-info .st-contact-item h2 > [lang="vi"] { margin: 0 !important; }
+  html body #main-content .st-contact-info .st-contact-item dt > [lang="vi"] { margin: 0 !important; }
 }
 html body #main-content .st-contact-map__note {
   grid-column: 1 / -1;
