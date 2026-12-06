@@ -595,17 +595,17 @@ function transformHome(html) {
   html = removeElementByClass(html, "nav", "st-home-v6__routes");
   html = removeElementByClass(html, "section", "st-home-v6__gallery");
   const destinations = [
-    ["/gioi-thieu/", "2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor", "Các sổ vải may đo do S.T Tailor tuyển chọn", "Cloth &amp; craft", "Chất liệu và tay nghề", "Meet the tailors and explore European cloth and Vietnamese silk.", "Gặp gỡ thợ may và tìm hiểu vải châu Âu cùng lụa Việt Nam."],
+    ["/gioi-thieu/", "2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor", "Các sổ vải may đo do S.T Tailor tuyển chọn", "Cloth &amp; craft", "Chất liệu và tay nghề", "Meet the team and explore Vietnamese silk and European cloth, including wool from Vitale Barberis Canonico.", "Gặp gỡ đội ngũ nhà may và tìm hiểu lụa Việt Nam cùng vải châu Âu, trong đó có vải len Vitale Barberis Canonico."],
     ["/dich-vu/", "2026/09/st-tailor-client-fitted-suit.jpg", "Client wearing a fitted suit at S.T Tailor", "Khách mặc bộ suit may vừa vặn tại S.T Tailor", "Tailoring services", "Dịch vụ may đo", "Explore suits, formalwear and alterations, from fitting to finishing.", "Khám phá suit, lễ phục và dịch vụ chỉnh sửa, từ thử đồ đến hoàn thiện."],
     ["/gallery/", "2026/06/store-sttailor-4.webp", "S.T Tailor showroom interior", "Không gian bên trong showroom S.T Tailor", "The gallery", "Thư viện ảnh", "See cloth, fittings, finished garments and details from the showroom.", "Xem chất liệu, buổi thử đồ, trang phục hoàn thiện và những góc của showroom."],
     ["/bang-gia/", "2026/09/st-tailor-navy-double-breasted-front.jpeg", "Front of a navy double-breasted suit by S.T Tailor", "Mặt trước bộ suit xanh navy hai hàng khuy do S.T Tailor may", "Starting prices", "Giá khởi điểm", "Compare starting prices before discussing cloth and design.", "Tham khảo giá khởi điểm trước khi trao đổi về chất liệu và thiết kế."],
-    ["/lien-he/", "2026/09/st-tailor-client-private-consultation.jpg", "Tailoring consultation with a client at S.T Tailor", "Buổi tư vấn may đo cùng khách hàng tại S.T Tailor", "Book a consultation", "Đặt lịch tư vấn", "Tell us what you need and when you plan to wear it.", "Chia sẻ nhu cầu và dịp bạn dự định mặc trang phục."]
+    ["/lien-he/", "2026/09/st-tailor-client-private-consultation.jpg", "Tailoring consultation with a client at S.T Tailor", "Buổi tư vấn may đo cùng khách hàng tại S.T Tailor", "Book a consultation", "Đặt lịch tư vấn", "Tell us what you need and when you’ll wear it so we can plan the fittings with you.", "Cho chúng tôi biết bạn cần may gì và dự định mặc khi nào để cùng sắp xếp các buổi thử đồ."]
   ];
   const editorial = `
   <section class="st-home-editorial" aria-labelledby="st-home-editorial-title">
     <div class="st-home-editorial__intro">
       <h2 id="st-home-editorial-title">Explore S.T Tailor <span lang="vi">Khám phá S.T Tailor</span></h2>
-      <p>See how we select cloth, fit garments and finish each piece at our Ho Chi Minh City showroom.<span lang="vi">Tìm hiểu cách chúng tôi chọn vải, thử đồ và hoàn thiện từng trang phục tại showroom ở TP. Hồ Chí Minh.</span></p>
+      <p>At our Ho Chi Minh City showroom, we help you choose cloth, check the fit as you move and review the finish with you before collection.<span lang="vi">Tại nhà may ở TP. Hồ Chí Minh, chúng tôi cùng bạn chọn vải, kiểm tra độ vừa vặn khi cử động và xem lại các chi tiết hoàn thiện trước khi bạn nhận trang phục.</span></p>
     </div>
     <div class="st-home-editorial__grid">
       ${destinations.map(([href, path, alt, altVi, name, nameVi, description, descriptionVi], index) => `<article class="st-home-editorial__frame">

@@ -33,11 +33,19 @@ if (reviewFrame) {
     retryButton.hidden = true;
     reviewStatus.replaceChildren();
   };
+  const showReviewUnavailable = () => {
+    window.clearTimeout(reviewDeadline);
+    setReviewUnavailable(true);
+  };
   const armReviewDeadline = () => {
     window.clearTimeout(reviewDeadline);
-    reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
+    reviewDeadline = window.setTimeout(showReviewUnavailable, 10000);
   };
   const loadReviewPreview = () => {
+    if (navigator.onLine === false) {
+      showReviewUnavailable();
+      return;
+    }
     reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
     armReviewDeadline();
     reviewFrame.src = reviewFrame.dataset.src;
@@ -87,12 +95,15 @@ if (reviewFrame) {
     if (event.persisted) requestReviewStatus();
   });
   const retryReviewPreview = (event) => {
-    if (!reachedReviewPreview || !reviewUnavailable || reviewsReady) return;
+    if (!reachedReviewPreview || !reviewUnavailable || reviewsReady || navigator.onLine === false) return;
     restoreReviewFocus = event.type === "click" && document.activeElement === retryButton;
     setReviewUnavailable(false);
     loadReviewPreview();
   };
   retryButton.addEventListener("click", retryReviewPreview);
+  window.addEventListener("offline", () => {
+    if (reachedReviewPreview && !reviewsReady) showReviewUnavailable();
+  });
   window.addEventListener("online", retryReviewPreview);
   const watchReviewPreview = () => {
     reachedReviewPreview = true;

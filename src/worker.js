@@ -22,7 +22,7 @@ const staticFiles = new Set([...discoveryTypes.keys(), ...hourlyFiles, ...buildM
 const immutableAssets = [
   /^\/styles\/(?:page|site|navigation-no-script)-[a-f0-9]{12}\.css$/,
   /^\/scripts\/(?:site|tripadvisor)-[a-f0-9]{12}\.js$/,
-  /^\/fonts\/[^/]+-[a-f0-9]{7}\.woff2$/,
+  /^\/fonts\/[^/]+-(?:[a-f0-9]{7}|[a-f0-9]{12})\.woff2$/,
   /^\/media\/_responsive\/.+-share-[a-f0-9]{12}\.jpg$/,
   /^\/media\/_responsive\/.+-\d+(?:-q68)?-[a-f0-9]{12}\.(?:avif|webp)$/
 ];

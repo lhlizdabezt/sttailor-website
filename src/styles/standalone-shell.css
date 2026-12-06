@@ -259,6 +259,9 @@ html body #main-content .st-service-booking__inner > .st-action {
   line-height: 1.45 !important;
   letter-spacing: .045em !important;
 }
+html body #main-content .st-service-booking__inner > .st-action:focus-visible {
+  outline-color: var(--st-control-outline-light) !important;
+}
 @media (max-width: 520px) {
   html body .st-service-booking__inner > .st-action { justify-self: stretch; }
 }
@@ -1451,7 +1454,7 @@ html body .st-home-guide-strip > span { display: inline-grid !important; min-hei
 html body .st-home-guide-strip > span small { display: block !important; margin-top: 4px !important; color: inherit !important; font: 600 14px/1.4 var(--st-vietnamese) !important; letter-spacing: .015em !important; }
 html body .st-home-guide-strip > span i { position: absolute !important; right: 15px !important; top: 50% !important; font-style: normal !important; transform: translateY(-50%) !important; }
 html body .st-home-guide-strip:hover,
-html body .st-home-guide-strip:focus-visible { background: #542b1b !important; box-shadow: 10px 10px 0 rgba(101, 54, 30, .22) !important; color: #fff7ec !important; outline: 2px solid #a86e43 !important; outline-offset: 4px !important; transform: translateY(-2px) !important; }
+html body #main-content .st-home-guide-strip:focus-visible { background: #542b1b !important; box-shadow: 10px 10px 0 rgba(101, 54, 30, .22) !important; color: #fff7ec !important; outline: 2px solid #a86e43 !important; outline-offset: 4px !important; transform: translateY(-2px) !important; }
 html body .st-home-guide-strip:hover strong small,
 html body .st-home-guide-strip:focus-visible strong small { color: #efcda3 !important; }
 
@@ -2500,7 +2503,8 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map {
 /* These controls keep light text on focus while the ring sits on pale paper. */
 html body #main-content :is(
   .st-contact-map__actions > a, .st-contact-card > a, .st-payment-methods__action,
-  .st-guide-index__grid > a, .st-fitting-film__book, .st-error-404__button, .st-error-404__paths > a
+  .st-guide-index__grid > a, .st-fitting-film__book, .st-gallery-series__link,
+  .st-error-404__button, .st-error-404__paths > a
 ):focus-visible,
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map:focus-visible {
   outline-color: var(--st-control-outline) !important;
@@ -3000,7 +3004,6 @@ html body #main-content a.st-gallery-series__link {
 }
 html body #main-content a.st-gallery-series__link:hover,
 html body #main-content a.st-gallery-series__link:focus-visible { background: #382319; color: #fff8eb; }
-html body #main-content a.st-gallery-series__link:focus-visible { outline: 2px solid #63432f; outline-offset: 3px; }
 .st-gallery-series > .st-gallery-album__actions {
   width: 100%;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));

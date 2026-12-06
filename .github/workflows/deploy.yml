@@ -221,7 +221,7 @@ jobs:
 
       - name: Record unavailable Cloudflare audit
         if: steps.cloudflare-audit.outcome == 'failure'
-        run: echo "::warning title=Cloudflare audit unavailable::Production was verified, but the read-only infrastructure audit could not resolve the zone. Check the audit step; do not expand token permissions automatically."
+        run: echo "::warning title=Cloudflare audit incomplete::Production was verified. See the read-only audit step for unverified API endpoints and their HTTP statuses."
 
       - name: Check English and Vietnamese Search for Agents results
         id: agent-search
