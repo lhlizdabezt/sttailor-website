@@ -43,6 +43,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Planning your wedding attire and fittings](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/)
 - [Choosing a suit for an outdoor wedding](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/chon-suit-cho-le-cuoi-ngoai-troi/)
 - [Gallery of cloth, garments and fittings](https://sttailor.com/gallery/), with fifteen dedicated albums and links to individual photo series.
+- [Sage-green tailored shirt with an open placket](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/)
+- [Comparing floral and medallion patterns on fabric rolls](https://sttailor.com/du-an/thu-vien-vai/so-hoa-tiet-tren-cuon-vai/)
 - [A fitting in motion, with a bilingual description of the skirt fitting](https://sttailor.com/phim-thu-do/)
 - [Finding the first-floor S.T Tailor showroom](https://sttailor.com/lien-he/loi-vao-nha-may/)
 - [Inside a navy jacket fitting](https://sttailor.com/du-an/chi-tiet-may-do-va-buoi-thu/)

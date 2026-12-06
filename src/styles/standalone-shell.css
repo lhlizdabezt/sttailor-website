@@ -118,6 +118,15 @@
   --st-control-outline-light: #ddb684;
   --st-control-duration: 200ms;
   --st-control-easing: cubic-bezier(.22, .68, .24, 1);
+  --st-small-viewport-height: 100vh;
+  --st-dynamic-viewport-height: 100vh;
+}
+
+@supports (height: 100svh) {
+  :root { --st-small-viewport-height: 100svh; }
+}
+@supports (height: 100dvh) {
+  :root { --st-dynamic-viewport-height: 100dvh; }
 }
 
 * { box-sizing: border-box; }
@@ -850,7 +859,7 @@ html body #main-content .st-tripadvisor__arrival-links a:focus-visible { outline
 
 html body .st-fitting-film {
   display: grid;
-  grid-template-columns: minmax(0, min(350px, 35svh)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(350px, calc(.35 * var(--st-small-viewport-height)))) minmax(0, 1fr);
   grid-template-areas: "screen title" "details details";
   align-items: center;
   row-gap: 26px;
@@ -912,7 +921,10 @@ html body .st-fitting-film nav a {
 html body .st-fitting-film nav a:hover { background: #ead5b8; }
 @media (max-width: 680px) {
   html body .st-fitting-film { max-width: 420px; grid-template-areas: "title" "screen" "details"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 18px; }
-  html body .st-fitting-film__screen { width: min(100%, 33svh); justify-self: center; }
+  html body .st-fitting-film__screen {
+    width: min(100%, calc(.33 * var(--st-small-viewport-height)));
+    justify-self: center;
+  }
 }
 html body .st-fitting-film nav a.st-fitting-film__book { background: #352116; color: #fff7e9; }
 html body .st-fitting-film nav a.st-fitting-film__book:hover { background: #5a3520; }
@@ -1195,7 +1207,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     display: flex !important;
     width: 100vw !important;
     max-width: none !important;
-    max-height: min(430px, calc(100dvh - 96px));
+    max-height: min(430px, calc(var(--st-dynamic-viewport-height) - 96px));
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
@@ -2124,7 +2136,7 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6_
 @media (max-width: 760px) {
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission {
     display: block !important;
-    min-height: min(740px, calc(100svh - 74px)) !important;
+    min-height: min(740px, calc(var(--st-small-viewport-height) - 74px)) !important;
     padding: 0 !important;
   }
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6__hero-media {
@@ -2167,7 +2179,7 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6_
 /* The film heading and frame share a row, with the synopsis and actions below. */
 html body .st-gallery-page--albums .st-gallery-film {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, min(320px, 35svh)) !important;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, min(320px, calc(.35 * var(--st-small-viewport-height)))) !important;
   grid-template-areas: "title film" "synopsis synopsis" "actions actions";
   align-items: center !important;
   gap: clamp(18px, 2.5vw, 30px) clamp(35px, 6vw, 82px) !important;

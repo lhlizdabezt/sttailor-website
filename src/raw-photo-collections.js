@@ -14,6 +14,60 @@ const foldedTrouserDetails = {
 
 const collections = [
   {
+    id: "so-mi-xanh-xam-nep-mo",
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/",
+    album: "shirts-trousers", section: "shirts-and-trousers", includeReferencedPhotos: true,
+    labels: ["Sage-green shirt with an open placket", "Sơ mi xanh xám nẹp mở ngắn"],
+    summary: ["The sage-green cloth has a soft sheen. The pointed collar opens into a short placket, while long sleeves and a rounded hem give the shirt a relaxed outline. Five views show the front, shoulder, cuff and back yoke.", "Vải xanh xám ánh nhẹ. Cổ nhọn nối với nẹp mở ngắn, còn tay dài và lai cong tạo dáng áo thả tự nhiên. Năm góc ảnh cho thấy thân trước, vai áo, măng sét và cầu vai sau."],
+    description: "Explore a sage-green tailored shirt at S.T Tailor in Ho Chi Minh City, with an open collar, short placket, curved hem and sewn back yoke.",
+    photos: [
+      ["/media/2026/12/st-tailor-sage-shirt-three-quarter.webp", "Three-quarter view of a sage-green long-sleeved shirt on a dress form, with an open pointed collar and curved hem.", "Góc chếch của sơ mi xanh xám tay dài trên ma-nơ-canh, có cổ nhọn mở và lai cong."],
+      ["/media/2026/12/st-tailor-sage-shirt-open-placket.webp", "Close view of the sage-green shirt’s collar points and short open placket, with stitching visible at its base.", "Cận hai đầu cổ nhọn và nẹp mở ngắn của sơ mi xanh xám, thấy đường chỉ ở chân nẹp."],
+      ["/media/2026/12/st-tailor-sage-shirt-shoulder-and-sleeve.webp", "Shoulder and upper sleeve of the sage-green shirt seen from the side beside a pointed collar tip.", "Góc nghiêng vai và đầu tay sơ mi xanh xám, cạnh một đầu cổ nhọn."],
+      ["/media/2026/12/st-tailor-sage-shirt-cuff-and-curved-hem.webp", "Sage-green cuff hanging beside the shirt’s rounded lower edge on the dress form.", "Măng sét xanh xám rủ cạnh đường lai cong của áo trên ma-nơ-canh."],
+      ["/media/2026/12/st-tailor-sage-shirt-back-yoke.webp", "Back of the sage-green shirt with a stitched yoke across the shoulders below the collar.", "Thân sau sơ mi xanh xám với đường ráp cầu vai chạy ngang dưới cổ áo."]
+    ],
+    details: [
+      ["The collar and short placket", "Cổ áo và nẹp mở ngắn", "The placket ends partway down the front and leaves an uninterrupted length of cloth below. The close view shows the stitch line along the opening and the end of the placket. Try the neckline with the layer you expect to wear underneath and check how much of it shows when seated.", "Nẹp chỉ kéo xuống một đoạn ở thân trước, để phần vải phía dưới liền mạch. Ảnh cận cho thấy đường chỉ dọc miệng mở và ở chân nẹp. Hãy thử cổ áo cùng lớp áo dự định mặc bên trong rồi ngồi xuống xem lớp áo đó lộ ra bao nhiêu."],
+      ["The shoulder and back yoke", "Vai áo và cầu vai sau", "From the side, the sleeve hangs from a visible shoulder seam. The rear photograph shows the yoke below the collar and the cloth falling away beneath it. At a fitting, reach both arms forward, then relax them to check for pulling across the upper back.", "Khi nhìn nghiêng, tay áo rủ từ đường ráp vai. Ảnh sau cho thấy cầu vai nằm dưới cổ và phần thân áo rủ xuống từ đó. Khi thử áo, hãy đưa cả hai tay ra trước rồi thả lỏng để kiểm tra xem lưng trên có bị kéo căng không."],
+      ["Cuff length and the curved hem", "Chiều dài tay và lai áo cong", "The cuff and the curved hem sit side by side in the detail view. If you plan to wear the shirt untucked, try it with your usual trousers and lower your arms before checking where the cuff ends and how the hem falls over the hip.", "Ảnh cận cho thấy măng sét nằm cạnh đường lai cong. Nếu định mặc thả ngoài, hãy thử áo cùng chiếc quần bạn thường mặc rồi hạ tay tự nhiên để xem măng sét dừng ở đâu và lai áo rủ qua hông thế nào."]
+    ],
+    related: ["/dich-vu/so-mi-may-do/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+  },
+  {
+    id: "so-mi-xanh-anh-bac-hoa-tiet",
+    route: "/san-pham/so-mi-xanh-anh-bac-hoa-tiet/",
+    album: "shirts-trousers", section: "shirts-and-trousers", includeReferencedPhotos: true,
+    labels: ["Silver-blue patterned shirt", "Sơ mi xanh ánh bạc có họa tiết"],
+    summary: ["The silver-blue shirt pairs a small repeating floral motif with a pointed collar and pale buttons. The photograph shows it tucked into denim at the showroom.", "Sơ mi xanh ánh bạc có họa tiết hoa nhỏ lặp lại, cổ nhọn và khuy sáng. Ảnh tại nhà may cho thấy áo sơ vin cùng quần denim."],
+    description: "See a silver-blue patterned shirt at S.T Tailor in Ho Chi Minh City and compare its pointed collar, pale buttons, cuffs and subtle floral motif.",
+    photos: [
+      ["/media/2026/12/st-tailor-silver-blue-patterned-shirt-front.webp", "Silver-blue patterned shirt with a pointed collar and pale buttons, worn tucked into denim with a dark belt.", "Sơ mi xanh ánh bạc có họa tiết, cổ nhọn và khuy sáng, sơ vin cùng quần denim và thắt lưng tối."]
+    ],
+    details: [
+      ["How the motif reads at different distances", "Họa tiết khi nhìn gần và nhìn xa", "From a step back the pattern reads as a soft silver-blue surface. At close range, small floral shapes appear across the chest and inside the shadow near the button line. Hold a swatch upright in daylight and again under indoor lights before choosing a similar cloth.", "Lùi lại một bước, bề mặt vải hiện lên với sắc xanh ánh bạc dịu. Khi nhìn gần, có thể thấy các hình hoa nhỏ trên ngực và ở vùng đổ bóng cạnh hàng khuy. Nếu chọn vải tương tự, hãy dựng mẫu lên xem dưới ánh sáng tự nhiên rồi xem lại dưới đèn trong nhà."],
+      ["Check ease above the waistband", "Kiểm tra độ rộng phía trên cạp quần", "The tucked front shows where the shirt settles over the belt. When comparing fit, start with arms relaxed, then sit and reach forward. Check whether the front stays tucked with enough room through the chest and whether the sleeve lets you bend your wrist comfortably.", "Phần thân trước sơ vin cho thấy áo rủ đến đâu phía trên thắt lưng. Khi thử phom, hãy thả lỏng tay rồi ngồi xuống và đưa tay ra trước. Kiểm tra xem thân áo có còn nằm gọn trong quần và đủ rộng ở ngực không, đồng thời thử gập cổ tay để xem tay áo có vướng không."]
+    ],
+    related: ["/dich-vu/so-mi-may-do/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+  },
+  {
+    id: "so-hoa-tiet-tren-cuon-vai",
+    route: "/du-an/thu-vien-vai/so-hoa-tiet-tren-cuon-vai/",
+    album: "cloth", section: "craft-and-style", includeReferencedPhotos: true,
+    labels: ["Comparing motifs across fabric rolls", "So họa tiết trên các cuộn vải"],
+    summary: ["One rack shows broad floral motifs in gold, pink and charcoal. The second shows small medallion repeats in several colour combinations. The rolls give a sense of scale before a swatch is draped over the body.", "Một giá vải cho thấy họa tiết hoa lớn trên nền vàng, hồng và xám than. Giá còn lại tập hợp họa tiết tròn nhỏ lặp lại với nhiều cách phối màu. Nhìn cả cuộn giúp hình dung tỷ lệ họa tiết trước khi ướm mẫu lên người."],
+    description: "Compare broad floral motifs and small repeating medallions across fabric rolls. See how to assess colour and pattern scale before commissioning a garment at S.T Tailor.",
+    photos: [
+      ["/media/2026/12/st-tailor-fabric-rolls-large-floral-motifs.webp", "Fabric rolls with large flowers on dark, gold and pink grounds, above blue cloth with pale round motifs.", "Các cuộn vải có họa tiết hoa lớn trên nền tối, vàng và hồng, phía trên cuộn xanh có họa tiết tròn sáng."],
+      ["/media/2026/12/st-tailor-fabric-rolls-repeating-medallions.webp", "Rows of fabric rolls in blue, cream, green and pink with small repeating medallion motifs.", "Các hàng vải cuộn màu xanh dương, kem, xanh lá và hồng có họa tiết tròn nhỏ lặp lại."]
+    ],
+    details: [
+      ["Compare the repeat at garment scale", "So nhịp lặp trên khổ trang phục", "Open a length of cloth beyond the size of a swatch and find where its pattern repeats. A large flower may span most of a jacket front or change at a seam. A smaller repeat will show several motifs across a cuff or pocket. Decide which part of the garment you want to draw attention to before choosing the scale.", "Hãy mở một đoạn vải rộng hơn miếng mẫu để tìm chỗ họa tiết bắt đầu lặp lại. Một bông hoa lớn có thể chiếm gần hết vạt áo khoác hoặc đổi hướng tại đường ráp. Họa tiết nhỏ hơn sẽ lặp nhiều lần trên măng sét hoặc túi. Chọn phần trang phục bạn muốn làm nổi bật trước khi chốt cỡ họa tiết."],
+      ["Check colour and fibre information separately", "Xem riêng màu sắc và thông tin thành phần sợi", "Hold the chosen cloth next to your planned layers, then fold or angle it to see how its surface responds to light. The photographs record the visible patterns and colours. At the showroom, ask to see the available composition and origin details for the cloth you choose.", "Đặt vải đã chọn cạnh các lớp áo định phối rồi gấp hoặc nghiêng vải để xem bề mặt thay đổi ra sao dưới ánh sáng. Ảnh ghi lại màu sắc và họa tiết nhìn thấy trên cuộn. Tại nhà may, bạn có thể xem thông tin hiện có về thành phần và xuất xứ của mẫu vải đã chọn."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/chon-vai-cung-khach/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/chon-vai-may-do/lua-viet-nam/"]
+  },
+  {
     id: "hai-phom-ao-va-giay-den",
     route: "/du-an/khong-gian-trung-bay-le-thanh-ton/hai-phom-ao-va-giay-den/",
     album: "showroom", section: "client-work", includeReferencedPhotos: true,

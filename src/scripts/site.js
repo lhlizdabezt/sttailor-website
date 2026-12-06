@@ -37,25 +37,11 @@ if (reviewFrame) {
     window.clearTimeout(reviewDeadline);
     reviewDeadline = window.setTimeout(() => setReviewUnavailable(true), 10000);
   };
-  const watchReviewPreview = () => {
-    reachedReviewPreview = true;
-    if (reviewUnavailable) announceReviewUnavailable();
-    else if (!reviewsReady) {
-      reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
-      armReviewDeadline();
-    }
+  const loadReviewPreview = () => {
+    reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
+    armReviewDeadline();
+    reviewFrame.src = reviewFrame.dataset.src;
   };
-  // A blocked frame cannot send status, and some browsers never report its error.
-  if (typeof IntersectionObserver === "function") {
-    const reviewVisibility = new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      watchReviewPreview();
-    });
-    reviewVisibility.observe(tripadvisorEmbed);
-  } else {
-    watchReviewPreview();
-  }
   const updateReviewVisibility = () => {
     const outgoing = reviewsReady ? fallback : reviewFrame;
     const focusOutgoing = document.activeElement === outgoing;
@@ -92,9 +78,10 @@ if (reviewFrame) {
     }
     updateReviewVisibility();
   });
-  // The vendor can render before this module or before the frame's load event.
-  // The query carries no data and must target the frame's opaque sandbox origin.
-  const requestReviewStatus = () => reviewFrame.contentWindow?.postMessage("st-tailor-tripadvisor-status", "*");
+  // The query carries no data and targets the frame's opaque sandbox origin.
+  const requestReviewStatus = () => {
+    if (reachedReviewPreview) reviewFrame.contentWindow?.postMessage("st-tailor-tripadvisor-status", "*");
+  };
   reviewFrame.addEventListener("load", requestReviewStatus);
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) requestReviewStatus();
@@ -103,13 +90,26 @@ if (reviewFrame) {
     if (!reachedReviewPreview || !reviewUnavailable || reviewsReady) return;
     restoreReviewFocus = event.type === "click" && document.activeElement === retryButton;
     setReviewUnavailable(false);
-    reviewStatus.replaceChildren(loadingNote.content.cloneNode(true));
-    armReviewDeadline();
-    reviewFrame.src = reviewFrame.src;
+    loadReviewPreview();
   };
   retryButton.addEventListener("click", retryReviewPreview);
   window.addEventListener("online", retryReviewPreview);
-  requestReviewStatus();
+  const watchReviewPreview = () => {
+    reachedReviewPreview = true;
+    loadReviewPreview();
+  };
+  // Start the review provider when its panel enters view. The direct listing
+  // and review links work immediately, including when JavaScript is disabled.
+  if (typeof IntersectionObserver === "function") {
+    const reviewVisibility = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      watchReviewPreview();
+    });
+    reviewVisibility.observe(tripadvisorEmbed);
+  } else {
+    watchReviewPreview();
+  }
 }
 
 const directoryFinder = document.querySelector("[data-directory-finder]");

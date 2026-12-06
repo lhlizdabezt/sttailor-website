@@ -34,11 +34,11 @@ GALLERY_COMPACT_THUMBNAILS = {
     "st-tailor-gallery-brocade-dinner-jacket",
     "st-tailor-gallery-ceremonial-jacket-frame",
 }
-# This textured cloth appears in the first mobile row of the jacket album.
-# At its responsive widths, AVIF q64 is smaller than WebP q78 and retains
-# more reference detail by PSNR. WebP remains available for all widths.
+# Keep AVIF alternatives for densely textured Gallery tiles when the measured
+# encodes are smaller and preserve the weave. All widths still have WebP.
 GALLERY_TILE_AVIF_QUALITY = {
     "2026/11/st-tailor-slate-jacket-rounded-pocket-flap.webp": 64,
+    "2026/11/st-tailor-ivory-waistcoat-front-dart-pocket-welt.webp": 66,
 }
 # Keep a 240px candidate so high-DPR mobile headers do not jump from 160px
 # straight to a 320px logo for a roughly 70–100px rendered mark.

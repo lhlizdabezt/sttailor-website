@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { transform as minifyCss } from "lightningcss";
+import { Features, transform } from "lightningcss";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
@@ -62,7 +62,7 @@ const homeHeroPortraitMedia = "(max-width: 600px) and (orientation: portrait)";
 const homeHeroLandscapeMedia = `not all and ${homeHeroPortraitMedia}`;
 // The crop is 1.05 times as wide as it is tall. Account for object-fit: cover
 // and the mobile hero's 74px header and 740px height cap.
-const homeHeroPortraitSizes = "max(100vw, min(777px, calc(105svh - 78px)))";
+const homeHeroPortraitSizes = "max(100vw, min(777px, calc(105svh - 78px))), max(100vw, min(777px, calc(105vh - 78px)))";
 const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 760px) calc(50vw - 24px), (max-width: 1120px) calc(33vw - 30px), min(calc(20vw - 30px), 240px)";
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
@@ -80,6 +80,12 @@ const editorialGuideHeroes = tailoringPages.filter(({ source }) =>
     "GuideHumidWeatherSuiting.html", "ServiceShirts.html", "ServiceTrousers.html", "ServiceWomensTrousers.html", "ServiceJackets.html"].includes(source)
 );
 const editorialGuideHeroSizes = "(max-width: 560px) calc(100vw - 28px), (max-width: 860px) calc(100vw - 48px), min(calc(46vw - 36px), 540px)";
+
+function minifyCss(options) {
+  // Keep traditional width breakpoints for Safari versions that predate
+  // media query range syntax, including after route-specific pruning.
+  return transform({ ...options, include: Features.MediaRangeSyntax });
+}
 
 function imageSourceSet(candidates) {
   return candidates.map(({ src, width }) => `${src} ${width}w`).join(", ");
@@ -1273,7 +1279,7 @@ function transformAbout(html) {
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
           <button class="st-tripadvisor__retry" type="button" hidden>Reload review preview<span lang="vi">Tải lại phần xem trước</span></button>
         </div>
-        <iframe class="st-tripadvisor__frame" src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <iframe class="st-tripadvisor__frame" data-src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
         <template data-review-unavailable>Preview unavailable. Full reviews are on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Xem đánh giá đầy đủ trên Tripadvisor.</span></template>
         <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
         <template data-review-loaded>The review preview is ready.<span lang="vi">Phần xem trước đánh giá đã tải xong.</span></template>
