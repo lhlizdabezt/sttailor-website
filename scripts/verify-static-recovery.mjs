@@ -56,7 +56,14 @@ if (origin === canonical) {
     [hero.share.src, 200, "image/jpeg", immutable],
     [webp.replace(/-[a-f0-9]{12}\.webp$/, ".webp"), 200, "image/webp", "public, max-age=86400"],
     [`/media/${heroPath}`, 200, "image/webp", "public, max-age=604800"],
-    ["/media/_responsive/sttailor-missing-responsive-probe.webp", 404, "text/html", "no-store"]
+    ...[
+      "/media/_responsive/sttailor-missing-responsive-probe.webp",
+      "/media/sttailor-missing-original-probe.webp",
+      "/styles/sttailor-missing-cache-probe.css",
+      "/scripts/sttailor-missing-cache-probe.js",
+      "/fonts/sttailor-missing-cache-probe.woff2",
+      "/icons/sttailor-missing-cache-probe.svg"
+    ].map(path => [path, 404, "text/html", "no-store"])
   ];
   await Promise.all(probes.map(async ([path, status, type, cache]) => {
     const response = await request(path, status);

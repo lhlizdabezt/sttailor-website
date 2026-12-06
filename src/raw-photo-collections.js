@@ -42,13 +42,13 @@ const collections = [
     summary: ["The silver-blue shirt pairs a small repeating floral motif with a pointed collar and pale buttons. The photograph shows it tucked into denim at the showroom.", "Sơ mi xanh ánh bạc có họa tiết hoa nhỏ lặp lại, cổ nhọn và khuy sáng. Ảnh tại nhà may cho thấy áo sơ vin cùng quần denim."],
     description: "See a silver-blue patterned shirt at S.T Tailor in Ho Chi Minh City and compare its pointed collar, pale buttons, cuffs and subtle floral motif.",
     photos: [
-      ["/media/2026/12/st-tailor-silver-blue-patterned-shirt-front.webp", "Silver-blue patterned shirt with a pointed collar and pale buttons, worn tucked into denim with a dark belt.", "Sơ mi xanh ánh bạc có họa tiết, cổ nhọn và khuy sáng, sơ vin cùng quần denim và thắt lưng tối."]
+      ["/media/2026/12/st-tailor-silver-blue-patterned-shirt-front.webp", "Silver-blue floral shirt showing a pointed collar, pale buttons and both cuffs, tucked into jeans with a dark belt.", "Sơ mi xanh ánh bạc họa tiết hoa với cổ nhọn, khuy sáng và hai măng sét, sơ vin cùng quần jeans và thắt lưng tối màu."]
     ],
     details: [
       ["How the motif reads at different distances", "Họa tiết khi nhìn gần và nhìn xa", "From a step back the pattern reads as a soft silver-blue surface. At close range, small floral shapes appear across the chest and inside the shadow near the button line. Hold a swatch upright in daylight and again under indoor lights before choosing a similar cloth.", "Lùi lại một bước, bề mặt vải hiện lên với sắc xanh ánh bạc dịu. Khi nhìn gần, có thể thấy các hình hoa nhỏ trên ngực và ở vùng đổ bóng cạnh hàng khuy. Nếu chọn vải tương tự, hãy dựng mẫu lên xem dưới ánh sáng tự nhiên rồi xem lại dưới đèn trong nhà."],
       ["Check ease above the waistband", "Kiểm tra độ rộng phía trên cạp quần", "The tucked front shows where the shirt settles over the belt. When comparing fit, start with arms relaxed, then sit and reach forward. Check whether the front stays tucked with enough room through the chest and whether the sleeve lets you bend your wrist comfortably.", "Phần thân trước sơ vin cho thấy áo rủ đến đâu phía trên thắt lưng. Khi thử phom, hãy thả lỏng tay rồi ngồi xuống và đưa tay ra trước. Kiểm tra xem thân áo có còn nằm gọn trong quần và đủ rộng ở ngực không, đồng thời thử gập cổ tay để xem tay áo có vướng không."]
     ],
-    related: ["/dich-vu/so-mi-may-do/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+    related: ["/dich-vu/so-mi-may-do/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
   },
   {
     id: "so-hoa-tiet-tren-cuon-vai",
