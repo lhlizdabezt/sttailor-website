@@ -12,9 +12,10 @@ import { inlineScriptHashes, strictTransportSecurity, tripadvisorEmbedPath } fro
 import { paymentNetworkMarks, tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseHubs, showcasePages, showcaseThumbnailKey } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
-import { photoCollections, photoSource } from "../src/photo-stories.js";
+import { galleryCloseUps, photoCollections, photoSource } from "../src/photo-stories.js";
 import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute, gallerySeriesMoves } from "../src/gallery-albums.js";
-import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
+import { showroomDetailCollections } from "../src/showroom-detail-bundles.js";
+import { decemberShirtCollections } from "../src/december-shirt-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
@@ -813,7 +814,7 @@ if (overviewFigures.some(([figure]) => !/<figcaption\b[^>]*>[\s\S]+?<span lang="
 }
 const galleryCloseUpLinks = [...galleryArchive.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
 const galleryCloseUpSources = new Set(galleryCloseUpLinks.map(([, src]) => src));
-if (galleryCloseUpLinks.length !== showroomDetailCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
+if (galleryCloseUpLinks.length !== galleryCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
   failures.push("Gallery must link to each registered close-up with one bilingual link.");
 }
 for (const [link, src] of galleryCloseUpLinks) {
@@ -825,13 +826,13 @@ for (const [link, src] of galleryCloseUpLinks) {
     failures.push(`Gallery detail needs a documented, responsive preview and a full-size link: ${src}.`);
   }
 }
-for (const [detail, [overview]] of showroomDetailCloseUps) {
+for (const [detail, [overview]] of galleryCloseUps) {
   const detailPath = photoSource(detail);
   if (!galleryCloseUpSources.has(detailPath) || galleryImageSources.has(detailPath) || !galleryImageSources.has(photoSource(overview))) {
     failures.push(`Gallery must display the overview of ${detail} and link to the close-up.`);
   }
 }
-for (const { route, photos } of showroomDetailCollections) {
+for (const { route, photos } of [...showroomDetailCollections, ...decemberShirtCollections]) {
   const storyImages = pageEditorialImages.get(route);
   for (const [photo] of photos) {
     if (!storyImages?.has(photoSource(photo))) failures.push(`${route} must display every photograph in its series: ${photo}`);
@@ -1091,7 +1092,7 @@ for (const [figure] of galleryArchive.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure
   const descriptionId = link.match(/aria-describedby="([^"]+)"/)?.[1];
   if (!publicPhotoArchives.has(original) || publicPhotoArchiveDownloads.get(photo) !== original ||
       !link.includes('type="image/heic" download ') || !figure.includes(`id="${descriptionId}"`) ||
-      !link.includes('lang="en">Download original HEIC</span>') || !link.includes('lang="vi">Tải ảnh HEIC gốc</span>')) {
+      !link.includes('lang="en">Download full-size HEIC</span>') || !link.includes('lang="vi">Tải ảnh HEIC kích thước đầy đủ</span>')) {
     failures.push(`Gallery original needs a bilingual download link in the matching photograph: ${original}`);
   }
   galleryDownloads.add(original);

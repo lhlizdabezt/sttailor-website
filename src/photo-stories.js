@@ -4,7 +4,8 @@ import { commissionCollections, commissionStories } from "./commission-stories.j
 import { novemberPhotoCollections, novemberPhotoStories } from "./november-photo-stories.js";
 import { rawPhotoCollections, rawPhotoStories } from "./raw-photo-collections.js";
 import { fittingDetailCollections, fittingDetailsRoute, fittingDetailStories } from "./fitting-detail-stories.js";
-import { showroomDetailCollections, showroomDetailStories } from "./showroom-detail-bundles.js";
+import { showroomDetailCloseUps, showroomDetailCollections, showroomDetailStories } from "./showroom-detail-bundles.js";
+import { decemberShirtCloseUps, decemberShirtCollections, decemberShirtStories } from "./december-shirt-stories.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
@@ -27,6 +28,7 @@ const tealSetFitting = "/du-an/thu-trang-phuc-xanh-co-vit/";
 const thaiGreyJacket = "/du-an/ao-khoac-xam-cua-anh-thai/";
 
 export const photoCollections = [
+  ...decemberShirtCollections,
   ...showroomDetailCollections,
   ...fittingDetailCollections,
   {
@@ -423,6 +425,7 @@ const stories = [
     related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/buoi-thu-suit-lot-vang/"]
   },
   ...portfolioStories,
+  ...decemberShirtStories,
   ...showroomDetailStories,
   ...fittingDetailStories,
   ...garmentStories,
@@ -434,6 +437,8 @@ const stories = [
 export function photoSource(file) {
   return file.startsWith("/") ? file : "/media/2026/11/st-tailor-" + file + ".webp";
 }
+
+export const galleryCloseUps = new Map([...showroomDetailCloseUps, ...decemberShirtCloseUps]);
 
 export const photoStoryPages = stories.map((story) => {
   const collections = photoCollections.filter(({ route }) => route === story.route);

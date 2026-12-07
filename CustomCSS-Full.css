@@ -12977,6 +12977,9 @@ html body #main-content .st-tripadvisor__embed[data-reviews-ready] .st-tripadvis
 }
 html body .st-tripadvisor__embed[data-reviews-ready] .st-tripadvisor__placeholder :is(a, button) { display: none !important; }
 html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px solid #764225; outline-offset: 4px; }
+@media (scripting: none) {
+  html body .st-tripadvisor__frame { display: none; }
+}
 @container st-reviews (max-width: 460px) {
   html body .st-tripadvisor__frame { --st-review-preview-height: 266px; }
 }

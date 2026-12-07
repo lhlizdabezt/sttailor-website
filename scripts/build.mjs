@@ -10,9 +10,8 @@ import { clientCareHubRoute, clientCarePage } from "../src/client-care-pages.js"
 import { paymentNetworkMarks, tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
 import { ninaCampos } from "../src/commission-stories.js";
-import { photoCollections, photoSource } from "../src/photo-stories.js";
+import { galleryCloseUps, photoCollections, photoSource } from "../src/photo-stories.js";
 import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute } from "../src/gallery-albums.js";
-import { showroomDetailCloseUps, showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
@@ -915,7 +914,7 @@ function galleryEditorialPhoto(photo) {
   if (!original) return figure;
 
   const captionId = `caption-${path.posix.basename(original, ".heic")}`;
-  const link = `<a class="st-gallery-series__link st-gallery-original-link" href="${original}" type="image/heic" download aria-describedby="${captionId}"><span lang="en">Download original HEIC</span><span lang="vi">Tải ảnh HEIC gốc</span></a>`;
+  const link = `<a class="st-gallery-series__link st-gallery-original-link" href="${original}" type="image/heic" download aria-describedby="${captionId}"><span lang="en">Download full-size HEIC</span><span lang="vi">Tải ảnh HEIC kích thước đầy đủ</span></a>`;
   return figure
     .replace('<figcaption aria-hidden="true">', `<figcaption><span class="st-gallery-original-caption" id="${captionId}" aria-hidden="true">`)
     .replace("</figcaption>", `</span> ${link}</figcaption>`);
@@ -928,9 +927,9 @@ function appendGalleryCollections(html) {
     const grid = section && findElementByClass(html.slice(section.start, section.end), "div", "st-album-grid");
     if (!grid) throw new Error(`Gallery chapter is missing: ${album}`);
     const content = series.map(({ id, route, labels, summary, photos, includeReferencedPhotos }) => {
-      const displayedPhotos = photos.filter(([file]) => (includeReferencedPhotos || !file.startsWith("/")) && !showroomDetailCloseUps.has(file));
+      const displayedPhotos = photos.filter(([file]) => (includeReferencedPhotos || !file.startsWith("/")) && !galleryCloseUps.has(file));
       const closeUps = photos.flatMap(([file]) => {
-        const detail = showroomDetailCloseUps.get(file);
+        const detail = galleryCloseUps.get(file);
         if (!detail) return [];
         const [, english, vietnamese] = detail;
         return [`<a class="st-gallery-series__link" href="${photoSource(file)}" data-gallery-close-up>${english}<span lang="vi">${vietnamese}</span></a>`];
@@ -1381,8 +1380,8 @@ function galleryDetailImagePaths(html) {
   return [...html.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>/g)].map(([, src]) => src);
 }
 
-const galleryDetailDescriptions = new Map(showroomDetailCollections.flatMap(({ photos }) => photos)
-  .filter(([file]) => showroomDetailCloseUps.has(file))
+const galleryDetailDescriptions = new Map(photoCollections.flatMap(({ photos }) => photos)
+  .filter(([file]) => galleryCloseUps.has(file))
   .map(([file, english, vietnamese]) => [photoSource(file), [english, vietnamese]]));
 
 function enrichGalleryCloseUpLinks(html) {
@@ -1537,7 +1536,7 @@ const derivedContentModified = {
 const photoStorySources = [
   "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
-  "src/showroom-detail-bundles.js"
+  "src/showroom-detail-bundles.js", "src/december-shirt-stories.js"
 ];
 const derivedContentInputs = {
   "About.html": ["src/portfolio-stories.js", "source/tripadvisor-widget.html", "src/scripts/tripadvisor.js"],
@@ -1967,7 +1966,7 @@ function assertGalleryPhotoCoverage(assets) {
   const refs = imagePaths(gallery).map((src) => decodeURIComponent(src.slice("/media/".length)));
   const galleryAssets = new Set(refs);
   const closeUpPaths = galleryDetailImagePaths(gallery);
-  for (const [detail, [overview]] of showroomDetailCloseUps) {
+  for (const [detail, [overview]] of galleryCloseUps) {
     const detailPath = photoSource(detail);
     if (closeUpPaths.filter((src) => src === detailPath).length !== 1 || !galleryAssets.has(photoSource(overview).slice("/media/".length))) {
       throw new Error(`Gallery must display the wider photo and link once to its close-up: ${detailPath}`);

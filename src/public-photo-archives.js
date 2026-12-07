@@ -30,6 +30,36 @@ const approvedOriginals = [
     photo: "/media/2026/11/st-tailor-dark-teal-matching-set-fitting-front.webp",
     original: "/media/sources/2026/11/IMG_2445.heic",
     sha256: "07a1fd7de4153c742397c6a48d1fbcbf64c55c37ade4a2d18a7d45d54dbac26e"
+  },
+  {
+    photo: "/media/2026/12/st-tailor-petrol-plum-shirt-front.webp",
+    original: "/media/sources/2026/12/IMG_2556.heic",
+    sha256: "ed6af002f276986cb3cb815f8299e5c8fbaea489655f4de87baeae93470fcf1d"
+  },
+  {
+    photo: "/media/2026/12/st-tailor-petrol-plum-shirt-three-quarter.webp",
+    original: "/media/sources/2026/12/IMG_2557.heic",
+    sha256: "ffe991815021a2856c8389e494b1ea7ed4879ec2c2a6a7bfdd37417afac0719e"
+  },
+  {
+    photo: "/media/2026/12/st-tailor-crimson-shirt-front.webp",
+    original: "/media/sources/2026/12/IMG_2559.heic",
+    sha256: "ec78dcca5a6abb15b7f19cbc1da3fdb7877e429672862d0fd1edb911ce6c2fe1"
+  },
+  {
+    photo: "/media/2026/12/st-tailor-crimson-shirt-three-quarter.webp",
+    original: "/media/sources/2026/12/IMG_2563.heic",
+    sha256: "6f14f3c2755ffd9a55876af0ac4983ae9cfc2db2746f15ae810af2a6d46b7c29"
+  },
+  {
+    photo: "/media/2026/12/st-tailor-crimson-shirt-on-body.webp",
+    original: "/media/sources/2026/12/IMG_2569.heic",
+    sha256: "b845b10ad6713e19dae3c63cf5ec69c12cc0834c5d7ee7ef0bebfe950b839bd4"
+  },
+  {
+    photo: "/media/2026/12/st-tailor-petrol-plum-shirt-on-body.webp",
+    original: "/media/sources/2026/12/IMG_2570.heic",
+    sha256: "1c0aeb889a54fc6021882b889ba7b43b41d56ae3ec9d8736aa7c1c9bf1f5efdf"
   }
 ];
 
