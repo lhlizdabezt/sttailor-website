@@ -196,13 +196,14 @@ jobs:
 
       - name: Verify production website
         if: steps.serving-mode.outputs.static_recovery == 'false'
-        run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 15000 -- npm run verify:live
+        # Edge locations can briefly serve the previous revision after deployment.
+        run: node scripts/run-with-retry.mjs --attempts 6 --delay-ms 30000 -- npm run verify:live
         env:
           EXPECTED_BUILD_REVISION: ${{ github.sha }}
 
       - name: Verify static recovery
         if: steps.serving-mode.outputs.static_recovery == 'true'
-        run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 10000 -- node scripts/verify-static-recovery.mjs
+        run: node scripts/run-with-retry.mjs --attempts 6 --delay-ms 30000 -- node scripts/verify-static-recovery.mjs
         env:
           EXPECTED_BUILD_REVISION: ${{ github.sha }}
 
