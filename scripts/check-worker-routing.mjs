@@ -531,6 +531,7 @@ test("retired tailoring pages redirect to related content and preserve campaign 
     ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
     ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
     ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
+    ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
   ];
   for (const [oldPath, newPath] of redirects) {
     const destination = new URL(newPath, "https://sttailor.com");

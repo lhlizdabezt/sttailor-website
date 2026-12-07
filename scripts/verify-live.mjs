@@ -593,7 +593,8 @@ for (const [retired, destination] of [
   ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
   ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
   ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
-  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"]
+  ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
+  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
 ]) {
   const response = await fetchWithRetry(`${origin}${retired}`, { redirect: "manual" });
   expect(response.status === 301 && response.headers.get("location") === `${origin}${destination}`, `Search Console's retired URL ${retired} must redirect to ${destination}`);

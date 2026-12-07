@@ -157,7 +157,10 @@ const canonicalAliases = [
   ["/gallery", "/gallery/"],
   ["/gallery/suit-va-blazer/index.html", "/gallery/suit-va-blazer/"],
   ["/gallery/so-mi-va-quan-tay/index.html", "/gallery/so-mi-may-do/"],
-  ["/gallery/so-mi-va-quan-tay/index.md", "/gallery/so-mi-may-do/index.md"]
+  ["/gallery/so-mi-va-quan-tay/index.md", "/gallery/so-mi-may-do/index.md"],
+  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/index.html", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/index.md", "/cam-nang-may-do/kiem-tra-phom-suit/index.md"]
 ];
 for (const [alias, destination] of canonicalAliases) {
   const response = await request(`${alias}?source=smoke`, 301);
