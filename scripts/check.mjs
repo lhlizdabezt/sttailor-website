@@ -1002,9 +1002,11 @@ for (const image of galleryContentImages) {
   }
   if (/\bloading="lazy"/i.test(image[0])) {
     if (!/\bsizes="auto, /i.test(image[0])) failures.push(`Lazy Gallery image must use its rendered width with a fallback size: ${image[1]}`);
-    if (variants.length > 5 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
-    if (metadata?.responsive.some(({ width }) => width === 480) && !variants.some(([, width]) => width === "480")) {
-      failures.push(`Gallery tile omits its 480px candidate: ${source}`);
+    if (variants.length > 6 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
+    for (const width of [480, 608]) {
+      if (metadata?.width >= width && !variants.some(([, actual]) => Number(actual) === width)) {
+        failures.push(`Gallery tile omits its ${width}px candidate: ${source}`);
+      }
     }
   }
 }

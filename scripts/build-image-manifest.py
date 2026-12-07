@@ -21,9 +21,9 @@ from PIL import Image, ImageCms, ImageOps
 
 
 SOURCE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-# At 1.75 DPR, a 412px mobile Gallery uses roughly 325px and 665px
-# for its two-column and full-width tiles.
-CONTENT_WIDTHS = (360, 480, 672, 768, 1200, 1600)
+# Full-width Gallery tiles on phones can need about 600–670 source pixels
+# at 1.75 DPR. Keep both candidates so smaller frames avoid the larger file.
+CONTENT_WIDTHS = (360, 480, 608, 672, 768, 1200, 1600)
 # Album covers are contained in a fixed-height frame. On phones and tablets,
 # the portrait photograph can be narrower than a 360-pixel source candidate.
 GALLERY_COVER_WIDTHS = (240, 288, *CONTENT_WIDTHS)
