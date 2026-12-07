@@ -7,5 +7,7 @@ const photoLandingPages = new Set([
 ]);
 
 export function receivesRecoveryStylesheetHint(route) {
-  return /^\/(?:[a-z0-9-]+\/)?$/.test(route) || photoLandingPages.has(route);
+  return /^\/(?:[a-z0-9-]+\/)?$/.test(route) ||
+    route.startsWith("/dich-vu/") ||
+    photoLandingPages.has(route);
 }

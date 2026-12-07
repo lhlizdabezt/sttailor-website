@@ -65,8 +65,7 @@ const homeHeroPortraitSizes = "max(100vw, min(777px, calc(105svh - 78px))), max(
 const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 760px) calc(50vw - 24px), (max-width: 1120px) calc(33vw - 30px), min(calc(20vw - 30px), 240px)";
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
-const galleryTileWidths = new Set([360, 672, 768, 1200]);
-const showcaseTileWidths = new Set([360, 480, 672, 768, 1200]);
+const imageTileWidths = new Set([360, 480, 672, 768, 1200]);
 const showcaseCardSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 1080px) calc(50vw - 30px), min(calc(33.33vw - 32px), 371px)";
 const suitFitGuide = tailoringPages.find(({ source }) => source === "GuideSuitFit.html");
 const suitFitHeroSizes = "(max-width: 560px) min(calc(100vw - 28px), 420px), (max-width: 860px) 420px, min(calc(44vw - 40px), 440px)";
@@ -1463,8 +1462,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         // The largest eligible variant also serves photographs with smaller originals.
         const tileCandidates = candidates.filter(({ width }) => width <= 1200);
         const largest = tileCandidates.at(-1);
-        const widths = galleryTile ? galleryTileWidths : showcaseTileWidths;
-        candidates = tileCandidates.filter((candidate) => widths.has(candidate.width) || candidate === largest);
+        candidates = tileCandidates.filter((candidate) => imageTileWidths.has(candidate.width) || candidate === largest);
       }
       const srcset = imageSourceSet(candidates);
       const sizes = isHomeHero ? homeHeroSizes : isGalleryHero ? galleryHeroSizes
@@ -1647,7 +1645,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const markup = transformPage(sourceFile, isGallery ? galleryPages.get(route) : readSource(sourceFile), showcasePage);
   const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(markup) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
-    deprioritizeLazyImages: Boolean(showcaseHub) || sourceFile === "Home.html" || isGallery,
+    deprioritizeLazyImages: Boolean(showcaseHub || showcasePage) || sourceFile === "Home.html" || isGallery,
     isGallery
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);

@@ -29,9 +29,9 @@ const entries = [
   {
     id: "so-mi-do-tham-hoa-tiet", route: crimsonRoute, album: "shirts-trousers", section: "shirts-and-trousers",
     labels: ["Crimson patterned shirt", "Sơ mi đỏ thẫm họa tiết"],
-    title: "Crimson Patterned Tailored Shirt | S.T Tailor, Ho Chi Minh City",
-    description: "Explore a tailored crimson shirt with dark swirling motifs, long sleeves, tonal buttons and a rounded hem, photographed at S.T Tailor in Ho Chi Minh City.",
-    summary: ["Dark swirls run across the crimson cloth of this long-sleeved shirt. The front view shows the pointed collar, tonal buttons and curved hem. The angled view shows how the sleeve hangs from the shoulder.", "Họa tiết xoáy sẫm trải trên nền vải đỏ thẫm của chiếc sơ mi tay dài. Ảnh chính diện cho thấy cổ nhọn, khuy cùng tông và đường lai cong. Ảnh góc nghiêng cho thấy độ rủ của tay áo từ vai xuống."],
+    title: "Crimson Patterned Shirt with Tonal Buttons | S.T Tailor",
+    description: "A crimson shirt made to measure at S.T Tailor in Ho Chi Minh City, with dark swirls, a pointed collar, tonal buttons, long sleeves and a curved hem.",
+    summary: ["This crimson patterned shirt from S.T Tailor has a pointed collar, tonal buttons and a curved hem. The front view shows how the dark swirls cross the cloth. The angled view shows how the long sleeve falls from the shoulder.", "Chiếc sơ mi họa tiết đỏ thẫm của S.T Tailor có cổ nhọn, hàng khuy cùng tông và lai cong. Ảnh chính diện cho thấy họa tiết xoáy sẫm trải trên mặt vải. Ảnh góc nghiêng làm rõ độ rủ của tay áo dài từ vai xuống."],
     photos: [photos.crimsonFront, photos.crimsonAngle],
     details: [
       ["A pointed collar and tonal buttons", "Cổ nhọn và hàng khuy cùng tông", "The collar points frame the top button, with the dark motif visible below. Crimson buttons run down the centre front. At a fitting, try the collar with the top button both fastened and open to see how it frames the neck.", "Hai đầu cổ tạo khung quanh khuy trên cùng, để lộ họa tiết sẫm phía dưới. Hàng khuy đỏ thẫm chạy dọc giữa thân trước. Khi thử áo, hãy cài rồi mở khuy trên cùng để xem cổ áo ôm quanh cổ như thế nào."],
@@ -43,7 +43,7 @@ const entries = [
     id: "so-mi-xanh-co-vit-phoi-sac-man", route: petrolRoute, album: "shirts-trousers", section: "shirts-and-trousers",
     labels: ["Petrol-blue and plum shirt", "Sơ mi xanh cổ vịt phối sắc mận"],
     title: "Petrol Blue and Plum Tailored Shirt | S.T Tailor",
-    description: "See S.T Tailor’s petrol-blue and plum short-sleeved shirt in front and three-quarter views, with a pointed collar and an asymmetrical floral panel.",
+    description: "See front and three-quarter views of S.T Tailor’s petrol-blue short-sleeved shirt, with a pointed collar and plum florals placed on one side.",
     summary: ["The petrol-blue cloth of this short-sleeved shirt takes on a deeper, purplish cast in the shadows. Plum floral motifs run down one side of the front and continue onto the sleeve.", "Nền vải xanh cổ vịt của chiếc sơ mi tay ngắn ánh tím đậm hơn ở vùng khuất sáng. Họa tiết hoa lá màu mận chạy dọc một bên thân trước và tiếp nối lên tay áo."],
     photos: [photos.petrolFront, photos.petrolAngle],
     details: [
@@ -82,8 +82,8 @@ const entries = [
     id: "so-mi-do-tham-va-xanh-co-vit-khi-mac", route: showroomRoute, album: "client-portraits", section: "client-work",
     labels: ["Crimson and petrol blue in the showroom", "Sơ mi đỏ thẫm và xanh cổ vịt khi mặc"],
     title: "Crimson and Petrol-Blue Shirts in the Showroom | S.T Tailor",
-    description: "Compare two patterned shirts on the same wearer at S.T Tailor, one crimson with long sleeves and one petrol blue and plum with short sleeves.",
-    summary: ["Two showroom portraits show the shirts worn untucked over light shorts. The crimson shirt is photographed at an angle to show the long sleeve in profile. The front view of the petrol-blue shirt shows the plum pattern down one side.", "Hai ảnh tại nhà may ghi lại hai chiếc sơ mi mặc thả ngoài quần lửng sáng màu. Ảnh chụp nghiêng cho thấy dáng tay dài của áo đỏ thẫm. Ảnh chính diện của áo xanh cổ vịt làm rõ dải họa tiết màu mận dọc một bên thân trước."],
+    description: "Compare the long-sleeved crimson shirt and the short-sleeved petrol-blue and plum shirt on the same wearer at S.T Tailor’s Tân Định showroom.",
+    summary: ["Two portraits from our Tân Định showroom show the shirts worn untucked over light shorts. The angled view shows the long crimson sleeve in profile. The front view of the petrol-blue shirt shows the plum pattern down one side.", "Hai ảnh tại nhà may ở Tân Định ghi lại hai chiếc sơ mi mặc thả ngoài quần lửng sáng màu. Ảnh chụp nghiêng cho thấy dáng tay dài của áo đỏ thẫm. Ảnh chính diện của áo xanh cổ vịt làm rõ dải họa tiết màu mận dọc một bên thân trước."],
     photos: [photos.crimsonWorn, photos.petrolWorn],
     details: [
       ["Compare the sleeves at rest", "So sánh tay áo khi thả lỏng", "The crimson sleeve reaches the wrist, while the petrol-blue sleeve ends above the elbow. The two views also show different angles, so use them to decide what to check in person, from the shoulder seam to space around the arm.", "Tay áo đỏ thẫm dài tới cổ tay, còn tay áo xanh cổ vịt dừng trên khuỷu. Hai ảnh chụp từ các góc khác nhau, gợi ý những vị trí nên xem trực tiếp khi thử, từ đường ráp vai đến khoảng thoáng quanh tay."],

@@ -297,6 +297,10 @@ for (const route of expectedRoutes) {
         /<!-- SHOWCASE_/.test(mainContent) || mainContent !== mainContent.normalize("NFC"))) {
       failures.push(`Showcase is missing its archive photograph, normalized Vietnamese copy or completed markup: ${route}`);
     }
+    if (showcasePage && [...mainContent.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi)].some(([tag, src]) =>
+      imageManifest[decodeURIComponent(src.slice("/media/".length))] && tag.includes('loading="lazy"') && !tag.includes('fetchpriority="low"'))) {
+      failures.push(`Secondary showcase photos must load at low priority: ${route}`);
+    }
   }
   const businessSchema = schemaGraph.find((item) => Array.isArray(item["@type"]) && item["@type"].includes("LocalBusiness"));
   if (["AboutPage", "ContactPage"].includes(pageSchema?.["@type"]) && pageSchema?.mainEntity?.["@id"] !== businessSchema?.["@id"]) {
@@ -998,7 +1002,10 @@ for (const image of galleryContentImages) {
   }
   if (/\bloading="lazy"/i.test(image[0])) {
     if (!/\bsizes="auto, /i.test(image[0])) failures.push(`Lazy Gallery image must use its rendered width with a fallback size: ${image[1]}`);
-    if (variants.length > 4 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
+    if (variants.length > 5 || variants.some(([, width]) => Number(width) > 1200)) failures.push(`Lazy Gallery image exposes too many or oversized candidates: ${image[1]}`);
+    if (metadata?.responsive.some(({ width }) => width === 480) && !variants.some(([, width]) => width === "480")) {
+      failures.push(`Gallery tile omits its 480px candidate: ${source}`);
+    }
   }
 }
 const avifGalleryTiles = [...galleryArchive.matchAll(/<picture><source type="image\/avif" srcset="([^"]+)" sizes="(auto, [^"]+)">(<img\b[^>]+>)<\/picture>/g)];
