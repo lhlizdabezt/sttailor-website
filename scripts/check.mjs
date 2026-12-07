@@ -693,6 +693,11 @@ if (!hasContactIntroduction(contact)) {
   failures.push("Contact must place its bilingual consultation guidance above the address and map columns.");
 }
 const contactFacts = contact.match(/<dl class="st-contact-info">([\s\S]*?)<\/dl>/)?.[1] ?? "";
+const contactHours = contactFacts.match(/<dd><p>Monday–Sunday, ([\s\S]*?)<\/p><\/dd>/)?.[1] ?? "";
+const hoursTimes = [...contactHours.matchAll(/<time datetime="(09:00|20:00)">\1<\/time>/g)].map(([, time]) => time);
+if (hoursTimes.join(" ") !== "09:00 20:00 09:00 20:00" || !/<br\s*\/?>\s*<span lang="vi">Thứ Hai–Chủ nhật/.test(contactHours)) {
+  failures.push("Contact must display bilingual local opening times on separate lines.");
+}
 if ((contactFacts.match(/<dt\b[^>]*>[\s\S]*?<\/dt>\s*<dd\b[^>]*>/g) ?? []).length !== 5) {
   failures.push("Contact must pair the address, telephone, email, hours and website labels with their values.");
 }
