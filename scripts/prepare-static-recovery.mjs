@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
 import { legacyRoutes } from "../src/legacy-routes.js";
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { fittingFilm } from "../src/fitting-film.js";
@@ -59,8 +60,8 @@ await writeFile(join(assets, "_redirects"), `${redirectRules.join("\n")}\n`, "ut
 
 const revalidate = "public, max-age=0, must-revalidate";
 const immutable = "public, max-age=31536000, immutable";
-// A rule per top-level page keeps its stylesheet hint in the assets-first release.
-const landingStyles = manifest.routes.filter(route => /^\/(?:[a-z0-9-]+\/)?$/.test(route));
+// Exact rules hint the current stylesheet without sending it on Markdown or media requests.
+const landingStyles = manifest.routes.filter(receivesRecoveryStylesheetHint);
 const styleHints = landingStyles.map(route => {
   const { href } = manifest.routeStyles[route];
   return `${route}\n  Link: <${href}>; rel=preload; as=style`;
@@ -163,6 +164,9 @@ ${agentSearchDescriptionPath}
 /icons/*
   Cache-Control: public, max-age=604800
 `;
+if (headers.split("\n").filter((line) => line.startsWith("/")).length > 100) {
+  throw new Error("The static release exceeds Cloudflare's 100 response header rules.");
+}
 await writeFile(join(assets, "_headers"), headers, "utf8");
 
 const config = JSON.parse(await readFile(join(root, "wrangler.jsonc"), "utf8"));

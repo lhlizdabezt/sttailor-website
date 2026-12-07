@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
+import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
 import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, agentSearchEndpoint, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
@@ -110,7 +111,7 @@ async function verifyRoute(route) {
   assert.equal(response.headers.get("content-security-policy"), contentSecurityPolicy(route));
   assert.equal(response.headers.get("strict-transport-security"), strictTransportSecurity);
   assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", indexExclusion, route);
-  if (/^\/(?:[a-z0-9-]+\/)?$/.test(route)) {
+  if (receivesRecoveryStylesheetHint(route)) {
     assert.ok(response.headers.get("link")?.includes(`<${routeStyles[route].href}>; rel=preload; as=style`), `Missing stylesheet hint for ${route}`);
   }
   const html = utf8.decode(await response.arrayBuffer());
