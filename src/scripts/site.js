@@ -63,6 +63,9 @@ if (reviewFrame) {
     }
     showReviewNote(loadingNote);
     armReviewDeadline();
+    // The viewport observer already defers initiation. Let the frame start as
+    // soon as that observer fires so browser lazy loading cannot race the timer.
+    reviewFrame.loading = "eager";
     reviewFrame.src = reviewFrame.dataset.src;
   };
   const updateReviewVisibility = () => {

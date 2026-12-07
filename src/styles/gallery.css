@@ -7,6 +7,20 @@
   margin-block-start: clamp(28px, 4vw, 54px);
 }
 
+html body #main-content .st-gallery-hero__feature {
+  margin-block-start: 16px;
+  max-inline-size: 100%;
+  background: #fff8ec;
+  color: #603822;
+  -webkit-text-fill-color: currentColor;
+  font-size: 16px;
+}
+
+.st-gallery-hero__feature > [lang="vi"] {
+  margin-block-start: 3px;
+  font-size: 15px;
+}
+
 html body #main-content .st-gallery-numpad__group > h3 {
   margin: 0 0 clamp(12px, 2vw, 22px);
   padding-block-start: 12px;

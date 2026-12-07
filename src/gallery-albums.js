@@ -71,10 +71,10 @@ export const galleryAlbums = [
     descriptionVi: "So sánh cổ áo, măng sét, nẹp khuy và chất vải sơ mi may đo qua thư viện ảnh S.T Tailor.",
     cover: "2026/09/st-tailor-gallery-patterned-shirt.jpg",
     introduction: [
-      "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder.",
-      "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống."
+      "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder. In the crimson and petrol-blue series, look at how the motifs meet the shoulder seam and follow the curved hem.",
+      "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống. Trong các bộ ảnh sơ mi đỏ thẫm và xanh cổ vịt, hãy quan sát họa tiết ở đường ráp vai và dọc đường lai cong."
     ],
-    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+    related: ["/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
   },
   {
     id: "trousers",

@@ -31,11 +31,15 @@ export function clientCareFailures(html, payment = false) {
     }
   } else {
     const sections = [...main.matchAll(/<section\b[^>]*class="st-info-section"[^>]*>([\s\S]*?)<\/section>/g)];
+    const topics = main.match(/<nav class="st-client-care__topics"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const topicLinks = [...topics.matchAll(/\bhref="#([^"]+)"/g)].map(([, id]) => id);
+    const sectionIds = sections.map(([section]) => /<section\b[^>]*\bid="([^"]+)"/.exec(section)?.[1]);
     if (sections.length < 5 || sections.length > 6) failures.push("Client care must remain concise: five or six topics");
+    if (sectionIds.join("|") !== topicLinks.join("|")) failures.push("Client-care topic navigation must match the policy sections in order");
     for (const [section] of sections) {
       if (!section.includes('<p lang="en">') || !section.includes('<p lang="vi">')) failures.push("A client-care topic is missing its English or Vietnamese paragraph");
     }
-    if (main.replace(/<[^>]*>/g, " ").trim().split(/\s+/).length > 1100) failures.push("Client-care copy exceeds its concise content budget");
+    if (main.replace(topics, "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).length > 1100) failures.push("Client-care copy exceeds its concise content budget");
     if (!main.includes('href="/lien-he/"')) failures.push("Client care has no direct contact route");
   }
   return failures;

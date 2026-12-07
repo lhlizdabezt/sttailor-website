@@ -13,11 +13,11 @@ const photoPath = (slug) => `/media/2026/12/st-tailor-${slug}.webp`;
 const photos = {
   crimsonFront: [photoPath("crimson-shirt-front"), "Front view of a crimson long-sleeved shirt with swirling dark motifs on a dress form.", "Mặt trước sơ mi đỏ thẫm tay dài với họa tiết xoáy sẫm màu trên ma-nơ-canh."],
   crimsonAngle: [photoPath("crimson-shirt-three-quarter"), "Angled view of a crimson patterned shirt showing the pointed collar, shoulder and front buttons on a dress form.", "Sơ mi đỏ thẫm họa tiết nhìn nghiêng trên ma-nơ-canh, thấy rõ cổ nhọn, đường vai và hàng khuy trước."],
-  petrolFront: [photoPath("petrol-plum-shirt-front"), "Front view of a short-sleeved petrol-blue shirt with plum motifs down one side.", "Mặt trước sơ mi xanh cổ vịt tay ngắn với họa tiết màu mận chạy dọc một bên thân."],
+  petrolFront: [photoPath("petrol-plum-shirt-front"), "Petrol-blue short-sleeved shirt on a dress form, with a plum floral panel beside the front buttons.", "Sơ mi xanh cổ vịt tay ngắn trên ma-nơ-canh, với dải hoa văn màu mận cạnh hàng khuy trước."],
   petrolAngle: [photoPath("petrol-plum-shirt-three-quarter"), "Three-quarter view of a short-sleeved petrol-blue shirt with plum motifs on the front and sleeve.", "Sơ mi xanh cổ vịt tay ngắn nhìn nghiêng, với họa tiết màu mận trên thân trước và tay áo."],
   crimsonWorn: [photoPath("crimson-shirt-on-body"), "Man in a crimson patterned long-sleeved shirt worn untucked over light shorts in the showroom.", "Người mặc sơ mi đỏ thẫm họa tiết tay dài thả ngoài quần lửng sáng màu tại nhà may."],
   petrolWorn: [photoPath("petrol-plum-shirt-on-body"), "Man in a short-sleeved petrol-blue and plum shirt with light shorts in the showroom.", "Người mặc sơ mi tay ngắn xanh cổ vịt pha sắc mận cùng quần lửng sáng màu tại nhà may."],
-  crimsonCollar: [photoPath("crimson-collar-and-buttons"), "Pointed crimson collar and tonal buttons above a dark swirling motif.", "Cổ nhọn và khuy cùng tông đỏ thẫm phía trên họa tiết xoáy sẫm màu."],
+  crimsonCollar: [photoPath("crimson-collar-and-buttons"), "Close-up of two tonal buttons between the crimson collar points and dark concentric swirls.", "Cận cảnh hai khuy cùng tông giữa hai đầu cổ nhọn và các vòng xoáy sẫm trên nền đỏ thẫm."],
   petrolCollar: [photoPath("petrol-plum-collar"), "Pointed collar, upper buttons and plum floral pattern on petrol-blue cloth.", "Cổ nhọn, các khuy trên và họa tiết hoa lá màu mận trên nền vải xanh cổ vịt."],
   crimsonHem: [photoPath("crimson-cuff-and-hem"), "Long crimson sleeve with a wide cuff beside the rounded shirt hem.", "Tay sơ mi đỏ thẫm với măng sét bản rộng buông cạnh đường lai cong."],
   petrolHem: [photoPath("petrol-plum-hem-and-folds"), "Rounded petrol-blue shirt hem with plum motifs following the folds.", "Lai sơ mi xanh cổ vịt bo cong, họa tiết màu mận chạy theo các nếp rủ."],
@@ -35,7 +35,7 @@ const entries = [
     photos: [photos.crimsonFront, photos.crimsonAngle],
     details: [
       ["A pointed collar and tonal buttons", "Cổ nhọn và hàng khuy cùng tông", "The collar points frame the top button, with the dark motif visible below. Crimson buttons run down the centre front. At a fitting, try the collar with the top button both fastened and open to see how it frames the neck.", "Hai đầu cổ tạo khung quanh khuy trên cùng, để lộ họa tiết sẫm phía dưới. Hàng khuy đỏ thẫm chạy dọc giữa thân trước. Khi thử áo, hãy cài rồi mở khuy trên cùng để xem cổ áo ôm quanh cổ như thế nào."],
-      ["Long sleeves and a curved hem", "Tay dài và đường lai cong", "In the front view, both cuffs sit just above the lowest point of the hem. The angled view shows the shoulder line and upper sleeve. For a shirt you plan to wear untucked, check where the hem falls over your usual trousers and bend your elbows to see how the cuffs move.", "Nhìn từ trước, hai măng sét nằm nhỉnh hơn điểm thấp nhất của lai áo. Góc chụp nghiêng làm rõ đường vai và phần trên của tay áo. Nếu thường mặc áo ngoài quần, hãy thử với chiếc quần bạn hay phối để xem vị trí lai, rồi gập khuỷu tay để xem măng sét dịch chuyển ra sao."]
+      ["Long sleeves and a curved hem", "Tay dài và đường lai cong", "The front view shows the wide cuffs framing the curved hem. The angled view shows how the upper sleeve falls from the shoulder. If you plan to wear the shirt untucked, try it with the trousers you wear most often, then bend your elbows to check where the cuffs settle.", "Ảnh chính diện cho thấy hai măng sét bản rộng buông hai bên đường lai cong. Ảnh góc chếch làm rõ độ rủ của tay áo từ đường vai. Nếu định mặc áo bỏ ngoài quần, hãy thử với chiếc quần bạn hay phối, rồi gập khuỷu tay để xem măng sét dừng ở đâu."]
     ],
     related: [petrolRoute, showroomRoute, shirtService, clothGuide, fitGuide]
   },
@@ -43,7 +43,7 @@ const entries = [
     id: "so-mi-xanh-co-vit-phoi-sac-man", route: petrolRoute, album: "shirts-trousers", section: "shirts-and-trousers",
     labels: ["Petrol-blue and plum shirt", "Sơ mi xanh cổ vịt phối sắc mận"],
     title: "Petrol Blue and Plum Tailored Shirt | S.T Tailor",
-    description: "See S.T Tailor’s petrol-blue and plum short-sleeved shirt from the front and side, with a pointed collar and an asymmetrical floral motif.",
+    description: "See S.T Tailor’s petrol-blue and plum short-sleeved shirt in front and three-quarter views, with a pointed collar and an asymmetrical floral panel.",
     summary: ["The petrol-blue cloth of this short-sleeved shirt takes on a deeper, purplish cast in the shadows. Plum floral motifs run down one side of the front and continue onto the sleeve.", "Nền vải xanh cổ vịt của chiếc sơ mi tay ngắn ánh tím đậm hơn ở vùng khuất sáng. Họa tiết hoa lá màu mận chạy dọc một bên thân trước và tiếp nối lên tay áo."],
     photos: [photos.petrolFront, photos.petrolAngle],
     details: [
@@ -73,7 +73,7 @@ const entries = [
     summary: ["These close-ups show the plum motif at the collar, beside the buttons and at the curved hem. Light brings out brighter petrol-blue tones along the folds.", "Các ảnh cận cảnh làm rõ họa tiết màu mận ở cổ áo, cạnh hàng khuy và dọc đường lai cong. Sắc xanh cổ vịt sáng lên ở những nếp vải đón ánh sáng."],
     photos: [photos.petrolCollar, photos.petrolHem, photos.petrolPattern],
     details: [
-      ["From the collar to the front buttons", "Từ cổ áo đến hàng khuy trước", "The angled close-up shows the plum motif on one collar point and one side of the front. The closer view beside the middle buttons shows how the floral shapes sit against the edge of the placket.", "Ảnh cận góc nghiêng cho thấy họa tiết màu mận trên một đầu cổ và một bên thân trước. Ảnh chụp gần hơn ở các khuy giữa thân cho thấy hình hoa lá nằm sát mép nẹp khuy ra sao."],
+      ["From the collar to the front buttons", "Từ cổ áo đến hàng khuy trước", "The angled close-up shows the plum motif at the collar point, shoulder and upper front. In the second detail, a narrow patterned border runs alongside the placket, separating the buttons from the larger floral forms.", "Ảnh cận góc chếch cho thấy họa tiết màu mận ở đầu cổ, vai và phần trên thân trước. Ở ảnh chi tiết thứ hai, một dải hoa văn hẹp chạy dọc nẹp khuy, ngăn hàng khuy với mảng hoa lá lớn hơn."],
       ["Folds at the curved hem", "Nếp rủ ở đường lai cong", "The lower view shows the pattern where the cloth folds and the hem curves. If you are choosing a cloth with a similar finish, hold the swatch upright and turn it slightly under both daylight and indoor lighting before deciding where to place the colour.", "Ảnh phần dưới cho thấy họa tiết trên nếp rủ và đường lai cong. Nếu chọn vải có bề mặt tương tự, hãy giữ mẫu vải thẳng đứng rồi hơi xoay mẫu dưới ánh sáng tự nhiên và dưới đèn trong nhà trước khi chọn vị trí mảng màu."]
     ],
     related: [petrolRoute, crimsonDetails, "/cam-nang-may-do/chon-lai-ao-so-mi/", clothGuide, lightGuide]

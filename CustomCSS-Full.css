@@ -12984,10 +12984,10 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
   html body .st-tripadvisor__frame { --st-review-preview-height: 266px; }
 }
 @container st-reviews (max-width: 411px) {
-  html body .st-tripadvisor__frame { --st-review-preview-height: 290px; }
+  html body .st-tripadvisor__frame { --st-review-preview-height: 334px; }
 }
 @container st-reviews (max-width: 268px) {
-  html body .st-tripadvisor__frame { --st-review-preview-height: 322px; }
+  html body .st-tripadvisor__frame { --st-review-preview-height: 362px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }
@@ -14586,6 +14586,22 @@ html body .st-client-care__header h1 span[lang="vi"] { display: block !important
 html body .st-client-care__header > p:last-child { margin: 0 !important; color: #473127 !important; font: 400 16px/1.65 var(--st-vietnamese) !important; }
 html body .st-client-care__header > p:last-child span { display: block !important; margin-top: 8px !important; color: #674c3d !important; }
 html body .st-client-care .st-info-body { padding: 32px 0 64px !important; }
+html body .st-client-care__topics ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+html body .st-client-care__topics a { height: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+@media (max-width: 860px) {
+  html body .st-client-care__topics ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  html body .st-client-care__topics ul { grid-template-columns: minmax(0, 1fr); }
+}
 html body .st-client-care .st-info-section { padding: 28px 0 !important; gap: 24px !important; grid-template-columns: minmax(0, 1fr) !important; }
 html body .st-client-care :is(.st-info-section, .st-info-section__heading)[id] { scroll-margin-block-start: 110px; }
 html body .st-client-care .st-info-section h2 { font-size: clamp(27px, 2.6vw, 36px) !important; font-weight: 500 !important; line-height: 1.15 !important; }
@@ -15891,6 +15907,20 @@ html body .st-footer.st-footer-v8 .st-footer-directory h2 > span[lang="vi"] { fo
 
 .st-gallery-numpad__group + .st-gallery-numpad__group {
   margin-block-start: clamp(28px, 4vw, 54px);
+}
+
+html body #main-content .st-gallery-hero__feature {
+  margin-block-start: 16px;
+  max-inline-size: 100%;
+  background: #fff8ec;
+  color: #603822;
+  -webkit-text-fill-color: currentColor;
+  font-size: 16px;
+}
+
+.st-gallery-hero__feature > [lang="vi"] {
+  margin-block-start: 3px;
+  font-size: 15px;
 }
 
 html body #main-content .st-gallery-numpad__group > h3 {

@@ -57,7 +57,8 @@ export function pageMarkdown(main, { canonical, title, description, descriptionV
   });
   converter.addRule("nonContent", {
     filter: (node) => node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true" ||
-      node.classList.contains("st-contact-map__skip") || node.classList.contains("st-tripadvisor__skip"),
+      node.classList.contains("st-contact-map__skip") || node.classList.contains("st-tripadvisor__skip") ||
+      node.classList.contains("st-client-care__topics"),
     replacement: () => ""
   });
   const body = converter.turndown(main)

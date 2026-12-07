@@ -74,7 +74,13 @@ export function clientCarePage(sourceFile) {
       <h1 id="st-care-title">${page.title}<span lang="vi">${page.vi}</span></h1>
       <p>${page.intro}<span lang="vi">${page.introVi}</span></p>
     </header>
-    <div class="st-info-shell st-info-body">${page.sections.map(([id, enTitle, viTitle, en, vi]) => `<section class="st-info-section" id="${id}" aria-labelledby="st-care-${id}">
+    <div class="st-info-shell st-info-body">
+      <nav class="st-client-care__topics" aria-label="Policy topics / Nội dung chính sách">
+        <ul role="list">${page.sections.map(([id, enTitle, viTitle]) => `
+          <li><a href="#${id}" class="st-showcase__action">${enTitle}<span lang="vi">${viTitle}</span></a></li>`).join("")}
+        </ul>
+      </nav>
+      ${page.sections.map(([id, enTitle, viTitle, en, vi]) => `<section class="st-info-section" id="${id}" aria-labelledby="st-care-${id}" tabindex="-1">
       <div class="st-info-section__heading"${aliases[id] ? ` id="${aliases[id]}"` : ""}><h2 id="st-care-${id}">${enTitle}<span lang="vi">${viTitle}</span></h2></div>
       <div class="st-info-section__copy"><p lang="en">${en}</p><p lang="vi">${vi}</p></div>
     </section>`).join("\n")}</div>
