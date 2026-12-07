@@ -15937,9 +15937,15 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   font-size: .94em;
 }
 
+.st-gallery-series__grid figcaption:has(> .st-gallery-original-link) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 html body #main-content .st-gallery-series__link.st-gallery-original-link {
   min-height: 44px;
-  margin-block-start: 12px;
+  margin-block-start: auto;
   -webkit-text-fill-color: currentColor;
 }
 
