@@ -52,14 +52,14 @@ export const galleryAlbums = [
     labels: ["Silk and occasionwear", "Lụa và trang phục dự tiệc"],
     subjects: ["Wrap dresses, silk satin and jacquard", "Đầm quấn, lụa satin và vải jacquard"],
     title: "Vietnamese Silk & Occasionwear Photos | S.T Tailor",
-    description: "Explore embroidered dresses, patterned silk satin sets and floral jacquard jackets made by S.T Tailor in Ho Chi Minh City.",
-    descriptionVi: "Xem đầm thêu, bộ trang phục lụa satin họa tiết và áo khoác jacquard hoa do S.T Tailor thực hiện tại TP. Hồ Chí Minh.",
+    description: "Explore S.T Tailor’s 100% silk collection, embroidered dresses, patterned silk satin sets and floral jacquard jackets in Ho Chi Minh City.",
+    descriptionVi: "Khám phá bộ sưu tập lụa 100%, đầm thêu, các bộ lụa satin họa tiết và áo khoác jacquard hoa của S.T Tailor tại TP. Hồ Chí Minh.",
     cover: "2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
     introduction: [
       "The blush silk dress places leaf embroidery at the neckline and along the skirt. On the floral wrap dress, compare the full silhouette with the close view of the overlap. The silk satin sets and jacquard jackets show two other ways to work with pattern.",
       "Đầm lụa hồng phấn điểm họa tiết lá thêu ở cổ và dọc thân váy. Với đầm quấn hoa, hãy đối chiếu phom toàn thân với ảnh cận phần vạt chồng. Các bộ lụa satin và áo khoác jacquard cho thấy hai cách xử lý họa tiết khác."
     ],
-    related: ["/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
+    related: ["/san-pham/bo-suu-tap-lua-100/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
   },
   {
     id: "shirts-trousers",

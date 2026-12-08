@@ -67,7 +67,7 @@ window.addEventListener("message", (event) => {
 // The vendor can populate its anchor attributes in separate asynchronous steps.
 function updateWidget() {
   // Tripadvisor uses definition-list tags to lay out its two branding links.
-  for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) :is(dl, dt)")) {
+  for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) dl")) {
     if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
   const reviews = reviewSnippets.querySelector(".widSSPReviews");
@@ -116,7 +116,15 @@ function updateWidget() {
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
   if (listingSummary) {
-    const listingTitle = listingSummary.querySelector(".widSSPH18");
+    let listingTitle = listingSummary.querySelector(".widSSPH18");
+    // The provider nests a definition term inside the link, outside its definition list.
+    if (listingTitle?.localName === "dt") {
+      const title = document.createElement("div");
+      for (const attribute of listingTitle.attributes) title.setAttribute(attribute.name, attribute.value);
+      title.append(...listingTitle.childNodes);
+      listingTitle.replaceWith(title);
+      listingTitle = title;
+    }
     if (listingTitle?.textContent.trim()) addVietnameseLabel(listingTitle, "Trang nhà may");
     if (listingSummary.textContent.trim()) {
       if (listingSummary.hasAttribute("aria-label")) listingSummary.removeAttribute("aria-label");

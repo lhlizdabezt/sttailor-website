@@ -1,5 +1,22 @@
 const silkSatinSets = "/san-pham/trang-phuc-lua-satin-hoa-tiet/";
 
+export const pureSilkCollection = {
+  id: "bo-suu-tap-lua-100",
+  route: "/san-pham/bo-suu-tap-lua-100/",
+  album: "occasionwear",
+  labels: ["The 100% Silk Collection", "Bộ sưu tập lụa 100%"],
+  summary: [
+    "A collarless ivory jacket over a sheer crossover layer opens S.T Tailor’s collection in 100% Vietnamese mulberry silk. Explore how to work with the drape and translucency of pale silk when commissioning occasionwear in Ho Chi Minh City.",
+    "Áo khoác không cổ màu ngà phối cùng lớp áo trong mỏng, bắt chéo, mở đầu bộ sưu tập 100% lụa tơ tằm Việt Nam của S.T Tailor. Tìm hiểu cách chọn độ rủ và độ xuyên sáng của lụa sáng màu khi đặt may trang phục dự tiệc tại TP. Hồ Chí Minh."
+  ],
+  photos: [[
+    "/media/2026/12/st-tailor-100-percent-silk-collection.webp",
+    "Collarless ivory jacket with narrow welt pockets over a sheer crossover layer and a matching ivory lower piece.",
+    "Áo khoác không cổ màu ngà có túi viền hẹp, phối lớp áo trong mỏng bắt chéo và trang phục dưới cùng tông."
+  ]],
+  includeReferencedPhotos: true
+};
+
 export const sandPatchPocketJacket = {
   id: "ao-khoac-mau-cat-tui-dap",
   route: "/san-pham/ao-khoac-mau-cat-tui-dap/",
@@ -17,6 +34,7 @@ export const sandPatchPocketJacket = {
 };
 
 export const garmentCollections = [
+  pureSilkCollection,
   sandPatchPocketJacket,
   {
     id: "trang-phuc-lua-satin-hoa-tiet",
@@ -223,6 +241,19 @@ const shirtDetails = "/du-an/chi-tiet-so-mi-may-do/";
 const suitService = "/dich-vu/suit-may-do/";
 
 export const garmentStories = [
+  {
+    route: pureSilkCollection.route,
+    section: "womenswear",
+    title: "100% Vietnamese Mulberry Silk Collection | S.T Tailor",
+    description: "Explore S.T Tailor’s 100% Vietnamese mulberry silk collection, beginning with an ivory layered look. Discuss fabric, lining and fit in Ho Chi Minh City.",
+    heroCaption: ["S.T Tailor · The 100% Silk Collection", "S.T Tailor · Bộ sưu tập lụa 100%"],
+    details: [
+      ["The ivory silhouette", "Dáng áo màu ngà", "The collarless jacket frames the sheer layer beneath it. Its curved fronts open below the waist, while narrow welt pockets keep the hips visually clean. At a fitting, try the jacket over the layers you plan to wear and check where the crossover, sleeve and hem sit when you move.", "Áo khoác không cổ làm rõ lớp áo mỏng bên trong. Hai vạt cong mở dần dưới eo, còn túi viền hẹp giữ phần hông gọn mắt. Khi thử, hãy mặc cùng các lớp áo dự định phối và quan sát vị trí phần bắt chéo, tay áo và lai khi cử động."],
+      ["Vietnamese mulberry silk", "Lụa tơ tằm Việt Nam", "The collection’s principal cloth is 100% Vietnamese mulberry silk. Our Vietnamese silk producer has more than 35 years of experience with mulberry silk. At the showroom, we can compare swatches and review the available fibre and origin records for the cloth you choose. Discuss the lining and any sheer layers separately.", "Vải chính của bộ sưu tập là 100% lụa tơ tằm Việt Nam. Đơn vị cung cấp lụa Việt Nam cho nhà may có hơn 35 năm kinh nghiệm sản xuất lụa tơ tằm dâu. Tại nhà may, bạn có thể so sánh các mẫu và xem tài liệu hiện có về thành phần sợi và xuất xứ của mẫu mình chọn. Nhà may sẽ trao đổi riêng về lớp lót và các lớp vải mỏng."],
+      ["From swatch to fitting", "Từ mẫu vải đến buổi thử", "Hold the silk over your intended underlayer and look at it in daylight and under indoor lighting. If the garment is for a reception or ceremony, bring the shoes and layers you expect to wear. We can use those to check coverage and hem length, then review the finished garment’s care instructions with you.", "Hãy đặt mẫu lụa lên lớp áo dự định mặc trong rồi xem dưới ánh sáng tự nhiên và đèn trong nhà. Nếu may để đi tiệc hoặc dự lễ, hãy mang theo giày và các lớp áo bạn dự định mặc. Nhà may sẽ cùng bạn kiểm tra độ che phủ, chiều dài lai và hướng dẫn bảo quản trang phục hoàn thiện."]
+    ],
+    related: ["/chon-vai-may-do/lua-viet-nam/", silkSatinSets, "/dich-vu/trang-phuc-nu/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/bao-quan-giat-la/bao-quan-trang-phuc-lua/"]
+  },
   {
     route: silkSatinSets, section: "shirts-and-trousers",
     title: "Patterned Mulberry Silk Satin Sets | S.T Tailor",

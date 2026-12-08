@@ -9,6 +9,7 @@ import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-p
 import { clientCareHubRoute, clientCarePage } from "../src/client-care-pages.js";
 import { paymentNetworkMarks, tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
+import { pureSilkCollection } from "../src/garment-collections.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { galleryCloseUps, photoCollections, photoSource } from "../src/photo-stories.js";
 import { galleryAlbumRoute, galleryAlbums, galleryGroups, galleryRoute } from "../src/gallery-albums.js";
@@ -377,7 +378,7 @@ function photoStoryBody(page) {
 }
 
 function transformShowcase(page, html) {
-  const { route, labels: [english, vietnamese], heading = english, image, imageAlt, summary, sections } = page;
+  const { route, labels: [english, vietnamese], heading = english, image, imageAlt, summary, sections, heroCaption } = page;
   if (!summary) {
     const cardHeading = sections ? "h3" : "h2";
     const cards = showcaseItemsFor(route).map(({ route: href, labels: [title, translation], summary: [copy, copyVi], image: src, imageAlt: alt, section }, index) => ({
@@ -417,13 +418,14 @@ function transformShowcase(page, html) {
       heading: page.photoCollectionHeading
     }));
   }
+  const caption = heroCaption ? `<figcaption>${heroCaption[0]}<span lang="vi">${heroCaption[1]}</span></figcaption>` : "";
   return html.replace("<!-- SHOWCASE_HERO -->", `<header class="st-showcase__hero">
     <div class="st-showcase__shell st-showcase__hero-grid">
       <div class="st-showcase__lead">
         <h1 id="st-showcase-title">${heading}<span lang="vi">${vietnamese}</span></h1>
         <a class="st-showcase__action st-showcase__action--primary" href="/lien-he/">Arrange a consultation<span lang="vi">Đặt lịch tư vấn</span></a>
       </div>
-      <figure class="st-showcase__portrait"><img class="st-showcase__hero-image" src="${image}" alt="${imageAlt}" loading="eager" fetchpriority="high"></figure>
+      <figure class="st-showcase__portrait"><img class="st-showcase__hero-image" src="${image}" alt="${imageAlt}" loading="eager" fetchpriority="high">${caption}</figure>
       ${bilingualProse(`<p class="st-showcase__hero-intro">${summary[0]}<span lang="vi">${summary[1]}</span></p>`)}
     </div>
   </header>`);
@@ -605,6 +607,7 @@ function transformHome(html) {
     <div class="st-home-editorial__intro">
       <h2 id="st-home-editorial-title">Explore S.T Tailor <span lang="vi">Khám phá S.T Tailor</span></h2>
       <p>At our Ho Chi Minh City showroom, we help you choose cloth, check the fit as you move and review the finish with you before collection.<span lang="vi">Tại nhà may ở TP. Hồ Chí Minh, chúng tôi cùng bạn chọn vải, kiểm tra độ vừa vặn khi cử động và xem lại các chi tiết hoàn thiện trước khi bạn nhận trang phục.</span></p>
+      <div><a class="st-showcase__action" href="${pureSilkCollection.route}">${pureSilkCollection.labels[0]}<span lang="vi">${pureSilkCollection.labels[1]}</span></a></div>
     </div>
     <div class="st-home-editorial__grid">
       ${destinations.map(([href, path, alt, altVi, name, nameVi, description, descriptionVi], index) => `<article class="st-home-editorial__frame">
@@ -2269,6 +2272,7 @@ ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
 - [Starting prices / Giá khởi điểm](https://sttailor.com/bang-gia/) for a budget in Vietnamese dong before choosing cloth and fittings.
 - [Finished garments / Trang phục hoàn thiện](https://sttailor.com/san-pham/) for photographs and construction details. [Projects and collaborations / Dự án và hợp tác](https://sttailor.com/du-an/) for fittings, conference formalwear and stagewear.
 - [Vietnamese silk / Lụa Việt Nam](https://sttailor.com/chon-vai-may-do/lua-viet-nam/) for mulberry silk, with guidance on drape, opacity and care. [Gallery / Thư viện ảnh](https://sttailor.com/gallery/) for the fifteen albums.
+- [The 100% Silk Collection / Bộ sưu tập lụa 100%](https://sttailor.com${pureSilkCollection.route}) for the ivory layered look and fitting guidance.
 - [Client Care / Chăm sóc khách hàng](https://sttailor.com/cham-soc-khach-hang/) for ordering, payment in VND, collection, alterations and aftercare.
 
 Các trang trên giúp bạn tìm lối lên nhà may, xem giá khởi điểm và tham khảo trang phục đã hoàn thiện. Trước khi đặt may, bạn có thể xem các album về chất liệu và buổi thử đồ, rồi đọc hướng dẫn về thanh toán, nhận đồ và bảo quản trang phục.

@@ -14901,6 +14901,10 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase__lead > .st-showcase__action { margin-top: 24px; }
 .st-showcase :is(.st-showcase__portrait, .st-showcase__detail-photo, .st-showcase__photo-grid figure) { margin: 0; background: var(--showcase-mat); border: 1px solid var(--showcase-rule); }
 .st-showcase__portrait { padding: clamp(5px, 1.2vw, 16px); }
+.st-showcase__portrait > figcaption {
+  padding: 12px 8px 4px;
+  font-size: 1rem;
+}
 .st-showcase :is(.st-showcase__hero-image, .st-showcase-card__photo, .st-showcase__detail-photo img, .st-showcase__photo-grid img) {
   display: block;
   width: 100%;
