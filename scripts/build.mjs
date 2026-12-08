@@ -1940,6 +1940,10 @@ function copyIcons() {
 
 function buildImageManifest() {
   const shareImages = [...new Set(routes.map(([, , , , image]) => image.slice("/media/".length)))];
+  const silkPhoto = pureSilkCollection.photos[0][0].slice("/media/".length);
+  const sharePreviews = {
+    [silkPhoto]: path.join(root, "source", "social", "st-tailor-100-percent-silk-collection.jpg")
+  };
   const homeCards = [...transformHome(readSource("Home.html")).matchAll(/class="st-home-editorial__photo" src="\/media\/([^"]+)"/g)]
     .map(([, asset]) => asset);
   const galleryCovers = galleryAlbums.map(({ cover }) => cover);
@@ -1949,7 +1953,7 @@ function buildImageManifest() {
   // Send the growing image list over stdin to stay within the Windows process limit.
   const args = [path.join(root, "scripts", "build-image-manifest.py"), sourceMedia, path.join(dist, "image-manifest.json"), "--asset-plan-stdin"];
   const result = spawnSync("python", args, {
-    encoding: "utf8", input: JSON.stringify({ shareImages, homeCards, featureImages, galleryCovers, unscaledImages: paymentNetworkMarks })
+    encoding: "utf8", input: JSON.stringify({ shareImages, sharePreviews, homeCards, featureImages, galleryCovers, unscaledImages: paymentNetworkMarks })
   });
   if (result.error) throw new Error("Could not run the image manifest generator", { cause: result.error });
   if (result.status !== 0) throw new Error(`Image manifest generation failed:\n${result.stderr || result.stdout}`);

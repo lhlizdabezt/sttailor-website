@@ -227,6 +227,7 @@ def main() -> int:
     gallery_covers = set(asset_plan.get("galleryCovers", ()))
     unscaled_images = set(asset_plan.get("unscaledImages", ()))
     share_images = set(args.share_images).union(asset_plan.get("shareImages", ()))
+    share_previews = asset_plan.get("sharePreviews", {})
     responsive_root = output_manifest.parent / "media" / "_responsive"
     brand_icon_root = output_manifest.parent / "icons"
     relative_paths = [source.relative_to(source_root) for source in sorted(source_root.rglob("*"))
@@ -248,10 +249,17 @@ def main() -> int:
 
     for asset in sorted(share_images):
         relative = Path(asset)
-        with Image.open(output_manifest.parent / "media" / relative) as opened:
+        original = output_manifest.parent / "media" / relative
+        if asset not in metadata:
+            with Image.open(original) as opened:
+                width, height = ImageOps.exif_transpose(opened).size
+            metadata[asset] = {"width": width, "height": height, "responsive": []}
+
+        preview = Path(share_previews[asset]) if asset in share_previews else original
+        with Image.open(preview) as opened:
+            check_public_metadata(opened, preview.name)
             image = web_color(ImageOps.exif_transpose(opened))
-            entry = metadata.setdefault(asset, {"width": image.width, "height": image.height, "responsive": []})
-            entry["share"] = build_share_preview(image, relative, responsive_root)
+            metadata[asset]["share"] = build_share_preview(image, relative, responsive_root)
 
     # Keep the owner's original logo colors. A warm brand-color square makes
     # the dark mark legible in light and dark browser UI; the footer logo stays

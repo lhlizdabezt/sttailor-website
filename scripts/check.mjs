@@ -344,6 +344,9 @@ for (const route of expectedRoutes) {
   if (!shareFile || !existsSync(shareFile) || statSync(shareFile).size > 256 * 1024 || shareDimensions.length !== 2 || shareDimensions.some((size) => size < 1 || size > 1200)) {
     failures.push(`Missing or oversized social preview: ${route}`);
   }
+  if (route === "/san-pham/bo-suu-tap-lua-100/" && (shareDimensions[0] !== 1200 || shareDimensions[1] !== 630)) {
+    failures.push("The 100% Silk Collection needs its 1200 × 630 bilingual social preview.");
+  }
   if (!/property="og:image:alt" content="[^"]+ (?:\||\/) [^"]+"/.test(html) || !/ (?:\||\/) /.test(pageSchema?.primaryImageOfPage?.caption ?? "")) {
     failures.push(`Social and schema image descriptions must include English and Vietnamese: ${route}`);
   }

@@ -8,6 +8,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - Shared responsive header, mobile navigation and footer.
 - Versioned page fragments and the complete approved WordPress CSS in `source/wordpress`.
 - Versioned approved website uploads in `source/media` and first-party interface icons in `source/icons`. The repository contains no database export, WordPress core, plugins, SSL certificates, API tokens or private keys.
+- `source/social` holds the collection’s bilingual landscape artwork for link previews. The Gallery displays the separate portrait rendition once.
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
 

@@ -3016,7 +3016,7 @@ html body .st-gallery-series__head p {
 #mau-vai-xam-va-xanh-navy .st-gallery-series__grid:has(> figure:only-child) { grid-template-columns: minmax(0, 672px); }
 #mau-vai-xam-va-xanh-navy .st-gallery-series__grid img { height: auto; aspect-ratio: 4 / 3; object-fit: contain !important; }
 /* Keep the original branding at the edges of the silk portraits in view. */
-html body #trang-phuc-lua-satin-hoa-tiet .st-gallery-series__grid img { object-fit: contain !important; }
+html body :is(#trang-phuc-lua-satin-hoa-tiet, #bo-suu-tap-lua-100) .st-gallery-series__grid img { object-fit: contain !important; }
 /* Keep the credited portrait and the waterfront series in their original proportions. */
 html body :is(#nina-campos-chan-dung-ao-khoac-sang, #ghi-le-do-bo-hoa-ben-bo-nuoc) .st-gallery-series__grid img {
   height: auto !important;
