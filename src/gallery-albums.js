@@ -59,7 +59,7 @@ export const galleryAlbums = [
       "The blush silk dress places leaf embroidery at the neckline and along the skirt. On the floral wrap dress, compare the full silhouette with the close view of the overlap. The silk satin sets and jacquard jackets show two other ways to work with pattern.",
       "Đầm lụa hồng phấn điểm họa tiết lá thêu ở cổ và dọc thân váy. Với đầm quấn hoa, hãy đối chiếu phom toàn thân với ảnh cận phần vạt chồng. Các bộ lụa satin và áo khoác jacquard cho thấy hai cách xử lý họa tiết khác."
     ],
-    related: ["/san-pham/bo-suu-tap-lua-100/", "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
+    related: ["/san-pham/bo-suu-tap-lua-100/", "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
   },
   {
     id: "shirts-trousers",
@@ -194,7 +194,7 @@ export const galleryAlbums = [
       "See how clients wear tailored jackets, shirts and suits in the showroom and outdoors. A roll-neck changes the neckline of a grey jacket, while a patterned tie or a different pair of shoes can shift the balance of the whole outfit.",
       "Xem cách khách phối áo khoác, sơ mi và suit may đo tại nhà may và ngoài trời. Áo cổ lọ làm thay đổi đường nét quanh cổ áo khoác xám, còn cà vạt họa tiết hoặc một đôi giày khác có thể thay đổi tỷ lệ của cả bộ trang phục."
     ],
-    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/san-pham/"]
+    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
   },
   {
     id: "stagewear",

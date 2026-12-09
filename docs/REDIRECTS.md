@@ -32,10 +32,10 @@ Unknown paths return HTTP `404`. The zone's `www` Redirect Rule preserves the pa
 
 ## Retired WordPress query URLs
 
-The normal Worker returns `404` with `noindex, follow` for retired WordPress attachment (`attachment_id`) and WooCommerce AJAX (`wc-ajax`) query URLs. Static recovery serves published HTML directly. The Cloudflare zone's URL Rewrite Rule **Retire WordPress attachment and checkout query URLs** covers the former homepage endpoints in both deployment modes.
+The normal Worker returns `404` with `noindex, follow` for retired WordPress attachment (`attachment_id`) and WooCommerce AJAX (`wc-ajax`) query URLs. Static recovery serves published HTML directly. The Cloudflare zone's URL Rewrite Rule **Retire WordPress attachment and checkout query URLs** applies the same query-parameter check to GET and HEAD requests on every apex path.
 
 ```text
-(http.host eq "sttailor.com" and http.request.uri.path eq "/" and http.request.method in {"GET" "HEAD"} and any(url_decode(http.request.uri.args.names[*])[*] in {"attachment_id" "wc-ajax"}))
+(http.host eq "sttailor.com" and http.request.uri.path ne "/retired-wordpress-request/" and http.request.method in {"GET" "HEAD"} and any(url_decode(http.request.uri.args.names[*])[*] in {"attachment_id" "wc-ajax"}))
 ```
 
-The rule rewrites the path to `/retired-wordpress-request/` and preserves the query. Keep that destination unpublished so the original request receives the bilingual 404 with `noindex, follow`. In the normal Worker, the 404 also carries `Cache-Control: no-store`. To verify the rule, test `/?attachment_id=3263` and `/?wc-ajax=get_refreshed_fragments` for `404`, `/?utm_source=release-check` for `200`, and a `www` URL for a path- and query-preserving `301`. Disable this individual rule in Cloudflare's Rules overview to undo the rewrite.
+The rule rewrites the path to `/retired-wordpress-request/` and preserves the query. Keep that destination unpublished so the original URL receives the bilingual 404 with `noindex, follow`. The zone's response header rule applies `Cache-Control: no-store` to 404 responses. Test `/?attachment_id=3263` and `/lien-he/?wc-ajax=get_refreshed_fragments` for `404`, `/lien-he/?utm_source=release-check` for `200`, and a `www` URL for a path- and query-preserving `301`. Disable this individual rule in Cloudflare's Rules overview to undo the rewrite.

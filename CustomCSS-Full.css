@@ -15144,7 +15144,7 @@ html body #main-content a.st-showcase__action:focus-visible { outline: 2px solid
 }
 @media (max-width: 760px) {
   .st-showcase__shell { width: calc(100% - 34px); }
-  .st-showcase__hero-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; grid-template-areas: "title" "consultation" "portrait" "summary"; }
+  .st-showcase__hero-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; grid-template-areas: "title" "portrait" "consultation" "summary"; }
   .st-showcase__lead { display: contents; }
   .st-showcase__lead > h1 { grid-area: title; }
   .st-showcase__lead > .st-showcase__action { grid-area: consultation; margin: 0; }

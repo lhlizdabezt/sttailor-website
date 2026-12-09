@@ -47,6 +47,15 @@ if (origin === canonical) {
   const tagFailures = await publishedGtmFailures();
   assert.equal(tagFailures.length, 0, tagFailures.join("\n"));
 
+  // Static Assets depend on the zone rewrite to reject these retired aliases.
+  for (const path of ["/?attachment_id=3263", "/lien-he/?wc-ajax=get_refreshed_fragments"]) {
+    const response = await request(path, 404);
+    assert.equal(response.headers.get("cache-control"), "no-store", path);
+    assert.ok((await response.text()).includes('name="robots" content="noindex, follow"'), path);
+  }
+  const campaign = await request("/lien-he/?utm_source=release-check");
+  await campaign.body?.cancel();
+
   const imageManifest = JSON.parse(readFileSync(new URL("../dist/image-manifest.json", import.meta.url), "utf8"));
   const heroPath = "2026/06/background-hero-trang-lien-he-sttailor.webp";
   const hero = imageManifest[heroPath];
