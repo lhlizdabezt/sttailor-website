@@ -613,11 +613,11 @@ function transformHome(html) {
   html = removeElementByClass(html, "nav", "st-home-v6__routes");
   html = removeElementByClass(html, "section", "st-home-v6__gallery");
   const destinations = [
-    ["/gioi-thieu/", "2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor", "Các sổ vải may đo do S.T Tailor tuyển chọn", "Cloth &amp; craft", "Chất liệu và tay nghề", "Meet the team and explore Vietnamese silk and European cloth, including wool from Vitale Barberis Canonico.", "Gặp gỡ đội ngũ nhà may và tìm hiểu lụa Việt Nam cùng vải châu Âu, trong đó có vải len Vitale Barberis Canonico."],
-    ["/dich-vu/", "2026/09/st-tailor-client-fitted-suit.jpg", "Client wearing a fitted suit at S.T Tailor", "Khách mặc bộ suit may vừa vặn tại S.T Tailor", "Tailoring services", "Dịch vụ may đo", "Explore suits, formalwear and alterations, from fitting to finishing.", "Khám phá suit, lễ phục và dịch vụ chỉnh sửa, từ thử đồ đến hoàn thiện."],
-    ["/gallery/", "2026/06/store-sttailor-4.webp", "S.T Tailor showroom interior", "Không gian bên trong showroom S.T Tailor", "The gallery", "Thư viện ảnh", "See cloth, fittings, finished garments and details from the showroom.", "Xem chất liệu, buổi thử đồ, trang phục hoàn thiện và những góc của showroom."],
-    ["/bang-gia/", "2026/09/st-tailor-navy-double-breasted-front.jpeg", "Front of a navy double-breasted suit by S.T Tailor", "Mặt trước bộ suit xanh navy hai hàng khuy do S.T Tailor may", "Starting prices", "Giá khởi điểm", "Compare starting prices before discussing cloth and design.", "Tham khảo giá khởi điểm trước khi trao đổi về chất liệu và thiết kế."],
-    ["/lien-he/", "2026/09/st-tailor-client-private-consultation.jpg", "Tailoring consultation with a client at S.T Tailor", "Buổi tư vấn may đo cùng khách hàng tại S.T Tailor", "Book a consultation", "Đặt lịch tư vấn", "Tell us what you need and when you’ll wear it so we can plan the fittings with you.", "Cho chúng tôi biết bạn cần may gì và dự định mặc khi nào để cùng sắp xếp các buổi thử đồ."]
+    ["/gioi-thieu/", "2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books and grey swatches at S.T Tailor", "Sổ mẫu vải may đo và các mẫu vải xám tại S.T Tailor", "Cloth &amp; craft", "Chất liệu và tay nghề", "Meet the team and explore Vietnamese silk and European cloth, including wool from Vitale Barberis Canonico.", "Gặp gỡ đội ngũ nhà may và tìm hiểu lụa Việt Nam cùng vải châu Âu, trong đó có vải len Vitale Barberis Canonico."],
+    ["/dich-vu/", "2026/09/st-tailor-client-fitted-suit.jpg", "Client extending his arms during a fitting in a black suit and gold shirt", "Khách dang hai tay khi thử suit đen phối sơ mi vàng tại S.T Tailor", "Tailoring services", "Dịch vụ may đo", "Explore suits, formalwear and alterations, from fitting to finishing.", "Khám phá suit, lễ phục và dịch vụ chỉnh sửa, từ thử đồ đến hoàn thiện."],
+    ["/gallery/", "2026/06/store-sttailor-4.webp", "S.T Tailor showroom lounge and display shelving", "Góc tiếp khách và kệ trưng bày trong showroom S.T Tailor", "The gallery", "Thư viện ảnh", "See cloth, fittings, finished garments and details from the showroom.", "Xem chất liệu, buổi thử đồ, trang phục hoàn thiện và những góc của showroom."],
+    ["/bang-gia/", "2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted jacket with flap pockets over a white shirt on a dress form", "Áo khoác navy hai hàng khuy, túi nắp, phối sơ mi trắng trên ma-nơ-canh", "Starting prices", "Giá khởi điểm", "Compare starting prices before discussing cloth and design.", "Tham khảo giá khởi điểm trước khi trao đổi về chất liệu và thiết kế."],
+    ["/lien-he/", "2026/09/st-tailor-client-private-consultation.jpg", "Private tailoring consultation with two clients at the S.T Tailor showroom", "Buổi tư vấn may đo riêng cho hai khách tại showroom S.T Tailor", "Book a consultation", "Đặt lịch tư vấn", "Tell us what you need and when you’ll wear it so we can plan the fittings with you.", "Cho chúng tôi biết bạn cần may gì và dự định mặc khi nào để cùng sắp xếp các buổi thử đồ."]
   ];
   const editorial = `
   <section class="st-home-editorial" aria-labelledby="st-home-editorial-title">
@@ -627,7 +627,7 @@ function transformHome(html) {
     </div>
     <div class="st-home-editorial__grid">
       ${destinations.map(([href, path, alt, altVi, name, nameVi, description, descriptionVi], index) => `<article class="st-home-editorial__frame">
-        <img class="st-home-editorial__photo" src="/media/${path}" alt="${alt} / ${altVi}" loading="lazy" decoding="async">
+        <img class="st-home-editorial__photo" src="/media/${path}" alt="${xmlEscape(`${alt} | ${altVi}`)}" loading="lazy" decoding="async">
         <div class="st-home-editorial__copy">
           <a class="st-home-editorial__link" href="${href}" aria-describedby="st-home-description-${index + 1}">${name} <span lang="vi">${nameVi}</span></a>
           <p id="st-home-description-${index + 1}">${description}<span lang="vi">${descriptionVi}</span></p>
@@ -1320,7 +1320,7 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Tripadvisor may show recent review titles below. Open our listing for the full reviews, current rating and visitor photos.<span lang="vi">Tripadvisor có thể hiển thị tiêu đề đánh giá gần đây bên dưới. Xem trang nhà may để đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh của khách.</span></p>
+          <p>Browse recent review titles below when the preview is available. On Tripadvisor you can read the full reviews, view the current rating and see photos shared by visitors.<span lang="vi">Xem tiêu đề các đánh giá gần đây khi phần xem trước tải xong. Trên Tripadvisor, bạn có thể đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh do khách đăng.</span></p>
       </div>
       <div class="st-tripadvisor__embed" role="group" aria-label="Tripadvisor review preview / Xem trước đánh giá trên Tripadvisor" tabindex="-1">
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
@@ -1333,7 +1333,7 @@ function transformAbout(html) {
           <button class="st-tripadvisor__retry" type="button" hidden>Reload review preview<span lang="vi">Tải lại phần xem trước</span></button>
         </div>
         <iframe class="st-tripadvisor__frame" data-src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
-        <template data-review-unavailable>Preview unavailable. Full reviews are on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Xem đánh giá đầy đủ trên Tripadvisor.</span></template>
+        <template data-review-unavailable>The preview couldn’t load. You can still open the reviews on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Bạn vẫn có thể mở Tripadvisor để đọc đánh giá.</span></template>
         <template data-review-offline>Preview unavailable while you’re offline. It will reload when you reconnect.<span lang="vi">Chưa xem được đánh giá khi mất kết nối. Phần xem trước sẽ tự tải lại khi có mạng.</span></template>
         <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
         <template data-review-loaded>The review preview is ready.<span lang="vi">Phần xem trước đánh giá đã tải xong.</span></template>
@@ -1592,7 +1592,7 @@ const sharedContentModified = "2026-11-27";
 // Advance the relevant date when transformed copy changes, not for build fixes.
 const derivedContentModified = {
   "Home.html": "2026-12-09",
-  "About.html": "2026-11-30",
+  "About.html": "2026-12-10",
   "Gallery.html": "2026-11-30", "Payment.html": "2026-11-28",
   "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-11-30",
   "Terms.html": "2026-10-18", "Privacy.html": "2026-10-18"

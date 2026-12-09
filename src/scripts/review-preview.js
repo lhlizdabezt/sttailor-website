@@ -134,6 +134,7 @@ if (reviewFrame) {
   });
   window.addEventListener("online", retryReviewPreview);
   const watchReviewPreview = () => {
+    if (reachedReviewPreview) return;
     reachedReviewPreview = true;
     loadReviewPreview();
   };
@@ -146,6 +147,9 @@ if (reviewFrame) {
       watchReviewPreview();
     }, { rootMargin: "160px 0px" });
     reviewVisibility.observe(tripadvisorEmbed);
+    // Zoom or keyboard navigation can bring focus to the fallback before
+    // the observer delivers its first entry.
+    fallback.addEventListener("focus", watchReviewPreview, { once: true });
   } else {
     watchReviewPreview();
   }

@@ -1,3 +1,4 @@
+import { setTimeout as delay } from "node:timers/promises";
 import { agentSearchEndpoint } from "../src/agent-discovery.js";
 
 const queries = [
@@ -16,11 +17,18 @@ const queries = [
     contentType: "application/json"
   }
 ];
-const results = await Promise.all(queries.map(async ({ language, text, route, contentType }) => {
+
+function retryWindow(headers) {
+  const retryAfter = headers.get("Retry-After");
+  if (!retryAfter) return null;
+  const milliseconds = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
+  return Number.isFinite(milliseconds) ? Math.max(0, milliseconds) : null;
+}
+
+async function checkQuery({ text, route, contentType }) {
   const url = new URL(agentSearchEndpoint);
   const headers = { Accept: "text/markdown" };
   const method = contentType ? "QUERY" : "GET";
-  const probe = { language, route, method, contentType };
   let body;
   if (contentType) {
     url.search = "";
@@ -34,28 +42,48 @@ const results = await Promise.all(queries.map(async ({ language, text, route, co
       method, headers, body, redirect: "error", signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) {
-      const retryAfter = response.headers.get("Retry-After");
-      const retry = retryAfter && /^\d+$/.test(retryAfter) ? ` (retry after ${retryAfter} seconds)` : "";
+      const retryAfterMs = retryWindow(response.headers);
+      const retry = retryAfterMs === null ? "" : ` (retry after ${Math.ceil(retryAfterMs / 1000)} seconds)`;
       await response.body?.cancel();
-      return { ...probe, state: `hosted search returned HTTP ${response.status}${retry}` };
+      return { status: response.status, retryAfterMs, state: `hosted search returned HTTP ${response.status}${retry}` };
     }
     if (!/^text\/markdown(?:;|$)/i.test(response.headers.get("Content-Type") ?? "")) {
       await response.body?.cancel();
-      return { ...probe, state: "hosted search response lacks the Markdown media type" };
+      return { state: "hosted search response lacks the Markdown media type" };
     }
     const markdown = new TextDecoder("utf-8", { fatal: true }).decode(await response.arrayBuffer());
     const expected = new URL(route, url).href;
     const matches = [...markdown.matchAll(/^##\s+(https:\/\/[^\s]+)(?:\s+\(score:|\s*$)/gm)];
     const found = matches.some(([, source]) => source === expected);
     const state = found ? "retrieved canonical source" : `canonical source missing from ${new Set(matches.map(([, source]) => source)).size} distinct results`;
-    return { ...probe, state, found };
+    return { state, found };
   } catch (error) {
-    return { ...probe, state: `request or UTF-8 check failed (${error.name})` };
+    return { state: `request or UTF-8 check failed (${error.name})` };
   }
-}));
-
-for (const { language, method, contentType, route, state } of results) {
-  const transport = contentType ? `${method} (${contentType})` : method;
-  console.log(`${language} Search for Agents ${transport} probe for ${route}: ${state}.`);
 }
-if (results.some(({ found }) => !found)) process.exitCode = 1;
+
+const maxRetryAfterMs = 15000;
+let retriedThrottle = false;
+let completed = 0;
+let found = 0;
+for (const query of queries) {
+  const { language, contentType, route } = query;
+  const transport = contentType ? `QUERY (${contentType})` : "GET";
+  const label = `${language} Search for Agents ${transport} probe for ${route}`;
+  let result = await checkQuery(query);
+  if (result.status === 429 && !retriedThrottle && result.retryAfterMs !== null && result.retryAfterMs <= maxRetryAfterMs) {
+    console.log(`${label}: ${result.state}. Retrying this probe once.`);
+    retriedThrottle = true;
+    await delay(result.retryAfterMs);
+    result = await checkQuery(query);
+  }
+  console.log(`${label}: ${result.state}.`);
+  completed += 1;
+  if (result.found) found += 1;
+  if (result.status === 429) {
+    console.log(`Deferred ${queries.length - completed} further probes because the hosted search service is rate limited.`);
+    break;
+  }
+}
+console.log(`Search for Agents retrieved ${found} of ${queries.length} expected canonical pages.`);
+if (found !== queries.length) process.exitCode = 1;

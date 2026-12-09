@@ -31,16 +31,23 @@ const apiCatalog = {
   ]
 };
 const searchTerm = { type: "string", minLength: 1 };
+const retryAfterHeader = {
+  "Retry-After": { description: "Minimum delay in seconds or the HTTP date when a retry may be attempted.", schema: { type: "string" } }
+};
+const markdownFallback = `Read the bilingual page directory at ${siteOrigin}/llms.txt while waiting to retry.`;
 const searchResponses = {
   "200": {
     description: "Search results in Markdown. Matching passages include canonical source URLs and relevance scores.",
     content: { "text/markdown": { schema: { type: "string" } } }
   },
+  "429": {
+    description: `The hosted search service has rate limited this request. ${markdownFallback}`,
+    headers: retryAfterHeader,
+    content: { "text/plain": { schema: { type: "string" } } }
+  },
   "503": {
-    description: `The hosted index is temporarily unavailable. Read the bilingual page directory at ${siteOrigin}/llms.txt while waiting to retry.`,
-    headers: {
-      "Retry-After": { description: "Minimum delay before attempting the request again.", schema: { type: "string" } }
-    }
+    description: `The hosted index is temporarily unavailable. ${markdownFallback}`,
+    headers: retryAfterHeader
   },
   default: { description: "Search service error." }
 };

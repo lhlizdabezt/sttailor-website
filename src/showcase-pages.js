@@ -148,6 +148,48 @@ export const showcaseEntries = [
     related: ["/du-an/khach-hang-quoc-te/thu-va-nhan-do-khac-chuyen-di/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/dich-vu/quan-tay-may-do/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/gallery/chan-dung-khach-hang/"]
   },
   {
+    route: "/du-an/khach-hang-quoc-te/may-ao-khoac-cho-noi-se-mac/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Fitting a jacket for the climate where you will wear it", "Thử áo khoác theo khí hậu nơi bạn sẽ mặc"],
+    title: "Fitting a Jacket in Vietnam for a Cooler Climate | S.T Tailor",
+    description: "Choose cloth, lining and room for knitwear when ordering a jacket in Ho Chi Minh City to wear in a cooler climate. See Thái’s grey jacket.",
+    summary: [
+      "Thái, a Vietnamese client based in Germany, wears his grey jacket over a black roll-neck in this showroom portrait. If you are ordering in Ho Chi Minh City and will wear the jacket in a cooler climate, bring the layers you plan to wear at home.",
+      "Trong ảnh chụp tại nhà may, anh Thái, một khách người Việt sinh sống tại Đức, mặc áo khoác xám ngoài áo cổ lọ đen. Nếu đặt may tại TP. Hồ Chí Minh để mặc ở nơi có khí hậu mát hơn, hãy mang theo những lớp áo bạn dự định phối khi trở về."
+    ],
+    image: photoSource("thai-grey-jacket-seated"),
+    imageAlt: "Thái seated in a textured grey notch-lapel jacket over a black roll-neck | Anh Thái ngồi mặc áo khoác xám có vân, ve chữ K, bên ngoài áo cổ lọ đen",
+    collections: [],
+    details: [
+      ["Tell us where the jacket will be worn", "Cho nhà may biết bạn sẽ mặc áo ở đâu", "Describe a typical day in the jacket. If you will spend most of it indoors and commute in an overcoat, bring that coat to see how both shoulders sit together. If the jacket will be your outer layer in mild weather, ask to compare denser and lighter wool swatches with the same knit underneath.", "Hãy kể về một ngày thường mặc chiếc áo này. Nếu phần lớn thời gian ở trong nhà và bạn mặc thêm măng tô khi di chuyển, hãy mang măng tô đến để thử phần vai của hai lớp áo cùng lúc. Nếu dùng áo khoác làm lớp ngoài trong thời tiết dịu mát, hãy so mẫu len dệt sít và mẫu len nhẹ hơn với cùng một lớp áo len bên trong."],
+      ["Fit with the thickest layer you expect to wear", "Thử cùng lớp áo dày nhất dự định phối", "Try the jacket with your usual knit, then with a shirt if you will wear it that way. Fasten it and reach forward as you would at your desk. Check the upper sleeve and chest for pressure through the knit, then see how the collar and shoulder settle over the shirt. This gives the tailor a reference for the amount of room both combinations need.", "Hãy thử áo khoác với áo len thường mặc rồi đổi sang sơ mi nếu bạn cũng định phối theo cách đó. Cài áo và đưa tay ra trước như khi ngồi làm việc. Chú ý phần bắp tay và ngực có bị chật khi mặc áo len, rồi xem cổ và vai áo khoác nằm thế nào trên sơ mi. Hai lần thử giúp thợ may xác định độ rộng phù hợp cho cả hai cách phối."],
+      ["Record the layer and cloth at collection", "Ghi lại lớp áo phối cùng và mã vải khi nhận đồ", "Bring the same knit to the final try-on even if the weather is warm in Vietnam. Keep the cloth reference and the care instructions with your order details. If you later ask about matching trousers or another jacket, mention which layer we fitted over and how the jacket feels in regular use.", "Dù thời tiết ở Việt Nam đang nóng, hãy mang lại chiếc áo len đó khi thử lần cuối. Lưu mã vải và hướng dẫn bảo quản cùng thông tin đơn may. Nếu sau này muốn đặt thêm quần đồng bộ hoặc một áo khoác khác, hãy nhắc lại lớp áo đã dùng khi thử và cảm giác khi mặc chiếc áo khoác trong sinh hoạt thường ngày."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ao-khoac-xam-cua-anh-thai/thu-ao-khoac-voi-ao-len/", "/chon-vai-may-do/vai-len-y/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/cam-nang-may-do/thu-do-khi-du-lich/"]
+  },
+  {
+    route: "/san-pham/suit-do-gach-hai-manh/phoi-so-mi-va-giay/",
+    section: "suits-and-jackets",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Shirts and shoes for a brick-red suit", "Sơ mi và giày phối cùng suit đỏ gạch"],
+    title: "How to Style a Brick-Red Suit | S.T Tailor",
+    description: "See S.T Tailor’s brick-red two-piece with an ivory shirt. Compare shirt colours, shoes and accessories before your bespoke suit fitting.",
+    summary: [
+      "In the S.T Tailor photograph, an ivory shirt softens the contrast against the brick-red jacket, while the trousers continue the same colour below. Bring your proposed shirt and shoes to the fitting to check the palette and the proportions as a whole.",
+      "Trong ảnh của S.T Tailor, sơ mi màu ngà tạo độ tương phản dịu với áo khoác đỏ gạch, còn quần giữ cùng sắc đỏ cho cả bộ. Hãy mang sơ mi và giày dự định phối đến buổi thử để xem màu sắc và tỷ lệ trang phục khi mặc đầy đủ."
+    ],
+    image: "/media/2026/12/st-tailor-brick-red-two-piece-suit.webp",
+    imageAlt: "Brick-red two-piece suit with notch lapels and flap pockets, hung with matching trousers and an ivory shirt on a brass-toned rail. | Bộ suit hai mảnh đỏ gạch với ve chữ K và túi có nắp, treo trên giá màu đồng cùng quần đồng bộ và sơ mi màu ngà.",
+    collections: [],
+    details: [
+      ["Compare ivory with a crisper white", "So sánh màu ngà với màu trắng sáng", "Hold each shirt between the lapels under the same light. Ivory gives the warm red a softer edge, while white makes the outline of the neckline more pronounced. Try the collar open and fastened. If a tie is required, bring it to check the knot against the collar opening and the width of the lapels.", "Đặt từng chiếc sơ mi giữa hai ve áo dưới cùng một nguồn sáng. Màu ngà làm dịu sắc đỏ ấm, còn màu trắng khiến đường cổ nổi rõ hơn. Hãy thử khi mở cổ và khi cài kín. Nếu cần đeo cà vạt, hãy mang theo để xem nút thắt có cân với độ mở của cổ sơ mi và chiều rộng ve áo không."],
+      ["Let the shoes set the trouser length", "Chọn chiều dài quần theo đôi giày sẽ đi", "Compare dark brown and black shoes if the dress code allows either. Brown can continue the warm palette, while black gives a defined edge below the red. Wear the intended pair while we pin the hem. Check where the front of the trouser meets the instep and how much shoe is visible after you take a few steps.", "Nếu quy định trang phục cho phép, hãy thử cả giày nâu sẫm và giày đen. Giày nâu nối tiếp tông ấm, còn giày đen tạo đường nét rõ dưới ống quần đỏ. Hãy đi đúng đôi dự định dùng khi nhà may ghim lai. Quan sát nơi ống quần chạm mu giày và phần giày lộ ra sau khi đi vài bước."],
+      ["Check one accessory at a time", "Thử từng phụ kiện một", "The jacket already supplies most of the colour. At a daytime fitting, start with the shirt and shoes, then add a tie or a pocket square and look in a full-length mirror. If you will wear the suit indoors in the evening, compare the same combination under a warmer light before you settle on the accessories.", "Màu áo khoác đã là điểm nổi bật của bộ đồ. Khi thử ban ngày, hãy mặc sơ mi, đi giày rồi lần lượt thêm cà vạt hoặc khăn túi ngực và ngắm trong gương toàn thân. Nếu định mặc suit trong nhà vào buổi tối, hãy xem lại cách phối dưới nguồn sáng ấm hơn trước khi chọn phụ kiện."]
+    ],
+    related: ["/san-pham/suit-do-gach-hai-manh/", "/san-pham/so-mi-mau-nga-co-nhon/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/gallery/suit-va-blazer/"]
+  },
+  {
     route: "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/",
     section: "womenswear",
     source: "ShowcasePhotoStory.html",
@@ -208,6 +250,27 @@ export const showcaseEntries = [
     summary: ["A peaked yellow pocket square sets off the blue of this tailored jacket. The front photograph shows it with an open-collar shirt, while the three-quarter view pairs it with a pale blue tie and shows the shoulder and sleeve.", "Khăn túi ngực vàng xếp chóp làm nổi màu xanh của áo khoác may đo. Ảnh chính diện phối sơ mi mở cổ, còn góc ba phần tư phối cà vạt xanh nhạt và cho thấy đường vai, tay áo."],
     image: photoSource("blue-jacket-with-yellow-square-close-front"),
     imageAlt: "Blue jacket with a yellow pocket square and open-collar white shirt on a form | Áo khoác xanh phối khăn túi ngực vàng và sơ mi trắng mở cổ trên ma-nơ-canh"
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/chon-so-mi-va-quan-du-phong/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Spare shirts and trousers for a multi-day conference", "Sơ mi và quần dự phòng cho hội nghị nhiều ngày"],
+    title: "Spare Shirts and Trousers for a Multi-Day Conference | S.T Tailor",
+    description: "Plan tailored spares for a multi-day conference. Decide when a second shirt or matching trousers will help and what to check before handover.",
+    summary: [
+      "A fresh shirt can make the same jacket usable on a second day if the programme permits. The white shirt pictured here is a finished S.T Tailor example. Check the collar and cuffs on both shirts with the jacket, and decide early whether you need a second pair of trousers in the same cloth.",
+      "Nếu chương trình cho phép, bạn có thể mặc lại áo khoác vào ngày thứ hai với một chiếc sơ mi khác. Ảnh chụp một mẫu sơ mi trắng đã hoàn thiện tại S.T Tailor. Hãy thử cổ và măng sét của cả hai sơ mi cùng áo khoác, rồi sớm quyết định có cần may thêm quần bằng cùng chất vải không."
+    ],
+    image: "/media/2026/09/st-tailor-gallery-duk-9913.jpg",
+    imageAlt: "Folded white tailored shirt with checked fabric inside the cuff | Sơ mi trắng may đo gấp gọn, mặt trong măng sét có vải ca rô",
+    collections: [],
+    details: [
+      ["Choose what each person may need to change", "Xác định từng người cần thay món nào", "Start with the programme and the time between sessions. A spare shirt or blouse is practical when there is a long day or a change before dinner. If the second shirt will be worn for official photographs, compare its white or pale tone with the rest of the delegation under the same light. Try it with the actual tie, badge and jacket.", "Xem lịch trình và khoảng nghỉ giữa các phiên trước. Một chiếc sơ mi hoặc áo kiểu dự phòng tiện dùng khi lịch kéo dài cả ngày hoặc cần thay đồ trước tiệc tối. Nếu sẽ mặc áo thứ hai khi chụp ảnh chính thức, hãy so sắc trắng hoặc sắc sáng của áo với trang phục cả đoàn dưới cùng nguồn sáng. Thử với đúng cà vạt, thẻ tên và áo khoác sẽ dùng."],
+      ["Set aside matching trouser cloth early", "Dự trù vải cho quần đồng bộ từ đầu", "If the jacket has to match both pairs of trousers, ask the tailor to check how much cloth is available in the same dye lot before cutting. Bring the intended shoes when both pairs are marked for length. Compare the two finished hems side by side if they will be worn interchangeably.", "Nếu áo khoác cần đồng bộ với cả hai chiếc quần, hãy nhờ nhà may kiểm tra lượng vải còn lại trong cùng lô nhuộm trước khi cắt. Mang đôi giày dự định đi khi lấy dấu chiều dài cho cả hai chiếc. Nếu sẽ mặc luân phiên, hãy đặt hai lai quần đã hoàn thiện cạnh nhau để đối chiếu."],
+      ["Pack spares by wearer", "Xếp đồ dự phòng theo từng người", "At handover, lay out each person’s main outfit and spares. Check that the extra shirt works with the jacket cuffs and that the spare trousers match the jacket under the same light. Put the wearer’s approved label on the bag and keep each person’s pieces together if the group will dress away from the showroom.", "Khi nhận, hãy bày riêng trang phục chính và đồ dự phòng của từng người. Kiểm tra măng sét áo sơ mi dự phòng khi mặc cùng áo khoác, rồi so màu quần dự phòng với áo khoác dưới cùng nguồn sáng. Gắn nhãn theo tên đã thống nhất và xếp đồ của từng người vào cùng túi nếu cả đoàn sẽ thay đồ ở nơi khác."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/", "/cam-nang-may-do/dat-may-them-quan-cho-suit/", "/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/gallery/so-mi-may-do/"]
   },
   {
     route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-do-song-ngu/",

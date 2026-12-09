@@ -2831,7 +2831,11 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   font-family: var(--st-vietnamese);
 }
 .st-showcase h1 > [lang="vi"] { margin-top: 12px; font-size: max(21px, .42em); line-height: 1.3; letter-spacing: 0; }
-.st-showcase__collection > p { margin: 20px 0 0; }
+.st-showcase__collection > p {
+  margin: 20px 0 0;
+  font-size: var(--st-reading-size);
+  line-height: 1.7;
+}
 .st-showcase__lead > .st-showcase__action { margin-top: 24px; }
 .st-showcase :is(.st-showcase__portrait, .st-showcase__detail-photo, .st-showcase__photo-grid figure) { margin: 0; background: var(--showcase-mat); border: 1px solid var(--showcase-rule); }
 .st-showcase__portrait { padding: clamp(5px, 1.2vw, 16px); }
@@ -3715,9 +3719,14 @@ html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
   }
 }
 
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note) a:any-link {
+html body #main-content :is(
+  .stpr-card__copy, .stpr-priceboard__head, .st-showcase__collection p, .st-showcase__section p,
+  .st-showcase__hero-intro, .st-showcase__story-intro, .st-showcase--client-care .st-showcase-card__copy p,
+  .st-lux-provenance__cloth p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note
+) a:any-link {
   display: inline-block;
-  max-inline-size: 100%;
+  /* Leave room for punctuation immediately after a wrapped link. */
+  max-inline-size: calc(100% - .75em);
   padding: 0 .18em;
   border: 1px solid currentColor;
   border-radius: 0;
@@ -3727,7 +3736,11 @@ html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showca
   text-underline-offset: .15em;
   overflow-wrap: anywhere;
 }
-html body #main-content :is(.stpr-card__copy, .stpr-priceboard__head, .st-showcase__section p, .st-showcase--client-care .st-showcase-card__copy p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note) a:focus-visible {
+html body #main-content :is(
+  .stpr-card__copy, .stpr-priceboard__head, .st-showcase__collection p, .st-showcase__section p,
+  .st-showcase__hero-intro, .st-showcase__story-intro, .st-showcase--client-care .st-showcase-card__copy p,
+  .st-lux-provenance__cloth p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note
+) a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }

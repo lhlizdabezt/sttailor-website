@@ -13,6 +13,7 @@ let previousHeight;
 let previousUnavailable;
 let providerUnavailable = false;
 let hasReviews = false;
+let providerDeadline;
 let widgetUpdatePending = false;
 let waitingForReviewFonts = false;
 
@@ -81,7 +82,16 @@ function updateWidget() {
     item.toggleAttribute("data-review-linked", Boolean(quote?.querySelector("a[href]") || quote?.matches("a[href]")));
     if (!empty && !item.hidden) visibleReviews += 1;
   }
+  const hadReviews = hasReviews;
   hasReviews = visibleReviews > 0;
+  if (hasReviews) {
+    window.clearTimeout(providerDeadline);
+    providerUnavailable = false;
+  } else if (hadReviews) {
+    // The provider can replace its review list asynchronously. Give it time
+    // to repopulate before switching a previously loaded preview to retry.
+    armProviderDeadline();
+  }
   // This feed contains titles. Keep the bilingual heading precise even when
   // Tripadvisor supplies its own broader "Recent Traveler Reviews" label.
   for (const providerTitle of reviews?.querySelectorAll(":scope > .widSSPH11:not([data-review-heading])") ?? []) {
@@ -197,15 +207,21 @@ function scheduleWidgetUpdate() {
 }
 
 function showUnavailableNotice() {
+  window.clearTimeout(providerDeadline);
   providerUnavailable = true;
   shareReviewStatus();
+}
+
+function armProviderDeadline() {
+  window.clearTimeout(providerDeadline);
+  providerDeadline = window.setTimeout(showUnavailableNotice, 8000);
 }
 
 widget.addEventListener("focusout", scheduleWidgetUpdate);
 reviewSnippets.addEventListener("load", scheduleWidgetUpdate, true);
 reviewSnippets.addEventListener("error", scheduleWidgetUpdate, true);
 // The official script can load successfully without returning any excerpts.
-window.setTimeout(showUnavailableNotice, 8000);
+armProviderDeadline();
 new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,

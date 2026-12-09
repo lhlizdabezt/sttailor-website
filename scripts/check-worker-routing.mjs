@@ -40,6 +40,8 @@ test("public discovery advertises a read-only site search API", async () => {
   const { get, query } = spec.paths["/.well-known/search"];
   assert.ok(get.parameters.some(({ name, in: location, required }) => name === "q" && location === "query" && required));
   assert.equal(get.responses["200"].content["text/markdown"].schema.type, "string");
+  assert.equal(get.responses["429"].headers["Retry-After"].schema.type, "string");
+  assert.match(get.responses["429"].description, /https:\/\/sttailor\.com\/llms\.txt/);
   assert.equal(query.requestBody.required, true);
   const requestFormats = query.requestBody.content;
   assert.deepEqual(requestFormats["text/plain"].schema, { type: "string", minLength: 1 });
