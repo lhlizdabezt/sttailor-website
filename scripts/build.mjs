@@ -607,7 +607,6 @@ function transformHome(html) {
     <div class="st-home-editorial__intro">
       <h2 id="st-home-editorial-title">Explore S.T Tailor <span lang="vi">Khám phá S.T Tailor</span></h2>
       <p>At our Ho Chi Minh City showroom, we help you choose cloth, check the fit as you move and review the finish with you before collection.<span lang="vi">Tại nhà may ở TP. Hồ Chí Minh, chúng tôi cùng bạn chọn vải, kiểm tra độ vừa vặn khi cử động và xem lại các chi tiết hoàn thiện trước khi bạn nhận trang phục.</span></p>
-      <div><a class="st-showcase__action" href="${pureSilkCollection.route}">${pureSilkCollection.labels[0]}<span lang="vi">${pureSilkCollection.labels[1]}</span></a></div>
     </div>
     <div class="st-home-editorial__grid">
       ${destinations.map(([href, path, alt, altVi, name, nameVi, description, descriptionVi], index) => `<article class="st-home-editorial__frame">
@@ -619,12 +618,28 @@ function transformHome(html) {
       </article>`).join("\n")}
     </div>
   </section>`;
+  const featuredWork = `
+  <section class="st-home-work" aria-labelledby="st-home-work-title">
+    <h2 id="st-home-work-title">Inside the work<span lang="vi">Câu chuyện sau mỗi bộ trang phục</span></h2>
+    <div class="st-home-work__grid">
+      <article>
+        <h3>Vietnamese mulberry silk<span lang="vi">Lụa tơ tằm dâu Việt Nam</span></h3>
+        <p>See how the collarless ivory jacket sits over a sheer crossing layer, and how the narrow welt pockets keep the front smooth. Our silk producer has more than 35 years of experience working with mulberry silk.<span lang="vi">Khám phá cách áo khoác không cổ màu ngà phối với lớp áo mỏng vắt chéo, cùng hai túi viền hẹp giữ thân trước phẳng gọn. Đơn vị cung cấp lụa cho nhà may có hơn 35 năm kinh nghiệm sản xuất lụa tơ tằm dâu.</span></p>
+        <a class="st-showcase__action" href="${pureSilkCollection.route}">${pureSilkCollection.labels[0]}<span lang="vi">${pureSilkCollection.labels[1]}</span></a>
+      </article>
+      <article>
+        <h3>Tailoring for international clients<span lang="vi">May đo cho khách quốc tế</span></h3>
+        <p>Our work includes formalwear for national-level conferences in Vietnam, including ASEAN events. If you’re visiting Ho Chi Minh City, share your travel dates so we can plan fittings around your stay.<span lang="vi">S.T Tailor từng may lễ phục cho các hội nghị cấp quốc gia tại Việt Nam, trong đó có các sự kiện ASEAN. Nếu bạn sắp đến TP. Hồ Chí Minh, hãy cho chúng tôi biết ngày đến và ngày rời đi để sắp xếp các buổi thử đồ.</span></p>
+        <a class="st-showcase__action" href="/du-an/khach-hang-quoc-te/">Plan a fitting during your visit<span lang="vi">Sắp xếp buổi thử đồ trong chuyến đi</span></a>
+      </article>
+    </div>
+  </section>`;
   const guideStrip = `
   <a class="st-home-guide-strip" href="/cam-nang-may-do/">
     <strong>Cloth · fitting · alterations <small lang="vi">Chất liệu · thử đồ · chỉnh sửa</small></strong>
     <span>OPEN THE GUIDE <small lang="vi">XEM CẨM NANG</small><i aria-hidden="true">→</i></span>
   </a>`;
-  return html.replace(/\s*<\/section>\s*$/, `${editorial}${showcaseHubLinks()}${guideStrip}\n</section>`);
+  return html.replace(/\s*<\/section>\s*$/, `${editorial}${featuredWork}${showcaseHubLinks()}${guideStrip}\n</section>`);
 }
 
 function showroomMapFrame(width, height, descriptionId) {
@@ -750,7 +765,6 @@ const galleryAltText = {
   "st-tailor-gallery-duk-9733.jpg": "White pleated-front dress shirt and black trousers on a tailoring form, with brown shoes beside it | Sơ mi lễ phục trắng xếp ly cùng quần đen trên ma-nơ-canh, bên cạnh là đôi giày nâu",
   "sttailorhcm_3971189422263494295.jpg": "Black jacket with pale basting stitches and red patterned lining | Áo khoác đen có đường chỉ lược sáng màu và lớp lót đỏ họa tiết",
   "sttailorhcm_3971191631789221081.jpg": "Two-button navy jacket with a flap pocket and a jetted pocket | Áo khoác navy hai khuy với một túi nắp và một túi viền",
-  "st-tailor-gallery-client-charcoal-suit.jpg": "Client wearing a charcoal tailored suit in the showroom | Khách hàng mặc suit xám than may đo tại showroom",
   "st-tailor-gallery-navy-formal-front.jpg": "Client in a navy formal suit, front view | Khách hàng mặc suit lễ phục xanh navy, góc chính diện",
   "st-tailor-archive-navy-formal-back.jpg": "Client in a navy formal suit, back view | Khách hàng mặc suit lễ phục xanh navy, góc phía sau",
   "st-tailor-archive-navy-formal-profile.jpg": "Client in a navy formal suit, side profile | Khách hàng mặc suit lễ phục xanh navy, góc nghiêng",
@@ -1083,7 +1097,7 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
         <p class="st-gallery-album__kicker">${photos} ${photos === 1 ? "photograph" : "photographs"}<span lang="vi">${photos} ảnh</span></p>
         <h1 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h1>
         ${galleryCloseUpCount(closeUps)}
-        <a class="st-gallery-album__guide" href="#album-photographs">View the photographs<span lang="vi">Xem hình ảnh</span></a>
+        <a class="st-gallery-album__guide st-gallery-album__guide--primary" href="#album-photographs">View the photographs<span lang="vi">Xem hình ảnh</span></a>
       </div>
       <figure class="st-gallery-album__cover">${image}${coverCaption}</figure>
     </header>
@@ -1409,6 +1423,16 @@ function galleryCloseUpMetadata(html) {
   });
 }
 
+function galleryPhotographMetadata(html, primaryImage) {
+  return localImageTags(html).map(([tag, src]) => {
+    const contentUrl = `https://sttailor.com${src}`;
+    if (contentUrl === primaryImage.contentUrl) return { "@id": primaryImage["@id"] };
+    const [name, alternateName] = xmlUnescape(tag.match(/\balt="([^"]+)"/)?.[1] ?? "").split(" | ");
+    if (!name || !alternateName) throw new Error(`Gallery photograph needs bilingual image metadata: ${src}`);
+    return { "@type": "ImageObject", contentUrl, name, alternateName };
+  });
+}
+
 function leadImagePreload(html) {
   // Use the same source and sizes as the picture the browser will render.
   // The home page handles its portrait crop with a separate media query.
@@ -1528,23 +1552,24 @@ if (buildRevision !== "local" && !previousPages) console.warn("Previous sitemap 
 const sharedContentModified = "2026-11-27";
 // Advance the relevant date when transformed copy changes, not for build fixes.
 const derivedContentModified = {
-  "Home.html": "2026-11-22",
+  "Home.html": "2026-12-09",
   "About.html": "2026-11-30",
   "Gallery.html": "2026-11-30", "Payment.html": "2026-11-28",
   "ClientCare.html": "2026-11-28", "Returns.html": "2026-11-28", "Shipping.html": "2026-11-30",
   "Terms.html": "2026-10-18", "Privacy.html": "2026-10-18"
 };
 const photoStorySources = [
-  "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
+  "src/showcase-pages.js", "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js"
 ];
 const derivedContentInputs = {
+  "Home.html": ["src/garment-collections.js"],
   "About.html": ["src/portfolio-stories.js", "source/tripadvisor-widget.html", "src/scripts/tripadvisor.js"],
   "Gallery.html": ["source/media", "src/gallery-albums.js", ...photoStorySources],
   "FittingFilm.html": ["src/fitting-film.js", "source/video"],
-  "ShowcaseGarments.html": ["src/showcase-pages.js", ...photoStorySources],
-  "ShowcaseProjects.html": ["src/showcase-pages.js", ...photoStorySources],
+  "ShowcaseGarments.html": photoStorySources,
+  "ShowcaseProjects.html": photoStorySources,
   "ShowcaseNinaCampos.html": ["src/commission-stories.js"],
   "ShowcaseNinaCamposTwoPortraits.html": ["src/commission-stories.js", "src/showcase-pages.js"],
   "ShowcasePaleWomensPleatedSuit.html": ["src/commission-stories.js", "src/showcase-pages.js"],
@@ -1718,9 +1743,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
   if (isGallery) {
-    webPage.image = editorialImagePaths(body).map((src) => src === shareImage
-      ? { "@id": primaryImageOfPage["@id"] }
-      : `https://sttailor.com${src}`);
+    webPage.image = galleryPhotographMetadata(body, primaryImageOfPage);
     const closeUpImages = galleryCloseUpMetadata(body);
     if (closeUpImages.length) webPage.associatedMedia = closeUpImages;
     const album = galleryAlbums.find((entry) => entry.route === route);

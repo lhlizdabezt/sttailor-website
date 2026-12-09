@@ -107,6 +107,25 @@ html body #main-content .st-gallery-page--single .st-gallery-album {
 
 .st-gallery-album__title > .st-gallery-album__guide { margin-block-start: 18px; margin-inline-end: 10px; }
 
+html body #main-content .st-gallery-album__guide--primary {
+  min-block-size: 54px;
+  padding-inline: 18px;
+  border-color: var(--album-rule);
+  background: var(--album-accent);
+  color: var(--album-paper);
+  -webkit-text-fill-color: currentColor;
+}
+
+html body #main-content .st-gallery-album__guide--primary > [lang="vi"] {
+  margin-block-start: 3px;
+  color: inherit;
+  font-size: .94em;
+}
+
+html body #main-content .st-gallery-album__guide--primary:focus-visible {
+  outline-color: var(--album-accent);
+}
+
 html body #main-content .st-gallery-album__kicker {
   margin: 0 0 15px;
   color: var(--album-accent);

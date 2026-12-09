@@ -26,6 +26,7 @@ const whiteStandCollarShirt = "/san-pham/so-mi-trang-co-dung/";
 const lilacPatternedBlouse = "/san-pham/ao-tim-nhat-hoa-tiet/";
 const tealSetFitting = "/du-an/thu-trang-phuc-xanh-co-vit/";
 const thaiGreyJacket = "/du-an/ao-khoac-xam-cua-anh-thai/";
+const thaiGreyJacketCrop = "/media/2026/09/st-tailor-gallery-client-charcoal-suit.jpg";
 
 export const photoCollections = [
   ...decemberShirtCollections,
@@ -34,11 +35,12 @@ export const photoCollections = [
   {
     id: "anh-thai-ao-khoac-xam", route: thaiGreyJacket, album: "appointments",
     labels: ["Thái’s grey jacket", "Áo khoác xám của anh Thái"],
-    summary: ["Thái, a Vietnamese client based in Germany, wears a textured grey jacket over a black roll-neck. Three showroom photographs show the jacket from the front and side, standing and seated.", "Anh Thái, một khách hàng người Việt sinh sống tại Đức, phối áo khoác xám có vân với áo cổ lọ đen. Ba ảnh tại nhà may ghi lại góc chính diện và góc nghiêng khi anh đứng và ngồi."],
+    summary: ["Thái, a Vietnamese client based in Germany, wears a textured grey jacket over a black roll-neck. Three showroom photographs show the jacket from the front and side, standing and seated. A detail crop brings the sleeve and trouser pleat closer.", "Anh Thái, một khách hàng người Việt sinh sống tại Đức, phối áo khoác xám có vân với áo cổ lọ đen. Ba ảnh tại nhà may ghi lại góc chính diện và góc nghiêng khi anh đứng và ngồi. Ảnh cận cho thấy rõ hơn tay áo và ly quần."],
     photos: [
       ["thai-grey-jacket-seated", "Thái seated in a textured grey notch-lapel jacket and black roll-neck, with one foot on the stool rung.", "Anh Thái ngồi mặc áo khoác xám có vân, ve chữ K và áo cổ lọ đen, một chân đặt trên thanh ngang của ghế."],
       ["thai-grey-jacket-standing-profile", "Full-length side view of Thái in a grey jacket, dark cuffed trousers and black lace-up shoes.", "Góc nghiêng toàn thân anh Thái mặc áo khoác xám, quần tối màu lai lật và giày đen buộc dây."],
-      ["thai-grey-jacket-three-quarter", "Thái looks down in an open grey jacket, with sleeve buttons and a front trouser pleat visible.", "Anh Thái nhìn xuống khi mặc áo khoác xám mở vạt, để lộ hàng khuy tay áo và ly trước của quần."]
+      ["thai-grey-jacket-three-quarter", "Thái looks down in an open grey jacket, with sleeve buttons and a front trouser pleat visible.", "Anh Thái nhìn xuống khi mặc áo khoác xám mở vạt, để lộ hàng khuy tay áo và ly trước của quần."],
+      [thaiGreyJacketCrop, "Detail of Thái’s open grey jacket, black roll-neck and front trouser pleat.", "Ảnh cận áo khoác xám mở vạt, áo cổ lọ đen và ly trước quần của anh Thái."]
     ]
   },
   {
@@ -438,7 +440,11 @@ export function photoSource(file) {
   return file.startsWith("/") ? file : "/media/2026/11/st-tailor-" + file + ".webp";
 }
 
-export const galleryCloseUps = new Map([...showroomDetailCloseUps, ...decemberShirtCloseUps]);
+export const galleryCloseUps = new Map([
+  ...showroomDetailCloseUps,
+  ...decemberShirtCloseUps,
+  [thaiGreyJacketCrop, ["thai-grey-jacket-three-quarter", "See the jacket and trouser pleat up close", "Xem cận áo khoác và ly quần"]]
+]);
 
 export const photoStoryPages = stories.map((story) => {
   const collections = photoCollections.filter(({ route }) => route === story.route);

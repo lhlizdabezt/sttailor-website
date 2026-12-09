@@ -5,6 +5,9 @@ Owner-confirmed baseline reviewed on 12 October 2026. This file contains public 
 | Field | Approved value |
 | --- | --- |
 | Display name | S.T Tailor |
+| Registered business | SON THINH TMDV COMPANY LIMITED / CÔNG TY TNHH TMDV SƠN THỊNH |
+| Public tax ID | 0319232823 |
+| Company registration date | 24 October 2025 / 24 tháng 10 năm 2025 |
 | Business | Bespoke and made-to-measure tailoring, fittings and clothing alterations for men and women |
 | Address, English | 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City, Vietnam |
 | Address, Vietnamese | Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam |
@@ -41,7 +44,7 @@ The Contact page has six direct channels: telephone, email, Messenger, Zalo, Ins
 - Preserve Vietnamese diacritics, UTF-8 encoding and language attributes. Check both Chromium and WebKit layouts; WebKit emulation does not establish physical iPhone or iPad compatibility.
 - Website content remains Vietnamese and English. WhatsApp business copy is English.
 - Preserve original logo colors. Use Tailor or Tailoring in brand copy.
-- Describe European cloth, including Vitale Barberis Canonico, and Vietnamese silk from a producer with more than 35 years of mulberry silk experience. Describe fibre content, origin and finishes for the selected cloth using its available documentation.
+- Describe European cloth, including Vitale Barberis Canonico, and Vietnamese silk from a producer with more than 35 years of mulberry silk experience. Discuss fibre content, origin and finishes for the selected cloth using its available documentation. Attribute origin, environmental or safety certifications only to the cloths covered by the specific supporting record.
 - The tailoring archive records ASEAN conference occasions in the 2000s. The owner also confirms work for Vietnamese and international guests at other Southeast Asian meetings, national-level events and government conferences in Vietnam.
 - Payment uses one method band for VND cash, bank transfer or QR, cards, and Apple Pay, Google Pay or Samsung Pay through supported NFC cards and terminals. Card types include credit, debit, prepaid and charge cards. The showroom list includes Visa (Visa Debit and Visa Electron), Mastercard (Debit Mastercard and Maestro), American Express, JCB, UnionPay, Discover, Diners Club International, RuPay and NAPAS. Do not reintroduce PayPal, Wise or international transfer-wallet services.
 - Client Care remains concise and bilingual; preserve the approved policy essentials without a references section or mandatory written-confirmation wording.

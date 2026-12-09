@@ -43,6 +43,90 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/du-an/khach-hang-quoc-te/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Tailoring for clients visiting from abroad", "May đo cho khách từ nước ngoài"],
+    title: "Bespoke Tailoring for Clients Visiting Vietnam | S.T Tailor",
+    description: "See client fittings and garment handovers at S.T Tailor. Plan a bespoke order around your visit to Ho Chi Minh City or trip home to Vietnam.",
+    summary: [
+      "A showroom photograph captures a client receiving a finished order at S.T Tailor. If you live abroad, tell us which days you will be in Ho Chi Minh City and when you need the outfit. We can then discuss the pieces you have in mind and the time available for fittings.",
+      "Ảnh tại nhà may ghi lại lúc khách nhận trang phục đã hoàn thiện ở S.T Tailor. Nếu đang sống ở nước ngoài, hãy cho chúng tôi biết những ngày bạn có mặt tại TP. Hồ Chí Minh và ngày cần mặc. Nhà may sẽ cùng bạn trao đổi về từng món dự định may và thời gian có thể dành cho các buổi thử."
+    ],
+    image: "/media/2026/09/st-tailor-gallery-international-client-one.jpg",
+    imageAlt: "Client and S.T Tailor team member shake hands at a showroom garment handover | Khách và đại diện S.T Tailor bắt tay khi bàn giao trang phục tại nhà may",
+    collections: [],
+    details: [
+      ["From your first message to the first fitting", "Từ tin nhắn đầu tiên đến buổi thử đầu", "Mention the main piece first, such as a suit, dress or jacket, and tell us where you will wear it. Photos of pieces you already own are especially helpful if you can point to a collar, shoulder or trouser line you like. At the showroom, we can compare cloth in person and work out which parts of the fit to prioritise, using English or Vietnamese as you prefer.", "Hãy nêu món chính trước, chẳng hạn như suit, đầm hoặc áo khoác, và cho biết bạn sẽ mặc ở đâu. Ảnh trang phục bạn đang có sẽ hữu ích hơn nếu chỉ rõ kiểu cổ, đường vai hoặc dáng quần bạn thích. Khi đến nhà may, chúng tôi có thể cùng bạn xem mẫu vải trực tiếp và xác định những điểm cần ưu tiên khi thử, bằng tiếng Anh hoặc tiếng Việt tùy bạn."],
+      ["Let the intended wardrobe guide the fitting", "Thử đồ cùng những món bạn sẽ mặc", "In our client archive, Thái, a Vietnamese client based in Germany, wears his grey jacket over a black roll-neck. The standing and seated portraits show how the same jacket sits with that layer in place. Bring a layer of similar thickness to the first fitting if the clothes you will wear with your jacket are at home.", "Trong bộ ảnh khách hàng của nhà may, anh Thái, một khách người Việt sinh sống tại Đức, mặc áo khoác xám ngoài áo cổ lọ đen. Ảnh đứng và ngồi cho thấy phom áo khoác thay đổi thế nào khi mặc cùng lớp áo đó. Nếu các món dự định phối đang để ở nhà, hãy mang một lớp áo có độ dày tương tự đến buổi thử đầu tiên."],
+      ["Make time to try on the finished pieces", "Dành thời gian mặc thử đồ hoàn thiện", "If the garments will travel with you, plan collection early enough to try on the complete outfit before you pack. If you will leave the city before collection, discuss a later visit or an available delivery option before you place the order. For a wedding or another fixed occasion, decide which piece you need on the day and which can follow later.", "Nếu sẽ mang trang phục theo khi đi xa, hãy sắp lịch nhận đủ sớm để mặc thử cả bộ trước khi xếp hành lý. Nếu rời thành phố trước ngày nhận, hãy trao đổi về lần ghé tiếp theo hoặc phương án giao phù hợp trước khi đặt may. Với lễ cưới hoặc sự kiện có ngày cố định, hãy xác định món nào cần mặc hôm đó và món nào có thể nhận sau."]
+    ],
+    related: ["/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/"]
+  },
+  {
+    route: "/du-an/khach-hang-quoc-te/ve-viet-nam-du-le-cuoi/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Tailoring for a family wedding in Vietnam", "May đo khi về Việt Nam dự lễ cưới gia đình"],
+    title: "Returning to Vietnam for a Family Wedding | S.T Tailor",
+    description: "Plan suit or occasionwear fittings in Ho Chi Minh City when you return to Vietnam for a family wedding. Build the order around the first ceremony.",
+    summary: [
+      "If you are returning to Vietnam for a family wedding, work back from the first part of the event in which you take part. The S.T Tailor photograph shows a finished white trouser suit in wear, an example to consider when planning tailored separates for your own occasion.",
+      "Nếu về Việt Nam dự lễ cưới gia đình, hãy tính ngược từ phần lễ đầu tiên bạn sẽ tham gia. Ảnh của S.T Tailor ghi lại một bộ suit quần trắng đã hoàn thiện khi mặc, để bạn tham khảo nếu muốn phối các món may đo cho dịp của mình."
+    ],
+    image: "/media/2026/09/st-tailor-client-womens-white-suit.jpg",
+    imageAlt: "Client in a white trouser suit and pink top on a palm-lined promenade | Khách mặc suit quần trắng và áo hồng trên lối đi có hàng cọ",
+    collections: [],
+    details: [
+      ["Ask which part of the wedding sets the dress code", "Hỏi rõ yêu cầu trang phục ở từng phần lễ", "A family ceremony and an evening reception can have different requirements. Ask the family which outfit they would like for the ceremony and whether a change makes sense before the reception. If you will wear áo dài for the ceremony and change later, plan the fitting around the separate outfit you would like made. Give the tailor the first date and time you need that outfit.", "Lễ gia đình và tiệc tối có thể có yêu cầu trang phục khác nhau. Hãy hỏi gia đình muốn bạn mặc gì trong phần lễ và có nên thay trước tiệc không. Nếu mặc áo dài khi làm lễ rồi thay đồ sau đó, hãy lên lịch thử cho bộ thứ hai bạn muốn đặt may. Cho thợ may biết ngày và giờ sớm nhất cần mặc bộ đó."],
+      ["Fit the outfit with the rest of the wedding wardrobe", "Thử đồ cùng giày và áo phối cho lễ cưới", "Bring the shoes and layers you will use for each part of the day. A suit jacket can sit differently over a silk blouse than over a thicker top. If you plan to change shoes between the ceremony and reception, try the trousers with both pairs and decide which pair should set the final hem.", "Hãy mang theo giày và áo phối dùng trong từng phần của ngày cưới. Áo khoác suit có thể rủ khác khi mặc ngoài áo kiểu lụa so với khi phối áo dày hơn. Nếu sẽ đổi giày từ phần lễ sang tiệc, hãy thử quần với cả hai đôi và chọn đôi làm mốc khi chốt lai."],
+      ["Prioritise the piece needed on the day", "Ưu tiên món cần mặc trong ngày cưới", "Family visits and travel between cities can leave gaps in the fitting schedule. Ask which pieces can be ready for the wedding after a final try-on. If a second piece would leave too little time, discuss finishing it for a later collection or using something you already own with the main piece.", "Lịch thăm gia đình và di chuyển giữa các thành phố có thể làm các buổi thử cách xa nhau. Hãy hỏi nhà may món nào có thể hoàn thiện và thử lần cuối kịp ngày cưới. Nếu thêm món thứ hai khiến lịch quá sát, hãy trao đổi về việc nhận món đó sau hoặc phối món chính với đồ bạn đang có."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/", "/dich-vu/le-phuc-cuoi/", "/san-pham/suit-nu-trang/"]
+  },
+  {
+    route: "/du-an/khach-hang-quoc-te/thu-va-nhan-do-khac-chuyen-di/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Fitting and collecting on separate trips", "Thử và nhận trang phục ở hai chuyến đi"],
+    title: "Bespoke Fittings Across Two Visits to Vietnam | S.T Tailor",
+    description: "Arrange a first tailoring fitting in Ho Chi Minh City and plan final checks on a later visit, with guidance on fit changes, storage and handover.",
+    summary: [
+      "Some clients can return to Ho Chi Minh City for a final fitting and collection on a later trip. Use the first visit to agree on the garment and note what still needs checking. This view of Thái’s grey jacket shows the sort of outer layer and shoes worth bringing back to the next fitting.",
+      "Một số khách có thể trở lại TP. Hồ Chí Minh để thử lần cuối và nhận đồ trong chuyến sau. Hãy dùng chuyến đầu để thống nhất mẫu và ghi lại những điểm cần xem lại. Góc chụp áo khoác xám của anh Thái cho thấy kiểu áo phối cùng và đôi giày nên mang lại ở buổi thử sau."
+    ],
+    image: photoSource("thai-grey-jacket-standing-profile"),
+    imageAlt: "Thái in profile wearing a grey jacket, dark cuffed trousers and black lace-up shoes | Anh Thái nhìn nghiêng, mặc áo khoác xám, quần tối màu lai lật và giày đen buộc dây",
+    collections: [],
+    details: [
+      ["Decide what can be finished between visits", "Thống nhất phần có thể hoàn thiện giữa hai chuyến", "Share the date of your next visit and explain whether you will wear the outfit immediately after you return. Ask which decisions, such as cloth and pocket style, can be settled at the first visit and which measurements or hems the tailor would prefer to check again. If your next trip is uncertain, ask how long the showroom can keep a garment and discuss a handover plan.", "Hãy cho nhà may biết ngày dự kiến ghé lại và bạn có cần mặc trang phục ngay khi trở về không. Hỏi những phần có thể chốt ở chuyến đầu, như chọn vải và kiểu túi, và phần số đo hay đường lai nào thợ may muốn kiểm tra lại. Nếu chưa chắc lịch chuyến sau, hãy hỏi nhà may có thể giữ đồ trong bao lâu và trao đổi cách nhận."],
+      ["Repeat the first fitting with the same layers", "Mang lại các lớp áo đã mặc ở buổi thử đầu", "Bring the same shoes, trousers and layers if they determined the fitting. Tell the tailor if your measurements or plans have changed. Try closing the jacket, then sit down and reach forward. If the cloth pulls differently from the first visit, show the tailor where you feel it before the garment is pressed and packed.", "Hãy mang lại giày, quần và các lớp áo đã dùng khi thử nếu chúng ảnh hưởng đến phom. Cho thợ may biết nếu số đo hoặc dự định mặc đã thay đổi. Thử cài áo khoác rồi ngồi xuống và đưa tay ra trước. Nếu vải căng khác lần đầu, hãy chỉ vị trí bạn cảm nhận được trước khi nhà may là và đóng gói đồ."],
+      ["Choose how you will collect each piece", "Chọn cách nhận từng món", "Allow time for the final try-on before your flight. If you can take the jacket now and the trousers need more work, discuss which pieces to collect and which to send later. Keep the order reference so the showroom can identify the remaining pieces if your dates change.", "Hãy dành thời gian thử lần cuối trước chuyến bay. Nếu có thể lấy áo khoác trước nhưng quần còn phải chỉnh, hãy trao đổi món nào nhận trực tiếp và món nào gửi sau. Giữ thông tin nhận diện đơn để nhà may dễ đối chiếu phần còn lại nếu lịch của bạn thay đổi."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ao-khoac-xam-cua-anh-thai/thu-ao-khoac-voi-ao-len/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/nhan-tai-nha-may-va-gui-phan-con-lai/", "/cam-nang-may-do/nhan-trang-phuc-may-do/"]
+  },
+  {
+    route: "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/",
+    section: "womenswear",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Collarless ivory silk jacket", "Áo khoác lụa màu ngà không cổ"],
+    title: "Collarless Ivory Mulberry Silk Jacket | S.T Tailor",
+    description: "See the shaped fronts, narrow welt pockets and sheer crossover layer of S.T Tailor’s collarless ivory jacket in Vietnamese mulberry silk.",
+    summary: [
+      "The collarless jacket from our 100% Vietnamese mulberry silk collection frames a sheer crossover layer. Two narrow welt pockets sit near the hips. The curved front edges open below the waist and leave part of the layer underneath in view.",
+      "Áo khoác không cổ thuộc bộ sưu tập 100% lụa tơ tằm Việt Nam của nhà may, phối cùng lớp áo mỏng bắt chéo. Hai túi viền hẹp nằm gần hông. Mép hai vạt cong mở dần dưới eo, để lộ một phần lớp áo bên trong."
+    ],
+    image: "/media/2026/12/st-tailor-100-percent-silk-collection.webp",
+    imageAlt: "Collarless ivory silk jacket with narrow welt pockets over a sheer crossover layer | Áo khoác lụa màu ngà không cổ có túi viền hẹp, phối lớp áo mỏng bắt chéo bên trong",
+    collections: [],
+    details: [
+      ["The neckline works with the layer beneath", "Đường cổ phối cùng lớp áo bên trong", "The jacket’s neckline leaves the diagonal of the crossover in view. Try the intended underlayer with the jacket on, then sit and turn slightly. If the crossover rides upward or shifts into the jacket opening, bring that change to the tailor’s attention so the two pieces can be checked together.", "Đường cổ áo khoác để lộ nếp chéo của lớp mặc trong. Hãy thử đúng lớp áo dự định phối cùng áo khoác, rồi ngồi và xoay nhẹ người. Nếu phần bắt chéo bị kéo lên hoặc xô vào giữa hai vạt, hãy chỉ cho thợ may để kiểm tra phom của cả hai lớp."],
+      ["Keep the pocket and the front edge in balance", "Cân đối vị trí túi và đường vạt áo", "The horizontal pocket openings sit near the curved fronts. At a fitting, check their height against the waistband or skirt waist you will wear with the jacket. If you plan to carry a small card or key, test the pocket with it in place and look for a visible mark or a change in how the front falls.", "Miệng túi ngang nằm gần đường cong hai vạt. Khi thử, hãy xem độ cao của túi so với cạp quần hoặc eo chân váy dự định phối. Nếu muốn để thẻ nhỏ hoặc chìa khóa, hãy đặt món đó vào túi và xem mặt vải có hằn hay vạt áo có thay đổi độ rủ không."],
+      ["Check each layer before choosing the cloth", "Kiểm tra từng lớp trước khi chọn vải", "Ivory silk can look different against the layers underneath in window light and in photographs. Compare a swatch over the colour you intend to wear and discuss the lining separately. Ask to review the available fibre and origin documentation for the chosen silk, and bring the jacket and crossover layer together when you check the final fit.", "Lụa màu ngà có thể lên sắc khác trên từng lớp áo dưới ánh sáng cửa sổ và khi chụp ảnh. Hãy đặt mẫu lụa lên màu áo bạn định mặc và trao đổi riêng về lớp lót. Bạn có thể xem tài liệu hiện có về thành phần sợi và xuất xứ của mẫu lụa đã chọn. Khi thử lần cuối, hãy mặc cùng lúc áo khoác và lớp áo bắt chéo."]
+    ],
+    related: ["/san-pham/bo-suu-tap-lua-100/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/", "/bao-quan-giat-la/bao-quan-trang-phuc-lua/"]
+  },
+  {
     route: "/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-ngan/",
     section: "shirts-and-trousers",
     source: "ShowcasePhotoStory.html",

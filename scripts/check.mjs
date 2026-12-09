@@ -212,10 +212,20 @@ for (const route of expectedRoutes) {
   }
   if (route.startsWith(galleryRoute)) {
     const declaredPhotos = (pageSchema?.image ?? []).map((image) =>
-      image?.["@id"] === primaryPhoto?.["@id"] ? primaryPhoto?.url : image);
-    const visiblePhotos = [...pageEditorialImages.get(route)].map((src) => `https://sttailor.com${src}`);
-    if (JSON.stringify(declaredPhotos) !== JSON.stringify(visiblePhotos)) {
+      image?.["@id"] && image["@id"] === primaryPhoto?.["@id"] ? primaryPhoto : image);
+    const imageSources = pageEditorialImages.get(route);
+    const visiblePhotos = [...mainContent.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^"?#]+)"[^>]*>/gi)]
+      .filter(([, src]) => imageSources.has(src))
+      .map(([tag, src]) => [
+        `https://sttailor.com${src}`, decodeAttributes(tag.match(/\balt="([^"]+)"/)?.[1] ?? "")
+      ]);
+    if (declaredPhotos.length !== visiblePhotos.length || visiblePhotos.length !== imageSources.size ||
+        visiblePhotos.some(([url], index) => declaredPhotos[index]?.contentUrl !== url)) {
       failures.push(`Gallery structured data must list the visible photographs once and in order: ${route}`);
+    }
+    if (declaredPhotos.some((photo, index) => photo?.["@type"] !== "ImageObject" || !photo.name || !photo.alternateName ||
+        `${photo.name} | ${photo.alternateName}` !== visiblePhotos[index]?.[1])) {
+      failures.push(`Gallery image metadata must match each photograph's bilingual alt text: ${route}`);
     }
   }
   const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
@@ -893,7 +903,7 @@ for (const { id, route, cover } of galleryAlbums) {
     albumIntroPairs.length !== 2 || !albumIntro.includes("st-gallery-album__context")) {
     failures.push(`Album needs unique introductory copy and a direct way back to the Gallery: ${route}`);
   }
-  if (!album.includes('href="#album-photographs"') || !album.includes('<h2 id="album-photographs" class="st-gallery-album__photos-title" tabindex="-1">')) {
+  if (!album.includes('class="st-gallery-album__guide st-gallery-album__guide--primary" href="#album-photographs"') || !album.includes('<h2 id="album-photographs" class="st-gallery-album__photos-title" tabindex="-1">')) {
     failures.push(`Album is missing its keyboard-accessible link to the photographs: ${route}`);
   }
   const seriesIndex = album.match(/<details class="st-gallery-series-index st-gallery-series-index--album">([\s\S]*?)<\/details>/)?.[1] ?? "";
