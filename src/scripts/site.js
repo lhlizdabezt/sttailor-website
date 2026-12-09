@@ -1,5 +1,12 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
+const breadcrumbTrail = document.querySelector(".st-breadcrumb__trail--deep");
+breadcrumbTrail?.addEventListener("focusin", ({ target }) => {
+  if (target.matches("a:focus-visible") && window.matchMedia("(max-width: 600px)").matches) {
+    // A partially visible link can receive focus without Edge scrolling the strip.
+    target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  }
+});
 const tripadvisorEmbed = document.querySelector(".st-tripadvisor__embed");
 let reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 

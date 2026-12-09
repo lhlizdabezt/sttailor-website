@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { transformSync as transformJavaScript } from "esbuild";
 import { Features, transform } from "lightningcss";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -85,6 +86,21 @@ function minifyCss(options) {
   // Keep traditional width breakpoints for Safari versions that predate
   // media query range syntax, including after route-specific pruning.
   return transform({ ...options, include: Features.MediaRangeSyntax });
+}
+
+function writeBrowserScript(filename, source, format) {
+  const href = `/scripts/${filename}`;
+  const { code } = transformJavaScript(source, {
+    sourcefile: filename,
+    format,
+    target: "safari15.4",
+    minify: true,
+    charset: "utf8"
+  });
+  const versionedHref = fingerprintedAsset(href, code);
+  writeFileSync(path.join(dist, versionedHref.slice(1)), code, "utf8");
+  writeFileSync(path.join(dist, href.slice(1)), code, "utf8");
+  return versionedHref;
 }
 
 function imageSourceSet(candidates) {
@@ -325,7 +341,8 @@ function breadcrumbNavigation(trail) {
       ? `<li><span class="st-breadcrumb__current" aria-current="page">${label}</span></li>`
       : `<li><a href="${href}">${label}</a></li>`;
   });
-  return `<nav class="st-breadcrumb" aria-label="Breadcrumb | Đường dẫn trang"><ol>${items.join("")}</ol></nav>`;
+  const trailClass = trail.length > 3 ? ' class="st-breadcrumb__trail--deep"' : "";
+  return `<nav class="st-breadcrumb" aria-label="Breadcrumb | Đường dẫn trang"><ol${trailClass}>${items.join("")}</ol></nav>`;
 }
 
 function showcaseHubLinks() {
@@ -2084,9 +2101,7 @@ let productionCss = minifyCss({
 }).code.toString();
 writeFileSync(path.join(root, "CustomCSS-Full.css"), fullCustomCss, "utf8");
 const siteScript = readFileSync(path.join(root, "src", "scripts", "site.js"), "utf8");
-scriptHref = fingerprintedAsset("/scripts/site.js", siteScript);
-writeFileSync(path.join(dist, scriptHref.slice(1)), siteScript, "utf8");
-writeFileSync(path.join(dist, "scripts", "site.js"), siteScript, "utf8");
+scriptHref = writeBrowserScript("site.js", siteScript, "esm");
 
 const routeLastModified = new Map();
 for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of routes) {
@@ -2175,11 +2190,9 @@ for (const [route, sourceFile] of routes) {
 writeFileSync(path.join(dist, "404.html"), notFoundDocument, "utf8");
 writeFileSync(path.join(dist, "not-found.html"), notFoundDocument, "utf8");
 const tripadvisorScript = readFileSync(path.join(root, "src", "scripts", "tripadvisor.js"), "utf8");
-const tripadvisorScriptHref = fingerprintedAsset("/scripts/tripadvisor.js", tripadvisorScript);
+const tripadvisorScriptHref = writeBrowserScript("tripadvisor.js", tripadvisorScript, "iife");
 const tripadvisorEmbedDirectory = path.join(dist, tripadvisorEmbedPath.slice(1));
 mkdirSync(tripadvisorEmbedDirectory, { recursive: true });
-writeFileSync(path.join(dist, tripadvisorScriptHref.slice(1)), tripadvisorScript, "utf8");
-writeFileSync(path.join(dist, "scripts", "tripadvisor.js"), tripadvisorScript, "utf8");
 writeFileSync(path.join(tripadvisorEmbedDirectory, "index.html"), readFileSync(path.join(root, "source", "tripadvisor-widget.html"), "utf8")
   .replace("/scripts/tripadvisor.js", tripadvisorScriptHref), "utf8");
 writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: ${contentSignal}\n\nSitemap: https://sttailor.com/sitemap.xml\n`, "utf8");

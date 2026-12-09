@@ -75,6 +75,9 @@ for (const asset of ["/scripts/site.js", "/scripts/tripadvisor.js", "/styles/sit
   const fingerprinted = `${asset.slice(0, -extension.length)}-${version}${extension}`;
   const file = path.join(dist, fingerprinted.slice(1));
   if (!existsSync(file) || !contents.equals(readFileSync(file))) failures.push(`Missing or mismatched fingerprinted asset: ${fingerprinted}`);
+  if (extension === ".js" && contents.length >= statSync(path.join(root, `src${asset}`)).size) {
+    failures.push(`The published browser script was not reduced: ${asset}`);
+  }
   fingerprints.set(asset, fingerprinted);
 }
 if (!tripadvisorEmbed.includes(`<script defer src="${fingerprints.get("/scripts/tripadvisor.js")}"></script>`)) failures.push("The Tripadvisor embed must load its fingerprinted local script.");

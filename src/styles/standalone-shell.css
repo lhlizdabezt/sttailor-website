@@ -166,6 +166,22 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-breadcrumb a:focus-visible { outline: 2px solid #663819; outline-offset: 3px; }
 /* On nested phone pages the H1 carries the current title alongside the parent path. */
 @media (max-width: 600px) {
+  .st-breadcrumb:has(.st-breadcrumb__trail--deep) { padding-block: 4px; }
+  .st-breadcrumb ol.st-breadcrumb__trail--deep {
+    position: relative;
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding: 4px 16px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--st-control-outline) transparent;
+  }
+  .st-breadcrumb__trail--deep > li:not(:last-child) {
+    flex: none;
+    max-inline-size: calc(100vw - 56px);
+  }
   .st-breadcrumb li:nth-child(n + 3):last-child {
     position: absolute;
     inset: 0 auto auto 0;

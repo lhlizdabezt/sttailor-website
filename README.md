@@ -15,6 +15,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 ## Visit S.T Tailor
 
 - [The 100% Vietnamese mulberry silk collection](https://sttailor.com/san-pham/bo-suu-tap-lua-100/)
+- [Open collar and button front on a floral silk shirt](https://sttailor.com/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/)
 - [Sleeve and cuff details on the sand jacket](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/khuy-tay-va-mang-set/)
 - [Conference fitting with an interpretation receiver](https://sttailor.com/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-voi-may-thu-phien-dich/)
 - [Bespoke suits in Ho Chi Minh City](https://sttailor.com/dich-vu/suit-may-do/)
@@ -32,6 +33,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Choose reference photos for a tailoring consultation](https://sttailor.com/cam-nang-may-do/chuan-bi-anh-tham-khao/)
 - [Check your finished garment at collection](https://sttailor.com/cam-nang-may-do/nhan-trang-phuc-may-do/)
 - [Plan fittings during a visit](https://sttailor.com/cam-nang-may-do/thu-do-khi-du-lich/)
+- [Choosing shoes before a fitting in Vietnam](https://sttailor.com/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/)
 - [Suit fitting checklist](https://sttailor.com/cam-nang-may-do/kiem-tra-phom-suit/)
 - [Shirt fitting checklist](https://sttailor.com/cam-nang-may-do/kiem-tra-phom-so-mi/)
 - [Fitting a women’s suit with different tops](https://sttailor.com/cam-nang-may-do/thu-suit-nu-voi-ao-trong/)
