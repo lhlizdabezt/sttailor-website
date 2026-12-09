@@ -43,6 +43,27 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/suit-trang-nga-quan-ong-rong/phoi-ao-va-quan-roi/",
+    section: "womenswear",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Wearing an ivory suit as separates", "Phối riêng áo khoác và quần suit trắng ngà"],
+    title: "How to Wear an Ivory Trouser Suit as Separates | S.T Tailor",
+    description: "See how the jacket and wide-leg trousers of an S.T Tailor ivory suit can work as separates. Bring the tops and shoes you plan to wear to your fitting.",
+    summary: [
+      "This finished ivory suit pairs a one-button jacket with wide-leg trousers. A red top shows at the neckline. If you plan to wear the jacket and trousers separately, bring the pieces you would pair with each to the fitting.",
+      "Bộ suit trắng ngà đã hoàn thiện gồm áo khoác một khuy và quần ống rộng. Một phần áo đỏ lộ ở cổ. Nếu muốn mặc riêng áo khoác hoặc quần, hãy mang đến buổi thử những món bạn định phối cùng từng phần."
+    ],
+    image: photoSource("ivory-suit-wide-trousers-full-length"),
+    imageAlt: "Ivory notch-lapel jacket and matching wide-leg trousers with a red neckline accent on a dress form | Áo khoác trắng ngà ve chữ K, quần ống rộng đồng màu và điểm đỏ ở cổ trên ma-nơ-canh",
+    collections: [],
+    details: [
+      ["Wear the jacket with a different waistline", "Thử áo khoác cùng một kiểu cạp hoặc eo khác", "The flap pockets give you a reference for where the jacket ends against a skirt or a darker trouser. Bring your usual separates and fasten the jacket over each. Check from the side whether the other waistband makes a ridge under the front and whether you can sit comfortably with the jacket on.", "Túi nắp là mốc để quan sát chiều dài áo khi phối chân váy hoặc quần tối màu. Hãy mang những món bạn thường mặc và thử cài áo khoác với từng món. Nhìn nghiêng xem phần cạp bên trong có hằn lên thân trước áo hay không, rồi ngồi xuống để thử độ thoải mái."],
+      ["Try the trousers with a top you would wear on its own", "Thử quần cùng chiếc áo bạn sẽ mặc riêng", "Without the jacket, the waist and pockets are more visible. Try the trousers with a blouse worn as you normally wear it. Sit for a moment, stand and look at the front and side. If you will wear a different heel with the separates, bring both pairs of shoes and choose which pair sets the finished hem.", "Khi bỏ áo khoác, phần cạp và túi quần lộ rõ hơn. Hãy thử quần với áo kiểu theo đúng cách bạn thường mặc. Ngồi một lúc, đứng lên rồi quan sát thân trước và bên hông. Nếu sẽ đổi độ cao gót khi mặc quần riêng, hãy mang cả hai đôi giày và chọn đôi làm mốc khi chốt lai."],
+      ["Care for the jacket and trousers together", "Chăm sóc cả áo khoác và quần đồng bộ", "If one piece is worn more often, check both in daylight before wearing them together again. Follow the care instructions for the cloth and ask a cleaner to assess both pieces when the suit needs cleaning. Bring the two pieces to the showroom if you later want to check a change in fit or add a matching item.", "Nếu mặc một món thường xuyên hơn, hãy xem cả hai dưới ánh sáng tự nhiên trước khi phối lại thành bộ. Làm theo hướng dẫn bảo quản của vải. Khi cần làm sạch, hãy nhờ nơi giặt chuyên nghiệp xem cả hai món. Nếu sau này muốn kiểm tra độ vừa hoặc may thêm món đồng bộ, hãy mang cả áo và quần đến nhà may."]
+    ],
+    related: ["/san-pham/suit-trang-nga-quan-ong-rong/", "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-suit-nu-voi-ao-trong/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/bao-quan-giat-la/", "/gallery/trang-phuc-nu/"]
+  },
+  {
     route: "/du-an/khach-hang-quoc-te/",
     section: "client-work",
     source: "ShowcasePhotoStory.html",

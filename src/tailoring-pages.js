@@ -413,6 +413,16 @@ export const tailoringPages = [
     imageAlt: "Navy suit and magenta floral wrap dress displayed together at S.T Tailor | Suit navy và đầm quấn hoa hồng tím trưng bày cạnh nhau tại S.T Tailor"
   },
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/them-hoac-doi-nguoi-mac/",
+    source: "GuideGroupOrderWearerChanges.html",
+    labels: ["Adding or replacing a wearer in a group order", "Thêm hoặc đổi người mặc trong đơn may nhóm"],
+    title: "Add or Replace a Wearer in a Group Order | S.T Tailor",
+    description: "A member joining or leaving your group? See what to tell S.T Tailor about matching cloth, a separate fitting and any changes to collection.",
+    descriptionVi: "Có người tham gia thêm hoặc rút khỏi nhóm? Xem cách trao đổi với S.T Tailor về vải đồng bộ, buổi thử riêng và việc nhận trang phục.",
+    image: "/media/2026/09/sttailorhcm_3971189422263494295.jpg",
+    imageAlt: "Black tailored jacket with light basting stitches and red patterned lining | Áo khoác đen may đo có đường chỉ lược màu sáng và lớp lót đỏ họa tiết"
+  },
+  {
     route: "/chon-vai-may-do/chon-vai-may-so-mi/",
     source: "GuideShirtings.html",
     labels: ["Choosing fabric for a tailored shirt", "Chọn vải may sơ mi"],
@@ -801,6 +811,16 @@ export const tailoringPages = [
     descriptionVi: "Muốn đổi vải, kiểu túi hoặc số món sau khi đặt may? Xem những chi tiết S.T Tailor có thể kiểm tra trước khi cắt vải, lúc thử đồ và trước khi nhận.",
     image: "/media/2026/11/st-tailor-showroom-comparing-dark-fabric-swatches.webp",
     imageAlt: "A hand comparing dark cloth swatches at the S.T Tailor showroom | So sánh các mẫu vải tối màu tại nhà may S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/cap-nhat-so-do-trong-khi-may/",
+    source: "GuideUpdateMeasurementsDuringOrder.html",
+    labels: ["If your measurements change during an order", "Khi số đo thay đổi trong lúc đang may"],
+    title: "Update Measurements During a Tailoring Order | S.T Tailor",
+    description: "If a garment is still being made, learn how to update your measurements, when to arrange a new fitting and what might affect collection.",
+    descriptionVi: "Nếu trang phục vẫn đang may, hãy xem cách cập nhật số đo, khi nào nên thử lại và những yếu tố có thể ảnh hưởng đến ngày nhận.",
+    image: "/media/2026/11/st-tailor-plum-blazer-seated.webp",
+    imageAlt: "A client seated in a plum blazer, patterned shirt and light trousers | Khách ngồi trong blazer màu mận, sơ mi họa tiết và quần sáng"
   },
   {
     route: "/cham-soc-khach-hang/tam-dung-hoac-huy-don/",

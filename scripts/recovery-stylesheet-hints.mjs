@@ -6,10 +6,15 @@ const photoLandingPages = new Set([
   ...decemberShirtStories.map(({ route }) => route),
   // Entry points promoted from the public profiles and Gallery albums.
   "/san-pham/bo-suu-tap-lua-100/",
+  "/san-pham/suit-do-gach-hai-manh/",
+  "/san-pham/suit-do-gach-hai-manh/phoi-so-mi-va-giay/",
+  "/san-pham/suit-trang-nga-quan-ong-rong/phoi-ao-va-quan-roi/",
   "/san-pham/trang-phuc-lua-satin-hoa-tiet/",
   "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/",
   "/du-an/khach-hang-quoc-te/",
-  "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/"
+  "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/",
+  "/du-an/khach-hang-quoc-te/may-ao-khoac-cho-noi-se-mac/",
+  "/du-an/thu-vien-vai/vai-hoa-van-hac-va-paisley/"
 ]);
 
 export function receivesRecoveryStylesheetHint(route) {
