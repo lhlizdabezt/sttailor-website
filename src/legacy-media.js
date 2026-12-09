@@ -8,6 +8,10 @@ export function legacyUploadTarget(pathname) {
 }
 
 export const renamedMedia = new Map();
+renamedMedia.set(
+  "/media/_responsive/2026/09/st-tailor-magenta-floral-wrap-dress-detail-480-01cfcab42502.avif",
+  "/media/_responsive/2026/09/st-tailor-magenta-floral-wrap-dress-detail-480.avif"
+);
 
 function addOriginalRedirects(from, to) {
   renamedMedia.set(`/media/${from}`, `/media/${to}`);

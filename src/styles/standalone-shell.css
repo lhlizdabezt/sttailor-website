@@ -758,9 +758,10 @@ html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: 
 html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; font-size: .94em; }
 html body .st-tripadvisor__embed {
   container: st-reviews / inline-size;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-self: stretch;
+  align-self: start;
   min-width: 0;
   background: #fffbf3;
   border: 1px solid #9b7250;
@@ -842,7 +843,7 @@ html body #main-content .st-tripadvisor__retry:not([aria-disabled]):is(:hover, :
 html body #main-content .st-tripadvisor__retry[aria-disabled] { cursor: not-allowed; }
 html body #main-content .st-tripadvisor__retry:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
 html body .st-tripadvisor__frame {
-  --st-review-preview-height: 246px;
+  --st-review-preview-height: 236px;
   grid-area: 1 / 1;
   display: block;
   align-self: center;
@@ -870,14 +871,11 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
 @media (scripting: none) {
   html body .st-tripadvisor__frame { display: none; }
 }
-@container st-reviews (max-width: 460px) {
-  html body .st-tripadvisor__frame { --st-review-preview-height: 266px; }
-}
 @container st-reviews (max-width: 411px) {
-  html body .st-tripadvisor__frame { --st-review-preview-height: 334px; }
+  html body .st-tripadvisor__frame { --st-review-preview-height: 296px; }
 }
 @container st-reviews (max-width: 268px) {
-  html body .st-tripadvisor__frame { --st-review-preview-height: 340px; }
+  html body .st-tripadvisor__frame { --st-review-preview-height: 310px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }

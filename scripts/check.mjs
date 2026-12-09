@@ -68,7 +68,7 @@ if (generatedHtml.length !== expectedHtml.size || generatedHtml.some((file) => !
 const tripadvisorEmbed = readFileSync(path.join(dist, tripadvisorEmbedPath.slice(1), "index.html"), "utf8");
 if (!tripadvisorEmbed.includes('name="robots" content="noindex, follow"') || !tripadvisorEmbed.includes('class="st-tripadvisor__fallback"') || !tripadvisorEmbed.includes('<template data-review-provider="https://www.jscache.com/wejs?wtype=selfserveprop') || !tripadvisorEmbed.includes("&amp;nreviews=2")) failures.push("The Tripadvisor embed needs its official review snippets, fallback and noindex directive.");
 const fingerprints = new Map();
-for (const asset of ["/scripts/site.js", "/scripts/tripadvisor.js", "/styles/site.css"]) {
+for (const asset of ["/scripts/site.js", "/scripts/review-preview.js", "/scripts/tripadvisor.js", "/styles/site.css"]) {
   const contents = readFileSync(path.join(dist, asset.slice(1)));
   const version = createHash("sha256").update(contents).digest("hex").slice(0, 12);
   const extension = path.posix.extname(asset);
@@ -101,6 +101,8 @@ for (const route of expectedRoutes) {
   }
   const html = utf8.decode(readFileSync(page));
   if (!html.includes(`<script type="module" src="${fingerprints.get("/scripts/site.js")}"></script>`)) failures.push(`Page must load the fingerprinted site script: ${route}`);
+  const reviewPreview = `<script type="module" src="${fingerprints.get("/scripts/review-preview.js")}"></script>`;
+  if (html.includes(reviewPreview) !== (route === "/gioi-thieu/")) failures.push(`Only About should load the fingerprinted Tripadvisor review preview: ${route}`);
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (!body.trim() || /\btype="application\/ld\+json"/i.test(attributes)) continue;
     const hash = createHash("sha256").update(body.replace(/\r\n?/g, "\n")).digest("base64");
@@ -1355,6 +1357,7 @@ for (const [path, cache] of [
   ["/scripts/*", "public, max-age=31536000, immutable"],
   ["/styles/site.css", "public, max-age=0, must-revalidate"],
   ["/scripts/site.js", "public, max-age=0, must-revalidate"],
+  ["/scripts/review-preview.js", "public, max-age=0, must-revalidate"],
   ["/scripts/tripadvisor.js", "public, max-age=0, must-revalidate"]
 ]) {
   const block = staticHeaders.split(/\r?\n\r?\n/).find(value => value.split(/\r?\n/)[0] === path);

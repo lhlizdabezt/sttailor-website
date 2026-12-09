@@ -14,6 +14,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Brick-red two-piece suit with notch lapels](https://sttailor.com/san-pham/suit-do-gach-hai-manh/)
+- [Crane, paisley and dragon motifs on fabric rolls](https://sttailor.com/du-an/thu-vien-vai/vai-hoa-van-hac-va-paisley/)
 - [The 100% Vietnamese mulberry silk collection](https://sttailor.com/san-pham/bo-suu-tap-lua-100/)
 - [Open collar and button front on a floral silk shirt](https://sttailor.com/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/)
 - [Sleeve and cuff details on the sand jacket](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/khuy-tay-va-mang-set/)

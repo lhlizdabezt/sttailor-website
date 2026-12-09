@@ -529,6 +529,8 @@ test("retired tailoring pages redirect to related content and preserve campaign 
     ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
     ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
     ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
+    ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tinh-te-theo-phong-cach-y/", "/san-pham/blazer-mau-be/"],
+    ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chuc/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"],
     ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
     ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
     ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],

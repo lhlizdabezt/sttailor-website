@@ -159,6 +159,8 @@ async function verifyRoute(route) {
   expect(footer.split(`href="${tripadvisorProfile}"`).length === 2 && !footer.includes("st-footer-v7__tripadvisor") && !footer.includes("socialButtonRate") && !footer.includes("Rate us on Tripadvisor"), `${route} footer has a missing or duplicated Tripadvisor link, or still contains the removed rate widget`);
   const reviewEmbed = [...pageHtml.matchAll(/<iframe\b[^>]*>/g)].filter(([tag]) => tag.includes(`src="${tripadvisorEmbedPath}"`));
   expect(!pageHtml.includes("www.jscache.com/wejs") && reviewEmbed.length === Number(route === "/gioi-thieu/"), `${route} has incorrect Tripadvisor widget placement`);
+  const reviewPreviewTags = [...pageHtml.matchAll(/<script type="module" src="\/scripts\/review-preview-[a-f0-9]{12}\.js"><\/script>/g)];
+  expect(reviewPreviewTags.length === Number(route === "/gioi-thieu/"), `${route} has incorrect Tripadvisor preview script placement`);
   if (route === "/gioi-thieu/") expect(reviewEmbed[0]?.[0].includes(` data-src="${tripadvisorEmbedPath}"`) && !/\ssrc=/.test(reviewEmbed[0][0]) && reviewEmbed[0][0].includes('loading="lazy"') && reviewEmbed[0][0].includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"') && pageHtml.includes(`class="st-tripadvisor__embed-link" href="${tripadvisorProfile}"`) && pageHtml.includes("https://www.tripadvisor.com/UserReviewEdit-g293925-d34701232-S_T_Tailor-Ho_Chi_Minh_City.html") && pageHtml.includes(`href="${galleryAlbumRoute("fitting")}"`), "About page lost its viewport-loaded Tripadvisor preview, independent review and listing links or fitting album link");
   const footerLinks = new Set([...footer.matchAll(/\bhref="(\/[^"]*)"/g)].map((match) => match[1]));
   for (const publishedRoute of routes) expect(footerLinks.has(publishedRoute), `${route} footer omits ${publishedRoute}`);
@@ -213,6 +215,12 @@ const siteScriptVersion = createHash("sha256").update(siteScript).digest("hex").
 expect(siteScriptResponse?.status === 200 && siteScriptPath === `/scripts/site-${siteScriptVersion}.js`, "The published site script is unavailable or its filename fingerprint is incorrect");
 expect(siteScriptResponse?.headers.get("cache-control")?.includes("immutable"), "The fingerprinted site script has no immutable caching");
 expect(Boolean(siteScriptPath) && siteScript.includes('"contact_click"') && siteScript.includes('"consultation_intent"') && siteScript.includes('"page_type"'), "Production interaction analytics or Clarity page tags are missing");
+const reviewPreviewPath = pages.get("/gioi-thieu/")?.match(/<script type="module" src="(\/scripts\/review-preview-[a-f0-9]{12}\.js)"><\/script>/)?.[1];
+const reviewPreviewResponse = reviewPreviewPath ? await fetchWithRetry(new URL(reviewPreviewPath, origin)) : null;
+const reviewPreviewText = reviewPreviewResponse ? await reviewPreviewResponse.text() : "";
+const reviewPreviewVersion = createHash("sha256").update(reviewPreviewText).digest("hex").slice(0, 12);
+expect(reviewPreviewResponse?.status === 200 && reviewPreviewPath === `/scripts/review-preview-${reviewPreviewVersion}.js` &&
+  reviewPreviewResponse.headers.get("cache-control")?.includes("immutable"), "The fingerprinted Tripadvisor review preview is unavailable, mismatched or missing immutable caching");
 expect(
   (home.match(/<article class="st-home-editorial__frame">/g) ?? []).length === 5 &&
     (home.match(/<a class="st-home-editorial__link"[^>]*aria-describedby="/g) ?? []).length === 5,
@@ -630,7 +638,7 @@ expect(missingHtml.includes("Back to Home"), "404 page has no Back to Home actio
 expect(missing.headers.get("x-robots-tag")?.includes("noindex"), "404 response is not marked noindex");
 expect(missingHtml.includes('<meta name="robots" content="noindex, follow">') && !missingHtml.includes('<link rel="canonical"'), "404 HTML has conflicting index or canonical signals");
 
-for (const asset of ["/styles/site.css", "/scripts/site.js", "/scripts/tripadvisor.js", ...operationalManifests]) {
+for (const asset of ["/styles/site.css", "/scripts/site.js", "/scripts/review-preview.js", "/scripts/tripadvisor.js", ...operationalManifests]) {
   const alias = await fetchWithRetry(`${origin}${asset}`, { method: "HEAD" });
   expect(alias.status === 200 && alias.headers.get("cache-control") === revalidate, `Stable asset alias ${asset} does not revalidate before reuse`);
 }

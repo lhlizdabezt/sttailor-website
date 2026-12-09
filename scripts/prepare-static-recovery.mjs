@@ -150,6 +150,10 @@ ${agentSearchDescriptionPath}
   ! Cache-Control
   Cache-Control: ${revalidate}
 
+/scripts/review-preview.js
+  ! Cache-Control
+  Cache-Control: ${revalidate}
+
 /scripts/tripadvisor.js
   ! Cache-Control
   Cache-Control: ${revalidate}

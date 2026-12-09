@@ -169,7 +169,10 @@ const canonicalAliases = [
   ["/gallery/so-mi-va-quan-tay/index.md", "/gallery/so-mi-may-do/index.md"],
   ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
   ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/index.html", "/cam-nang-may-do/kiem-tra-phom-suit/"],
-  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/index.md", "/cam-nang-may-do/kiem-tra-phom-suit/index.md"]
+  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/index.md", "/cam-nang-may-do/kiem-tra-phom-suit/index.md"],
+  ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chuc/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"],
+  ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chuc/index.md", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/index.md"],
+  ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tinh-te-theo-phong-cach-y/", "/san-pham/blazer-mau-be/"]
 ];
 for (const [alias, destination] of canonicalAliases) {
   const response = await request(`${alias}?source=smoke`, 301);

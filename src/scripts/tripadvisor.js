@@ -163,7 +163,6 @@ function updateWidget() {
     const textMark = document.createElement("span");
     textMark.className = "st-tripadvisor__text-mark";
     const mark = document.createElement("img");
-    mark.loading = "lazy";
     mark.decoding = "async";
     mark.src = "/icons/tripadvisor-logomark.svg";
     mark.width = 22;
