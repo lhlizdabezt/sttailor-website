@@ -94,7 +94,7 @@ const entries = [
 ];
 
 export const decemberClothAndSuitCollections = entries.map(({ id, route, album, labels, summary, photos }) => ({
-  id, route, album, labels, summary, photos, includeReferencedPhotos: true
+  id, route, album, labels, summary, photos, includeReferencedPhotos: true, fitGalleryImageWidth: true
 }));
 
 export const decemberClothAndSuitStories = entries.map(({ route, section, title, description, details, related }) => ({

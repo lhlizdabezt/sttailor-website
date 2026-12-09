@@ -941,8 +941,10 @@ function appendToGalleryAlbum(html, id, figure) {
   return `${html.slice(0, at)}${figure}${html.slice(at)}`;
 }
 
-function galleryEditorialPhoto(photo) {
-  const figure = editorialPhoto(photo);
+function galleryEditorialPhoto(photo, fitImageWidth) {
+  const figure = fitImageWidth
+    ? editorialPhoto(photo).replace("<img ", "<img data-gallery-fit-width ")
+    : editorialPhoto(photo);
   const original = publicPhotoArchiveDownloads.get(photoSource(photo[0]));
   if (!original) return figure;
 
@@ -959,7 +961,7 @@ function appendGalleryCollections(html) {
     const section = findElementById(html, "section", `album-${album}`);
     const grid = section && findElementByClass(html.slice(section.start, section.end), "div", "st-album-grid");
     if (!grid) throw new Error(`Gallery chapter is missing: ${album}`);
-    const content = series.map(({ id, route, labels, summary, photos, includeReferencedPhotos }) => {
+    const content = series.map(({ id, route, labels, summary, photos, includeReferencedPhotos, fitGalleryImageWidth }) => {
       const displayedPhotos = photos.filter(([file]) => (includeReferencedPhotos || !file.startsWith("/")) && !galleryCloseUps.has(file));
       const closeUps = photos.flatMap(([file]) => {
         const detail = galleryCloseUps.get(file);
@@ -975,7 +977,7 @@ function appendGalleryCollections(html) {
           ? `<a class="st-gallery-series__link" href="${route}#${id}">Find the showroom<span lang="vi">Xem lối vào nhà may</span></a>`
           : `<a class="st-gallery-series__link" href="${route}" aria-describedby="${id}-title">View story<span lang="vi">Xem bài và ảnh</span></a>`}
       </header>
-      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(galleryEditorialPhoto).join("\n")}</div>` : ""}
+      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(photo => galleryEditorialPhoto(photo, fitGalleryImageWidth)).join("\n")}</div>` : ""}
       ${closeUps.length ? `<div class="st-gallery-album__actions">${closeUps.join("\n")}</div>` : ""}
     </section>`;
     }).join("\n");
@@ -1539,9 +1541,15 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         avifCandidates = metadata.responsive_avif ?? [];
         if (isShowcaseCard) avifCandidates = avifCandidates.filter(({ width }) => candidates.some((candidate) => candidate.width === width));
       }
-      if (avifCandidates?.length) {
-        return `<picture><source type="image/avif" srcset="${imageSourceSet(avifCandidates)}" sizes="${lazyAuto}${sizes}">${output}</picture>`;
+      const responsiveImage = avifCandidates?.length
+        ? `<picture><source type="image/avif" srcset="${imageSourceSet(avifCandidates)}" sizes="${lazyAuto}${sizes}">${output}</picture>`
+        : output;
+      if (galleryTile && /\bdata-gallery-fit-width\b/.test(output)) {
+        // Give sizes="auto" the width of the contained photo in its 4:5 mat.
+        const fitWidth = Math.min(100, 125 * metadata.width / metadata.height).toFixed(3);
+        return `<span class="st-gallery-series__photo-frame" style="--st-gallery-image-width:${fitWidth}%">${responsiveImage}</span>`;
       }
+      if (avifCandidates?.length) return responsiveImage;
     }
     if (src === homeHeroImage && metadata.portrait && /\bst-home-v6__hero-media\b/.test(output)) {
       return `<picture><source type="image/avif" media="${homeHeroPortraitMedia}" srcset="${imageSourceSet(metadata.portrait_avif)}" sizes="${homeHeroPortraitSizes}"><source media="${homeHeroPortraitMedia}" srcset="${imageSourceSet(metadata.portrait)}" sizes="${homeHeroPortraitSizes}"><source type="image/avif" media="${homeHeroLandscapeMedia}" srcset="${imageSourceSet(metadata.responsive_avif)}" sizes="${homeHeroSizes}">${output}</picture>`;

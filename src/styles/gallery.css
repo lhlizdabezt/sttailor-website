@@ -71,7 +71,26 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   gap: 12px;
 }
 
-html body #main-content :is(#suit-do-gach-hai-manh, #vai-hoa-van-hac-va-paisley) .st-gallery-series__grid img {
+html body #main-content .st-gallery-series__photo-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #eee1d1;
+}
+
+html body #main-content .st-gallery-series__photo-frame > picture {
+  position: absolute;
+  inset: 0;
+}
+
+html body #main-content .st-gallery-series__grid .st-gallery-series__photo-frame img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--st-gallery-image-width) !important;
+  height: 100% !important;
+  aspect-ratio: auto;
   object-fit: contain !important;
 }
 
