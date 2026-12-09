@@ -61,7 +61,7 @@ export const showcaseEntries = [
       ["Let the intended wardrobe guide the fitting", "Thử đồ cùng những món bạn sẽ mặc", "In our client archive, Thái, a Vietnamese client based in Germany, wears his grey jacket over a black roll-neck. The standing and seated portraits show how the same jacket sits with that layer in place. Bring a layer of similar thickness to the first fitting if the clothes you will wear with your jacket are at home.", "Trong bộ ảnh khách hàng của nhà may, anh Thái, một khách người Việt sinh sống tại Đức, mặc áo khoác xám ngoài áo cổ lọ đen. Ảnh đứng và ngồi cho thấy phom áo khoác thay đổi thế nào khi mặc cùng lớp áo đó. Nếu các món dự định phối đang để ở nhà, hãy mang một lớp áo có độ dày tương tự đến buổi thử đầu tiên."],
       ["Make time to try on the finished pieces", "Dành thời gian mặc thử đồ hoàn thiện", "If the garments will travel with you, plan collection early enough to try on the complete outfit before you pack. If you will leave the city before collection, discuss a later visit or an available delivery option before you place the order. For a wedding or another fixed occasion, decide which piece you need on the day and which can follow later.", "Nếu sẽ mang trang phục theo khi đi xa, hãy sắp lịch nhận đủ sớm để mặc thử cả bộ trước khi xếp hành lý. Nếu rời thành phố trước ngày nhận, hãy trao đổi về lần ghé tiếp theo hoặc phương án giao phù hợp trước khi đặt may. Với lễ cưới hoặc sự kiện có ngày cố định, hãy xác định món nào cần mặc hôm đó và món nào có thể nhận sau."]
     ],
-    related: ["/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/"]
+    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/"]
   },
   {
     route: "/du-an/khach-hang-quoc-te/ve-viet-nam-du-le-cuoi/",
@@ -82,7 +82,7 @@ export const showcaseEntries = [
       ["Fit the outfit with the rest of the wedding wardrobe", "Thử đồ cùng giày và áo phối cho lễ cưới", "Bring the shoes and layers you will use for each part of the day. A suit jacket can sit differently over a silk blouse than over a thicker top. If you plan to change shoes between the ceremony and reception, try the trousers with both pairs and decide which pair should set the final hem.", "Hãy mang theo giày và áo phối dùng trong từng phần của ngày cưới. Áo khoác suit có thể rủ khác khi mặc ngoài áo kiểu lụa so với khi phối áo dày hơn. Nếu sẽ đổi giày từ phần lễ sang tiệc, hãy thử quần với cả hai đôi và chọn đôi làm mốc khi chốt lai."],
       ["Prioritise the piece needed on the day", "Ưu tiên món cần mặc trong ngày cưới", "Family visits and travel between cities can leave gaps in the fitting schedule. Ask which pieces can be ready for the wedding after a final try-on. If a second piece would leave too little time, discuss finishing it for a later collection or using something you already own with the main piece.", "Lịch thăm gia đình và di chuyển giữa các thành phố có thể làm các buổi thử cách xa nhau. Hãy hỏi nhà may món nào có thể hoàn thiện và thử lần cuối kịp ngày cưới. Nếu thêm món thứ hai khiến lịch quá sát, hãy trao đổi về việc nhận món đó sau hoặc phối món chính với đồ bạn đang có."]
     ],
-    related: ["/du-an/khach-hang-quoc-te/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/", "/dich-vu/le-phuc-cuoi/", "/san-pham/suit-nu-trang/"]
+    related: ["/du-an/khach-hang-quoc-te/", "/gallery/trang-phuc-nu/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/", "/dich-vu/le-phuc-cuoi/", "/san-pham/suit-nu-trang/"]
   },
   {
     route: "/du-an/khach-hang-quoc-te/thu-va-nhan-do-khac-chuyen-di/",
@@ -103,7 +103,28 @@ export const showcaseEntries = [
       ["Repeat the first fitting with the same layers", "Mang lại các lớp áo đã mặc ở buổi thử đầu", "Bring the same shoes, trousers and layers if they determined the fitting. Tell the tailor if your measurements or plans have changed. Try closing the jacket, then sit down and reach forward. If the cloth pulls differently from the first visit, show the tailor where you feel it before the garment is pressed and packed.", "Hãy mang lại giày, quần và các lớp áo đã dùng khi thử nếu chúng ảnh hưởng đến phom. Cho thợ may biết nếu số đo hoặc dự định mặc đã thay đổi. Thử cài áo khoác rồi ngồi xuống và đưa tay ra trước. Nếu vải căng khác lần đầu, hãy chỉ vị trí bạn cảm nhận được trước khi nhà may là và đóng gói đồ."],
       ["Choose how you will collect each piece", "Chọn cách nhận từng món", "Allow time for the final try-on before your flight. If you can take the jacket now and the trousers need more work, discuss which pieces to collect and which to send later. Keep the order reference so the showroom can identify the remaining pieces if your dates change.", "Hãy dành thời gian thử lần cuối trước chuyến bay. Nếu có thể lấy áo khoác trước nhưng quần còn phải chỉnh, hãy trao đổi món nào nhận trực tiếp và món nào gửi sau. Giữ thông tin nhận diện đơn để nhà may dễ đối chiếu phần còn lại nếu lịch của bạn thay đổi."]
     ],
-    related: ["/du-an/khach-hang-quoc-te/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ao-khoac-xam-cua-anh-thai/thu-ao-khoac-voi-ao-len/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/nhan-tai-nha-may-va-gui-phan-con-lai/", "/cam-nang-may-do/nhan-trang-phuc-may-do/"]
+    related: ["/du-an/khach-hang-quoc-te/", "/gallery/chan-dung-khach-hang/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ao-khoac-xam-cua-anh-thai/thu-ao-khoac-voi-ao-len/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/nhan-tai-nha-may-va-gui-phan-con-lai/", "/cam-nang-may-do/nhan-trang-phuc-may-do/"]
+  },
+  {
+    route: "/du-an/khach-hang-quoc-te/chon-mau-vai-truoc-chuyen-di/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Shortlisting cloth before a visit to Vietnam", "Chọn trước mẫu vải khi sắp về Việt Nam"],
+    title: "Shortlist Tailoring Cloth Before Visiting Vietnam | S.T Tailor",
+    description: "Prepare a fabric shortlist before an appointment at S.T Tailor in Ho Chi Minh City. Compare Italian wool and Vietnamese silk swatches in person before ordering.",
+    summary: [
+      "Swatch books are ready to compare at the S.T Tailor showroom. If your visit is short, tell us what you are having made and where you will wear it so we can prepare a small selection for your first appointment.",
+      "Tại nhà may S.T Tailor, bạn có thể xem và so sánh các sổ mẫu vải. Nếu chỉ ghé thành phố ít ngày, hãy cho chúng tôi biết bạn định may gì và sẽ mặc ở đâu để nhà may chuẩn bị một nhóm mẫu phù hợp cho buổi hẹn đầu."
+    ],
+    image: "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg",
+    imageAlt: "Vitale Barberis Canonico fabric books arranged for swatch comparison at S.T Tailor | Các sổ mẫu vải Vitale Barberis Canonico để so sánh chất liệu tại S.T Tailor",
+    collections: [],
+    details: [
+      ["Describe the place you’ll wear the garment", "Mô tả nơi bạn sẽ mặc trang phục", "Say whether the garment is for an outdoor reception in Vietnam, an air-conditioned conference or regular wear after you return home. Mention the layers you normally wear and send a reference photo if there is a colour or surface you like. The same navy can look quite different in a crisp wool and a cloth with a softer finish.", "Hãy cho biết trang phục dùng cho tiệc ngoài trời tại Việt Nam, hội nghị trong phòng điều hòa hay mặc thường xuyên sau khi trở về. Nếu bạn thích một màu hoặc bề mặt vải cụ thể, hãy gửi ảnh tham khảo và cho biết những lớp áo thường mặc cùng. Cùng là xanh navy nhưng vải len đứng phom và vải có bề mặt mềm có thể lên màu rất khác nhau."],
+      ["Compare a short list at the showroom", "So sánh vài mẫu đã chọn tại nhà may", "At your appointment, place two or three swatches next to the shirt, top or accessories you plan to wear. Ask to see the weave and fibre information for the cloth you like. If you are considering silk, hold the swatch over the intended lining or underlayer. Look again by the window to see how the colour and sheen change.", "Khi đến hẹn, hãy đặt hai hoặc ba mẫu cạnh sơ mi, áo trong hoặc phụ kiện dự định phối. Bạn có thể hỏi về kiểu dệt và thành phần sợi của mẫu mình thích. Nếu chọn lụa, hãy đặt mẫu lên lớp lót hoặc lớp áo trong dự định dùng, rồi xem lại cạnh cửa sổ để thấy màu và độ bóng thay đổi ra sao."],
+      ["Keep the swatch reference with your order", "Lưu mã mẫu vải cùng thông tin đơn", "Ask which swatch is available for your order and whether a similar cloth could work if the first choice falls through. Save the book and swatch reference together with the garment details. If you plan to order matching pieces later, the reference gives the showroom a starting point for checking availability and shade.", "Hãy hỏi mẫu nào còn đủ vải cho đơn của bạn và có chất liệu nào tương tự nếu mẫu đầu tiên không còn. Lưu tên sổ, mã mẫu và thông tin trang phục cùng nhau. Nếu sau này muốn may thêm món đồng bộ, nhà may có thể dùng mã đó để kiểm tra lại nguồn vải và sắc độ."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/gallery/thu-vien-chat-lieu/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/chon-vai-may-do/doc-thong-tin-mau-vai/"]
   },
   {
     route: "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/",
@@ -124,7 +145,7 @@ export const showcaseEntries = [
       ["Keep the pocket and the front edge in balance", "Cân đối vị trí túi và đường vạt áo", "The horizontal pocket openings sit near the curved fronts. At a fitting, check their height against the waistband or skirt waist you will wear with the jacket. If you plan to carry a small card or key, test the pocket with it in place and look for a visible mark or a change in how the front falls.", "Miệng túi ngang nằm gần đường cong hai vạt. Khi thử, hãy xem độ cao của túi so với cạp quần hoặc eo chân váy dự định phối. Nếu muốn để thẻ nhỏ hoặc chìa khóa, hãy đặt món đó vào túi và xem mặt vải có hằn hay vạt áo có thay đổi độ rủ không."],
       ["Check each layer before choosing the cloth", "Kiểm tra từng lớp trước khi chọn vải", "Ivory silk can look different against the layers underneath in window light and in photographs. Compare a swatch over the colour you intend to wear and discuss the lining separately. Ask to review the available fibre and origin documentation for the chosen silk, and bring the jacket and crossover layer together when you check the final fit.", "Lụa màu ngà có thể lên sắc khác trên từng lớp áo dưới ánh sáng cửa sổ và khi chụp ảnh. Hãy đặt mẫu lụa lên màu áo bạn định mặc và trao đổi riêng về lớp lót. Bạn có thể xem tài liệu hiện có về thành phần sợi và xuất xứ của mẫu lụa đã chọn. Khi thử lần cuối, hãy mặc cùng lúc áo khoác và lớp áo bắt chéo."]
     ],
-    related: ["/san-pham/bo-suu-tap-lua-100/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/", "/bao-quan-giat-la/bao-quan-trang-phuc-lua/"]
+    related: ["/san-pham/bo-suu-tap-lua-100/", "/gallery/lua-va-trang-phuc-du-tiec/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/", "/bao-quan-giat-la/bao-quan-trang-phuc-lua/"]
   },
   {
     route: "/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-ngan/",
@@ -1659,6 +1680,27 @@ export const showcaseEntries = [
     summary: ["A finished red waistcoat with a dark motif across the back and a short strap to adjust the waist. Rear and angled views show how the back sits over a white shirt.", "Áo ghi-lê đỏ đã hoàn thiện, với hoa văn sẫm ở lưng và đai ngắn để chỉnh độ ôm ở eo. Ảnh phía sau và góc nghiêng cho thấy dáng lưng áo khi mặc ngoài sơ mi trắng."],
     image: "/media/2026/10/st-tailor-red-waistcoat-bouquet-back.jpg",
     imageAlt: "Back of a red patterned waistcoat worn with a white shirt and a bouquet over one shoulder | Mặt sau áo ghi-lê đỏ họa tiết phối sơ mi trắng, khách mang bó hoa trên vai"
+  },
+  {
+    route: "/san-pham/bo-lua-satin-hoa-tim/phoi-quan-lua-hoa-tim/",
+    section: "shirts-and-trousers",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Styling purple floral silk satin trousers", "Phối quần lụa satin hoa tím"],
+    title: "Styling Purple Floral Silk Satin Trousers | S.T Tailor",
+    description: "See S.T Tailor’s purple floral mulberry silk satin trousers and compare how the print works with a matte jacket, a plain top and different shoes.",
+    summary: [
+      "The trousers in this matching set carry the purple flowers and gold-toned spots from waist to hem. Worn separately, they bring the print below the waist and leave room for a quieter top or jacket.",
+      "Quần trong bộ đồ đồng điệu này có họa tiết hoa tím và đốm tông vàng từ cạp đến lai. Khi mặc riêng, họa tiết tập trung ở phần thân dưới, dễ phối với áo trong hoặc áo khoác có màu và bề mặt dịu hơn."
+    ],
+    image: photoSource("mulberry-satin-silk-purple-jacket-and-trousers"),
+    imageAlt: "Purple floral mulberry silk satin trousers shown with the matching zip jacket and a solid purple shirt | Quần dài lụa satin tơ tằm hoa tím phối áo khoác khóa kéo đồng bộ và sơ mi tím trơn",
+    collections: [],
+    details: [
+      ["Bring a plain piece with a matte surface", "Thử cùng một món trơn có bề mặt lì", "Start with a top in a shade picked from the print. Try a matte jacket over it if you want the satin trousers to catch most of the light. Step back from the mirror to see how the pattern balances with the larger area of plain colour above it.", "Hãy thử trước với áo trong cùng một sắc có sẵn trong họa tiết. Nếu muốn quần satin bắt sáng rõ hơn, hãy khoác thêm áo có bề mặt lì. Lùi ra xa gương để xem họa tiết cân đối thế nào với mảng màu trơn lớn ở phía trên."],
+      ["Look at the waistband with the top tucked and untucked", "Xem vị trí cạp khi sơ vin và thả áo", "Compare the same trousers with the top tucked in and then worn loose. A tucked top shows where the print starts and gives the waistband a clear line. With a longer top, sit down and check whether the hem creases or bunches at the hips when you stand again.", "Hãy thử cùng một chiếc quần khi sơ vin rồi khi thả áo. Lúc sơ vin, đường cạp và điểm bắt đầu của họa tiết sẽ hiện rõ. Nếu phối áo dài hơn, hãy ngồi xuống rồi đứng dậy để xem lai áo có nhăn hoặc dồn ở hông không."],
+      ["Fit the hem for the shoes you’ll wear most", "Thử lai quần với đôi giày bạn thường mang nhất", "At the fitting, start with the shoes you will wear most often with the trousers. Bring a second pair if the heel height differs appreciably. Walk and turn in both, then ask the tailor to show you where the fabric falls in relation to the toe and the back of each shoe.", "Khi thử, hãy đi đôi giày bạn sẽ phối với quần thường xuyên nhất trước. Mang thêm một đôi nếu độ cao gót chênh lệch rõ. Thử đi và xoay người với cả hai đôi, rồi nhờ thợ may chỉ vị trí lai quần so với mũi và gót giày."]
+    ],
+    related: ["/san-pham/bo-lua-satin-hoa-tim/", "/san-pham/bo-lua-satin-hoa-tim/khoa-keo-va-lop-ao-trong/", "/gallery/lua-va-trang-phuc-du-tiec/", "/chon-vai-may-do/lua-satin-to-tam/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/"]
   },
   {
     route: "/san-pham/bo-lua-satin-hoa-tim/",

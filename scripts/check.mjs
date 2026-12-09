@@ -814,6 +814,18 @@ if (chapterGroups.length !== galleryGroups.length || chapterGroups.some(([, id, 
   const albums = [...markup.matchAll(/<a id="album-([\w-]+)"/g)].map(([, album]) => album);
   return id !== group.id || !markup.includes(`<h3 id="gallery-${id}">`) || albums.join() !== group.albums.join();
 })) failures.push("Each Gallery subject heading must introduce its complete set of albums in order.");
+const gallerySeriesGroups = [...gallery.matchAll(/<h3 id="(gallery-series-[\w-]+)">([^<]+)<span lang="vi">([^<]+)<\/span><\/h3>\s*<ul aria-labelledby="\1">([\s\S]*?)<\/ul>/g)];
+if (gallerySeriesGroups.length !== galleryAlbums.length || gallerySeriesGroups.some(([, headingId, english, vietnamese, links], index) => {
+  const { id, route, labels } = galleryAlbums[index];
+  const fragments = [...links.matchAll(/\bhref="([^"#]+)#([^"]+)"/g)];
+  const expectedSeries = photoCollections.filter(({ album }) => album === id).map(({ id: series }) => series);
+  if (id === "tuxedo") expectedSeries.push("st-gallery-client-series-title");
+  if (id === "womenswear") expectedSeries.push("st-gallery-film-title");
+  if (!expectedSeries.length) expectedSeries.push("album-overview");
+  return headingId !== `gallery-series-${id}` || decodeAttributes(english).trim() !== labels[0] ||
+    decodeAttributes(vietnamese) !== labels[1] || fragments.map(([, , fragment]) => fragment).join() !== expectedSeries.join() ||
+    fragments.some(([, path, fragment]) => path !== route || !publishedAlbums.get(id).includes(`id="${fragment}"`));
+})) failures.push("The Gallery series directory must preserve album order and link each bilingual group to its published series.");
 if (!gallery.includes('<p class="st-prose-pair"><span lang="en">Explore fifteen photo albums ') || !gallery.includes('<span lang="vi">Khám phá mười lăm album ảnh ')) {
   failures.push("The Gallery introduction must describe the fifteen albums in both languages.");
 }
@@ -1153,8 +1165,8 @@ for (const route of expectedRoutes) {
   if (/\]\(<[^>\n]+>\)\[/.test(markdown)) failures.push(`Markdown merges adjacent links: ${route}`);
 }
 const galleryMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath(galleryRoute).slice(1))));
-if (!/\n\nBrowse individual photo series \/ Xem từng bộ ảnh\n\n- /.test(galleryMarkdown)) {
-  failures.push("Gallery Markdown must place the photo series directory label on its own line.");
+if (!/\n\nBrowse individual photo series \/ Xem từng bộ ảnh\n\n### Evening tailoring \/ Lễ phục\n\n- /.test(galleryMarkdown)) {
+  failures.push("Gallery Markdown must preserve the photo series directory label and album headings.");
 }
 const contactMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/lien-he/").slice(1))));
 if (!/^# CONTACT DETAILS \/ THÔNG TIN LIÊN HỆ$/m.test(contactMarkdown) ||

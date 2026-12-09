@@ -187,6 +187,20 @@ await missingUpload.body?.cancel();
 
 assert.ok((await read("/sttailor-missing-recovery-probe", "text/html", 404)).includes('name="robots" content="noindex, follow"'));
 
+for (const path of ["/404", "/404.html", "/not-found", "/not-found.html"]) {
+  const response = await fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  if (response.status === 429 && origin === canonical) {
+    assert.match(await response.text(), /\b1027\b/, path);
+    console.log(`Worker request quota exhausted for ${path}. The static missing-route check still passed.`);
+    continue;
+  }
+  assert.equal(response.status, 404, path);
+  assert.equal(response.headers.get("location"), null, path);
+  assert.equal(response.headers.get("x-robots-tag"), "noindex, follow", path);
+  assert.equal(response.headers.get("cache-control"), "no-store", path);
+  assert.ok((await response.text()).includes('name="robots" content="noindex, follow"'), path);
+}
+
 if (origin === canonical) {
   const www = await request("https://www.sttailor.com/gallery/?source=smoke", 301);
   assert.equal(www.headers.get("location"), `${canonical}/gallery/?source=smoke`);

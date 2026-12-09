@@ -1134,23 +1134,37 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
 }
 
 function gallerySeriesIndex(albumId, hasOverview) {
-  const series = albumId ? [
-    ...galleryAlbumSections(albumId, hasOverview),
-    ...photoCollections.filter(({ previousAlbum }) => previousAlbum === albumId)
-  ] : [
-    ...galleryAlbums.flatMap(({ id }) => photoCollections.filter(({ album }) => album === id)),
-    ...galleryHighlights
-  ];
-  const links = series.map(({ id, album, previousAlbum, labels: [english, vietnamese] }) => {
+  const seriesLink = ({ id, album, previousAlbum, labels: [english, vietnamese] }) => {
     const external = !albumId || albumId === previousAlbum;
     const destination = external ? `id="${id}" href="${galleryAlbumRoute(album)}#${id}" data-gallery-legacy` : `href="#${id}"`;
     const legacyHeading = external && !galleryHighlights.some((highlight) => highlight.id === id) ? ` id="${id}-title"` : "";
     return `<li><a ${destination}><span lang="en"${legacyHeading}>${xmlEscape(english)}</span><span lang="vi">${xmlEscape(vietnamese)}</span></a></li>`;
+  };
+  if (albumId) {
+    const links = [
+      ...galleryAlbumSections(albumId, hasOverview),
+      ...photoCollections.filter(({ previousAlbum }) => previousAlbum === albumId)
+    ].map(seriesLink);
+    links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All Gallery albums</span><span lang="vi">Xem tất cả album</span></a></li>`);
+    return `<details class="st-gallery-series-index st-gallery-series-index--album">
+      <summary><span lang="en">Find a photo series</span><span lang="vi">Tìm theo bộ ảnh</span></summary>
+      <ul>${links.join("\n")}</ul>
+    </details>`;
+  }
+  const groups = galleryAlbums.map(({ id, route, labels: [english, vietnamese] }) => {
+    const headingId = `gallery-series-${id}`;
+    const links = galleryAlbumSections(id, false).map(seriesLink);
+    if (!links.length) {
+      links.push(`<li><a href="${route}#album-overview"><span lang="en">${galleryOverview.labels[0]}</span><span lang="vi">${galleryOverview.labels[1]}</span></a></li>`);
+    }
+    return `<div class="st-gallery-series-index__group">
+      <h3 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h3>
+      <ul aria-labelledby="${headingId}">${links.join("\n")}</ul>
+    </div>`;
   });
-  if (albumId) links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All Gallery albums</span><span lang="vi">Xem tất cả album</span></a></li>`);
-  return `<details class="st-gallery-series-index${albumId ? " st-gallery-series-index--album" : ""}">
-    <summary><span lang="en">${albumId ? "Find a photo series" : "Browse individual photo series"}</span><span lang="vi">${albumId ? "Tìm theo bộ ảnh" : "Xem từng bộ ảnh"}</span></summary>
-    <ul>${links.join("\n")}</ul>
+  return `<details class="st-gallery-series-index">
+    <summary><span lang="en">Browse individual photo series</span><span lang="vi">Xem từng bộ ảnh</span></summary>
+    ${groups.join("\n")}
   </details>`;
 }
 
@@ -1287,7 +1301,7 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Tripadvisor supplies the recent review titles below. Open the listing for the full reviews, current rating and client photos.<span lang="vi">Các tiêu đề đánh giá gần đây được lấy từ Tripadvisor. Mở trang nhà may để đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh của khách hàng.</span></p>
+          <p>The preview shows recent review titles when Tripadvisor makes them available. Visit the listing for full reviews, the current rating and photos shared by visitors.<span lang="vi">Phần xem trước hiển thị tiêu đề đánh giá gần đây khi Tripadvisor cung cấp. Mở trang nhà may để đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh do khách chia sẻ.</span></p>
       </div>
       <div class="st-tripadvisor__embed" role="group" aria-label="Tripadvisor review preview / Xem trước đánh giá trên Tripadvisor" tabindex="-1">
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>

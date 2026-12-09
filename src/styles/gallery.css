@@ -431,6 +431,23 @@ html body #main-content .st-gallery-page .st-gallery-numpad__card > i {
 
 .st-gallery-series-index li { display: grid; margin: 0; }
 
+html body #main-content .st-gallery-series-index__group > h3 {
+  margin: clamp(18px, 3vw, 36px) 0 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid #b99672;
+  color: #382017 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 500 clamp(20px, 2.2vw, 29px)/1.2 var(--st-wordmark) !important;
+}
+
+html body #main-content .st-gallery-series-index__group > h3 > [lang="vi"] {
+  display: block;
+  margin-block-start: 4px;
+  color: #624330 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 500 15px/1.4 var(--st-vietnamese) !important;
+}
+
 html body #main-content .st-gallery-series-index :is(summary, a):is(:focus-visible, :hover, :target, :has(:target)),
 html body #main-content .st-gallery-numpad__card:is(:target, :has(:target)) {
   background: color-mix(in srgb, var(--album-paper, #fff9ee) 82%, var(--album-rule, #8a5f44)) !important;

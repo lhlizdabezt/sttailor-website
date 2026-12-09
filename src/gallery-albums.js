@@ -59,7 +59,7 @@ export const galleryAlbums = [
       "The blush silk dress places leaf embroidery at the neckline and along the skirt. On the floral wrap dress, compare the full silhouette with the close view of the overlap. The silk satin sets and jacquard jackets show two other ways to work with pattern.",
       "Đầm lụa hồng phấn điểm họa tiết lá thêu ở cổ và dọc thân váy. Với đầm quấn hoa, hãy đối chiếu phom toàn thân với ảnh cận phần vạt chồng. Các bộ lụa satin và áo khoác jacquard cho thấy hai cách xử lý họa tiết khác."
     ],
-    related: ["/san-pham/bo-suu-tap-lua-100/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
+    related: ["/san-pham/bo-suu-tap-lua-100/", "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
   },
   {
     id: "shirts-trousers",
@@ -134,7 +134,7 @@ export const galleryAlbums = [
       "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. The album brings together Vitale Barberis Canonico sample books, silk, linings and the references the showroom uses when discussing colour and drape.",
       "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Album tập hợp sổ mẫu Vitale Barberis Canonico, lụa, vải lót và những mẫu nhà may dùng khi trao đổi về màu sắc và độ rủ."
     ],
-    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
+    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
   },
   {
     id: "fitting",
@@ -179,7 +179,7 @@ export const galleryAlbums = [
       "Meet the showroom’s tailoring consultants and follow a commission from a private appointment and a look through fabric swatches to the handover. The collection guide explains what to check when you pick up the finished pieces.",
       "Album giới thiệu đội ngũ tư vấn may đo và ghi lại các bước từ buổi hẹn riêng, trao đổi về mẫu vải đến bàn giao trang phục. Cẩm nang nhận đồ hướng dẫn bạn kiểm tra từng món đã hoàn thiện khi đến lấy."
     ],
-    related: ["/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
   },
   {
     id: "client-portraits",

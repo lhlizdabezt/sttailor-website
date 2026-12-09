@@ -1,7 +1,7 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
 const tripadvisorEmbed = document.querySelector(".st-tripadvisor__embed");
-const reviewFrame = tripadvisorEmbed?.querySelector("iframe");
+let reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 
 if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
@@ -63,6 +63,15 @@ if (reviewFrame) {
     }
     showReviewNote(loadingNote);
     armReviewDeadline();
+    if (reviewFrame.hasAttribute("src")) {
+      // A new browsing context prevents a delayed provider response from
+      // finishing a later retry or clearing its deadline.
+      const nextFrame = reviewFrame.cloneNode(false);
+      nextFrame.removeAttribute("src");
+      reviewFrame.replaceWith(nextFrame);
+      reviewFrame = nextFrame;
+      bindReviewFrame();
+    }
     // The viewport observer already defers initiation. Let the frame start as
     // soon as that observer fires so browser lazy loading cannot race the timer.
     reviewFrame.loading = "eager";
@@ -80,9 +89,8 @@ if (reviewFrame) {
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
   };
   fallback.addEventListener("blur", () => { restoreReviewFocus = false; });
-  for (const item of [fallback, reviewFrame]) {
-    item?.addEventListener("blur", () => requestAnimationFrame(updateReviewVisibility));
-  }
+  const refreshReviewVisibility = () => requestAnimationFrame(updateReviewVisibility);
+  fallback.addEventListener("blur", refreshReviewVisibility);
   window.addEventListener("message", (event) => {
     if (event.source !== reviewFrame.contentWindow || event.origin !== "null") return;
     const status = event.data;
@@ -108,7 +116,11 @@ if (reviewFrame) {
   const requestReviewStatus = () => {
     if (reachedReviewPreview) reviewFrame.contentWindow?.postMessage("st-tailor-tripadvisor-status", "*");
   };
-  reviewFrame.addEventListener("load", requestReviewStatus);
+  const bindReviewFrame = () => {
+    reviewFrame.addEventListener("load", requestReviewStatus);
+    reviewFrame.addEventListener("blur", refreshReviewVisibility);
+  };
+  bindReviewFrame();
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) requestReviewStatus();
   });
@@ -150,10 +162,12 @@ if (directoryFinder) {
   const status = directoryFinder.querySelector("[role='status']");
   const results = directory.querySelector("[data-directory-results]");
   const links = results.querySelector("ul");
-  const limit = 12;
+  const more = results.querySelector("[data-directory-more]");
+  const batchSize = 12;
   const searchable = (text) => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
     .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   let pages;
+  let matches = [];
 
   const directoryPath = (value) => {
     const site = value.match(/^(?:https?:\/\/)?(?:www\.)?sttailor\.com(?=[/?#]|$)/i);
@@ -164,6 +178,24 @@ if (directoryFinder) {
     } catch {
       return null;
     }
+  };
+
+  const appendDirectoryResults = (focusFirst = false) => {
+    const first = links.childElementCount;
+    const batch = matches.slice(first, first + batchSize).map(({ item }) => item.cloneNode(true));
+    links.append(...batch);
+    if (focusFirst) batch[0]?.querySelector("a").focus();
+
+    const shown = links.childElementCount;
+    const count = matches.length;
+    more.hidden = shown >= count;
+    results.hidden = count === 0;
+
+    const translatedStatus = document.createElement("span");
+    translatedStatus.lang = "vi";
+    const message = shown < count ? `Showing ${shown} of ${count} pages.` : `${count} ${count === 1 ? "page found" : "pages found"}.`;
+    translatedStatus.textContent = shown < count ? `Hiển thị ${shown} trong ${count} trang.` : `Tìm thấy ${count} trang.`;
+    status.replaceChildren(message, " ", translatedStatus);
   };
 
   const updateDirectory = () => {
@@ -190,25 +222,14 @@ if (directoryFinder) {
       return 3;
     };
     const terms = query.split(" ");
-    const matches = exactPage ? [exactPage] : pages.filter(({ words }) =>
+    matches = exactPage ? [exactPage] : pages.filter(({ words }) =>
       query && terms.every((term) => words.some((word) => word.startsWith(term))));
     matches.sort((left, right) => matchRank(left) - matchRank(right));
-    links.replaceChildren(...matches.slice(0, limit).map(({ item }) => item.cloneNode(true)));
-    results.hidden = matches.length === 0;
-
-    const translatedStatus = document.createElement("span");
-    translatedStatus.lang = "vi";
-    const count = matches.length;
-    let message = `${count} ${count === 1 ? "page found" : "pages found"}.`;
-    translatedStatus.textContent = `Tìm thấy ${count} trang.`;
-    if (count > limit) {
-      message = `Showing ${limit} of ${count} pages. Refine your search to see more.`;
-      translatedStatus.textContent = `Hiển thị ${limit} trong ${count} trang. Hãy nhập từ khóa cụ thể hơn.`;
-    }
-    status.append(message, " ", translatedStatus);
+    appendDirectoryResults();
   };
 
   input.addEventListener("input", updateDirectory);
+  more.addEventListener("click", () => appendDirectoryResults(true));
   clear.addEventListener("click", () => {
     input.value = "";
     input.focus();

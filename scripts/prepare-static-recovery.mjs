@@ -174,7 +174,10 @@ delete config.$schema;
 config.main = join(root, config.main);
 config.assets.directory = assets;
 // The original video stays available from Static Assets during Worker quota exhaustion.
-config.assets.run_worker_first = ["/__markdown", "/__markdown/*", "/not-found", "/not-found.html", fittingFilm.playback];
+// Direct requests for the error document must retain the same 404 status as missing routes.
+config.assets.run_worker_first = [
+  "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html", fittingFilm.playback
+];
 config.assets.not_found_handling = "404-page";
 config.assets.html_handling = "auto-trailing-slash";
 await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));

@@ -12590,11 +12590,11 @@ html body .st-contact-page--v2 .st-contact-card:is(:hover, :focus-within) {
   transform: none !important;
 }
 html body .st-contact-page--v2 .st-contact-card > h3 {
-  font-size: 16px !important;
+  font-size: 18px !important;
   letter-spacing: .035em !important;
 }
 html body .st-contact-page--v2 .st-contact-card > h3 span[lang="vi"] {
-  font-size: 17px !important;
+  font-size: 16px !important;
   letter-spacing: .015em !important;
 }
 html body #main-content .st-contact-page--v2 .st-contact-card > a {
@@ -12617,6 +12617,32 @@ html body .st-contact-page--v2 .st-contact-card > a span[lang="vi"] {
 html body #main-content .st-contact-page--v2 .st-contact-card > a:is(:hover, :focus-visible, :active) {
   border-color: #f3d1a7 !important;
   transform: none !important;
+}
+@media (max-width: 749px) {
+  html body .st-contact-page--v2 .st-contact-card {
+    display: grid !important;
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start !important;
+    gap: 7px 12px;
+    min-height: 0 !important;
+    padding: 14px !important;
+  }
+  html body .st-contact-page--v2 .st-contact-card__icon {
+    grid-row: 1 / 3;
+    margin: 1px 0 0 !important;
+  }
+  html body .st-contact-page--v2 .st-contact-card > :is(h3, p) { grid-column: 2; }
+  html body .st-contact-page--v2 .st-contact-card > p {
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  html body #main-content .st-contact-page--v2 .st-contact-card > a {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    width: 100% !important;
+    margin: 4px 0 0 !important;
+  }
 }
 
 .st-contact-page .st-contact-info { margin: 0; }
@@ -14016,6 +14042,17 @@ html body .st-footer .st-footer-directory h2 {
 .st-footer-directory :is(input, button) { min-height: 56px; padding: 6px; vertical-align: middle; font: inherit; border-radius: 0; }
 .st-footer-directory input { min-inline-size: 0; padding-inline: 12px; }
 .st-footer-directory__finder button { min-inline-size: 76px; }
+.st-footer-directory .st-footer-directory__more {
+  display: grid;
+  place-items: center;
+  min-inline-size: min(100%, 185px);
+  max-inline-size: 100%;
+  margin: 12px auto 0;
+  padding: 8px 14px;
+  font: 600 16px/1.4 var(--st-vietnamese);
+  cursor: pointer;
+}
+.st-footer-directory__more > [lang="vi"] { font-size: 15px; font-weight: 500; }
 nav.st-footer-directory__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .st-footer-directory__groups > details { min-width: 0; }
 .st-footer-directory__groups > details > summary { background: #f8eddd; }
@@ -16371,6 +16408,23 @@ html body #main-content .st-gallery-page .st-gallery-numpad__card > i {
 }
 
 .st-gallery-series-index li { display: grid; margin: 0; }
+
+html body #main-content .st-gallery-series-index__group > h3 {
+  margin: clamp(18px, 3vw, 36px) 0 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid #b99672;
+  color: #382017 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 500 clamp(20px, 2.2vw, 29px)/1.2 var(--st-wordmark) !important;
+}
+
+html body #main-content .st-gallery-series-index__group > h3 > [lang="vi"] {
+  display: block;
+  margin-block-start: 4px;
+  color: #624330 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 500 15px/1.4 var(--st-vietnamese) !important;
+}
 
 html body #main-content .st-gallery-series-index :is(summary, a):is(:focus-visible, :hover, :target, :has(:target)),
 html body #main-content .st-gallery-numpad__card:is(:target, :has(:target)) {
