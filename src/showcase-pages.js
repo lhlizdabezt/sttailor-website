@@ -127,6 +127,27 @@ export const showcaseEntries = [
     related: ["/du-an/khach-hang-quoc-te/", "/gallery/thu-vien-chat-lieu/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/chon-vai-may-do/doc-thong-tin-mau-vai/"]
   },
   {
+    route: "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Choosing shoes before a fitting in Vietnam", "Chọn giày trước buổi thử đồ tại Việt Nam"],
+    title: "Which Shoes to Bring to a Trouser Fitting in Vietnam | S.T Tailor",
+    description: "Plan a trouser fitting at S.T Tailor while visiting Ho Chi Minh City. Compare the hem with your usual shoes or bring a substitute if the intended pair is at home.",
+    summary: [
+      "In this side view, Thái wears dark cuffed trousers and black lace-up shoes with his grey jacket. The angle shows the distance between the trouser hem and the shoe. If you are visiting Ho Chi Minh City, settle which shoes to fit with before you pack.",
+      "Ở góc nghiêng này, anh Thái mặc áo khoác xám, quần tối màu lai lật và giày đen buộc dây. Góc chụp cho thấy khoảng cách từ lai quần đến giày. Nếu sắp đến TP. Hồ Chí Minh, hãy chọn trước đôi giày sẽ mang khi thử đồ."
+    ],
+    image: photoSource("thai-grey-jacket-standing-profile"),
+    imageAlt: "Side view of Thái in a grey jacket with dark cuffed trousers and black lace-up shoes | Góc nghiêng anh Thái mặc áo khoác xám, quần tối màu lai lật và giày đen buộc dây",
+    collections: [],
+    details: [
+      ["Pack the pair you expect to wear most", "Mang đôi giày bạn sẽ đi thường xuyên nhất", "For a suit you will wear at a particular event, bring the shoes for that event. For trousers you will wear regularly, start with your usual pair. If the shoes are at home, bring a pair with a similar sole height and shape over the instep. Tell the tailor about any differences and use a side photograph of the intended shoes as a reference.", "Nếu may suit cho một sự kiện cụ thể, hãy mang đôi giày dự định đi hôm đó. Với quần mặc thường xuyên, hãy thử cùng đôi giày bạn hay đi nhất. Nếu đôi giày ấy đang ở nhà, hãy mang đôi có độ cao đế và dáng mu tương tự. Cho thợ may biết những điểm khác nhau và dùng ảnh chụp nghiêng của đôi giày dự định đi để tham khảo."],
+      ["Look at the front and back hems in the mirror", "Quan sát lai quần phía trước và phía sau trong gương", "Stand naturally while the tailor pins the hem. Look at the crease where the trouser front meets the shoe, then check the back from the side. Walk a few steps to see whether the cloth catches on the shoe. If you wear both dress shoes and trainers, compare both pairs before you choose the finished length.", "Hãy đứng tự nhiên khi thợ may ghim lai. Quan sát nếp gãy nơi mặt trước ống quần chạm giày, rồi xem lai sau từ góc nghiêng. Đi vài bước để kiểm tra vải có vướng vào giày không. Nếu thường đi cả giày tây lẫn giày thể thao, hãy thử với cả hai đôi trước khi chọn chiều dài hoàn thiện."],
+      ["Keep the same shoes for collection", "Dùng lại đôi giày đó khi đến nhận quần", "Bring the fitting pair back for the final try-on. If you collect on another trip, keep a note of which pair you used and how much of the shoe you wanted to show. That gives you and the tailor the same reference when you check the pressed hem.", "Hãy mang lại đôi giày đã dùng khi thử để kiểm tra lần cuối. Nếu nhận quần vào chuyến khác, hãy ghi lại đôi giày đã đi khi thử và phần giày bạn muốn để lộ. Khi xem lại lai quần đã là, bạn và thợ may sẽ có cùng một mốc để đối chiếu."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/thu-va-nhan-do-khac-chuyen-di/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/dich-vu/quan-tay-may-do/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/gallery/chan-dung-khach-hang/"]
+  },
+  {
     route: "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/",
     section: "womenswear",
     source: "ShowcasePhotoStory.html",
@@ -1723,6 +1744,27 @@ export const showcaseEntries = [
     summary: ["A short-sleeve shirt and shorts in 100% mulberry silk satin. Gold-toned serpents curve across the dark cloth, with a gathered waistband visible below the shirt.", "Sơ mi tay ngắn và quần short bằng lụa satin 100% tơ tằm dâu. Họa tiết rắn tông vàng uốn trên nền tối, với phần cạp nhún hiện rõ dưới áo."],
     image: photoSource("mulberry-satin-silk-serpent-shirt-and-shorts"),
     imageAlt: "Dark silk satin shirt and gathered-waist shorts with a gold serpent print | Sơ mi và quần short cạp nhún lụa satin nền tối, họa tiết rắn vàng"
+  },
+  {
+    route: "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/",
+    section: "shirts-and-trousers",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Open collar and button front on a floral silk shirt", "Cổ mở và hàng khuy trên sơ mi lụa hoa tím"],
+    title: "Open-Collar Purple Floral Silk Satin Shirt | S.T Tailor",
+    description: "See the open collar, dark buttons and placement of the purple floral print on a finished mulberry silk satin shirt by S.T Tailor in Ho Chi Minh City.",
+    summary: [
+      "A wide, open collar frames the front of this short-sleeve shirt in purple floral mulberry silk satin. Small dark buttons run through the print, while another part of the pattern shows inside the neckline.",
+      "Cổ mở bản rộng tạo đường nét cho thân trước chiếc sơ mi tay ngắn bằng lụa satin tơ tằm hoa tím. Hàng khuy nhỏ màu sẫm chạy trên nền hoa văn. Một phần khác của họa tiết lộ ra ở mặt trong cổ áo."
+    ],
+    image: photoSource("mulberry-satin-silk-purple-shirt-and-shorts"),
+    imageAlt: "Open-collar purple floral silk satin shirt with dark buttons, hanging beside matching drawstring shorts | Sơ mi lụa satin hoa tím cổ mở, khuy màu sẫm, treo cạnh quần short dây rút đồng bộ",
+    collections: [],
+    details: [
+      ["Check how much the collar opens", "Xem độ mở của cổ áo", "Leave the buttons at the neckline as you would wear them. See how the collar points sit at rest, then turn your head and lean forward. If you intend to wear the shirt open over a plain top, bring that top to the fitting so you can judge the neckline with both layers in place.", "Hãy cài khuy ở phần cổ theo cách thường mặc. Quan sát hai đầu cổ áo khi đứng thẳng, rồi quay đầu và nghiêng người ra trước. Nếu muốn mặc mở khuy bên ngoài áo trơn, hãy mang chiếc áo trơn đó đến buổi thử để xem đường cổ khi phối cả hai lớp."],
+      ["Choose buttons against the actual print", "Chọn khuy trên nền hoa văn thật", "Lay the button samples on the part of the cloth that will become the front. On the photographed shirt, the dark buttons sit quietly among the purple and gold-toned areas. Check the samples under daylight and indoor light, then agree on their size and spacing before the buttonholes are made.", "Hãy đặt mẫu khuy lên phần vải sẽ dùng cho thân trước. Trên chiếc áo trong ảnh, khuy màu sẫm hòa vào các mảng tím và tông vàng. Xem mẫu dưới ánh sáng tự nhiên và đèn trong nhà, rồi chọn kích thước và khoảng cách giữa các khuy trước khi thợ may làm khuyết."],
+      ["Check the button front while seated", "Kiểm tra hàng khuy khi ngồi", "Fasten the shirt as you would wear it and sit down. Pay attention to the space between buttons across the chest and waist. If the front pulls apart or twists to one side, show the tailor where it happens. Check again with the shorts if you plan to wear the pieces together.", "Hãy cài áo theo cách thường mặc rồi ngồi xuống. Quan sát phần vải giữa các khuy ở ngực và eo. Nếu nẹp bị hở hoặc lệch sang một bên, hãy chỉ cho thợ may đúng vị trí. Nếu định mặc cả bộ, hãy thử lại cùng quần short."]
+    ],
+    related: ["/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/", "/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/chon-vai-may-do/lua-satin-to-tam/", "/gallery/lua-va-trang-phuc-du-tiec/"]
   },
   {
     route: "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/",

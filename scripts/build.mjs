@@ -1301,7 +1301,7 @@ function transformAbout(html) {
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>The preview shows recent review titles when Tripadvisor makes them available. Visit the listing for full reviews, the current rating and photos shared by visitors.<span lang="vi">Phần xem trước hiển thị tiêu đề đánh giá gần đây khi Tripadvisor cung cấp. Mở trang nhà may để đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh do khách chia sẻ.</span></p>
+          <p>Tripadvisor may show recent review titles below. Open our listing for the full reviews, current rating and visitor photos.<span lang="vi">Tripadvisor có thể hiển thị tiêu đề đánh giá gần đây bên dưới. Xem trang nhà may để đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh của khách.</span></p>
       </div>
       <div class="st-tripadvisor__embed" role="group" aria-label="Tripadvisor review preview / Xem trước đánh giá trên Tripadvisor" tabindex="-1">
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
