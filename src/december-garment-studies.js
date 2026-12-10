@@ -1,4 +1,6 @@
 const sandJacket = "/san-pham/ao-khoac-mau-cat-tui-dap/";
+export const birdMotifJacket = "/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/";
+export const birdMotifCutting = `${birdMotifJacket}dat-huong-hoa-tiet/`;
 const photo = (name) => `/media/2026/12/st-tailor-${name}.webp`;
 
 const entries = [
@@ -74,7 +76,7 @@ const entries = [
   },
   {
     id: "ao-khoac-xanh-lam-hoa-tiet-chim",
-    route: "/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/",
+    route: birdMotifJacket,
     album: "occasionwear",
     section: "suits-and-jackets",
     labels: ["Royal-blue bird-motif jacket", "Áo khoác xanh lam đậm họa tiết chim"],
@@ -101,7 +103,7 @@ const entries = [
         "Khăn túi ngực xanh gần màu áo khoác. Sơ mi trơn giúp họa tiết hiện rõ khi nhìn từ xa. Hãy xem cách phối dưới ánh sáng ban ngày và dưới nguồn sáng tương tự nơi tổ chức sự kiện, vì độ óng và sắc xanh có thể thay đổi."
       ]
     ],
-    related: ["/dich-vu/ao-khoac-may-do/", "/du-an/thu-vien-vai/vai-hoa-van-hac-va-paisley/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/gallery/le-phuc/"]
+    related: [birdMotifCutting, "/dich-vu/ao-khoac-may-do/", "/du-an/thu-vien-vai/vai-hoa-van-hac-va-paisley/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/gallery/le-phuc/"]
   }
 ];
 

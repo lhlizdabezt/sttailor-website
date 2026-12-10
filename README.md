@@ -14,6 +14,9 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Laying out directional motifs on a patterned jacket](https://sttailor.com/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/dat-huong-hoa-tiet/)
+- [When a wearer misses the first group fitting](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/vang-buoi-thu-dau/)
+- [Checking a jacket shoulder and armhole after collection](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-vai-va-vong-nach/)
 - [Champagne wrap dress with a tie belt](https://sttailor.com/san-pham/dam-quan-mau-vang-kem/)
 - [A sand jacket with pleated trousers or cuffed shorts](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/)
 - [Royal-blue bird-motif jacket](https://sttailor.com/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/)

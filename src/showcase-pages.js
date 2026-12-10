@@ -1,6 +1,7 @@
 import { photoCollections, photoSource, photoStoryPages } from "./photo-stories.js";
 import { ninaCampos, ninaCamposPortraits } from "./commission-stories.js";
 import { sandPatchPocketJacket } from "./garment-collections.js";
+import { birdMotifCutting, birdMotifJacket } from "./december-garment-studies.js";
 
 const [ninaCover, ...ninaCoverAlt] = ninaCampos.photos[0];
 const [ninaGroupPortrait, ...ninaGroupPortraitAlt] = ninaCamposPortraits.photos[0];
@@ -42,6 +43,27 @@ export const showcaseHubs = [
 ];
 
 export const showcaseEntries = [
+  {
+    route: birdMotifCutting,
+    section: "suits-and-jackets",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Setting the direction of a jacket pattern", "Đặt hướng họa tiết trên áo khoác"],
+    title: "How to Lay Out Directional Motifs on a Jacket | S.T Tailor",
+    description: "Use the S.T Tailor bird-motif jacket to see where a directional design meets a lapel and a pocket flap, and what to agree before cutting.",
+    summary: [
+      "On this royal-blue jacket, birds and branches run across the front, sleeves and flap pockets. See what to look for when laying out a cloth with a directional pattern.",
+      "Trên áo khoác xanh lam đậm này, họa tiết chim và cành trải qua thân trước, tay áo và nắp túi. Xem những điểm cần cân nhắc khi bố trí vải có hoa văn theo một hướng."
+    ],
+    image: "/media/2026/12/st-tailor-royal-blue-bird-motif-jacket.webp",
+    imageAlt: "Royal-blue jacket on a hanger with tonal bird-and-branch motifs over the front, sleeves and flap pockets | Áo khoác xanh lam đậm treo trên móc, có họa tiết chim và cành cùng tông trên thân trước, tay áo và nắp túi",
+    collections: [],
+    details: [
+      ["Lay out a full repeat", "Xem trọn một lần lặp của hoa văn", "Ask to see enough cloth to follow a whole bird and the branches around it. Look at the cloth upright, as it will hang on the body. Decide which motif you want most visible on the chest or lower front, then let the cutter check where that position falls on the grain and how much cloth the layout needs.", "Hãy xem một đoạn vải đủ rộng để thấy trọn hình chim và các cành xung quanh. Đặt mẫu vải theo chiều sẽ rủ trên người khi mặc. Chọn hình bạn muốn thấy rõ nhất ở ngực hoặc thân dưới, rồi để thợ cắt kiểm tra vị trí đó theo canh sợi và tính lượng vải cần dùng."],
+      ["Check the lapel and flap edges", "Xem mép ve áo và nắp túi", "The lapel folds back, and each flap covers part of the jacket front. Compare which parts of a motif will be visible with the jacket buttoned and open. At a pocket, decide whether the pattern should continue across the flap or whether you would prefer a quieter section of cloth there.", "Ve áo gập ra ngoài, còn nắp túi che một phần thân trước. Hãy so xem phần nào của họa tiết lộ ra khi cài khuy và khi mở áo. Ở miệng túi, bạn có thể chọn để họa tiết chạy tiếp qua nắp hoặc dùng một khoảng vải ít hoa văn hơn."],
+      ["Judge the scale at a distance", "Quan sát tỷ lệ họa tiết từ xa", "Step back from the mirror and turn to see the sleeves in profile. Under softer light, a tonal motif may first read as texture. Bring a plain shirt or top to the fitting so you can see how much of the pattern you want the jacket to carry on its own.", "Lùi khỏi gương rồi xoay người để xem tay áo từ bên hông. Dưới ánh sáng dịu, họa tiết cùng tông có thể trông như vân vải. Hãy mang sơ mi hoặc áo trong trơn đến buổi thử để cân nhắc mức độ nổi bật của hoa văn trên áo khoác."]
+    ],
+    related: [birdMotifJacket, "/du-an/thu-vien-vai/vai-hoa-van-hac-va-paisley/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/dich-vu/ao-khoac-may-do/"]
+  },
   {
     route: "/san-pham/suit-trang-nga-quan-ong-rong/phoi-ao-va-quan-roi/",
     section: "womenswear",

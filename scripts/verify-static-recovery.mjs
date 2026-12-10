@@ -16,8 +16,8 @@ const utf8 = new TextDecoder("utf-8", { fatal: true });
 const revalidate = "public, max-age=0, must-revalidate";
 const indexExclusion = /\b(?:noindex|noimageindex|none)\b/i;
 
-async function request(path, expectedStatus = 200) {
-  const response = await fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+async function request(path, expectedStatus = 200, headers) {
+  const response = await fetch(new URL(path, origin), { headers, redirect: "manual", signal: AbortSignal.timeout(15_000) });
   assert.equal(response.status, expectedStatus, path);
   return response;
 }
@@ -151,6 +151,28 @@ let nextRoute = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (nextRoute < routes.length) await verifyRoute(routes[nextRoute++]);
 }));
+
+if (origin === canonical) {
+  const headers = { Accept: "text/markdown" };
+  for (const route of ["/", "/gallery/", "/lien-he/loi-vao-nha-may/"]) {
+    const html = await request(route, 200, { Accept: "text/html" });
+    assert.match(html.headers.get("content-type") ?? "", /^text\/html(?:;|$)/i, route);
+    assert.match(html.headers.get("vary") ?? "", /(?:^|,\s*)accept(?:,|$)/i, route);
+    await html.body?.cancel();
+
+    const markdown = await request(route, 200, headers);
+    assert.equal(markdown.headers.get("content-type"), "text/markdown; charset=utf-8", route);
+    assert.match(markdown.headers.get("vary") ?? "", /(?:^|,\s*)accept(?:,|$)/i, route);
+    assert.ok(markdown.headers.get("link")?.includes(`<${canonical}${route}>; rel=canonical`), route);
+    const release = readFileSync(new URL(`../dist${markdownAssetPath(route)}`, import.meta.url), "utf8");
+    assert.equal(await markdown.text(), release, route);
+  }
+  const missing = await request("/retired-wordpress-request/index.md", 404, headers);
+  assert.match(missing.headers.get("content-type") ?? "", /^text\/html(?:;|$)/i);
+  assert.match(missing.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i);
+  assert.doesNotMatch(missing.headers.get("link") ?? "", /rel=canonical/i);
+  await missing.body?.cancel();
+}
 
 const widget = await request(tripadvisorEmbedPath);
 assert.equal(widget.headers.get("content-security-policy"), contentSecurityPolicy(tripadvisorEmbedPath));

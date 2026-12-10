@@ -3381,7 +3381,24 @@ html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lu
   font: 400 clamp(16px, 1.3vw, 19px)/1.7 var(--st-vietnamese) !important;
 }
 html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  max-inline-size: 580px;
   margin-block-start: 22px !important;
+}
+html body #main-content .st-about-hero__details .st-lux-actions > .st-lux-text-link {
+  display: grid !important;
+  min-inline-size: 0;
+  font-size: 15px !important;
+}
+html body #main-content .st-about-hero__details .st-lux-actions > .st-lux-text-link > [lang="vi"] {
+  font-size: 14px !important;
+}
+@media (min-width: 600px) {
+  html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
 html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__grid, .st-about-discovery__shell) {
   grid-template-columns: minmax(0, 1fr) !important;

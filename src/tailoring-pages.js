@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/vang-buoi-thu-dau/",
+    source: "GuideAbsentAtFirstGroupFitting.html",
+    labels: ["When a group member misses the first fitting", "Khi một người vắng buổi thử đầu tiên"],
+    title: "Missing the First Fitting for a Group Order | S.T Tailor",
+    description: "Plan a group tailoring order when someone will miss the first fitting. Agree on shared cloth and style, then book a separate fitting and collection.",
+    descriptionVi: "Giữ tiến độ đơn may nhóm khi một người vắng buổi thử đầu. Chốt phần vải và kiểu dáng chung, rồi sắp xếp lịch thử và nhận đồ riêng cho người đó.",
+    image: "/media/2026/09/st-tailor-client-measurement-session.jpg",
+    imageAlt: "A tailor takes a client’s measurements at S.T Tailor | Thợ may lấy số đo cho khách tại nhà may S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-vai-va-vong-nach/",
+    source: "GuideJacketShoulderArmholeReview.html",
+    labels: ["Checking a jacket shoulder and armhole", "Kiểm tra vai và vòng nách áo khoác"],
+    title: "Jacket Shoulder and Armhole Fit After Collection | S.T Tailor",
+    description: "Check how your jacket sits at the shoulder and moves at the armhole. See what to show S.T Tailor before requesting an alteration.",
+    descriptionVi: "Kiểm tra phom ở vai và độ thoải mái ở vòng nách áo khoác. Xem nên cho S.T Tailor thấy những gì trước khi yêu cầu chỉnh sửa.",
+    image: "/media/2026/11/st-tailor-charcoal-jacket-shoulder-and-centre-back-seam.webp",
+    imageAlt: "Close view of a charcoal jacket’s shoulder, sleeve and centre-back seam | Cận cảnh vai, tay áo và đường ráp giữa lưng của áo khoác than chì"
+  },
+  {
     route: "/bao-quan-giat-la/bao-quan-trang-phuc-lua/",
     source: "GuideSilkGarmentCare.html",
     labels: ["Caring for silk formalwear", "Bảo quản lễ phục lụa"],
