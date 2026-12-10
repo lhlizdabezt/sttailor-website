@@ -96,7 +96,9 @@ html body #main-content .st-gallery-series__grid .st-gallery-series__photo-frame
 
 html body #main-content .st-gallery-series__link.st-gallery-original-link {
   min-height: 44px;
+  grid-template-columns: minmax(0, 1fr);
   margin-block-start: auto;
+  overflow-wrap: anywhere;
   -webkit-text-fill-color: currentColor;
 }
 
