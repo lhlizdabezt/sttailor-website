@@ -10,8 +10,10 @@ const followHosts = ["www.facebook.com", "www.instagram.com", "wa.me", "zalo.me"
 export function hasContactIntroduction(html) {
   const introduction = /<header class="st-contact-details-heading">(.*?)<\/header>\s*<dl class="st-contact-info">/s.exec(html)?.[1] ?? "";
   const hasBilingualSubtitle = /<span class="st-contact-details-kicker">[^<]+\s+<span lang="vi">[^<]+<\/span><\/span>\s*<h1\b/.test(introduction);
-  const summary = /<\/h1>\s*<p class="st-contact-summary st-prose-pair">(.*?)<\/p>/s.exec(introduction)?.[1];
-  return hasBilingualSubtitle && /^<span lang="en">.+?<\/span>\s+<span lang="vi">.+?<\/span>$/s.test(summary ?? "");
+  const details = /<\/h1>\s*<nav class="st-contact-map__actions st-contact-details-actions"[^>]*>(.*?)<\/nav>\s*<p class="st-contact-summary st-prose-pair">(.*?)<\/p>/s.exec(introduction);
+  return hasBilingualSubtitle && Boolean(details) &&
+    ['#st-showroom-map', '#st-contact-channel-title'].every(fragment => details[1].includes(`href="${fragment}"`)) &&
+    /^<span lang="en">.+?<\/span>\s+<span lang="vi">.+?<\/span>$/s.test(details[2]);
 }
 
 export function hasOfficialDiscoveryProfiles(llmsText, homeHtml) {

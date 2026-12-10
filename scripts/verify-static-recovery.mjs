@@ -167,6 +167,18 @@ if (origin === canonical) {
     const release = readFileSync(new URL(`../dist${markdownAssetPath(route)}`, import.meta.url), "utf8");
     assert.equal(await markdown.text(), release, route);
   }
+  for (const [from, to] of [
+    ["/contact/", "/lien-he/index.md"],
+    ["/en/bang-gia/", "/bang-gia/index.md"],
+    ["/product-category/shirt/", "/dich-vu/so-mi-may-do/index.md"]
+  ]) {
+    const response = await request(`${from}?source=smoke`, 301, headers);
+    assert.equal(new URL(response.headers.get("location"), origin).href, `${origin}${to}?source=smoke`, from);
+    await response.body?.cancel();
+    const markdown = await request(to);
+    assert.equal(markdown.headers.get("content-type"), "text/markdown; charset=utf-8", to);
+    await markdown.body?.cancel();
+  }
   const missing = await request("/retired-wordpress-request/index.md", 404, headers);
   assert.match(missing.headers.get("content-type") ?? "", /^text\/html(?:;|$)/i);
   assert.match(missing.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i);
@@ -185,6 +197,11 @@ await legacy.body?.cancel();
 
 const canonicalAliases = [
   ["/index.html", "/"],
+  ["/en/bang-gia/", "/bang-gia/"],
+  ["/en/bang-gia/index.md", "/bang-gia/index.md"],
+  ["/shop/", "/san-pham/"],
+  ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
+  ["/wp-sitemap.xml", "/sitemap.xml"],
   ["/gallery", "/gallery/"],
   ["/gallery/suit-va-blazer/index.html", "/gallery/suit-va-blazer/"],
   ["/gallery/so-mi-va-quan-tay/index.html", "/gallery/so-mi-may-do/"],

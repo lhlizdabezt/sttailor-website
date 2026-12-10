@@ -4,12 +4,13 @@ import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } 
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
 import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
-import { legacyRoutes } from "./legacy-routes.js";
+import { legacyMarkdownRedirects, legacyRoutes } from "./legacy-routes.js";
 import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
 const canonicalHost = "sttailor.com";
 // Serve exactly the canonical routes emitted with the sitemap and page assets.
 const routes = new Set(buildManifest.routes);
+const legacyMarkdown = legacyMarkdownRedirects(routes);
 const staticPrefixes = ["/media/", "/icons/", "/styles/", "/scripts/", "/fonts/"];
 const discoveryTypes = new Map([
   ["/robots.txt", "text/plain"],
@@ -172,7 +173,7 @@ export default {
       }
     }
     const pathWithSlash = pathname === "/" || pathname.endsWith("/") ? pathname : `${pathname}/`;
-    const legacyTarget = legacyRoutes.get(pathWithSlash);
+    const legacyTarget = legacyRoutes.get(pathWithSlash) ?? legacyMarkdown.get(pathWithSlash);
     if (legacyTarget) {
       const destination = new URL(legacyTarget, url);
       destination.search = url.search;

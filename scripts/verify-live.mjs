@@ -597,15 +597,19 @@ const restoredBlazer = await fetchWithRetry(`${origin}/san-pham/blazer-mau-be/`,
 expect(restoredBlazer.status === 200, "The original beige blazer URL does not serve its dedicated showcase");
 for (const [retired, destination] of [
   ["/contact/", "/lien-he/"],
+  ["/en/bang-gia/", "/bang-gia/"],
   ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
+  ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
   ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
   ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
   ["/mens-suits-a-timeless-wardrobe-essential-for-the-modern-gentleman/", "/dich-vu/suit-may-do/"],
   ["/office-suits-a-professional-appearance-that-leads-to-success/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"],
-  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+  ["/shop/", "/san-pham/"],
+  ["/wp-sitemap.xml", "/sitemap.xml"]
 ]) {
   const response = await fetchWithRetry(`${origin}${retired}`, { redirect: "manual" });
-  expect(response.status === 301 && response.headers.get("location") === `${origin}${destination}`, `Search Console's retired URL ${retired} must redirect to ${destination}`);
+  expect(response.status === 301 && response.headers.get("location") === `${origin}${destination}`, `Retired URL ${retired} must redirect to ${destination}`);
 }
 const oldEnglishHome = await fetchWithRetry(`${origin}/en/`, { redirect: "manual" });
 const oldEnglishAbout = await fetchWithRetry(`${origin}/en/gioi-thieu/`, { redirect: "manual" });

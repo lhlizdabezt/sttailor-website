@@ -146,7 +146,28 @@ export const showcaseEntries = [
       ["Let the intended wardrobe guide the fitting", "Thử đồ cùng những món bạn sẽ mặc", "In our client archive, Thái, a Vietnamese client based in Germany, wears his grey jacket over a black roll-neck. The standing and seated portraits show how the same jacket sits with that layer in place. Bring a layer of similar thickness to the first fitting if the clothes you will wear with your jacket are at home.", "Trong bộ ảnh khách hàng của nhà may, anh Thái, một khách người Việt sinh sống tại Đức, mặc áo khoác xám ngoài áo cổ lọ đen. Ảnh đứng và ngồi cho thấy phom áo khoác thay đổi thế nào khi mặc cùng lớp áo đó. Nếu các món dự định phối đang để ở nhà, hãy mang một lớp áo có độ dày tương tự đến buổi thử đầu tiên."],
       ["Make time to try on the finished pieces", "Dành thời gian mặc thử đồ hoàn thiện", "If the garments will travel with you, plan collection early enough to try on the complete outfit before you pack. If you will leave the city before collection, discuss a later visit or an available delivery option before you place the order. For a wedding or another fixed occasion, decide which piece you need on the day and which can follow later.", "Nếu sẽ mang trang phục theo khi đi xa, hãy sắp lịch nhận đủ sớm để mặc thử cả bộ trước khi xếp hành lý. Nếu rời thành phố trước ngày nhận, hãy trao đổi về lần ghé tiếp theo hoặc phương án giao phù hợp trước khi đặt may. Với lễ cưới hoặc sự kiện có ngày cố định, hãy xác định món nào cần mặc hôm đó và món nào có thể nhận sau."]
     ],
-    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/"]
+    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/", "/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/"]
+  },
+  {
+    route: "/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Suit alterations on a short visit", "Chỉnh sửa suit trong chuyến đi ngắn"],
+    title: "Suit Alterations for Visitors in Ho Chi Minh City | S.T Tailor",
+    description: "Bringing a suit to Ho Chi Minh City? Plan an assessment around your departure, decide which changes to prioritise and leave time to try the finished work.",
+    summary: [
+      "If a suit you already own needs an adjustment during a short visit to Ho Chi Minh City, tell us when you arrive and when you need to wear it again. Bring the full suit so the tailor can see which changes would improve the fit and which would require more time.",
+      "Nếu muốn chỉnh lại bộ suit đang có trong chuyến ghé ngắn ngày ở TP. Hồ Chí Minh, hãy cho nhà may biết ngày bạn đến và lúc cần mặc lại bộ đồ. Mang cả áo lẫn quần để thợ may xem phần nào chỉnh được và phần nào cần thêm thời gian."
+    ],
+    image: "/media/2026/09/st-tailor-client-fitting-suit-back.jpg",
+    imageAlt: "Back of a black suit during a fit check at the showroom mirror | Mặt sau bộ suit đen khi kiểm tra phom trước gương tại nhà may",
+    collections: [],
+    details: [
+      ["Show us what changes when you move", "Chỉ cho thợ may thấy phom thay đổi khi cử động", "Wear the shirt, shoes and belt you plan to use. Show the tailor where the garment pulls when you sit or lift your arms. Mention any earlier alterations. A tighter waistband and a sleeve that catches on a cuff call for separate checks, even if they are part of the same suit.", "Hãy mặc sơ mi, giày và thắt lưng bạn dự định dùng. Chỉ cho thợ may chỗ vải bị kéo khi bạn ngồi hoặc nâng tay. Nếu đồ từng được chỉnh sửa, hãy nói rõ. Cạp quần bị chật và tay áo mắc vào măng sét cần được kiểm tra riêng, dù cùng một bộ suit."],
+      ["Agree on the work that fits your stay", "Chọn hạng mục phù hợp với thời gian lưu lại", "Tell us which concern makes the suit hardest to wear. Once we can see the seams, lining and construction, we can discuss what can be changed, the cost and a collection time. If one alteration needs longer, ask whether it can be left for another visit while the more urgent work goes ahead.", "Hãy nói điểm nào làm bạn khó mặc bộ suit nhất. Sau khi xem đường may, lớp lót và kết cấu, nhà may sẽ trao đổi về hạng mục có thể chỉnh, chi phí và lịch nhận. Nếu một hạng mục cần thêm thời gian, bạn có thể hỏi xem có thể để lại cho lần ghé sau và làm phần cấp thiết trước hay không."],
+      ["Try the suit before you pack", "Mặc thử bộ suit trước khi xếp hành lý", "Set aside time to try the altered pieces together. Repeat the movement that exposed the problem and check the fit with the same shirt, shoes and belt. If you will leave before the work can be completed, discuss a later collection or ask which delivery options apply before proceeding.", "Dành thời gian thử lại các món đã chỉnh cùng nhau. Lặp lại động tác khiến trang phục bị căng hoặc vướng, rồi kiểm tra phom với đúng sơ mi, giày và thắt lưng lúc trước. Nếu phải rời thành phố trước khi hoàn thành, hãy trao đổi về việc nhận vào dịp khác hoặc hỏi phương án giao đồ trước khi làm."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/chinh-sua-trang-phuc/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/thu-lai-khi-thay-doi-so-do/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/"]
   },
   {
     route: "/du-an/khach-hang-quoc-te/ve-viet-nam-du-le-cuoi/",
@@ -532,6 +553,27 @@ export const showcaseEntries = [
     summary: ["The close view shows three finishes together: dark buttons at the end of the sand sleeve, the edge of a white shirt cuff and the rounded corner of the patch pocket. Looking at the full jacket shows where those details sit when the arm hangs naturally.", "Ảnh cận cho thấy hàng khuy sẫm ở cuối tay áo màu cát, mép măng sét trắng và góc bo tròn của túi đắp. Ở ảnh toàn thân áo, bạn có thể thấy tương quan giữa các chi tiết này khi tay buông tự nhiên."],
     image: "/media/2026/11/st-tailor-sand-jacket-rounded-patch-pocket.webp",
     imageAlt: "Dark sleeve buttons beside the rounded patch pocket of a sand jacket, with a white shirt cuff below | Hàng khuy tay sẫm cạnh túi đắp bo tròn trên áo khoác màu cát, bên dưới lộ măng sét trắng"
+  },
+  {
+    route: "/san-pham/ao-khoac-mau-cat-tui-dap/tui-dap-bo-tron/",
+    section: "suits-and-jackets",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Rounded patch pockets on the sand jacket", "Túi đắp bo tròn trên áo khoác màu cát"],
+    title: "Rounded Patch Pockets on a Tailored Sand Jacket | S.T Tailor",
+    description: "See the rounded patch pocket on a finished sand jacket and use the detail to compare pocket position, depth and its effect on the jacket front.",
+    summary: [
+      "The sand-coloured jacket has rounded patch pockets sewn onto the front. The side view shows how the pocket curves near the hem, below the dark cuff buttons and the edge of a white shirt cuff.",
+      "Áo khoác màu cát có túi đắp bo tròn may trên thân trước. Góc nghiêng cho thấy đáy túi cong gần lai áo, phía dưới hàng khuy tay sẫm màu và mép măng sét sơ mi trắng."
+    ],
+    image: "/media/2026/11/st-tailor-sand-patch-pocket-jacket-05.webp",
+    imageAlt: "Side of a sand-coloured jacket on its stand with a rounded patch pocket and a white cuff below the sleeve | Góc nghiêng áo khoác màu cát trên giá, có túi đắp bo tròn và măng sét trắng lộ dưới tay áo",
+    collections: [],
+    details: [
+      ["See where the pocket lands on the front", "Xem vị trí túi trên thân áo", "Stand with the jacket fastened and let your arms rest. Look from the front and the side to see how the pocket sits between the waist and hem. On a shorter jacket, a pocket of the same depth may look larger in relation to the front. Ask the fitter to mark a second position if you want to compare.", "Cài khuy áo rồi đứng thả lỏng hai tay. Nhìn từ trước và từ bên hông để xem túi nằm ở đâu giữa eo và lai. Trên áo ngắn hơn, túi có cùng độ sâu có thể trông lớn hơn so với thân áo. Nếu muốn so sánh, hãy nhờ thợ may đánh dấu thử vị trí khác."],
+      ["Test the opening with what you carry", "Thử miệng túi với món đồ thường mang", "Bring a slim item you might put in the pocket, such as a card case. Try reaching it with the jacket open, then fastened. Check whether the mouth gapes or the weight pulls the front out of line. A second pocket can keep the two fronts visually balanced even if you normally use only one.", "Mang một món mỏng bạn có thể để trong túi, chẳng hạn ví đựng thẻ. Thử lấy món đồ khi mở vạt rồi khi cài khuy áo. Xem miệng túi có hở rộng hay sức nặng có kéo lệch thân áo không. Một túi ở phía đối diện có thể giữ hai vạt cân đối về hình thức dù bạn thường chỉ dùng một bên."],
+      ["Review the curve and stitching at collection", "Kiểm tra đường bo và đường chỉ khi nhận áo", "Compare both pocket openings and the rounded lower corners. Look at the stitching where the opening meets the front, then sit with the pocket empty and check how the jacket hangs again. If you are choosing a pocket for a dressier jacket, compare the patch pocket with a narrow welt before the cloth is cut.", "So hai miệng túi và các góc bo ở đáy. Quan sát đường chỉ ở hai đầu miệng túi, rồi ngồi với túi rỗng và kiểm tra lại độ rủ của áo. Nếu đặt may áo khoác cho dịp trang trọng hơn, hãy so túi đắp với túi viền hẹp trước khi nhà may cắt vải."]
+    ],
+    related: ["/san-pham/ao-khoac-mau-cat-tui-dap/", "/san-pham/ao-khoac-mau-cat-tui-dap/khuy-tay-va-mang-set/", "/san-pham/ao-khoac-navy-hai-kieu-tui/", "/cam-nang-may-do/chon-tui-ao-khoac/"]
   },
   {
     route: "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/",

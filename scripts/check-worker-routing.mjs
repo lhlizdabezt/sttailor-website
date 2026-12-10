@@ -199,6 +199,12 @@ test("campaign parameters remain on published pages and legacy redirects", async
   const legacy = await worker.fetch(new Request("https://sttailor.com/contact/?utm_source=instagram"), env);
   assert.equal(legacy.status, 301);
   assert.equal(legacy.headers.get("Location"), "https://sttailor.com/lien-he/?utm_source=instagram");
+  const oldPriceMarkdown = await worker.fetch(new Request("https://sttailor.com/en/bang-gia/index.md?utm_source=google", { method: "HEAD" }), env);
+  assert.equal(oldPriceMarkdown.status, 301);
+  assert.equal(oldPriceMarkdown.headers.get("Location"), "https://sttailor.com/bang-gia/index.md?utm_source=google");
+  const oldSitemap = await worker.fetch(new Request("https://sttailor.com/wp-sitemap.xml"), env);
+  assert.equal(oldSitemap.status, 301);
+  assert.equal(oldSitemap.headers.get("Location"), "https://sttailor.com/sitemap.xml");
   for (const suffix of ["", "/", "/index.html", "/index.md"]) {
     const oldShirtAlbum = await worker.fetch(new Request(`https://sttailor.com/gallery/so-mi-va-quan-tay${suffix}?utm_source=instagram`), env);
     const destination = suffix === "/index.md" ? "index.md" : "";

@@ -1,8 +1,8 @@
-import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { legacyRoutes } from "../src/legacy-routes.js";
+import { legacyMarkdownRedirects, legacyRoutes } from "../src/legacy-routes.js";
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
@@ -36,9 +36,17 @@ for (const endpoint of [agentApiCatalogPath, agentSearchDescriptionPath]) {
 }
 
 const redirects = new Map(renamedMedia);
-for (const [from, to] of legacyRoutes) {
-  redirects.set(from.slice(0, -1), to);
-  redirects.set(from, to);
+const publishedRoutes = new Set(manifest.routes);
+// The zone rewrites exact Markdown requests before the Static Assets redirect lookup.
+for (const [from, to] of [...legacyRoutes, ...legacyMarkdownRedirects(publishedRoutes)]) {
+  const targetFile = publishedRoutes.has(to) ? null : await stat(join(assets, to.slice(1)), { throwIfNoEntry: false });
+  if (!publishedRoutes.has(to) && !targetFile?.isFile()) throw new Error(`Unpublished legacy target ${from} → ${to}`);
+  for (const alias of [from.slice(0, -1), from]) {
+    if (publishedRoutes.has(from) || (redirects.has(alias) && redirects.get(alias) !== to)) {
+      throw new Error(`Conflicting legacy alias ${alias}`);
+    }
+    redirects.set(alias, to);
+  }
 }
 // Static Assets otherwise uses temporary redirects for permanent canonical URLs.
 for (const route of manifest.routes) {

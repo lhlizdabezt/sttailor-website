@@ -27,12 +27,21 @@
       --review-vietnamese: "S.T Vietnamese", var(--review-copy);
     }
     body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
-    .st-tripadvisor__widget { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
+    .st-tripadvisor__widget { position: relative; box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
     .st-tripadvisor__widget[data-ready] { min-height: 0; }
     .st-tripadvisor__widget-title { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: normal; overflow-wrap: anywhere; clip-path: inset(50%); border: 0; }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
-    #TA_selfserveprop383 { min-width: 0; visibility: hidden; }
-    [data-ready] #TA_selfserveprop383 { visibility: visible; }
+    #TA_selfserveprop383 { min-width: 0; }
+    .st-tripadvisor__widget:not([data-ready]) #TA_selfserveprop383 {
+      position: absolute;
+      grid-area: auto;
+      inset-block-start: 0;
+      inset-inline: clamp(9px, 3.4vw, 18px);
+      visibility: hidden;
+      /* Preserve the provider's inline measure while keeping a partial response outside the fallback's layout. */
+      max-block-size: 0;
+      overflow: hidden;
+    }
     [data-ready][data-provider-action] .st-tripadvisor__fallback { display: none; }
     [data-embedded] :is(.widSSPAll, .st-tripadvisor__fallback) { display: none !important; }
     [data-ready] .st-tripadvisor__fallback { grid-area: 2 / 1; margin-block-start: 12px; }

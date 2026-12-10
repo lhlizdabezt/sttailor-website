@@ -3,6 +3,7 @@ export const legacyRoutes = new Map([
   ["/favicon.ico/", "/icons/sttailor-favicon-48.png"],
   ["/en/", "/"],
   ["/en/gioi-thieu/", "/gioi-thieu/"],
+  ["/en/bang-gia/", "/bang-gia/"],
   ["/about/", "/gioi-thieu/"],
   ["/services/", "/dich-vu/"],
   ["/gallery-page/", "/gallery/"],
@@ -15,6 +16,7 @@ export const legacyRoutes = new Map([
   ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chuc/index.html/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"],
   ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chuc/index.md/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/index.md"],
   ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
+  ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
   ["/danh-muc-san-pham/jacket/", "/dich-vu/ao-khoac-may-do/"],
   ["/danh-muc-san-pham/jacket/index.html/", "/dich-vu/ao-khoac-may-do/"],
   ["/danh-muc-san-pham/jacket/index.md/", "/dich-vu/ao-khoac-may-do/index.md"],
@@ -30,6 +32,8 @@ export const legacyRoutes = new Map([
   ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tinh-te-theo-phong-cach-y/index.html/", "/san-pham/blazer-mau-be/"],
   ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tinh-te-theo-phong-cach-y/index.md/", "/san-pham/blazer-mau-be/index.md"],
   ["/pricing/", "/bang-gia/"],
+  ["/shop/", "/san-pham/"],
+  ["/wp-sitemap.xml/", "/sitemap.xml"],
   ["/payment/", "/phuong-thuc-thanh-toan/"],
   ["/payment-methods/", "/phuong-thuc-thanh-toan/"],
   ["/contact/", "/lien-he/"],
@@ -53,3 +57,18 @@ export const legacyRoutes = new Map([
   ["/refund_returns/", "/doi-tra-hoan-tien/"],
   ["/bao-hanh-sua-chua/", "/dich-vu/"]
 ]);
+
+export function legacyMarkdownRedirects(publishedRoutes) {
+  const redirects = new Map();
+  for (const [from, to] of legacyRoutes) {
+    if (!/^\/(?:[a-z0-9_-]+\/)+$/.test(from) || !publishedRoutes.has(to)) continue;
+    const markdownAlias = `${from}index.md/`;
+    const markdownDestination = `${to}index.md`;
+    const explicitDestination = legacyRoutes.get(markdownAlias);
+    if (explicitDestination && explicitDestination !== markdownDestination) {
+      throw new Error(`Conflicting Markdown target for ${markdownAlias}`);
+    }
+    if (!explicitDestination) redirects.set(markdownAlias, markdownDestination);
+  }
+  return redirects;
+}
