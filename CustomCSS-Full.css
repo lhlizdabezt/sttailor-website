@@ -15855,6 +15855,7 @@ html body #main-content .st-showcase__section > .st-prose-pair + .st-prose-pair 
   margin-block-start: 24px;
 }
 html body #main-content .st-showcase--client-care .st-showcase__collection > .st-showcase__action { margin-block-start: 18px; }
+html body #main-content .st-showcase--client-care .st-showcase__collection > .st-showcase__sections { margin-block-start: clamp(16px, 2.5vw, 26px); }
 html body #main-content .st-showcase--client-care .st-showcase-card__copy > .st-prose-pair { margin-block: 12px 18px; }
 html body #main-content .st-showcase--client-care .st-showcase__group > .st-showcase__links { margin-top: 0; }
 html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {

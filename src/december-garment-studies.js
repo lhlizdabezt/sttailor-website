@@ -1,4 +1,6 @@
 const sandJacket = "/san-pham/ao-khoac-mau-cat-tui-dap/";
+export const champagneWrapDress = "/san-pham/dam-quan-mau-vang-kem/";
+export const champagneWrapDressTie = `${champagneWrapDress}vi-tri-that-dai-va-nep-vat/`;
 export const birdMotifJacket = "/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/";
 export const birdMotifCutting = `${birdMotifJacket}dat-huong-hoa-tiet/`;
 const photo = (name) => `/media/2026/12/st-tailor-${name}.webp`;
@@ -6,7 +8,7 @@ const photo = (name) => `/media/2026/12/st-tailor-${name}.webp`;
 const entries = [
   {
     id: "dam-quan-mau-vang-kem",
-    route: "/san-pham/dam-quan-mau-vang-kem/",
+    route: champagneWrapDress,
     album: "womenswear",
     section: "womenswear",
     labels: ["Champagne wrap dress", "Đầm quấn màu vàng kem"],
@@ -33,7 +35,7 @@ const entries = [
         "Hai vạt mở dần bên dưới đai và tách ra khi bước đi. Hãy kiểm tra độ chồng vạt khi ngồi và khi bước lên bậc. Mang theo đôi giày dự định phối để thợ may canh lai và để bạn thử chiều dài khi di chuyển."
       ]
     ],
-    related: ["/dich-vu/trang-phuc-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/san-pham/dam-mau-dao-theu-la/", "/gallery/lua-va-trang-phuc-du-tiec/"]
+    related: [champagneWrapDressTie, "/dich-vu/trang-phuc-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/san-pham/dam-mau-dao-theu-la/", "/gallery/lua-va-trang-phuc-du-tiec/"]
   },
   {
     id: "ao-khoac-cat-quan-ngan-va-quan-dai",

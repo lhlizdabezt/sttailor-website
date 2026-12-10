@@ -1,7 +1,7 @@
 import { photoCollections, photoSource, photoStoryPages } from "./photo-stories.js";
 import { ninaCampos, ninaCamposPortraits } from "./commission-stories.js";
 import { sandPatchPocketJacket } from "./garment-collections.js";
-import { birdMotifCutting, birdMotifJacket } from "./december-garment-studies.js";
+import { birdMotifCutting, birdMotifJacket, champagneWrapDress, champagneWrapDressTie } from "./december-garment-studies.js";
 
 const [ninaCover, ...ninaCoverAlt] = ninaCampos.photos[0];
 const [ninaGroupPortrait, ...ninaGroupPortraitAlt] = ninaCamposPortraits.photos[0];
@@ -43,6 +43,27 @@ export const showcaseHubs = [
 ];
 
 export const showcaseEntries = [
+  {
+    route: champagneWrapDressTie,
+    section: "womenswear",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Fitting the waist tie on a wrap dress", "Thử vị trí thắt đai trên đầm quấn"],
+    title: "Waist Tie and Front Overlap on a Wrap Dress | S.T Tailor",
+    description: "Use the champagne wrap dress to see how tie placement changes the neckline and front overlap. Check both at a fitting before settling on a fastening.",
+    summary: [
+      "On the champagne dress, the cloth tie draws the two front panels together at the waist. At a fitting, check whether the knot suits the way you sit and move, and whether the front needs a separate fastening.",
+      "Trên mẫu đầm màu vàng kem, đai vải giữ hai vạt trước tại eo. Khi thử, hãy xem nút thắt có vướng lúc ngồi hay cử động không, rồi cân nhắc có cần thêm chốt giữ vạt hay không."
+    ],
+    image: "/media/2026/12/st-tailor-champagne-wrap-dress.webp",
+    imageAlt: "Champagne wrap dress on a dress form with the cloth knot visible at the waist and two overlapping skirt panels | Đầm quấn màu vàng kem trên ma-nơ-canh, thấy rõ nút thắt đai vải ở eo và hai vạt váy chồng lên nhau",
+    collections: [],
+    details: [
+      ["Mark where the knot should sit", "Đánh dấu vị trí nút thắt", "Tie the dress with the same tension you would use to get ready for the event. A knot placed farther to one side may clear the front of a seat belt or sit more comfortably under a jacket. Have the fitter mark the point while you stand, then check it seated so the tie does not press into your waist.", "Thắt đai với độ chặt bạn thấy dễ chịu khi mặc đi dự tiệc. Nút thắt lệch sang một bên có thể bớt vướng khi cài dây an toàn hoặc mặc thêm áo khoác. Nhờ thợ may đánh dấu lúc đứng, rồi ngồi xuống để xem nút thắt có cấn ở eo không."],
+      ["Check the neckline and the inner panel", "Kiểm tra đường cổ và vạt trong", "Fasten the dress in front of a mirror, reach forward and turn. If the neckline shifts or the inner panel pulls away, ask the fitter to pin the overlap in a second position so you can compare. Try each position with the undergarments you expect to wear.", "Mặc đầm trước gương, đưa tay ra trước rồi xoay người. Nếu đường cổ xê dịch hoặc vạt trong tách ra, nhờ thợ may ghim thử độ chồng vạt ở vị trí khác để so sánh. Thử từng vị trí với đồ lót bạn dự định mặc."],
+      ["Decide how the dress should fasten", "Chọn cách giữ vạt đầm", "Ask whether a small inner tie or discreet fastener would hold the overlap without adding a visible ridge. Where the fabric is light, have the fitter show how the closure could be supported so it does not pull at a single point. Practise opening and fastening it on your own before the final check.", "Hỏi xem một dây buộc nhỏ bên trong hoặc chốt cài kín có thể giữ hai vạt mà không làm cộm mặt vải hay không. Với vải mỏng, nhờ thợ may chỉ cách gia cố chỗ cài để lực không dồn vào một điểm. Hãy tự mở và cài lại trước khi kiểm tra lần cuối."]
+    ],
+    related: [champagneWrapDress, "/cam-nang-may-do/thu-dam-va-chan-vay/", "/san-pham/dam-quan-hoa-hong-tim/dat-hoa-tiet-tren-vat-cheo/", "/dich-vu/trang-phuc-nu/", "/gallery/trang-phuc-nu/"]
+  },
   {
     route: birdMotifCutting,
     section: "suits-and-jackets",
