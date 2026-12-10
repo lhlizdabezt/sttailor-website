@@ -14849,6 +14849,7 @@ html body .st-site-frame :is(main, footer) :is(a, button, summary) { scroll-marg
   /* Tiny inherited visibility transitions can leave links hidden on the first Tab after opening. */
   .st-site-nav,
   .st-site-nav a,
+  .st-site-nav a > span,
   .st-site-nav a > span:first-child::after,
   .st-nav-toggle i,
   .st-home-editorial__photo { transition: none !important; }
