@@ -44,6 +44,27 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/suit-nau-nhat-lai-lat/ghim-cai-ve-ao/",
+    section: "suits-and-jackets",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Fitting a lapel pin on a light brown suit", "Thử ghim cài ve trên suit nâu nhạt"],
+    title: "Fitting a Lapel Pin on a Tailored Suit | S.T Tailor",
+    description: "See a gold-toned pin on a light brown S.T Tailor suit. Bring your pin, badge or boutonnière to check how the lapel carries it at your fitting.",
+    summary: [
+      "A small gold-toned pin sits on the notch lapel of this light brown suit, above the breast pocket and beside a darker tie. The close view shows how much space a single accessory takes up on the lapel.",
+      "Chiếc ghim nhỏ ánh vàng nằm trên ve chữ K của bộ suit nâu nhạt, phía trên túi ngực và cạnh cà vạt tông đậm. Ảnh cận cho thấy kích thước của món phụ kiện so với bề rộng ve áo."
+    ],
+    image: "/media/2026/09/st-tailor-archive-founder-two.jpeg",
+    imageAlt: "Gold-toned lapel pin on a light brown suit beside a white shirt collar and brown tie | Ghim cài ve ánh vàng trên suit nâu nhạt, cạnh cổ sơ mi trắng và cà vạt nâu",
+    collections: [],
+    details: [
+      ["Bring the pin and its fastening", "Mang theo ghim và chốt giữ", "Bring the actual pin, event badge or boutonnière and any instructions from the organiser. Show the fitter how it attaches. An existing lapel buttonhole may take a narrow stem or fastening. For a larger piece, ask the tailor to assess its weight and the cloth before putting a new hole through a finished lapel.", "Hãy mang chiếc ghim, huy hiệu hoặc hoa cài bạn sẽ dùng, cùng hướng dẫn của ban tổ chức nếu có. Cho thợ may xem cách gắn. Khuyết ve có sẵn có thể giữ một cuống hoa nhỏ hoặc chốt mảnh. Với phụ kiện lớn hơn, hãy để thợ may xem trọng lượng và mặt vải trước khi xuyên ghim qua ve áo đã hoàn thiện."],
+      ["Check how the lapel rolls with the jacket fastened", "Kiểm tra dáng ve khi cài khuy áo khoác", "Try the pin with the shirt and tie you plan to wear. Button the jacket as you normally would and turn slightly in the mirror. If the pin pulls the lapel down or its backing catches a layer underneath, ask the fitter to show you a second position or a way to support it from behind. Try the full combination before deciding where it should sit.", "Thử ghim cùng sơ mi và cà vạt bạn dự định mặc. Cài khuy áo khoác như thường lệ rồi xoay nhẹ người trước gương. Nếu ghim kéo trĩu ve hoặc mặt sau của chốt mắc vào lớp áo bên trong, hãy nhờ thợ may thử vị trí khác hoặc cách đỡ từ mặt trong. Thử cùng cả bộ trước khi chọn vị trí ghim."],
+      ["Compare a close view and a full-length view", "So sánh ảnh cận và ảnh toàn thân", "Look at the lapel beside the tie and pocket square from a few paces away. For an event photograph, try the outfit in light close to the venue’s. Take the pin off before packing or cleaning the jacket and store the fastening with it.", "Đứng cách gương vài bước để nhìn ve áo cùng cà vạt và khăn túi ngực. Nếu sẽ chụp ảnh tại sự kiện, hãy thử cả bộ dưới ánh sáng gần giống nơi tổ chức. Tháo ghim trước khi đóng gói hoặc giặt áo khoác và cất chốt cùng ghim."]
+    ],
+    related: ["/san-pham/suit-nau-nhat-lai-lat/", "/cam-nang-may-do/chon-ve-ao-khoac/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/", "/bao-quan-giat-la/bao-quan-lop-lot-va-phu-lieu/"]
+  },
+  {
     route: champagneWrapDressTie,
     section: "womenswear",
     source: "ShowcasePhotoStory.html",

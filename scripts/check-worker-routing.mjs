@@ -575,19 +575,20 @@ test("the review embed has its own script policy and stays out of search results
   assert.doesNotMatch(embed.headers.get("Content-Security-Policy"), /googletagmanager|clarity\.ms|facebook\.net/);
 });
 
-test("retired suit-care article redirects to its relevant guide and preserves attribution", async () => {
-  const oldPath = "/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/";
-  for (const method of ["GET", "HEAD"]) {
-    const response = await worker.fetch(new Request(`https://sttailor.com${oldPath}?utm_source=bing`, { method }), env);
-    assert.equal(response.status, 301, method);
-    assert.equal(response.headers.get("Location"), "https://sttailor.com/bao-quan-giat-la/?utm_source=bing", method);
-  }
-});
+const retiredArticles = [
+  ["/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/", "/bao-quan-giat-la/", "?utm_source=bing"],
+  ["/how-to-choose-the-right-mens-suit-for-your-body-type/", "/cam-nang-may-do/kiem-tra-phom-suit/", "?utm_source=google&gclid=example"]
+];
 
-test("retired body-fit article redirects to fitting guidance without losing campaign parameters", async () => {
-  for (const method of ["GET", "HEAD"]) {
-    const response = await worker.fetch(new Request("https://sttailor.com/how-to-choose-the-right-mens-suit-for-your-body-type/?utm_source=google&gclid=example", { method }), env);
-    assert.equal(response.status, 301, method);
-    assert.equal(response.headers.get("Location"), "https://sttailor.com/cam-nang-may-do/kiem-tra-phom-suit/?utm_source=google&gclid=example", method);
-  }
-});
+for (const [oldPath, destination, campaign] of retiredArticles) {
+  test(`retired article ${oldPath} preserves its format and campaign parameters`, async () => {
+    for (const method of ["GET", "HEAD"]) {
+      for (const [suffix, target] of [["", destination], ["index.html", destination], ["index.md", `${destination}index.md`]]) {
+        const url = `https://sttailor.com${oldPath}${suffix}${campaign}`;
+        const response = await worker.fetch(new Request(url, { method }), env);
+        assert.equal(response.status, 301, `${method} ${suffix}`);
+        assert.equal(response.headers.get("Location"), `https://sttailor.com${target}${campaign}`, `${method} ${suffix}`);
+      }
+    }
+  });
+}

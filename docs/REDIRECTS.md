@@ -20,10 +20,10 @@
 | `/office-suits-a-professional-appearance-that-leads-to-success/` | `/cam-nang-may-do/xay-dung-tu-do-cong-so/` | 301 | Guide to a tailored work wardrobe |
 | `/fabric-guide/`, `/suit-fabrics-the-key-element-that-defines-true-elegance/` | `/chon-vai-may-do/` | 301 | Current cloth guide |
 | `/fitting-process/` | `/quy-trinh-thu-do/` | 301 | Current fitting guide |
-| `/how-to-choose-the-right-mens-suit-for-your-body-type/`, `/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/` | `/cam-nang-may-do/kiem-tra-phom-suit/` | 301 | The legacy English and Vietnamese articles point to the current suit fitting checklist. The Vietnamese `index.md` alias points to the guide's Markdown version. |
+| `/how-to-choose-the-right-mens-suit-for-your-body-type/`, `/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/` | `/cam-nang-may-do/kiem-tra-phom-suit/` | 301 | Both articles and their `index.html` aliases point to the fit checklist. Their `index.md` aliases point to the Markdown version. |
 | `/alterations/` | `/chinh-sua-trang-phuc/` | 301 | Current alterations guide |
 | `/garment-care/` | `/bao-quan-giat-la/` | 301 | Current care guide |
-| `/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/` | `/bao-quan-giat-la/` | 301 | Retired suit-care article reported by Bing; relevant bilingual replacement |
+| `/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/` | `/bao-quan-giat-la/` | 301 | The article and its `index.html` alias point to the bilingual care guide. Its `index.md` alias points to the Markdown version. |
 | `/refund_returns/` | `/doi-tra-hoan-tien/` | 301 | Current returns and refunds policy |
 | `/bao-hanh-sua-chua/` | `/dich-vu/` | 301 | Closest existing service page |
 | `/wp-content/uploads/YYYY/MM/<image>` | `/media/YYYY/MM/<image>` | 301 | An exact matching, published JPEG, PNG or WebP exists. The redirect preserves query parameters. |

@@ -1,3 +1,5 @@
+import { birdMotifCutting, champagneWrapDressTie } from "./december-garment-studies.js";
+
 export const galleryRoute = "/gallery/";
 
 export const galleryAlbums = [
@@ -29,7 +31,7 @@ export const galleryAlbums = [
       "Full-length photographs show the balance of each suit, while the side and back views reveal how the jacket falls. Close views make it easier to compare notch and peak lapels, pocket placement and the overlap of a double-breasted front.",
       "Ảnh toàn thân cho thấy tỷ lệ của từng bộ suit, còn góc nghiêng và góc sau giúp quan sát độ rủ của áo khoác. Ảnh cận cảnh cho phép so sánh ve chữ K, ve nhọn, vị trí túi và độ chồng của hai thân trước trên áo hai hàng khuy."
     ],
-    related: ["/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/"]
+    related: ["/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
   },
   {
     id: "womenswear",
@@ -41,10 +43,10 @@ export const galleryAlbums = [
     descriptionVi: "Xem suit nữ, quần ống rộng và áo may đo. Quan sát cách S.T Tailor kiểm tra đường vai, lai và độ chuyển động khi thử đồ.",
     cover: "2026/09/st-tailor-womens-white-suit.jpg",
     introduction: [
-      "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. The fitting photographs and film show how the hem and balance change as the wearer moves. For embroidered dresses and jacquard jackets, see the silk and occasionwear album.",
-      "Quan sát đường vai của suit trắng và độ rủ của quần ống rộng khi mặc. Ảnh và phim thử đồ cho thấy lai và độ cân bằng thay đổi ra sao khi người mặc cử động. Album lụa và trang phục dự tiệc có thêm ảnh đầm thêu và áo khoác jacquard."
+      "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. The fitting photographs and film show how the hem and balance change as the wearer moves. On the champagne wrap dress, look at where the waist tie holds the two front panels together. For embroidered dresses and jacquard jackets, see the silk and occasionwear album.",
+      "Quan sát đường vai của suit trắng và độ rủ của quần ống rộng khi mặc. Ảnh và phim thử đồ cho thấy lai và độ cân bằng thay đổi ra sao khi người mặc cử động. Ở mẫu đầm quấn màu vàng kem, hãy xem vị trí đai eo giữ hai vạt trước. Album lụa và trang phục dự tiệc có thêm ảnh đầm thêu và áo khoác jacquard."
     ],
-    related: ["/dich-vu/trang-phuc-nu/", "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
+    related: ["/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
   },
   {
     id: "occasionwear",
@@ -56,10 +58,10 @@ export const galleryAlbums = [
     descriptionVi: "Khám phá bộ sưu tập lụa 100%, đầm thêu, các bộ lụa satin họa tiết và áo khoác jacquard hoa của S.T Tailor tại TP. Hồ Chí Minh.",
     cover: "2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
     introduction: [
-      "The blush silk dress places leaf embroidery at the neckline and along the skirt. On the floral wrap dress, compare the full silhouette with the close view of the overlap. The silk satin sets and jacquard jackets show two other ways to work with pattern.",
-      "Đầm lụa hồng phấn điểm họa tiết lá thêu ở cổ và dọc thân váy. Với đầm quấn hoa, hãy đối chiếu phom toàn thân với ảnh cận phần vạt chồng. Các bộ lụa satin và áo khoác jacquard cho thấy hai cách xử lý họa tiết khác."
+      "The blush silk dress places leaf embroidery at the neckline and along the skirt. On the floral wrap dress, compare the full silhouette with the close view of the overlap. The silk satin sets and jacquard jackets show two other ways to work with pattern. On the royal-blue jacket, follow the bird-and-branch motif around the lapels and pocket flaps.",
+      "Đầm lụa hồng phấn điểm họa tiết lá thêu ở cổ và dọc thân váy. Với đầm quấn hoa, hãy đối chiếu phom toàn thân với ảnh cận phần vạt chồng. Các bộ lụa satin và áo khoác jacquard cho thấy hai cách xử lý họa tiết khác. Trên áo khoác xanh lam đậm, hãy quan sát cách họa tiết chim và cành hiện lên quanh ve áo và nắp túi."
     ],
-    related: ["/san-pham/bo-suu-tap-lua-100/", "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
+    related: ["/san-pham/bo-suu-tap-lua-100/", birdMotifCutting, "/san-pham/bo-suu-tap-lua-100/ao-khoac-lua-mau-nga-khong-co/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/co-mo-va-nep-than-truoc/", "/du-an/chi-tiet-theu-va-jacquard/", "/gallery/trang-phuc-nu/"]
   },
   {
     id: "shirts-trousers",
@@ -104,7 +106,7 @@ export const galleryAlbums = [
       "Basting stitches make parts of the construction visible before the garment is finished. Compare the temporary stitches with the line of a completed lapel and the edge of a jetted pocket. The lining album shows how the inside of a jacket is finished.",
       "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu đường lược với đường nét của ve áo đã làm xong và mép túi viền. Album lớp lót cho thấy cách hoàn thiện mặt trong áo khoác."
     ],
-    related: ["/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
+    related: ["/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
   },
   {
     id: "jacket-linings",
@@ -119,7 +121,7 @@ export const galleryAlbums = [
       "See how a gold-toned lining meets the navy facing and how a light pocket welt sits against figured cloth. The photographs show the scale of floral and crane motifs across a full lining and their placement at seams and pocket openings.",
       "Quan sát lớp lót ánh vàng tiếp giáp với nẹp đáp xanh navy và cách viền túi sáng nằm trên nền vải dệt hoa văn. Ảnh cho thấy tỷ lệ họa tiết hoa và chim hạc trên cả tấm lót, cũng như vị trí của chúng ở đường ráp và miệng túi."
     ],
-    related: ["/gallery/ky-thuat-may-ao-khoac/", "/gallery/thu-vien-chat-lieu/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/"]
+    related: ["/gallery/ky-thuat-may-ao-khoac/", "/gallery/thu-vien-chat-lieu/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-navy-lot-vang/chon-sac-lot-canh-vai-ngoai/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/"]
   },
   {
     id: "cloth",
@@ -134,7 +136,7 @@ export const galleryAlbums = [
       "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. The album brings together Vitale Barberis Canonico sample books, silk, linings and the references the showroom uses when discussing colour and drape.",
       "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Album tập hợp sổ mẫu Vitale Barberis Canonico, lụa, vải lót và những mẫu nhà may dùng khi trao đổi về màu sắc và độ rủ."
     ],
-    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
+    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
   },
   {
     id: "fitting",
