@@ -62,8 +62,12 @@ async function checkQuery({ text, route, contentType }) {
   }
 }
 
+function shouldBackOff({ status, retryAfterMs }) {
+  return status === 429 || (status === 503 && retryAfterMs !== null);
+}
+
 const maxRetryAfterMs = 15000;
-let retriedThrottle = false;
+let retriedBackoff = false;
 let completed = 0;
 let found = 0;
 for (const query of queries) {
@@ -71,17 +75,17 @@ for (const query of queries) {
   const transport = contentType ? `QUERY (${contentType})` : "GET";
   const label = `${language} Search for Agents ${transport} probe for ${route}`;
   let result = await checkQuery(query);
-  if (result.status === 429 && !retriedThrottle && result.retryAfterMs !== null && result.retryAfterMs <= maxRetryAfterMs) {
+  if (shouldBackOff(result) && !retriedBackoff && result.retryAfterMs !== null && result.retryAfterMs <= maxRetryAfterMs) {
     console.log(`${label}: ${result.state}. Retrying this probe once.`);
-    retriedThrottle = true;
+    retriedBackoff = true;
     await delay(result.retryAfterMs);
     result = await checkQuery(query);
   }
   console.log(`${label}: ${result.state}.`);
   completed += 1;
   if (result.found) found += 1;
-  if (result.status === 429) {
-    console.log(`Deferred ${queries.length - completed} further probes because the hosted search service is rate limited.`);
+  if (shouldBackOff(result) && completed < queries.length) {
+    console.log(`Deferred ${queries.length - completed} further probes while the hosted search service is unavailable.`);
     break;
   }
 }

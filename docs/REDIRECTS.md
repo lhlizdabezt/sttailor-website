@@ -30,6 +30,8 @@
 
 Unknown paths return HTTP `404`. The zone's `www` Redirect Rule preserves the path and query string. The dedicated `www` Worker implements the same redirect when a request reaches it.
 
+The former jacket category `/danh-muc-san-pham/jacket/` leads to `/dich-vu/ao-khoac-may-do/`. The old double-breasted blazer URL `/san-pham/double-breasted-blazer-peak-lapels-six-button/` leads to the blue peak-lapel blazer showcase. The former brand archive `/thuong-hieu/s-t-tailor/` leads to `/gioi-thieu/`. These redirects also cover the old `index.html` and `index.md` forms. Markdown aliases lead to the corresponding Markdown pages.
+
 ## Retired WordPress query URLs
 
 The normal Worker returns `404` with `noindex, follow` for retired WordPress attachment (`attachment_id`) and WooCommerce AJAX (`wc-ajax`) query URLs. Static recovery serves published HTML directly. The Cloudflare zone's URL Rewrite Rule **Retire WordPress attachment and checkout query URLs** applies the same query-parameter check to GET and HEAD requests on every apex path.

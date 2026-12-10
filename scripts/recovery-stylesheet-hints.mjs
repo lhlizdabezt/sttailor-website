@@ -1,9 +1,11 @@
 import { decemberShirtStories } from "../src/december-shirt-stories.js";
+import { decemberGarmentStories } from "../src/december-garment-studies.js";
 import { galleryAlbumRoute, galleryAlbums } from "../src/gallery-albums.js";
 
 const photoLandingPages = new Set([
   ...galleryAlbums.map(({ id }) => galleryAlbumRoute(id)),
   ...decemberShirtStories.map(({ route }) => route),
+  ...decemberGarmentStories.map(({ route }) => route),
   // Entry points promoted from the public profiles and Gallery albums.
   "/san-pham/bo-suu-tap-lua-100/",
   "/san-pham/suit-do-gach-hai-manh/",

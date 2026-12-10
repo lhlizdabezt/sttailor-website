@@ -7,6 +7,7 @@ import { fittingDetailCollections, fittingDetailsRoute, fittingDetailStories } f
 import { showroomDetailCloseUps, showroomDetailCollections, showroomDetailStories } from "./showroom-detail-bundles.js";
 import { decemberShirtCloseUps, decemberShirtCollections, decemberShirtStories } from "./december-shirt-stories.js";
 import { decemberClothAndSuitCollections, decemberClothAndSuitStories } from "./december-cloth-and-suit-stories.js";
+import { decemberGarmentCollections, decemberGarmentStories } from "./december-garment-studies.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
@@ -30,6 +31,7 @@ const thaiGreyJacket = "/du-an/ao-khoac-xam-cua-anh-thai/";
 const thaiGreyJacketCrop = "/media/2026/09/st-tailor-gallery-client-charcoal-suit.jpg";
 
 export const photoCollections = [
+  ...decemberGarmentCollections,
   ...decemberClothAndSuitCollections,
   ...decemberShirtCollections,
   ...showroomDetailCollections,
@@ -429,6 +431,7 @@ const stories = [
     related: ["/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/buoi-thu-suit-lot-vang/"]
   },
   ...portfolioStories,
+  ...decemberGarmentStories,
   ...decemberClothAndSuitStories,
   ...decemberShirtStories,
   ...showroomDetailStories,

@@ -14,6 +14,9 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Champagne wrap dress with a tie belt](https://sttailor.com/san-pham/dam-quan-mau-vang-kem/)
+- [A sand jacket with pleated trousers or cuffed shorts](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/)
+- [Royal-blue bird-motif jacket](https://sttailor.com/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/)
 - [Brick-red two-piece suit with notch lapels](https://sttailor.com/san-pham/suit-do-gach-hai-manh/)
 - [Shirts and shoes for a brick-red suit](https://sttailor.com/san-pham/suit-do-gach-hai-manh/phoi-so-mi-va-giay/)
 - [Wearing an ivory suit as separates](https://sttailor.com/san-pham/suit-trang-nga-quan-ong-rong/phoi-ao-va-quan-roi/)

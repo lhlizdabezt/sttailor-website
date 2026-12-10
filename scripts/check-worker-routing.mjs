@@ -529,6 +529,9 @@ test("security disclosure is a public text resource while unknown well-known pat
 test("retired tailoring pages redirect to related content and preserve campaign parameters", async () => {
   const redirects = [
     ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
+    ["/danh-muc-san-pham/jacket/", "/dich-vu/ao-khoac-may-do/"],
+    ["/san-pham/double-breasted-blazer-peak-lapels-six-button/", "/san-pham/blazer-xanh-hai-hang-khuy/"],
+    ["/thuong-hieu/s-t-tailor/", "/gioi-thieu/"],
     ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
     ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
     ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tinh-te-theo-phong-cach-y/", "/san-pham/blazer-mau-be/"],
