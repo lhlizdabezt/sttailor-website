@@ -23,6 +23,8 @@ Cloudflare Search for Agents uses the existing `sttailor-public-search` hosted i
 
 The instance uses the website crawler with **Sitemaps** as its source, a one-hour maximum crawl-cache age and **Discover** parsing. It finds the canonical sitemap in `robots.txt` and has a 24-hour sync interval. Check the active job and its indexed, queued, processing and outdated counts before starting a sync. A replacement sync can cancel an active crawl. If a new URL is absent from search results, look it up by canonical path under **Items**. The crawler can finish collecting pages while their embeddings are still queued or processing. Once the item shows as indexed, test its exact title with `/.well-known/search?q=…`. If search still misses the item, check retrieval settings and cached results before starting a new crawl.
 
+The read-only Cloudflare release audit records the Agent Readiness setting as `siteInsightsSharing`. The expected value is `on` for the production zone. Use the associated HTTP coverage result when the token cannot read the setting. Read index statistics and test public retrieval separately. Provider code `7069` indicates that the account has reached its monthly query allowance.
+
 The fitting film is playable in the womenswear album at `/gallery/trang-phuc-nu/` and on its dedicated `/phim-thu-do/` watch page. The video sitemap and `VideoObject` point to the watch page, where the player is the primary content. The image sitemap lists the Gallery photographs and associates the same image URLs with relevant service, garment and project pages. Image descriptions remain in the visible page content and alt text.
 
 If Bing is unavailable, GitHub Actions retries three times and adds a warning without failing a verified deployment. Re-run the workflow when Bing is reachable. Do not repeatedly submit unchanged URLs by hand.
@@ -142,4 +144,4 @@ git commit -m "Describe the production change"
 git push origin main
 ```
 
-Then confirm **Build, verify and deploy S.T Tailor** is green in GitHub Actions. A green run proves the Worker deployed and live verification passed; IndexNow is recorded separately because it is an external crawl-notification service.
+Then confirm **Build, verify and deploy S.T Tailor** is green in GitHub Actions and `/healthz` reports the published revision. The health response identifies whether production is serving through the Worker or static recovery. Check the IndexNow result separately for crawl notification status.

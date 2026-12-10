@@ -1604,7 +1604,7 @@ const photoStorySources = [
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
-  "About.html": ["src/portfolio-stories.js", "source/tripadvisor-widget.html", "src/scripts/tripadvisor.js"],
+  "About.html": ["src/portfolio-stories.js", "source/tripadvisor-widget.html", "src/scripts/review-preview.js", "src/scripts/tripadvisor.js"],
   "Gallery.html": ["source/media", "src/gallery-albums.js", ...photoStorySources],
   "FittingFilm.html": ["src/fitting-film.js", "source/video"],
   "ShowcaseGarments.html": photoStorySources,

@@ -49,6 +49,7 @@ if (reviewFrame) {
   const showReviewUnavailable = () => {
     window.clearTimeout(reviewDeadline);
     setReviewUnavailable(true);
+    updateReviewVisibility();
   };
   const armReviewDeadline = () => {
     window.clearTimeout(reviewDeadline);
@@ -79,12 +80,14 @@ if (reviewFrame) {
     const outgoing = reviewsReady ? fallback : reviewFrame;
     const focusOutgoing = document.activeElement === outgoing;
     const focusPreview = focusOutgoing && reviewsReady && restoreReviewFocus;
+    const focusFallback = focusOutgoing && !reviewsReady && reviewUnavailable;
     // Preserve a visitor's focus during passive updates. An explicit retry can
-    // transfer focus into the title preview that replaces the fallback.
-    if (focusOutgoing && !focusPreview) return;
-    if (focusPreview) tripadvisorEmbed.focus({ preventScroll: true });
+    // transfer focus into the preview. A failed preview returns focus to the listing link.
+    if (focusOutgoing && !focusPreview && !focusFallback) return;
+    if (focusPreview || focusFallback) tripadvisorEmbed.focus({ preventScroll: true });
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
+    if (focusFallback) fallback.focus({ preventScroll: true });
   };
   fallback.addEventListener("blur", () => { restoreReviewFocus = false; });
   const refreshReviewVisibility = () => requestAnimationFrame(updateReviewVisibility);

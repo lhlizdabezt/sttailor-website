@@ -23,6 +23,16 @@ export const tailoringPages = [
     imageAlt: "Close view of a charcoal jacket’s shoulder, sleeve and centre-back seam | Cận cảnh vai, tay áo và đường ráp giữa lưng của áo khoác than chì"
   },
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-co-ao-khoac/",
+    source: "GuideJacketCollarFit.html",
+    labels: ["Checking a jacket collar", "Kiểm tra độ ôm của cổ áo khoác"],
+    title: "How to Check Jacket Collar Fit | S.T Tailor",
+    description: "Check how a suit jacket collar sits against your shirt at the back of the neck. Learn what to photograph and bring to a fit assessment at S.T Tailor.",
+    descriptionVi: "Kiểm tra cổ áo khoác ôm cổ sơ mi ra sao sau gáy. Xem nên chụp ảnh góc nào và mang theo gì khi đến S.T Tailor kiểm tra phom áo.",
+    image: "/media/2026/11/st-tailor-grey-jacket-with-open-white-collar.webp",
+    imageAlt: "Grey tailored jacket worn with an open white shirt collar | Áo khoác xám may đo phối với sơ mi trắng mở cổ"
+  },
+  {
     route: "/bao-quan-giat-la/bao-quan-trang-phuc-lua/",
     source: "GuideSilkGarmentCare.html",
     labels: ["Caring for silk formalwear", "Bảo quản lễ phục lụa"],

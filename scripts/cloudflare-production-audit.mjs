@@ -26,6 +26,7 @@ const paths = {
   dns: `/zones/${zone.id}/dns_records?per_page=100`,
   settings: `/zones/${zone.id}/settings`,
   searchForAgents: `/zones/${zone.id}/settings/search_for_agents`,
+  siteInsightsSharing: `/zones/${zone.id}/settings/site_insights_sharing`,
   agentIndexStats: `/accounts/${zone.account.id}/ai-search/namespaces/default/instances/sttailor-public-search/stats`,
   smartTieredCache: `/zones/${zone.id}/cache/tiered_cache_smart_topology_enable`,
   securityHeaders: `/zones/${zone.id}/settings/security_header`,
@@ -63,6 +64,7 @@ console.log(JSON.stringify({
   dns,
   settings: Object.fromEntries(["always_use_https", "tls_1_3", "http3", "0rtt", "early_hints", "brotli", "browser_cache_ttl", "min_tls_version", "rocket_loader", "cache_level", "security_level", "content_converter"].map((key) => [key, settings[key]])),
   searchForAgents: readSwitch(report.searchForAgents),
+  siteInsightsSharing: readSwitch(report.siteInsightsSharing),
   smartTieredCache: readSwitch(report.smartTieredCache),
   agentIndex: agentIndexStats ? {
     ...Object.fromEntries(["completed", "queued", "running", "skipped", "error", "outdated"]

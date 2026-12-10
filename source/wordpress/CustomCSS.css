@@ -2632,7 +2632,7 @@ html body .st-footer-logo { mix-blend-mode: multiply !important; }
 }
 
 @media (max-width: 760px) {
-  .st-lux-people-grid .st-lux-person { grid-template-columns: 1fr !important; gap: 17px !important; padding: 15px !important; }
+  .st-lux-people-grid .st-lux-person { grid-template-columns: minmax(0, 1fr) !important; gap: 17px !important; padding: 15px !important; }
   .st-lux-people-grid .st-lux-person-photo { height: 365px !important; min-height: 0 !important; }
   .st-lux-person-copy { padding: 0 3px 4px !important; }
   .st-lux-founder-signature { margin-top: 3px !important; }

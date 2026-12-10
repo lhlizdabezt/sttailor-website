@@ -32,6 +32,7 @@ test("Cloudflare audit uses only GET and keeps credentials out of its report", a
       enabled: true, hideOriginalIp: true, setUpTag: true, endpoint: secret, measurementId: secret
     };
     if (url.endsWith("/settings/search_for_agents")) result = { value: "on", unrecognizedField: secret };
+    if (url.endsWith("/settings/site_insights_sharing")) result = { value: "on", unrecognizedField: secret };
     if (url.endsWith("/cache/tiered_cache_smart_topology_enable")) result = { value: "on", unrecognizedField: secret };
     if (url.endsWith("/ai-search/namespaces/default/instances/sttailor-public-search/stats")) result = {
       completed: 214, queued: 0, running: 0, skipped: 1, error: -1, outdated: secret,
@@ -60,14 +61,16 @@ test("Cloudflare audit uses only GET and keeps credentials out of its report", a
   };
   try {
     await import("./cloudflare-production-audit.mjs");
-    assert.equal(requests.length, 16);
+    assert.equal(requests.length, 17);
     assert.ok(requests.every(({ url, method }) => url.startsWith("https://api.cloudflare.com/client/v4/") && method === "GET"));
     assert.ok(!output.includes(secret));
     const report = JSON.parse(output);
-    assert.equal(Object.keys(report.coverage).length, 15);
+    assert.equal(Object.keys(report.coverage).length, 16);
     assert.deepEqual(report.coverage.searchForAgents, { ok: true, status: 200, errorCodes: [] });
     assert.deepEqual(report.coverage.securityHeaders, { ok: true, status: 200, errorCodes: [] });
     assert.equal(report.searchForAgents, "on");
+    assert.deepEqual(report.coverage.siteInsightsSharing, { ok: true, status: 200, errorCodes: [] });
+    assert.equal(report.siteInsightsSharing, "on");
     assert.deepEqual(report.coverage.smartTieredCache, { ok: true, status: 200, errorCodes: [] });
     assert.equal(report.smartTieredCache, "on");
     assert.deepEqual(report.coverage.agentIndexStats, { ok: true, status: 200, errorCodes: [] });
