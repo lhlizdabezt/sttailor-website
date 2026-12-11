@@ -14,6 +14,10 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [The shoulder and sleeve seam on a navy jacket](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/duong-tra-tay-ao-navy/)
+- [A black notch lapel with a checked shirt collar](https://sttailor.com/san-pham/suit-den-ve-chu-k/co-so-mi-va-khuyet-ve/)
+- [The keeper and maker's label on a patterned tie](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/mat-sau-ca-vat-hinh-hoc/)
+- [Sand jacket with a notch lapel and a textured weave](https://sttailor.com/san-pham/ao-khoac-mau-cat-ve-chu-k/)
 - [Amber piping on a patterned jacket lining](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/vien-lot-mau-ho-phach/)
 - [Dotted tie and tie bar with a grey jacket](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/ca-vat-cham-bi-va-kep/)
 - [Cloth sample books in the Ho Chi Minh City showroom](https://sttailor.com/du-an/thu-vien-vai/sach-mau-tren-ke/)

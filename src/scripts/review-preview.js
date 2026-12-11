@@ -16,6 +16,7 @@ if (reviewFrame) {
   let reachedReviewPreview = false;
   let reviewUnavailable = false;
   let restoreReviewFocus = false;
+  let pointerOverFallback = false;
   let currentReviewNote;
   const showReviewNote = (note) => {
     // Frame resize and load events can report the same status more than once.
@@ -85,6 +86,8 @@ if (reviewFrame) {
     // Preserve focus during passive updates. After a keyboard retry, the
     // skip link lets the visitor enter the preview with Tab or bypass it.
     if (focusOutgoing && !focusPreview && !focusFallback) return;
+    // Loading the preview must not swap out a listing link under the pointer.
+    if (reviewsReady && pointerOverFallback && !focusPreview) return;
     if (focusPreview || focusFallback) tripadvisorEmbed.focus({ preventScroll: true });
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
@@ -94,6 +97,16 @@ if (reviewFrame) {
   fallback.addEventListener("blur", () => { restoreReviewFocus = false; });
   const refreshReviewVisibility = () => requestAnimationFrame(updateReviewVisibility);
   fallback.addEventListener("blur", refreshReviewVisibility);
+  fallback.addEventListener("pointerenter", ({ pointerType }) => {
+    pointerOverFallback = pointerType === "mouse" || pointerType === "pen";
+  });
+  const releasePointer = () => {
+    if (!pointerOverFallback) return;
+    pointerOverFallback = false;
+    refreshReviewVisibility();
+  };
+  fallback.addEventListener("pointerleave", releasePointer);
+  fallback.addEventListener("pointercancel", releasePointer);
   window.addEventListener("message", (event) => {
     if (event.source !== reviewFrame.contentWindow || event.origin !== "null") return;
     const status = event.data;

@@ -1,5 +1,5 @@
 import { birdMotifCutting, champagneWrapDressTie } from "./december-garment-studies.js";
-import { greyJacketDottedTie } from "./jacket-photo-studies.js";
+import { blackSuitLapel, geometricTieReverse, greyJacketDottedTie, navySleeveSeam, sandSlubJacket } from "./jacket-photo-studies.js";
 
 export const galleryRoute = "/gallery/";
 
@@ -32,7 +32,7 @@ export const galleryAlbums = [
       "Full-length photographs show the balance of each suit, while the side and back views reveal how the jacket falls. Close views make it easier to compare notch and peak lapels, pocket placement and the overlap of a double-breasted front.",
       "Ảnh toàn thân cho thấy tỷ lệ của từng bộ suit, còn góc nghiêng và góc sau giúp quan sát độ rủ của áo khoác. Ảnh cận cảnh cho phép so sánh ve chữ K, ve nhọn, vị trí túi và độ chồng của hai thân trước trên áo hai hàng khuy."
     ],
-    related: ["/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
+    related: [sandSlubJacket, "/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
   },
   {
     id: "womenswear",
@@ -107,7 +107,7 @@ export const galleryAlbums = [
       "Basting stitches make parts of the construction visible before the garment is finished. Compare the temporary stitches with the line of a completed lapel and the edge of a jetted pocket. The lining album shows how the inside of a jacket is finished.",
       "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu đường lược với đường nét của ve áo đã làm xong và mép túi viền. Album lớp lót cho thấy cách hoàn thiện mặt trong áo khoác."
     ],
-    related: ["/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
+    related: [navySleeveSeam, blackSuitLapel, "/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
   },
   {
     id: "jacket-linings",
@@ -227,7 +227,7 @@ export const galleryAlbums = [
       "Follow the photographs from the street-level entrance to the first-floor showroom at 258 Le Thanh Ton. Inside, the garment rail, cloth wall and consultation table show where clients compare fabrics and look at finished work before a fitting.",
       "Theo ảnh từ lối vào ở mặt đường lên nhà may tại lầu 1, số 258 Lê Thánh Tôn. Bên trong, giá treo, tủ vải và bàn tư vấn là nơi khách xem mẫu vải và trang phục đã hoàn thiện trước buổi thử đồ."
     ],
-    related: [greyJacketDottedTie, "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
+    related: [geometricTieReverse, greyJacketDottedTie, "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
 
