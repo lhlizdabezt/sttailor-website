@@ -29,7 +29,7 @@
       "/san-pham", "/san-pham/*",
       "/robots.txt", "/sitemap.xml", "/llms.txt", "/security.txt",
       "/build-manifest.json", "/image-manifest.json", "/site.webmanifest",
-      "/healthz", "/search.openapi.json", "/.well-known/*", "/embed/*",
+      "/healthz", "/search.openapi.json", "/search-index.json", "/.well-known/*", "/embed/*",
       "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html",
       "/media/sources/*", "/media/2026/09/st-tailor-womenswear-fitting-film.mp4",
       "/media/2026/09/st-tailor-womenswear-fitting-stream.mp4"

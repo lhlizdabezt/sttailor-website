@@ -18,7 +18,7 @@ import { showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { decemberShirtCollections } from "../src/december-shirt-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1234,9 +1234,18 @@ if ((aboutMarkdown.match(/chu-ky-(?:Son|thinh)\.webp>\)\n\n(?:Founder & )?Tailor
 }
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
-if (![agentApiCatalogPath, agentSearchDescriptionPath].every((route) => llmsText.includes(`](https://sttailor.com${route})`))) {
-  failures.push("llms.txt must link to the public search API catalog and OpenAPI description.");
+if (![agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath].every((route) => llmsText.includes(`](https://sttailor.com${route})`))) {
+  failures.push("llms.txt must link to the public search API and the static page index.");
 }
+const pageIndexText = utf8.decode(readFileSync(path.join(dist, agentPageIndexPath.slice(1))));
+const pageIndex = JSON.parse(pageIndexText);
+if (pageIndex.revision !== manifest.revision || pageIndexText !== pageIndexText.normalize("NFC") ||
+    /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(pageIndexText) || pageIndex.pages.length !== manifest.routes.length ||
+    !pageIndex.pages.every(({ url, markdown, title, description }, index) => {
+      const route = manifest.routes[index];
+      return url === `https://sttailor.com${route}` && markdown === `https://sttailor.com${markdownPublicPath(route)}` &&
+        [title.en, title.vi, description.en, description.vi].every(value => typeof value === "string" && value.trim());
+    })) failures.push("The static search index must describe every canonical route in both languages using normalized UTF-8.");
 if (llmsText !== llmsText.normalize("NFC") || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText) || !llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định")) failures.push("llms.txt must preserve normalized Vietnamese text.");
 if (!hasOfficialDiscoveryProfiles(llmsText, readFileSync(path.join(dist, "index.html"), "utf8"))) {
   failures.push("llms.txt must list the ten official social profiles from the LocalBusiness entity exactly once in its profile directory.");
@@ -1370,7 +1379,7 @@ if (!Array.isArray(workerPaths) || workerPaths.some(pattern => !/^\/(?:[^*!]*\*?
   for (const route of manifest.routes) {
     if (!runsWorker(route) || !runsWorker(`${route}index.html`) || (route !== "/" && !runsWorker(route.slice(0, -1)))) failures.push(`Worker negotiation or canonical redirect can be bypassed for ${route}`);
   }
-  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath]) {
+  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath]) {
     if (!runsWorker(path)) failures.push(`The Worker must handle ${path}`);
   }
   if (!workerPaths.includes(fittingFilm.playback)) failures.push("The video playback URL requires an exact Worker route.");

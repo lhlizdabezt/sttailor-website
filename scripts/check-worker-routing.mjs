@@ -8,7 +8,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -32,6 +32,7 @@ test("public discovery advertises a read-only site search API", async () => {
   assert.equal(linkset.find(({ anchor }) => anchor === catalogUrl).item[0].href, searchUrl);
   assert.equal(searchLinks["service-desc"][0].href, descriptionUrl);
   assert.ok(searchLinks.related.some(({ href, type }) => href === `${origin}${agentPageDirectoryPath}` && type === "text/plain"));
+  assert.ok(searchLinks.related.some(({ href, type }) => href === `${origin}${agentPageIndexPath}` && type === "application/json"));
 
   const description = await fetchRoute(descriptionUrl);
   assert.equal(description.status, 200);
@@ -45,9 +46,12 @@ test("public discovery advertises a read-only site search API", async () => {
   assert.equal(get.responses["429"].headers["Retry-After"].schema.type, "string");
   assert.match(get.responses["429"].description, /https:\/\/sttailor\.com\/llms\.txt/);
   const directory = spec.paths[agentPageDirectoryPath].get;
+  const index = spec.paths[agentPageIndexPath].get;
   assert.equal(directory.responses["200"].content["text/plain"].schema.type, "string");
+  assert.deepEqual(index.responses["200"].content["application/json"].schema.required, ["revision", "pages"]);
   for (const status of ["429", "503"]) {
     assert.equal(get.responses[status].links.PageDirectory.operationId, directory.operationId);
+    assert.equal(get.responses[status].links.PageIndex.operationId, index.operationId);
   }
   assert.equal(query.requestBody.required, true);
   const requestFormats = query.requestBody.content;
@@ -67,6 +71,10 @@ test("public discovery advertises a read-only site search API", async () => {
     const response = await fetchRoute(new URL(route, origin));
     assert.ok(response.headers.get("Link").includes(agentApiCatalogLink), route);
   }
+  const indexResponse = await fetchRoute(new URL(agentPageIndexPath, origin));
+  assert.equal(indexResponse.status, 200);
+  assert.equal(indexResponse.headers.get("Content-Type"), "application/json; charset=utf-8");
+  assert.equal(indexResponse.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
 });
 
 test("the fitting film supports media seeking on Workers Static Assets", async () => {

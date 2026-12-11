@@ -9,6 +9,7 @@ import { decemberShirtCloseUps, decemberShirtCollections, decemberShirtStories, 
 import { decemberClothAndSuitCollections, decemberClothAndSuitStories } from "./december-cloth-and-suit-stories.js";
 import { decemberGarmentCollections, decemberGarmentStories } from "./december-garment-studies.js";
 import { jacketPhotoCollections, jacketPhotoStories } from "./jacket-photo-studies.js";
+import { decemberStillCollections, decemberStillStories } from "./december-still-studies.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
@@ -251,7 +252,8 @@ export const photoCollections = [
   },
   ...portfolioCollections,
   ...garmentCollections,
-  ...commissionCollections
+  ...commissionCollections,
+  ...decemberStillCollections
 ].map((collection) => {
   const album = gallerySeriesMoves.get(collection.id);
   return album ? { ...collection, album, previousAlbum: collection.album } : collection;
@@ -442,7 +444,8 @@ const stories = [
   ...garmentStories,
   ...commissionStories,
   ...novemberPhotoStories,
-  ...rawPhotoStories
+  ...rawPhotoStories,
+  ...decemberStillStories
 ];
 
 export function photoSource(file) {

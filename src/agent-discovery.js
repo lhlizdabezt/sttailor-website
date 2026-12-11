@@ -8,6 +8,9 @@ const searchTitle = "S.T Tailor bilingual site search";
 export const agentApiCatalogPath = "/.well-known/api-catalog";
 export const agentSearchDescriptionPath = "/search.openapi.json";
 export const agentPageDirectoryPath = "/llms.txt";
+export const agentPageIndexPath = "/search-index.json";
+const pageIndexUrl = `${siteOrigin}${agentPageIndexPath}`;
+const pageIndexOperation = "readPublicPageIndex";
 const pageDirectoryUrl = `${siteOrigin}${agentPageDirectoryPath}`;
 const pageDirectoryOperation = "readBilingualPageDirectory";
 const catalogFormat = "application/linkset+json";
@@ -24,6 +27,7 @@ export const agentSearchFrontMatter = `agent:
   endpoint: "${agentSearchEndpoint}"
   method: "GET"
   fallback: "${pageDirectoryUrl}"
+  page_index: "${pageIndexUrl}"
   documentation: "${searchDocumentation}"`;
 
 export function inspectAgentSearchMetadata(html) {
@@ -52,7 +56,10 @@ const apiCatalog = {
       anchor: searchUrl,
       "service-desc": [{ href: `${siteOrigin}${agentSearchDescriptionPath}`, type: "application/json" }],
       "service-doc": [{ href: searchDocumentation, type: "text/html" }],
-      related: [{ href: pageDirectoryUrl, type: "text/plain", title: "Bilingual page directory" }]
+      related: [
+        { href: pageDirectoryUrl, type: "text/plain", title: "Bilingual page directory" },
+        { href: pageIndexUrl, type: "application/json", title: "Bilingual page index" }
+      ]
     }
   ]
 };
@@ -60,11 +67,15 @@ const searchTerm = { type: "string", minLength: 1 };
 const retryAfterHeader = {
   "Retry-After": { description: "Minimum delay in seconds or the HTTP date when a retry may be attempted.", schema: { type: "string" } }
 };
-const markdownFallback = `Read the bilingual page directory at ${pageDirectoryUrl} while waiting to retry.`;
-const pageDirectoryLink = {
+const searchFallback = `Read the bilingual page directory at ${pageDirectoryUrl} or filter the page index at ${pageIndexUrl} while waiting to retry.`;
+const fallbackLinks = {
   PageDirectory: {
     operationId: pageDirectoryOperation,
     description: "Read the directory of direct English and Vietnamese Markdown pages."
+  },
+  PageIndex: {
+    operationId: pageIndexOperation,
+    description: "Filter bilingual titles and summaries, then open the Markdown URL of a match."
   }
 };
 const searchResponses = {
@@ -73,22 +84,22 @@ const searchResponses = {
     content: { "text/markdown": { schema: { type: "string" } } }
   },
   "429": {
-    description: `The hosted search service has rate limited this request. ${markdownFallback}`,
+    description: `The hosted search service has rate limited this request. ${searchFallback}`,
     headers: retryAfterHeader,
     content: { "text/plain": { schema: { type: "string" } } },
-    links: pageDirectoryLink
+    links: fallbackLinks
   },
   "503": {
-    description: `The hosted index is temporarily unavailable. ${markdownFallback}`,
+    description: `The hosted index is temporarily unavailable. ${searchFallback}`,
     headers: retryAfterHeader,
-    links: pageDirectoryLink
+    links: fallbackLinks
   },
   default: { description: "Search service error." }
 };
 
 const searchDescription = {
   openapi: "3.2.1",
-  info: { title: searchTitle, version: "1.2.0" },
+  info: { title: searchTitle, version: "1.3.0" },
   servers: [{ url: siteOrigin }],
   paths: {
     [searchPath]: {
@@ -131,8 +142,40 @@ const searchDescription = {
           }
         }
       }
+    },
+    [agentPageIndexPath]: {
+      get: {
+        operationId: pageIndexOperation,
+        summary: "Read the static bilingual index of public pages",
+        description: "Filter canonical URLs, titles and descriptions locally. Each entry links to HTML and bilingual Markdown.",
+        responses: {
+          "200": {
+            description: "A UTF-8 JSON object containing the deployed revision and an array of public page records.",
+            content: { "application/json": { schema: {
+              type: "object",
+              required: ["revision", "pages"],
+              properties: {
+                revision: { type: "string" },
+                pages: { type: "array", items: {
+                  type: "object",
+                  required: ["url", "markdown", "title", "description"],
+                  properties: {
+                    url: { type: "string", format: "uri" },
+                    markdown: { type: "string", format: "uri" },
+                    title: { $ref: "#/components/schemas/BilingualText" },
+                    description: { $ref: "#/components/schemas/BilingualText" }
+                  }
+                } }
+              }
+            } } }
+          }
+        }
+      }
     }
-  }
+  },
+  components: { schemas: { BilingualText: {
+    type: "object", required: ["en", "vi"], properties: { en: { type: "string" }, vi: { type: "string" } }
+  } } }
 };
 
 const apiDocuments = new Map([

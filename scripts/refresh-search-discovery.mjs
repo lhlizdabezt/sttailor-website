@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
+import { agentPageIndexPath } from "../src/agent-discovery.js";
 
 const api = "https://api.cloudflare.com/client/v4";
 const origin = "https://sttailor.com";
-const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt"];
+const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", agentPageIndexPath];
 
 const statuses = await Promise.all(discoveryPaths.map(async (path) => {
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url));
@@ -31,7 +32,7 @@ if (files.length) {
   await purgeFiles(files);
   console.log(`Cloudflare accepted the discovery cache refresh for ${files.map((url) => new URL(url).pathname).join(", ")}.`);
 } else {
-  console.log("The live sitemap, robots.txt and llms.txt already match the release.");
+  console.log("The live crawler and search discovery files already match the release.");
 }
 
 async function purgeFiles(files) {

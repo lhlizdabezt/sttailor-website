@@ -11,7 +11,7 @@ import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-a
 import { fittingFilm } from "../src/fitting-film.js";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { fetchWithRetry } from "./fetch-with-retry.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -374,15 +374,20 @@ expect(robotsText.includes(`User-agent: *\nAllow: /\nContent-Signal: ${contentSi
 
 const catalogUrl = `${origin}${agentApiCatalogPath}`;
 const descriptionUrl = `${origin}${agentSearchDescriptionPath}`;
+const pageIndexUrl = `${origin}${agentPageIndexPath}`;
 const searchPath = new URL(agentSearchEndpoint).pathname;
 const searchUrl = `${origin}${searchPath}`;
-const [catalog, description] = await Promise.all([fetchWithRetry(catalogUrl), fetchWithRetry(descriptionUrl)]);
+const [catalog, description, pageIndexResponse] = await Promise.all([fetchWithRetry(catalogUrl), fetchWithRetry(descriptionUrl), fetchWithRetry(pageIndexUrl)]);
+expect(pageIndexResponse.status === 200 && pageIndexResponse.headers.get("content-type") === "application/json; charset=utf-8" &&
+  (await readUtf8(pageIndexResponse, agentPageIndexPath)) === readFileSync(path.join(dist, agentPageIndexPath.slice(1)), "utf8"),
+  "The public JSON page index differs from the release");
 const [apiCatalog, apiDescription] = await Promise.all([catalog.json(), description.json()]);
 expect(catalog.status === 200 && catalog.headers.get("content-type") === 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' &&
   apiCatalog.linkset?.some(({ anchor, item }) => anchor === catalogUrl && item?.some(({ href }) => href === searchUrl)) &&
   apiCatalog.linkset?.some(({ anchor, "service-desc": service, related }) => anchor === searchUrl &&
     service?.some(({ href }) => href === descriptionUrl) &&
-    related?.some(({ href, type }) => href === `${origin}${agentPageDirectoryPath}` && type === "text/plain")), "The API catalog does not describe the hosted site search and its page directory");
+    related?.some(({ href, type }) => href === `${origin}${agentPageDirectoryPath}` && type === "text/plain") &&
+    related?.some(({ href, type }) => href === pageIndexUrl && type === "application/json")), "The API catalog does not describe both fallbacks for hosted site search");
 const searchOperations = apiDescription.paths?.[searchPath];
 const searchRequest = searchOperations?.query?.requestBody;
 const pageDirectoryOperation = apiDescription.paths?.[agentPageDirectoryPath]?.get;

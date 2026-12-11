@@ -18,7 +18,7 @@ import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
@@ -67,6 +67,11 @@ const homeHeroPortraitSizes = "max(100vw, min(777px, calc(105svh - 78px))), max(
 const homeEditorialSizes = "(max-width: 440px) calc(100vw - 34px), (max-width: 760px) calc(50vw - 24px), (max-width: 1120px) calc(33vw - 30px), min(calc(20vw - 30px), 240px)";
 const galleryHeroSizes = "(max-width: 899px) min(calc(100vw - 32px), 760px), min(calc(50vw - 24px), 590px)";
 const galleryPhotoSizes = "(max-width: 599px) calc(100vw - 34px), (max-width: 899px) min(calc(50vw - 24px), 371px), min(calc(33.33vw - 26px), 382px)";
+// Keep the fallbacks for browsers without sizes="auto" aligned with the
+// bordered series grids, which have different breakpoints from album overviews.
+const gallerySeriesPhoneSize = "(max-width: 440px) calc(100vw - 66px)";
+const gallerySeriesTabletSize = "min(calc(50vw - 37px), 349px)";
+const gallerySeriesThreeColumnSize = "min(calc(33.33vw - 39px), 359px)";
 const imageTileWidths = new Set([360, 480, 608, 672, 768, 1200]);
 const showcaseCardSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 1080px) calc(50vw - 30px), min(calc(33.33vw - 32px), 371px)";
 const suitFitGuide = tailoringPages.find(({ source }) => source === "GuideSuitFit.html");
@@ -193,8 +198,9 @@ gtag("config","G-BQDKE20XR0");
     document.head.appendChild(g);
   }
   function schedule(){
-    if(window.requestIdleCallback)window.requestIdleCallback(load,{timeout:1000});
-    else setTimeout(load,1200);
+    if(document.visibilityState==="visible" && window.requestIdleCallback){
+      requestAnimationFrame(() => requestAnimationFrame(() => requestIdleCallback(load,{timeout:1000})));
+    } else setTimeout(load,1200);
   }
   // Give critical rendering the first opportunity, with a deadline if load stalls.
   function startDeadline(){deadline=setTimeout(load,3000);}
@@ -944,10 +950,23 @@ function appendToGalleryAlbum(html, id, figure) {
   return `${html.slice(0, at)}${figure}${html.slice(at)}`;
 }
 
-function galleryEditorialPhoto(photo, fitImageWidth) {
-  const figure = fitImageWidth
-    ? editorialPhoto(photo).replace("<img ", "<img data-gallery-fit-width ")
-    : editorialPhoto(photo);
+function gallerySeriesSizes(id, count) {
+  if (count === 1) {
+    const size = id === "mau-vai-xam-va-xanh-navy" ? 670 : 418;
+    return `min(calc(100vw - 66px), ${size}px)`;
+  }
+  if (count === 2) {
+    return `${gallerySeriesPhoneSize}, (max-width: 899px) ${gallerySeriesTabletSize}, min(calc(50vw - 61px), 438px)`;
+  }
+  const desktopSize = count === 4
+    ? `(min-width: 1100px) min(calc(25vw - 41px), 264px), ${gallerySeriesThreeColumnSize}`
+    : gallerySeriesThreeColumnSize;
+  return `${gallerySeriesPhoneSize}, (max-width: 860px) ${gallerySeriesTabletSize}, (max-width: 899px) 229px, ${desktopSize}`;
+}
+
+function galleryEditorialPhoto(photo, sizes, fitImageWidth) {
+  const fit = fitImageWidth ? " data-gallery-fit-width" : "";
+  const figure = editorialPhoto(photo).replace("<img ", `<img data-gallery-sizes="${sizes}"${fit} `);
   const original = publicPhotoArchiveDownloads.get(photoSource(photo[0]));
   if (!original) return figure;
 
@@ -966,6 +985,7 @@ function appendGalleryCollections(html) {
     if (!grid) throw new Error(`Gallery chapter is missing: ${album}`);
     const content = series.map(({ id, route, labels, summary, photos, includeReferencedPhotos, fitGalleryImageWidth }) => {
       const displayedPhotos = photos.filter(([file]) => (includeReferencedPhotos || !file.startsWith("/")) && !galleryCloseUps.has(file));
+      const sizes = gallerySeriesSizes(id, displayedPhotos.length);
       const closeUps = photos.flatMap(([file]) => {
         const detail = galleryCloseUps.get(file);
         if (!detail) return [];
@@ -980,7 +1000,7 @@ function appendGalleryCollections(html) {
           ? `<a class="st-gallery-series__link" href="${route}#${id}">Find the showroom<span lang="vi">Xem lối vào nhà may</span></a>`
           : `<a class="st-gallery-series__link" href="${route}" aria-describedby="${id}-title">View story<span lang="vi">Xem bài và ảnh</span></a>`}
       </header>
-      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map(photo => galleryEditorialPhoto(photo, fitGalleryImageWidth)).join("\n")}</div>` : ""}
+      ${displayedPhotos.length ? `<div class="st-gallery-series__grid">${displayedPhotos.map((photo) => galleryEditorialPhoto(photo, sizes, fitGalleryImageWidth)).join("\n")}</div>` : ""}
       ${closeUps.length ? `<div class="st-gallery-album__actions">${closeUps.join("\n")}</div>` : ""}
     </section>`;
     }).join("\n");
@@ -1512,7 +1532,8 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
     const asset = decodeURIComponent(src.replace(/^\/media\//, ""));
     const metadata = imageManifest[asset];
     if (!metadata) return tag;
-    let output = tag;
+    const gallerySizes = tag.match(/\sdata-gallery-sizes="([^"]+)"/);
+    let output = gallerySizes ? tag.replace(gallerySizes[0], "") : tag;
     const isLeadImage = /\bfetchpriority="high"/i.test(output);
     if (!/\bwidth="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img width="${metadata.width}"`);
     if (!/\bheight="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img height="${metadata.height}"`);
@@ -1542,7 +1563,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
         : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes(src, metadata)
         : /\bst-tripadvisor__entrance-photo\b/.test(output)
           ? "(max-width: 480px) calc(100vw - 66px), (max-width: 980px) calc(42.5vw - 47px), 210px"
-        : responsiveSizes;
+        : gallerySizes?.[1] ?? responsiveSizes;
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
       let avifCandidates = [];
@@ -1611,7 +1632,8 @@ const derivedContentModified = {
 const photoStorySources = [
   "src/showcase-pages.js", "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
-  "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js"
+  "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
+  "src/december-still-studies.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -2315,6 +2337,8 @@ If the search service is temporarily unavailable, use the bilingual Markdown pag
 
 Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy dùng các đường dẫn Markdown song ngữ bên dưới. Thử lại sau khoảng thời gian trong tiêu đề phản hồi \`Retry-After\` nếu có.
 
+[Bilingual page index in JSON / Danh mục trang song ngữ dạng JSON](https://sttailor.com${agentPageIndexPath})
+
 The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
 
 Bản mô tả OpenAPI cũng nêu cách dùng phương thức \`QUERY\`. Gửi nội dung tìm kiếm dưới dạng văn bản thuần UTF-8 hoặc trong trường \`q\` của đối tượng JSON.
@@ -2354,6 +2378,17 @@ Các trang trên giúp bạn tìm lối lên nhà may, xem giá khởi điểm v
 
 ${llmsSections}
 `.normalize("NFC"), "utf8");
+const pageIndex = routes.map(([route, , , description]) => {
+  const [titleEn, titleVi] = pageLabels.get(route);
+  const [descriptionEn, descriptionVi] = bilingualPageDescriptions(route, description);
+  return {
+    url: `https://sttailor.com${route}`,
+    markdown: `https://sttailor.com${markdownPublicPath(route)}`,
+    title: { en: titleEn, vi: titleVi },
+    description: { en: descriptionEn, vi: descriptionVi }
+  };
+});
+writeFileSync(path.join(dist, agentPageIndexPath.slice(1)), `${JSON.stringify({ revision: buildRevision, pages: pageIndex }).normalize("NFC")}\n`, "utf8");
 const assetHeaders = `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

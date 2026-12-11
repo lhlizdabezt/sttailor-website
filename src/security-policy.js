@@ -10,7 +10,8 @@ export const inlineScriptHashes = [
   "rp0BTmn3+bSiRxlTD6vBSJCNHgOJ3nIDiKul0zeT284=",
   "mdvH1vor6Dla4d2yspQQvxWVGgLgzBKHYWz4CgxP3BU=",
   "yU1/2lX6VdSM1Kp45Hd8q1UXs7KJGTfkHlbmkbpHiS8=",
-  "n8EGvd+f0qUCWGy8Y7UVeKDrBiP6td4UjWKroJeastE="
+  "n8EGvd+f0qUCWGy8Y7UVeKDrBiP6td4UjWKroJeastE=",
+  "UYvb5MFZ2QiPhTGGQle4IGV74kAwOF5SapOFapgXUQg="
 ];
 
 const measurementSources = [

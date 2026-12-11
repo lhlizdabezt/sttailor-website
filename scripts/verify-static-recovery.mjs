@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { renamedMedia } from "../src/legacy-media.js";
@@ -87,7 +87,8 @@ if (origin === canonical) {
 const [, , llmsHeaders] = await Promise.all([
   verifyDiscovery("/sitemap.xml", "application/xml"),
   verifyDiscovery("/robots.txt", "text/plain"),
-  verifyDiscovery("/llms.txt", "text/plain")
+  verifyDiscovery("/llms.txt", "text/plain"),
+  verifyDiscovery(agentPageIndexPath, "application/json")
 ]);
 assert.equal(llmsHeaders.get("content-language"), "en, vi");
 assert.equal(llmsHeaders.get("content-signal"), contentSignal);

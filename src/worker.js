@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { agentApiCatalogLink, agentApiResponse, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
+import { agentApiCatalogLink, agentApiResponse, agentPageIndexPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 import { legacyIndexRedirects, legacyRoutes } from "./legacy-routes.js";
 import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
@@ -15,7 +15,8 @@ const staticPrefixes = ["/media/", "/icons/", "/styles/", "/scripts/", "/fonts/"
 const discoveryTypes = new Map([
   ["/robots.txt", "text/plain"],
   ["/sitemap.xml", "application/xml"],
-  ["/llms.txt", "text/plain"]
+  ["/llms.txt", "text/plain"],
+  [agentPageIndexPath, "application/json"]
 ]);
 const hourlyFiles = new Set(["/.well-known/security.txt", "/site.webmanifest", `/${indexNowKeyFile}`]);
 const buildManifests = new Set(["/build-manifest.json", "/image-manifest.json"]);

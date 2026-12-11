@@ -6,7 +6,7 @@ import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
-import { agentApiResponse, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
+import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
 
 const [destination, revision] = process.argv.slice(2);
 if (!destination) throw new Error("Choose a new output directory for the static recovery build.");
@@ -133,6 +133,10 @@ ${agentApiCatalogPath}
 
 ${agentSearchDescriptionPath}
   Content-Type: application/json
+  Cache-Control: ${revalidate}
+
+${agentPageIndexPath}
+  Content-Type: application/json; charset=utf-8
   Cache-Control: ${revalidate}
 
 /build-manifest.json
