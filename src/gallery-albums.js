@@ -1,4 +1,5 @@
 import { birdMotifCutting, champagneWrapDressTie } from "./december-garment-studies.js";
+import { greyJacketDottedTie } from "./jacket-photo-studies.js";
 
 export const galleryRoute = "/gallery/";
 
@@ -226,7 +227,7 @@ export const galleryAlbums = [
       "Follow the photographs from the street-level entrance to the first-floor showroom at 258 Le Thanh Ton. Inside, the garment rail, cloth wall and consultation table show where clients compare fabrics and look at finished work before a fitting.",
       "Theo ảnh từ lối vào ở mặt đường lên nhà may tại lầu 1, số 258 Lê Thánh Tôn. Bên trong, giá treo, tủ vải và bàn tư vấn là nơi khách xem mẫu vải và trang phục đã hoàn thiện trước buổi thử đồ."
     ],
-    related: ["/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
+    related: [greyJacketDottedTie, "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
 

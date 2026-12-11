@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { agentSearchEndpoint } from "../src/agent-discovery.js";
+import { agentPageDirectoryPath, agentSearchEndpoint, markdownPublicPath } from "../src/agent-discovery.js";
 
 const queries = [
   { language: "English", text: "Vietnamese silk at S.T Tailor", route: "/chon-vai-may-do/lua-viet-nam/" },
@@ -62,14 +62,54 @@ async function checkQuery({ text, route, contentType }) {
   }
 }
 
-function shouldBackOff({ status, retryAfterMs }) {
-  return status === 429 || (status === 503 && retryAfterMs !== null);
+function shouldBackOff({ status }) {
+  return status === 429 || status === 503;
+}
+
+async function readPublicUtf8(url, mediaType) {
+  const response = await fetch(url, {
+    headers: { Accept: mediaType }, redirect: "error", signal: AbortSignal.timeout(15000)
+  });
+  const actualType = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
+  if (response.status !== 200 || actualType !== mediaType) {
+    await response.body?.cancel();
+    throw new Error(`HTTP ${response.status}, expected ${mediaType}`);
+  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(await response.arrayBuffer());
+}
+
+async function verifyPageDirectory() {
+  const directoryUrl = new URL(agentPageDirectoryPath, agentSearchEndpoint);
+  try {
+    const directory = await readPublicUtf8(directoryUrl, "text/plain");
+    if (!directory.startsWith("# S.T Tailor\n") || directory !== directory.normalize("NFC")) {
+      throw new Error("invalid bilingual page directory");
+    }
+
+    const routes = [...new Set(queries.map(({ route }) => route))];
+    const verified = await Promise.allSettled(routes.map(async (route) => {
+      const canonical = new URL(route, directoryUrl).href;
+      const markdownUrl = new URL(markdownPublicPath(route), directoryUrl);
+      if (!directory.includes(`](${markdownUrl.href})`)) throw new Error("missing directory link");
+      const markdown = await readPublicUtf8(markdownUrl, "text/markdown");
+      if (!markdown.startsWith("---\n") ||
+          !markdown.includes(`\ncanonical: ${JSON.stringify(canonical)}\nlanguages: ["en","vi"]\n`)) {
+        throw new Error("unexpected canonical URL or language metadata");
+      }
+    }));
+    const unavailable = routes.filter((_, index) => verified[index].status === "rejected");
+    if (unavailable.length) throw new Error(`could not verify Markdown for ${unavailable.join(", ")}`);
+    console.log(`Bilingual search fallback verified at ${directoryUrl.href} with ${routes.length} direct Markdown pages.`);
+  } catch (error) {
+    console.log(`Bilingual search fallback failed at ${directoryUrl.href}: ${error.message}.`);
+  }
 }
 
 const maxRetryAfterMs = 15000;
 let retriedBackoff = false;
 let completed = 0;
 let found = 0;
+let hostedUnavailable = false;
 for (const query of queries) {
   const { language, contentType, route } = query;
   const transport = contentType ? `QUERY (${contentType})` : "GET";
@@ -84,10 +124,14 @@ for (const query of queries) {
   console.log(`${label}: ${result.state}.`);
   completed += 1;
   if (result.found) found += 1;
-  if (shouldBackOff(result) && completed < queries.length) {
-    console.log(`Deferred ${queries.length - completed} further probes while the hosted search service is unavailable.`);
+  if (shouldBackOff(result)) {
+    hostedUnavailable = true;
+    if (completed < queries.length) {
+      console.log(`Deferred ${queries.length - completed} further probes while the hosted search service is unavailable.`);
+    }
     break;
   }
 }
+if (hostedUnavailable) await verifyPageDirectory();
 console.log(`Search for Agents retrieved ${found} of ${queries.length} expected canonical pages.`);
 if (found !== queries.length) process.exitCode = 1;

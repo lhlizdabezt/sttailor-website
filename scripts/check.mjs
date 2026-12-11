@@ -55,6 +55,16 @@ function visibleAndAccessibleText(html) {
   return `${text} ${alts.join(" ")}`;
 }
 
+function hasIntrinsicPhotoDimensions(photo) {
+  const asset = photo?.contentUrl?.match(/^https:\/\/sttailor\.com\/media\/([^?#]+)$/)?.[1];
+  const metadata = asset && imageManifest[decodeURIComponent(asset)];
+  return Boolean(metadata) && ["width", "height"].every((axis) => {
+    const size = photo[axis];
+    return size?.["@type"] === "QuantitativeValue" && size.unitText === "px" &&
+      Number.isInteger(size.value) && size.value > 0 && size.value === metadata[axis];
+  });
+}
+
 if (manifest.source !== "source/wordpress" || manifest.sourceMedia !== "source/media") failures.push("Build did not use the versioned WordPress and media source.");
 if (!manifest.revision || !/^(local|[0-9a-f]{40})$/i.test(manifest.revision)) failures.push("Build manifest does not contain a valid deployment revision.");
 if (JSON.stringify(manifest.routes) !== JSON.stringify(expectedRoutes)) failures.push("Published route set does not match the approved site map.");
@@ -214,8 +224,7 @@ for (const route of expectedRoutes) {
   const primaryPhoto = pageSchema?.primaryImageOfPage;
   if (primaryPhoto?.["@type"] !== "ImageObject" || !primaryPhoto.url?.startsWith("https://sttailor.com/media/") ||
       primaryPhoto.contentUrl !== primaryPhoto.url || !/ (?:\||\/) /.test(primaryPhoto.caption ?? "") ||
-      ![primaryPhoto.width, primaryPhoto.height].every((size) =>
-        size?.["@type"] === "QuantitativeValue" && size.unitText === "px" && Number.isInteger(size.value) && size.value > 0)) {
+      !hasIntrinsicPhotoDimensions(primaryPhoto)) {
     failures.push(`The page schema needs a bilingual primary photo and valid dimensions: ${route}`);
   }
   if (route.startsWith(galleryRoute)) {
@@ -232,8 +241,9 @@ for (const route of expectedRoutes) {
       failures.push(`Gallery structured data must list the visible photographs once and in order: ${route}`);
     }
     if (declaredPhotos.some((photo, index) => photo?.["@type"] !== "ImageObject" || !photo.name || !photo.alternateName ||
-        `${photo.name} | ${photo.alternateName}` !== visiblePhotos[index]?.[1])) {
-      failures.push(`Gallery image metadata must match each photograph's bilingual alt text: ${route}`);
+        photo.caption !== visiblePhotos[index]?.[1] || `${photo.name} | ${photo.alternateName}` !== photo.caption ||
+        !hasIntrinsicPhotoDimensions(photo))) {
+      failures.push(`Gallery image metadata must match each photograph's bilingual alt text and intrinsic dimensions: ${route}`);
     }
   }
   const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
@@ -957,9 +967,11 @@ for (const { id, route, cover } of galleryAlbums) {
   const seriesList = schema.find((entity) => entity["@id"] === `${canonical}#photo-series`);
   const page = schema.find((entity) => entity["@id"] === `${canonical}#webpage`);
   const details = page?.associatedMedia ?? [];
-  if (details.length !== detailCount || details.some(({ contentUrl, name, alternateName, caption }) =>
-    !album.includes(`href="${contentUrl?.replace("https://sttailor.com", "")}" data-gallery-close-up`) ||
-    !name || !alternateName || caption !== `${name} | ${alternateName}`)) {
+  if (details.length !== detailCount || details.some((photo) => {
+    const { contentUrl, name, alternateName, caption } = photo;
+    return !album.includes(`href="${contentUrl?.replace("https://sttailor.com", "")}" data-gallery-close-up`) ||
+      !name || !alternateName || caption !== `${name} | ${alternateName}` || !hasIntrinsicPhotoDimensions(photo);
+  })) {
     failures.push(`Gallery must describe each linked close-up in structured data: ${route}`);
   }
   const seriesItems = seriesList?.itemListElement ?? [];

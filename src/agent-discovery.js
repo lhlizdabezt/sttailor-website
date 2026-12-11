@@ -7,6 +7,9 @@ const searchDocumentation = "https://developers.cloudflare.com/ai-search/how-to/
 const searchTitle = "S.T Tailor bilingual site search";
 export const agentApiCatalogPath = "/.well-known/api-catalog";
 export const agentSearchDescriptionPath = "/search.openapi.json";
+export const agentPageDirectoryPath = "/llms.txt";
+const pageDirectoryUrl = `${siteOrigin}${agentPageDirectoryPath}`;
+const pageDirectoryOperation = "readBilingualPageDirectory";
 const catalogFormat = "application/linkset+json";
 export const agentApiCatalogLink = `<${agentApiCatalogPath}>; rel="api-catalog"; type="${catalogFormat}"`;
 export const agentSearchEndpoint = `${searchUrl}?q={query}`;
@@ -20,7 +23,7 @@ export const agentSearchFrontMatter = `agent:
   instructions: "Search the site in English or Vietnamese. Results contain relevant passages and page URLs in Markdown."
   endpoint: "${agentSearchEndpoint}"
   method: "GET"
-  fallback: "${siteOrigin}/llms.txt"
+  fallback: "${pageDirectoryUrl}"
   documentation: "${searchDocumentation}"`;
 
 export function inspectAgentSearchMetadata(html) {
@@ -48,7 +51,8 @@ const apiCatalog = {
     {
       anchor: searchUrl,
       "service-desc": [{ href: `${siteOrigin}${agentSearchDescriptionPath}`, type: "application/json" }],
-      "service-doc": [{ href: searchDocumentation, type: "text/html" }]
+      "service-doc": [{ href: searchDocumentation, type: "text/html" }],
+      related: [{ href: pageDirectoryUrl, type: "text/plain", title: "Bilingual page directory" }]
     }
   ]
 };
@@ -56,7 +60,13 @@ const searchTerm = { type: "string", minLength: 1 };
 const retryAfterHeader = {
   "Retry-After": { description: "Minimum delay in seconds or the HTTP date when a retry may be attempted.", schema: { type: "string" } }
 };
-const markdownFallback = `Read the bilingual page directory at ${siteOrigin}/llms.txt while waiting to retry.`;
+const markdownFallback = `Read the bilingual page directory at ${pageDirectoryUrl} while waiting to retry.`;
+const pageDirectoryLink = {
+  PageDirectory: {
+    operationId: pageDirectoryOperation,
+    description: "Read the directory of direct English and Vietnamese Markdown pages."
+  }
+};
 const searchResponses = {
   "200": {
     description: "Search results in Markdown. Matching passages include canonical source URLs and relevance scores.",
@@ -65,18 +75,20 @@ const searchResponses = {
   "429": {
     description: `The hosted search service has rate limited this request. ${markdownFallback}`,
     headers: retryAfterHeader,
-    content: { "text/plain": { schema: { type: "string" } } }
+    content: { "text/plain": { schema: { type: "string" } } },
+    links: pageDirectoryLink
   },
   "503": {
     description: `The hosted index is temporarily unavailable. ${markdownFallback}`,
-    headers: retryAfterHeader
+    headers: retryAfterHeader,
+    links: pageDirectoryLink
   },
   default: { description: "Search service error." }
 };
 
 const searchDescription = {
   openapi: "3.2.1",
-  info: { title: searchTitle, version: "1.1.0" },
+  info: { title: searchTitle, version: "1.2.0" },
   servers: [{ url: siteOrigin }],
   paths: {
     [searchPath]: {
@@ -105,6 +117,19 @@ const searchDescription = {
           }
         },
         responses: searchResponses
+      }
+    },
+    [agentPageDirectoryPath]: {
+      get: {
+        operationId: pageDirectoryOperation,
+        summary: "Read the bilingual directory of public pages",
+        description: "Browse public services, guides, projects and Gallery categories. Each link resolves to a UTF-8 Markdown page.",
+        responses: {
+          "200": {
+            description: "Bilingual page directory and direct Markdown links.",
+            content: { "text/plain": { schema: { type: "string" } } }
+          }
+        }
       }
     }
   }

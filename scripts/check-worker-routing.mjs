@@ -8,7 +8,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -28,8 +28,10 @@ test("public discovery advertises a read-only site search API", async () => {
   assert.equal(catalog.status, 200);
   assert.equal(catalog.headers.get("Content-Type"), 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"');
   const { linkset } = await catalog.json();
+  const searchLinks = linkset.find(({ anchor }) => anchor === searchUrl);
   assert.equal(linkset.find(({ anchor }) => anchor === catalogUrl).item[0].href, searchUrl);
-  assert.equal(linkset.find(({ anchor }) => anchor === searchUrl)["service-desc"][0].href, descriptionUrl);
+  assert.equal(searchLinks["service-desc"][0].href, descriptionUrl);
+  assert.ok(searchLinks.related.some(({ href, type }) => href === `${origin}${agentPageDirectoryPath}` && type === "text/plain"));
 
   const description = await fetchRoute(descriptionUrl);
   assert.equal(description.status, 200);
@@ -42,6 +44,11 @@ test("public discovery advertises a read-only site search API", async () => {
   assert.equal(get.responses["200"].content["text/markdown"].schema.type, "string");
   assert.equal(get.responses["429"].headers["Retry-After"].schema.type, "string");
   assert.match(get.responses["429"].description, /https:\/\/sttailor\.com\/llms\.txt/);
+  const directory = spec.paths[agentPageDirectoryPath].get;
+  assert.equal(directory.responses["200"].content["text/plain"].schema.type, "string");
+  for (const status of ["429", "503"]) {
+    assert.equal(get.responses[status].links.PageDirectory.operationId, directory.operationId);
+  }
   assert.equal(query.requestBody.required, true);
   const requestFormats = query.requestBody.content;
   assert.deepEqual(requestFormats["text/plain"].schema, { type: "string", minLength: 1 });

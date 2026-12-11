@@ -1436,6 +1436,13 @@ const galleryDetailDescriptions = new Map(photoCollections.flatMap(({ photos }) 
   .filter(([file]) => galleryCloseUps.has(file))
   .map(([file, english, vietnamese]) => [photoSource(file), [english, vietnamese]]));
 
+function imageDimensions({ width, height }) {
+  return {
+    width: { "@type": "QuantitativeValue", value: width, unitText: "px" },
+    height: { "@type": "QuantitativeValue", value: height, unitText: "px" }
+  };
+}
+
 function enrichGalleryCloseUpLinks(html) {
   return html.replace(/href="(\/media\/[^" ]+)" data-gallery-close-up>/g, (link, src) => {
     const { width, height, responsive } = imageManifest[decodeURIComponent(src.slice("/media/".length))];
@@ -1448,13 +1455,12 @@ function enrichGalleryCloseUpLinks(html) {
 
 function galleryCloseUpMetadata(html) {
   return galleryDetailImagePaths(html).map((src) => {
-    const { width, height } = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+    const metadata = imageManifest[decodeURIComponent(src.slice("/media/".length))];
     const [name, alternateName] = galleryDetailDescriptions.get(src);
     return {
       "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`,
       name, alternateName, caption: `${name} | ${alternateName}`,
-      width: { "@type": "QuantitativeValue", value: width, unitText: "px" },
-      height: { "@type": "QuantitativeValue", value: height, unitText: "px" }
+      ...imageDimensions(metadata)
     };
   });
 }
@@ -1463,9 +1469,11 @@ function galleryPhotographMetadata(html, primaryImage) {
   return localImageTags(html).map(([tag, src]) => {
     const contentUrl = `https://sttailor.com${src}`;
     if (contentUrl === primaryImage.contentUrl) return { "@id": primaryImage["@id"] };
-    const [name, alternateName] = xmlUnescape(tag.match(/\balt="([^"]+)"/)?.[1] ?? "").split(" | ");
+    const caption = xmlUnescape(tag.match(/\balt="([^"]+)"/)?.[1] ?? "");
+    const [name, alternateName] = caption.split(" | ");
     if (!name || !alternateName) throw new Error(`Gallery photograph needs bilingual image metadata: ${src}`);
-    return { "@type": "ImageObject", contentUrl, name, alternateName };
+    const metadata = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+    return { "@type": "ImageObject", contentUrl, name, alternateName, caption, ...imageDimensions(metadata) };
   });
 }
 
@@ -1771,8 +1779,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const primaryImageOfPage = {
     "@type": "ImageObject", "@id": `${canonical}#primaryimage`, url: primaryImageUrl, contentUrl: primaryImageUrl,
     name: imageName, alternateName: imageNameVi, caption: shareImageAlt, representativeOfPage: true,
-    width: { "@type": "QuantitativeValue", value: shareMetadata.width, unitText: "px" },
-    height: { "@type": "QuantitativeValue", value: shareMetadata.height, unitText: "px" }
+    ...imageDimensions(shareMetadata)
   };
   const webPage = { "@type": pageType, "@id": `${canonical}#webpage`, url: canonical, name: title, alternateName, description, isPartOf: { "@id": "https://sttailor.com/#website" }, about: { "@id": business["@id"] }, primaryImageOfPage, inLanguage: ["en", "vi"], dateModified: lastModified };
   if (pageType === "AboutPage" || pageType === "ContactPage") webPage.mainEntity = { "@id": business["@id"] };

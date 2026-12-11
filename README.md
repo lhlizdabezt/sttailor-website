@@ -15,6 +15,7 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 ## Visit S.T Tailor
 
 - [Amber piping on a patterned jacket lining](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/vien-lot-mau-ho-phach/)
+- [Dotted tie and tie bar with a grey jacket](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/ca-vat-cham-bi-va-kep/)
 - [Cloth sample books in the Ho Chi Minh City showroom](https://sttailor.com/du-an/thu-vien-vai/sach-mau-tren-ke/)
 - [White stand-collar shirt construction details](https://sttailor.com/san-pham/so-mi-trang-co-dung/khuy-co-va-duong-vai/)
 - [Suit alterations during a short stay in Ho Chi Minh City](https://sttailor.com/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/)

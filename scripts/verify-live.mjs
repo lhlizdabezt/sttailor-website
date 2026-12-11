@@ -11,7 +11,7 @@ import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-a
 import { fittingFilm } from "../src/fitting-film.js";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { fetchWithRetry } from "./fetch-with-retry.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -380,16 +380,23 @@ const [catalog, description] = await Promise.all([fetchWithRetry(catalogUrl), fe
 const [apiCatalog, apiDescription] = await Promise.all([catalog.json(), description.json()]);
 expect(catalog.status === 200 && catalog.headers.get("content-type") === 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' &&
   apiCatalog.linkset?.some(({ anchor, item }) => anchor === catalogUrl && item?.some(({ href }) => href === searchUrl)) &&
-  apiCatalog.linkset?.some(({ anchor, "service-desc": service }) => anchor === searchUrl && service?.some(({ href }) => href === descriptionUrl)), "The API catalog does not describe the hosted site search");
+  apiCatalog.linkset?.some(({ anchor, "service-desc": service, related }) => anchor === searchUrl &&
+    service?.some(({ href }) => href === descriptionUrl) &&
+    related?.some(({ href, type }) => href === `${origin}${agentPageDirectoryPath}` && type === "text/plain")), "The API catalog does not describe the hosted site search and its page directory");
 const searchOperations = apiDescription.paths?.[searchPath];
 const searchRequest = searchOperations?.query?.requestBody;
+const pageDirectoryOperation = apiDescription.paths?.[agentPageDirectoryPath]?.get;
 expect(description.status === 200 && description.headers.get("content-type") === "application/json" &&
   apiDescription.openapi === "3.2.1" &&
   searchOperations?.get?.parameters?.some(({ name, in: location, required }) => name === "q" && location === "query" && required) &&
   searchOperations?.get?.responses?.["200"]?.content?.["text/markdown"] &&
   searchRequest?.required && searchRequest.content?.["text/plain"]?.schema?.type === "string" &&
   searchRequest.content?.["application/json"]?.schema?.required?.includes("q") &&
-  searchOperations?.query?.responses?.["200"]?.content?.["text/markdown"], "The public search API description does not match the GET and QUERY contracts");
+  searchOperations?.query?.responses?.["200"]?.content?.["text/markdown"] &&
+  pageDirectoryOperation?.responses?.["200"]?.content?.["text/plain"] &&
+  [searchOperations?.get, searchOperations?.query].every((operation) =>
+    ["429", "503"].every((status) => operation?.responses?.[status]?.links?.PageDirectory?.operationId === pageDirectoryOperation.operationId)),
+  "The public search API description does not match the GET, QUERY and page directory contracts");
 
 // Inspect every shipped image derivative, icon, font, stylesheet and script, rather
 // than inferring accessibility from a few sampled gallery images.
