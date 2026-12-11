@@ -5,7 +5,7 @@ import { novemberPhotoCollections, novemberPhotoStories } from "./november-photo
 import { rawPhotoCollections, rawPhotoStories } from "./raw-photo-collections.js";
 import { fittingDetailCollections, fittingDetailsRoute, fittingDetailStories } from "./fitting-detail-stories.js";
 import { showroomDetailCloseUps, showroomDetailCollections, showroomDetailStories } from "./showroom-detail-bundles.js";
-import { decemberShirtCloseUps, decemberShirtCollections, decemberShirtStories } from "./december-shirt-stories.js";
+import { decemberShirtCloseUps, decemberShirtCollections, decemberShirtStories, standCollarAndShoulder } from "./december-shirt-stories.js";
 import { decemberClothAndSuitCollections, decemberClothAndSuitStories } from "./december-cloth-and-suit-stories.js";
 import { decemberGarmentCollections, decemberGarmentStories } from "./december-garment-studies.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
@@ -275,7 +275,7 @@ const stories = [
       ["The collar and button front", "Cổ đứng và hàng khuy trước", "A low collar band follows the base of the neck and closes with a single matching button. The other pale buttons run down a straight placket, while the light cloth shows a fine surface texture in the showroom photograph.", "Dải cổ đứng thấp ôm theo chân cổ và cài bằng một khuy cùng tông. Các khuy sáng còn lại nằm dọc nẹp thẳng, còn ảnh chụp tại showroom cho thấy vân mảnh trên mặt vải."],
       ["Cuffs, length and ease", "Măng sét, chiều dài và độ rộng cử động", "The long sleeves end in neat cuffs and the hem curves gently at the sides. At a fitting, fasten the collar and turn your head, then reach forward to check ease across the back. Try the shirt with the trousers you expect to wear so you can choose a hem length for tucking it in or wearing it loose.", "Tay dài kết thúc bằng măng sét gọn, lai áo cong nhẹ về hai bên. Khi thử, hãy cài khuy cổ, quay đầu rồi đưa tay ra trước để kiểm tra độ thoải mái ở lưng áo. Thử cùng chiếc quần định phối để chọn chiều dài lai phù hợp khi sơ vin hoặc mặc thả ngoài."]
     ],
-    related: ["/dich-vu/so-mi-may-do/", "/san-pham/so-mi-trang-co-mo-rong/", shortSleeveShirt, "/du-an/chi-tiet-so-mi-may-do/"]
+    related: [standCollarAndShoulder, "/dich-vu/so-mi-may-do/", "/san-pham/so-mi-trang-co-mo-rong/", shortSleeveShirt, "/du-an/chi-tiet-so-mi-may-do/"]
   },
   {
     route: lilacPatternedBlouse, section: "womenswear",

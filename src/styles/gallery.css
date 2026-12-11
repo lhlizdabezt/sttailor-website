@@ -8,12 +8,17 @@
 }
 
 html body #main-content .st-gallery-hero__feature {
-  margin-block-start: 16px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-block-size: 58px;
   max-inline-size: 100%;
+  margin: 0;
   background: #fff8ec;
   color: #603822;
   -webkit-text-fill-color: currentColor;
   font-size: 16px;
+  text-align: center;
 }
 
 .st-gallery-hero__feature > [lang="vi"] {

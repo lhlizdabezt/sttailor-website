@@ -14,6 +14,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Cloth sample books in the Ho Chi Minh City showroom](https://sttailor.com/du-an/thu-vien-vai/sach-mau-tren-ke/)
+- [White stand-collar shirt construction details](https://sttailor.com/san-pham/so-mi-trang-co-dung/khuy-co-va-duong-vai/)
 - [Suit alterations during a short stay in Ho Chi Minh City](https://sttailor.com/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/)
 - [Rounded patch pockets on a sand jacket](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/tui-dap-bo-tron/)
 - [Laying out directional motifs on a patterned jacket](https://sttailor.com/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/dat-huong-hoa-tiet/)

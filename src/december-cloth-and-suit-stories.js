@@ -1,9 +1,40 @@
 const brickSuit = "/san-pham/suit-do-gach-hai-manh/";
 const patternStudy = "/du-an/thu-vien-vai/vai-hoa-van-hac-va-paisley/";
 const clothLibrary = "/du-an/thu-vien-vai/";
+export const clothBooksOnTheShelf = `${clothLibrary}sach-mau-tren-ke/`;
 const photo = (name) => "/media/2026/12/st-tailor-" + name + ".webp";
 
 const entries = [
+  {
+    id: "sach-mau-tren-ke-thu-vien-vai",
+    route: clothBooksOnTheShelf,
+    album: "cloth",
+    section: "craft-and-style",
+    labels: ["Swatch books in the cloth library", "Sách mẫu trong thư viện vải"],
+    title: "Swatch Books in the S.T Tailor Cloth Library",
+    description: "Look inside S.T Tailor’s Ho Chi Minh City cloth library and learn how to compare swatch books, check fabric labels and shortlist cloth for a fitting.",
+    summary: [
+      "A close view records the titles on burgundy and navy swatch-book spines. A wider view shows books gathered in a curved stone-finish shelf at S.T Tailor.",
+      "Ảnh cận ghi lại tên bộ mẫu trên gáy sách màu đỏ rượu và xanh navy. Ảnh rộng cho thấy các sách mẫu đặt trong hốc kệ cong có bề mặt vân đá tại S.T Tailor."
+    ],
+    photos: [
+      [photo("cloth-books-in-curved-showroom-niche"), "Blue and plum fabric swatch books arranged in a curved stone-finish niche in the S.T Tailor showroom.", "Sách mẫu vải màu xanh và tím mận trong hốc kệ cong hoàn thiện vân đá tại showroom S.T Tailor."],
+      [photo("cloth-books-burgundy-and-blue-spines"), "Close view of burgundy and navy fabric-book spines with gold lettering on a showroom shelf.", "Cận gáy sách mẫu vải màu đỏ rượu và xanh navy có chữ ánh vàng trên kệ tại showroom."]
+    ],
+    details: [
+      [
+        "Open the book to compare the cloth", "Mở sách để so sánh mẫu vải",
+        "Use the spine to locate a collection, then place two or three swatches together. Hold each one upright to see how its surface takes the light. An unlined fold can give an early impression of body, which you can discuss alongside the intended jacket or trousers.",
+        "Dùng tên trên gáy sách để tìm bộ mẫu, rồi đặt hai hoặc ba mẫu cạnh nhau. Giữ từng mẫu thẳng đứng để xem mặt vải bắt sáng ra sao. Gập thử mẫu có thể cho cảm nhận ban đầu về độ đứng của vải để trao đổi theo loại áo khoác hoặc quần dự định may."
+      ],
+      [
+        "Record the swatch code", "Ghi mã mẫu vải",
+        "Once you have a shortlist, record the code printed beside each swatch. Use the selected sample’s label to check its stated fibre content and origin. Compare the same cloth with your planned lining, shirt or shoes before deciding.",
+        "Khi đã chọn được vài mẫu, hãy ghi lại mã in cạnh từng mẫu. Xem nhãn của mẫu đã chọn để kiểm tra thông tin thành phần sợi và xuất xứ. Hãy đặt mẫu vải cạnh lớp lót, sơ mi hoặc giày dự định phối trước khi quyết định."
+      ]
+    ],
+    related: [clothLibrary, patternStudy, "/gallery/thu-vien-chat-lieu/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/"]
+  },
   {
     id: "suit-do-gach-hai-manh",
     route: brickSuit,

@@ -3,6 +3,8 @@ const petrolRoute = "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/";
 const crimsonDetails = `${crimsonRoute}co-ao-mang-set-va-hoa-tiet/`;
 const petrolDetails = `${petrolRoute}co-ao-lai-va-hoa-tiet/`;
 const showroomRoute = "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/";
+const standCollarShirt = "/san-pham/so-mi-trang-co-dung/";
+export const standCollarAndShoulder = `${standCollarShirt}khuy-co-va-duong-vai/`;
 
 const shirtService = "/dich-vu/so-mi-may-do/";
 const fitGuide = "/cam-nang-may-do/kiem-tra-phom-so-mi/";
@@ -26,6 +28,36 @@ const photos = {
 };
 
 const entries = [
+  {
+    id: "khuy-co-va-duong-vai-so-mi-trang",
+    route: standCollarAndShoulder,
+    album: "shirts-trousers",
+    section: "shirts-and-trousers",
+    labels: ["White shirt collar button and shoulder seam", "Khuy cổ và đường vai sơ mi trắng"],
+    title: "White Stand-Collar Shirt Button and Shoulder | S.T Tailor",
+    description: "See the rounded collar tab and the shoulder-to-sleeve seam on S.T Tailor’s white stand-collar shirt, with two checks for your shirt fitting.",
+    summary: [
+      "A pale four-hole button closes the rounded tab of this low stand collar. A view from behind shows where the shoulder meets the sleeve and how the white cloth hangs below the seam.",
+      "Khuy sáng bốn lỗ cài đầu bo tròn của cổ đứng thấp. Góc nhìn từ sau cho thấy chỗ vai ráp với tay áo và độ rủ của vải trắng bên dưới đường ráp."
+    ],
+    photos: [
+      [photoPath("white-stand-collar-button-and-opening"), "Rounded white collar tab with a matching four-hole button, a narrow front opening and fine stitching along the edge.", "Đầu cổ đứng trắng bo tròn với khuy bốn lỗ cùng tông, khe mở hẹp phía trước và đường chỉ mảnh dọc mép."],
+      [photoPath("white-stand-collar-shoulder-and-sleeve-seam"), "Rear shoulder of the white shirt where the curved sleeve seam meets the upper back.", "Phần vai sau của sơ mi trắng, nơi đường ráp tay cong tiếp giáp lưng trên."]
+    ],
+    details: [
+      [
+        "Check the collar with the button fastened", "Thử cổ áo khi đã cài khuy",
+        "Close the top button and look at the small opening at the centre front. Turn your head, then open the collar to compare the two positions. If you plan to wear the shirt beneath a jacket, try both positions with the jacket on.",
+        "Cài khuy trên cùng và quan sát khe nhỏ giữa thân trước. Xoay đầu, rồi mở khuy để so sánh hai vị trí. Nếu định mặc sơ mi dưới áo khoác, hãy thử cài và mở khuy khi mặc cùng áo khoác."
+      ],
+      [
+        "Follow the shoulder into the sleeve", "Quan sát từ vai xuống tay áo",
+        "Use the rear angle to see where the sleeve starts. In the fitting, let your arms hang naturally, then reach forward at chest height. Tell your tailor if the fabric pulls across the upper back or if the collar shifts with the movement.",
+        "Quan sát từ phía sau để thấy vị trí tay áo bắt đầu. Khi thử, hãy buông tay tự nhiên rồi đưa tay ra trước ngang ngực. Hãy nói với thợ may nếu vải căng ngang lưng trên hoặc cổ áo xô lệch khi cử động."
+      ]
+    ],
+    related: [standCollarShirt, `${standCollarShirt}co-nep-khuy-va-lai-ao/`, "/gallery/so-mi-may-do/", fitGuide, shirtService]
+  },
   {
     id: "so-mi-do-tham-hoa-tiet", route: crimsonRoute, album: "shirts-trousers", section: "shirts-and-trousers",
     labels: ["Crimson patterned shirt", "Sơ mi đỏ thẫm họa tiết"],
