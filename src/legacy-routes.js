@@ -58,17 +58,20 @@ export const legacyRoutes = new Map([
   ["/bao-hanh-sua-chua/", "/dich-vu/"]
 ]);
 
-export function legacyMarkdownRedirects(publishedRoutes) {
+export function legacyIndexRedirects(publishedRoutes) {
   const redirects = new Map();
   for (const [from, to] of legacyRoutes) {
     if (!/^\/(?:[a-z0-9_-]+\/)+$/.test(from) || !publishedRoutes.has(to)) continue;
-    const markdownAlias = `${from}index.md/`;
-    const markdownDestination = `${to}index.md`;
-    const explicitDestination = legacyRoutes.get(markdownAlias);
-    if (explicitDestination && explicitDestination !== markdownDestination) {
-      throw new Error(`Conflicting Markdown target for ${markdownAlias}`);
+    for (const [alias, destination] of [
+      [`${from}index.html/`, to],
+      [`${from}index.md/`, `${to}index.md`]
+    ]) {
+      const explicitDestination = legacyRoutes.get(alias);
+      if (explicitDestination && explicitDestination !== destination) {
+        throw new Error(`Conflicting legacy index target for ${alias}`);
+      }
+      if (!explicitDestination) redirects.set(alias, destination);
     }
-    if (!explicitDestination) redirects.set(markdownAlias, markdownDestination);
   }
   return redirects;
 }

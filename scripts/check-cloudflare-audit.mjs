@@ -33,11 +33,17 @@ test("Cloudflare audit uses only GET and keeps credentials out of its report", a
     };
     if (url.endsWith("/settings/search_for_agents")) result = { value: "on", unrecognizedField: secret };
     if (url.endsWith("/settings/site_insights_sharing")) result = { value: "on", unrecognizedField: secret };
+    if (url.endsWith("/settings/content_converter")) result = { value: "off", unrecognizedField: secret };
+    if (url.endsWith("/settings/speed_brain")) result = { value: "on", unrecognizedField: secret };
     if (url.endsWith("/cache/tiered_cache_smart_topology_enable")) result = { value: "on", unrecognizedField: secret };
     if (url.endsWith("/ai-search/namespaces/default/instances/sttailor-public-search/stats")) result = {
       completed: 214, queued: 0, running: 0, skipped: 1, error: -1, outdated: secret,
       degraded: false, file_embed_errors: { sample: secret }, index_source_errors: { sample: secret }
     };
+    if (url.endsWith("/ai-search/namespaces/default/instances/sttailor-public-search/items?per_page=10&status=error")) result = [
+      { key: secret, status: "error", error: `AI Search ingestion token quota exceeded. ${secret}` },
+      { key: secret, status: "error", error: secret }
+    ];
     if (url.endsWith("/settings/security_header")) result = { value: { strict_transport_security: {
       enabled: false, max_age: 0, include_subdomains: false, preload: false, unrecognizedField: secret
     } } };
@@ -61,20 +67,24 @@ test("Cloudflare audit uses only GET and keeps credentials out of its report", a
   };
   try {
     await import("./cloudflare-production-audit.mjs");
-    assert.equal(requests.length, 17);
+    assert.equal(requests.length, 20);
     assert.ok(requests.every(({ url, method }) => url.startsWith("https://api.cloudflare.com/client/v4/") && method === "GET"));
     assert.ok(!output.includes(secret));
     const report = JSON.parse(output);
-    assert.equal(Object.keys(report.coverage).length, 16);
+    assert.equal(Object.keys(report.coverage).length, 19);
     assert.deepEqual(report.coverage.searchForAgents, { ok: true, status: 200, errorCodes: [] });
     assert.deepEqual(report.coverage.securityHeaders, { ok: true, status: 200, errorCodes: [] });
     assert.equal(report.searchForAgents, "on");
     assert.deepEqual(report.coverage.siteInsightsSharing, { ok: true, status: 200, errorCodes: [] });
     assert.equal(report.siteInsightsSharing, "on");
+    assert.equal(report.nativeMarkdown, "off");
+    assert.equal(report.speedBrain, "on");
     assert.deepEqual(report.coverage.smartTieredCache, { ok: true, status: 200, errorCodes: [] });
     assert.equal(report.smartTieredCache, "on");
     assert.deepEqual(report.coverage.agentIndexStats, { ok: true, status: 200, errorCodes: [] });
     assert.deepEqual(report.agentIndex, { completed: 214, queued: 0, running: 0, skipped: 1, degraded: false });
+    assert.deepEqual(report.coverage.agentIndexFailures, { ok: true, status: 200, errorCodes: [] });
+    assert.deepEqual(report.agentIndexFailureSample, { inspected: 2, ingestionQuotaExceeded: 1 });
     assert.deepEqual(report.managedHsts, { enabled: false, maxAge: 0, includeSubdomains: false, preload: false });
     assert.deepEqual(report.dns, [
       { type: "CNAME", name: "www.sttailor.com", proxied: true, ttl: 1 },

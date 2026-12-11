@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises"
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { legacyMarkdownRedirects, legacyRoutes } from "../src/legacy-routes.js";
+import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
@@ -38,7 +38,7 @@ for (const endpoint of [agentApiCatalogPath, agentSearchDescriptionPath]) {
 const redirects = new Map(renamedMedia);
 const publishedRoutes = new Set(manifest.routes);
 // The zone rewrites exact Markdown requests before the Static Assets redirect lookup.
-for (const [from, to] of [...legacyRoutes, ...legacyMarkdownRedirects(publishedRoutes)]) {
+for (const [from, to] of [...legacyRoutes, ...legacyIndexRedirects(publishedRoutes)]) {
   const targetFile = publishedRoutes.has(to) ? null : await stat(join(assets, to.slice(1)), { throwIfNoEntry: false });
   if (!publishedRoutes.has(to) && !targetFile?.isFile()) throw new Error(`Unpublished legacy target ${from} → ${to}`);
   for (const alias of [from.slice(0, -1), from]) {

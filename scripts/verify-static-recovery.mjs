@@ -197,9 +197,12 @@ await legacy.body?.cancel();
 
 const canonicalAliases = [
   ["/index.html", "/"],
+  ["/contact/index.html", "/lien-he/"],
   ["/en/bang-gia/", "/bang-gia/"],
+  ["/en/bang-gia/index.html", "/bang-gia/"],
   ["/en/bang-gia/index.md", "/bang-gia/index.md"],
   ["/shop/", "/san-pham/"],
+  ["/shop/index.html", "/san-pham/"],
   ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
   ["/wp-sitemap.xml", "/sitemap.xml"],
   ["/gallery", "/gallery/"],

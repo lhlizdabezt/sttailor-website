@@ -199,6 +199,16 @@ test("campaign parameters remain on published pages and legacy redirects", async
   const legacy = await worker.fetch(new Request("https://sttailor.com/contact/?utm_source=instagram"), env);
   assert.equal(legacy.status, 301);
   assert.equal(legacy.headers.get("Location"), "https://sttailor.com/lien-he/?utm_source=instagram");
+  for (const [alias, destination] of [
+    ["/contact/index.html", "/lien-he/"],
+    ["/services/index.html/", "/dich-vu/"],
+    ["/shop/index.html", "/san-pham/"],
+    ["/en/bang-gia/index.html", "/bang-gia/"]
+  ]) {
+    const index = await worker.fetch(new Request(`https://sttailor.com${alias}?utm_source=legacy`, { method: "HEAD" }), env);
+    assert.equal(index.status, 301, alias);
+    assert.equal(index.headers.get("Location"), `https://sttailor.com${destination}?utm_source=legacy`, alias);
+  }
   const oldPriceMarkdown = await worker.fetch(new Request("https://sttailor.com/en/bang-gia/index.md?utm_source=google", { method: "HEAD" }), env);
   assert.equal(oldPriceMarkdown.status, 301);
   assert.equal(oldPriceMarkdown.headers.get("Location"), "https://sttailor.com/bang-gia/index.md?utm_source=google");
@@ -226,7 +236,7 @@ test("nested canonical redirects retain query parameters and unknown child paths
       assert.equal(response.headers.get("Location"), `https://sttailor.com${route}?utm_source=profile`, alias);
     }
   }
-  for (const route of ["/dich-vu/not-a-service/", "/san-pham/not-a-garment/", "/du-an/not-a-project/index.html"]) {
+  for (const route of ["/dich-vu/not-a-service/", "/san-pham/not-a-garment/", "/du-an/not-a-project/index.html", "/contact/not-a-page/index.html"]) {
     const missing = await worker.fetch(new Request(new URL(route, "https://sttailor.com")), env);
     assert.equal(missing.status, 404);
     assert.equal(missing.headers.get("Location"), null);

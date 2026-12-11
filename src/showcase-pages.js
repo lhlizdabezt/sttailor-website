@@ -44,6 +44,41 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/ao-khoac-navy-ve-chu-k/duong-xe-va-phom-sau/",
+    section: "suits-and-jackets",
+    source: "ShowcasePhotoStory.html",
+    labels: ["The vent and back of a navy jacket", "Đường xẻ và phom lưng áo khoác navy"],
+    title: "Back and Vent Fit on a Navy Notch-Lapel Jacket | S.T Tailor",
+    description: "Compare front, side and back photographs of a finished S.T Tailor navy jacket. See how to check the rear vent and hem while standing, walking and sitting.",
+    summary: ["The side and back photographs show how the navy jacket falls below the waist. Use these views to tell your fitter where the hem or vent changes shape as you move.", "Ảnh nghiêng và ảnh sau cho thấy thân áo khoác navy rủ thế nào từ eo trở xuống. Hãy dùng các góc nhìn này để chỉ cho thợ may chỗ gấu áo hoặc đường xẻ đổi dáng khi bạn cử động."],
+    image: "/media/2026/09/navy-suit-construction.jpeg",
+    imageAlt: "Four views of a navy jacket showing the front, a side view with the rear vent, the back and a lapel detail | Bốn góc áo khoác navy gồm mặt trước, mặt nghiêng thấy đường xẻ sau, mặt lưng và ảnh cận ve áo",
+    collections: [],
+    details: [
+      ["Look at the hem from behind", "Quan sát gấu áo từ phía sau", "Stand in your usual posture with your hands by your sides. Ask to see the back in a second mirror. Note whether the vent lies flat and the hem hangs evenly. If an edge lifts or the vent spreads at rest, let the fitter check the balance and room through the seat before choosing an adjustment.", "Đứng ở tư thế tự nhiên, thả lỏng hai tay và dùng thêm một gương để xem mặt sau. Quan sát đường xẻ có nằm phẳng và gấu áo có rủ đều không. Nếu một mép gấu bị nhấc hoặc đường xẻ hở ngay khi đứng yên, hãy để thợ may kiểm tra độ cân bằng của áo và khoảng nới ngang mông trước khi chỉnh."],
+      ["Check the vent after sitting", "Kiểm tra đường xẻ sau khi ngồi", "Open the front fastening, sit as you would at a desk or dinner table, then stand and walk a few paces. Tell the fitter if the vent catches or the back stays bunched. Try again with the trousers and shirt you expect to wear so the fitter can see how the layers move together.", "Mở khuy áo, ngồi như khi làm việc hoặc dự tiệc, rồi đứng dậy và bước vài bước. Hãy nói với thợ may nếu mép đường xẻ bị mắc hoặc phần lưng vẫn dồn vải. Thử lại với quần và sơ mi dự định mặc để thợ may quan sát các lớp khi bạn cử động."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-ve-chu-k/", "/cam-nang-may-do/chon-duong-xe-ao-khoac/", "/dich-vu/ao-khoac-may-do/", "/gallery/ky-thuat-may-ao-khoac/"]
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-do-khi-dung-xe-lan/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Conference clothing for a wheelchair user", "Trang phục hội nghị cho người dùng xe lăn"],
+    title: "Conference Tailoring and Wheelchair Fittings | S.T Tailor",
+    description: "Plan a seated fitting for conference formalwear in Ho Chi Minh City. Check the jacket front, trouser hem and pocket access with the chair and the layers you use.",
+    summary: ["The pale-grey suit shown here is a showroom reference. When planning conference clothing for a wheelchair user, assess the outfit with the wearer in their own chair and ask which movements and fastenings matter to them.", "Bộ suit xám nhạt trong ảnh là mẫu tham khảo tại nhà may. Khi chuẩn bị trang phục hội nghị cho người dùng xe lăn, hãy thử đồ với chiếc xe họ thường dùng và hỏi họ cần cử động hoặc thao tác với khuy, khóa ra sao."],
+    image: "/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png",
+    imageAlt: "Pale-grey double-breasted suit displayed on a tailoring form | Bộ suit xám nhạt hai hàng khuy trưng bày trên ma-nơ-canh",
+    collections: [],
+    details: [
+      ["Plan the appointment with the wearer", "Lên lịch thử cùng người mặc", "Ask the wearer about their preferred fitting position, the space their chair needs and whether they want a companion present. Contact the showroom before booking to check the first-floor entrance and room to manoeuvre. For a group visit, give the wearer a fitting slot with enough time to try the full outfit at their own pace.", "Hãy hỏi người mặc muốn thử ở tư thế nào, xe cần bao nhiêu khoảng trống và họ có muốn người đi cùng hay không. Trước khi đặt lịch, hãy liên hệ nhà may để hỏi về lối lên lầu 1 và khoảng trống để di chuyển xe. Nếu đến cùng đoàn, nên dành một khung giờ đủ rộng để người mặc thử cả bộ theo nhịp của mình."],
+      ["Check the clothes in the working position", "Kiểm tra trang phục ở tư thế làm việc", "Try the jacket open and fastened. Check where the front rests against the lap, how the sleeves sit near the hand rims or controls, and whether the wearer can reach the pockets and fastenings they use. Look at the trouser hem with their shoes and footrests in place. If the cloth catches or presses somewhere, show the fitter where it happens before the garment is finished.", "Hãy thử áo khoác cả khi mở vạt lẫn cài khuy. Quan sát vạt áo nằm ở đâu trên đùi, tay áo có vướng vành đẩy hoặc bộ điều khiển không và người mặc có dễ dùng túi, khuy hay khóa không. Kiểm tra lai quần khi đã mang giày và đặt chân lên bàn để chân. Nếu vải bị mắc hoặc cấn, hãy chỉ đúng vị trí cho thợ may trước khi hoàn thiện."],
+      ["Rehearse the occasion at the final fitting", "Thử theo tình huống thật ở buổi cuối", "Bring any layer, badge or device you will use on the day. Try approaching a table, greeting someone and posing for a photograph. If the organiser needs a coordinated look, agree which visible details should match across the group and give each wearer room to choose the cut and closures that suit them.", "Mang theo áo mặc trong, thẻ đeo hoặc thiết bị sẽ dùng trong ngày hội nghị. Thử tiến đến bàn, chào hỏi và tạo dáng chụp ảnh. Nếu ban tổ chức cần trang phục đồng bộ, hãy thống nhất các chi tiết nhìn thấy cần giống nhau và để mỗi người chọn phom, khuy hoặc khóa phù hợp với mình."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/", "/cham-soc-khach-hang/thu-do-khi-ngoi/", "/lien-he/"]
+  },
+  {
     route: "/san-pham/suit-nau-nhat-lai-lat/ghim-cai-ve-ao/",
     section: "suits-and-jackets",
     source: "ShowcasePhotoStory.html",

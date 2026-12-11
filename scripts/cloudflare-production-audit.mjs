@@ -22,12 +22,16 @@ async function request(path) {
 const zones = await request("/zones?name=sttailor.com&status=active");
 if (!zones.ok || !Array.isArray(zones.result) || zones.result.length !== 1) throw new Error("Could not resolve the active sttailor.com zone.");
 const zone = zones.result[0];
+const agentIndexPath = `/accounts/${zone.account.id}/ai-search/namespaces/default/instances/sttailor-public-search`;
 const paths = {
   dns: `/zones/${zone.id}/dns_records?per_page=100`,
   settings: `/zones/${zone.id}/settings`,
   searchForAgents: `/zones/${zone.id}/settings/search_for_agents`,
   siteInsightsSharing: `/zones/${zone.id}/settings/site_insights_sharing`,
-  agentIndexStats: `/accounts/${zone.account.id}/ai-search/namespaces/default/instances/sttailor-public-search/stats`,
+  agentIndexStats: `${agentIndexPath}/stats`,
+  agentIndexFailures: `${agentIndexPath}/items?per_page=10&status=error`,
+  nativeMarkdown: `/zones/${zone.id}/settings/content_converter`,
+  speedBrain: `/zones/${zone.id}/settings/speed_brain`,
   smartTieredCache: `/zones/${zone.id}/cache/tiered_cache_smart_topology_enable`,
   securityHeaders: `/zones/${zone.id}/settings/security_header`,
   dnssec: `/zones/${zone.id}/dnssec`,
@@ -55,6 +59,7 @@ const googleTagGateway = report.googleTagGateway.ok ? report.googleTagGateway.re
 const workerSettings = report.workerSettings.ok ? report.workerSettings.result : null;
 const managedHsts = report.securityHeaders.ok ? report.securityHeaders.result?.value?.strict_transport_security : null;
 const agentIndexStats = report.agentIndexStats.ok ? report.agentIndexStats.result : null;
+const agentIndexFailures = report.agentIndexFailures.ok && Array.isArray(report.agentIndexFailures.result) ? report.agentIndexFailures.result : null;
 const readSwitch = ({ ok, result }) => ok && ["on", "off"].includes(result?.value) ? result.value : null;
 
 console.log(JSON.stringify({
@@ -66,11 +71,18 @@ console.log(JSON.stringify({
   searchForAgents: readSwitch(report.searchForAgents),
   siteInsightsSharing: readSwitch(report.siteInsightsSharing),
   smartTieredCache: readSwitch(report.smartTieredCache),
+  nativeMarkdown: readSwitch(report.nativeMarkdown),
+  speedBrain: readSwitch(report.speedBrain),
   agentIndex: agentIndexStats ? {
     ...Object.fromEntries(["completed", "queued", "running", "skipped", "error", "outdated"]
       .filter((key) => Number.isSafeInteger(agentIndexStats[key]) && agentIndexStats[key] >= 0)
       .map((key) => [key, agentIndexStats[key]])),
     degraded: typeof agentIndexStats.degraded === "boolean" ? agentIndexStats.degraded : null
+  } : null,
+  // Item paths and provider error messages are not included in the report.
+  agentIndexFailureSample: agentIndexFailures ? {
+    inspected: agentIndexFailures.length,
+    ingestionQuotaExceeded: agentIndexFailures.filter(({ error }) => typeof error === "string" && /\bingestion token quota exceeded\b/i.test(error)).length
   } : null,
   managedHsts: managedHsts ? {
     enabled: managedHsts.enabled,
