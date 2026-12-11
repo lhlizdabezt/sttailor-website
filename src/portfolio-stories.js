@@ -1,4 +1,5 @@
 import { clothBooksOnTheShelf } from "./december-cloth-and-suit-stories.js";
+import { jacketLiningPiping } from "./jacket-photo-studies.js";
 
 const ivoryJacket = "/san-pham/ao-khoac-mau-nga/";
 const clothLibrary = "/du-an/thu-vien-vai/";
@@ -403,7 +404,7 @@ export const portfolioStories = [
       ["In close-up and on the rail", "Từ ảnh cận đến tổng thể trên thanh treo", "Near the jacket, the stitched buttonhole, cuff buttons and woven surface are easier to distinguish. Step back to see how the colours read at a distance. Brocade on a shirt and jacquard inside a jacket can bring pattern to different areas of the same outfit.", "Ở cự ly gần, dễ phân biệt khuyết may, khuy tay và bề mặt dệt. Lùi lại để xem màu sắc hiện lên thế nào từ xa. Gấm trên sơ mi và jacquard bên trong áo khoác có thể đặt họa tiết ở những vị trí khác nhau trong cùng bộ đồ."],
       ["Decide what you want to see when the jacket opens", "Chọn chi tiết muốn lộ ra khi mở áo", "A gold pocket square can put a small note of colour on the outside, while a red jacquard lining remains inside the jacket. Try the layers together, at rest and with your jacket open, to judge the balance.", "Khăn túi ngực vàng tạo một điểm màu nhỏ bên ngoài, còn lót jacquard đỏ nằm trong áo. Hãy thử các lớp cùng nhau, khi đứng tự nhiên và khi mở vạt, để xem độ cân bằng."]
     ],
-    related: [jacketLine, goldLining, liningGuide, shirtDetails]
+    related: [jacketLiningPiping, jacketLine, goldLining, liningGuide, shirtDetails]
   },
   {
     route: jacketLine, section: "craft-and-style",

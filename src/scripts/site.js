@@ -209,24 +209,28 @@ const sectionPageTypes = {
 // guide or showcase path, so use the published document's canonical path.
 const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
 const canonicalPath = canonicalUrl ? new URL(canonicalUrl).pathname : null;
-if (/^\/(?:gallery|san-pham|du-an)\//.test(canonicalPath ?? "")) {
-  const archive = document.querySelector(".st-gallery-page, .st-showcase");
-  const responsivePhoto = 'img[src^="/media/"][srcset]';
-  const recoverPhoto = (image) => {
-    if (!(image instanceof HTMLImageElement) || !image.matches(responsivePhoto) || image.currentSrc === image.src) return;
-    const failedAvif = image.currentSrc.endsWith(".avif");
-    const avifSource = image.closest("picture")?.querySelector('source[type="image/avif"]');
-    avifSource?.remove();
-    // Step down to responsive WebP first, then let the existing src serve the original.
-    if (avifSource && failedAvif) return;
-    image.removeAttribute("srcset");
-    image.removeAttribute("sizes");
-  };
-  archive?.addEventListener("error", (event) => recoverPhoto(event.target), { capture: true });
-  // A failed lead preload can precede execution of this deferred script.
-  for (const image of archive?.querySelectorAll(responsivePhoto) ?? []) {
-    if (image.complete && !image.naturalWidth) recoverPhoto(image);
+const responsivePhoto = 'img[src^="/media/"][srcset]';
+const recoverPhoto = (image) => {
+  if (!(image instanceof HTMLImageElement) || !image.matches(responsivePhoto)) return;
+  const failed = image.currentSrc;
+  if (!failed || failed === image.src) return;
+  const failedPath = new URL(failed).pathname;
+  const alternatives = image.closest("picture")?.querySelectorAll("source[srcset]") ?? [];
+  for (const source of alternatives) {
+    // Generated candidates have root-relative URLs and a width descriptor.
+    if (source.srcset.split(",").some(candidate => candidate.trim().split(/\s+/, 1)[0] === failedPath)) {
+      // Preserve art direction when the next source uses the same crop.
+      source.remove();
+      return;
+    }
   }
+  image.removeAttribute("srcset");
+  image.removeAttribute("sizes");
+};
+document.addEventListener("error", (event) => recoverPhoto(event.target), { capture: true });
+// A failed lead preload can precede execution of this deferred script.
+for (const image of document.querySelectorAll(responsivePhoto)) {
+  if (image.complete && !image.naturalWidth) recoverPhoto(image);
 }
 
 if (canonicalPath?.startsWith("/gallery/")) {
