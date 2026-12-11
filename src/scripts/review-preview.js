@@ -3,6 +3,7 @@ let reviewFrame = tripadvisorEmbed?.querySelector("iframe");
 
 if (reviewFrame) {
   const fallback = tripadvisorEmbed.querySelector(".st-tripadvisor__embed-link");
+  const skipReview = tripadvisorEmbed.querySelector(".st-tripadvisor__skip");
   const unavailableNote = tripadvisorEmbed.querySelector("[data-review-unavailable]");
   const offlineNote = tripadvisorEmbed.querySelector("[data-review-offline]");
   const loadingNote = tripadvisorEmbed.querySelector("[data-review-loading]");
@@ -81,12 +82,13 @@ if (reviewFrame) {
     const focusOutgoing = document.activeElement === outgoing;
     const focusPreview = focusOutgoing && reviewsReady && restoreReviewFocus;
     const focusFallback = focusOutgoing && !reviewsReady && reviewUnavailable;
-    // Preserve a visitor's focus during passive updates. An explicit retry can
-    // transfer focus into the preview. A failed preview returns focus to the listing link.
+    // Preserve focus during passive updates. After a keyboard retry, the
+    // skip link lets the visitor enter the preview with Tab or bypass it.
     if (focusOutgoing && !focusPreview && !focusFallback) return;
     if (focusPreview || focusFallback) tripadvisorEmbed.focus({ preventScroll: true });
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
+    if (focusPreview) skipReview.focus({ preventScroll: true });
     if (focusFallback) fallback.focus({ preventScroll: true });
   };
   fallback.addEventListener("blur", () => { restoreReviewFocus = false; });

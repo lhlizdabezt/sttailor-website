@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, agentSearchEndpoint, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { renamedMedia } from "../src/legacy-media.js";
@@ -114,6 +114,7 @@ if (filmPlayback.status === 429) {
   assert.equal((await filmPlayback.arrayBuffer()).byteLength, 2);
 }
 
+let repeatedAgentMetadataPages = 0;
 async function verifyRoute(route) {
   const response = await request(route);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html(?:;|$)/i, route);
@@ -128,10 +129,9 @@ async function verifyRoute(route) {
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}${route}">`), route);
   const alternatePath = markdownPublicPath(route);
   assert.ok(html.includes(`<link rel="alternate" href="${canonical}${alternatePath}" type="text/markdown">`), route);
-  if (origin === canonical) {
-    const agentMetadata = html.match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
-    assert.equal(agentMetadata?.match(/\bcontent=["']([^"']+)["']/i)?.[1], agentSearchEndpoint, route);
-  }
+  const { invalid, repeated } = inspectAgentSearchMetadata(html);
+  assert.deepEqual(invalid, [], `Missing or conflicting Search for Agents metadata for ${route}: ${invalid.join(", ")}`);
+  if (repeated.length) repeatedAgentMetadataPages += 1;
   const alternate = await request(alternatePath);
   assert.equal(alternate.headers.get("content-type"), "text/markdown; charset=utf-8", route);
   assert.equal(alternate.headers.get("content-language"), "en, vi", route);
@@ -151,6 +151,9 @@ let nextRoute = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (nextRoute < routes.length) await verifyRoute(routes[nextRoute++]);
 }));
+if (repeatedAgentMetadataPages) {
+  console.log(`Cloudflare also injected matching Search for Agents metadata on ${repeatedAgentMetadataPages} pages.`);
+}
 
 if (origin === canonical) {
   const headers = { Accept: "text/markdown" };

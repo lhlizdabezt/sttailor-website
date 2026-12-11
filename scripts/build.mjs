@@ -18,7 +18,7 @@ import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
@@ -1720,7 +1720,10 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
-  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain">`;
+  const searchMetaTags = Object.entries(agentSearchMetadata)
+    .map(([name, value]) => `<meta name="agent:${name}" content="${xmlEscape(value)}">`)
+    .join("");
+  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain">${searchMetaTags}`;
   const business = {
     "@type": ["LocalBusiness", "ClothingStore"],
     "@id": "https://sttailor.com/#business",

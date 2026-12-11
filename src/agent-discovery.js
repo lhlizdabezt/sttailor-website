@@ -10,12 +10,34 @@ export const agentSearchDescriptionPath = "/search.openapi.json";
 const catalogFormat = "application/linkset+json";
 export const agentApiCatalogLink = `<${agentApiCatalogPath}>; rel="api-catalog"; type="${catalogFormat}"`;
 export const agentSearchEndpoint = `${searchUrl}?q={query}`;
+export const agentSearchMetadata = {
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.",
+  endpoint: agentSearchEndpoint,
+  method: "GET",
+  documentation: searchDocumentation
+};
 export const agentSearchFrontMatter = `agent:
   instructions: "Search the site in English or Vietnamese. Results contain relevant passages and page URLs in Markdown."
   endpoint: "${agentSearchEndpoint}"
   method: "GET"
   fallback: "${siteOrigin}/llms.txt"
   documentation: "${searchDocumentation}"`;
+
+export function inspectAgentSearchMetadata(html) {
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] ?? "";
+  const tags = Array.from(head.matchAll(/<meta\b[^>]*>/gi), ([tag]) => ({
+    name: tag.match(/\sname\s*=\s*["']agent:([^"']+)["']/i)?.[1],
+    value: tag.match(/\scontent\s*=\s*["']([^"']*)["']/i)?.[1]
+  }));
+  const invalid = [];
+  const repeated = [];
+  for (const [name, expected] of Object.entries(agentSearchMetadata)) {
+    const matches = tags.filter((tag) => tag.name === name);
+    if (!matches.length || matches.some(({ value }) => value !== expected)) invalid.push(name);
+    if (matches.length > 1) repeated.push(name);
+  }
+  return { invalid, repeated };
+}
 
 const apiCatalog = {
   linkset: [

@@ -11,7 +11,7 @@ import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-a
 import { fittingFilm } from "../src/fitting-film.js";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { fetchWithRetry } from "./fetch-with-retry.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -563,10 +563,15 @@ for (const [accept, expectedFormat] of [
     `Contact returned the wrong format for Accept: ${accept}`);
   await response.body?.cancel();
 }
-const agentMeta = pages.get("/").match(/<meta\b(?=[^>]*\bname=["']agent:endpoint["'])[^>]*>/i)?.[0];
-const agentUrl = URL.parse(agentMeta?.match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "", origin);
-// Reading the homepage does not spend the hosted index's query quota.
-expect(agentUrl?.href === new URL(agentSearchEndpoint).href, "The homepage does not advertise the configured Cloudflare Search for Agents endpoint");
+let repeatedAgentMetadataPages = 0;
+for (const [route, html] of pages) {
+  const { invalid, repeated } = inspectAgentSearchMetadata(html);
+  expect(!invalid.length, `Missing or conflicting Search for Agents metadata for ${route}: ${invalid.join(", ")}`);
+  if (repeated.length) repeatedAgentMetadataPages += 1;
+}
+if (repeatedAgentMetadataPages) {
+  console.log(`Cloudflare also injected matching Search for Agents metadata on ${repeatedAgentMetadataPages} pages.`);
+}
 await Promise.all(Array.from(crawlerAgents, async ([agent, userAgent]) => {
   const options = { redirect: "manual", headers: { "User-Agent": userAgent, "Cache-Control": "no-cache" } };
   for (const route of crawlerRoutes) {

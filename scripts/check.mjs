@@ -18,7 +18,7 @@ import { showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { decemberShirtCollections } from "../src/december-shirt-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -353,6 +353,8 @@ for (const route of expectedRoutes) {
   for (const marker of ['rel="manifest" href="/site.webmanifest"', 'rel="describedby" href="/llms.txt" type="text/plain"', 'property="og:image:alt"', 'name="google-site-verification"', 'name="p:domain_verify"']) {
     if (!html.includes(marker)) failures.push(`SEO/discovery marker is missing on ${route}: ${marker}`);
   }
+  const agentMetadata = inspectAgentSearchMetadata(html);
+  if (agentMetadata.invalid.length || agentMetadata.repeated.length) failures.push(`Missing, incorrect or repeated Search for Agents metadata on ${route}.`);
   const sharePath = html.match(/property="og:image" content="https:\/\/sttailor\.com(\/media\/_responsive\/[^"]+-share-[a-f0-9]{12}\.jpg)"/)?.[1];
   const shareFile = sharePath && path.join(dist, sharePath.slice(1));
   const shareDimensions = [...html.matchAll(/property="og:image:(?:width|height)" content="(\d+)"/g)].map((match) => Number(match[1]));
@@ -450,7 +452,7 @@ for (const route of expectedRoutes) {
 
 const missingPage = readFileSync(path.join(dist, "404.html"), "utf8");
 if (!missingPage.includes(`<link rel="stylesheet" href="${fingerprints.get("/styles/site.css")}">`)) failures.push("The error page must load its fingerprinted fallback stylesheet.");
-if (!missingPage.includes('<meta name="robots" content="noindex, follow">') || !missingPage.includes('<meta name="googlebot" content="noindex, follow">') || /<link rel="(?:canonical|alternate)"/.test(missingPage) || missingPage.includes('application/ld+json')) {
+if (!missingPage.includes('<meta name="robots" content="noindex, follow">') || !missingPage.includes('<meta name="googlebot" content="noindex, follow">') || /<link rel="(?:canonical|alternate)"|\bname="agent:/i.test(missingPage) || missingPage.includes('application/ld+json')) {
   failures.push("The 404 document must be noindex without canonical-page discovery metadata or schema.");
 }
 

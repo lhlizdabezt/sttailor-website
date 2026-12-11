@@ -7348,8 +7348,10 @@ html body #st-pricing-v5.stpr-ledger .stpr-card__index,
 html body #st-pricing-v5.stpr-ledger .stpr-card--individual .stpr-card__index {
   grid-column:auto !important;
   margin:0 0 13px !important;
-  font-size:11px !important;
-  line-height:1.25 !important;
+  font-size:clamp(15px, 1.15vw, 17px) !important;
+  font-weight:700 !important;
+  letter-spacing:.08em !important;
+  line-height:1.4 !important;
 }
 
 /* The action label and its nested Vietnamese translation use the same ink. */
