@@ -513,9 +513,14 @@ const gtmInline = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
 const pageEventIds = new Set();
 if (!gtmInline) failures.push("Built GTM loader is missing.");
 else for (const useIdle of [true, false]) {
-  const handlers = {}, scheduled = [], inserted = [];
+  const handlers = {}, scheduled = [], inserted = [], cleared = [];
   const addEventListener = (event, callback) => { handlers[event] = callback; };
-  const browserWindow = { crypto: webcrypto, addEventListener, setTimeout: (callback) => scheduled.push(callback), requestAnimationFrame: (callback) => callback() };
+  const browserWindow = {
+    crypto: webcrypto, addEventListener,
+    setTimeout: (callback) => scheduled.push(callback),
+    clearTimeout: (id) => cleared.push(id),
+    requestAnimationFrame: (callback) => callback()
+  };
   if (useIdle) browserWindow.requestIdleCallback = (callback) => scheduled.push(callback);
   const browserDocument = { readyState: "loading", visibilityState: "visible", addEventListener, createElement: () => ({}), getElementsByTagName: () => [{ parentNode: { insertBefore: (script) => inserted.push(script) } }] };
   class SameMillisecond extends Date { constructor() { super(0); } }
@@ -533,7 +538,7 @@ else for (const useIdle of [true, false]) {
   if (scheduled.length !== 1) failures.push("GTM needs a deadline independent of the page load event.");
   if (useIdle) handlers.pointerdown();
   scheduled[0]?.();
-  if (inserted.length !== 1) failures.push("GTM must load if a resource delays the page load event.");
+  if (inserted.length !== 1 || !cleared.includes(1)) failures.push("A delayed page load must start GTM once and clear its deadline.");
   handlers.load(); handlers.keydown();
   scheduled.forEach((callback) => { callback(); callback(); });
   if (inserted.length !== 1 || !inserted[0].src.endsWith("id=GTM-TQSDB6XT") || !browserWindow.dataLayer.includes(earlyEvent)) failures.push(`GTM loses an early event or duplicates its container with idle support ${useIdle}.`);
@@ -547,7 +552,11 @@ if (galleryGtm) {
   const browserWindow = {
     crypto: webcrypto,
     addEventListener,
-    setTimeout: (callback, delay) => timers.set(delay, callback),
+    setTimeout: (callback, delay) => {
+      timers.set(delay, callback);
+      return delay;
+    },
+    clearTimeout: (id) => timers.delete(id),
     requestAnimationFrame: (callback) => callback(),
     requestIdleCallback: (callback) => timers.set("idle", callback)
   };
@@ -558,8 +567,11 @@ if (galleryGtm) {
   runInNewContext(galleryGtm, { window: browserWindow, document: browserDocument });
   handlers.DOMContentLoaded();
   handlers.load();
-  if (inserted.length || timers.has("idle") || !timers.has(1000) || !timers.has(3500)) failures.push("Gallery GTM starts before the paint window.");
+  if (inserted.length || timers.has("idle") || !timers.has(1400) || !timers.has(4200)) failures.push("Gallery GTM starts before the paint window.");
   handlers.keydown();
+  if (inserted.length || !timers.has(0)) failures.push("GTM must wait for input dispatch to finish.");
+  timers.get(0)?.();
+  if (inserted.length !== 1 || timers.has(4200)) failures.push("Early input must start GTM and clear its deadline.");
   for (const callback of timers.values()) callback();
   if (inserted.length !== 1) failures.push("An early gallery interaction must load exactly one GTM container.");
 } else failures.push("Gallery GTM loader is missing.");

@@ -44,6 +44,41 @@ export const showcaseHubs = [
 
 export const showcaseEntries = [
   {
+    route: "/san-pham/suit-nu-trang/chon-ao-mac-trong/",
+    section: "womenswear",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Choosing a top for a white tailored suit", "Chọn áo mặc trong cho suit nữ trắng"],
+    title: "Choosing a Top for a White Women’s Suit | S.T Tailor",
+    description: "Use S.T Tailor’s white women’s suit to compare neckline, colour and fabric opacity, and check each layer with the jacket open and fastened.",
+    summary: ["The red top in this showroom photograph brings colour to the opening of a white notch-lapel jacket. Compare it with a pale top to decide how much contrast you want at the neckline.", "Áo đỏ trong ảnh tại nhà may tạo điểm nhấn giữa hai ve chữ K của áo khoác trắng. Hãy so với áo màu nhạt để chọn độ tương phản phù hợp ở vùng cổ."],
+    image: "/media/2026/09/st-tailor-womens-white-suit.jpg",
+    imageAlt: "White women’s suit with a red top visible between the jacket lapels | Suit nữ trắng với áo đỏ lộ giữa hai ve áo khoác",
+    collections: [],
+    details: [
+      ["Compare the neckline with the jacket on", "So đường cổ khi mặc cùng áo khoác", "Bring one top close to the colour of the suit and another in a deeper shade. Stand a few paces back from the mirror to see where each neckline meets the lapels. Fasten the jacket, sit down, then check how the top settles when you stand. A narrow neckline can look different with the jacket open.", "Hãy mang một áo có màu gần với bộ suit và một áo tông đậm hơn. Đứng cách gương vài bước để xem đường cổ của từng áo nằm ở đâu so với ve áo khoác. Cài khuy, ngồi xuống rồi đứng lên để xem áo trong về dáng ra sao. Cổ áo hẹp có thể trông khác khi mở vạt."],
+      ["Check for show-through in window light", "Thử độ che phủ dưới ánh sáng cửa sổ", "Look at the sleeve and side of the jacket as well as the open front. Dark fabric or raised seams underneath can show through some white cloths. Check the pairing under light similar to your venue. If you are commissioning a similar suit, ask to compare the proposed lining against the outer cloth and the top you intend to wear.", "Hãy nhìn cả tay áo và bên hông, bên cạnh phần vạt mở. Áo trong tông đậm hoặc đường may nổi có thể lộ qua một số loại vải trắng. Hãy xem lại dưới ánh sáng gần giống nơi bạn sẽ mặc. Nếu đặt may bộ tương tự, hãy nhờ nhà may đặt lớp lót dự định dùng cạnh vải ngoài và áo bạn muốn phối để so sánh."]
+    ],
+    related: ["/san-pham/suit-nu-trang/", "/san-pham/suit-nu-trang/tui-va-chieu-dai-ao/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/dich-vu/trang-phuc-nu/", "/gallery/trang-phuc-nu/"]
+  },
+  {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/ngoai-troi-va-phong-hop/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Conference clothing for outdoor arrivals and indoor meetings", "Trang phục hội nghị khi đón khách ngoài trời và họp trong phòng"],
+    title: "Tailoring for Outdoor Arrivals and Indoor Meetings | S.T Tailor",
+    description: "Plan conference formalwear for outdoor arrivals and air-conditioned rooms in Ho Chi Minh City. Compare swatches, lining and layers at the fitting.",
+    summary: ["A reception outdoors and a long meeting in air conditioning can call for different layers. Ask the organiser when jackets need to stay on, then use that schedule to choose cloth, lining and what to wear underneath.", "Phần đón khách ngoài trời và buổi họp dài trong phòng máy lạnh có thể cần những lớp áo khác nhau. Hãy hỏi ban tổ chức khi nào cần mặc áo khoác, rồi dựa vào lịch đó để chọn vải, lớp lót và áo mặc trong."],
+    image: "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg",
+    imageAlt: "Pale and charcoal Vitale Barberis Canonico suiting swatches in an open sample book at S.T Tailor | Mẫu vải suit sáng và xám than trong sổ mẫu Vitale Barberis Canonico mở tại S.T Tailor",
+    collections: [],
+    details: [
+      ["Start with the programme", "Xem lịch trình trước khi chọn trang phục", "Find the longest period you will spend outdoors and the point at which you can remove your jacket. If the group must wear matching jackets for an arrival photograph, try them together with shoes, shirts and name badges. Check that the shirt or blouse also meets the dress code when the jacket comes off indoors.", "Hãy xem khoảng thời gian dài nhất bạn sẽ ở ngoài trời và lúc có thể cởi áo khoác. Nếu cả đoàn cần mặc áo khoác đồng bộ để chụp ảnh khi đến, hãy thử cùng giày, áo trong và thẻ tên. Kiểm tra xem sơ mi hay áo kiểu có còn phù hợp với quy định trang phục khi cởi áo khoác trong phòng không."],
+      ["Compare cloth and lining together", "So sánh vải ngoài cùng lớp lót", "At the showroom, compare how two suiting cloths feel over the intended shirt. Ask the tailor to show how the proposed lining changes the weight and movement of the jacket. View the swatches by a window and under indoor lighting if the group will be photographed in both places.", "Tại nhà may, hãy so cảm giác của hai loại vải suit khi đặt trên chiếc sơ mi dự định mặc. Nhờ thợ may cho xem lớp lót đã chọn ảnh hưởng thế nào đến độ nặng và độ linh hoạt của áo khoác. Nếu đoàn sẽ chụp ảnh ở cả hai nơi, hãy xem mẫu cạnh cửa sổ và dưới ánh đèn trong nhà."],
+      ["Rehearse the change during a fitting", "Mặc thử khi thay đổi lớp áo", "Wear the layers you plan to use and repeat a short walk, a seated discussion and a greeting. Take the jacket off and put it on again with the intended accessories in place. Tell the fitter where a layer bunches or catches so there is time to adjust it before collection.", "Mặc các lớp áo dự định dùng rồi thử đi vài bước, ngồi trao đổi và chào hỏi. Cởi rồi mặc lại áo khoác khi đã đeo đủ phụ kiện. Nếu có chỗ bị dồn vải hoặc vướng, hãy chỉ cho thợ may để kịp chỉnh trước khi nhận đồ."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/du-an/trang-phuc-hoi-nghi/tu-phien-hop-den-tiec-chieu-dai/", "/cam-nang-may-do/chon-lot-ao-khoac/lot-toan-phan-va-ban-phan/", "/chon-vai-may-do/vai-len-y/", "/lien-he/"]
+  },
+  {
     route: "/san-pham/ao-khoac-navy-ve-chu-k/duong-xe-va-phom-sau/",
     section: "suits-and-jackets",
     source: "ShowcasePhotoStory.html",

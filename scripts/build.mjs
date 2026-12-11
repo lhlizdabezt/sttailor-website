@@ -133,12 +133,12 @@ function fingerprintedAsset(href, contents) {
   return `${href.slice(0, -extension.length)}-${version}${extension}`;
 }
 
-const googleTagManagerHead = (paintWindow) => `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i,p){
+const googleTagManagerHead = `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){
 // Concurrent documents can start in the same millisecond and share GTM's event sequence.
 const pageEventId=Array.from(w.crypto.getRandomValues(new Uint32Array(4)),word=>word.toString(16).padStart(8,'0')).join('');
 w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),st_page_event_id:pageEventId,event:'gtm.js'});
-var started=false;function load(){if(started)return;started=true;var f=d.getElementsByTagName(s)[0],
+var started=false,deadline;function load(){if(started)return;started=true;w.clearTimeout(deadline);var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;j.fetchPriority='low';f.parentNode.insertBefore(j,f);
 }function schedule(){
@@ -148,14 +148,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>w.requestIdleCallback(load,{timeout:1200})));
     else w.setTimeout(load,1200);
   };
-  if(p)w.setTimeout(idle,p);else idle();
+  // Stagger GTM's vendor bundle after the first-party Google tag.
+  w.setTimeout(idle,1400);
 }
 // A stalled image or embed must not postpone the container indefinitely.
-function deadline(){w.setTimeout(load,3500);}
-if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',deadline,{once:true});else deadline();
+function startDeadline(){if(!started)deadline=w.setTimeout(load,4200);}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',startDeadline,{once:true});else startDeadline();
 if(d.readyState==='complete')schedule();else w.addEventListener('load',schedule,{once:true});
-w.addEventListener('pointerdown',load,{once:true,passive:true});w.addEventListener('keydown',load,{once:true});
-})(window,document,'script','dataLayer','GTM-TQSDB6XT',${paintWindow});</script>
+// Let the browser finish dispatching input before requesting the vendor bundle.
+function afterInput(){w.setTimeout(load,0);}
+w.addEventListener('pointerdown',afterInput,{once:true,passive:true});w.addEventListener('keydown',afterInput,{once:true});
+})(window,document,'script','dataLayer','GTM-TQSDB6XT');</script>
 <!-- End Google Tag Manager -->`;
 const googleTagManagerNoScript = `<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQSDB6XT"
@@ -1923,7 +1926,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   // Give key landing pages and garment or project covers a short paint window.
   // An early interaction still starts GTM immediately, and the deadline still applies.
   const landingPage = ["Home.html", "Services.html", "Pricing.html"].includes(sourceFile);
-  const tagManager = googleTagManagerHead(landingPage || showcaseHub || showcasePage || isGallery ? 1000 : 0);
+  const tagManager = googleTagManagerHead;
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";

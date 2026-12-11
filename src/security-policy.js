@@ -1,8 +1,9 @@
-// Hashes cover both GTM schedules, the GA4 bootstrap and the two inline
+// Hashes cover the GTM bootstrap, the GA4 bootstrap and the two inline
 // snippets inserted by Cloudflare's first-party Google tag gateway. The previous
 // GTM hashes keep older HTML functional during the cache transition.
 // The build and live checks reject executable inline scripts outside this list.
 export const inlineScriptHashes = [
+  "+rYhaQ4FoYJw9w3s7pLTCrNX8bSxnSHwCWsdxmcwH1w=",
   "6/WvFkca1WTgjk9S3ZEeO7vUZpGJ7Ne8sgyUzUY5jkg=",
   "hZdH2j/X1hcImk7veFLzk+RFUpLl1yWkIdyQ89HIIVk=",
   "dfTyH5DbpBJAUmSvRy3fsGX7pjbi0tDpBWOi9NwOliE=",
