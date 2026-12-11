@@ -14,6 +14,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Suit alterations during a short stay in Ho Chi Minh City](https://sttailor.com/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/)
+- [Rounded patch pockets on a sand jacket](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/tui-dap-bo-tron/)
 - [Laying out directional motifs on a patterned jacket](https://sttailor.com/san-pham/ao-khoac-xanh-lam-hoa-tiet-chim/dat-huong-hoa-tiet/)
 - [When a wearer misses the first group fitting](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/vang-buoi-thu-dau/)
 - [Checking a jacket shoulder and armhole after collection](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-vai-va-vong-nach/)

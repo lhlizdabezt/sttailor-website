@@ -205,7 +205,7 @@ const paymentMethodsRoute = "/phuong-thuc-thanh-toan/";
 const paymentGuides = tailoringPages.filter(({ route }) => route.startsWith(paymentMethodsRoute));
 
 const mainRoutes = [
-  ["/", "Home.html", "S.T Tailor | Bespoke Tailoring in Ho Chi Minh City", "Bespoke suits, shirts, formalwear and alterations at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Private consultations available.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
+  ["/", "Home.html", "Bespoke Tailor in Ho Chi Minh City | S.T Tailor", "Bespoke suits, shirts and formalwear for men and women. Visit S.T Tailor on the first floor at 258 Le Thanh Ton, Tan Dinh Ward, for fittings and alterations.", "/media/2026/06/background-hero-trang-lien-he-sttailor.webp", "Private fitting at S.T Tailor in Ho Chi Minh City | Buổi thử đồ riêng tại S.T Tailor ở Thành phố Hồ Chí Minh"],
   ["/gioi-thieu/", "About.html", "About S.T Tailor | Bespoke Tailoring & Alterations in HCMC", "Meet S.T Tailor in Ho Chi Minh City for bespoke suits, formalwear, clothing alterations, British and Italian cloth, Vietnamese silk and private fittings.", "/media/2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books selected at S.T Tailor | Các sổ vải may đo được tuyển chọn tại S.T Tailor"],
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
   [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore fifteen photo albums from S.T Tailor in Ho Chi Minh City, covering bespoke garments, Vietnamese silk, jacket construction, fittings and stagewear.", galleryHeroImage, galleryHeroAlt],
@@ -623,7 +623,7 @@ function transformHome(html) {
   <section class="st-home-editorial" aria-labelledby="st-home-editorial-title">
     <div class="st-home-editorial__intro">
       <h2 id="st-home-editorial-title">Explore S.T Tailor <span lang="vi">Khám phá S.T Tailor</span></h2>
-      <p>At our Ho Chi Minh City showroom, we help you choose cloth, check the fit as you move and review the finish with you before collection.<span lang="vi">Tại nhà may ở TP. Hồ Chí Minh, chúng tôi cùng bạn chọn vải, kiểm tra độ vừa vặn khi cử động và xem lại các chi tiết hoàn thiện trước khi bạn nhận trang phục.</span></p>
+      <p>We make suits, shirts and formalwear for men and women and alter garments you already own. At our Tân Định showroom, we help you choose cloth, check the fit as you move and review the finish with you before collection.<span lang="vi">S.T Tailor may đo suit, sơ mi và lễ phục cho nam và nữ, đồng thời nhận chỉnh sửa trang phục có sẵn. Tại nhà may ở phường Tân Định, chúng tôi cùng bạn chọn vải, kiểm tra độ vừa vặn khi cử động và xem lại các chi tiết hoàn thiện trước khi nhận đồ.</span></p>
     </div>
     <div class="st-home-editorial__grid">
       ${destinations.map(([href, path, alt, altVi, name, nameVi, description, descriptionVi], index) => `<article class="st-home-editorial__frame">
@@ -637,7 +637,7 @@ function transformHome(html) {
   </section>`;
   const featuredWork = `
   <section class="st-home-work" aria-labelledby="st-home-work-title">
-    <h2 id="st-home-work-title">Inside the work<span lang="vi">Câu chuyện sau mỗi bộ trang phục</span></h2>
+    <h2 id="st-home-work-title">Silk garments and conference tailoring<span lang="vi">Trang phục lụa và may đo cho hội nghị</span></h2>
     <div class="st-home-work__grid">
       <article>
         <h3>Vietnamese mulberry silk<span lang="vi">Lụa tơ tằm dâu Việt Nam</span></h3>
@@ -1315,12 +1315,12 @@ function transformAbout(html) {
         <p class="st-lux-eyebrow">TRIPADVISOR</p>
         <h2 id="st-tripadvisor-title">Reviews from our clients<span lang="vi">Đánh giá của khách hàng</span></h2>
       </div>
-      <p>See how other clients found their fittings and visits to the showroom. If you’ve been to S.T Tailor, you’re welcome to share your experience on Tripadvisor.<span lang="vi">Xem khách hàng chia sẻ gì về buổi thử đồ và lần ghé nhà may. Nếu đã đến S.T Tailor, bạn có thể kể lại trải nghiệm của mình trên Tripadvisor.</span></p>
+      <p>Read what clients say about their fittings and showroom visits. If you have visited S.T Tailor, you can share your own experience on Tripadvisor.<span lang="vi">Xem khách hàng nhận xét về buổi thử đồ và lần ghé nhà may. Nếu đã đến S.T Tailor, bạn có thể chia sẻ trải nghiệm của mình trên Tripadvisor.</span></p>
     </header>
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Browse recent review titles below when the preview is available. On Tripadvisor you can read the full reviews, view the current rating and see photos shared by visitors.<span lang="vi">Xem tiêu đề các đánh giá gần đây khi phần xem trước tải xong. Trên Tripadvisor, bạn có thể đọc đánh giá đầy đủ, xem điểm hiện tại và ảnh do khách đăng.</span></p>
+          <p>Preview recent review titles below. Open Tripadvisor for full reviews, the current rating and visitor photos.<span lang="vi">Xem trước tiêu đề các đánh giá gần đây. Mở Tripadvisor để đọc bài đánh giá đầy đủ, xem điểm hiện tại và ảnh do khách đăng.</span></p>
       </div>
       <div class="st-tripadvisor__embed" role="group" aria-label="Tripadvisor review preview / Xem trước đánh giá trên Tripadvisor" tabindex="-1">
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
