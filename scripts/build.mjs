@@ -1926,9 +1926,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }
   const fontPreload = `<link rel="preload" href="/fonts/${vietnameseFont}" as="font" type="font/woff2" crossorigin>`;
   const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
-  // Give key landing pages and garment or project covers a short paint window.
-  // An early interaction still starts GTM immediately, and the deadline still applies.
-  const landingPage = ["Home.html", "Services.html", "Pricing.html"].includes(sourceFile);
   const tagManager = googleTagManagerHead;
   // Use the same primary entity for social previews and search markup.
   const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
@@ -2396,5 +2393,5 @@ const assetHeaders = `/*
 
 `;
 writeFileSync(path.join(dist, "_headers"), assetHeaders, "utf8");
-writeFileSync(path.join(dist, "build-manifest.json"), JSON.stringify({ source: "source/wordpress", sourceMedia: "source/media", revision: buildRevision, routes: routes.map(([route]) => route), routeStyles, indexNowPageSignatures, localUploadAssets: assets.length, imageMetadata: imageCount, galleryDuplicateCheck: "passed" }, null, 2), "utf8");
+writeFileSync(path.join(dist, "build-manifest.json"), JSON.stringify({ source: "source/wordpress", sourceMedia: "source/media", revision: buildRevision, routes: routes.map(([route]) => route), routeStyles, tripadvisorScriptHref, indexNowPageSignatures, localUploadAssets: assets.length, imageMetadata: imageCount, galleryDuplicateCheck: "passed" }, null, 2), "utf8");
 console.log(`Built ${routes.length} routes from the versioned WordPress reference with ${assets.length} local upload assets and dimensions for ${imageCount} images.`);

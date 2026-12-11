@@ -10,7 +10,7 @@ import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } 
 
 const canonical = "https://sttailor.com";
 const origin = process.env.STTAILOR_RECOVERY_ORIGIN || canonical;
-const { revision, routes, routeStyles } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url), "utf8"));
+const { revision, routes, routeStyles, tripadvisorScriptHref } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url), "utf8"));
 const expected = process.env.EXPECTED_BUILD_REVISION ?? revision;
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const revalidate = "public, max-age=0, must-revalidate";
@@ -190,7 +190,7 @@ if (origin === canonical) {
 }
 
 const widget = await request(tripadvisorEmbedPath);
-assert.equal(widget.headers.get("content-security-policy"), contentSecurityPolicy(tripadvisorEmbedPath));
+assert.equal(widget.headers.get("content-security-policy"), contentSecurityPolicy(tripadvisorEmbedPath, `${canonical}${tripadvisorScriptHref}`));
 assert.equal(widget.headers.get("x-robots-tag"), "noindex, follow");
 await widget.body?.cancel();
 

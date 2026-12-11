@@ -80,7 +80,10 @@ for (const asset of ["/scripts/site.js", "/scripts/review-preview.js", "/scripts
   }
   fingerprints.set(asset, fingerprinted);
 }
-if (!tripadvisorEmbed.includes(`<script defer src="${fingerprints.get("/scripts/tripadvisor.js")}"></script>`)) failures.push("The Tripadvisor embed must load its fingerprinted local script.");
+if (manifest.tripadvisorScriptHref !== fingerprints.get("/scripts/tripadvisor.js") ||
+    !tripadvisorEmbed.includes(`<script defer src="${manifest.tripadvisorScriptHref}"></script>`)) {
+  failures.push("The Tripadvisor embed and its manifest must agree on the fingerprinted local script.");
+}
 const homePage = readFileSync(path.join(dist, "index.html"), "utf8");
 const noScriptNavPath = homePage.match(noScriptNavigationPattern)?.[1];
 const noScriptNavFile = noScriptNavPath && path.join(dist, noScriptNavPath.slice(1));

@@ -17,7 +17,7 @@ const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
 if (expectedBuildRevision && !/^[0-9a-f]{40}$/i.test(expectedBuildRevision)) throw new Error("EXPECTED_BUILD_REVISION must be a full Git commit SHA.");
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
-const { routes, indexNowPageSignatures } = JSON.parse(readFileSync(path.join(dist, "build-manifest.json"), "utf8"));
+const { routes, tripadvisorScriptHref, indexNowPageSignatures } = JSON.parse(readFileSync(path.join(dist, "build-manifest.json"), "utf8"));
 
 const failures = [];
 const expect = (condition, message) => {
@@ -193,7 +193,7 @@ console.log(`Audited ${routes.length} canonical HTML pages.`);
 
 const reviewWidget = await fetchWithRetry(`${origin}${tripadvisorEmbedPath}`);
 const reviewWidgetHtml = await reviewWidget.text();
-expect(reviewWidget.status === 200 && reviewWidget.headers.get("x-robots-tag") === "noindex, follow" && reviewWidget.headers.get("content-security-policy") === contentSecurityPolicy(tripadvisorEmbedPath), "Tripadvisor embed headers are incorrect");
+expect(reviewWidget.status === 200 && reviewWidget.headers.get("x-robots-tag") === "noindex, follow" && reviewWidget.headers.get("content-security-policy") === contentSecurityPolicy(tripadvisorEmbedPath, `${origin}${tripadvisorScriptHref}`), "Tripadvisor embed headers are incorrect");
 expect(reviewWidgetHtml.includes('id="TA_selfserveprop383"') && reviewWidgetHtml.includes("wejs?wtype=selfserveprop") && reviewWidgetHtml.includes("&amp;nreviews=2") && reviewWidgetHtml.includes('class="st-tripadvisor__fallback"'), "Tripadvisor embed lost the official review snippets or fallback");
 
 const gatewayHealth = await fetchWithRetry(`${origin}/n31x/healthy`);

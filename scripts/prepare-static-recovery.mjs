@@ -20,6 +20,9 @@ if (manifest.revision !== revision) throw new Error("Build dist with STTAILOR_BU
 if (!manifest.routes.includes("/") || manifest.routes.some((route) => !/^\/(?:[a-z0-9-]+\/)*$/.test(route))) {
   throw new Error("The verified sitemap route manifest is required.");
 }
+if (!/^\/scripts\/tripadvisor-[a-f0-9]{12}\.js$/.test(manifest.tripadvisorScriptHref)) {
+  throw new Error("The static recovery release needs a fingerprinted Tripadvisor runtime.");
+}
 await mkdir(recovery);
 await cp(source, assets, { recursive: true, force: false, errorOnExist: true });
 
@@ -89,7 +92,7 @@ ${styleHints}
 
 ${tripadvisorEmbedPath}
   ! Content-Security-Policy
-  Content-Security-Policy: ${contentSecurityPolicy(tripadvisorEmbedPath)}
+  Content-Security-Policy: ${contentSecurityPolicy(tripadvisorEmbedPath, `https://sttailor.com${manifest.tripadvisorScriptHref}`)}
   X-Robots-Tag: noindex, follow
   Cache-Control: ${revalidate}, no-transform
 

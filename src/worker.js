@@ -37,7 +37,7 @@ function isPhotoArchivePath(pathname, url) {
   }
 }
 
-function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
+function securityHeaders(response, pathname = "/", { markdownRoute, widgetScriptUrl } = {}) {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -82,7 +82,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute } = {}) {
     if (!vary.includes("accept") && !vary.includes("*")) headers.append("Vary", "Accept");
   }
   if (isHtml) {
-    headers.set("Content-Security-Policy", contentSecurityPolicy(pathname));
+    headers.set("Content-Security-Policy", contentSecurityPolicy(pathname, widgetScriptUrl));
     if (!isPage) headers.set("X-Robots-Tag", "noindex, follow");
   }
   if (cacheable && buildManifests.has(pathname)) {
@@ -199,7 +199,10 @@ export default {
       }
       if (explicitMarkdown) return notFound(request, env, url);
     }
-    if (routes.has(pathname) || pathname === tripadvisorEmbedPath || staticFiles.has(pathname) || staticPrefixes.some((prefix) => pathname.startsWith(prefix))) {
+    if (pathname === tripadvisorEmbedPath) {
+      return securityHeaders(await env.ASSETS.fetch(request), pathname, { widgetScriptUrl: new URL(buildManifest.tripadvisorScriptHref, url).href });
+    }
+    if (routes.has(pathname) || staticFiles.has(pathname) || staticPrefixes.some((prefix) => pathname.startsWith(prefix))) {
       return securityHeaders(await env.ASSETS.fetch(request), pathname);
     }
     return notFound(request, env, url);

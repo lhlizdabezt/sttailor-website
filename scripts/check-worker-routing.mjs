@@ -587,8 +587,9 @@ test("the review embed has its own script policy and stays out of search results
   const embed = await worker.fetch(new Request(`https://sttailor.com${tripadvisorEmbedPath}`), env);
   assert.equal(embed.status, 200);
   assert.equal(embed.headers.get("X-Robots-Tag"), "noindex, follow");
-  assert.match(embed.headers.get("Content-Security-Policy"), /script-src 'self' https:\/\/www\.jscache\.com https:\/\/www\.tripadvisor\.com/);
-  assert.doesNotMatch(embed.headers.get("Content-Security-Policy"), /googletagmanager|clarity\.ms|facebook\.net/);
+  const policy = embed.headers.get("Content-Security-Policy");
+  assert.match(policy, /script-src https:\/\/sttailor\.com\/scripts\/tripadvisor-[a-f0-9]{12}\.js https:\/\/www\.jscache\.com https:\/\/www\.tripadvisor\.com/);
+  assert.doesNotMatch(policy, /script-src[^;]*'self'|n31x|googletagmanager|clarity\.ms|facebook\.net/);
 });
 
 const retiredArticles = [

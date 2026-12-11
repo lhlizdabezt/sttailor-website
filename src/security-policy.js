@@ -33,9 +33,11 @@ const tripadvisorSources = [
 export const tripadvisorEmbedPath = "/embed/tripadvisor/";
 export const strictTransportSecurity = "max-age=31536000";
 
-export function contentSecurityPolicy(pathname) {
+export function contentSecurityPolicy(pathname, widgetScriptUrl) {
   const scriptSources = pathname === tripadvisorEmbedPath
-    ? ["'self'", ...tripadvisorSources]
+    // Cloudflare can inject its same-origin Google tag before the iframe's
+    // markup. Only the widget's own runtime needs a first-party script here.
+    ? [widgetScriptUrl, ...tripadvisorSources].filter(Boolean)
     : measurementSources;
   return [
     "base-uri 'self'",
