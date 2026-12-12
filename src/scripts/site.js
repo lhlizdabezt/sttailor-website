@@ -33,6 +33,20 @@ if (directoryFinder) {
   const batchSize = 12;
   const searchable = (text) => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
     .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  // People often search for a task, not the heading printed on a page.
+  // Keep common visit and order questions in the same offline index as paths.
+  const directoryHints = {
+    "/lien-he/": "opening hours open today showroom address phone walking directions map appointment whatsapp zalo email gio mo cua dia chi so dien thoai dat lich ban do 258 le thanh ton tan dinh",
+    "/lien-he/loi-vao-nha-may/": "entrance street front door stairs loi vao cau thang",
+    "/bang-gia/": "prices price list cost how much bao nhieu gia may",
+    "/phuong-thuc-thanh-toan/": "cash vnd credit card debit cards visa mastercard amex jcb unionpay napas qr tien mat the tin dung chuyen khoan",
+    "/chinh-sua-trang-phuc/": "tailor repairs resize shorten sleeves sua quan ao len lai cat ngan tay ao",
+    "/cham-soc-khach-hang/doi-lich-thu-do/": "reschedule appointment doi lich hen",
+    "/quy-trinh-thu-do/": "fittings how long timeline thoi gian may thu do",
+    "/doi-tra-hoan-tien/": "deposit cancellation refund missing item huy don tien coc thieu hang",
+    "/chon-vai-may-do/": "fabric selection swatches european wool vitale barberis canonico vbc vai chau au",
+    "/san-pham/bo-suu-tap-lua-100/": "vietnamese mulberry silk lua to tam viet nam"
+  };
   let pages;
   let matches = [];
 
@@ -81,6 +95,7 @@ if (directoryFinder) {
       const en = link.firstChild.textContent.trim();
       const vi = link.querySelector("[lang='vi']").textContent.trim();
       const fields = [en, vi, link.pathname].map(searchable);
+      if (directoryHints[link.pathname]) fields.push(directoryHints[link.pathname]);
       return { item: link.parentElement, en, vi, path: link.pathname, fields, words: fields.join(" ").split(" ") };
     });
     const exactPage = pages.find((page) => page.path === path);
@@ -127,7 +142,7 @@ if (directoryFinder) {
     try {
       document.modelContext.registerTool({
         name: "search_st_tailor",
-        description: "Find public S.T Tailor pages by English or Vietnamese title keywords, URL or path. Vietnamese accents are optional. Returns up to eight bilingual titles and links to HTML and Markdown.",
+        description: "Find S.T Tailor pages by English or Vietnamese title, visit or payment keywords, URL or path. Vietnamese accents are optional. Returns up to eight bilingual titles and links to HTML and Markdown.",
         inputSchema: {
           type: "object", required: ["query"], additionalProperties: false,
           properties: { query: { type: "string", minLength: 1, maxLength: 300 } }

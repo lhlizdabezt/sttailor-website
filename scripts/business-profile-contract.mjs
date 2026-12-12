@@ -1,4 +1,4 @@
-import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
+import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomWalkingUrl } from "../src/showroom-map.js";
 
 const englishAddress = "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward";
 const vietnameseAddress = "Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
@@ -84,6 +84,9 @@ export function showroomMapFailures(html, footer, route) {
       !frame.includes('referrerpolicy="strict-origin-when-cross-origin"') || !frame.includes(" allowfullscreen") ||
       !frame.includes(`src="${showroomMapEmbed}"`) || !frame.includes(`title="${showroomMapTitle}"`)) {
     failures.push("Google Maps must use the approved pin, descriptive title, supported dimensions, lazy loading and fullscreen");
+  }
+  if (contact && html.split(`href="${showroomWalkingUrl.replaceAll("&", "&amp;")}"`).length !== 3) {
+    failures.push("Provide walking directions to the showroom pin in both languages");
   }
   if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||
       !frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||

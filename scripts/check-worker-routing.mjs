@@ -1,4 +1,6 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
+import { publicSkills, skillFiles, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import worker from "../src/worker.js";
@@ -54,6 +56,34 @@ test("anonymous access guide and downloadable showroom contact use public data i
       for (const item of ["No account", "không cần tài khoản", "search-index.json", "photo-index.json", "Retry-After"]) assert.ok(body.includes(item));
     }
   }
+});
+
+test("agent discovery serves only the public guides and matches their exact SHA-256 digests", async () => {
+  const origin = "https://sttailor.com";
+  const read = path => readFileSync(new URL("../dist" + path, import.meta.url), "utf8");
+  const catalog = JSON.parse(read(skillIndexPath));
+  assert.equal(catalog.$schema, "https://schemas.agentskills.io/discovery/0.2.0/schema.json");
+  assert.ok(read("/llms.txt").includes(origin + skillIndexPath));
+  assert.deepEqual(catalog.skills.map(({ digest, ...entry }) => entry), publicSkills);
+  const available = new Set(JSON.parse(read("/search-index.json")).pages.map(page => page.url));
+  for (const path of [agentPageIndexPath, agentPhotoIndexPath, "/st-tailor.vcf"]) available.add(origin + path);
+  for (const { url, name, description, digest } of catalog.skills) {
+    const text = read(url);
+    assert.equal(text, text.normalize("NFC"));
+    assert.ok(text.startsWith(`---\nname: ${name}\ndescription: ${JSON.stringify(description)}\n---\n`));
+    assert.equal(digest, "sha256:" + createHash("sha256").update(text).digest("hex"));
+    for (const [link] of text.matchAll(/https?:\/\/[^\s)]+/g)) assert.ok(available.has(link), link);
+  }
+  for (const [path, type] of skillFiles) {
+    for (const method of ["GET", "HEAD"]) {
+      const response = await worker.fetch(new Request(origin + path, { method }), env);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("content-type"), type + "; charset=utf-8");
+      assert.equal(response.headers.get("cache-control"), "public, max-age=0, must-revalidate");
+    }
+    assert.equal((await worker.fetch(new Request(origin + path, { method: "POST" }), env)).status, 405);
+  }
+  assert.equal((await worker.fetch(new Request(origin + "/.well-known/agent-skills/other/SKILL.md"), env)).status, 404);
 });
 
 test("public discovery advertises a read-only site search API", async () => {

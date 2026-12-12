@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
+import { skillFiles } from "../src/agent-skills.js";
 import { agentPageIndexPath, agentPhotoIndexPath } from "../src/agent-discovery.js";
 
 const api = "https://api.cloudflare.com/client/v4";
 const origin = "https://sttailor.com";
-const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", agentPageIndexPath, agentPhotoIndexPath];
+const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", "/auth.md", agentPageIndexPath, agentPhotoIndexPath, ...skillFiles.map(([url]) => url)];
 
 const statuses = await Promise.all(discoveryPaths.map(async (path) => {
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url));

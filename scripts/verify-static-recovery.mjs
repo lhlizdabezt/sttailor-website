@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { skillFiles } from "../src/agent-skills.js";
 import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
@@ -90,6 +91,7 @@ const [, , llmsHeaders] = await Promise.all([
   verifyDiscovery("/robots.txt", "text/plain"),
   verifyDiscovery("/llms.txt", "text/plain"),
   verifyDiscovery("/auth.md", "text/markdown"),
+  ...skillFiles.map(([path, mime]) => verifyDiscovery(path, mime)),
   verifyDiscovery("/st-tailor.vcf", "text/vcard"),
   verifyDiscovery(agentPageIndexPath, "application/json"),
   verifyDiscovery(agentPhotoIndexPath, "application/json")

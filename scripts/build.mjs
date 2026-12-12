@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { transformSync as transformJavaScript } from "esbuild";
@@ -20,7 +21,7 @@ import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
-import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
+import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomWalkingUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 import { anchorPhotographs, collectionFinder, indexShowcasePhotos, photoEntries } from "./collection-finder.mjs";
 import { agentPhotoIndexPath } from "../src/agent-discovery.js";
@@ -770,6 +771,7 @@ function transformPricing(html) {
 function transformContact(html) {
   html = removeElementByClass(html, "section", "st-contact-hero")
     .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note"))
+    .replaceAll("{{SHOWROOM_WALKING_URL}}", xmlEscape(showroomWalkingUrl))
     .replaceAll("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
     .replace("{{SHOWROOM_DIRECTIONS_URL}}", xmlEscape(showroomDirectionsUrl))
     .replace(/\s*<section class="st-contact-gallery-redirect"[\s\S]*?<\/section>/, "")
@@ -1651,7 +1653,8 @@ const photoStorySources = [
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
   "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js",
-  "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js", "src/craft-studies.js"
+  "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js", "src/craft-studies.js",
+  "src/tailoring-studies.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -2355,6 +2358,19 @@ writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T T
 mkdirSync(path.join(dist, ".well-known"), { recursive: true });
 copyFileSync(path.join(root, "source", "security.txt"), path.join(dist, ".well-known", "security.txt"));
 copyFileSync(path.join(root, "source", "auth.md"), path.join(dist, "auth.md"));
+const skills = publicSkills.map(skill => {
+  const text = readFileSync(path.join(root, "source", "agent-skills", skill.name + ".md"), "utf8");
+  const artifact = `---\nname: ${skill.name}\ndescription: ${JSON.stringify(skill.description)}\n---\n\n${text.trim()}\n`
+    .replaceAll("\r\n", "\n").normalize("NFC");
+  const file = path.join(dist, skill.url.slice(1));
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, artifact, "utf8");
+  return { ...skill, digest: "sha256:" + createHash("sha256").update(artifact).digest("hex") };
+});
+writeFileSync(path.join(dist, skillIndexPath.slice(1)), JSON.stringify({
+  $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  skills
+}, null, 2) + "\n", "utf8");
 writeFileSync(path.join(dist, "st-tailor.vcf"), showroomContactCard(), "utf8");
 const llmsLink = ([route, , , description]) => {
   const [english, vietnamese] = bilingualPageDescriptions(route, description);
@@ -2386,6 +2402,8 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
 
 [Public access without sign-in / Truy cập không cần đăng nhập](https://sttailor.com/auth.md)
+
+[Read-only guides for visits and photograph searches / Hướng dẫn tra cứu thông tin đến nhà may và tìm ảnh](https://sttailor.com${skillIndexPath})
 
 [Public search API catalog / Danh mục API tìm kiếm công khai](https://sttailor.com${agentApiCatalogPath}) · [OpenAPI description / Mô tả OpenAPI](https://sttailor.com${agentSearchDescriptionPath})
 

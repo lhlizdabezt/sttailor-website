@@ -110,6 +110,7 @@ function updateWidget() {
   const reviewList = reviews?.querySelector(".widSSPBullet");
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
   let visibleReviews = 0;
+  let hasWideTitle = false;
   const seenReviewIds = new Set();
   for (const item of reviewItems) {
     const quote = item.querySelector(".widSSPQuote");
@@ -125,6 +126,9 @@ function updateWidget() {
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
     if (!empty) {
+      // Keep long titles readable in a half-page frame, including after a
+      // provider refresh. Do not shorten or translate guests' own words.
+      if (Array.from(quote.textContent.trim().normalize("NFC")).length > 44) hasWideTitle = true;
       if (reviewId) seenReviewIds.add(reviewId);
       visibleReviews += 1;
     }
@@ -166,6 +170,7 @@ function updateWidget() {
   }
   reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {
+    reviewList.toggleAttribute("data-wide-titles", hasWideTitle);
     // Safari can omit a list's role when its visual bullets are suppressed.
     reviewList.setAttribute("role", "list");
     if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
@@ -174,6 +179,18 @@ function updateWidget() {
   for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
     // The provider sends review titles, with links when available.
     if (quote.dir !== "auto") quote.dir = "auto";
+    // Keep the provider's language if present. Handle unlabelled titles with
+    // distinctive Vietnamese vowel marks, including decomposed Unicode input.
+    if (!quote.lang || quote.hasAttribute("data-guessed-vi")) {
+      const vi = /[Ạ-ỹƠơƯư]/u.test(quote.textContent.normalize("NFC"));
+      if (vi && !quote.lang) {
+        quote.lang = "vi";
+        quote.setAttribute("data-guessed-vi", "");
+      } else if (!vi || quote.lang !== "vi") {
+        if (quote.lang === "vi") quote.removeAttribute("lang");
+        quote.removeAttribute("data-guessed-vi");
+      }
+    }
   }
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");

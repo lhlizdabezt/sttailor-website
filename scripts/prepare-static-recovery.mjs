@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { skillFiles } from "../src/agent-skills.js";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
 import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
@@ -120,6 +121,10 @@ ${tripadvisorEmbedPath}
 /auth.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
+
+${skillFiles.map(([url, mime]) => `${url}
+  Content-Type: ${mime}; charset=utf-8
+  Cache-Control: ${revalidate}`).join("\n\n")}
 
 /st-tailor.vcf
   Content-Type: text/vcard; charset=utf-8

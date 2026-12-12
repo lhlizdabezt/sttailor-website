@@ -2,6 +2,7 @@ import { clientCareFailures } from "./client-care-contract.mjs";
 import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { createHash } from "node:crypto";
+import { skillFiles } from "../src/agent-skills.js";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -495,7 +496,7 @@ expect(unknownUpload.status === 404 && !unknownUpload.headers.get("location") &&
 
 const expectedLlms = readFileSync(path.join(dist, "llms.txt"), "utf8");
 const discoveryRequest = { redirect: "manual", headers: { "Cache-Control": "no-cache" } };
-for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "text/vcard"]]) {
+for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "text/vcard"], ...skillFiles.map(([url, type]) => [url.slice(1), type])]) {
   const expected = readFileSync(path.join(dist, file), "utf8");
   const { response, text } = await fetchTextUntil(`${origin}/${file}`, discoveryRequest,
     (candidate, body) => candidate.ok && body === expected, expectedBuildRevision ? 20 : 1);

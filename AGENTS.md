@@ -9,4 +9,5 @@
 - When showroom details change, check the map pin, downloaded contact card, visible bilingual text and structured business data together. Test that long link labels stay inside the Contact section at 320 and 390 pixels.
 - Check the footer directory and the public JSON index against the current sitemap. When hosted search is rate limited, test the independent lookup paths and report the provider response separately.
 - For Gallery work, check the captions, dimensions and targets in `/photo-index.json` against the rendered albums. Test English, accented Vietnamese and unaccented searches in Edge. Verify that a failed directory request still leaves the fifteen album links usable.
+- Keep public agent guides limited to approved, read-only discovery tasks. After editing one, verify the published UTF-8 bytes against its discovery digest in both serving modes. Keep local operating instructions out of public assets.
 - Keep the Gallery finder and its read-only browser tool on the same caption dataset. Check that opening the page makes no photo-index request, a search sends no visitor keywords, and a failed request can be retried.
