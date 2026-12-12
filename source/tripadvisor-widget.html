@@ -97,20 +97,12 @@
     #TA_selfserveprop383 .widSSPH11[hidden] { display: none !important; }
     #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 7px; text-align: center; text-wrap: balance; }
     #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 16px/1.4 var(--review-vietnamese); }
-    #TA_selfserveprop383 .st-tripadvisor__title-count {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: #70452b;
-      font: 500 20px/1.3 var(--review-display);
-      font-variant-numeric: lining-nums;
-    }
-    #TA_selfserveprop383 .st-tripadvisor__title-count::before,
-    #TA_selfserveprop383 .st-tripadvisor__title-count::after {
+    #TA_selfserveprop383 .st-tripadvisor__review-heading::before {
       content: "";
-      flex: 1;
-      border-top: 1px solid var(--review-rule);
+      justify-self: center;
+      inline-size: min(36%, 7rem);
+      margin-block: 3px 5px;
+      border-block-start: 1px solid var(--review-rule);
     }
     #TA_selfserveprop383 .widSSPBullet { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 10px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
@@ -197,6 +189,12 @@
       border: 0;
     }
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:focus-visible { outline-offset: -3px !important; }
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:not(.widSSPClickWrap)::after {
+      content: "↗" / "";
+      margin-inline-start: .5em;
+      color: var(--review-ink-soft);
+      font: 500 17px/1 var(--review-copy);
+    }
     #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPSummary) a {
       width: 100%;
       min-block-size: 58px !important;
@@ -238,17 +236,19 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 290px) {
+    @media (max-width: 309px) {
+      #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }
       #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPSummary) a {
         min-block-size: 54px !important;
         padding-inline: 4px;
       }
-      #TA_selfserveprop383 .widSSPBranding .st-tripadvisor__text-mark { font-size: 14px; }
-      #TA_selfserveprop383 .widSSPH18 { font-size: 16px !important; }
-      #TA_selfserveprop383 .widSSPH18 [lang="vi"] { font-size: 14px; }
+      #TA_selfserveprop383 .widSSPH18 { font-size: 18px !important; }
     }
-    @media (max-width: 275px) {
-      #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 410px) {
+      /* Let a single remaining title span both tracks after a provider refresh. */
+      #TA_selfserveprop383 .widSSPBullet > li:nth-child(odd of :not([hidden], [data-review-empty])):nth-last-child(1 of :not([hidden], [data-review-empty])) {
+        grid-column: 1 / -1;
+      }
     }
     @media (forced-colors: active) {
       .st-tripadvisor__widget a:focus-visible { outline-color: Highlight !important; }

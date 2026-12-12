@@ -9,10 +9,10 @@ const studies = [
       "Túi trong trên hai nền lót đỏ thẫm và màu ngà"
     ],
     title: "Inside Jacket Pockets on Crimson and Ivory Linings | S.T Tailor",
-    description: "See three inside pocket details at S.T Tailor, from a red welt beside a Vitale Barberis Canonico label to an ivory opening set against navy cloth.",
+    description: "See inside pocket details at S.T Tailor, from a red welt beside a Vitale Barberis Canonico label to an ivory opening set against navy cloth.",
     summary: [
-      "The edge of an inside pocket can nearly disappear into the lining or stand out against the facing. Three close views show how that choice changes the inside of a jacket.",
-      "Miệng túi trong có thể gần như chìm vào lớp lót hoặc nổi bật trên đáp áo. Ba góc chụp cận cho thấy cách chọn màu viền làm thay đổi diện mạo mặt trong áo khoác."
+      "The edge of an inside pocket can nearly disappear into the lining or stand out against the facing. Close views show how that choice changes the inside of a jacket.",
+      "Miệng túi trong có thể gần như chìm vào lớp lót hoặc nổi bật trên đáp áo. Ảnh cận cho thấy cách chọn màu viền làm thay đổi diện mạo mặt trong áo khoác."
     ],
     details: [
       [

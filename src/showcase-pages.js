@@ -1,4 +1,5 @@
 import { photoCollections, photoSource, photoStoryPages } from "./photo-stories.js";
+import { archiveStudies } from "./archive-studies.js";
 import { ninaCampos, ninaCamposPortraits } from "./commission-stories.js";
 import { sandPatchPocketJacket } from "./garment-collections.js";
 import { birdMotifCutting, birdMotifJacket, champagneWrapDress, champagneWrapDressTie } from "./december-garment-studies.js";
@@ -1882,7 +1883,7 @@ export const showcaseEntries = [
     labels: ["Fitting a black suit at the mirror", "Thử suit đen trước gương"],
     title: "Black Suit Fitting From Front and Back | S.T Tailor",
     description: "Follow an S.T Tailor fitting from the front of a black suit to its rear view at the mirror. See how arm movement and a natural stance reveal the jacket balance.",
-    summary: ["Two showroom photographs show the same black suit from the front and back. The client extends his arms in one and stands at ease by the mirror in the other.", "Hai ảnh tại nhà may ghi lại cùng bộ suit đen từ trước và sau. Trong một ảnh, khách dang hai tay. Ảnh còn lại ghi lại tư thế đứng tự nhiên bên gương."],
+    summary: ["At the showroom mirror, a client in a black suit extends his arms and then stands at ease. Compare the front and back of the jacket with his arms outstretched and at rest.", "Trước gương tại nhà may, khách mặc suit đen thử dang tay rồi đứng thả lỏng. Hãy quan sát thân trước và thân sau áo khoác, chú ý đến dáng áo khi khách dang tay và khi buông tay."],
     image: "/media/2026/09/st-tailor-client-fitted-suit.jpg",
     imageAlt: "Client in a black suit and gold shirt extending his arms during a fitting at S.T Tailor | Khách mặc suit đen và sơ mi vàng, dang hai tay trong buổi thử tại S.T Tailor"
   },
@@ -2523,7 +2524,8 @@ export const showcaseEntries = [
     image: photoSource("dark-trousers-waistband-open"),
     imageAlt: "Dark tailored trousers laid flat with the waistband open to show the inside facing and front fastening | Quần tây tối màu trải phẳng, mở cạp để thấy nẹp trong và phần cài phía trước"
   },
-  ...photoStoryPages
+  ...photoStoryPages,
+  ...archiveStudies
 ];
 
 export const showcasePages = [...showcaseHubs, ...showcaseEntries];
@@ -2538,6 +2540,7 @@ const similarThumbnailKeys = new Map([
   ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png", doubleBreastedLook],
+  ["/media/2026/09/st-tailor-gallery-navy-suit-mannequin.png", doubleBreastedLook],
   ["/media/2026/09/st-tailor-gallery-international-client-two.jpg", "/media/2026/09/st-tailor-gallery-international-client-one.jpg"],
   [photoSource("thai-grey-jacket-seated"), photoSource("thai-grey-jacket-standing-profile")],
   [photoSource("deep-green-suit-straight-rear-fitting"), photoSource("deep-green-suit-fitting-angle")],

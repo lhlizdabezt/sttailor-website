@@ -8,6 +8,15 @@ export function legacyUploadTarget(pathname) {
 }
 
 export const renamedMedia = new Map();
+// Social platforms still fetch these exact, previously published JPEGs.
+renamedMedia.set(
+  "/media/_responsive/2026/12/st-tailor-100-percent-silk-collection-share-bdbd16df3c09.jpg",
+  "/media/_responsive/2026/12/st-tailor-100-percent-silk-collection-share-258eaad20618.jpg"
+);
+renamedMedia.set(
+  "/media/_responsive/2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit-share-048ec52077af.jpg",
+  "/media/_responsive/2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit-share-2936ab5ec8a0.jpg"
+);
 renamedMedia.set(
   "/media/_responsive/2026/09/st-tailor-magenta-floral-wrap-dress-detail-480-01cfcab42502.avif",
   "/media/_responsive/2026/09/st-tailor-magenta-floral-wrap-dress-detail-480.avif"

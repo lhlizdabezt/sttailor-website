@@ -530,6 +530,24 @@ test("former archive image URLs point to the same published originals and respon
   }
 });
 
+test("retired social preview URLs resolve to the current JPEGs for those photographs", async () => {
+  const manifest = JSON.parse(readFileSync(new URL("../dist/image-manifest.json", import.meta.url), "utf8"));
+  for (const [asset, oldHash] of [
+    ["2026/12/st-tailor-100-percent-silk-collection.webp", "bdbd16df3c09"],
+    ["2026/09/st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg", "048ec52077af"]
+  ]) {
+    const current = manifest[asset].share.src;
+    const oldPath = current.replace(/-[a-f0-9]{12}\.jpg$/, `-${oldHash}.jpg`);
+    assert.notEqual(oldPath, current);
+    assert.ok(existsSync(new URL(`../dist${current}`, import.meta.url)), current);
+    for (const method of ["GET", "HEAD"]) {
+      const response = await worker.fetch(new Request(`https://sttailor.com${oldPath}?v=1`, { method }), env);
+      assert.equal(response.status, 301, oldPath);
+      assert.equal(response.headers.get("Location"), `https://sttailor.com${current}?v=1`, oldPath);
+    }
+  }
+});
+
 test("legacy uploads redirect only to an existing original image", async () => {
   const requestedPaths = [];
   const uploadsEnv = { ASSETS: { fetch: async (request) => {
@@ -604,6 +622,34 @@ test("retired tailoring pages redirect to related content and preserve campaign 
     assert.equal(response.headers.get("Location"), destination.href, oldPath);
     assert.ok(existsSync(new URL(`../dist${destination.pathname}index.html`, import.meta.url)), newPath);
   }
+});
+
+test("former Vietnamese product and editorial links retain HTML, Markdown and campaign parameters", async () => {
+  for (const [oldPath, destination] of [
+    ["/danh-muc-san-pham/blazer/", "/dich-vu/ao-khoac-may-do/"],
+    ["/san-pham/so-mi-trang/", "/san-pham/so-mi-trang-co-mo-rong/"],
+    ["/san-pham/so-mi-lua-to-tam/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/"],
+    ["/san-pham/suite-nu/", "/dich-vu/trang-phuc-nu/"],
+    ["/san-pham/shawl-lapel-satin/", "/san-pham/tuxedo-den-ve-sam/"],
+    ["/san-pham/tuxedo-lua-lanh-my-a/", "/cam-nang-may-do/trang-phuc-black-tie/"],
+    ["/trai-nghiem-san-pham-cua-khach-hang/", "/gallery/chan-dung-khach-hang/"],
+    ["/quy-trinh-may-do-vest-cao-cap-tai-s-t-tailor-dien-ra-nhu-the-nao/", "/quy-trinh-thu-do/"]
+  ]) {
+    assert.ok(existsSync(new URL(`../dist${destination}index.html`, import.meta.url)), destination);
+    assert.ok(existsSync(new URL(`../dist/__markdown${destination}index.md`, import.meta.url)), destination);
+    for (const method of ["GET", "HEAD"]) {
+      for (const suffix of ["", "index.html", "index.md"]) {
+        const source = `https://sttailor.com${oldPath}${suffix}?utm_source=archive`;
+        const target = suffix === "index.md" ? destination + suffix : destination;
+        const response = await worker.fetch(new Request(source, { method }), env);
+        assert.equal(response.status, 301, source);
+        assert.equal(response.headers.get("Location"), `https://sttailor.com${target}?utm_source=archive`, source);
+      }
+    }
+  }
+  const emptyTag = await worker.fetch(new Request("https://sttailor.com/tag-san-pham/thoitrangnam/"), env);
+  assert.equal(emptyTag.status, 404);
+  assert.equal(emptyTag.headers.get("Location"), null);
 });
 
 test("the Worker serves every public route with its current stylesheet hint", async () => {

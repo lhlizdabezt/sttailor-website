@@ -10,6 +10,7 @@ import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-p
 import { clientCareHubRoute, clientCarePage } from "../src/client-care-pages.js";
 import { paymentNetworkMarks, tailoringPages } from "../src/tailoring-pages.js";
 import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcasePages } from "../src/showcase-pages.js";
+import { archiveStudies, archiveViews } from "../src/archive-studies.js";
 import { pureSilkCollection } from "../src/garment-collections.js";
 import { ninaCampos } from "../src/commission-stories.js";
 import { galleryCloseUps, photoCollections, photoSource } from "../src/photo-stories.js";
@@ -409,10 +410,12 @@ function transformShowcase(page, html) {
   const { route, labels: [english, vietnamese], heading = english, image, imageAlt, summary, sections, heroCaption } = page;
   if (!summary) {
     const cardHeading = sections ? "h3" : "h2";
+    // The directory and section links precede these cards. Reserve the high
+    // priority preload for a visible hero on individual garment pages.
     const cards = showcaseItemsFor(route).map(({ route: href, labels: [title, translation], summary: [copy, copyVi], image: src, imageAlt: alt, section }, index) => ({
       section,
       markup: `<article class="st-showcase-card">
-      <img class="st-showcase-card__photo" src="${src}" alt="${alt}" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>
+      <img class="st-showcase-card__photo" src="${src}" alt="${alt}" loading="lazy">
       <div class="st-showcase-card__copy">
         <${cardHeading} id="st-showcase-item-${index + 1}">${title}<span lang="vi">${translation}</span></${cardHeading}>
         <p>${copy}<span lang="vi">${copyVi}</span></p>
@@ -446,6 +449,18 @@ function transformShowcase(page, html) {
       heroImage: image,
       heading: page.photoCollectionHeading
     }));
+  }
+  const archive = archiveViews.get(route);
+  if (archive) {
+    const links = findElementByClass(html, "nav", "st-showcase__links");
+    if (!links) throw new Error(`Archive photographs need a related-work section on ${route}`);
+    const photos = archive.photos.map((file) => {
+      const asset = `2026/${file}`;
+      return [`/media/${asset}`, ...galleryPhotoAlt(asset).split(" | ")];
+    });
+    const section = photoCollectionSection({ id: "archive-photographs", labels: archive.labels, photos },
+      { heroImage: image, intro: archive.intro });
+    html = html.slice(0, links.start) + section + "\n    " + html.slice(links.start);
   }
   const caption = heroCaption ? `<figcaption>${heroCaption[0]}<span lang="vi">${heroCaption[1]}</span></figcaption>` : "";
   return html.replace("<!-- SHOWCASE_HERO -->", `<header class="st-showcase__hero">
@@ -781,12 +796,13 @@ const franceClientPhotos = [
   ["st-tailor-red-waistcoat-full-length.jpg", "Back view of the red waistcoat and blue-grey trousers", "Áo ghi-lê đỏ và quần xanh xám nhìn từ phía sau"],
   ["st-tailor-red-waistcoat-marina-evening.jpg", "Red waistcoat and jacket carried beside the marina at night", "Áo ghi-lê đỏ cùng áo khoác cầm tay bên bến du thuyền về đêm"],
   ["st-tailor-red-waistcoat-turning-view.jpg", "Turning view showing the red waistcoat and adjustable back strap", "Góc xoay người thể hiện áo ghi-lê đỏ và đai điều chỉnh phía sau"],
-  ["st-tailor-red-waistcoat-bouquet-marina.jpg", "Red waistcoat and flowers against the illuminated marina", "Áo ghi-lê đỏ và bó hoa bên bến du thuyền lên đèn"]
+  ["st-tailor-red-waistcoat-bouquet-marina.jpg", "A bouquet over the shoulder above the back strap of a red patterned waistcoat at the marina at night", "Bó hoa vắt trên vai, bên dưới là đai lưng áo ghi-lê đỏ họa tiết tại bến du thuyền về đêm"]
 ];
 
 const galleryAltText = {
   "background-hero-trang-lien-he-sttailor.webp": "Tailor checking the shoulder and lapel of a navy suit on a client at S.T Tailor | Thợ may kiểm tra vai và ve áo suit xanh navy trên người khách tại S.T Tailor",
   ...Object.fromEntries(franceClientPhotos.map(([file, en, vi]) => [file, `${en} | ${vi}`])),
+  ...Object.fromEntries(archiveStudies.map(({ image, imageAlt }) => [path.posix.basename(image), imageAlt])),
   [path.posix.basename(galleryHeroImage)]: galleryHeroAlt,
   "st-tailor-gallery-brocade-dinner-jacket.jpg": "Black textured dinner jacket on a mannequin | Áo khoác dự tiệc đen dệt vân trên mannequin",
   "st-tailor-gallery-ceremonial-jacket-frame.jpg": "Burgundy stand-collar jacket with red dragon motifs on an ochre front panel | Áo lễ phục đỏ rượu cổ đứng với họa tiết rồng đỏ trên mảng thân trước màu vàng đất",
@@ -799,22 +815,21 @@ const galleryAltText = {
   "st-tailor-archive-navy-formal-back.jpg": "Client in a navy formal suit, back view | Khách hàng mặc suit lễ phục xanh navy, góc phía sau",
   "st-tailor-archive-navy-formal-profile.jpg": "Client in a navy formal suit, side profile | Khách hàng mặc suit lễ phục xanh navy, góc nghiêng",
   "st-tailor-navy-double-breasted-front.jpeg": "Front view of a navy double-breasted jacket with flap pockets over a white shirt on a dress form | Mặt trước áo khoác xanh navy hai hàng khuy, túi có nắp, phối với sơ mi trắng trên ma-nơ-canh",
-  "st-tailor-archive-navy-coastal-suit.jpg": "Navy tailored suit on a mannequin by the coast | Suit xanh navy may đo trên mannequin bên bờ biển",
+  "st-tailor-archive-navy-coastal-suit.jpg": "A navy double-breasted jacket on a wooden dress form beside a sunlit stone wall overlooking the sea | Áo khoác navy hai hàng khuy trên ma-nơ-canh chân gỗ, cạnh bờ tường đá đón nắng nhìn ra biển",
   "st-tailor-archive-grey-double-breasted-suit.jpg": "Grey double-breasted suit in a tailoring room | Suit xám hai hàng nút trong không gian nhà may",
   "st-tailor-gallery-grey-suit.jpg": "Grey tailored suit on a mannequin by a window | Suit xám may đo trên mannequin cạnh cửa sổ",
   "st-tailor-gallery-beige-double-breasted-suit.png": "Cream double-breasted suit on a mannequin | Suit kem hai hàng nút trên mannequin",
   "st-tailor-gallery-gray-double-breasted-suit.png": "Light grey double-breasted suit on a mannequin | Suit xám nhạt hai hàng nút trên mannequin",
-  "st-tailor-gallery-navy-suit-mannequin.png": "Navy double-breasted suit with peak lapels, jetted pockets and matching trousers on a dress form | Bộ suit xanh navy hai hàng khuy có ve nhọn, túi viền không nắp và quần đồng bộ trên ma-nơ-canh",
   "st-tailor-gallery-navy-suit-mannequin-editorial.jpg": "Navy blazer with patterned tie and pocket square | Blazer xanh navy với cà vạt hoa văn và khăn túi áo",
   "st-tailor-black-suit-full-length.jpeg": "Black suit with notch lapels and matching straight-leg trousers, shown full length on a tailoring form with a white shirt | Suit đen ve chữ K, quần ống suông đồng bộ, chụp toàn thân trên ma-nơ-canh cùng sơ mi trắng",
-  "st-tailor-navy-lapel-detail.jpeg": "Navy double-breasted suit lapel detail | Chi tiết ve áo suit xanh navy hai hàng nút",
+  "st-tailor-navy-lapel-detail.jpeg": "Close view of a broad peak lapel and dark buttons on a navy double-breasted jacket over an open white collar | Cận cảnh ve nhọn bản rộng và khuy sẫm màu trên áo khoác navy hai hàng khuy phối sơ mi trắng mở cổ",
   "st-tailor-gallery-duk-9988.jpg": "Light blue tailored jacket with notch lapels and jetted pockets on a black hanger | Áo khoác xanh nhạt ve chữ K và túi viền không nắp trên móc đen",
   "st-tailor-gallery-duk-9991.jpg": "Angled view of a pale tailored jacket on a hanger, with a lilac cast | Áo khoác may đo sáng màu ánh tím nhạt trên móc, nhìn từ góc nghiêng",
   "st-tailor-gallery-duk-9858.jpg": "Pale olive jacket with a white shirt and light blue dotted tie | Áo khoác ô liu nhạt phối sơ mi trắng và cà vạt xanh nhạt chấm bi",
   "st-tailor-womens-white-suit.jpg": "White women's tailored suit on a mannequin | Suit nữ trắng may đo trên mannequin",
   "st-tailor-client-womens-white-suit.jpg": "Client wearing a white women's tailored suit outdoors | Khách hàng mặc suit nữ trắng may đo ngoài trời",
   "st-tailor-client-womens-fitting.jpg": "Side view of a client fitting dark wide-leg trousers with a draped ivory top in the showroom | Góc bên khách thử quần ống rộng tối màu cùng áo màu ngà có nếp rủ tại showroom",
-  "st-tailor-archive-womens-suit-window.jpg": "White women's suit on a mannequin by the window | Suit nữ trắng trên mannequin cạnh cửa sổ",
+  "st-tailor-archive-womens-suit-window.jpg": "A red top visible between the lapels of a white women’s suit with wide trousers by a tall window | Áo đỏ lộ giữa hai ve áo khoác của bộ suit nữ trắng quần ống rộng cạnh khung cửa sổ cao",
   "st-tailor-gallery-womenswear-window-frame.jpg": "Floral womenswear displayed in the showroom window | Trang phục nữ họa tiết hoa trưng bày tại cửa sổ showroom",
   "st-tailor-gallery-blush-silk-floral-dress.jpg": "Blush silk dress with embroidered leaves | Đầm lụa hồng phấn thêu lá",
   "st-tailor-magenta-floral-wrap-dress-and-navy-suit.jpg": "Magenta floral wrap dress beside a navy suit on showroom mannequins | Trang phục nữ hoa hồng tím bên cạnh suit xanh navy trên mannequin tại showroom",
@@ -827,7 +842,6 @@ const galleryAltText = {
   "st-tailor-gallery-shirt-label-detail.jpg": "Close view of a black S.T Tailor label above an ivory inside pocket, with navy cloth at the edge | Cận cảnh nhãn S.T Tailor màu đen phía trên túi trong màu ngà, cạnh lớp vải xanh navy",
   "st-tailor-gallery-patterned-shirt.jpg": "Blue patterned tailored shirt on a mannequin | Sơ mi xanh hoa văn may đo trên mannequin",
   "tailored-trouser-check.jpg": "Grey checked tailored trousers folded on wood | Quần may đo caro xám gấp trên nền gỗ",
-  "st-tailor-archive-occasion-editorial.jpg": "Tailoring consultation editorial with white shirt and navy suit | Hình ảnh tư vấn may đo với sơ mi trắng và suit navy",
   "st-tailor-gallery-duk-9905.jpg": "White tailored shirt folded on navy cloth | Sơ mi trắng may đo gấp trên nền vải navy",
   "st-tailor-gallery-duk-9907.jpg": "White shirt folded at an angle on navy cloth, with a checked inner collar and a cuff across the front | Sơ mi trắng gấp đặt chéo trên nền navy, lộ cổ trong ca rô và măng sét đặt ngang thân áo",
   "st-tailor-gallery-duk-9908.jpg": "Close-up of a white shirt cuff with a dark-edged buttonhole and pale buttons | Cận cảnh măng sét sơ mi trắng với khuyết viền sẫm và khuy sáng màu",
@@ -835,50 +849,47 @@ const galleryAltText = {
   "st-tailor-gallery-duk-9913.jpg": "Folded white shirt with its cuff turned towards the camera to show the contrast buttonhole | Sơ mi trắng gấp với măng sét hướng về máy ảnh, để lộ khuyết có viền tương phản",
   "st-tailor-gallery-duk-9920.jpg": "Folded blue-grey trousers showing the waistband, front pleat and slanted pocket | Quần tây xanh xám gấp gọn, thấy cạp, ly trước và túi xéo",
   "st-tailor-gallery-duk-9926.jpg": "Black tailored trouser interior and waistband detail | Chi tiết cạp và mặt trong quần đen may đo",
-  "st-tailor-gallery-shoulder-lapel-detail.jpg": "Grey suit shoulder and notch lapel detail | Chi tiết vai và ve chữ K của suit xám",
+  "st-tailor-gallery-shoulder-lapel-detail.jpg": "The curved sleeve seam beside a sharply defined notch lapel on a pale grey jacket | Đường tra tay cong cạnh ve chữ K rõ nét trên áo khoác xám nhạt",
   "navy-notch-lapel.jpg": "Navy blazer with notch lapel and yellow pocket square | Blazer xanh navy với ve chữ K và khăn túi vàng",
   "navy-suit-construction.jpeg": "Four views of a navy jacket showing its front, profile, back and lapel with a yellow pocket square | Bốn góc áo khoác navy gồm mặt trước, góc nghiêng, mặt sau và ve áo phối khăn túi vàng",
   "st-tailor-archive-gold-jacket-detail.jpg": "Client opening a jacket to show gold lining | Khách hàng mở áo khoác để thể hiện lớp lót vàng",
   "st-tailor-archive-grey-patterned-jacket.jpg": "Grey patterned jacket on a mannequin in the tailoring room | Áo khoác xám họa tiết trên mannequin trong không gian nhà may",
   "st-tailor-gallery-jacket-lining-mannequin.jpg": "Open navy jacket showing the lining and inside pockets over a white shirt and patterned tie | Áo khoác navy mở hai vạt, để lộ lớp lót và túi trong, phối sơ mi trắng cùng cà vạt họa tiết",
-  "fabric-focus-swatch-books.jpg": "Tailoring swatch books with blue and red cloth samples | Sách mẫu vải may đo với các mẫu xanh navy và đỏ",
-  "fabric-focus-catalogue.jpg": "Tailoring cloth catalogue and blue fabric book | Catalogue chất liệu may đo và sổ vải xanh",
+  "fabric-focus-swatch-books.jpg": "Blue, navy and deep red swatches folded back in front of dark cloth books | Các mẫu xanh lam, navy và đỏ đậm được lật lên trước những sổ vải bìa sẫm",
+  "fabric-focus-catalogue.jpg": "A pale suiting sample in an open book beside a deep blue cover marked Cuore | Mẫu vải may suit sáng màu trong sổ đang mở, cạnh bìa xanh đậm có chữ Cuore",
   "fabric-focus-colour-reference.jpg": "Cloth colour reference book with fabric swatches | Sổ tham khảo màu vải cùng các mẫu vải",
-  "fabric-focus-standing-book.jpg": "Standing tailoring cloth book with navy swatches | Sổ vải may đo dựng đứng cùng mẫu vải navy",
-  "fabric-focus-cloth-books.jpg": "Tailoring cloth books and grey swatches | Sách vải may đo và các mẫu vải xám",
+  "fabric-focus-standing-book.jpg": "A navy swatch folded across paler samples beneath a standing cover showing two suits | Mẫu navy gập trên các lớp vải sáng hơn, phía sau là bìa dựng đứng in hình hai bộ suit",
+  "fabric-focus-cloth-books.jpg": "Open swatch books with pale and charcoal grey suiting beside several shades of blue | Sổ mẫu mở với vải suit xám nhạt và xám than đặt cạnh nhiều sắc xanh",
   "st-tailor-suiting-fabric-swatches.jpeg": "Suiting fabric swatches in neutral tones | Mẫu vải suit tông trung tính",
   "st-tailor-client-fabric-consultation.jpg": "Client reviewing cloth samples during a consultation | Khách hàng xem mẫu vải trong buổi tư vấn",
   "st-tailor-gallery-trouser-interior-detail.jpg": "Vitale Barberis Canonico cloth with gold-lettered selvedges | Vải Vitale Barberis Canonico với chữ dệt màu vàng ở biên vải",
-  "st-tailor-archive-jacket-lining-one.jpg": "Grey jacket lining with yellow seam tape | Lớp lót áo khoác xám với viền chỉ vàng",
-  "st-tailor-archive-jacket-lining-two.jpg": "Grey jacket lining and inner label detail | Chi tiết lớp lót và nhãn bên trong áo khoác xám",
+  "st-tailor-archive-jacket-lining-two.jpg": "A loose Vitale Barberis Canonico Super 110’s label on grey folds beside a dark selvedge marked Revenge Super 150’s | Nhãn rời Vitale Barberis Canonico Super 110’s đặt trên nếp vải xám, cạnh biên vải sẫm dệt chữ Revenge Super 150’s",
   "st-tailor-gallery-canonico-cloth-books.jpg": "Vitale Barberis Canonico cloth books at S.T Tailor | Sách vải Vitale Barberis Canonico tại S.T Tailor",
-  "st-tailor-fabric-books.jpeg": "Stacked suiting fabric books from Italian mills | Chồng sổ vải suit từ các nhà dệt Ý",
+  "st-tailor-fabric-books.jpeg": "A tall Fiorello cloth book beside green and red sample books on a recessed shelf | Sổ vải Fiorello gáy cao bên các sổ mẫu xanh lá và đỏ trên kệ âm",
   "st-tailor-client-fitted-suit.jpg": "Client extending his arms in a black suit and gold shirt during a fitting | Khách mặc suit đen và sơ mi vàng, dang hai tay trong buổi thử",
   "st-tailor-client-fitting-suit-back.jpg": "Rear view of a black suit as the client stands near the showroom mirror | Mặt sau bộ suit đen khi khách đứng bên gương tại nhà may",
   "st-tailor-client-measurement-session.jpg": "Tailor measuring a client during a fitting session | Thợ may lấy số đo khách hàng trong buổi thử đồ",
-  "st-tailor-client-navy-suit-fitting.jpg": "Tailor checking the sleeve of a black suit jacket worn over a gold shirt | Thợ may kiểm tra tay áo suit đen mặc ngoài sơ mi vàng",
+  "st-tailor-client-navy-suit-fitting.jpg": "A tailor gestures towards the sleeve of a client standing with both arms relaxed in a black suit and gold shirt | Thợ may chỉ về phía tay áo khi khách mặc suit đen và sơ mi vàng đứng thả lỏng hai tay",
   "st-tailor-client-shirt-trouser-fitting.jpg": "Client trying a white shirt and black trousers | Khách hàng thử sơ mi trắng và quần đen",
   "st-tailor-client-shoulder-fitting.jpg": "Tailor adjusting a client's shirt shoulder | Thợ may chỉnh vai áo sơ mi cho khách hàng",
   "st-tailor-owner-client-white-suit.jpg": "S.T Tailor with a client in a white suit | S.T Tailor cùng khách hàng mặc suit trắng",
-  "st-tailor-client-portrait-appointment.jpg": "Client portrait in white shirt and black trousers | Chân dung khách hàng với sơ mi trắng và quần đen",
-  "st-tailor-client-private-consultation.jpg": "Private consultation with two S.T Tailor clients | Buổi tư vấn riêng cùng hai khách hàng S.T Tailor",
+  "st-tailor-client-portrait-appointment.jpg": "A client in a white open-collar shirt tucked into high-waisted black trousers in the showroom | Khách mặc sơ mi trắng mở cổ, sơ vin với quần đen cạp cao tại nhà may",
   "st-tailor-archive-gold-jacket-fitting.jpg": "Client wearing a black suit with gold shirt during fitting | Khách hàng mặc suit đen cùng sơ mi vàng trong buổi thử đồ",
   "st-tailor-gallery-client-white-jacket.jpg": "Client wearing a white dinner jacket at the showroom entrance | Khách hàng mặc áo khoác dự tiệc trắng tại lối vào showroom",
-  "st-tailor-client-handshake.jpg": "S.T Tailor client appointment handshake | Bắt tay trong buổi hẹn cùng khách hàng S.T Tailor",
+  "st-tailor-client-handshake.jpg": "A client in a red shirt shakes hands with an S.T Tailor team member while holding a brown garment bag | Khách mặc áo đỏ cầm túi đựng trang phục màu nâu và bắt tay đại diện S.T Tailor",
   "st-tailor-gallery-duk-9807.jpg": "Client in a navy blazer and grey trousers seated with his legs crossed | Khách mặc blazer navy và quần xám, ngồi bắt chéo chân",
   "store-sttailor-1.webp": "S.T Tailor reception and logo wall | Quầy tiếp đón và tường logo S.T Tailor",
   "store-sttailor-2.webp": "S.T Tailor showroom with garments and fitting area | Showroom S.T Tailor với trang phục và khu thử đồ",
-  "store-sttailor-3.webp": "Tailored suit and mannequins in the S.T Tailor showroom | Suit may đo và mannequin trong showroom S.T Tailor",
-  "store-sttailor-4.webp": "S.T Tailor lounge with display shelving | Góc tiếp khách S.T Tailor với kệ trưng bày",
+  "store-sttailor-3.webp": "A dark suit beside two empty dress forms on stepped stone plinths at S.T Tailor | Bộ suit tối màu bên hai ma-nơ-canh chưa mặc trang phục trên các bệ đá cao thấp tại S.T Tailor",
   "st-tailor-showroom-interior-wide.jpeg": "Wide view of the S.T Tailor showroom | Góc nhìn rộng không gian showroom S.T Tailor",
   "st-tailor-gallery-wardrobe-rail.jpg": "Tailored garments on a showroom wardrobe rail | Trang phục may đo trên giá treo tại showroom",
-  "st-tailor-gallery-storefront-details-night.jpg": "S.T Tailor storefront detail at night | Chi tiết mặt tiền S.T Tailor về đêm",
+  "st-tailor-gallery-storefront-details-night.jpg": "The number 258 above the S.T Tailor emblem on the column beside the street entrance at night | Số nhà 258 phía trên biểu trưng S.T Tailor trên cột cạnh cửa ra vào lúc trời tối",
   "st-tailor-gallery-bespoke-sign-evening.jpg": "Bespoke tailoring sign outside S.T Tailor at night | Biển hiệu may đo riêng của S.T Tailor về đêm",
-  "st-tailor-gallery-window-display-evening.jpg": "S.T Tailor window display in the evening | Tủ trưng bày S.T Tailor vào buổi tối",
-  "st-tailor-gallery-cloth-wall-evening.jpg": "Showroom aisle with fabric and garments in the evening | Lối đi showroom với vải và trang phục vào buổi tối",
+  "st-tailor-gallery-window-display-evening.jpg": "Light-coloured garments in the street-level window below the first-floor tailoring showroom | Trang phục sáng màu trong tủ kính ở tầng trệt, bên dưới nhà may trên lầu 1",
+  "st-tailor-gallery-cloth-wall-evening.jpg": "Street-level view through the glass doors towards rows of cloth below the S.T Tailor showroom | Từ mặt đường nhìn qua cửa kính vào những dãy vải ở tầng trệt, bên dưới nhà may S.T Tailor",
   "st-tailor-showroom-exterior-evening.jpg": "S.T Tailor illuminated upper-storey storefront at night | Mặt tiền S.T Tailor tầng trên khi lên đèn vào buổi tối",
-  "st-tailor-gallery-showroom-tailoring-display.jpg": "Tailoring display with suit and dress forms at S.T Tailor | Khu trưng bày may đo với suit và mannequin tại S.T Tailor",
-  "st-tailor-garment-rack.jpeg": "Garments on a showroom rail | Trang phục trên giá treo tại showroom",
+  "st-tailor-gallery-showroom-tailoring-display.jpg": "A navy jacket and a white outfit on either side of recessed shelves of collar samples | Áo khoác navy và bộ trang phục trắng đặt hai bên kệ âm trưng bày mẫu cổ áo",
+  "st-tailor-garment-rack.jpeg": "Navy, tan, ivory, teal and plum jackets along the lower showroom rail | Áo khoác màu navy, nâu vàng, trắng ngà, xanh cổ vịt và màu mận trên thanh treo phía dưới tại nhà may",
   "st-tailor-gallery-duk-0058.jpg": "View down the S.T Tailor showroom aisle towards the reception desk, with tailoring forms on each side | Góc dọc lối đi tại S.T Tailor hướng về bàn tiếp khách, hai bên là ma-nơ-canh trưng bày",
   "st-tailor-gallery-duk-0038.jpg": "White shirt-collar samples in different shapes displayed on a recessed shelf | Các mẫu cổ sơ mi trắng với nhiều dáng đặt trên kệ âm",
   "st-tailor-gallery-duk-0064.jpg": "S.T Tailor showroom aisle with jacket rails, shoe displays and a seating area beside the fitting curtain | Lối đi tại nhà may S.T Tailor, với giá treo áo, kệ giày và ghế cạnh rèm phòng thử",
@@ -886,10 +897,10 @@ const galleryAltText = {
   "st-tailor-archive-founder-two.jpeg": "Tailored jacket, tie and lapel pin detail | Chi tiết áo khoác may đo, cà vạt và ghim ve áo",
   "st-tailor-archive-founder-three.jpeg": "Brown tailored suit shoulder and lapel detail | Chi tiết vai và ve áo suit nâu may đo",
   "st-tailor-archive-founder-four.jpeg": "Man in a taupe suit looking down at cloth swatches in the showroom | Người mặc suit nâu xám cúi xem mẫu vải tại nhà may",
-  "st-tailor-archive-founder-five.jpeg": "Watch and measuring tape during a tailoring appointment | Đồng hồ và thước dây trong buổi hẹn may đo",
+  "st-tailor-archive-founder-five.jpeg": "A leather-strap watch and a white shirt cuff below a brown sleeve, with swatches and a measuring tape | Đồng hồ dây da và măng sét trắng lộ dưới tay áo khoác nâu, cạnh các mẫu vải và thước dây",
   "st-tailor-archive-founder-six.jpeg": "Portrait in a light brown notch-lapel suit with a dark brown tie and small lapel pin | Chân dung trong suit nâu nhạt ve chữ K, phối cà vạt nâu đậm và ghim ve áo nhỏ",
   "st-tailor-archive-founder-seven.jpeg": "Man in a taupe suit looking ahead while holding cloth swatches and a measuring tape | Người mặc suit nâu xám nhìn về phía trước, tay cầm mẫu vải và thước dây",
-  "st-tailor-archive-red-patterned-lining.jpg": "Red patterned jacket lining and S.T Tailor label | Lớp lót áo khoác đỏ hoa văn và nhãn S.T Tailor",
+  "st-tailor-archive-red-patterned-lining.jpg": "A black S.T Tailor label between red and black pocket trims on a jacket lined with a red crane motif | Nhãn S.T Tailor màu đen giữa hai miệng túi viền đỏ và đen trên áo khoác lót vải họa tiết hạc đỏ",
   "st-tailor-gallery-international-client-one.jpg": "An S.T Tailor team member and a client shake hands while holding a garment bag at the showroom | Đại diện S.T Tailor và khách bắt tay khi đang cầm túi đựng trang phục tại showroom",
   "st-tailor-gallery-international-client-two.jpg": "An S.T Tailor team member and a client face the camera while holding a garment bag at the showroom | Đại diện S.T Tailor và khách nhìn về phía máy ảnh khi đang cầm túi đựng trang phục tại showroom",
   "mr-Thinh.webp": "Hồ Tấn Thịnh, tailoring consultant, in a dark suit beside a dress form at S.T Tailor | Chuyên viên tư vấn may đo Hồ Tấn Thịnh mặc suit tông tối, đứng cạnh ma-nơ-canh tại S.T Tailor",
@@ -1642,7 +1653,8 @@ const photoStorySources = [
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
-  "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js"
+  "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js",
+  "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -1660,6 +1672,12 @@ const derivedContentInputs = {
   "Terms.html": ["src/client-care-pages.js"],
   "Privacy.html": ["src/client-care-pages.js"]
 };
+for (const route of archiveViews.keys()) {
+  const page = showcasePages.find((entry) => entry.route === route);
+  if (!page) throw new Error(`Missing showcase for archive photographs: ${route}`);
+  const inputs = derivedContentInputs[page.source] ??= [];
+  if (!inputs.includes("src/archive-studies.js")) inputs.push("src/archive-studies.js");
+}
 function lastModifiedFor(sourceFile, shareImage, body) {
   // Generated content and published photographs can change independently of the template.
   const derived = derivedContentInputs[sourceFile] ?? [];

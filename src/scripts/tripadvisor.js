@@ -160,13 +160,9 @@ function updateWidget() {
   const heading = reviewTitle?.querySelector(".st-tripadvisor__review-heading");
   if (heading && heading.dataset.count !== String(visibleReviews)) {
     heading.dataset.count = String(visibleReviews);
-    heading.textContent = visibleReviews === 1 ? "Recent review title" : "Recent review titles";
-    addVietnameseLabel(heading, "Tiêu đề đánh giá gần đây");
-    const count = document.createElement("span");
-    count.className = "st-tripadvisor__title-count";
-    count.textContent = String(visibleReviews).padStart(2, "0");
-    count.setAttribute("aria-hidden", "true");
-    heading.prepend(count);
+    // Count the visible titles only. A standalone number can look like a rating.
+    heading.textContent = visibleReviews === 1 ? "One recent review title" : `${visibleReviews} recent review titles`;
+    addVietnameseLabel(heading, `${visibleReviews} tiêu đề đánh giá gần đây`);
   }
   reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {

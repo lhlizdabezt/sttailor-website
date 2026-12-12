@@ -429,8 +429,8 @@ export const tailoringPages = [
     title: "How to Check a Tailored Garment After Repair | S.T Tailor",
     description: "Check a repaired seam, lining, fastening or hem when you collect a tailored garment. Know what to tell S.T Tailor if a concern returns.",
     descriptionVi: "Kiểm tra đường may, lớp lót, chỗ cài hoặc lai khi nhận trang phục vừa sửa. Xem nên báo nhà may thế nào nếu vấn đề xuất hiện lại.",
-    image: "/media/2026/09/st-tailor-archive-jacket-lining-one.jpg",
-    imageAlt: "Grey jacket lining with yellow seam tape at the inside edge | Lớp lót áo khoác xám với viền chỉ vàng ở mép trong"
+    image: "/media/2026/09/st-tailor-gallery-jacket-lining-mannequin.jpg",
+    imageAlt: "Open navy jacket on a dress form, showing the dark lining and patterned trim on the inside pockets | Áo khoác xanh navy mở trên ma nơ canh, để lộ lớp lót sẫm màu và viền họa tiết ở các túi trong"
   },
   {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/",
@@ -1187,8 +1187,8 @@ export const tailoringPages = [
     source: "GuideBlackTie.html",
     labels: ["Black tie and black tie optional", "Trang phục black tie và black tie optional"],
     title: "Black Tie or Black Tie Optional? A Tailoring Guide | S.T Tailor",
-    description: "Read your event invitation, compare a tuxedo with a dark suit, and bring the right shirt, shoes and accessories to your formalwear fitting.",
-    descriptionVi: "Đọc quy định trang phục trên thiệp mời, so sánh tuxedo với suit tối màu và chuẩn bị sơ mi, giày, phụ kiện cho buổi thử lễ phục.",
+    description: "Choose between a tuxedo and a dark suit for a black tie optional event. Compare a shawl collar with the peak lapels of a Lãnh Mỹ Á silk dinner jacket.",
+    descriptionVi: "Chọn tuxedo hay suit tối màu theo thiệp mời. So sánh ve sam với ve nhọn trên áo tuxedo lụa Lãnh Mỹ Á và chuẩn bị cho buổi thử lễ phục.",
     image: "/media/2026/11/st-tailor-black-shawl-lapel-tuxedo-side-silhouette.webp",
     imageAlt: "Black shawl-lapel tuxedo jacket over a white shirt, seen from the side | Áo tuxedo đen ve sam phối sơ mi trắng nhìn từ bên hông"
   },

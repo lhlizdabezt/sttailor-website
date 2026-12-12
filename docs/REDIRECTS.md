@@ -12,6 +12,14 @@
 | `/gallery-page/` | `/gallery/` | 301 | Legacy gallery slug |
 | `/gallery/so-mi-va-quan-tay/`, `/gallery/so-mi-va-quan-tay/index.html`, `/gallery/so-mi-va-quan-tay/index.md` | `/gallery/so-mi-may-do/` and its Markdown representation | 301 | The shirts and trousers collections now have their own albums |
 | `/product-category/blazer/`, `/product/mens-formal-blazer-jacket/` | `/dich-vu/ao-khoac-may-do/` | 301 | Made-to-measure jackets and blazers |
+| `/danh-muc-san-pham/blazer/` | `/dich-vu/ao-khoac-may-do/` | 301 | Former Vietnamese blazer category |
+| `/san-pham/so-mi-trang/` | `/san-pham/so-mi-trang-co-mo-rong/` | 301 | White tailored shirt |
+| `/san-pham/so-mi-lua-to-tam/` | `/san-pham/trang-phuc-lua-satin-hoa-tiet/` | 301 | Mulberry silk shirts and matching separates |
+| `/san-pham/suite-nu/` | `/dich-vu/trang-phuc-nu/` | 301 | Tailored suits for women |
+| `/san-pham/shawl-lapel-satin/` | `/san-pham/tuxedo-den-ve-sam/` | 301 | Tuxedo with a satin shawl collar |
+| `/san-pham/tuxedo-lua-lanh-my-a/` | `/cam-nang-may-do/trang-phuc-black-tie/` | 301 | The guide describes the peak-lapel Lãnh Mỹ Á dinner jacket separately from the shawl-collar example. |
+| `/trai-nghiem-san-pham-cua-khach-hang/` | `/gallery/chan-dung-khach-hang/` | 301 | Clients wearing their finished garments |
+| `/quy-trinh-may-do-vest-cao-cap-tai-s-t-tailor-dien-ra-nhu-the-nao/` | `/quy-trinh-thu-do/` | 301 | Consultation, measuring, fitting and collection |
 | `/product-category/trouser/trouser-women/` | `/dich-vu/quan-tay-may-do/quan-tay-nu/` | 301 | Made-to-measure trousers for women |
 | `/pricing/` | `/bang-gia/` | 301 | Legacy English slug |
 | `/payment/`, `/payment-methods/` | `/phuong-thuc-thanh-toan/` | 301 | Retained payment destinations |
@@ -29,6 +37,10 @@
 | `/wp-content/uploads/YYYY/MM/<image>` | `/media/YYYY/MM/<image>` | 301 | An exact matching, published JPEG, PNG or WebP exists. The redirect preserves query parameters. |
 
 Unknown paths return HTTP `404`. The zone's `www` Redirect Rule preserves the path and query string. The dedicated `www` Worker implements the same redirect when a request reaches it.
+
+For former page paths, both serving modes generate the corresponding `index.html` and `index.md` redirects, preserving the requested format and query string. The retired empty menswear tag has no replacement and returns `404`.
+
+Two previously shared JPEG links for the silk collection and the magenta wrap dress with navy suit resolve to the latest preview of the same photograph. Keep the exact old filenames in `src/legacy-media.js`. If the encoder changes a current preview hash, update its target against the image manifest. The Worker tests check each target and the static recovery checks fetch the images.
 
 The former jacket category `/danh-muc-san-pham/jacket/` leads to `/dich-vu/ao-khoac-may-do/`. The old double-breasted blazer URL `/san-pham/double-breasted-blazer-peak-lapels-six-button/` leads to the blue peak-lapel blazer showcase. The former brand archive `/thuong-hieu/s-t-tailor/` leads to `/gioi-thieu/`. These redirects also cover the old `index.html` and `index.md` forms. Markdown aliases lead to the corresponding Markdown pages.
 
