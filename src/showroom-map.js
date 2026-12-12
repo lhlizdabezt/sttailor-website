@@ -16,3 +16,30 @@ export const showroomDirectionsUrl = `https://www.google.com/maps/dir/?${new URL
 export const showroomMapEmbed =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.511418070831!2d106.6957664!3d10.7720874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752fb4f44194ed%3A0x41bcd1d4050c41ea!2sNh%C3%A0%20May%20S.T%20Tailor!5e0!3m2!1svi!2s!4v1782878984939!5m2!1svi!2s";
 export const showroomMapTitle = "S.T Tailor showroom map, 258 Le Thanh Ton, Tan Dinh / Bản đồ nhà may S.T Tailor, 258 Lê Thánh Tôn, Tân Định";
+
+// A local contact card keeps the first-floor directions available without mobile data.
+// vCard continuations include a leading space in the 75-octet physical line.
+export function showroomContactCard() {
+  const lines = [
+    "BEGIN:VCARD", "VERSION:3.0", "FN:S.T Tailor", "N:S.T Tailor;;;;", "ORG:S.T Tailor",
+    "TEL;TYPE=WORK,VOICE:+84909556258", "EMAIL;TYPE=WORK:contact.sttailor@gmail.com",
+    "URL:https://sttailor.com/lien-he/",
+    "ADR;TYPE=WORK:;;Lầu 1\\, 258 Lê Thánh Tôn\\, Phường Tân Định;Thành phố Hồ Chí Minh;;;Việt Nam",
+    `GEO:${showroomCoordinates.latitude};${showroomCoordinates.longitude}`,
+    `NOTE:Open daily / Mở cửa mỗi ngày 09:00–20:00\\n1st Floor\\, 258 Le Thanh Ton\\, Tan Dinh Ward\\, Ho Chi Minh City\\, Vietnam\\n${showroomPlaceUrl}`,
+    "END:VCARD"
+  ];
+  return lines.map((line) => {
+    let bytes = 0, result = "";
+    for (const symbol of line) {
+      const size = Buffer.byteLength(symbol, "utf8");
+      if (bytes + size > 75) {
+        result += "\r\n ";
+        bytes = 1;
+      }
+      result += symbol;
+      bytes += size;
+    }
+    return result;
+  }).join("\r\n") + "\r\n";
+}

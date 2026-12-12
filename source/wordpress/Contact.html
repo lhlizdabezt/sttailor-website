@@ -23,7 +23,10 @@
         <dt><img src="https://api.iconify.design/lucide:map-pin.svg?color=%236c371e" alt="" aria-hidden="true">ADDRESS <span lang="vi">Địa chỉ</span></dt>
         <dd>
           <address id="st-visit-address"><span lang="en">1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City, Vietnam</span> <span lang="vi">Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam</span></address>
-          <button type="button" class="st-address-copy" aria-describedby="st-visit-address" hidden>Copy address and map pin<span lang="vi">Sao chép địa chỉ song ngữ và ghim bản đồ</span></button>
+          <div class="st-visit-actions">
+            <button type="button" class="st-address-copy" aria-describedby="st-visit-address" hidden>Copy address and pin<span lang="vi">Sao chép địa chỉ và ghim</span></button>
+            <a href="/st-tailor.vcf" download="st-tailor.vcf" type="text/vcard">Save contact (vCard)<span lang="vi">Lưu vào danh bạ</span></a>
+          </div>
           <div class="st-address-status" role="status" aria-atomic="true"></div>
         </dd>
       </div>
@@ -55,7 +58,7 @@
       </div>
       <p id="st-showroom-map-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
     </section>
-    <p class="st-contact-map__note" id="st-showroom-map-note"><span lang="en">Look for the illuminated S.T Tailor sign at 258 Le Thanh Ton. The showroom is one floor above the street entrance. If your map shows a different ward, use the <a id="st-showroom-pin" href="{{SHOWROOM_PLACE_URL}}" target="_blank" rel="noopener noreferrer" aria-describedby="st-showroom-map-new-tab">S.T Tailor pin at number 258</a>. You can share the pin with your driver or <a href="/lien-he/loi-vao-nha-may/">check the entrance photo</a>.</span> <span lang="vi">Hãy tìm biển hiệu S.T Tailor có đèn ở số 258 Lê Thánh Tôn. Nhà may ở lầu 1, ngay phía trên lối vào. Nếu bản đồ hiển thị tên phường khác, hãy dùng <a href="{{SHOWROOM_PLACE_URL}}" target="_blank" rel="noopener noreferrer" aria-describedby="st-showroom-map-new-tab">ghim S.T Tailor tại số 258</a>. Bạn có thể gửi ghim cho tài xế hoặc <a href="/lien-he/loi-vao-nha-may/">xem ảnh lối vào</a>.</span></p>
+    <p class="st-contact-map__note" id="st-showroom-map-note"><span lang="en">Look for the illuminated waistcoat sign above 258 Le Thanh Ton. The showroom is one floor above the street entrance. If your map shows a different ward, use the <a id="st-showroom-pin" href="{{SHOWROOM_PLACE_URL}}" target="_blank" rel="noopener noreferrer" aria-describedby="st-showroom-map-new-tab">S.T Tailor pin at number 258</a>. You can share the pin with your driver or <a href="/du-an/mat-tien-nha-may-le-thanh-ton/bien-hieu-va-loi-vao-lau-mot/">see the first-floor doorway</a>.</span> <span lang="vi">Hãy nhìn lên biển hiệu hình áo ghi lê phát sáng ở số 258 Lê Thánh Tôn. Nhà may ở lầu 1, ngay phía trên lối vào. Nếu bản đồ hiển thị tên phường khác, hãy dùng <a href="{{SHOWROOM_PLACE_URL}}" target="_blank" rel="noopener noreferrer" aria-describedby="st-showroom-map-new-tab">ghim S.T Tailor tại số 258</a>. Bạn có thể gửi ghim cho tài xế hoặc <a href="/du-an/mat-tien-nha-may-le-thanh-ton/bien-hieu-va-loi-vao-lau-mot/">xem ảnh cửa vào ở lầu 1</a>.</span></p>
   </section>
   <section class="st-contact-gallery-redirect" aria-labelledby="st-contact-gallery-title">
     <div class="st-contact-gallery-redirect__inner">

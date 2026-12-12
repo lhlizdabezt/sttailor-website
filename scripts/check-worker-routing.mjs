@@ -33,6 +33,28 @@ test("the deployed review policy allows only the original header or the exact Cl
   }
 });
 
+test("anonymous access guide and downloadable showroom contact use public data in both languages", async () => {
+  for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "text/vcard"]]) {
+    const body = readFileSync(new URL("../dist/" + file, import.meta.url), "utf8");
+    for (const method of ["GET", "HEAD"]) {
+      const response = await worker.fetch(new Request("https://sttailor.com/" + file, { method }), env);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("content-type"), type + "; charset=utf-8");
+      assert.equal(response.headers.get("cache-control"), "public, max-age=0, must-revalidate");
+      if (file.endsWith(".vcf")) assert.equal(response.headers.get("content-disposition"), 'attachment; filename="st-tailor.vcf"');
+    }
+    assert.equal(body, body.normalize("NFC"));
+    if (file.endsWith(".vcf")) {
+      const card = body.replaceAll("\r\n ", "");
+      assert.ok(body.split("\r\n").every(line => Buffer.byteLength(line) <= 75));
+      assert.ok(card.startsWith("BEGIN:VCARD\r\nVERSION:3.0\r\n") && card.endsWith("\r\nEND:VCARD\r\n"));
+      for (const field of ["+84909556258", "contact.sttailor@gmail.com", "Lầu 1", "258 Lê Thánh Tôn", "Phường Tân Định", "1st Floor", "09:00–20:00", "https://www.google.com/maps/search/"]) assert.ok(card.includes(field), field);
+    } else {
+      for (const item of ["No account", "không cần tài khoản", "search-index.json", "photo-index.json", "Retry-After"]) assert.ok(body.includes(item));
+    }
+  }
+});
+
 test("public discovery advertises a read-only site search API", async () => {
   const origin = "https://sttailor.com";
   const searchUrl = `${origin}/.well-known/search`;
@@ -627,6 +649,8 @@ test("retired tailoring pages redirect to related content and preserve campaign 
 test("former Vietnamese product and editorial links retain HTML, Markdown and campaign parameters", async () => {
   for (const [oldPath, destination] of [
     ["/danh-muc-san-pham/blazer/", "/dich-vu/ao-khoac-may-do/"],
+    ["/danh-muc-san-pham/so-mi/", "/dich-vu/so-mi-may-do/"],
+    ["/danh-muc-san-pham/tuxedo/", "/gallery/le-phuc/"],
     ["/san-pham/so-mi-trang/", "/san-pham/so-mi-trang-co-mo-rong/"],
     ["/san-pham/so-mi-lua-to-tam/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/"],
     ["/san-pham/suite-nu/", "/dich-vu/trang-phuc-nu/"],

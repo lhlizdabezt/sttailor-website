@@ -18,6 +18,8 @@ export const legacyRoutes = new Map([
   ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
   ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
   ["/danh-muc-san-pham/blazer/", "/dich-vu/ao-khoac-may-do/"],
+  ["/danh-muc-san-pham/so-mi/", "/dich-vu/so-mi-may-do/"],
+  ["/danh-muc-san-pham/tuxedo/", "/gallery/le-phuc/"],
   ["/san-pham/so-mi-trang/", "/san-pham/so-mi-trang-co-mo-rong/"],
   ["/san-pham/so-mi-lua-to-tam/", "/san-pham/trang-phuc-lua-satin-hoa-tiet/"],
   ["/san-pham/suite-nu/", "/dich-vu/trang-phuc-nu/"],

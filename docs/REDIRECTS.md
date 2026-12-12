@@ -13,6 +13,8 @@
 | `/gallery/so-mi-va-quan-tay/`, `/gallery/so-mi-va-quan-tay/index.html`, `/gallery/so-mi-va-quan-tay/index.md` | `/gallery/so-mi-may-do/` and its Markdown representation | 301 | The shirts and trousers collections now have their own albums |
 | `/product-category/blazer/`, `/product/mens-formal-blazer-jacket/` | `/dich-vu/ao-khoac-may-do/` | 301 | Made-to-measure jackets and blazers |
 | `/danh-muc-san-pham/blazer/` | `/dich-vu/ao-khoac-may-do/` | 301 | Former Vietnamese blazer category |
+| `/danh-muc-san-pham/so-mi/` | `/dich-vu/so-mi-may-do/` | 301 | Made-to-measure shirts |
+| `/danh-muc-san-pham/tuxedo/` | `/gallery/le-phuc/` | 301 | Tuxedos and evening tailoring |
 | `/san-pham/so-mi-trang/` | `/san-pham/so-mi-trang-co-mo-rong/` | 301 | White tailored shirt |
 | `/san-pham/so-mi-lua-to-tam/` | `/san-pham/trang-phuc-lua-satin-hoa-tiet/` | 301 | Mulberry silk shirts and matching separates |
 | `/san-pham/suite-nu/` | `/dich-vu/trang-phuc-nu/` | 301 | Tailored suits for women |

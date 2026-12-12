@@ -195,7 +195,7 @@ console.log(`Audited ${routes.length} canonical HTML pages.`);
 const reviewWidget = await fetchWithRetry(`${origin}${tripadvisorEmbedPath}`);
 const reviewWidgetHtml = await reviewWidget.text();
 expect(reviewWidget.status === 200 && reviewWidget.headers.get("x-robots-tag") === "noindex, follow" && matchesWidgetPolicy(reviewWidget.headers.get("content-security-policy"), `${origin}${tripadvisorScriptHref}`), "Tripadvisor embed headers are incorrect");
-expect(reviewWidgetHtml.includes('id="TA_selfserveprop383"') && reviewWidgetHtml.includes("wejs?wtype=selfserveprop") && reviewWidgetHtml.includes("&amp;nreviews=2") && reviewWidgetHtml.includes('class="st-tripadvisor__fallback"'), "Tripadvisor embed lost the official review snippets or fallback");
+expect(reviewWidgetHtml.includes('id="TA_selfserveprop383"') && reviewWidgetHtml.includes("wejs?wtype=selfserveprop") && reviewWidgetHtml.includes("&amp;nreviews=4") && reviewWidgetHtml.includes('class="st-tripadvisor__fallback"'), "Tripadvisor embed lost the official review snippets or fallback");
 
 const gatewayHealth = await fetchWithRetry(`${origin}/n31x/healthy`);
 expect(gatewayHealth.status === 200 && (await gatewayHealth.text()).trim() === "ok", "First-party Google tag gateway health check failed");
@@ -495,6 +495,13 @@ expect(unknownUpload.status === 404 && !unknownUpload.headers.get("location") &&
 
 const expectedLlms = readFileSync(path.join(dist, "llms.txt"), "utf8");
 const discoveryRequest = { redirect: "manual", headers: { "Cache-Control": "no-cache" } };
+for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "text/vcard"]]) {
+  const expected = readFileSync(path.join(dist, file), "utf8");
+  const { response, text } = await fetchTextUntil(`${origin}/${file}`, discoveryRequest,
+    (candidate, body) => candidate.ok && body === expected, expectedBuildRevision ? 20 : 1);
+  expect(response.status === 200 && text === expected && response.headers.get("content-type")?.toLowerCase() === `${type}; charset=utf-8`,
+    `${file} does not match the public build or MIME type`);
+}
 const { response: llms, text: llmsText } = await fetchTextUntil(`${origin}/llms.txt`, discoveryRequest,
   (candidate, text) => candidate.ok && text === expectedLlms, expectedBuildRevision ? 20 : 1);
 expect(llms.status === 200 && /^# S\.T Tailor$/m.test(llmsText), "llms.txt is missing its Markdown heading");

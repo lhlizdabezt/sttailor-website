@@ -16,6 +16,8 @@ const discoveryTypes = new Map([
   ["/robots.txt", "text/plain"],
   ["/sitemap.xml", "application/xml"],
   ["/llms.txt", "text/plain"],
+  ["/auth.md", "text/markdown"],
+  ["/st-tailor.vcf", "text/vcard"],
   [agentPageIndexPath, "application/json"],
   [agentPhotoIndexPath, "application/json"]
 ]);
@@ -49,7 +51,10 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
   const cacheable = response.ok || response.status === 304;
   const discoveryType = discoveryTypes.get(pathname);
   if (discoveryType && cacheable) headers.set("Content-Type", `${discoveryType}; charset=utf-8`);
-  if (pathname === "/llms.txt" && cacheable) {
+  if (pathname === "/st-tailor.vcf" && cacheable) {
+    headers.set("Content-Disposition", 'attachment; filename="st-tailor.vcf"');
+  }
+  if ((pathname === "/llms.txt" || pathname === "/auth.md") && cacheable) {
     headers.set("Content-Language", "en, vi");
     headers.set("Content-Signal", contentSignal);
     headers.append("Link", agentApiCatalogLink);

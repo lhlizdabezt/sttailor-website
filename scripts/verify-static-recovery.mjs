@@ -89,6 +89,8 @@ const [, , llmsHeaders] = await Promise.all([
   verifyDiscovery("/sitemap.xml", "application/xml"),
   verifyDiscovery("/robots.txt", "text/plain"),
   verifyDiscovery("/llms.txt", "text/plain"),
+  verifyDiscovery("/auth.md", "text/markdown"),
+  verifyDiscovery("/st-tailor.vcf", "text/vcard"),
   verifyDiscovery(agentPageIndexPath, "application/json"),
   verifyDiscovery(agentPhotoIndexPath, "application/json")
 ]);
@@ -217,6 +219,10 @@ const canonicalAliases = [
   ["/gallery/so-mi-va-quan-tay/index.md", "/gallery/so-mi-may-do/index.md"],
   ["/danh-muc-san-pham/jacket/", "/dich-vu/ao-khoac-may-do/"],
   ["/danh-muc-san-pham/blazer/index.html", "/dich-vu/ao-khoac-may-do/"],
+  ["/danh-muc-san-pham/so-mi/", "/dich-vu/so-mi-may-do/"],
+  ["/danh-muc-san-pham/so-mi/index.md", "/dich-vu/so-mi-may-do/index.md"],
+  ["/danh-muc-san-pham/tuxedo/", "/gallery/le-phuc/"],
+  ["/danh-muc-san-pham/tuxedo/index.md", "/gallery/le-phuc/index.md"],
   ["/san-pham/so-mi-trang/", "/san-pham/so-mi-trang-co-mo-rong/"],
   ["/san-pham/so-mi-lua-to-tam/index.md", "/san-pham/trang-phuc-lua-satin-hoa-tiet/index.md"],
   ["/san-pham/suite-nu/", "/dich-vu/trang-phuc-nu/"],

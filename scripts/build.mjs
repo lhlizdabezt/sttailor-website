@@ -20,7 +20,7 @@ import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
-import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
+import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 import { anchorPhotographs, collectionFinder, indexShowcasePhotos, photoEntries } from "./collection-finder.mjs";
 import { agentPhotoIndexPath } from "../src/agent-discovery.js";
@@ -412,10 +412,10 @@ function transformShowcase(page, html) {
     const cardHeading = sections ? "h3" : "h2";
     // The directory and section links precede these cards. Reserve the high
     // priority preload for a visible hero on individual garment pages.
-    const cards = showcaseItemsFor(route).map(({ route: href, labels: [title, translation], summary: [copy, copyVi], image: src, imageAlt: alt, section }, index) => ({
+    const cards = showcaseItemsFor(route).map(({ route: href, labels: [title, translation], summary: [copy, copyVi], image: src, imageAlt: alt, thumbnail, section }, index) => ({
       section,
       markup: `<article class="st-showcase-card">
-      <img class="st-showcase-card__photo" src="${src}" alt="${alt}" loading="lazy">
+      <img class="st-showcase-card__photo" src="${thumbnail ?? src}" alt="${thumbnail ? xmlEscape(galleryPhotoAlt(thumbnail.slice("/media/".length))) : alt}" loading="lazy">
       <div class="st-showcase-card__copy">
         <${cardHeading} id="st-showcase-item-${index + 1}">${title}<span lang="vi">${translation}</span></${cardHeading}>
         <p>${copy}<span lang="vi">${copyVi}</span></p>
@@ -634,9 +634,7 @@ function replaceVisibleAtelier(html) {
 }
 
 function transformHome(html) {
-  html = html
-    .replace('Bespoke tailoring in Ho Chi Minh City<span lang="vi">', 'Bespoke tailoring in <span class="st-home-v6__city">Ho Chi Minh City</span><span lang="vi">')
-    .replace("S.T TAILOR / THÀNH PHỐ HỒ CHÍ MINH</span></p>", "S.T TAILOR / TP. HỒ CHÍ MINH</span></p>");
+  html = html.replace('Bespoke tailoring in Ho Chi Minh City<span lang="vi">', 'Bespoke tailoring in <span class="st-home-v6__city">Ho Chi Minh City</span><span lang="vi">');
   html = removeElementByClass(html, "nav", "st-home-v6__routes");
   html = removeElementByClass(html, "section", "st-home-v6__gallery");
   const destinations = [
@@ -872,7 +870,6 @@ const galleryAltText = {
   "st-tailor-client-navy-suit-fitting.jpg": "A tailor gestures towards the sleeve of a client standing with both arms relaxed in a black suit and gold shirt | Thợ may chỉ về phía tay áo khi khách mặc suit đen và sơ mi vàng đứng thả lỏng hai tay",
   "st-tailor-client-shirt-trouser-fitting.jpg": "Client trying a white shirt and black trousers | Khách hàng thử sơ mi trắng và quần đen",
   "st-tailor-client-shoulder-fitting.jpg": "Tailor adjusting a client's shirt shoulder | Thợ may chỉnh vai áo sơ mi cho khách hàng",
-  "st-tailor-owner-client-white-suit.jpg": "S.T Tailor with a client in a white suit | S.T Tailor cùng khách hàng mặc suit trắng",
   "st-tailor-client-portrait-appointment.jpg": "A client in a white open-collar shirt tucked into high-waisted black trousers in the showroom | Khách mặc sơ mi trắng mở cổ, sơ vin với quần đen cạp cao tại nhà may",
   "st-tailor-archive-gold-jacket-fitting.jpg": "Client wearing a black suit with gold shirt during fitting | Khách hàng mặc suit đen cùng sơ mi vàng trong buổi thử đồ",
   "st-tailor-gallery-client-white-jacket.jpg": "Client wearing a white dinner jacket at the showroom entrance | Khách hàng mặc áo khoác dự tiệc trắng tại lối vào showroom",
@@ -1357,12 +1354,12 @@ function transformAbout(html) {
         <p class="st-lux-eyebrow">TRIPADVISOR</p>
         <h2 id="st-tripadvisor-title">Reviews from our clients<span lang="vi">Đánh giá của khách hàng</span></h2>
       </div>
-      <p>Read what clients say about their fittings and showroom visits. If you have visited S.T Tailor, you can share your own experience on Tripadvisor.<span lang="vi">Xem khách hàng nhận xét về buổi thử đồ và lần ghé nhà may. Nếu đã đến S.T Tailor, bạn có thể chia sẻ trải nghiệm của mình trên Tripadvisor.</span></p>
+      <p>Read about fittings and showroom visits in our clients’ own words. If you’ve visited S.T Tailor, you’re welcome to share your experience on Tripadvisor.<span lang="vi">Đọc chia sẻ của khách sau khi ghé nhà may và thử đồ. Nếu đã đến S.T Tailor, bạn cũng có thể kể lại trải nghiệm của mình trên Tripadvisor.</span></p>
     </header>
     <article class="st-tripadvisor__card st-tripadvisor__card--reviews" aria-labelledby="st-tripadvisor-listing-title">
       <div class="st-tripadvisor__card-copy">
           <h3 id="st-tripadvisor-listing-title">S.T Tailor on Tripadvisor<span lang="vi">S.T Tailor trên Tripadvisor</span></h3>
-          <p>Preview recent review titles below. Open Tripadvisor for full reviews, the current rating and visitor photos.<span lang="vi">Xem trước tiêu đề các đánh giá gần đây. Mở Tripadvisor để đọc bài đánh giá đầy đủ, xem điểm hiện tại và ảnh do khách đăng.</span></p>
+          <p>Recent titles appear in the language each guest used. Open Tripadvisor for full reviews, the current rating and visitor photos.<span lang="vi">Tiêu đề các đánh giá gần đây được giữ nguyên theo lời khách viết. Mở Tripadvisor để đọc toàn bài, xem điểm hiện tại và ảnh do khách đăng.</span></p>
       </div>
       <div class="st-tripadvisor__embed" role="group" aria-label="Tripadvisor review preview / Xem trước đánh giá trên Tripadvisor" tabindex="-1">
         <a class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"><span lang="en">Skip to full reviews</span><span lang="vi">Chuyển đến liên kết đọc đánh giá</span></a>
@@ -1394,7 +1391,7 @@ function transformAbout(html) {
         <figure class="st-tripadvisor__entrance"><img class="st-tripadvisor__entrance-photo" src="${photoSource(entrancePhoto)}" alt="${xmlEscape(`${entranceAlt} | ${entranceAltVi}`)}" loading="lazy" decoding="async" fetchpriority="low"></figure>
         <div>
           <p class="st-tripadvisor__hours">Open daily, 09:00–20:00<span lang="vi">Mở cửa mỗi ngày, 09:00–20:00</span></p>
-          <p>Look for the number 258 and the illuminated tailoring sign at street level.<span lang="vi">Tìm số nhà 258 và biển hiệu nhà may có đèn ở mặt đường.</span></p>
+          <p>At number 258, look up for the illuminated waistcoat. The showroom is one floor above the street.<span lang="vi">Đến số 258, bạn hãy nhìn lên biển hiệu hình áo ghi lê phát sáng. Nhà may ở lầu 1.</span></p>
         </div>
         <div class="st-tripadvisor__arrival-links">
           <a href="${galleryAlbumRoute("fitting")}">See fitting photos <span lang="vi">Xem ảnh thử đồ</span></a>
@@ -1654,7 +1651,7 @@ const photoStorySources = [
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
   "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js",
-  "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js"
+  "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js", "src/craft-studies.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -2078,7 +2075,8 @@ function buildImageManifest() {
     .map(([, asset]) => asset);
   const galleryCovers = galleryAlbums.map(({ cover }) => cover);
   const guideHeroImages = routes.filter(([, file]) => usesGuideLayout(file)).map(([, , , , image]) => image);
-  const featureImages = [...new Set([galleryHeroImage, ...guideHeroImages, ...showcaseEntries.map(({ image }) => image)]
+  const showcaseImages = showcaseEntries.flatMap(({ image, thumbnail }) => thumbnail ? [image, thumbnail] : [image]);
+  const featureImages = [...new Set([galleryHeroImage, ...guideHeroImages, ...showcaseImages]
     .map((asset) => asset.slice("/media/".length)).concat(galleryCovers))];
   // Send the growing image list over stdin to stay within the Windows process limit.
   const args = [path.join(root, "scripts", "build-image-manifest.py"), sourceMedia, path.join(dist, "image-manifest.json"), "--asset-plan-stdin"];
@@ -2356,6 +2354,8 @@ writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF
 writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T Tailor", short_name: "S.T Tailor", description: "Bespoke tailoring and clothing alterations in Ho Chi Minh City.", start_url: "/", scope: "/", display: "standalone", background_color: "#f3e1c5", theme_color: "#ead1ad", icons: [{ src: "/icons/sttailor-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/icons/sttailor-app-large-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] }, null, 2), "utf8");
 mkdirSync(path.join(dist, ".well-known"), { recursive: true });
 copyFileSync(path.join(root, "source", "security.txt"), path.join(dist, ".well-known", "security.txt"));
+copyFileSync(path.join(root, "source", "auth.md"), path.join(dist, "auth.md"));
+writeFileSync(path.join(dist, "st-tailor.vcf"), showroomContactCard(), "utf8");
 const llmsLink = ([route, , , description]) => {
   const [english, vietnamese] = bilingualPageDescriptions(route, description);
   return `- [${pageLabels.get(route).join(" / ")}](https://sttailor.com${markdownPublicPath(route)}): ${english} / ${vietnamese}`;
@@ -2384,6 +2384,8 @@ Services include bespoke and made-to-measure suits, shirts, formalwear, womenswe
 S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉnh sửa trang phục. Nhà may giới thiệu vải châu Âu, trong đó có Vitale Barberis Canonico, cùng lụa tơ tằm Việt Nam. Các trang bên dưới có nội dung tiếng Anh và tiếng Việt.
 
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
+
+[Public access without sign-in / Truy cập không cần đăng nhập](https://sttailor.com/auth.md)
 
 [Public search API catalog / Danh mục API tìm kiếm công khai](https://sttailor.com${agentApiCatalogPath}) · [OpenAPI description / Mô tả OpenAPI](https://sttailor.com${agentSearchDescriptionPath})
 

@@ -21,6 +21,10 @@ Browsers can reuse canonical HTML for 60 seconds. Cloudflare's separate cache po
 
 Two response-header rules on the production zone also apply in static recovery mode. Successful `200`, `206` and `304` responses under `/media/_responsive/` receive one year of immutable browser caching when their WebP, AVIF or JPEG preview filename contains a 12-digit hexadecimal fingerprint. Stable derivative aliases expire after one day. The error-response rule sets `Cache-Control: no-store` on apex `404` responses and on other responses with status `400` or higher under `/media/_responsive/`. The canonical recovery check tests both successful image responses and missing media, styles, scripts, fonts and icons. The static `_headers` file supplies the one-day responsive asset policy outside the production zone.
 
+## Hosted search availability
+
+The response header rule `sttailor_search_unavailable_directory_links` was enabled on 13 December 2026 for the exact apex path `/.well-known/search`. It appends discovery links on HTTP 429 and 503. Verify the links to `/search-index.json`, `/photo-index.json`, `/llms.txt` and `/.well-known/api-catalog` when the provider is unavailable. Preserve the original status, cache policy and Retry-After guidance. A working page index does not establish that hosted queries or ingestion have recovered.
+
 ## Markdown negotiation in static recovery
 
 The production zone rewrites `GET` and `HEAD` requests for slash-terminated pages with an exact `Accept: text/markdown` media type to their deployed `index.md` files. Paths ending in `/index.md/` are exempt so legacy file URLs can reach their permanent redirects. The rewrite preserves campaign parameters, embed and discovery paths, and the WordPress retirement rule. The generated Markdown includes both languages and a canonical HTML link. The regular Worker evaluates weighted Accept lists. Static recovery readers can use the direct `index.md` link for other Accept lists.

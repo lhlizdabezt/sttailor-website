@@ -280,7 +280,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "hidden", "aria-hidden", "inert", "lang"],
+  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "hidden", "aria-hidden", "inert", "lang", "dir"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);

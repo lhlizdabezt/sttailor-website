@@ -58,6 +58,30 @@ function illustratedStudy({ views, related, ...page }) {
   };
 }
 
+// When several stories share a lead photograph, choose another view from
+// that story for its listing card. Keep the article and link preview intact.
+const listingThumbnails = new Map([
+  ["/san-pham/ao-khoac-jacquard-hoa/", "/media/2026/09/st-tailor-floral-dinner-jacket-texture.jpg"],
+  ["/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/", "inside-pocket-with-gold-patterned-trim"],
+  ["/san-pham/ao-khoac-den-lot-do/", "black-jacket-crimson-lining"],
+  ["/san-pham/suit-ba-manh-xam-bac/ao-khoac/", "silver-grey-three-piece-rear"],
+  ["/san-pham/suit-nu-trang/", "/media/2026/09/st-tailor-client-womens-white-suit.jpg"],
+  ["/san-pham/suit-nu-trang/chon-ao-mac-trong/", "/media/2026/09/st-tailor-archive-womens-suit-window.jpg"],
+  ["/san-pham/quan-tay-toi-mau/", "/media/2026/09/st-tailor-gallery-duk-9926.jpg"],
+  ["/san-pham/so-mi-mau-nga-co-nhon/", "/media/2026/11/st-tailor-ivory-point-collar-shirt-front.jpg"],
+  ["/du-an/nina-campos/", "/media/2026/09/st-tailor-gallery-singer-feedback-one.jpg"],
+  ["/du-an/nina-campos/hai-goc-chan-dung/", ninaMirrorPortrait],
+  ["/du-an/nina-campos/quan-xep-ly/", "/media/2026/09/st-tailor-owner-client-white-suit.jpg"],
+  ["/du-an/suit-le-phuc-navy/", "/media/2026/09/st-tailor-archive-navy-formal-back.jpg"],
+  ["/du-an/ao-khoac-xam-cua-anh-thai/", "thai-grey-jacket-three-quarter"],
+  ["/du-an/ban-giao-trang-phuc-tai-showroom/", "/media/2026/09/st-tailor-client-handshake.jpg"],
+  ["/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/", "open-collar-white-shirt-with-dark-trousers"],
+  ["/du-an/thu-quan-ong-rong-nu/", "/media/2026/09/st-tailor-client-womens-fitting.jpg"],
+  ["/du-an/thu-tui-trong-ao-khoac/", "blue-lining-inside-pockets-and-trim"],
+  ["/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "plum-blazer-full-length-cuff-check"],
+  ["/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg"]
+]);
+
 export const showcaseEntries = [
   illustratedStudy({
     route: "/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/",
@@ -2526,7 +2550,10 @@ export const showcaseEntries = [
   },
   ...photoStoryPages,
   ...archiveStudies
-];
+].map((entry) => {
+  const alternate = listingThumbnails.get(entry.route);
+  return alternate ? { ...entry, thumbnail: photoSource(alternate) } : entry;
+});
 
 export const showcasePages = [...showcaseHubs, ...showcaseEntries];
 
@@ -2541,7 +2568,12 @@ const similarThumbnailKeys = new Map([
   ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png", doubleBreastedLook],
   ["/media/2026/09/st-tailor-gallery-navy-suit-mannequin.png", doubleBreastedLook],
+  ["/media/2026/09/st-tailor-floral-dinner-jacket-texture.jpg", "/media/2026/09/st-tailor-floral-dinner-jacket-showroom.png"],
+  ["/media/2026/09/st-tailor-archive-womens-suit-window.jpg", "/media/2026/09/st-tailor-gallery-womenswear-window-frame.jpg"],
+  ["/media/2026/11/st-tailor-ivory-point-collar-shirt-front.jpg", photoSource("white-spread-collar-shirt-front")],
   ["/media/2026/09/st-tailor-gallery-international-client-two.jpg", "/media/2026/09/st-tailor-gallery-international-client-one.jpg"],
+  ["/media/2026/09/st-tailor-gallery-client-charcoal-suit.jpg", photoSource("thai-grey-jacket-three-quarter")],
+  [photoSource("plum-blazer-full-length-cuff-check"), photoSource("plum-blazer-side-view-in-showroom-chair")],
   [photoSource("thai-grey-jacket-seated"), photoSource("thai-grey-jacket-standing-profile")],
   [photoSource("deep-green-suit-straight-rear-fitting"), photoSource("deep-green-suit-fitting-angle")],
   [photoSource("dark-trousers-waistband-open"), photoSource("dark-tailored-trousers-folded-front")],
@@ -2553,7 +2585,7 @@ export function showcaseThumbnailKey(image) {
 }
 
 function separateNearbyThumbnails(entries, previousThumbnails) {
-  const remaining = entries.map((entry) => ({ entry, thumbnail: showcaseThumbnailKey(entry.image) }));
+  const remaining = entries.map((entry) => ({ entry, thumbnail: showcaseThumbnailKey(entry.thumbnail ?? entry.image) }));
   const counts = new Map();
   for (const { thumbnail } of remaining) counts.set(thumbnail, (counts.get(thumbnail) ?? 0) + 1);
 
@@ -2588,7 +2620,7 @@ export function showcaseItemsFor(hubRoute) {
     // Let visitors see each garment or commission before opening its individual studies.
     const group = entries.filter(({ section }) => section === id)
       .sort((first, second) => first.route.split("/").length - second.route.split("/").length);
-    const previousThumbnails = ordered.slice(-thumbnailSpacing).map(({ image }) => showcaseThumbnailKey(image));
+    const previousThumbnails = ordered.slice(-thumbnailSpacing).map(({ thumbnail, image }) => showcaseThumbnailKey(thumbnail ?? image));
     ordered.push(...separateNearbyThumbnails(group, previousThumbnails));
   }
   return ordered;

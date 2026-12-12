@@ -117,6 +117,15 @@ ${tripadvisorEmbedPath}
   Content-Type: text/plain; charset=utf-8
   Cache-Control: ${revalidate}
 
+/auth.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: ${revalidate}
+
+/st-tailor.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Cache-Control: ${revalidate}
+  Content-Disposition: attachment; filename="st-tailor.vcf"
+
 /*/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
