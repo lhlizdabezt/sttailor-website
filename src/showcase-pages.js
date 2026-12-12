@@ -59,6 +59,69 @@ function illustratedStudy({ views, related, ...page }) {
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/",
+    section: "client-work",
+    labels: ["An ivory draped top and a white shirt", "Áo màu ngà dáng rủ và sơ mi trắng"],
+    title: "Two Light Tops With Dark Trousers | S.T Tailor",
+    description: "Compare an ivory draped top over wide-leg trousers with a white open-collar shirt. See how two clients wear light layers at the waist.",
+    summary: [
+      "A soft fold catches the light on an ivory top. In the second fitting, a white shirt draws a straight line from the open collar to the waistband. Dark trousers make the difference easy to see.",
+      "Nếp vải mềm trên áo màu ngà bắt sáng. Ở buổi thử thứ hai, nẹp sơ mi trắng tạo một đường thẳng từ cổ mở đến cạp quần. Trên nền quần tối màu, hai dáng áo hiện lên rõ nét."
+    ],
+    views: [["trang-phuc-sang-mau", "draped-ivory-top-with-dark-trousers", "open-collar-white-shirt-with-dark-trousers", "white-shirt-cuff-and-trouser-waist"]],
+    details: [
+      ["Where the fold falls", "Điểm rơi của nếp vải",
+        "With wide trousers, look at the top and trousers together in a full-length mirror. Turn slightly to see how far the fold projects from the body. A small change in the length of the top can bring the waist into view or let the folds continue over it.",
+        "Khi mặc quần ống rộng, hãy ngắm cả bộ trong gương toàn thân. Xoay nhẹ người để xem nếp vải buông cách thân bao xa. Chỉ cần thay đổi chiều dài áo một chút là có thể để lộ đường eo hoặc cho nếp vải phủ qua cạp quần."],
+      ["After sitting down", "Sau khi ngồi xuống",
+        "For the tucked shirt, sit and stand once before smoothing the fabric. Notice where the shirt pulls free of the waistband. Bring the trousers you intend to wear so the tailor can see how much shirt length you need at the sides and back.",
+        "Với sơ mi sơ vin, hãy ngồi xuống rồi đứng lên, khoan vuốt lại áo. Quan sát xem vạt áo tuột khỏi cạp ở đâu. Mang theo chiếc quần định mặc để thợ may xem cần chừa bao nhiêu chiều dài ở hai bên sườn và vạt sau."]
+    ],
+    related: ["/du-an/thu-quan-ong-rong-nu/", "/cam-nang-may-do/chon-lai-ao-so-mi/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-khi-mac/so-mi-trang-va-so-mi-anh-vang/",
+    section: "client-work",
+    labels: ["Gold and white shirts with dark suits", "Sơ mi vàng và sơ mi trắng phối cùng suit tối màu"],
+    title: "Gold or White Shirt With a Dark Suit | S.T Tailor",
+    description: "See two client portraits from S.T Tailor. Compare the contrast of a burgundy tie against white with a gold shirt and a matching accent at the breast pocket.",
+    summary: [
+      "In one portrait the burgundy tie stands out against a white shirt. In the other, gold extends across the shirt front and returns in a small fold at the breast pocket.",
+      "Trong một bức ảnh, cà vạt đỏ rượu nổi bật trên nền sơ mi trắng. Ở bức còn lại, sắc vàng trải trên thân trước sơ mi rồi lặp lại ở một nếp khăn nhỏ nơi túi ngực."
+    ],
+    views: [["trang-phuc-khi-mac", "/media/2026/09/st-tailor-archive-gold-jacket-fitting.jpg", "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg"]],
+    details: [
+      ["The view across a room", "Nhìn từ phía bên kia phòng",
+        "In the navy suit, the white collar frames the knot and the tie gives the eye a vertical line to follow. If you expect a group photograph, ask to see a full-length view from several steps away before settling on a tie width.",
+        "Với bộ suit navy, cổ sơ mi trắng làm nổi nút thắt, còn cà vạt tạo đường dọc giữa thân áo. Nếu sắp chụp ảnh tập thể, hãy nhờ người chụp toàn thân từ cách vài bước để chọn bản cà vạt phù hợp."],
+      ["A second touch of gold", "Một nét vàng ở túi ngực",
+        "The dark lapel separates the shirt from the pocket square. Start with a narrow fold of the square and try a deeper one. Compare the two with the jacket buttoned in light similar to the room where you will wear it.",
+        "Ve áo tối màu ngăn cách mảng vàng của sơ mi và khăn túi ngực. Thử để lộ một nếp khăn hẹp rồi nâng khăn cao hơn. Cài khuy áo khoác và so sánh hai cách gấp dưới ánh sáng gần với nơi bạn sẽ mặc."]
+    ],
+    related: ["/du-an/phoi-khan-tui-nguc/", "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/du-an/trang-phuc-hoi-nghi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/buoi-tu-van-may-do/doi-chieu-ma-vai/",
+    section: "client-work",
+    labels: ["Keeping track of a cloth choice", "Ghi lại mã vải đã chọn"],
+    title: "How to Record a Cloth Choice for a Later Fitting | S.T Tailor",
+    description: "Planning a second visit to Ho Chi Minh City? See which details to keep from the cloth book and how to compare a new fabric sample with a garment you own.",
+    summary: [
+      "Two dark swatches can look alike in a phone photograph. For a later visit, keep the name of the book, the cloth reference and a note of the garment you had in mind.",
+      "Hai mẫu vải sẫm màu có thể trông rất giống nhau trên ảnh điện thoại. Để lần sau dễ tìm lại, hãy ghi tên sổ mẫu, mã vải và món đồ bạn định may."
+    ],
+    views: [["buoi-tu-van-may-do", "showroom-comparing-dark-fabric-swatches", "/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg", "showroom-consultation-desk"]],
+    details: [
+      ["Leave the reference in the frame", "Chụp cả phần ghi mã vải",
+        "When you have narrowed the choice to two cloths, photograph each swatch beside its reference. Note what you liked about it, such as the open weave or the way it falls. Ask to see the composition and origin recorded for that particular article.",
+        "Khi chỉ còn phân vân giữa hai mẫu, hãy chụp từng mẫu cùng mã vải. Ghi lại điểm bạn thích, chẳng hạn kiểu dệt thoáng hay độ rủ. Bạn có thể đề nghị xem thông tin về thành phần và xuất xứ của đúng mã vải ấy."],
+      ["If you return for another pair of trousers", "Khi quay lại may thêm quần",
+        "Bring the jacket from the original suit. Even with the same reference, a later dye lot can differ, and a worn jacket may have softened in colour. Compare the sample against the sleeve in daylight before deciding whether to match it or choose a deliberate contrast.",
+        "Hãy mang theo áo khoác của bộ suit cũ. Cùng một mã vải nhưng lô nhuộm khác có thể lệch màu, còn áo đã mặc có thể nhạt đi. Đặt mẫu cạnh tay áo dưới ánh sáng tự nhiên rồi quyết định chọn màu gần nhất hay phối tương phản."]
+    ],
+    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/cam-nang-may-do/dat-may-them-quan-cho-suit/", "/du-an/khach-hang-quoc-te/chon-mau-vai-truoc-chuyen-di/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/ao-khoac-mau-nga/khuy-dong-mau-va-khuy-boc-vai/",
     section: "suits-and-jackets",
     labels: ["Tonal and fabric-covered jacket buttons", "Khuy đồng màu và khuy bọc vải trên áo khoác"],
@@ -2465,7 +2528,9 @@ export const showcaseEntries = [
 
 export const showcasePages = [...showcaseHubs, ...showcaseEntries];
 
-const thumbnailSpacing = 3;
+// Aim for two full rows between matching covers on the three-column listing.
+// Small, single-commission sections can have fewer distinct views.
+const thumbnailSpacing = 6;
 
 const navyFormalPortrait = "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg";
 const doubleBreastedLook = "/media/2026/09/st-tailor-gallery-beige-double-breasted-suit.png";
@@ -2473,6 +2538,10 @@ const similarThumbnailKeys = new Map([
   ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png", doubleBreastedLook],
+  ["/media/2026/09/st-tailor-gallery-international-client-two.jpg", "/media/2026/09/st-tailor-gallery-international-client-one.jpg"],
+  [photoSource("thai-grey-jacket-seated"), photoSource("thai-grey-jacket-standing-profile")],
+  [photoSource("deep-green-suit-straight-rear-fitting"), photoSource("deep-green-suit-fitting-angle")],
+  [photoSource("dark-trousers-waistband-open"), photoSource("dark-tailored-trousers-folded-front")],
   ["/media/2026/12/st-tailor-teal-patterned-shirt-three-quarter.webp", "/media/2026/12/st-tailor-teal-patterned-shirt-front.webp"]
 ]);
 

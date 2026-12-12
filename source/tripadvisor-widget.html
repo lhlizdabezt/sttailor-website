@@ -84,35 +84,41 @@
     #TA_selfserveprop383 .widSSPBranding [data-logo-ready] .st-tripadvisor__text-mark { display: none; }
     #TA_selfserveprop383 :is(dl, dd, ul) { margin: 0 !important; }
     #TA_selfserveprop383 .widSSPComponent { min-width: 0; margin: 0 !important; padding: 0 !important; }
-    #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll) { grid-column: 1 / -1; }
+    #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll, .widSSPReviews) { grid-column: 1 / -1; }
     #TA_selfserveprop383 .widSSPH18 { overflow-wrap: anywhere; color: var(--review-ink) !important; font: 650 17px/1.35 var(--review-display) !important; }
     #TA_selfserveprop383 .widSSPH18 [lang="vi"] { display: block; color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-vietnamese); }
-    #TA_selfserveprop383 .widSSPReviews { padding-block-start: 12px !important; border-block-start: 1px solid var(--review-rule); }
+    #TA_selfserveprop383 .widSSPReviews { margin: 0 !important; padding-block-start: 14px !important; border-block-start: 1px solid var(--review-rule); }
     #TA_selfserveprop383 .widSSPH11 {
       margin-block: 0 12px !important;
       padding: 0 !important;
       color: var(--review-ink) !important;
-      font: 600 21px/1.2 var(--review-display) !important;
+      font: 600 clamp(22px, 5vw, 26px)/1.2 var(--review-display) !important;
     }
     #TA_selfserveprop383 .widSSPH11[hidden] { display: none !important; }
-    #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 4px; text-wrap: balance; }
-    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-vietnamese); }
-    #TA_selfserveprop383 .widSSPBullet { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 9px; padding: 0 !important; }
+    #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 5px; text-align: center; text-wrap: balance; }
+    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 16px/1.4 var(--review-vietnamese); }
+    #TA_selfserveprop383 .widSSPBullet { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 10px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
       box-sizing: border-box;
       display: grid;
       align-content: center;
       min-width: 0;
-      min-height: 56px;
+      min-height: 64px;
       margin: 0 !important;
       padding: 11px clamp(10px, 3vw, 16px) !important;
-      border: 1px solid var(--review-rule) !important;
+      border: 0 !important;
       border-inline-start: 2px solid #966448 !important;
       background: var(--review-quote) !important;
       list-style: none;
     }
     #TA_selfserveprop383 .widSSPBullet > li:is([hidden], [data-review-empty]) { display: none !important; }
-    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] { align-content: stretch; padding: 0 !important; }
+    /* Only linked titles have the same complete outline as other actions. */
+    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: stretch;
+      padding: 0 !important;
+      border: 1px solid #815c40 !important;
+    }
     #TA_selfserveprop383 .widSSPBullet > li:focus-within {
       border-color: var(--review-ink) !important;
       background: var(--review-paper) !important;
@@ -123,16 +129,16 @@
     @media (prefers-reduced-motion: no-preference) {
       #TA_selfserveprop383 .widSSPBullet > li { transition: background-color .18s ease, border-color .18s ease; }
     }
-    #TA_selfserveprop383 .widSSPQuote {
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet :is(.widSSPQuote, .widSSPQuote > a[href]) {
       display: block !important;
       max-block-size: none !important;
       overflow: visible !important;
       overflow-wrap: anywhere;
       white-space: normal !important;
-      text-align: start;
+      text-align: center;
       text-wrap: pretty;
       color: var(--review-ink) !important;
-      font: 400 17px/1.5 var(--review-display) !important;
+      font: italic 400 clamp(18px, 4.1vw, 21px)/1.45 var(--review-display) !important;
     }
     #TA_selfserveprop383 .widSSPAll { width: 100% !important; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPAll .widSSPReadReview { float: none !important; width: 100% !important; padding: 0 !important; }
@@ -153,8 +159,10 @@
     #TA_selfserveprop383 #CDSWIDSSP a:not(.widSSPClickWrap):hover { background: #f2e2cb; }
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:not(.widSSPClickWrap) {
       display: flex !important;
+      justify-content: center;
+      text-align: center;
       width: 100%;
-      min-height: 56px !important;
+      min-height: 62px !important;
       padding: 11px clamp(10px, 3vw, 16px);
       text-decoration: underline;
       text-underline-offset: .2em;
@@ -168,7 +176,7 @@
       justify-content: center;
       text-align: center;
     }
-    #TA_selfserveprop383 .widSSPData:not(:has(.widSSPBranding):has(.widSSPSummary)) :is(.widSSPBranding, .widSSPSummary) {
+    #TA_selfserveprop383 .widSSPData:not(:has(.widSSPBranding):has(.widSSPSummary)) > * {
       grid-column: 1 / -1;
     }
     #TA_selfserveprop383 #CDSWIDSSP .widSSPReadReview li { padding: 0 !important; }

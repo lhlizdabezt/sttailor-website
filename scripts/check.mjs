@@ -317,7 +317,7 @@ for (const route of expectedRoutes) {
         failures.push(`Showcase index does not describe each visible entry: ${route}`);
       }
       if (cardThumbnails.length !== cardLinks.length || cardThumbnails.some((src, index) =>
-        [1, 2, 3].some((offset) => src === cardThumbnails[index - offset]))) {
+        [1, 2, 3, 4].some((offset) => src === cardThumbnails[index - offset]))) {
         failures.push(`Showcase index has missing or closely repeated thumbnails at a responsive grid width: ${route}`);
       }
     }
@@ -851,9 +851,9 @@ if (gallerySeriesGroups.length !== galleryAlbums.length || gallerySeriesGroups.s
   const { id, route, labels } = galleryAlbums[index];
   const fragments = [...links.matchAll(/\bhref="([^"#]+)#([^"]+)"/g)];
   const expectedSeries = photoCollections.filter(({ album }) => album === id).map(({ id: series }) => series);
+  if (publishedAlbums.get(id).includes('id="album-overview"')) expectedSeries.push("album-overview");
   if (id === "tuxedo") expectedSeries.push("st-gallery-client-series-title");
   if (id === "womenswear") expectedSeries.push("st-gallery-film-title");
-  if (!expectedSeries.length) expectedSeries.push("album-overview");
   return headingId !== `gallery-series-${id}` || decodeAttributes(english).trim() !== labels[0] ||
     decodeAttributes(vietnamese) !== labels[1] || fragments.map(([, , fragment]) => fragment).join() !== expectedSeries.join() ||
     fragments.some(([, path, fragment]) => path !== route || !publishedAlbums.get(id).includes(`id="${fragment}"`));
@@ -951,6 +951,12 @@ for (const { id, route, cover } of galleryAlbums) {
     failures.push(`Album is missing its keyboard-accessible link to the photographs: ${route}`);
   }
   const seriesIndex = album.match(/<details class="st-gallery-series-index st-gallery-series-index--album">([\s\S]*?)<\/details>/)?.[1] ?? "";
+  const otherAlbums = seriesIndex.match(/<ul aria-labelledby="other-albums">([\s\S]*?)<\/ul>/)?.[1] ?? "";
+  const movedSeries = photoCollections.filter(({ previousAlbum }) => previousAlbum === id);
+  if (movedSeries.length !== (otherAlbums.match(/data-gallery-legacy/g) ?? []).length ||
+      movedSeries.some((series) => !otherAlbums.includes(`href="${galleryAlbumRoute(series.album)}#${series.id}"`))) {
+    failures.push(`Links to photo series in other albums must be separate from local sections: ${route}`);
+  }
   const seriesLinks = [...seriesIndex.matchAll(/<a href="(#[^"]+)"><span lang="en">([^<]+)<\/span>\s*<span lang="vi">([^<]+)<\/span><\/a>/g)];
   const sections = new Set(photoCollections.filter(({ album }) => album === id).map((section) => `#${section.id}`));
   if (album.includes('class="st-album-grid ')) sections.add("#album-overview");
@@ -977,9 +983,10 @@ for (const { id, route, cover } of galleryAlbums) {
   const seriesItems = seriesList?.itemListElement ?? [];
   if (seriesList?.["@type"] !== "ItemList" || page?.mainEntity?.["@id"] !== seriesList["@id"] ||
     seriesList.numberOfItems !== sections.size || seriesItems.length !== seriesLinks.length ||
-    seriesItems.some(({ url, name, alternateName, position }, index) => {
+    seriesItems.some(({ url, name, alternateName, position, item }, index) => {
       const [, href, english, vietnamese] = seriesLinks[index];
-      return url !== `${canonical}${href}` || name !== decodeAttributes(english) || alternateName !== decodeAttributes(vietnamese) || position !== index + 1;
+      return url !== `${canonical}${href}` || item?.["@id"] !== url || item?.["@type"] !== "WebPageElement" ||
+        name !== decodeAttributes(english) || alternateName !== decodeAttributes(vietnamese) || position !== index + 1;
     })) {
     failures.push(`Album's structured photo series must match the visible bilingual index: ${route}`);
   }
@@ -1114,9 +1121,13 @@ const galleryGraph = JSON.parse(galleryJsonLd)["@graph"] ?? [];
 const galleryImageList = galleryGraph.find((entity) => entity["@id"] === "https://sttailor.com/gallery/#images");
 const galleryAlbumItems = galleryImageList?.itemListElement ?? [];
 const galleryPageId = "https://sttailor.com/gallery/#webpage";
-const galleryPartIds = galleryGraph.find((entity) => entity["@id"] === galleryPageId)?.hasPart?.map((part) => part["@id"]) ?? [];
-if (galleryPartIds.length !== galleryAlbums.length || galleryAlbums.some(({ route }) => !galleryPartIds.includes(`https://sttailor.com${route}#webpage`))) {
-  failures.push("Gallery structured data must identify each canonical album as part of the collection.");
+const galleryParts = galleryGraph.find((entity) => entity["@id"] === galleryPageId)?.hasPart ?? [];
+if (galleryParts.length !== galleryAlbums.length || galleryAlbums.some(({ route, subjects }, index) => {
+  const part = galleryParts[index];
+  return part?.["@type"] !== "CollectionPage" || part["@id"] !== `https://sttailor.com${route}#webpage` ||
+    galleryAlbumItems[index]?.item?.["@id"] !== part["@id"] || part.description !== subjects.join(" | ");
+})) {
+  failures.push("Gallery structured data must connect the album list to each canonical collection and its bilingual subjects.");
 }
 if (Buffer.byteLength(galleryJsonLd) > 16_000 || galleryImageList?.["@type"] !== "ItemList" ||
     galleryAlbumItems.length !== galleryAlbums.length ||

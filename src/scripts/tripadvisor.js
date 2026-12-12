@@ -75,19 +75,19 @@ function updateWidget() {
   const reviewList = reviews?.querySelector(".widSSPBullet");
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
   let visibleReviews = 0;
-  const seenLinks = new Set();
+  const seenReviewIds = new Set();
   for (const item of reviewItems) {
     const quote = item.querySelector(".widSSPQuote");
-    const link = quote?.matches("a[href]") ? quote : quote?.querySelector("a[href]");
-    // Some feeds repeat a linked title during refresh. A title alone is
-    // insufficient to identify a review, as different clients can use it.
-    const key = link && link.origin === listingOrigin && /-r\d+\b/.test(link.pathname)
-      ? link.pathname + "\n" + quote.textContent.trim() : null;
-    const empty = !quote?.textContent.trim() || quote.hidden || (key && seenLinks.has(key));
+    const link = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
+    // During refresh the same review can have a different slug or a shortened
+    // title. Unlinked titles can legitimately match across different clients.
+    const reviewId = link?.origin === listingOrigin ? link.pathname.match(/-r(\d+)\b/)?.[1] : null;
+    const hasTitle = /[^\s\u200B-\u200D“”"«»]/u.test(quote?.textContent ?? "");
+    const empty = !hasTitle || Boolean(quote.closest("[hidden]") || link?.hidden) || seenReviewIds.has(reviewId);
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
-    if (!empty && !item.hidden) {
-      if (key) seenLinks.add(key);
+    if (!empty) {
+      if (reviewId) seenReviewIds.add(reviewId);
       visibleReviews += 1;
     }
   }

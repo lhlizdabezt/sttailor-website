@@ -1,5 +1,11 @@
 # SEO operations: IndexNow, Google Search Console, and Bing Webmaster Tools
 
+## Finding a page when hosted search is unavailable
+
+Compare the paths in `/sitemap.xml`, `/search-index.json` and the footer directory on the deployed revision. Check a precise URL and a Vietnamese title with and without accents. Open the matching HTML and Markdown pages. The footer can search these links locally even when the hosted search endpoint returns HTTP 429.
+
+In browsers with WebMCP, the read-only `search_st_tailor` tool accepts the same text in `query` and returns up to eight bilingual matches. Record browser support separately from tests that simulate tool registration. Check the existing Cloudflare index and its current allowance before attempting a new crawl.
+
 ## Automated crawl notification
 
 Every successful push to `main` follows this order:

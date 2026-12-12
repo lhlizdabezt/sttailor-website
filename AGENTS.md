@@ -5,3 +5,4 @@
 - When moving a canonical page, update internal links and keep permanent redirects for the old HTML and Markdown URLs. Verify both serving modes and the new sitemap entry before publishing.
 - Run `npm run build` and `npm run check` before publishing. Check affected pages in Microsoft Edge at phone and desktop widths. For Vietnamese typography changes, verify glyph coverage and record the Safari or WebKit environment used.
 - Publish through [GitHub Actions](README.md#automated-production-deployment). Verify the deployed revision and use [the search operations guide](docs/SEO-OPERATIONS.md) to check crawler access, sitemap processing and reported indexing status.
+- Check the footer directory and the public JSON index against the current sitemap. When hosted search is rate limited, test the independent lookup paths and report the provider response separately.

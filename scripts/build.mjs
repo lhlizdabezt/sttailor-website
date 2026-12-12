@@ -820,7 +820,7 @@ const galleryAltText = {
   "st-tailor-floral-dinner-jacket-lapel.png": "Floral evening jacket lapel and cloth detail | Chi tiết ve áo và chất vải của áo khoác dự tiệc họa tiết hoa",
   "st-tailor-floral-dinner-jacket-front.png": "Floral evening jacket front and pocket detail | Chi tiết thân trước và túi áo khoác dự tiệc họa tiết hoa",
   "st-tailor-floral-dinner-jacket-texture.jpg": "Magenta and violet floral jacquard and pocket detail on an evening jacket | Chi tiết vải jacquard hoa hồng tím và túi áo khoác dự tiệc",
-  "st-tailor-gallery-shirt-label-detail.jpg": "S.T Tailor shirt label sewn inside a white shirt | Nhãn S.T Tailor may bên trong sơ mi trắng",
+  "st-tailor-gallery-shirt-label-detail.jpg": "Close view of a black S.T Tailor label above an ivory inside pocket, with navy cloth at the edge | Cận cảnh nhãn S.T Tailor màu đen phía trên túi trong màu ngà, cạnh lớp vải xanh navy",
   "st-tailor-gallery-patterned-shirt.jpg": "Blue patterned tailored shirt on a mannequin | Sơ mi xanh hoa văn may đo trên mannequin",
   "tailored-trouser-check.jpg": "Grey checked tailored trousers folded on wood | Quần may đo caro xám gấp trên nền gỗ",
   "st-tailor-archive-occasion-editorial.jpg": "Tailoring consultation editorial with white shirt and navy suit | Hình ảnh tư vấn may đo với sơ mi trắng và suit navy",
@@ -1175,30 +1175,33 @@ function galleryAlbumMarkup(source, { id, labels: [english, vietnamese], cover, 
   return { markup, photos, closeUps };
 }
 
+function gallerySeriesLink({ id, labels: [english, vietnamese] }, route = "") {
+  // The overview fragment is shared by many albums. Only former hub IDs need a redirect.
+  const legacy = route && id !== galleryOverview.id;
+  const destination = legacy ? `id="${id}" href="${route}#${id}" data-gallery-legacy` : `href="${route}#${id}"`;
+  const legacyHeading = legacy && !galleryHighlights.some((highlight) => highlight.id === id) ? ` id="${id}-title"` : "";
+  return `<li><a ${destination}><span lang="en"${legacyHeading}>${xmlEscape(english)}</span><span lang="vi">${xmlEscape(vietnamese)}</span></a></li>`;
+}
+
 function gallerySeriesIndex(albumId, hasOverview) {
-  const seriesLink = ({ id, album, previousAlbum, labels: [english, vietnamese] }) => {
-    const external = !albumId || albumId === previousAlbum;
-    const destination = external ? `id="${id}" href="${galleryAlbumRoute(album)}#${id}" data-gallery-legacy` : `href="#${id}"`;
-    const legacyHeading = external && !galleryHighlights.some((highlight) => highlight.id === id) ? ` id="${id}-title"` : "";
-    return `<li><a ${destination}><span lang="en"${legacyHeading}>${xmlEscape(english)}</span><span lang="vi">${xmlEscape(vietnamese)}</span></a></li>`;
-  };
-  if (albumId) {
-    const links = [
-      ...galleryAlbumSections(albumId, hasOverview),
-      ...photoCollections.filter(({ previousAlbum }) => previousAlbum === albumId)
-    ].map(seriesLink);
-    links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All Gallery albums</span><span lang="vi">Xem tất cả album</span></a></li>`);
-    return `<details class="st-gallery-series-index st-gallery-series-index--album">
-      <summary><span lang="en">Find a photo series</span><span lang="vi">Tìm theo bộ ảnh</span></summary>
-      <ul>${links.join("\n")}</ul>
-    </details>`;
-  }
+  const links = galleryAlbumSections(albumId, hasOverview).map((section) => gallerySeriesLink(section));
+  const moved = photoCollections.filter(({ previousAlbum }) => previousAlbum === albumId)
+    .map((section) => gallerySeriesLink(section, galleryAlbumRoute(section.album)));
+  links.push(`<li><a href="${galleryRoute}#gallery-chapters"><span lang="en">All Gallery albums</span><span lang="vi">Xem tất cả album</span></a></li>`);
+  const otherAlbums = moved.length ? `
+    <h3 class="st-gallery-album__overview" id="other-albums">In other albums<span lang="vi">Bộ ảnh trong các album khác</span></h3>
+    <ul aria-labelledby="other-albums">${moved.join("\n")}</ul>` : "";
+  return `<details class="st-gallery-series-index st-gallery-series-index--album">
+    <summary><span lang="en">Find a photo series</span><span lang="vi">Tìm theo bộ ảnh</span></summary>
+    <ul>${links.join("\n")}</ul>${otherAlbums}
+  </details>`;
+}
+
+function gallerySeriesDirectory(pages) {
   const groups = galleryAlbums.map(({ id, route, labels: [english, vietnamese] }) => {
     const headingId = `gallery-series-${id}`;
-    const links = galleryAlbumSections(id, false).map(seriesLink);
-    if (!links.length) {
-      links.push(`<li><a href="${route}#album-overview"><span lang="en">${galleryOverview.labels[0]}</span><span lang="vi">${galleryOverview.labels[1]}</span></a></li>`);
-    }
+    const hasOverview = pages.get(route).includes(`id="${galleryOverview.id}"`);
+    const links = galleryAlbumSections(id, hasOverview).map((section) => gallerySeriesLink(section, route));
     return `<div class="st-gallery-series-index__group">
       <h3 id="${headingId}">${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></h3>
       <ul aria-labelledby="${headingId}">${links.join("\n")}</ul>
@@ -1250,7 +1253,7 @@ function renderGallery(source) {
       ${groups.join("\n      ")}
     </nav>
     ${archiveAliases}
-    ${gallerySeriesIndex()}
+    ${gallerySeriesDirectory(pages)}
   </div>
 </section>${showcaseHubLinks()}`;
   pages.set(galleryRoute, `<section aria-labelledby="st-gallery-title" class="st-gallery-page st-gallery-page--albums">${hero}${galleryIndex}</section>`);
@@ -1633,7 +1636,8 @@ const photoStorySources = [
   "src/showcase-pages.js", "src/photo-stories.js", "src/portfolio-stories.js", "src/garment-collections.js", "src/commission-stories.js",
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
-  "src/december-still-studies.js"
+  "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
+  "src/showroom-pairings.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -1753,7 +1757,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const searchMetaTags = Object.entries(agentSearchMetadata)
     .map(([name, value]) => `<meta name="agent:${name}" content="${xmlEscape(value)}">`)
     .join("");
-  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain">${searchMetaTags}`;
+  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="describedby" href="/search-index.json" type="application/json">${searchMetaTags}`;
   const business = {
     "@type": ["LocalBusiness", "ClothingStore"],
     "@id": "https://sttailor.com/#business",
@@ -1829,17 +1833,21 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
       });
       webPage.isPartOf = { "@id": `${galleryUrl}#webpage` };
     } else {
-      webPage.hasPart = galleryAlbums.map(({ route: albumRoute }) => ({
-        "@id": `https://sttailor.com${albumRoute}#webpage`
+      webPage.hasPart = galleryAlbums.map(({ route: albumRoute, subjects }) => ({
+        "@type": "CollectionPage", "@id": `https://sttailor.com${albumRoute}#webpage`,
+        description: subjects.join(" | ")
       }));
     }
     const entries = album
       ? galleryAlbumSections(album.id, body.includes(`id="${galleryOverview.id}"`)).map((section) => ({ ...section, route: `${route}#${section.id}` }))
       : galleryAlbums;
-    const items = entries.map(({ route: href, labels: [name, alternateName] }, index) => ({
-      "@type": "ListItem", position: index + 1, name, alternateName,
-      url: `https://sttailor.com${href}`
-    }));
+    const items = entries.map(({ route: href, labels: [name, alternateName] }, index) => {
+      const url = `https://sttailor.com${href}`;
+      return {
+        "@type": "ListItem", position: index + 1, name, alternateName, url,
+        item: album ? { "@type": "WebPageElement", "@id": url } : { "@id": `${url}#webpage` }
+      };
+    });
     const listId = `${canonical}#${album ? "photo-series" : "images"}`;
     graph.push({
       "@type": "ItemList",
@@ -2202,14 +2210,30 @@ const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Ta
 const routeStyles = {};
 const routeProjectSymbols = projectSymbols.filter((symbol) => !usedBySiteScript(symbol));
 const legacyPageSymbols = ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5"];
+const pageBundles = new Map();
+function pageStyles(tokens) {
+  const omitted = routeProjectSymbols.filter((symbol) => !tokens.has(symbol));
+  const cacheKey = omitted.join(" ");
+  if (pageBundles.has(cacheKey)) return pageBundles.get(cacheKey);
+  const trimmed = minifyCss({
+    filename: "site.css", code: Buffer.from(productionCss), minify: true,
+    unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...omitted]
+  }).code;
+  // Pruning the last selector using an animation leaves its keyframes behind.
+  // Only remove names that appear once, at their definition.
+  const css = trimmed.toString();
+  const unusedAnimations = Array.from(css.matchAll(/@keyframes (st[\w-]+)\{/g), ([, name]) => name)
+    .filter(name => css.indexOf(name) === css.lastIndexOf(name) && !siteScript.includes(name));
+  const bundle = unusedAnimations.length ? minifyCss({
+    filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
+  }).code : trimmed;
+  pageBundles.set(cacheKey, bundle);
+  return bundle;
+}
 function buildGuideStyles(pages) {
   const markup = pages.map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
   // A path or longer class name can mention a symbol that never matches any guide.
-  const guideTokens = markupSymbols(markup);
-  return minifyCss({
-    filename: "site.css", code: Buffer.from(productionCss), minify: true,
-    unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...routeProjectSymbols.filter((symbol) => !guideTokens.has(symbol))]
-  }).code;
+  return pageStyles(markupSymbols(markup));
 }
 const guidePages = routes.filter(([, file]) => usesGuideLayout(file));
 const guideStyles = buildGuideStyles(guidePages.filter(([route]) => !route.startsWith(paymentMethodsRoute)));
@@ -2219,11 +2243,7 @@ for (const [route, sourceFile] of routes) {
   const pageHtml = readFileSync(pagePath, "utf8");
   let pageCss = route.startsWith(paymentMethodsRoute) ? paymentGuideStyles : guideStyles;
   if (!usesGuideLayout(sourceFile)) {
-    const pageTokens = markupSymbols(pageHtml);
-    pageCss = minifyCss({
-      filename: "site.css", code: Buffer.from(productionCss), minify: true,
-      unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...routeProjectSymbols.filter((symbol) => !pageTokens.has(symbol))]
-    }).code;
+    pageCss = pageStyles(markupSymbols(pageHtml));
   }
   const href = fingerprintedAsset("/styles/page.css", pageCss);
   writeFileSync(path.join(dist, href.slice(1)), pageCss);
@@ -2337,6 +2357,10 @@ Tìm kiếm bằng tiếng Anh hoặc tiếng Việt qua \`GET ${agentSearchEndp
 If the search service is temporarily unavailable, use the bilingual Markdown page links below. Retry after the interval in the \`Retry-After\` header if provided.
 
 Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy dùng các đường dẫn Markdown song ngữ bên dưới. Thử lại sau khoảng thời gian trong tiêu đề phản hồi \`Retry-After\` nếu có.
+
+Browsers with WebMCP can use \`search_st_tailor\` with a \`query\` containing English or Vietnamese title keywords or a page path. This read-only tool searches the current page directory locally.
+
+Trình duyệt hỗ trợ WebMCP có thể dùng \`search_st_tailor\` với tham số \`query\` là từ khóa trong tiêu đề tiếng Anh, tiếng Việt hoặc đường dẫn. Công cụ chỉ đọc danh mục trang ngay trong trình duyệt.
 
 [Bilingual page index in JSON / Danh mục trang song ngữ dạng JSON](https://sttailor.com${agentPageIndexPath})
 

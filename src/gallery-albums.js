@@ -10,12 +10,12 @@ export const galleryAlbums = [
     labels: ["Evening tailoring", "Lễ phục"],
     subjects: ["Tuxedos, dinner jackets and dress shirts", "Tuxedo, áo khoác dự tiệc và sơ mi lễ phục"],
     title: "Tuxedos and Evening Tailoring Photos | S.T Tailor",
-    description: "See black tuxedos, dinner jackets, dress shirts and ceremonial tailoring from the S.T Tailor photo archive in Ho Chi Minh City.",
-    descriptionVi: "Xem tuxedo đen, áo khoác dự tiệc, sơ mi lễ phục và trang phục nghi lễ qua ảnh của S.T Tailor tại TP. Hồ Chí Minh.",
+    description: "See black tuxedos, dinner jackets and ceremonial tailoring at S.T Tailor in Ho Chi Minh City, with close views of a white pleated dress shirt.",
+    descriptionVi: "Xem tuxedo đen, áo khoác dự tiệc và trang phục nghi lễ của S.T Tailor tại TP. Hồ Chí Minh, cùng ảnh cận cảnh sơ mi lễ phục trắng xếp ly.",
     cover: "2026/09/st-tailor-gallery-brocade-dinner-jacket.jpg",
     introduction: [
-      "Compare a black tuxedo’s satin lapels with the textured face of a dinner jacket, then look at how a pleated shirt or a patterned waistcoat changes the ensemble. The album includes formalwear on the stand and examples worn after dark.",
-      "Hãy so sánh ve satin của tuxedo đen với bề mặt dệt nổi của áo khoác dự tiệc, rồi quan sát cách sơ mi xếp ly hay ghi-lê họa tiết làm thay đổi tổng thể. Album có ảnh lễ phục trên ma-nơ-canh và những bộ đồ được mặc trong khung cảnh buổi tối."
+      "Compare the satin lapels of a black tuxedo with the textured cloth of a dinner jacket. On the white shirt, follow the narrow pleats from the collar down to the seam across the chest panel. Photographs on the stand and after dark show how a pleated shirt or a patterned waistcoat changes the ensemble.",
+      "So sánh ve satin của tuxedo đen với bề mặt dệt nổi của áo khoác dự tiệc. Trên sơ mi trắng, hãy nhìn dọc theo các nếp ly nhỏ từ cổ áo đến đường may ngang ở mép dưới mảng ngực. Ảnh lễ phục trên ma-nơ-canh và ảnh chụp buổi tối cho thấy sơ mi xếp ly hay ghi-lê họa tiết làm thay đổi tổng thể ra sao."
     ],
     related: ["/san-pham/tuxedo-den-ve-sam/", "/san-pham/so-mi-le-phuc-xep-ly/", "/san-pham/ao-le-phuc-do-ruou-co-dung/"]
   },
@@ -32,7 +32,7 @@ export const galleryAlbums = [
       "Full-length photographs show the balance of each suit, while the side and back views reveal how the jacket falls. Close views make it easier to compare notch and peak lapels, pocket placement and the overlap of a double-breasted front.",
       "Ảnh toàn thân cho thấy tỷ lệ của từng bộ suit, còn góc nghiêng và góc sau giúp quan sát độ rủ của áo khoác. Ảnh cận cảnh cho phép so sánh ve chữ K, ve nhọn, vị trí túi và độ chồng của hai thân trước trên áo hai hàng khuy."
     ],
-    related: [sandSlubJacket, "/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
+    related: ["/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-khuyet-khuy/", sandSlubJacket, "/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
   },
   {
     id: "womenswear",
@@ -47,7 +47,7 @@ export const galleryAlbums = [
       "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. The fitting photographs and film show how the hem and balance change as the wearer moves. On the champagne wrap dress, look at where the waist tie holds the two front panels together. For embroidered dresses and jacquard jackets, see the silk and occasionwear album.",
       "Quan sát đường vai của suit trắng và độ rủ của quần ống rộng khi mặc. Ảnh và phim thử đồ cho thấy lai và độ cân bằng thay đổi ra sao khi người mặc cử động. Ở mẫu đầm quấn màu vàng kem, hãy xem vị trí đai eo giữ hai vạt trước. Album lụa và trang phục dự tiệc có thêm ảnh đầm thêu và áo khoác jacquard."
     ],
-    related: ["/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
+    related: ["/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/", "/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
   },
   {
     id: "occasionwear",
@@ -77,7 +77,7 @@ export const galleryAlbums = [
       "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder. In the crimson and petrol-blue series, look at how the motifs meet the shoulder seam and follow the curved hem.",
       "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống. Trong các bộ ảnh sơ mi đỏ thẫm và xanh cổ vịt, hãy quan sát họa tiết ở đường ráp vai và dọc đường lai cong."
     ],
-    related: ["/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+    related: ["/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/", "/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
   },
   {
     id: "trousers",
@@ -104,8 +104,8 @@ export const galleryAlbums = [
     descriptionVi: "Xem cách S.T Tailor tạo dáng áo khoác, từ đường chỉ lược, đường vai và độ cuộn ve đến khuy tay và túi ngoài.",
     cover: "2026/09/st-tailor-gallery-shoulder-lapel-detail.jpg",
     introduction: [
-      "Basting stitches make parts of the construction visible before the garment is finished. Compare the temporary stitches with the line of a completed lapel and the edge of a jetted pocket. The lining album shows how the inside of a jacket is finished.",
-      "Đường chỉ lược để lộ một phần kết cấu trước khi áo hoàn thiện. Hãy đối chiếu đường lược với đường nét của ve áo đã làm xong và mép túi viền. Album lớp lót cho thấy cách hoàn thiện mặt trong áo khoác."
+      "Basting stitches show how a jacket takes shape before the final seams are sewn. Follow the curve of the sleeve head at the shoulder, then trace the seam down to the cuff buttons. Compare the roll of a finished lapel with the straight edge of a jetted pocket. The lining album shows the work inside the jacket.",
+      "Đường chỉ lược cho thấy áo khoác dần thành hình trước khi thợ may ráp cố định. Hãy nhìn theo đường cong của đầu tay áo ở vai rồi lần theo đường ráp đến hàng khuy ở cửa tay. Đối chiếu độ cuộn của ve áo đã hoàn thiện với mép thẳng của túi viền. Album lớp lót cho thấy cách hoàn thiện mặt trong áo."
     ],
     related: [navySleeveSeam, blackSuitLapel, "/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
   },
@@ -115,12 +115,12 @@ export const galleryAlbums = [
     labels: ["Jacket linings and inside pockets", "Lớp lót và túi trong áo khoác"],
     subjects: ["Patterned linings, facings and pocket welts", "Lót họa tiết, nẹp đáp và viền miệng túi"],
     title: "Jacket Linings and Inside Pockets | S.T Tailor Gallery",
-    description: "See gold, crimson and floral jacket linings, facings and welted inside pockets in photographs from S.T Tailor in Ho Chi Minh City.",
-    descriptionVi: "Xem lớp lót ánh vàng, đỏ thẫm và họa tiết hoa, cùng nẹp đáp và túi trong viền của áo khoác S.T Tailor tại TP. Hồ Chí Minh.",
+    description: "Compare ivory and crimson pocket welts, navy facings and gold, floral or crane-patterned jacket linings at S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "So sánh viền túi trong màu ngà và đỏ thẫm, nẹp đáp xanh navy cùng lớp lót ánh vàng, họa tiết hoa hoặc chim hạc tại S.T Tailor, TP. Hồ Chí Minh.",
     cover: "2026/09/st-tailor-gallery-jacket-lining-mannequin.jpg",
     introduction: [
-      "See how a gold-toned lining meets the navy facing and how a light pocket welt sits against figured cloth. The photographs show the scale of floral and crane motifs across a full lining and their placement at seams and pocket openings.",
-      "Quan sát lớp lót ánh vàng tiếp giáp với nẹp đáp xanh navy và cách viền túi sáng nằm trên nền vải dệt hoa văn. Ảnh cho thấy tỷ lệ họa tiết hoa và chim hạc trên cả tấm lót, cũng như vị trí của chúng ở đường ráp và miệng túi."
+      "An ivory welt almost disappears against a matching lining. On a navy facing, the same pale edge outlines the pocket. Compare the gold-toned lining with the floral and crane patterns, first across the open jacket and then where the motifs meet a seam or the crimson edge of a pocket.",
+      "Viền túi màu ngà gần như hòa vào lớp lót cùng màu. Trên nẹp đáp xanh navy, đường viền sáng lại làm nổi rõ miệng túi. Hãy so sánh lớp lót ánh vàng với các mẫu lót họa tiết hoa và chim hạc khi mở rộng hai vạt áo, rồi nhìn gần chỗ họa tiết chạm đường ráp hoặc viền túi đỏ thẫm."
     ],
     related: ["/gallery/ky-thuat-may-ao-khoac/", "/gallery/thu-vien-chat-lieu/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/san-pham/ao-khoac-navy-lot-vang/chon-sac-lot-canh-vai-ngoai/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/"]
   },
@@ -137,7 +137,7 @@ export const galleryAlbums = [
       "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. The album brings together Vitale Barberis Canonico sample books, silk, linings and the references the showroom uses when discussing colour and drape.",
       "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Album tập hợp sổ mẫu Vitale Barberis Canonico, lụa, vải lót và những mẫu nhà may dùng khi trao đổi về màu sắc và độ rủ."
     ],
-    related: ["/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/vien-tui-tren-hai-nen-lot/", "/du-an/buoi-tu-van-may-do/doi-chieu-ma-vai/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
   },
   {
     id: "fitting",
@@ -152,7 +152,7 @@ export const galleryAlbums = [
       "These photographs show the tailor comparing measurements with the garment on the wearer. Look at how the shoulder settles, how the two front edges fall and where the tailor marks a change. For seated and reaching checks, see the companion album.",
       "Các ảnh cho thấy thợ may đối chiếu số đo với trang phục khi khách mặc thử. Hãy quan sát đường vai, độ rủ của hai vạt trước và vị trí thợ may đánh dấu để chỉnh. Album kế bên ghi lại bước kiểm tra khi ngồi và đưa tay."
     ],
-    related: ["/gallery/thu-do-khi-cu-dong/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
+    related: ["/du-an/buoi-thu-suit-navy/tay-ao-khi-co-khuyu/", "/gallery/thu-do-khi-cu-dong/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
   },
   {
     id: "fit-in-motion",
@@ -160,14 +160,14 @@ export const galleryAlbums = [
     labels: ["Fit in motion", "Thử phom khi cử động"],
     subjects: ["Seated fit, forward reach and sleeve movement", "Phom khi ngồi, đưa tay và cử động tay áo"],
     title: "Suit Fittings in Motion | S.T Tailor Gallery",
-    description: "See what changes when a client sits, reaches or turns during a tailored jacket fitting at S.T Tailor in Ho Chi Minh City.",
-    descriptionVi: "Quan sát phom áo khoác thay đổi thế nào khi khách ngồi, đưa tay hoặc xoay người trong buổi thử tại S.T Tailor.",
+    description: "See how a jacket sleeve folds at the elbow and how the shoulder moves as a client sits, reaches or turns during an S.T Tailor fitting in Ho Chi Minh City.",
+    descriptionVi: "Xem nếp gấp ở khuỷu tay và chuyển động của vai áo khi khách ngồi, đưa tay hoặc xoay người trong buổi thử đồ tại S.T Tailor, TP. Hồ Chí Minh.",
     cover: "2026/11/st-tailor-navy-blazer-fitting-forward-reach.webp",
     introduction: [
-      "Compare the navy blazer at rest and with the wearer’s arm extended. On the pale grey jacket, the open armhole reveals how the shoulder moves as the client turns before the sleeves are set.",
-      "Hãy so sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Ở áo khoác xám nhạt chưa tra tay, vòng nách còn mở cho thấy vai áo chuyển động ra sao khi khách xoay người."
+      "Compare the navy blazer at rest and with the wearer’s arm extended. The side views show where folds form at the elbow as the client bends his arm. On the pale grey jacket, the open armhole reveals how the shoulder moves when the client turns before the sleeves are set.",
+      "So sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Góc chụp nghiêng cho thấy vị trí các nếp gấp hình thành khi khách gập khuỷu tay. Ở áo khoác xám nhạt chưa tra tay, vòng nách còn mở cho thấy vai áo chuyển động ra sao khi khách xoay người."
     ],
-    related: ["/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
+    related: ["/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
   },
   {
     id: "appointments",
@@ -182,7 +182,7 @@ export const galleryAlbums = [
       "Meet the showroom’s tailoring consultants and follow a commission from a private appointment and a look through fabric swatches to the handover. The collection guide explains what to check when you pick up the finished pieces.",
       "Album giới thiệu đội ngũ tư vấn may đo và ghi lại các bước từ buổi hẹn riêng, trao đổi về mẫu vải đến bàn giao trang phục. Cẩm nang nhận đồ hướng dẫn bạn kiểm tra từng món đã hoàn thiện khi đến lấy."
     ],
-    related: ["/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/tu-ke-vai-den-gia-treo/", "/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
   },
   {
     id: "client-portraits",
@@ -197,7 +197,7 @@ export const galleryAlbums = [
       "See how clients wear tailored jackets, shirts and suits in the showroom and outdoors. A roll-neck changes the neckline of a grey jacket, while a patterned tie or a different pair of shoes can shift the balance of the whole outfit.",
       "Xem cách khách phối áo khoác, sơ mi và suit may đo tại nhà may và ngoài trời. Áo cổ lọ làm thay đổi đường nét quanh cổ áo khoác xám, còn cà vạt họa tiết hoặc một đôi giày khác có thể thay đổi tỷ lệ của cả bộ trang phục."
     ],
-    related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
+    related: ["/du-an/trang-phuc-khi-mac/so-mi-trang-va-so-mi-anh-vang/", "/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
   },
   {
     id: "stagewear",
@@ -218,16 +218,16 @@ export const galleryAlbums = [
     id: "showroom",
     slug: "khong-gian-nha-may",
     labels: ["The showroom", "Không gian nhà may"],
-    subjects: ["The entrance, garment rail and consultation table", "Lối vào, giá treo trang phục và bàn tư vấn"],
-    title: "S.T Tailor Showroom Photos on Le Thanh Ton",
-    description: "See the entrance, cloth wall, garment displays and consultation space at S.T Tailor, 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward.",
-    descriptionVi: "Xem lối vào, tủ vải, khu trưng bày và bàn tư vấn tại S.T Tailor, Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định.",
+    subjects: ["The entrance, jacket displays, ties and pocket squares", "Lối vào, khu trưng bày áo khoác, cà vạt và khăn túi ngực"],
+    title: "S.T Tailor Showroom and Suit Displays on Le Thanh Ton",
+    description: "Find the entrance to S.T Tailor at 258 Le Thanh Ton, Tan Dinh Ward. See the first-floor cloth wall, suit displays, patterned ties and pocket squares.",
+    descriptionVi: "Tìm lối vào S.T Tailor tại 258 Lê Thánh Tôn, Phường Tân Định. Xem tủ vải, khu trưng bày suit, cà vạt họa tiết và khăn túi ngực trên lầu 1.",
     cover: "2026/09/st-tailor-showroom-exterior-evening.jpg",
     introduction: [
-      "Follow the photographs from the street-level entrance to the first-floor showroom at 258 Le Thanh Ton. Inside, the garment rail, cloth wall and consultation table show where clients compare fabrics and look at finished work before a fitting.",
-      "Theo ảnh từ lối vào ở mặt đường lên nhà may tại lầu 1, số 258 Lê Thánh Tôn. Bên trong, giá treo, tủ vải và bàn tư vấn là nơi khách xem mẫu vải và trang phục đã hoàn thiện trước buổi thử đồ."
+      "Follow the photographs from the street entrance at 258 Le Thanh Ton to the first-floor showroom. At the consultation table, compare samples from the cloth wall with finished jackets on the rail. On the navy jacket, see how the yellow pocket square picks up a small patch of colour in the patterned tie.",
+      "Theo ảnh từ lối vào ở mặt đường số 258 Lê Thánh Tôn lên nhà may tại lầu 1. Ở bàn tư vấn, bạn có thể so mẫu vải lấy từ tủ với những chiếc áo khoác đã may xong trên giá. Trên áo khoác xanh navy, chiếc khăn túi ngực màu vàng cùng tông với một chi tiết nhỏ trên cà vạt họa tiết."
     ],
-    related: [geometricTieReverse, greyJacketDottedTie, "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
+    related: [geometricTieReverse, greyJacketDottedTie, "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/du-an/buoi-tu-van-may-do/", "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
 
@@ -240,6 +240,9 @@ export const galleryGroups = [
 
 // Series keep their original fragment when moving to a more specific album.
 export const gallerySeriesMoves = new Map([
+  ["buoi-tu-van-may-do", "appointments"],
+  ["ca-vat-va-khan-vang", "showroom"],
+  ["cai-khuy-ao-khoac-tren-ma-no-canh", "jacket-craft"],
   ["hoa-tiet-o-co-va-cua-tay", "occasionwear"],
   ["dam-mau-dao-theu-la", "occasionwear"],
   ["duong-ve-va-nap-tui-ao-jacquard", "occasionwear"],

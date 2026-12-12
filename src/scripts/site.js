@@ -1,12 +1,5 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
-const breadcrumbTrail = document.querySelector(".st-breadcrumb__trail--deep");
-breadcrumbTrail?.addEventListener("focusin", ({ target }) => {
-  if (target.matches("a:focus-visible") && window.matchMedia("(max-width: 600px)").matches) {
-    // A partially visible link can receive focus without Edge scrolling the strip.
-    target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-  }
-});
 const directoryFinder = document.querySelector("[data-directory-finder]");
 if (directoryFinder) {
   const directory = directoryFinder.closest(".st-footer-directory");
@@ -47,38 +40,53 @@ if (directoryFinder) {
 
     const translatedStatus = document.createElement("span");
     translatedStatus.lang = "vi";
+    if (!count) {
+      translatedStatus.textContent = "Bạn thử tìm bằng ít từ hơn hoặc xóa từ khóa để xem tất cả các mục.";
+      status.replaceChildren("No pages found. Try fewer words or clear the search to browse all sections. ", translatedStatus);
+      return;
+    }
     const message = shown < count ? `Showing ${shown} of ${count} pages.` : `${count} ${count === 1 ? "page found" : "pages found"}.`;
     translatedStatus.textContent = shown < count ? `Hiển thị ${shown} trong ${count} trang.` : `Tìm thấy ${count} trang.`;
     status.replaceChildren(message, " ", translatedStatus);
   };
 
-  const updateDirectory = () => {
-    const value = input.value.trim();
+  // Both the visible finder and browser assistants use the links in this
+  // document. Queries never leave the browser or depend on a remote index.
+  const findPages = (value) => {
     const path = directoryPath(value);
     const query = searchable(path ?? value);
-    const hasQuery = Boolean(path || query);
-    clear.disabled = input.value.length === 0;
-    groups.hidden = hasQuery;
-    results.hidden = true;
-    links.replaceChildren();
-    status.replaceChildren();
-    if (!hasQuery) return;
+    if (!path && !query) return [];
 
     pages ??= [...groups.querySelectorAll("li > a")].map((link) => {
-      const fields = [link.firstChild.textContent, link.querySelector("[lang='vi']").textContent, link.pathname].map(searchable);
-      return { item: link.parentElement, path: link.pathname, fields, words: fields.join(" ").split(" ") };
+      const en = link.firstChild.textContent.trim();
+      const vi = link.querySelector("[lang='vi']").textContent.trim();
+      const fields = [en, vi, link.pathname].map(searchable);
+      return { item: link.parentElement, en, vi, path: link.pathname, fields, words: fields.join(" ").split(" ") };
     });
     const exactPage = pages.find((page) => page.path === path);
+    if (exactPage) return [exactPage];
     const matchRank = ({ fields }) => {
       if (fields.includes(query)) return 0;
       if (fields.some((field) => field.startsWith(`${query} `))) return 1;
       if (fields.some((field) => ` ${field} `.includes(` ${query} `))) return 2;
       return 3;
     };
-    const terms = query.split(" ");
-    matches = exactPage ? [exactPage] : pages.filter(({ words }) =>
+    const terms = [...new Set(query.split(" "))];
+    const found = pages.filter(({ words }) =>
       query && terms.every((term) => words.some((word) => word.startsWith(term))));
-    matches.sort((left, right) => matchRank(left) - matchRank(right));
+    return found.sort((left, right) => matchRank(left) - matchRank(right));
+  };
+
+  const updateDirectory = () => {
+    const value = input.value.trim();
+    const hasQuery = Boolean(directoryPath(value) || searchable(value));
+    clear.disabled = input.value.length === 0;
+    groups.hidden = hasQuery;
+    results.hidden = true;
+    links.replaceChildren();
+    status.replaceChildren();
+    if (!hasQuery) return;
+    matches = findPages(value);
     appendDirectoryResults();
   };
 
@@ -94,6 +102,36 @@ if (directoryFinder) {
   });
   updateDirectory();
   directoryFinder.hidden = false;
+
+  if (typeof document.modelContext?.registerTool === "function") {
+    try {
+      document.modelContext.registerTool({
+        name: "search_st_tailor",
+        description: "Find public S.T Tailor pages by English or Vietnamese title keywords, URL or path. Vietnamese accents are optional. Returns up to eight bilingual titles and links to HTML and Markdown.",
+        inputSchema: {
+          type: "object", required: ["query"], additionalProperties: false,
+          properties: { query: { type: "string", minLength: 1, maxLength: 300 } }
+        },
+        execute(input) {
+          const value = input?.query;
+          if (typeof value !== "string" || !value.trim() || value.length > 300) {
+            return { error: "Enter a page title, keywords or a path of up to 300 characters." };
+          }
+          const found = findPages(value.trim());
+          return {
+            total: found.length,
+            pages: found.slice(0, 8).map(({ en, vi, path }) => ({
+              en, vi, url: "https://sttailor.com" + path, markdown: "https://sttailor.com" + path + "index.md"
+            })),
+            index: "https://sttailor.com/search-index.json"
+          };
+        },
+        annotations: { readOnlyHint: true }
+      });
+    } catch {
+      // An unavailable experimental interface must not interrupt navigation.
+    }
+  }
 }
 
 if (toggle && nav) {
