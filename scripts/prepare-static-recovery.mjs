@@ -3,8 +3,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { skillFiles } from "../src/agent-skills.js";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
-import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
+import { recoveryRedirects } from "./recovery-redirects.mjs";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
@@ -39,35 +38,18 @@ for (const endpoint of [agentApiCatalogPath, agentSearchDescriptionPath]) {
   await writeFile(path, await agentApiResponse(endpoint, "GET").text(), "utf8");
 }
 
-const redirects = new Map(renamedMedia);
+const mediaRoot = join(assets, "media");
+const mediaPaths = (await readdir(mediaRoot, { recursive: true, withFileTypes: true }))
+  .filter(entry => entry.isFile())
+  .map(entry => relative(mediaRoot, join(entry.parentPath, entry.name)).split(sep).join("/"));
+const { aliases, redirects, uploadRoutes } = recoveryRedirects(manifest.routes, mediaPaths);
 const publishedRoutes = new Set(manifest.routes);
 // The zone rewrites exact Markdown requests before the Static Assets redirect lookup.
-for (const [from, to] of [...legacyRoutes, ...legacyIndexRedirects(publishedRoutes)]) {
+for (const [from, to] of aliases) {
   const targetFile = publishedRoutes.has(to) ? null : await stat(join(assets, to.slice(1)), { throwIfNoEntry: false });
   if (!publishedRoutes.has(to) && !targetFile?.isFile()) throw new Error(`Unpublished legacy target ${from} → ${to}`);
-  for (const alias of [from.slice(0, -1), from]) {
-    if (publishedRoutes.has(from) || (redirects.has(alias) && redirects.get(alias) !== to)) {
-      throw new Error(`Conflicting legacy alias ${alias}`);
-    }
-    redirects.set(alias, to);
-  }
-}
-// Static Assets otherwise uses temporary redirects for permanent canonical URLs.
-for (const route of manifest.routes) {
-  if (route !== "/") redirects.set(route.slice(0, -1), route);
-  redirects.set(`${route}index.html`, route);
-}
-// Use exact published filenames so missing uploads and private paths still return 404.
-const mediaRoot = join(assets, "media");
-for (const entry of await readdir(mediaRoot, { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile()) continue;
-  const mediaPath = relative(mediaRoot, join(entry.parentPath, entry.name)).split(sep).join("/");
-  const from = `${legacyUploadsPrefix}${mediaPath}`;
-  const to = legacyUploadTarget(from);
-  if (to && !redirects.has(from)) redirects.set(from, to);
 }
 const redirectRules = [...redirects].map(([from, to]) => `${from} ${to} 301`);
-if (redirectRules.length > 2000) throw new Error("The static release exceeds Cloudflare's exact redirect limit.");
 await writeFile(join(assets, "_redirects"), `${redirectRules.join("\n")}\n`, "utf8");
 
 const revalidate = "public, max-age=0, must-revalidate";
@@ -213,8 +195,10 @@ config.assets.directory = assets;
 // The original video stays available from Static Assets during Worker quota exhaustion.
 // Direct requests for the error document must retain the same 404 status as missing routes.
 config.assets.run_worker_first = [
-  "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html", fittingFilm.playback
+  "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html", fittingFilm.playback,
+  ...uploadRoutes
 ];
+if (config.assets.run_worker_first.length > 100) throw new Error("Too many Worker-first paths in static recovery.");
 config.assets.not_found_handling = "404-page";
 config.assets.html_handling = "auto-trailing-slash";
 await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));

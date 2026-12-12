@@ -2,7 +2,8 @@ import test from "node:test";
 import { createHash } from "node:crypto";
 import { publicSkills, skillFiles, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { recoveryRedirects } from "./recovery-redirects.mjs";
 import worker from "../src/worker.js";
 import wwwWorker from "../src/www-redirect.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
@@ -601,12 +602,30 @@ test("retired social preview URLs resolve to the current JPEGs for those photogr
   }
 });
 
+test("the static release fits the redirect budget without wildcard redirects for missing images", async () => {
+  const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
+  const paths = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
+    .map(path => path.replaceAll("\\", "/"));
+  const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
+  assert.ok(redirects.size <= 2000);
+  assert.ok(uploadRoutes.length + 7 <= 100);
+  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/12/*"));
+  assert.ok(uploadRoutes.every(pattern => /^\/wp-content\/uploads\/\d{4}\/\d\d\/\*$/.test(pattern)));
+  assert.ok([...redirects.keys()].every(from => !from.includes("*")));
+  for (const route of routes) {
+    assert.equal(redirects.get(route + "index.html"), route);
+    if (route !== "/") assert.equal(redirects.get(route.slice(0, -1)), route);
+  }
+  assert.equal(redirects.get("/wp-content/uploads/2026/06/store-sttailor-1.webp"), "/media/2026/06/store-sttailor-1.webp");
+  assert.throws(() => recoveryRedirects(Array.from({ length: 1001 }, (_, i) => `/test-${i}/`), []), /2000/);
+});
+
 test("legacy uploads redirect only to an existing original image", async () => {
   const requestedPaths = [];
   const uploadsEnv = { ASSETS: { fetch: async (request) => {
     const { pathname, search } = new URL(request.url);
     requestedPaths.push([pathname, search, request.method]);
-    if (pathname === "/media/2026/06/store-sttailor-1.webp") {
+    if (pathname === "/media/2026/06/store-sttailor-1.webp" || pathname === "/media/2026/12/st-tailor-navy-yellow-buttonhole.webp") {
       return new Response(null, { headers: { "Content-Type": "image/webp" } });
     }
     if (pathname === "/media/2026/06/file-with-html.webp") {
@@ -622,7 +641,12 @@ test("legacy uploads redirect only to an existing original image", async () => {
     assert.equal(redirect.status, 301, method);
     assert.equal(redirect.headers.get("Location"), "https://sttailor.com/media/2026/06/store-sttailor-1.webp?source=old");
   }
+  const native = await fetchPath("/wp-content/uploads/2026/12/st-tailor-navy-yellow-buttonhole.webp?source=photo", "HEAD");
+  assert.equal(native.status, 301);
+  assert.equal(native.headers.get("Location"), "https://sttailor.com/media/2026/12/st-tailor-navy-yellow-buttonhole.webp?source=photo");
   for (const pathname of [
+    "/wp-content/uploads/2026/12/missing.jpg",
+    "/wp-content/uploads/2026/12/private-record.pdf",
     "/wp-content/uploads/2026/06/missing.jpg",
     "/wp-content/uploads/2026/06/file-with-html.webp",
     "/wp-content/uploads/2026/06/private-record.pdf",
@@ -636,6 +660,8 @@ test("legacy uploads redirect only to an existing original image", async () => {
   assert.deepEqual(requestedPaths.filter(([pathname]) => pathname !== "/not-found"), [
     ["/media/2026/06/store-sttailor-1.webp", "", "HEAD"],
     ["/media/2026/06/store-sttailor-1.webp", "", "HEAD"],
+    ["/media/2026/12/st-tailor-navy-yellow-buttonhole.webp", "", "HEAD"],
+    ["/media/2026/12/missing.jpg", "", "HEAD"],
     ["/media/2026/06/missing.jpg", "", "HEAD"],
     ["/media/2026/06/file-with-html.webp", "", "HEAD"]
   ]);
