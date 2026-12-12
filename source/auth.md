@@ -1,4 +1,6 @@
-# Public access to S.T Tailor
+# Auth.md for S.T Tailor
+
+## Public access
 
 No account, sign-in or API key is needed to read this website. S.T Tailor does not offer online registration, checkout or a booking API.
 

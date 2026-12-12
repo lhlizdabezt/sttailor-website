@@ -50,6 +50,7 @@ test("anonymous access guide and downloadable showroom contact use public data i
       assert.ok(card.startsWith("BEGIN:VCARD\r\nVERSION:3.0\r\n") && card.endsWith("\r\nEND:VCARD\r\n"));
       for (const field of ["+84909556258", "contact.sttailor@gmail.com", "Lầu 1", "258 Lê Thánh Tôn", "Phường Tân Định", "1st Floor", "09:00–20:00", "https://www.google.com/maps/search/"]) assert.ok(card.includes(field), field);
     } else {
+      assert.match(body, /^# Auth\.md for S\.T Tailor\r?$/m);
       for (const item of ["No account", "không cần tài khoản", "search-index.json", "photo-index.json", "Retry-After"]) assert.ok(body.includes(item));
     }
   }

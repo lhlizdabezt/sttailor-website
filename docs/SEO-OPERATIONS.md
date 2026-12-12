@@ -2,7 +2,7 @@
 
 ## Finding a page when hosted search is unavailable
 
-`/auth.md` explains public, read-only access in English and Vietnamese. Check that it serves UTF-8 Markdown directly and that `/llms.txt` links to it. Keep personal measurements and order details out of public indexes. On the Contact page, download `/st-tailor.vcf` in Edge and compare its unfolded UTF-8 address, hours, phone and map pin with the visible details. Treat it as a contact file outside the page sitemap.
+`/auth.md` explains public, read-only access in English and Vietnamese. Include `Auth.md` in the first-level heading so that Cloudflare Agent Readiness can identify the document. Check that it serves UTF-8 Markdown directly and that `/llms.txt` links to it. Keep personal measurements and order details out of public indexes. On the Contact page, download `/st-tailor.vcf` in Edge and compare its unfolded UTF-8 address, hours, phone and map pin with the visible details. Treat it as a contact file outside the page sitemap.
 
 The [photograph index](https://sttailor.com/photo-index.json) lists each Gallery view once. Filter `caption.en` and `caption.vi` and use `url` to open the album at the photograph or close-up link. The `image` URL points to the published file. The search field requests the index only after the visitor types. The garment and project searches use the cards already present on each page.
 
