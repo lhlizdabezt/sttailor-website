@@ -12,7 +12,7 @@ export function clientCareFailures(html, payment = false) {
     for (const removed of ["st-payment-hero", "st-payment-intro", "st-payment-compliance", "st-payment-gallery-suite", "st-payment-security", "st-payment-terms", "st-policy-refund-link"]) {
       if (main.includes(removed)) failures.push(`Removed payment band remains: ${removed}`);
     }
-    for (const expected of ['<h1 id="st-methods-title">PAYMENT METHODS', "PHƯƠNG THỨC THANH TOÁN", "Vietnamese dong (VND) only", "chỉ nhận tiền mặt bằng đồng Việt Nam (VND)", 'id="st-payment-wallets"', "NFC MOBILE PAYMENTS", "Apple Pay", "Google Pay", "Samsung Pay"]) {
+    for (const expected of ['<h1 id="st-methods-title">Payment methods', "Phương thức thanh toán", "Vietnamese dong (VND) only", "chỉ nhận tiền mặt bằng đồng Việt Nam (VND)", 'id="st-payment-wallets"', "Contactless payments with NFC", "Thanh toán chạm qua NFC", "Apple Pay", "Google Pay", "Samsung Pay"]) {
       if (!main.includes(expected)) failures.push(`Payment channel or bilingual cash information missing: ${expected}`);
     }
     const cards = main.match(/<article\b[^>]* id="st-payment-cards"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";

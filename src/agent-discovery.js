@@ -156,7 +156,7 @@ const searchDescription = {
       get: {
         operationId: photoIndexOperation,
         summary: "Look up photographs by their bilingual captions",
-        description: "Filter captions locally. Use url for the Gallery page and fragment, or image for the photograph. Dimensions are in pixels.",
+        description: "Filter captions locally. Use url for the Gallery position, image for the photograph, and showcase for an associated garment or project when available. Dimensions are in pixels.",
         responses: {
           "200": {
             description: "All public Gallery photographs, including close-ups, exactly once.",
@@ -169,6 +169,7 @@ const searchDescription = {
                   properties: {
                     url: { type: "string", format: "uri" },
                     image: { type: "string", format: "uri" },
+                    showcase: { type: "string", format: "uri", description: "A public garment or project page displaying this photograph." },
                     caption: { $ref: "#/components/schemas/BilingualText" },
                     width: { type: "integer", minimum: 1 },
                     height: { type: "integer", minimum: 1 },

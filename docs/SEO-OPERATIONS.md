@@ -6,6 +6,8 @@ The [photograph index](https://sttailor.com/photo-index.json) lists each Gallery
 
 During release verification, compare the live photo index with the built file. Test a result from an album and a close-up. Check that the complete set of album links remains usable with scripts disabled. The Gallery index and hosted AI search have separate availability.
 
+The optional `showcase` URL in each photograph record opens a garment or project with that exact image in its main content. When several articles use the same photograph, the album's own story takes priority. Test both the Gallery destination and the second link. A photograph without a showcase links back to its album. Compare these results with the read-only browser tool and check that the search phrase stays in the browser.
+
 Compare the paths in `/sitemap.xml`, `/search-index.json` and the footer directory on the deployed revision. Check a precise URL and a Vietnamese title with and without accents. Open the matching HTML and Markdown pages. The footer can search these links locally even when the hosted search endpoint returns HTTP 429.
 
 In browsers with WebMCP, the read-only `search_st_tailor` tool accepts the same text in `query` and returns up to eight bilingual matches. Record browser support separately from tests that simulate tool registration. Check the existing Cloudflare index and its current allowance before attempting a new crawl.

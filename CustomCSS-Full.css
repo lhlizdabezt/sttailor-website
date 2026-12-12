@@ -12170,11 +12170,13 @@ html body .st-lux-text-link:focus-visible {
   /* Size translations against their own English label across the legacy templates. */
   .st-site-frame h1 > [lang="vi"] {
     font-size: min(.83em, max(20px, .58em)) !important;
+    margin-block-start: clamp(12px, .46em, 22px) !important;
     line-height: 1.3 !important;
   }
 
   .st-site-frame h2 > [lang="vi"] {
     font-size: min(.94em, max(18px, .55em)) !important;
+    margin-block-start: clamp(10px, .46em, 18px) !important;
     line-height: 1.35 !important;
   }
 
@@ -13181,13 +13183,39 @@ html body .st-about-gallery-bridge__frame figure { min-height: 540px !important;
 html body .st-about-gallery-bridge__frame img { display: block !important; width: 100% !important; height: 100% !important; min-height: 540px !important; object-fit: cover !important; object-position: center !important; transition: transform .8s cubic-bezier(.2,.7,.2,1) !important; }
 html body .st-about-gallery-bridge__copy { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; padding: clamp(34px, 6vw, 88px) !important; background: linear-gradient(135deg, #472818, #28160f) !important; }
 html body .st-about-gallery-bridge__copy .st-lux-eyebrow { margin: 0 0 18px !important; color: #eec995 !important; -webkit-text-fill-color: #eec995 !important; font-size: var(--st-eyebrow-size) !important; letter-spacing: .075em !important; }
-html body .st-about-gallery-bridge__copy strong { display: block !important; max-width: 520px !important; color: #fff8ef !important; -webkit-text-fill-color: #fff8ef !important; font: 500 clamp(44px, 5.2vw, 74px)/.96 var(--st-wordmark) !important; }
-html body .st-about-gallery-bridge__copy strong span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #e7bd88 !important; -webkit-text-fill-color: #e7bd88 !important; font-size: .46em !important; line-height: 1.12 !important; }
-html body .st-about-gallery-bridge__copy small { display: block !important; max-width: 500px !important; margin-top: 25px !important; color: #e8d5c1 !important; -webkit-text-fill-color: #e8d5c1 !important; font: 400 clamp(15px, 1.35vw, 18px)/1.68 var(--st-vietnamese) !important; }
+html body .st-about-gallery-bridge__copy .st-lux-eyebrow > [lang="vi"] { display: block; margin-block-start: 4px; letter-spacing: .025em; }
+html body .st-about-gallery-bridge__copy strong { display: block !important; color: #fff8ef !important; -webkit-text-fill-color: #fff8ef !important; font: 500 clamp(44px, 5.2vw, 74px)/1.08 var(--st-wordmark) !important; text-wrap: balance; }
+html body .st-about-gallery-bridge__copy strong span[lang="vi"] { display: block !important; margin-top: 18px !important; color: #e7bd88 !important; -webkit-text-fill-color: #e7bd88 !important; font-size: .46em !important; line-height: 1.35 !important; }
+html body .st-about-gallery-bridge__copy small { display: block !important; margin-top: 25px !important; color: #e8d5c1 !important; -webkit-text-fill-color: #e8d5c1 !important; font: 400 clamp(16px, 1.35vw, 18px)/1.68 var(--st-vietnamese) !important; }
 html body .st-about-gallery-bridge__copy small span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #d6b390 !important; -webkit-text-fill-color: #d6b390 !important; }
-html body .st-about-gallery-bridge__copy b { display: inline-flex !important; flex-wrap: wrap; align-items: center !important; gap: 6px 12px !important; margin-top: 34px !important; padding: 14px 18px !important; border: 1px solid #e7bf8a !important; color: #fff8ef !important; -webkit-text-fill-color: #fff8ef !important; font: 700 15px/1.35 var(--st-vietnamese) !important; letter-spacing: .045em !important; }
-html body .st-about-gallery-bridge__copy b span[lang="vi"] { color: #eacb9e !important; -webkit-text-fill-color: #eacb9e !important; font: 700 14px/1.35 var(--st-vietnamese) !important; letter-spacing: 0 !important; }
-html body .st-about-gallery-bridge__copy b i { margin-left: 6px !important; color: #f4d6ab !important; font-size: 21px !important; font-style: normal !important; line-height: 0 !important; }
+/* The two gallery links reserve a column for the arrow. This keeps it centred
+   beside both translations when a label wraps on a small phone. */
+html body :is(.st-about-gallery-bridge__copy > b, .st-pricing-gallery-suite__copy > span:last-child) {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 16px;
+  max-inline-size: 100%;
+  margin-top: 30px;
+  padding: 13px 17px;
+  border: 1px solid #e5bd88;
+  color: #fff9f0;
+  -webkit-text-fill-color: currentColor;
+  font: 650 1rem/1.4 var(--st-vietnamese);
+  letter-spacing: .045em;
+  text-wrap: balance;
+}
+html body :is(.st-about-gallery-bridge__copy > b, .st-pricing-gallery-suite__copy > span:last-child) > [lang="vi"] {
+  grid-area: 2 / 1;
+  color: #edc999;
+  font: 500 .9375rem/1.4 var(--st-vietnamese);
+  letter-spacing: normal;
+}
+html body :is(.st-about-gallery-bridge__copy > b, .st-pricing-gallery-suite__copy > span:last-child) > i {
+  grid-area: 1 / 2 / 3;
+  font-size: 22px;
+  font-style: normal;
+}
 html body .st-about-gallery-bridge__frame:hover img { transform: scale(1.055) !important; }
 html body .st-about-gallery-bridge__frame:hover .st-about-gallery-bridge__copy b { background: #f0d0a0 !important; border-color: #f0d0a0 !important; color: #351d12 !important; -webkit-text-fill-color: #351d12 !important; }
 html body .st-about-gallery-bridge__frame:hover .st-about-gallery-bridge__copy b span[lang="vi"],
@@ -13222,14 +13250,10 @@ html body .st-pricing-gallery-suite__frame { display: grid !important; width: mi
 html body .st-pricing-gallery-suite__copy { display: flex !important; min-width: 0 !important; padding: clamp(34px, 4vw, 56px) !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; background: radial-gradient(circle at 18% 10%, #623821, #281710 66%) !important; }
 html body .st-pricing-gallery-suite__copy > small { color: #e7bd86 !important; -webkit-text-fill-color: #e7bd86 !important; }
 html body .st-pricing-gallery-suite__copy > small span[lang="vi"] { display: block !important; margin-top: 7px !important; font-family: var(--st-vietnamese) !important; letter-spacing: .04em !important; }
-html body .st-pricing-gallery-suite__copy > strong { display: block !important; margin-top: 22px !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; font: 500 clamp(42px, 4.4vw, 64px)/1.02 var(--st-wordmark) !important; text-wrap: balance !important; }
-html body .st-pricing-gallery-suite__copy > strong span[lang="vi"] { display: block !important; margin-top: 14px !important; color: #e6ba82 !important; -webkit-text-fill-color: #e6ba82 !important; font-size: .46em !important; line-height: 1.14 !important; }
-html body .st-pricing-gallery-suite__copy > span:last-child { display: inline-flex !important; flex-wrap: wrap; min-height: 50px !important; margin-top: 34px !important; padding: 13px 17px !important; align-items: center !important; gap: 6px 8px !important; border: 1px solid #e5bd88 !important; color: #fff9f0 !important; -webkit-text-fill-color: #fff9f0 !important; font: 700 15px/1.35 var(--st-vietnamese) !important; letter-spacing: .045em !important; }
-html body .st-pricing-gallery-suite__copy > span:last-child b { color: #edc999 !important; -webkit-text-fill-color: #edc999 !important; font: 700 14px/1.35 var(--st-vietnamese) !important; letter-spacing: 0 !important; }
-html body .st-pricing-gallery-suite__copy > span:last-child i { margin-left: 8px !important; font-size: 20px !important; font-style: normal !important; }
-html body .st-pricing-gallery-suite__media { display: grid !important; min-height: 570px !important; grid-template-columns: 1.12fr .88fr !important; gap: 3px !important; overflow: hidden !important; background: #4e2b1b !important; }
+html body .st-pricing-gallery-suite__copy > strong { display: block !important; margin-top: 22px !important; color: #fff9ef !important; -webkit-text-fill-color: #fff9ef !important; font: 500 clamp(42px, 4.4vw, 64px)/1.08 var(--st-wordmark) !important; text-wrap: balance !important; }
+html body .st-pricing-gallery-suite__copy > strong span[lang="vi"] { display: block !important; margin-top: 18px !important; color: #e6ba82 !important; -webkit-text-fill-color: #e6ba82 !important; font-size: .46em !important; line-height: 1.35 !important; }
+html body .st-pricing-gallery-suite__media { display: grid !important; min-height: 570px !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 3px !important; overflow: hidden !important; background: #4e2b1b !important; }
 html body .st-pricing-gallery-suite__media figure { margin: 0 !important; overflow: hidden !important; background: #6c4430 !important; }
-html body .st-pricing-gallery-suite__media figure:last-child { margin-block: 42px !important; }
 html body .st-pricing-gallery-suite__media img { display: block !important; width: 100% !important; height: 100% !important; min-height: 570px !important; object-fit: cover !important; filter: saturate(.82) sepia(.07) contrast(1.04) !important; transition: transform .8s cubic-bezier(.2,.72,.2,1), filter .55s ease !important; }
 html body .st-pricing-gallery-suite__frame:hover img { filter: saturate(.97) sepia(.02) contrast(1.02) !important; transform: scale(1.05) !important; }
 html body .st-pricing-gallery-suite__frame:hover .st-pricing-gallery-suite__copy > span:last-child { background: #edc893 !important; color: #351d12 !important; -webkit-text-fill-color: #351d12 !important; }
@@ -13550,7 +13574,6 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   html body .st-service-gallery-suite__media img { min-height: inherit !important; }
   html body .st-pricing-gallery-suite { padding-inline: 14px !important; }
   html body .st-pricing-gallery-suite__media { min-height: 430px !important; }
-  html body .st-pricing-gallery-suite__media figure:last-child { margin-block: 24px !important; }
   html body .st-pricing-gallery-suite__media img { min-height: 430px !important; }
   html body .st-payment-gallery-suite__frame figure,
   html body .st-payment-gallery-suite__frame img { min-height: 460px !important; }
@@ -13583,8 +13606,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   html body .st-service-gallery-suite__media figure:first-child { min-height: 390px !important; }
   html body .st-service-gallery-suite__media figure:not(:first-child) { min-height: 290px !important; }
   html body .st-pricing-gallery-suite__media { grid-template-columns: 1fr !important; min-height: 0 !important; }
-  html body .st-pricing-gallery-suite__media figure,
-  html body .st-pricing-gallery-suite__media figure:last-child { min-height: 390px !important; margin: 0 !important; }
+  html body .st-pricing-gallery-suite__media figure { min-height: 390px !important; }
   html body .st-pricing-gallery-suite__media img { min-height: 390px !important; }
   html body .st-payment-compliance__grid { grid-template-columns: 1fr !important; }
   html body .st-payment-compliance__head { width: min(900px, calc(100% - 28px)) !important; }
@@ -13740,24 +13762,31 @@ html body .st-guide-page { --guide-ink: #321c13; --guide-brown: #60331f; --guide
 html body .st-guide-shell { width: min(1160px, calc(100% - 48px)) !important; margin-inline: auto !important; }
 html body .st-guide-hero { position: relative !important; padding: clamp(58px, 8vw, 108px) 0 !important; overflow: hidden !important; background: var(--guide-tan) !important; }
 html body .st-guide-hero::before { content: "" !important; position: absolute !important; inset: 18px !important; border: 1px solid rgba(96, 51, 31, .24) !important; pointer-events: none !important; }
-html body .st-guide-hero__grid { position: relative !important; display: grid !important; grid-template-columns: minmax(0, 1.22fr) minmax(360px, 1fr) !important; align-items: center !important; gap: clamp(42px, 7vw, 92px) !important; }
-html body .st-guide-hero__copy { max-width: 680px !important; }
+/* Both paragraph and paired-block introductions occupy their own row.
+   The copy above holds the title, kicker and any booking link. */
+html body .st-guide-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(360px, 1fr);
+  grid-template-areas: "title photo" "lead lead";
+  align-items: center;
+  gap: clamp(22px, 3vw, 42px) clamp(42px, 7vw, 92px);
+}
+html body .st-guide-hero__copy { grid-area: title; min-width: 0; }
 html body .st-guide-page .st-guide-kicker { margin: 0 0 18px !important; color: #78462b !important; font: 750 var(--st-eyebrow-size)/1.55 var(--st-vietnamese) !important; letter-spacing: .14em !important; text-transform: uppercase !important; }
 html body .st-guide-kicker > [lang="vi"] { display: block; margin-block-start: 3px; letter-spacing: .015em; text-transform: none; }
-html body .st-guide-hero h1 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(46px, 6vw, 82px)/.94 var(--st-wordmark) !important; letter-spacing: -.025em !important; }
-html body .st-guide-hero h1 span[lang="vi"] { display: block !important; margin-top: 14px !important; color: #73442a !important; font-size: .43em !important; line-height: 1.12 !important; letter-spacing: 0 !important; }
-html body .st-guide-hero__copy > p:last-child { max-width: 630px !important; margin: 24px 0 0 !important; color: #563829 !important; font: 400 16px/1.7 var(--st-vietnamese) !important; }
-html body .st-guide-hero__copy > p:last-child span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #704b38 !important; }
-html body .st-guide-hero__media { position: relative !important; min-height: 560px !important; margin: 0 !important; border: 1px solid #6e3c24 !important; box-shadow: 15px 15px 0 rgba(96, 51, 31, .16) !important; overflow: hidden !important; }
+html body .st-guide-hero h1 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(46px, 6vw, 82px)/1.06 var(--st-wordmark) !important; letter-spacing: -.025em !important; text-wrap: balance; }
+html body .st-guide-hero h1 span[lang="vi"] { display: block !important; color: #73442a !important; letter-spacing: 0 !important; }
+html body .st-guide-hero__media { grid-area: photo; position: relative !important; min-height: clamp(300px, 33vw, 460px) !important; margin: 0 !important; border: 1px solid #6e3c24 !important; box-shadow: 15px 15px 0 rgba(96, 51, 31, .16) !important; overflow: hidden !important; }
 html body .st-guide-hero__media img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
 html body .st-guide-hero--consultation .st-showcase__action { margin-block-start: clamp(18px, 3vw, 30px); }
 @media (max-width: 760px) {
   html body .st-guide-hero.st-guide-hero--consultation { padding-block-start: 38px !important; }
 }
 html body .st-guide-index { padding: clamp(70px, 9vw, 126px) 0 !important; }
-html body .st-guide-section-head { max-width: 800px !important; margin: 0 auto 44px !important; text-align: center !important; }
-html body .st-guide-section-head h2 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(38px, 5vw, 66px)/.98 var(--st-wordmark) !important; }
-html body .st-guide-section-head h2 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #75452c !important; font-size: .46em !important; line-height: 1.15 !important; }
+html body .st-guide-section-head { margin: 0 0 clamp(26px, 4vw, 44px); text-align: center; }
+html body .st-guide-section-head h2 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(38px, 5vw, 66px)/1.08 var(--st-wordmark) !important; text-wrap: balance; }
+html body .st-guide-section-head h2 span[lang="vi"] { display: block !important; color: #75452c !important; }
 html body .st-guide-index__grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
 html body .st-guide-index__grid > a { position: relative !important; display: grid !important; min-height: 220px !important; padding: 32px !important; grid-template-rows: auto 1fr auto !important; border: 1px solid #9b6d50 !important; background: #fffdf8 !important; color: var(--guide-ink) !important; text-decoration: none !important; transition: transform .22s ease !important; }
 @media (width > 860px) {
@@ -13810,17 +13839,9 @@ html body :is(.st-payment-methods__note, .st-payment-card) a:is(:hover, :focus-v
   color: #392116 !important;
 }
 html body .st-guide-hero__intro a:focus-visible { outline: 2px solid #764225 !important; outline-offset: 2px; }
-html body .st-guide-article--bilingual .st-guide-hero__grid {
-  grid-template-areas: "title photo" "lead lead";
-  row-gap: clamp(22px, 4vw, 55px) !important;
-}
-html body .st-guide-article--bilingual .st-guide-hero__copy { grid-area: title; }
-html body .st-guide-article--bilingual .st-guide-hero__media {
-  grid-area: photo;
-  min-height: clamp(300px, 33vw, 460px) !important;
-}
 html body .st-guide-hero__intro {
   grid-area: lead;
+  min-width: 0;
   border-top: 1px solid rgba(96, 51, 31, .32);
   padding-top: clamp(18px, 3vw, 30px);
 }
@@ -13929,9 +13950,8 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__visit :is(address, p) > a:fo
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__visit p > a + a { margin-top: 8px; }
 
 @media (max-width: 860px) {
-  html body .st-guide-hero__grid { grid-template-columns: 1fr !important; }
+  html body .st-guide-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "lead" "photo"; }
   html body .st-guide-hero__media { min-height: min(118vw, 620px) !important; }
-  html body .st-guide-article--bilingual .st-guide-hero__grid { grid-template-areas: "title" "lead" "photo"; }
   html body .st-guide-article--bilingual .st-guide-hero__media { min-height: clamp(250px, 85vw, 470px) !important; }
   html body .st-guide-index__grid { grid-template-columns: 1fr !important; }
   html body .st-guide-index__grid > a { min-height: 0 !important; }
@@ -13947,12 +13967,9 @@ html body :is(.st-guide--lining .st-guide-hero__media, .st-guide-hero__media--co
 html body :is(.st-guide--lining .st-guide-hero__media, .st-guide-hero__media--contain) img { object-fit: contain !important; }
 @media (max-width: 860px) {
   html body .st-guide--lining .st-guide-hero { padding-block: 30px !important; }
-  html body .st-guide--lining .st-guide-hero__grid { grid-template-areas: "heading" "lining" "intro"; gap: 20px !important; }
-  html body .st-guide--lining .st-guide-hero__copy { display: contents; }
-  html body .st-guide--lining .st-guide-hero h1 { grid-area: heading; font-size: clamp(38px, 7vw, 62px) !important; line-height: 1 !important; }
-  html body .st-guide--lining .st-guide-hero__copy > p { grid-area: intro; margin-top: 0 !important; }
+  html body .st-guide--lining .st-guide-hero__grid { grid-template-areas: "title" "photo" "lead"; gap: 20px; }
+  html body .st-guide--lining .st-guide-hero h1 { font-size: clamp(38px, 7vw, 62px) !important; }
   html body .st-guide--lining .st-guide-hero__media {
-    grid-area: lining;
     width: min(100%, 480px);
     min-height: 0 !important;
     aspect-ratio: 4 / 5;
@@ -14149,7 +14166,12 @@ html body .st-footer .st-footer-directory__groups li > a {
 }
 .st-footer-directory__groups a[aria-current="page"] { border-color: #60331f; background: #ecd7bd; }
 .st-footer-directory__groups a span[lang="vi"] { color: #684631; font-size: 14px; font-weight: 500; }
-.st-footer-directory__groups code {
+/* Display the canonical path from the link itself, even without script.
+   Keep the spoken link name to the two human-readable titles. */
+.st-footer-directory__groups li > a::after {
+  content: attr(href);
+  content: attr(href) / "";
+  min-width: 0;
   color: #694731;
   font: 400 13px/1.45 ui-monospace, Consolas, monospace;
   white-space: normal;
@@ -14649,9 +14671,22 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
 /* Focused payment band and compact, bilingual client-care pages. */
 html body .st-payment-page--focused .st-payment-methods { padding-top: clamp(48px, 6vw, 80px) !important; }
 html body .st-payment-page--focused h1 { margin: 0 0 22px !important; color: #3a2116 !important; font: 500 clamp(36px, 4.4vw, 62px)/1.08 var(--st-wordmark) !important; text-wrap: balance !important; }
-html body .st-payment-page--focused h1 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #70432b !important; font: 500 .5em/1.3 var(--st-vietnamese) !important; }
-html body .st-payment-page--focused .st-payment-card h2 { margin: 0 0 16px !important; color: #352116 !important; font: 500 clamp(23px, 2.6vw, 36px)/1.15 var(--st-wordmark) !important; letter-spacing: 0 !important; text-wrap: balance; }
-html body .st-payment-page--focused .st-payment-card h2 span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #70432b !important; font: 500 clamp(16px, 1.4vw, 20px)/1.35 var(--st-vietnamese) !important; }
+html body #main-content .st-payment-page--focused :is(h1, h2) {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-wrap: balance;
+}
+html body #main-content .st-payment-page--focused :is(h1, h2) > [lang="vi"] {
+  display: block !important;
+  color: #70432b !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+html body #main-content .st-payment-page--focused h2 {
+  margin: 0 0 18px !important;
+  color: #352116 !important;
+  font: 500 clamp(27px, 2.6vw, 36px)/1.15 var(--st-wordmark) !important;
+}
 html body .st-payment-page--focused .st-payment-grid { grid-template-columns: minmax(0, 1fr) !important; }
 html body .st-payment-page--focused .st-payment-card {
   min-height: 0 !important;
@@ -14699,21 +14734,6 @@ html body #main-content .st-payment-library {
   border-block: 1px solid #b99878;
   scroll-margin-top: 112px;
 }
-html body #main-content .st-payment-library h2 {
-  margin: 0 0 20px !important;
-  color: #352116 !important;
-  font: 500 clamp(27px, 2.6vw, 36px)/1.15 var(--st-wordmark) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-}
-html body #main-content .st-payment-library h2 > [lang="vi"] {
-  display: block;
-  margin-top: 7px;
-  color: #70432b !important;
-  font: 500 clamp(16px, 1.5vw, 20px)/1.4 var(--st-vietnamese) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-}
 html body #main-content .st-payment-library__links {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -14751,6 +14771,26 @@ html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) 
 }
 html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid #673d26 !important; outline-offset: 3px; }
 
+html body #main-content .st-payment-methods__action {
+  display: inline-grid !important;
+  gap: 4px;
+  inline-size: min(100%, 22rem);
+  padding: 12px 16px !important;
+  border-color: var(--st-control-outline) !important;
+  box-shadow: none !important;
+  font: 650 1rem/1.4 var(--st-vietnamese) !important;
+  letter-spacing: normal !important;
+  text-wrap: balance;
+}
+html body #main-content .st-payment-methods__action > [lang="vi"] {
+  margin: 0 !important;
+  font-weight: 500 !important;
+}
+html body #main-content .st-payment-methods__action:focus-visible {
+  outline: 2px solid var(--st-control-outline) !important;
+  outline-offset: 4px !important;
+}
+
 html body .st-payment-guide-page .st-payment-guide__hero { padding-block: clamp(30px, 5.6vw, 75px) !important; }
 html body .st-payment-guide-page .st-guide-hero__grid { column-gap: clamp(26px, 5vw, 64px) !important; }
 html body .st-payment-guide-page .st-guide-hero__media { min-height: clamp(240px, 27vw, 390px) !important; box-shadow: 8px 8px 0 #60331f24 !important; }
@@ -14766,6 +14806,7 @@ html body .st-payment-guide-page .st-guide-article__body > section { padding-blo
 }
 @media (prefers-reduced-motion: reduce) {
   html body #main-content .st-payment-library__links a { transition: none; }
+  html body #main-content .st-payment-methods__action { transform: none !important; transition: none !important; }
 }
 html body .st-client-care__header { padding-top: clamp(48px, 6vw, 76px) !important; }
 html body .st-client-care__header h1 { margin: 0 0 20px !important; color: #352117 !important; font: 500 clamp(44px, 5vw, 68px)/1.08 var(--st-wordmark) !important; }
@@ -15881,12 +15922,6 @@ html body #main-content .st-gallery-hero__jump > [lang="vi"] { font-size: .9375e
 @media (max-width: 560px) {
   html body #main-content .st-gallery-hero__actions { grid-template-columns: minmax(0, 1fr); }
 }
-html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) {
-  grid-template-areas: "title photo" "lead lead";
-  row-gap: clamp(22px, 3vw, 42px) !important;
-}
-html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) .st-guide-hero__copy { grid-area: title; }
-html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) .st-guide-hero__media { grid-area: photo; }
 html body #main-content .st-guide-hero__grid > p.st-guide-hero__intro {
   margin: 0 !important;
   color: #563829 !important;
@@ -15896,11 +15931,6 @@ html body #main-content .st-guide-hero__grid > p.st-guide-hero__intro > [lang="v
   display: block;
   margin-top: 8px;
   color: #704b38;
-}
-@media (max-width: 860px) {
-  html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) { grid-template-areas: "title" "lead" "photo"; }
-  html body #main-content .st-guide--lining .st-guide-hero__grid:has(> p.st-guide-hero__intro) { grid-template-areas: "title" "photo" "lead"; }
-  html body #main-content .st-guide--lining .st-guide-hero__grid:has(> p.st-guide-hero__intro) .st-guide-hero__copy { display: block; }
 }
 html body #main-content .st-service-page--folio .st-service-commission-map__head {
   grid-template-columns: minmax(0, 1fr) !important;
@@ -15914,9 +15944,6 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
   border: 0 !important;
 }
 @media (min-width: 861px) {
-  html body #main-content .st-guide-hero__grid:has(> p.st-guide-hero__intro) .st-guide-hero__media:not(.st-suit-fit .st-guide-hero__media) {
-    min-height: clamp(300px, 33vw, 460px) !important;
-  }
   html body #main-content :is(.st-cloth-heritage__head, .st-tripadvisor__copy) > .st-prose-pair { grid-column: 1 / -1; }
   html body #main-content .st-service-page--folio .st-service-commission-map__head h1 {
     max-width: 25ch !important;
@@ -16799,8 +16826,19 @@ html body #main-content .st-work-search :is(input, button, a):focus-visible {
 }
 html body #main-content .st-work-search [role="status"]:not(:empty) { margin-top: 15px; }
 .st-work-search ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.st-work-search li { margin: 0; padding: 0; }
-html body #main-content .st-work-search a { height: 100%; padding: 15px 18px; scroll-margin-block-start: 124px; }
+.st-work-search li { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; }
+html body #main-content .st-work-search a { padding: 15px 18px; scroll-margin-block-start: 124px; }
+html body #main-content .st-work-search li > a:first-child { flex: 1; }
+html body #main-content .st-work-search li > a + a {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 8px 12px;
+  margin-top: 4px;
+  background: #f6ead8 !important;
+}
+html body #main-content .st-work-search li > a + a:hover { background: #ead7ba !important; }
+html body #main-content .st-work-search li > a + a [lang="vi"] { margin-top: 2px; }
 html body #main-content .st-work-search input { align-self: stretch; scroll-margin-block-start: 172px; }
 html body #main-content .st-work-search a [lang="vi"] { margin-top: 7px; }
 html body #main-content .st-work-search [data-more] { width: min(100%, 260px); margin: 16px auto 0; }

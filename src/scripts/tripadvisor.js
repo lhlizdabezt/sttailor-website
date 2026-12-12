@@ -68,8 +68,36 @@ window.addEventListener("message", (event) => {
 
 function checkListing(link) {
   const targetId = link.pathname.match(/-d(\d+)\b/)?.[1];
-  if (link.origin !== listingOrigin || link.username || link.password ||
-      (targetId && targetId !== listingId)) link.href = listing;
+  const isBrand = link.closest(".widSSPBranding") && link.pathname === "/";
+  const isReview = targetId === listingId && /^\/(?:Attraction_Review|ShowUserReviews)-/.test(link.pathname);
+  if (link.origin !== listingOrigin || link.username || link.password || !(isBrand || isReview)) {
+    link.href = listing;
+  }
+}
+
+// During refresh Tripadvisor can hide a row or place a temporary title in
+// just one hidden span. Inspect the vendor's own visibility hints independently
+// of the preview's CSS, which hides the whole feed until a title is ready.
+function isSuppressed(node) {
+  return node.matches("[hidden], [aria-hidden='true'], [inert]") ||
+    node.style.display === "none" || node.style.visibility === "hidden";
+}
+
+function hasReviewTitle(quote) {
+  if (!quote) return false;
+  for (let node = quote; node && node !== reviewSnippets; node = node.parentElement) {
+    if (isSuppressed(node)) return false;
+  }
+  const content = document.createTreeWalker(quote, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
+      return isSuppressed(node) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+    }
+  });
+  while (content.nextNode()) {
+    if (/[\p{L}\p{N}\p{S}]/u.test(content.currentNode.data)) return true;
+  }
+  return false;
 }
 
 // The vendor can populate its anchor attributes in separate asynchronous steps.
@@ -93,11 +121,7 @@ function updateWidget() {
     // Ignore the vendor's temporary ellipses and invisible placeholders, but
     // keep international titles and single-symbol reviews. The provider can
     // mark the list, row, quote or a nested link as hidden during refresh.
-    const hidden = "[hidden], [aria-hidden='true'], [inert]";
-    const title = quote?.cloneNode(true);
-    title?.querySelectorAll(hidden).forEach(node => node.remove());
-    const hasTitle = /[\p{L}\p{N}\p{S}]/u.test(title?.textContent ?? "");
-    const empty = !hasTitle || Boolean(quote.closest(hidden) || link?.closest(hidden)) || seenReviewIds.has(reviewId);
+    const empty = !hasReviewTitle(quote) || seenReviewIds.has(reviewId);
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
     if (!empty) {
@@ -260,7 +284,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label", "hidden", "aria-hidden", "inert", "lang"],
+  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "hidden", "aria-hidden", "inert", "lang"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);

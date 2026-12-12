@@ -64,8 +64,19 @@ html body #main-content .st-work-search :is(input, button, a):focus-visible {
 }
 html body #main-content .st-work-search [role="status"]:not(:empty) { margin-top: 15px; }
 .st-work-search ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.st-work-search li { margin: 0; padding: 0; }
-html body #main-content .st-work-search a { height: 100%; padding: 15px 18px; scroll-margin-block-start: 124px; }
+.st-work-search li { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; }
+html body #main-content .st-work-search a { padding: 15px 18px; scroll-margin-block-start: 124px; }
+html body #main-content .st-work-search li > a:first-child { flex: 1; }
+html body #main-content .st-work-search li > a + a {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 8px 12px;
+  margin-top: 4px;
+  background: #f6ead8 !important;
+}
+html body #main-content .st-work-search li > a + a:hover { background: #ead7ba !important; }
+html body #main-content .st-work-search li > a + a [lang="vi"] { margin-top: 2px; }
 html body #main-content .st-work-search input { align-self: stretch; scroll-margin-block-start: 172px; }
 html body #main-content .st-work-search a [lang="vi"] { margin-top: 7px; }
 html body #main-content .st-work-search [data-more] { width: min(100%, 260px); margin: 16px auto 0; }

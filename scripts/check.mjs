@@ -151,6 +151,7 @@ for (const route of expectedRoutes) {
         contents.length > 80000 || !contents.includes(Buffer.from(".st-guide-hero"))
       )) failures.push(`Guide stylesheet must be shared, complete and under 80 KB: ${route}`);
       if (!contents.includes(Buffer.from(".st-site-header")) || !contents.includes(Buffer.from(".st-site-nav"))) failures.push(`Page stylesheet lost common navigation: ${route}`);
+      if (!/\.st-footer-directory__groups li>a::?after\{[^}]*content:attr\(href\)/.test(contents.toString())) failures.push(`Missing visible directory paths on ${route}`);
       if (!contents.includes(Buffer.from("(max-width:980px)")) || !contents.includes(Buffer.from("--st-dynamic-viewport-height:100vh"))) failures.push(`Page stylesheet lost mobile navigation fallbacks: ${route}`);
       const restoredSymbols = [...new Set([...contents.toString().matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))].filter((symbol) => !siteCssSymbols.has(symbol));
       if (restoredSymbols.length) failures.push(`Page stylesheet restored selectors removed from the common bundle on ${route}: ${restoredSymbols.join(", ")}`);
@@ -429,8 +430,8 @@ for (const route of expectedRoutes) {
     if (!footerLinks.has(publishedRoute)) failures.push(`Footer on ${route} omits published page ${publishedRoute}`);
   }
   const directory = footer.match(/<nav class="st-footer-directory__groups"[\s\S]*?<\/nav>/)?.[0] ?? "";
-  const directoryLinks = [...directory.matchAll(/href="([^"]+)"[^>]*>[\s\S]*?<code\b[^>]*>([^<]*)<\/code>/g)];
-  if (directoryLinks.length !== expectedRoutes.length || new Set(directoryLinks.map(([, href]) => href)).size !== expectedRoutes.length || directoryLinks.some(([, href, pathText]) => !expectedRoutes.includes(href) || pathText !== href)) {
+  const directoryLinks = [...directory.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+) <span lang="vi">([^<]+)<\/span><\/a><\/li>/g)];
+  if (directoryLinks.length !== expectedRoutes.length || new Set(directoryLinks.map(([, href]) => href)).size !== expectedRoutes.length || directoryLinks.some(([, href, en, vi]) => !expectedRoutes.includes(href) || !en.trim() || !vi.trim())) {
     failures.push(`The footer directory must show every complete canonical path on ${route}`);
   }
   if (!/<nav class="st-footer-v7__nav"[\s\S]*?<a href="\/">Home <span lang="vi">Trang chủ<\/span><\/a>/i.test(footer)) failures.push(`Footer on ${route} lacks a visible Home navigation link.`);
@@ -898,11 +899,29 @@ const targets = new Set();
 if (photoData !== photoData.normalize("NFC") || photoRevision !== manifest.revision || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(photoData)) {
   failures.push("Invalid photo index revision or encoding.");
 }
-for (const { url, image, caption, width, height, closeUp } of photos) {
+const storyRoutes = new Set(showcasePages.map(({ route }) => route));
+const storyPhotos = new Set([...storyRoutes].flatMap(route => [...(pageEditorialImages.get(route) ?? [])]));
+// Use the rendered series rather than repeating the generator's assignment rules.
+const albumStoryByPhoto = new Map();
+for (const [series] of galleryArchive.matchAll(/<section class="st-gallery-series" [^>]*>[\s\S]*?<\/section>/g)) {
+  const link = series.match(/<a class="st-gallery-series__link" href="([^"]+)" aria-describedby=/)?.[1];
+  if (!link) continue;
+  if (!storyRoutes.has(link)) failures.push("Unknown Gallery showcase destination: " + link);
+  for (const [, id] of series.matchAll(/ id="(photo-[a-f0-9]{12})"/g)) albumStoryByPhoto.set(id, link);
+}
+if (!albumStoryByPhoto.size) failures.push("Gallery series are missing their photograph links.");
+for (const { url, image, caption, width, height, closeUp, showcase } of photos) {
   const { origin, pathname, hash } = new URL(url);
   const html = galleryDestinations.get(pathname);
   const id = hash.slice(1);
   const src = image.replace(/^https:\/\/sttailor\.com/, "");
+  const story = showcase && new URL(showcase);
+  const assignedStory = albumStoryByPhoto.get(id);
+  if (storyRoutes.has(assignedStory) && assignedStory !== story?.pathname) failures.push(`Gallery story link mismatch: ${image}`);
+  if (Boolean(story) !== storyPhotos.has(src) || (story &&
+      (showcase !== "https://sttailor.com" + story.pathname || !storyRoutes.has(story.pathname) || !pageEditorialImages.get(story.pathname)?.has(src)))) {
+    failures.push(`Missing or unrelated photograph showcase: ${image}`);
+  }
   const fragment = html?.split(` id="${id}"`);
   const target = fragment?.[1]?.split(closeUp ? "</a>" : "</figure>", 1)[0] ?? "";
   const attr = closeUp ? "data-preview-alt" : "alt";

@@ -47,7 +47,7 @@ export const galleryAlbums = [
       "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. The fitting photographs and film show how the hem and balance change as the wearer moves. On the champagne wrap dress, look at where the waist tie holds the two front panels together. For embroidered dresses and jacquard jackets, see the silk and occasionwear album.",
       "Quan sát đường vai của suit trắng và độ rủ của quần ống rộng khi mặc. Ảnh và phim thử đồ cho thấy lai và độ cân bằng thay đổi ra sao khi người mặc cử động. Ở mẫu đầm quấn màu vàng kem, hãy xem vị trí đai eo giữ hai vạt trước. Album lụa và trang phục dự tiệc có thêm ảnh đầm thêu và áo khoác jacquard."
     ],
-    related: ["/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/", "/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
+    related: ["/san-pham/jumpsuit-mau-nga-tui-dap/", "/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/", "/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
   },
   {
     id: "occasionwear",
@@ -134,10 +134,10 @@ export const galleryAlbums = [
     descriptionVi: "Xem sổ mẫu, vải len may suit Vitale Barberis Canonico, lụa Việt Nam và các mẫu lót trong thư viện chất liệu S.T Tailor.",
     cover: "2026/09/st-tailor-gallery-canonico-cloth-books.jpg",
     introduction: [
-      "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. The album brings together Vitale Barberis Canonico sample books, silk, linings and the references the showroom uses when discussing colour and drape.",
-      "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Album tập hợp sổ mẫu Vitale Barberis Canonico, lụa, vải lót và những mẫu nhà may dùng khi trao đổi về màu sắc và độ rủ."
+      "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. In the Perennial book from Vitale Barberis Canonico, look for the fine stripes on grey and navy. The showroom also uses silk and lining samples to show how colour and drape work together.",
+      "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Trong sổ mẫu Perennial của Vitale Barberis Canonico, hãy để ý những đường sọc mảnh trên nền xám và navy. Nhà may còn dùng mẫu lụa và vải lót để bạn xem màu sắc thay đổi thế nào theo độ rủ của vải."
     ],
-    related: ["/du-an/chi-tiet-ve-va-lop-lot/vien-tui-tren-hai-nen-lot/", "/du-an/buoi-tu-van-may-do/doi-chieu-ma-vai/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
+    related: ["/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/du-an/chi-tiet-ve-va-lop-lot/vien-tui-tren-hai-nen-lot/", "/du-an/buoi-tu-van-may-do/doi-chieu-ma-vai/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
   },
   {
     id: "fitting",
@@ -167,7 +167,7 @@ export const galleryAlbums = [
       "Compare the navy blazer at rest and with the wearer’s arm extended. The side views show where folds form at the elbow as the client bends his arm. On the pale grey jacket, the open armhole reveals how the shoulder moves when the client turns before the sleeves are set.",
       "So sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Góc chụp nghiêng cho thấy vị trí các nếp gấp hình thành khi khách gập khuỷu tay. Ở áo khoác xám nhạt chưa tra tay, vòng nách còn mở cho thấy vai áo chuyển động ra sao khi khách xoay người."
     ],
-    related: ["/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
+    related: ["/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
   },
   {
     id: "appointments",

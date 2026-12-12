@@ -52,3 +52,18 @@ export function photoEntries(route, primary, photos, details) {
     };
   });
 }
+
+// Only consider photographs that appear in the article body. A shared
+// preview or a listing thumbnail alone does not make a useful destination.
+export function indexShowcasePhotos(index, route, images, cover, albumStories) {
+  if (!/^\/(?:san-pham|du-an)\/(?:[a-z0-9-]+\/)+$/.test(route)) return;
+  const unique = new Set(images);
+  for (const src of unique) {
+    const current = index.get(src);
+    // Match the "View story" destination in the album first. For pictures
+    // without an assigned story, prefer a cover and then a smaller set.
+    const rank = albumStories.get(src) === route ? 2 : Number(src === cover);
+    if (current && (current.rank > rank || (current.rank === rank && current.count <= unique.size))) continue;
+    index.set(src, { rank, count: unique.size, url: "https://sttailor.com" + route });
+  }
+}

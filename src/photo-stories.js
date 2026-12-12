@@ -12,6 +12,7 @@ import { jacketPhotoCollections, jacketPhotoStories } from "./jacket-photo-studi
 import { decemberStillCollections, decemberStillStories } from "./december-still-studies.js";
 import { pairingCollections, pairingStories } from "./showroom-pairings.js";
 import { collectionPhotos, collectionStories } from "./collection-studies.js";
+import { heritagePhotos, heritageStories } from "./heritage-studies.js";
 import { studioCollections, studioStories } from "./studio-studies.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
 
@@ -259,7 +260,8 @@ export const photoCollections = [
   ...decemberStillCollections,
   ...pairingCollections,
   ...studioCollections,
-  ...collectionPhotos
+  ...collectionPhotos,
+  ...heritagePhotos
 ].map((collection) => {
   const album = gallerySeriesMoves.get(collection.id);
   return album ? { ...collection, album, previousAlbum: collection.album } : collection;
@@ -454,7 +456,8 @@ const stories = [
   ...decemberStillStories,
   ...pairingStories,
   ...studioStories,
-  ...collectionStories
+  ...collectionStories,
+  ...heritageStories
 ];
 
 export function photoSource(file) {

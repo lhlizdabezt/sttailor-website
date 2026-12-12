@@ -6,8 +6,18 @@ const more = panel.querySelector("[data-more]");
 const status = panel.querySelector("[role=status]");
 const list = panel.querySelector("ul");
 const batch = 6;
+// Keep original captions for display. Fold common garment names and regional
+// spellings on both sides of a search, including the read-only browser tool.
 const fold = value => value.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
-  .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+  .replace(/\bgray\b/g, "grey").replace(/\bcolor/g, "colour").replace(/\bcenter\b/g, "centre")
+  .replace(/\bdress forms?\b/g, "mannequin").replace(/\bdress shirts?\b/g, "formal shirt")
+  .replace(/\b(?:pants|slacks)\b/g, "trouser").replace(/\bdresses\b/g, "dress")
+  .replace(/\b(?:neckties?|ties)\b/g, "tie")
+  .replace(/\b(blazer|button|collar|cuff|jacket|lapel|pocket|shirt|sleeve|suit|trouser|tuxedo|waistcoat)s\b/g, "$1")
+  .replace(/\bao (?:vet|vest|veston)\b/g, "ao khoac").replace(/\bbo (?:vet|vest|veston)\b/g, "suit")
+  .replace(/\bsomi\b/g, "so mi").replace(/\bcavat\b/g, "ca vat")
+  .replace(/\b(?:gi le|gile)\b/g, "ghi le").replace(/\bnut\b(?! that\b)/g, "khuy");
 const bilingual = (en, vi) => {
   const translation = document.createElement("span");
   translation.lang = "vi";
@@ -17,7 +27,7 @@ const bilingual = (en, vi) => {
 
 function record(href, en, vi, details = "") {
   const titles = [fold(en), fold(vi)];
-  return { href, en, vi, titles, text: ` ${titles.join(" ")} ${fold(details)}` };
+  return { href, en, vi, titles, text: ` ${titles.join(" ")} ${fold(details)} ` };
 }
 
 async function loadCollection() {
@@ -35,12 +45,16 @@ async function loadCollection() {
   const response = await fetch(index, { credentials: "omit" });
   if (!response.ok) throw new Error("Photo directory unavailable");
   const { photos } = await response.json();
-  return photos.map(({ url, caption }) => {
+  return photos.map(({ url, caption, showcase }) => {
     const { origin, pathname, hash } = new URL(url);
     if (origin !== "https://sttailor.com" || !/^\/gallery\/(?:[a-z0-9-]+\/)?$/.test(pathname) || !/^#photo-[a-f0-9]{12}$/.test(hash)) {
       throw new Error("Unknown Gallery destination");
     }
-    return record(pathname + hash, caption.en, caption.vi);
+    const result = record(pathname + hash, caption.en, caption.vi);
+    if (typeof showcase === "string" && /^https:\/\/sttailor\.com\/(?:san-pham|du-an)\/(?:[a-z0-9-]+\/)+$/.test(showcase)) {
+      result.showcase = showcase;
+    }
+    return result;
   });
 }
 
@@ -55,10 +69,14 @@ async function findMatches(query) {
     collection = undefined;
     throw error;
   }));
-  const words = [...new Set(query.split(" "))];
+  // Match common Vietnamese phrases as units. “Xanh lá” must not find
+  // “xanh lam”, and an English tie must not match “tiệc” or “tiết”.
+  const terms = query.match(/\b(?:xanh la|ca vat|so mi|ghi le|ao khoac|nut that)\b|\S+/g);
+  const words = [...new Set(terms)].map(word =>
+    word.includes(" ") || /^(tie|button|khuy|suit)$/.test(word) ? ` ${word} ` : ` ${word}`);
   const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
     : titles.some(title => title.includes(query)) ? 1 : 2;
-  const results = items.filter(item => words.every(word => item.text.includes(" " + word)));
+  const results = items.filter(item => words.every(word => item.text.includes(word)));
   return results.sort((a, b) => rank(a) - rank(b));
 }
 
@@ -66,7 +84,7 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
   try {
     document.modelContext.registerTool({
       name: "search_st_tailor_photos",
-      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions and direct Gallery links.",
+      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions, Gallery links and available garment or project pages.",
       inputSchema: {
         type: "object", required: ["query"], additionalProperties: false,
         properties: { query: { type: "string", minLength: 1, maxLength: 120 } }
@@ -80,7 +98,9 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
           const found = await findMatches(query);
           return {
             total: found.length,
-            photos: found.slice(0, 8).map(({ en, vi, href }) => ({ en, vi, url: "https://sttailor.com" + href }))
+            photos: found.slice(0, 8).map(({ en, vi, href, showcase }) => ({
+              en, vi, url: "https://sttailor.com" + href, ...(showcase && { showcase })
+            }))
           };
         } catch {
           return { error: "Photo search unavailable.", gallery: "https://sttailor.com/gallery/" };
@@ -94,12 +114,22 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
 
 function display(focus = false) {
   const start = list.childElementCount;
-  const nodes = matches.slice(start, start + batch).map(({ href, en, vi }) => {
+  const nodes = matches.slice(start, start + batch).map(({ href, en, vi, showcase }) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = href;
     link.append(...bilingual(en, vi));
     item.append(link);
+    if (panel.dataset.photoIndex) {
+      link.id = "result-" + href.split("#")[1];
+      const story = document.createElement("a");
+      story.href = showcase ? new URL(showcase).pathname : href.split("#")[0];
+      story.setAttribute("aria-describedby", link.id);
+      const action = !showcase ? bilingual("Browse album", "Xem bộ ảnh")
+        : showcase.includes("/san-pham/") ? bilingual("View garment", "Xem trang phục") : bilingual("View project", "Xem dự án");
+      story.append(...action);
+      item.append(story);
+    }
     return item;
   });
   list.append(...nodes);

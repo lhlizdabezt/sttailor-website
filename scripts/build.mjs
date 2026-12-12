@@ -21,7 +21,7 @@ import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-
 import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
-import { anchorPhotographs, collectionFinder, photoEntries } from "./collection-finder.mjs";
+import { anchorPhotographs, collectionFinder, indexShowcasePhotos, photoEntries } from "./collection-finder.mjs";
 import { agentPhotoIndexPath } from "../src/agent-discovery.js";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
 
@@ -1718,7 +1718,7 @@ function footer(route) {
   ];
   const directoryList = (paths) => `<ul>${paths.map((href) => {
     const [title, translation] = pageLabels.get(href);
-    return `<li><a href="${href}"${href === route ? ' aria-current="page"' : ''}>${xmlEscape(title)} <span lang="vi">${xmlEscape(translation)}</span><code aria-hidden="true">${href}</code></a></li>`;
+    return `<li><a href="${href}"${href === route ? ' aria-current="page"' : ''}>${xmlEscape(title)} <span lang="vi">${xmlEscape(translation)}</span></a></li>`;
   }).join("")}</ul>`;
   const directory = groups.map(([english, vietnamese, paths, sections = []], groupIndex) => {
     const containsCurrentPage = paths.includes(route) || sections.some(([, , entries]) => entries.includes(route));
@@ -1931,6 +1931,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": listId };
   } else if (showcasePage) {
     const articleId = `${canonical}#article`;
+    indexShowcasePhotos(photoShowcases, route, editorialImagePaths(body), shareImage, albumStories);
     const about = route.startsWith(ninaCampos.route)
       ? { "@type": "Person", "@id": `https://sttailor.com${ninaCampos.route}#person`, name: "Niña Campos", jobTitle: "Singer" }
       : { "@type": "Thing", name: showcasePage.labels[0], alternateName: showcasePage.labels[1] };
@@ -2165,6 +2166,12 @@ const reviewPreviewHref = writeBrowserScript("review-preview.js", reviewPreviewS
 const finderHref = writeBrowserScript("collection-finder.js",
   readFileSync(path.join(root, "src", "scripts", "collection-finder.js"), "utf8"), "esm", { legacyAlias: false });
 const photoIndex = [];
+const photoShowcases = new Map();
+// Referenced photographs can recur in related articles. Only the series
+// that actually shows a photograph in the album owns its story link.
+const albumStories = new Map(photoCollections.flatMap(({ route, photos, includeReferencedPhotos }) =>
+  photos.filter(([file]) => includeReferencedPhotos || !file.startsWith("/") || galleryCloseUps.has(file))
+    .map(([file]) => [photoSource(file), route])));
 
 const routeLastModified = new Map();
 for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of routes) {
@@ -2386,9 +2393,9 @@ Mỗi mục có đường dẫn đến trang cấp trên, ngày cập nhật và
 
 [Photograph index in JSON / Danh mục ảnh dạng JSON](https://sttailor.com${agentPhotoIndexPath})
 
-Search the English and Vietnamese captions locally. Each result links to the photograph in its album and the original image file.
+Search the English and Vietnamese captions locally. Each result links to the photograph in its album and the original image file. When present, the showcase field links to a garment or project page featuring that photograph.
 
-Tìm trong chú thích tiếng Việt và tiếng Anh. Mỗi kết quả có đường dẫn đến vị trí ảnh trong thư viện và tệp ảnh gốc.
+Tìm trong chú thích tiếng Việt và tiếng Anh. Mỗi kết quả có đường dẫn đến vị trí ảnh trong thư viện và tệp ảnh gốc. Nếu có, trường showcase dẫn đến bài giới thiệu sản phẩm hoặc dự án có ảnh đó.
 
 The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
 
@@ -2444,6 +2451,10 @@ const pageIndex = routes.map(([route, , , description, image, caption]) => {
   };
 });
 writeFileSync(path.join(dist, agentPageIndexPath.slice(1)), `${JSON.stringify({ revision: buildRevision, pages: pageIndex }).normalize("NFC")}\n`, "utf8");
+for (const photo of photoIndex) {
+  const match = photoShowcases.get(new URL(photo.image).pathname);
+  if (match) photo.showcase = match.url;
+}
 writeFileSync(path.join(dist, agentPhotoIndexPath.slice(1)), `${JSON.stringify({ revision: buildRevision, photos: photoIndex }).normalize("NFC")}\n`, "utf8");
 const assetHeaders = `/*
   X-Content-Type-Options: nosniff

@@ -3,6 +3,7 @@ const nav = document.querySelector("[data-site-nav]");
 const copyAddress = document.querySelector(".st-address-copy");
 if (copyAddress && navigator.clipboard?.writeText) {
   const address = document.querySelector("#st-visit-address");
+  const pin = document.querySelector("#st-showroom-pin");
   const notice = document.querySelector(".st-address-status");
   copyAddress.hidden = false;
   copyAddress.addEventListener("click", async () => {
@@ -10,9 +11,9 @@ if (copyAddress && navigator.clipboard?.writeText) {
     const vi = document.createElement("span");
     vi.lang = "vi";
     try {
-      await navigator.clipboard.writeText(["S.T Tailor", ...lines].join("\n"));
-      vi.textContent = "Đã sao chép địa chỉ.";
-      notice.replaceChildren("Address copied. ", vi);
+      await navigator.clipboard.writeText(["S.T Tailor", ...lines, pin.href].join("\n"));
+      vi.textContent = "Đã sao chép địa chỉ và ghim bản đồ.";
+      notice.replaceChildren("Address and map pin copied. ", vi);
     } catch {
       vi.textContent = "Hãy chọn địa chỉ ở trên để sao chép.";
       notice.replaceChildren("Please select the address above to copy it. ", vi);

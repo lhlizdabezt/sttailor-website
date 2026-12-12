@@ -87,7 +87,7 @@ export function showroomMapFailures(html, footer, route) {
   }
   if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||
       !frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||
-      !html.includes(`href="${showroomDirectionsHref}"`))) {
+      !html.includes(`id="st-showroom-pin" href="${showroomPlaceHref}"`) || !html.includes(`href="${showroomDirectionsHref}"`))) {
     failures.push("Contact must provide a named map region, a map description and a direct Google Maps directions link");
   }
   if (route === "/gioi-thieu/") {
