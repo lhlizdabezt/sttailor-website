@@ -9,6 +9,9 @@ export const agentApiCatalogPath = "/.well-known/api-catalog";
 export const agentSearchDescriptionPath = "/search.openapi.json";
 export const agentPageDirectoryPath = "/llms.txt";
 export const agentPageIndexPath = "/search-index.json";
+export const agentPhotoIndexPath = "/photo-index.json";
+const photoIndexUrl = `${siteOrigin}${agentPhotoIndexPath}`;
+const photoIndexOperation = "readGalleryPhotographs";
 const pageIndexUrl = `${siteOrigin}${agentPageIndexPath}`;
 const pageIndexOperation = "readPublicPageIndex";
 const pageDirectoryUrl = `${siteOrigin}${agentPageDirectoryPath}`;
@@ -58,7 +61,8 @@ const apiCatalog = {
       "service-doc": [{ href: searchDocumentation, type: "text/html" }],
       related: [
         { href: pageDirectoryUrl, type: "text/plain", title: "Bilingual page directory" },
-        { href: pageIndexUrl, type: "application/json", title: "Bilingual page index" }
+        { href: pageIndexUrl, type: "application/json", title: "Bilingual page index" },
+        { href: photoIndexUrl, type: "application/json", title: "Bilingual Gallery captions and photograph URLs" }
       ]
     }
   ]
@@ -69,6 +73,10 @@ const retryAfterHeader = {
 };
 const searchFallback = `Read the bilingual page directory at ${pageDirectoryUrl} or filter the page index at ${pageIndexUrl} while waiting to retry.`;
 const fallbackLinks = {
+  Photographs: {
+    operationId: photoIndexOperation,
+    description: "Filter Gallery captions in English or Vietnamese, then open the matching photograph in context."
+  },
   PageDirectory: {
     operationId: pageDirectoryOperation,
     description: "Read the directory of direct English and Vietnamese Markdown pages."
@@ -99,7 +107,7 @@ const searchResponses = {
 
 const searchDescription = {
   openapi: "3.2.1",
-  info: { title: searchTitle, version: "1.4.0" },
+  info: { title: searchTitle, version: "1.5.0" },
   servers: [{ url: siteOrigin }],
   paths: {
     [searchPath]: {
@@ -139,6 +147,35 @@ const searchDescription = {
           "200": {
             description: "Bilingual page directory and direct Markdown links.",
             content: { "text/plain": { schema: { type: "string" } } }
+          }
+        }
+      }
+    },
+    [agentPhotoIndexPath]: {
+      get: {
+        operationId: photoIndexOperation,
+        summary: "Look up photographs by their bilingual captions",
+        description: "Filter captions locally. Use url for the Gallery page and fragment, or image for the photograph. Dimensions are in pixels.",
+        responses: {
+          "200": {
+            description: "All public Gallery photographs, including close-ups, exactly once.",
+            content: { "application/json": { schema: {
+              type: "object", required: ["revision", "photos"],
+              properties: {
+                revision: { type: "string" },
+                photos: { type: "array", items: {
+                  type: "object", required: ["url", "image", "caption", "width", "height", "closeUp"],
+                  properties: {
+                    url: { type: "string", format: "uri" },
+                    image: { type: "string", format: "uri" },
+                    caption: { $ref: "#/components/schemas/BilingualText" },
+                    width: { type: "integer", minimum: 1 },
+                    height: { type: "integer", minimum: 1 },
+                    closeUp: { type: "boolean" }
+                  }
+                } }
+              }
+            } } }
           }
         }
       }

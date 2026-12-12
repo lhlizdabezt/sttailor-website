@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
-import { agentPageIndexPath } from "../src/agent-discovery.js";
+import { agentPageIndexPath, agentPhotoIndexPath } from "../src/agent-discovery.js";
 
 const api = "https://api.cloudflare.com/client/v4";
 const origin = "https://sttailor.com";
-const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", agentPageIndexPath];
+const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", agentPageIndexPath, agentPhotoIndexPath];
 
 const statuses = await Promise.all(discoveryPaths.map(async (path) => {
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url));

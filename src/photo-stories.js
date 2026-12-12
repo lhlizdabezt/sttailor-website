@@ -11,6 +11,7 @@ import { decemberGarmentCollections, decemberGarmentStories } from "./december-g
 import { jacketPhotoCollections, jacketPhotoStories } from "./jacket-photo-studies.js";
 import { decemberStillCollections, decemberStillStories } from "./december-still-studies.js";
 import { pairingCollections, pairingStories } from "./showroom-pairings.js";
+import { studioCollections, studioStories } from "./studio-studies.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
 
 const blazer = "/san-pham/blazer-xanh-hai-hang-khuy/";
@@ -98,9 +99,9 @@ export const photoCollections = [
   {
     id: "thu-suit-xanh-la-dam", route: greenSuitFitting, album: "fitting",
     labels: ["Fitting a deep green suit", "Thử suit xanh lá đậm"],
-    summary: ["Front, angled and rear views of a deep green two-piece suit, followed by a portrait with a garment bag at S.T Tailor.", "Các góc chính diện, góc nghiêng và góc sau của bộ suit hai mảnh xanh lá đậm, cùng ảnh chụp với túi đựng trang phục tại S.T Tailor."],
+    summary: ["Front, angled and rear views of a deep green suit with a matching waistcoat, followed by a portrait with a garment bag at S.T Tailor.", "Các góc chính diện, góc nghiêng và góc sau của bộ suit xanh lá đậm có ghi-lê đồng màu, cùng ảnh chụp với túi đựng trang phục tại S.T Tailor."],
     photos: [
-      ["deep-green-suit-fitting-front", "Full-length front view of the deep green two-piece suit worn over a white crew-neck shirt.", "Ảnh toàn thân chính diện bộ suit hai mảnh xanh lá đậm phối áo cổ tròn trắng."],
+      ["deep-green-suit-fitting-front", "Full-length front view of a deep green suit and matching waistcoat worn over a white crew-neck shirt.", "Ảnh toàn thân chính diện bộ suit xanh lá đậm có ghi-lê đồng màu phối áo cổ tròn trắng."],
       ["deep-green-suit-fitting-angle", "Angled view of the deep green suit showing the jacket lapel, sleeve and jacket length.", "Góc nghiêng bộ suit xanh lá đậm, thấy ve áo, tay áo và chiều dài áo khoác."],
       ["deep-green-suit-fitting-back", "Rear view of the deep green suit as the client faces the showroom mirror.", "Góc sau bộ suit xanh lá đậm khi khách quay về phía gương trong showroom."],
       ["showroom-tailoring-garment-bag", "Two people hold a brown garment bag in the S.T Tailor showroom after the fitting.", "Hai người cầm túi đựng trang phục màu nâu tại showroom S.T Tailor sau buổi thử."]
@@ -255,7 +256,8 @@ export const photoCollections = [
   ...garmentCollections,
   ...commissionCollections,
   ...decemberStillCollections,
-  ...pairingCollections
+  ...pairingCollections,
+  ...studioCollections
 ].map((collection) => {
   const album = gallerySeriesMoves.get(collection.id);
   return album ? { ...collection, album, previousAlbum: collection.album } : collection;
@@ -316,7 +318,7 @@ const stories = [
   {
     route: greenSuitFitting, section: "fittings",
     title: "Deep Green Suit Fitting in Ho Chi Minh City | S.T Tailor",
-    description: "See a deep green two-piece suit during a private fitting at S.T Tailor. Compare the jacket, trouser line and rear view before collection.",
+    description: "See a deep green suit during a fitting at S.T Tailor. Compare the jacket, waistcoat and trouser line from the front, side and back.",
     details: [
       ["Checking the front and back", "Kiểm tra thân trước và thân sau", "From the front, you can see where the jacket ends and how the trousers taper. The angled view makes the lapel and sleeve length easier to compare. In the mirror, check that the collar sits close and that the upper back stays smooth when your arms are relaxed.", "Góc chính diện cho thấy vị trí lai áo và độ thuôn của ống quần. Góc nghiêng giúp quan sát ve áo và chiều dài tay áo. Khi nhìn qua gương, hãy thả lỏng hai tay để kiểm tra cổ áo có ôm sát và phần lưng trên có nằm phẳng hay không."],
       ["Before taking the suit home", "Trước khi nhận bộ suit", "Bring the shirt and shoes you plan to wear so you can check the sleeve opening and how the trouser hem rests on the shoe. At collection, try the jacket and trousers together and mention any spot that still feels tight as you sit or reach. The series ends with a portrait in the showroom holding a garment bag.", "Mang theo sơ mi và giày dự định phối để kiểm tra cửa tay áo và vị trí lai quần trên giày. Khi nhận đồ, hãy thử áo khoác cùng quần và trao đổi nếu có chỗ còn căng khi ngồi hoặc với tay. Bộ ảnh khép lại bằng một tấm chụp cùng túi đựng trang phục tại showroom."]
@@ -448,7 +450,8 @@ const stories = [
   ...novemberPhotoStories,
   ...rawPhotoStories,
   ...decemberStillStories,
-  ...pairingStories
+  ...pairingStories,
+  ...studioStories
 ];
 
 export function photoSource(file) {

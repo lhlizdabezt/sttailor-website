@@ -3,7 +3,7 @@ import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { renamedMedia } from "../src/legacy-media.js";
@@ -89,7 +89,8 @@ const [, , llmsHeaders] = await Promise.all([
   verifyDiscovery("/sitemap.xml", "application/xml"),
   verifyDiscovery("/robots.txt", "text/plain"),
   verifyDiscovery("/llms.txt", "text/plain"),
-  verifyDiscovery(agentPageIndexPath, "application/json")
+  verifyDiscovery(agentPageIndexPath, "application/json"),
+  verifyDiscovery(agentPhotoIndexPath, "application/json")
 ]);
 assert.equal(llmsHeaders.get("content-language"), "en, vi");
 assert.equal(llmsHeaders.get("content-signal"), contentSignal);

@@ -1,5 +1,24 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
+const copyAddress = document.querySelector(".st-address-copy");
+if (copyAddress && navigator.clipboard?.writeText) {
+  const address = document.querySelector("#st-visit-address");
+  const notice = document.querySelector(".st-address-status");
+  copyAddress.hidden = false;
+  copyAddress.addEventListener("click", async () => {
+    const lines = [...address.querySelectorAll("[lang]")].map((line) => line.textContent.trim());
+    const vi = document.createElement("span");
+    vi.lang = "vi";
+    try {
+      await navigator.clipboard.writeText(["S.T Tailor", ...lines].join("\n"));
+      vi.textContent = "Đã sao chép địa chỉ.";
+      notice.replaceChildren("Address copied. ", vi);
+    } catch {
+      vi.textContent = "Hãy chọn địa chỉ ở trên để sao chép.";
+      notice.replaceChildren("Please select the address above to copy it. ", vi);
+    }
+  });
+}
 const directoryFinder = document.querySelector("[data-directory-finder]");
 if (directoryFinder) {
   const directory = directoryFinder.closest(".st-footer-directory");

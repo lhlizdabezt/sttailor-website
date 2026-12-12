@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { agentApiCatalogLink, agentApiResponse, agentPageIndexPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
+import { agentApiCatalogLink, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
 import { legacyIndexRedirects, legacyRoutes } from "./legacy-routes.js";
 import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
@@ -16,14 +16,15 @@ const discoveryTypes = new Map([
   ["/robots.txt", "text/plain"],
   ["/sitemap.xml", "application/xml"],
   ["/llms.txt", "text/plain"],
-  [agentPageIndexPath, "application/json"]
+  [agentPageIndexPath, "application/json"],
+  [agentPhotoIndexPath, "application/json"]
 ]);
 const hourlyFiles = new Set(["/.well-known/security.txt", "/site.webmanifest", `/${indexNowKeyFile}`]);
 const buildManifests = new Set(["/build-manifest.json", "/image-manifest.json"]);
 const staticFiles = new Set([...discoveryTypes.keys(), ...hourlyFiles, ...buildManifests]);
 const immutableAssets = [
   /^\/styles\/(?:page|site|navigation-no-script)-[a-f0-9]{12}\.css$/,
-  /^\/scripts\/(?:site|review-preview|tripadvisor)-[a-f0-9]{12}\.js$/,
+  /^\/scripts\/(?:site|review-preview|tripadvisor|collection-finder)-[a-f0-9]{12}\.js$/,
   /^\/fonts\/[^/]+-(?:[a-f0-9]{7}|[a-f0-9]{12})\.woff2$/,
   /^\/media\/_responsive\/.+-share-[a-f0-9]{12}\.jpg$/,
   /^\/media\/_responsive\/.+-\d+(?:-q68)?-[a-f0-9]{12}\.(?:avif|webp)$/

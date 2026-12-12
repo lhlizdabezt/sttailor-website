@@ -18,7 +18,7 @@ import { showroomDetailCollections } from "../src/showroom-detail-bundles.js";
 import { decemberShirtCollections } from "../src/december-shirt-stories.js";
 import { clientCareHubRoute } from "../src/client-care-pages.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomDirectionsUrl } from "../src/showroom-map.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -114,6 +114,16 @@ for (const route of expectedRoutes) {
   }
   const html = utf8.decode(readFileSync(page));
   if (!html.includes(`<script type="module" src="${fingerprints.get("/scripts/site.js")}"></script>`)) failures.push(`Page must load the fingerprinted site script: ${route}`);
+  const searchable = ["/gallery/", "/san-pham/", "/du-an/"].includes(route);
+  const lookupScripts = [...html.matchAll(/<script type="module" src="\/scripts\/collection-finder-([a-f0-9]{12})\.js"><\/script>/g)];
+  if (lookupScripts.length !== Number(searchable) || html.includes('id="st-work-query"') !== searchable ||
+      html.includes(`data-photo-index="${agentPhotoIndexPath}"`) !== (route === galleryRoute)) {
+    failures.push(`Collection search must load only on the three collection indexes: ${route}`);
+  }
+  for (const [, digest] of lookupScripts) {
+    const script = readFileSync(path.join(dist, "scripts", `collection-finder-${digest}.js`));
+    if (!createHash("sha256").update(script).digest("hex").startsWith(digest)) failures.push("The finder cache key is stale.");
+  }
   const reviewPreview = `<script type="module" src="${fingerprints.get("/scripts/review-preview.js")}"></script>`;
   if (html.includes(reviewPreview) !== (route === "/gioi-thieu/")) failures.push(`Only About should load the fingerprinted Tripadvisor review preview: ${route}`);
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
@@ -880,6 +890,33 @@ if (overviewFigures.some(([figure]) => !/<figcaption\b[^>]*>[\s\S]+?<span lang="
 }
 const galleryCloseUpLinks = [...galleryArchive.matchAll(/<a\b[^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up>([^<]+)<span lang="vi">([^<]+)<\/span><\/a>/g)];
 const galleryCloseUpSources = new Set(galleryCloseUpLinks.map(([, src]) => src));
+const photoData = utf8.decode(readFileSync(path.join(dist, agentPhotoIndexPath.slice(1))));
+const { revision: photoRevision, photos } = JSON.parse(photoData);
+const galleryDestinations = new Map([[galleryRoute, gallery], ...galleryAlbums.map(({ id, route }) => [route, publishedAlbums.get(id)])]);
+const expectedPhotos = new Set([...galleryImageSources, ...galleryCloseUpSources]);
+const targets = new Set();
+if (photoData !== photoData.normalize("NFC") || photoRevision !== manifest.revision || /\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(photoData)) {
+  failures.push("Invalid photo index revision or encoding.");
+}
+for (const { url, image, caption, width, height, closeUp } of photos) {
+  const { origin, pathname, hash } = new URL(url);
+  const html = galleryDestinations.get(pathname);
+  const id = hash.slice(1);
+  const src = image.replace(/^https:\/\/sttailor\.com/, "");
+  const fragment = html?.split(` id="${id}"`);
+  const target = fragment?.[1]?.split(closeUp ? "</a>" : "</figure>", 1)[0] ?? "";
+  const attr = closeUp ? "data-preview-alt" : "alt";
+  const label = decodeAttributes(target.match(new RegExp(` ${attr}="([^"]+)"`))?.[1] ?? "");
+  const dimensions = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+  if (!expectedPhotos.delete(src) || targets.has(url) || origin !== "https://sttailor.com" ||
+      !/^photo-[a-f0-9]{12}$/.test(id) || fragment?.length !== 2 || !target.includes(`${closeUp ? "href" : "src"}="${src}"`) ||
+      closeUp !== galleryCloseUpSources.has(src) || !caption.en || !caption.vi || `${caption.en} | ${caption.vi}` !== label ||
+      width !== dimensions?.width || height !== dimensions?.height) {
+    failures.push(`Invalid indexed photograph or fragment: ${url} (${image})`);
+  }
+  targets.add(url);
+}
+if (expectedPhotos.size) failures.push(`Missing ${expectedPhotos.size} Gallery photographs in the public index.`);
 if (galleryCloseUpLinks.length !== galleryCloseUps.size || galleryCloseUpSources.size !== galleryCloseUpLinks.length) {
   failures.push("Gallery must link to each registered close-up with one bilingual link.");
 }
@@ -1245,7 +1282,7 @@ if ((aboutMarkdown.match(/chu-ky-(?:Son|thinh)\.webp>\)\n\n(?:Founder & )?Tailor
 }
 const llmsText = utf8.decode(readFileSync(path.join(dist, "llms.txt")));
 if (!/^# S\.T Tailor$/m.test(llmsText) || llmsText.length < 50) failures.push("llms.txt is missing its Markdown heading or summary.");
-if (![agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath].every((route) => llmsText.includes(`](https://sttailor.com${route})`))) {
+if (![agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath, agentPhotoIndexPath].every((route) => llmsText.includes(`](https://sttailor.com${route})`))) {
   failures.push("llms.txt must link to the public search API and the static page index.");
 }
 const pageIndexText = utf8.decode(readFileSync(path.join(dist, agentPageIndexPath.slice(1))));

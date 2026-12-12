@@ -316,7 +316,7 @@ const collections = [
       ["navy-suit-striped-tie-standing-gesture", "A client in a dark suit and striped tie raises a hand while standing at the fitting.", "Khách mặc suit tối và cà vạt sọc giơ một tay khi đứng thử đồ."],
       ["blue-double-breasted-blazer-side-fitting", "Side portrait of a client wearing a blue double-breasted blazer with grey trousers.", "Chân dung nghiêng khách mặc blazer xanh hai hàng khuy cùng quần xám."],
       ["white-open-collar-shirt-and-trouser-stance", "Client in an open-collar white shirt and dark trousers stands in the showroom aisle.", "Khách mặc sơ mi trắng mở cổ và quần tối, đứng giữa lối đi nhà may."],
-      ["deep-green-suit-straight-rear-fitting", "Straight rear view of a client standing in a deep green two-piece suit in the showroom.", "Góc sau chính diện của khách đứng trong bộ suit xanh lá đậm hai mảnh tại nhà may."],
+      ["deep-green-suit-straight-rear-fitting", "Rear view of a client standing in a deep green suit in the showroom.", "Khách đứng trong bộ suit xanh lá đậm tại nhà may, nhìn từ phía sau."],
       ["plum-jacket-front-pin-adjustment", "Tailor checks the fastening and front drape of a plum jacket on a standing client.", "Thợ may kiểm tra vị trí khuy và độ rủ thân trước áo khoác màu mận trên người khách."]
     ],
     details: [

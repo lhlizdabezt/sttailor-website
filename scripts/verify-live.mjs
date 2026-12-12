@@ -12,7 +12,7 @@ import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-a
 import { fittingFilm } from "../src/fitting-film.js";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { fetchWithRetry } from "./fetch-with-retry.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -378,7 +378,12 @@ const descriptionUrl = `${origin}${agentSearchDescriptionPath}`;
 const pageIndexUrl = `${origin}${agentPageIndexPath}`;
 const searchPath = new URL(agentSearchEndpoint).pathname;
 const searchUrl = `${origin}${searchPath}`;
-const [catalog, description, pageIndexResponse] = await Promise.all([fetchWithRetry(catalogUrl), fetchWithRetry(descriptionUrl), fetchWithRetry(pageIndexUrl)]);
+const [catalog, description, pageIndexResponse, photoIndexResponse] = await Promise.all([
+  fetchWithRetry(catalogUrl), fetchWithRetry(descriptionUrl), fetchWithRetry(pageIndexUrl), fetchWithRetry(origin + agentPhotoIndexPath)
+]);
+expect(photoIndexResponse.status === 200 && photoIndexResponse.headers.get("content-type") === "application/json; charset=utf-8" &&
+  (await readUtf8(photoIndexResponse, agentPhotoIndexPath)) === readFileSync(path.join(dist, agentPhotoIndexPath.slice(1)), "utf8"),
+  "The public JSON photograph index differs from the release");
 expect(pageIndexResponse.status === 200 && pageIndexResponse.headers.get("content-type") === "application/json; charset=utf-8" &&
   (await readUtf8(pageIndexResponse, agentPageIndexPath)) === readFileSync(path.join(dist, agentPageIndexPath.slice(1)), "utf8"),
   "The public JSON page index differs from the release");

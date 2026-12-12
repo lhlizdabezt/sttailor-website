@@ -1380,7 +1380,7 @@ export const showcaseEntries = [
     labels: ["A deep green suit over a white crew-neck", "Suit xanh lá đậm phối áo cổ tròn trắng"],
     title: "Deep Green Suit With a White Crew-Neck at Fitting | S.T Tailor",
     description: "See a client’s deep green suit with a white crew-neck. Check the neckline, sleeve and jacket drape if you also plan to wear a collared shirt.",
-    summary: ["At a fitting, a white crew-neck sits beneath the deep green two-piece. The angled and rear views show where to look if you want the jacket to work over both a T-shirt and a collared shirt.", "Trong buổi thử, khách mặc áo cổ tròn trắng bên trong bộ suit hai mảnh xanh lá đậm. Góc nghiêng và góc sau gợi ý những điểm nên kiểm tra nếu bạn muốn mặc áo khoác với cả áo thun lẫn sơ mi."],
+    summary: ["At a fitting, a white crew neck sits beneath the deep green waistcoat and jacket. The angled and rear views show where to look if you want the jacket to work over both a T-shirt and a collared shirt.", "Trong buổi thử, khách mặc áo cổ tròn trắng bên trong ghi-lê và áo khoác xanh lá đậm. Góc nghiêng và góc sau gợi ý những điểm nên kiểm tra nếu bạn muốn mặc áo khoác với cả áo thun lẫn sơ mi."],
     image: photoSource("deep-green-suit-fitting-angle"),
     imageAlt: "Three-quarter view of a client in a deep green suit with a white crew-neck visible between the lapels | Khách mặc suit xanh lá đậm ở góc ba phần tư, với cổ áo tròn trắng lộ giữa hai ve"
   },

@@ -12996,7 +12996,7 @@ html body #main-content .st-tripadvisor__retry:not([aria-disabled]):is(:hover, :
 html body #main-content .st-tripadvisor__retry[aria-disabled] { cursor: not-allowed; }
 html body #main-content .st-tripadvisor__retry:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
 html body .st-tripadvisor__frame {
-  --st-review-preview-height: 268px;
+  --st-review-preview-height: 292px;
   grid-area: 1 / 1;
   display: block;
   align-self: center;
@@ -13036,7 +13036,7 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
   html body .st-tripadvisor__frame { --st-review-preview-height: 296px; }
 }
 @container st-reviews (max-width: 268px) {
-  html body .st-tripadvisor__frame { --st-review-preview-height: 310px; }
+  html body .st-tripadvisor__frame { --st-review-preview-height: 334px; }
 }
 html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }
@@ -13059,7 +13059,7 @@ html body .st-tripadvisor__arrival {
 html body .st-tripadvisor__entrance { margin: 0 !important; border: 1px solid #9b7250; }
 html body .st-tripadvisor__entrance img { display: block; width: 100%; height: clamp(200px, 18vw, 260px); object-fit: cover; object-position: 50% 48%; }
 @media (min-width: 981px) {
-  html body .st-tripadvisor__embed { align-self: end; }
+  html body .st-tripadvisor__embed { align-self: center; }
   html body .st-tripadvisor__entrance img { height: clamp(168px, 15vw, 216px); }
 }
 html body .st-tripadvisor__arrival p { margin: 0; color: #4e3527; font: 400 16px/1.55 var(--st-vietnamese); }
@@ -14284,6 +14284,28 @@ html body .st-contact-page .st-contact-item img[src^="/icons/lucide-"] { width: 
 
 /* Keep direct showroom links readable and actionable at narrow widths. */
 html body .st-contact-page .st-contact-item address > span[lang="vi"] { display: block; margin-top: 7px; }
+html body .st-contact-item .st-address-copy:not([hidden]) {
+  display: grid;
+  gap: 3px;
+  inline-size: min(100%, 20rem);
+  min-block-size: 44px;
+  margin-block-start: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--st-control-outline);
+  border-radius: 0;
+  background: #fff6e9;
+  color: #4e3020;
+  font: 600 16px/1.4 var(--st-vietnamese);
+  text-align: start;
+  cursor: pointer;
+}
+html body .st-contact-item .st-address-copy:is(:hover, :focus-visible) { background: #f2e2cb; }
+html body .st-contact-item .st-address-copy:focus-visible { outline: 2px solid var(--st-control-outline); outline-offset: 3px; }
+html body .st-contact-item .st-address-status:not(:empty) { margin-block-start: 8px; color: #4e3020; font: 500 16px/1.45 var(--st-vietnamese); }
+html body .st-address-status > [lang="vi"] { display: block; font-size: .94em; }
+@media (prefers-reduced-motion: no-preference) {
+  html body .st-contact-item .st-address-copy { transition: background-color var(--st-control-duration) var(--st-control-easing); }
+}
 html body .st-contact-page .st-contact-item a:not(.st-contact-action),
 html body .st-lux-page.st-lux-about .st-lux-facts dd > a {
   display: inline-block !important;
@@ -14617,8 +14639,7 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
 html body .st-payment-page--focused .st-payment-methods { padding-top: clamp(48px, 6vw, 80px) !important; }
 html body .st-payment-page--focused h1 { margin: 0 0 22px !important; color: #3a2116 !important; font: 500 clamp(36px, 4.4vw, 62px)/1.08 var(--st-wordmark) !important; text-wrap: balance !important; }
 html body .st-payment-page--focused h1 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #70432b !important; font: 500 .5em/1.3 var(--st-vietnamese) !important; }
-html body .st-payment-page--focused .st-payment-card p span[lang="vi"] { display: block !important; margin-top: 12px !important; }
-html body .st-payment-page--focused .st-payment-card h2 { margin: 0 0 16px !important; color: #352116 !important; font: 500 clamp(22px, 2.6vw, 34px)/1.13 var(--st-heritage) !important; letter-spacing: 0 !important; }
+html body .st-payment-page--focused .st-payment-card h2 { margin: 0 0 16px !important; color: #352116 !important; font: 500 clamp(23px, 2.6vw, 36px)/1.15 var(--st-wordmark) !important; letter-spacing: 0 !important; text-wrap: balance; }
 html body .st-payment-page--focused .st-payment-card h2 span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #70432b !important; font: 500 clamp(16px, 1.4vw, 20px)/1.35 var(--st-vietnamese) !important; }
 html body .st-payment-page--focused .st-payment-grid { grid-template-columns: minmax(0, 1fr) !important; }
 html body .st-payment-page--focused .st-payment-card {
@@ -14627,7 +14648,29 @@ html body .st-payment-page--focused .st-payment-card {
   padding: clamp(18px, 2.5vw, 36px) !important;
 }
 html body .st-payment-page--focused .st-payment-card:hover { transform: none; }
-html body .st-payment-page--focused .st-payment-card > p:last-child { font-size: clamp(16px, 1.3vw, 18px) !important; line-height: 1.7 !important; }
+/* The card network list has two paragraph pairs. Use the same type, spacing and
+   rule as the single pair in the cash and mobile wallet sections. */
+html body #main-content .st-payment-page--focused .st-prose-pair,
+html body #main-content .st-client-care__header > .st-prose-pair {
+  color: #473127 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 400 var(--st-reading-size)/1.72 var(--st-vietnamese) !important;
+}
+html body #main-content .st-payment-page--focused .st-prose-pair > [lang="vi"] {
+  color: #674c3d !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body #main-content .st-payment-card > .st-prose-pair {
+  padding-block-start: 17px !important;
+  border-block-start: 1px solid #ddc4a9 !important;
+}
+html body #main-content .st-payment-card > .st-prose-pair + .st-prose-pair {
+  margin-block-start: clamp(18px, 2vw, 26px) !important;
+}
+html body #main-content :is(.st-payment-card, .st-payment-library, .st-client-care .st-info-section):focus-visible {
+  outline: 2px solid var(--st-control-outline);
+  outline-offset: 4px;
+}
 
 .st-payment-mark {
   display: grid;
@@ -14648,7 +14691,7 @@ html body #main-content .st-payment-library {
 html body #main-content .st-payment-library h2 {
   margin: 0 0 20px !important;
   color: #352116 !important;
-  font: 500 clamp(27px, 3.2vw, 42px)/1.12 var(--st-heritage) !important;
+  font: 500 clamp(27px, 2.6vw, 36px)/1.15 var(--st-wordmark) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
@@ -14663,6 +14706,7 @@ html body #main-content .st-payment-library h2 > [lang="vi"] {
 html body #main-content .st-payment-library__links {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
   padding: 0;
   margin: 0;
@@ -14706,7 +14750,7 @@ html body .st-payment-guide-page .st-guide-article__body > section { padding-blo
 @media (max-width: 860px) {
   html body .st-payment-guide-page .st-guide-hero__media { min-height: clamp(180px, 49vw, 350px) !important; }
   html body #main-content .st-payment-library__links > li:nth-child(n) { grid-column: auto; }
-  html body #main-content .st-payment-library__links { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  html body #main-content .st-payment-library__links { grid-template-columns: minmax(0, 1fr); }
   html body #main-content .st-payment-library__links a { min-height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -14715,8 +14759,8 @@ html body .st-payment-guide-page .st-guide-article__body > section { padding-blo
 html body .st-client-care__header { padding-top: clamp(48px, 6vw, 76px) !important; }
 html body .st-client-care__header h1 { margin: 0 0 20px !important; color: #352117 !important; font: 500 clamp(44px, 5vw, 68px)/1.08 var(--st-wordmark) !important; }
 html body .st-client-care__header h1 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #70432b !important; font: 500 .5em/1.25 var(--st-vietnamese) !important; }
-html body .st-client-care__header > p:last-child { margin: 0 !important; color: #473127 !important; font: 400 16px/1.65 var(--st-vietnamese) !important; }
-html body .st-client-care__header > p:last-child span { display: block !important; margin-top: 8px !important; color: #674c3d !important; }
+html body .st-client-care__header > p:last-child { margin: 0 !important; }
+html body .st-client-care__header > p:last-child > [lang="vi"] { color: #674c3d !important; }
 html body .st-client-care .st-info-body { padding: 32px 0 64px !important; }
 html body .st-client-care__topics ul {
   display: grid;
@@ -14728,8 +14772,10 @@ html body .st-client-care__topics ul {
   list-style: none;
 }
 html body .st-client-care__topics a { height: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+html body #main-content .st-client-care__topics a.st-showcase__action { font-size: 1rem; }
 @media (max-width: 860px) {
   html body .st-client-care__topics ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .st-payment-topics ul { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-block-end: 20px; }
 }
 @media (max-width: 380px) {
   html body .st-client-care__topics ul { grid-template-columns: minmax(0, 1fr); }
@@ -16137,7 +16183,7 @@ html body #main-content .st-contact-map__note {
   background: #fff6e9;
   color: #4e3020 !important;
   -webkit-text-fill-color: #4e3020 !important;
-  font: 400 16px/1.6 var(--st-vietnamese) !important;
+  font: 400 var(--st-reading-size)/1.68 var(--st-vietnamese) !important;
 }
 html body #main-content .st-contact-map__note > [lang] { display: block; }
 html body #main-content .st-contact-map__note > [lang="vi"] { margin-block-start: 9px; }
@@ -16674,4 +16720,84 @@ html body #main-content .st-gallery-numpad__card:is(:target, :has(:target)) {
 
 @media (max-width: 520px) {
   .st-gallery-series-index ul { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A quiet reading aid for long indexes. Keep the original chapter links
+   available throughout the search and when scripting is unavailable. */
+.st-work-search {
+  --ink: #412618;
+  --paper: #fffaf1;
+  --rule: #94664a;
+  margin-block: 2px clamp(22px, 3.5vw, 42px);
+  padding-block: 16px;
+  border-block: 1px solid var(--rule);
+  text-align: left;
+  color: var(--ink);
+  scroll-margin-block-start: 124px;
+}
+.st-work-search[hidden], .st-work-search [hidden] { display: none !important; }
+.st-work-search__field {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) minmax(92px, auto);
+  gap: 10px clamp(10px, 2vw, 25px);
+  align-items: center;
+}
+html body #main-content .st-work-search :is(label, button, input, a, [role="status"], [lang="vi"]) {
+  font: 500 18px/1.45 var(--st-wordmark) !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  margin: 0;
+}
+html body #main-content .st-work-search label { font-size: clamp(22px, 2.2vw, 27px) !important; }
+html body #main-content .st-work-search [lang="vi"] {
+  display: block;
+  font: 400 15px/1.55 var(--st-vietnamese) !important;
+  letter-spacing: normal !important;
+}
+html body #main-content .st-work-search :is(input, button, a) {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  min-height: 54px;
+  background: var(--paper) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 2px;
+  box-shadow: none;
+  padding: 6px 14px;
+  display: block;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+html body #main-content .st-work-search input {
+  font: 400 16px/1.5 var(--st-vietnamese) !important;
+  appearance: none;
+}
+.st-work-search input::placeholder { color: #705543; opacity: 1; }
+.st-work-search input::-webkit-search-cancel-button { display: none; }
+html body #main-content .st-work-search button:disabled { color: #73594a !important; opacity: 1; cursor: default; }
+html body #main-content .st-work-search button:disabled [lang="vi"] { color: inherit !important; }
+html body #main-content .st-work-search :is(button:enabled, a):hover {
+  background: #f4e4cc !important;
+  border-color: var(--ink) !important;
+}
+html body #main-content .st-work-search :is(input, button, a):focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 3px;
+}
+html body #main-content .st-work-search [role="status"]:not(:empty) { margin-top: 15px; }
+.st-work-search ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.st-work-search li { margin: 0; padding: 0; }
+html body #main-content .st-work-search a { height: 100%; padding: 15px 18px; scroll-margin-block-start: 124px; }
+html body #main-content .st-work-search input { align-self: stretch; scroll-margin-block-start: 172px; }
+html body #main-content .st-work-search a [lang="vi"] { margin-top: 7px; }
+html body #main-content .st-work-search [data-more] { width: min(100%, 260px); margin: 16px auto 0; }
+.st-gallery-page [id^="photo-"] { scroll-margin-top: 122px; }
+.st-gallery-page [id^="photo-"]:target { outline: 2px solid #885135; outline-offset: 4px; }
+@media (max-width: 720px) {
+  .st-work-search__field { grid-template-columns: minmax(0, 1fr) auto; }
+  .st-work-search__field label { grid-column: 1 / -1; }
+  .st-work-search ul { grid-template-columns: minmax(0, 1fr); }
+  html body #main-content .st-work-search :is(button, input) { padding-inline: 10px; }
 }

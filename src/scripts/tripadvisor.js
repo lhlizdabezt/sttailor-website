@@ -82,8 +82,12 @@ function updateWidget() {
     // During refresh the same review can have a different slug or a shortened
     // title. Unlinked titles can legitimately match across different clients.
     const reviewId = link?.origin === listingOrigin ? link.pathname.match(/-r(\d+)\b/)?.[1] : null;
-    const hasTitle = /[^\s\u200B-\u200D“”"«»]/u.test(quote?.textContent ?? "");
-    const empty = !hasTitle || Boolean(quote.closest("[hidden]") || link?.hidden) || seenReviewIds.has(reviewId);
+    // Ignore the vendor's temporary ellipses and invisible placeholders, but
+    // keep international titles and single-symbol reviews. The provider can
+    // mark the list, row, quote or a nested link as hidden during refresh.
+    const hasTitle = /[\p{L}\p{N}\p{S}]/u.test(quote?.textContent ?? "");
+    const hidden = "[hidden], [aria-hidden='true']";
+    const empty = !hasTitle || Boolean(quote.closest(hidden) || link?.closest(hidden)) || seenReviewIds.has(reviewId);
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
     if (!empty) {
@@ -171,7 +175,9 @@ function updateWidget() {
     if (link.origin !== listingOrigin || link.username || link.password) link.href = listing;
     if (link.target !== "_blank") link.target = "_blank";
     if (link.rel !== "nofollow noopener noreferrer") link.rel = "nofollow noopener noreferrer";
-    const description = link === listingSummary ? "st-tripadvisor-listing-context st-tripadvisor-new-tab" : "st-tripadvisor-new-tab";
+    const description = link === listingSummary ? "st-tripadvisor-listing-context st-tripadvisor-new-tab"
+      : link.closest(".widSSPBullet") ? "st-tripadvisor-review-context st-tripadvisor-new-tab"
+      : "st-tripadvisor-new-tab";
     if (link.getAttribute("aria-describedby") !== description) {
       link.setAttribute("aria-describedby", description);
     }
@@ -239,7 +245,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label", "hidden"],
+  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label", "hidden", "aria-hidden", "lang"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);

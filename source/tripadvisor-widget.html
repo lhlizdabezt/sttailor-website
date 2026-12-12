@@ -22,8 +22,8 @@
       --review-rule: #c7a889;
       --review-paper: #fffbf3;
       --review-quote: #f8eddd;
-      --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, serif;
-      --review-copy: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, "S.T Vietnamese", serif;
+      --review-copy: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --review-vietnamese: "S.T Vietnamese", var(--review-copy);
     }
     body { margin: 0; color: var(--review-ink); font: 400 15px/1.5 var(--review-copy); }
@@ -72,7 +72,7 @@
       padding: 0 !important;
       overflow: visible !important;
     }
-    #TA_selfserveprop383 .widSSPBranding img.logo { display: none !important; max-inline-size: 100%; max-block-size: 24px; margin: 0 auto; object-fit: contain; }
+    #TA_selfserveprop383 .widSSPBranding img.logo { display: none !important; max-inline-size: 100%; max-block-size: 28px; margin: 0 auto; object-fit: contain; }
     #TA_selfserveprop383 .widSSPBranding [data-logo-ready] img.logo { display: block !important; }
     #TA_selfserveprop383 .widSSPBranding .st-tripadvisor__text-mark {
       display: inline-flex;
@@ -85,14 +85,14 @@
     #TA_selfserveprop383 :is(dl, dd, ul) { margin: 0 !important; }
     #TA_selfserveprop383 .widSSPComponent { min-width: 0; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 :is(.widSSPOptional, .widSSPAll, .widSSPReviews) { grid-column: 1 / -1; }
-    #TA_selfserveprop383 .widSSPH18 { overflow-wrap: anywhere; color: var(--review-ink) !important; font: 650 17px/1.35 var(--review-display) !important; }
+    #TA_selfserveprop383 .widSSPH18 { overflow-wrap: anywhere; color: var(--review-ink) !important; font: 500 19px/1.35 var(--review-display) !important; }
     #TA_selfserveprop383 .widSSPH18 [lang="vi"] { display: block; color: var(--review-ink-soft); font: 500 15px/1.4 var(--review-vietnamese); }
-    #TA_selfserveprop383 .widSSPReviews { margin: 0 !important; padding-block-start: 14px !important; border-block-start: 1px solid var(--review-rule); }
+    #TA_selfserveprop383 .widSSPReviews { margin: 0 !important; padding-block-start: 16px !important; border-block-start: 1px solid var(--review-rule); }
     #TA_selfserveprop383 .widSSPH11 {
-      margin-block: 0 12px !important;
+      margin-block: 0 15px !important;
       padding: 0 !important;
       color: var(--review-ink) !important;
-      font: 600 clamp(22px, 5vw, 26px)/1.2 var(--review-display) !important;
+      font: 500 clamp(22px, 5.5vw, 29px)/1.25 var(--review-display) !important;
     }
     #TA_selfserveprop383 .widSSPH11[hidden] { display: none !important; }
     #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 5px; text-align: center; text-wrap: balance; }
@@ -103,11 +103,11 @@
       display: grid;
       align-content: center;
       min-width: 0;
-      min-height: 64px;
+      min-height: clamp(68px, 17vw, 84px);
       margin: 0 !important;
       padding: 11px clamp(10px, 3vw, 16px) !important;
       border: 0 !important;
-      border-inline-start: 2px solid #966448 !important;
+      border-block: 1px solid var(--review-rule) !important;
       background: var(--review-quote) !important;
       list-style: none;
     }
@@ -138,7 +138,10 @@
       text-align: center;
       text-wrap: pretty;
       color: var(--review-ink) !important;
-      font: italic 400 clamp(18px, 4.1vw, 21px)/1.45 var(--review-display) !important;
+      font: italic 400 clamp(20px, 4.7vw, 24px)/1.45 var(--review-display) !important;
+    }
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet :is(.widSSPQuote, .widSSPQuote > a[href]):lang(vi) {
+      font: 400 clamp(18px, 4.2vw, 22px)/1.55 var(--review-vietnamese) !important;
     }
     #TA_selfserveprop383 .widSSPAll { width: 100% !important; margin: 0 !important; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPAll .widSSPReadReview { float: none !important; width: 100% !important; padding: 0 !important; }
@@ -212,7 +215,7 @@
       #TA_selfserveprop383 .widSSPH18 { font-size: 16px !important; }
       #TA_selfserveprop383 .widSSPH18 [lang="vi"] { font-size: 14px; }
     }
-    @media (max-width: 220px) {
+    @media (max-width: 255px) {
       #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }
     }
     @media (forced-colors: active) {
@@ -234,6 +237,7 @@
     <p class="st-tripadvisor__fallback-note" role="status" aria-atomic="true"></p>
     <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
     <p id="st-tripadvisor-listing-context" hidden>Official S.T Tailor listing on Tripadvisor. <span lang="vi">Trang chính thức của S.T Tailor trên Tripadvisor.</span></p>
+    <p id="st-tripadvisor-review-context" hidden>View on Tripadvisor. <span lang="vi">Xem trên Tripadvisor.</span></p>
     <p id="st-tripadvisor-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </main>
   <template data-review-provider="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=383&amp;locationId=34701232&amp;lang=en_US&amp;rating=true&amp;nreviews=2&amp;writereviewlink=false&amp;popIdx=false&amp;iswide=false&amp;border=false&amp;display_version=2"></template>

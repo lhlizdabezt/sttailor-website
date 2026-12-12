@@ -9,7 +9,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -65,7 +65,15 @@ test("public discovery advertises a read-only site search API", async () => {
   const index = spec.paths[agentPageIndexPath].get;
   assert.equal(directory.responses["200"].content["text/plain"].schema.type, "string");
   assert.deepEqual(index.responses["200"].content["application/json"].schema.required, ["revision", "pages"]);
+  const photos = spec.paths[agentPhotoIndexPath].get;
+  assert.deepEqual(photos.responses["200"].content["application/json"].schema.required, ["revision", "photos"]);
+  assert.ok(searchLinks.related.some(({ href }) => href === origin + agentPhotoIndexPath));
+  const galleryResponse = await fetchRoute(new URL(agentPhotoIndexPath, origin));
+  assert.equal(galleryResponse.status, 200);
+  assert.equal(galleryResponse.headers.get("Content-Type"), "application/json; charset=utf-8");
+  assert.equal(galleryResponse.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
   for (const status of ["429", "503"]) {
+    assert.equal(get.responses[status].links.Photographs.operationId, photos.operationId);
     assert.equal(get.responses[status].links.PageDirectory.operationId, directory.operationId);
     assert.equal(get.responses[status].links.PageIndex.operationId, index.operationId);
   }
@@ -433,6 +441,7 @@ test("only fingerprinted asset paths are immutable and errors cannot enter the b
     ["/scripts/site.js?v=old", 200, revalidate],
     ["/styles/site.css", 200, revalidate],
     ["/scripts/site-123456789abc.js", 200, immutable],
+    ["/scripts/collection-finder-123456789abc.js", 200, immutable],
     ["/scripts/tripadvisor-123456789abc.js", 304, immutable],
     ["/styles/page-123456789abc.css", 200, immutable],
     ["/styles/site-123456789abc.css", 200, immutable],

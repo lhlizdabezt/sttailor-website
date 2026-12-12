@@ -21,6 +21,8 @@ import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-
 import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
 import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
+import { anchorPhotographs, collectionFinder, photoEntries } from "./collection-finder.mjs";
+import { agentPhotoIndexPath } from "../src/agent-discovery.js";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -93,7 +95,7 @@ function minifyCss(options) {
   return transform({ ...options, include: Features.MediaRangeSyntax });
 }
 
-function writeBrowserScript(filename, source, format) {
+function writeBrowserScript(filename, source, format, { legacyAlias = true } = {}) {
   const href = `/scripts/${filename}`;
   const { code } = transformJavaScript(source, {
     sourcefile: filename,
@@ -104,7 +106,7 @@ function writeBrowserScript(filename, source, format) {
   });
   const versionedHref = fingerprintedAsset(href, code);
   writeFileSync(path.join(dist, versionedHref.slice(1)), code, "utf8");
-  writeFileSync(path.join(dist, href.slice(1)), code, "utf8");
+  if (legacyAlias) writeFileSync(path.join(dist, href.slice(1)), code, "utf8");
   return versionedHref;
 }
 
@@ -423,6 +425,7 @@ function transformShowcase(page, html) {
     // Six cards fill whole rows at each of the catalogue's three breakpoints.
     const batchSize = 6;
     const index = !sections ? grid(cards) : `
+      ${collectionFinder(route)}
       <nav class="st-showcase__sections" aria-label="Explore collections | Xem các bộ sưu tập">
         ${sections.map(({ id, labels: [en, vi] }, index) => `<a class="st-showcase__action"${index === 0 ? ' id="st-showcase-browse"' : ""} href="#${id}">${en}<span lang="vi">${vi}</span></a>`).join("\n")}
       </nav>
@@ -1249,6 +1252,7 @@ function renderGallery(source) {
       <h2 id="st-gallery-numpad-title">Browse the albums<span lang="vi">Khám phá các album</span></h2>
       <p>Open an album to see finished garments, fabric details, fittings or photographs from the showroom.<span lang="vi">Mở từng album để xem trang phục hoàn thiện, chi tiết chất liệu, buổi thử đồ hoặc ảnh không gian nhà may.</span></p>
     </header>
+    ${collectionFinder(galleryRoute)}
     <nav aria-labelledby="st-gallery-numpad-title">
       ${groups.join("\n      ")}
     </nav>
@@ -1637,7 +1641,7 @@ const photoStorySources = [
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
-  "src/showroom-pairings.js"
+  "src/showroom-pairings.js", "src/studio-studies.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -1747,14 +1751,15 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const isGallery = sourceFile === "Gallery.html";
   const markup = transformPage(sourceFile, isGallery ? galleryPages.get(route) : readSource(sourceFile), showcasePage);
-  const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(markup) : markup, {
+  const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(anchorPhotographs(markup)) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
     deprioritizeLazyImages: Boolean(showcaseHub || showcasePage) || sourceFile === "Home.html" || isGallery,
     isGallery
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
-  const searchMetaTags = Object.entries(agentSearchMetadata)
+  const photoLink = isGallery ? `<link rel="describedby" href="${agentPhotoIndexPath}" type="application/json">` : "";
+  const searchMetaTags = photoLink + Object.entries(agentSearchMetadata)
     .map(([name, value]) => `<meta name="agent:${name}" content="${xmlEscape(value)}">`)
     .join("");
   const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="describedby" href="/search-index.json" type="application/json">${searchMetaTags}`;
@@ -1823,6 +1828,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   if (isGallery) {
     webPage.image = galleryPhotographMetadata(body, primaryImageOfPage);
     const closeUpImages = galleryCloseUpMetadata(body);
+    photoIndex.push(...photoEntries(route, primaryImageOfPage, webPage.image, closeUpImages));
     if (closeUpImages.length) webPage.associatedMedia = closeUpImages;
     const album = galleryAlbums.find((entry) => entry.route === route);
     if (album) {
@@ -1977,7 +1983,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 88px" });
   const siteFooter = enrichImageAttributes(footer(sourceFile === "Error.html" ? null : route), { responsiveSizes: "160px" });
   const pageContent = separateVietnameseText(`${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}`);
-  const reviewPreviewTag = sourceFile === "About.html" ? `<script type="module" src="${reviewPreviewHref}"></script>` : "";
+  const extraScript = sourceFile === "About.html" ? reviewPreviewHref
+    : showcaseHub || route === galleryRoute ? finderHref : "";
+  const reviewPreviewTag = extraScript ? `<script type="module" src="${extraScript}"></script>` : "";
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${tagManager}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${reviewPreviewTag}${jsonLd}</body></html>`;
   return { html, lastModified };
 }
@@ -2136,7 +2144,8 @@ writeFileSync(path.join(dist, noScriptNavHref.slice(1)), noScriptNavCss);
 const wordpressCss = readFileSync(path.join(sourceRoot, "CustomCSS.css"), "utf8").replaceAll("https://sttailor.com/wp-content/uploads/", "/media/");
 const standaloneCss = readFileSync(path.join(root, "src", "styles", "standalone-shell.css"), "utf8");
 const galleryCss = readFileSync(path.join(root, "src", "styles", "gallery.css"), "utf8");
-const fullCustomCss = `${wordpressCss}\n\n/* Cloudflare Worker standalone shell. WordPress page CSS above remains the visual source of truth. */\n${standaloneCss.trimEnd()}\n\n${galleryCss.trimEnd()}\n`;
+const finderCss = readFileSync(path.join(root, "src", "styles", "collection-finder.css"), "utf8");
+const fullCustomCss = `${wordpressCss}\n\n/* Cloudflare Worker standalone shell. WordPress page CSS above remains the visual source of truth. */\n${standaloneCss.trimEnd()}\n\n${galleryCss.trimEnd()}\n\n${finderCss.trimEnd()}\n`;
 // The editable export remains complete for owner maintenance. Only the served
 // asset is minified, and its content hash keeps its immutable cache safe.
 // These legacy page IDs are absent from every published route. Keep their
@@ -2153,6 +2162,9 @@ const siteScript = readFileSync(path.join(root, "src", "scripts", "site.js"), "u
 scriptHref = writeBrowserScript("site.js", siteScript, "esm");
 const reviewPreviewScript = readFileSync(path.join(root, "src", "scripts", "review-preview.js"), "utf8");
 const reviewPreviewHref = writeBrowserScript("review-preview.js", reviewPreviewScript, "esm");
+const finderHref = writeBrowserScript("collection-finder.js",
+  readFileSync(path.join(root, "src", "scripts", "collection-finder.js"), "utf8"), "esm", { legacyAlias: false });
+const photoIndex = [];
 
 const routeLastModified = new Map();
 for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of routes) {
@@ -2368,6 +2380,12 @@ Each entry includes the page’s parent, last modification date and lead photogr
 
 Mỗi mục có đường dẫn đến trang cấp trên, ngày cập nhật và ảnh chính kèm chú thích. Mở liên kết Markdown để đọc toàn văn.
 
+[Photograph index in JSON / Danh mục ảnh dạng JSON](https://sttailor.com${agentPhotoIndexPath})
+
+Search the English and Vietnamese captions locally. Each result links to the photograph in its album and the original image file.
+
+Tìm trong chú thích tiếng Việt và tiếng Anh. Mỗi kết quả có đường dẫn đến vị trí ảnh trong thư viện và tệp ảnh gốc.
+
 The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
 
 Bản mô tả OpenAPI cũng nêu cách dùng phương thức \`QUERY\`. Gửi nội dung tìm kiếm dưới dạng văn bản thuần UTF-8 hoặc trong trường \`q\` của đối tượng JSON.
@@ -2422,6 +2440,7 @@ const pageIndex = routes.map(([route, , , description, image, caption]) => {
   };
 });
 writeFileSync(path.join(dist, agentPageIndexPath.slice(1)), `${JSON.stringify({ revision: buildRevision, pages: pageIndex }).normalize("NFC")}\n`, "utf8");
+writeFileSync(path.join(dist, agentPhotoIndexPath.slice(1)), `${JSON.stringify({ revision: buildRevision, photos: photoIndex }).normalize("NFC")}\n`, "utf8");
 const assetHeaders = `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
