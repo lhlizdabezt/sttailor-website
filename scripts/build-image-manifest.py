@@ -11,13 +11,20 @@ import json
 import sys
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from hashlib import sha256
 from io import BytesIO
-from os import cpu_count
+from os import cpu_count, environ, getpid
 from pathlib import Path
 from struct import pack
 
-from PIL import Image, ImageCms, ImageOps
+from PIL import Image, ImageCms, ImageOps, __version__ as pillow_version
+
+
+# Opt-in, outside the release directory. Only cache encoded derivatives.
+# Always inspect source metadata and decoded pixels, even on a warm build.
+cache_dir = environ.get("STTAILOR_VARIANT_CACHE")
+encoder_version = sha256(Path(__file__).read_bytes()).hexdigest() + pillow_version
 
 
 SOURCE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -95,7 +102,7 @@ def fingerprinted_variant(data: bytes, relative: Path, output_root: Path) -> str
     return public_path(fingerprinted)
 
 
-def build_variant(image: Image.Image, source_relative: Path, width: int, output_root: Path, *, avif_quality: int | None = None) -> str:
+def build_variant(image: Image.Image, source_relative: Path, width: int, output_root: Path, *, source_hash: bytes, avif_quality: int | None = None) -> str:
     height = max(1, round(image.height * width / image.width))
     stem = source_relative.stem.lower()
     compact = width <= 672 and stem in GALLERY_COMPACT_THUMBNAILS
@@ -105,6 +112,17 @@ def build_variant(image: Image.Image, source_relative: Path, width: int, output_
     target_relative = source_relative.with_name(f"{source_relative.stem}-{suffix}.{extension}")
     target = output_root / target_relative
     target.parent.mkdir(parents=True, exist_ok=True)
+    if cache_dir:
+        spec = (encoder_version, target_relative.as_posix(), avif_quality, image.size, image.mode)
+        key = sha256(repr(spec).encode())
+        key.update(source_hash)
+        cache_file = Path(cache_dir) / key.hexdigest()
+        try:
+            cached = cache_file.read_bytes()
+        except FileNotFoundError:
+            cached = b""
+        if len(cached) > 32 and sha256(cached[32:]).digest() == cached[:32]:
+            return fingerprinted_variant(cached[32:], target_relative, output_root)
     # Resizing to the exact dimensions keeps the encoded width consistent with
     # its srcset descriptor when rounding the proportional height down.
     variant = image.resize((width, height), Image.Resampling.LANCZOS, reducing_gap=2.0)
@@ -120,10 +138,15 @@ def build_variant(image: Image.Image, source_relative: Path, width: int, output_
         # The q78 body images retain fabric texture while saving transfer bytes.
         quality = 68 if compact else (74 if "background-hero" in stem else (84 if "logo" in stem else 78))
         variant.save(encoded, "WEBP", quality=quality, method=6)
-    return fingerprinted_variant(encoded.getvalue(), target_relative, output_root)
+    data = encoded.getvalue()
+    if cache_dir:
+        temp = cache_file.with_suffix(f".{getpid()}.tmp")
+        temp.write_bytes(sha256(data).digest() + data)
+        temp.replace(cache_file)
+    return fingerprinted_variant(data, target_relative, output_root)
 
 
-def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> dict[str, list[dict[str, str | int]]]:
+def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path, encode) -> dict[str, list[dict[str, str | int]]]:
     # Match the mobile hero's 62% object position. Removing the unseen sides
     # preserves native vertical detail and the existing framing on phones.
     width = min(image.width, round(image.height * 1.05))
@@ -134,9 +157,9 @@ def build_mobile_hero(image: Image.Image, relative: Path, output_root: Path) -> 
     # source for higher-density screens and match the hero preload in the HTML.
     portrait_widths = sorted({min(width, candidate) for candidate in (672, 780, 860)})
     return {
-        "portrait": [{"src": build_variant(crop, name, candidate, output_root), "width": candidate}
+        "portrait": [{"src": encode(crop, name, candidate, output_root), "width": candidate}
                      for candidate in portrait_widths],
-        "portrait_avif": [{"src": build_variant(crop, name, candidate, output_root, avif_quality=55), "width": candidate}
+        "portrait_avif": [{"src": encode(crop, name, candidate, output_root, avif_quality=55), "width": candidate}
                           for candidate in portrait_widths],
     }
 
@@ -170,6 +193,7 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool, bool, bool]) -> tupl
             decoded_sha256 = sha256(image.convert("RGBA").tobytes()).hexdigest()
             if unscaled:
                 return asset, {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": []}
+            encode = partial(build_variant, source_hash=sha256(source.read_bytes()).digest() if cache_dir else b"")
             if gallery_cover:
                 candidates = GALLERY_COVER_WIDTHS
             elif "logo" in source.stem.lower():
@@ -177,32 +201,32 @@ def inspect_image(task: tuple[Path, Path, Path, bool, bool, bool, bool]) -> tupl
             else:
                 candidates = CONTENT_WIDTHS
             variants = [
-                {"src": build_variant(image, relative, candidate, responsive_root), "width": candidate}
+                {"src": encode(image, relative, candidate, responsive_root), "width": candidate}
                 for candidate in candidates if candidate < width
             ]
             # Small photos need their native width in the source set. Otherwise
             # a high-density display can select only a downsampled derivative.
             if asset in {HOME_HERO, GALLERY_HERO} or ("logo" not in source.stem.lower() and width <= 1200):
-                variants.append({"src": build_variant(image, relative, width, responsive_root), "width": width})
+                variants.append({"src": encode(image, relative, width, responsive_root), "width": width})
             entry = {"width": width, "height": height, "decoded_sha256": decoded_sha256, "responsive": variants}
             if asset == HOME_HERO:
-                entry.update(build_mobile_hero(image, relative, responsive_root))
+                entry.update(build_mobile_hero(image, relative, responsive_root, encode))
                 # This crop is selected at 1400px or more. Encode the useful
                 # landscape candidates without changing the portrait crop.
                 entry["responsive_avif"] = [
-                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=54),
+                    {"src": encode(image, relative, variant["width"], responsive_root, avif_quality=54),
                      "width": variant["width"]}
                     for variant in variants if variant["width"] >= min(1200, width)
                 ]
             elif feature_image or asset in GALLERY_TILE_AVIF_QUALITY:
                 avif_quality = GALLERY_TILE_AVIF_QUALITY.get(asset, 58)
                 entry["responsive_avif"] = [
-                    {"src": build_variant(image, relative, variant["width"], responsive_root, avif_quality=avif_quality), "width": variant["width"]}
+                    {"src": encode(image, relative, variant["width"], responsive_root, avif_quality=avif_quality), "width": variant["width"]}
                     for variant in variants if variant["width"] <= 1200
                 ]
             if home_card:
                 entry["mobile_avif"] = [
-                    {"src": build_variant(image, relative, candidate, responsive_root, avif_quality=58), "width": candidate}
+                    {"src": encode(image, relative, candidate, responsive_root, avif_quality=58), "width": candidate}
                     for candidate in CONTENT_WIDTHS if candidate <= 768 and candidate < width
                 ]
             return asset, entry
@@ -219,6 +243,8 @@ def main() -> int:
     parser.add_argument("--feature-image", action="append", default=[])
     parser.add_argument("--asset-plan-stdin", action="store_true")
     args = parser.parse_args()
+    if cache_dir:
+        Path(cache_dir).mkdir(parents=True, exist_ok=True)
     source_root = args.source_media
     output_manifest = args.output_manifest
     asset_plan = json.load(sys.stdin.buffer) if args.asset_plan_stdin else {}

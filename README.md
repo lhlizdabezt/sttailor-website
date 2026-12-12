@@ -78,6 +78,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Choosing a two-piece or three-piece suit](https://sttailor.com/cam-nang-may-do/chon-suit-hai-manh-ba-manh/)
 - [Planning your wedding attire and fittings](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/)
 - [Choosing a suit for an outdoor wedding](https://sttailor.com/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/chon-suit-cho-le-cuoi-ngoai-troi/)
+- [How the collar of a striped shirt sits under a navy jacket](https://sttailor.com/san-pham/so-mi-hong-nhat-soc-min/co-ao-duoi-ao-khoac-navy/)
+- [A geometric tie and a yellow pocket square](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/)
 - [Gallery of cloth, garments and fittings](https://sttailor.com/gallery/), with fifteen dedicated albums and links to individual photo series.
 - [Silver-blue floral shirt with a pointed collar](https://sttailor.com/san-pham/so-mi-xanh-anh-bac-hoa-tiet/)
 - [Sage-green tailored shirt with an open placket](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/)
@@ -224,6 +226,10 @@ npm run dev
 Page CSS is derived from the globally cleaned production bundle, so route-specific builds cannot restore retired rules from the editable source. `npm run check` verifies this for every published route. Guide pages retain their existing common CSS baseline.
 
 Vietnamese text uses a self-hosted Latin and Vietnamese Noto Sans subset from Google Fonts revision `8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5`. The variable subset keeps weights 400–800 at normal width and includes Vietnamese combining marks for decomposed text. The [SIL Open Font License](source/fonts/OFL-Noto-Sans.txt) accompanies the font.
+
+### Reusing responsive photographs
+
+Set `STTAILOR_VARIANT_CACHE` to a writable directory outside the checkout to reuse unchanged WebP and AVIF encodes between local builds. Leave it unset for a cold build. The cache key covers the original file, encoder script, Pillow version, target path and quality. Every build checks the source metadata and decoded pixels. Missing or damaged cache entries are regenerated. GitHub Actions restores this cache before the build and saves it after verification.
 
 ## Automated production deployment
 

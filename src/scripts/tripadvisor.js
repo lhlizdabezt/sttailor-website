@@ -75,12 +75,21 @@ function updateWidget() {
   const reviewList = reviews?.querySelector(".widSSPBullet");
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
   let visibleReviews = 0;
+  const seenLinks = new Set();
   for (const item of reviewItems) {
     const quote = item.querySelector(".widSSPQuote");
-    const empty = !quote?.textContent.trim();
+    const link = quote?.matches("a[href]") ? quote : quote?.querySelector("a[href]");
+    // Some feeds repeat a linked title during refresh. A title alone is
+    // insufficient to identify a review, as different clients can use it.
+    const key = link && link.origin === listingOrigin && /-r\d+\b/.test(link.pathname)
+      ? link.pathname + "\n" + quote.textContent.trim() : null;
+    const empty = !quote?.textContent.trim() || quote.hidden || (key && seenLinks.has(key));
     item.toggleAttribute("data-review-empty", empty);
-    item.toggleAttribute("data-review-linked", Boolean(quote?.querySelector("a[href]") || quote?.matches("a[href]")));
-    if (!empty && !item.hidden) visibleReviews += 1;
+    item.toggleAttribute("data-review-linked", Boolean(link));
+    if (!empty && !item.hidden) {
+      if (key) seenLinks.add(key);
+      visibleReviews += 1;
+    }
   }
   const hadReviews = hasReviews;
   hasReviews = visibleReviews > 0;
@@ -107,10 +116,14 @@ function updateWidget() {
     heading.id = "st-tripadvisor-recent-reviews";
     heading.setAttribute("role", "heading");
     heading.setAttribute("aria-level", "2");
-    heading.textContent = "Recent review titles";
-    addVietnameseLabel(heading, "Tiêu đề đánh giá gần đây");
     reviewTitle.append(heading);
     reviews.prepend(reviewTitle);
+  }
+  const heading = reviewTitle?.querySelector(".st-tripadvisor__review-heading");
+  if (heading && heading.dataset.count !== String(visibleReviews)) {
+    heading.dataset.count = String(visibleReviews);
+    heading.textContent = visibleReviews === 1 ? "Recent review title" : "Recent review titles";
+    addVietnameseLabel(heading, "Tiêu đề đánh giá gần đây");
   }
   reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {

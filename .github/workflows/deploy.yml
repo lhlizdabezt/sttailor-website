@@ -28,7 +28,7 @@ jobs:
     # Keep a known, supported runner image. `ubuntu-latest` will change to
     # Ubuntu 26 and can alter the deployment environment without a code review.
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     environment: production
     steps:
       - name: Check out source
@@ -97,15 +97,33 @@ jobs:
             ${{ runner.temp }}/sttailor-before-deploy.json
             ${{ runner.temp }}/sttailor-before-deploy-sitemap.xml
 
+      - name: Restore encoded photo variants
+        id: photos
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/photo-variants
+          key: photos-${{ runner.os }}-${{ hashFiles('scripts/build-image-manifest.py', 'requirements-build.txt') }}-${{ hashFiles('source/media/**', 'src/*.js', 'source/wordpress/Home.html') }}
+          restore-keys: |
+            photos-${{ runner.os }}-${{ hashFiles('scripts/build-image-manifest.py', 'requirements-build.txt') }}-
+
       - name: Build production assets
         run: npm run build
         env:
+          STTAILOR_VARIANT_CACHE: ${{ runner.temp }}/photo-variants
           STTAILOR_BUILD_REVISION: ${{ github.sha }}
           INDEXNOW_PREVIOUS_MANIFEST: ${{ runner.temp }}/sttailor-before-deploy.json
           STTAILOR_PREVIOUS_SITEMAP: ${{ runner.temp }}/sttailor-before-deploy-sitemap.xml
 
       - name: Run migration and SEO checks
         run: npm run check
+
+      - name: Save verified photo variants
+        if: steps.photos.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/photo-variants
+          key: ${{ steps.photos.outputs.cache-primary-key }}
 
       - name: Confirm deployment credentials are present
         run: |
@@ -190,7 +208,7 @@ jobs:
       - name: Refresh the search discovery cache
         id: discovery-cache
         continue-on-error: true
-        run: node scripts/refresh-search-discovery.mjs
+        run: node scripts/run-with-retry.mjs --attempts 3 --delay-ms 5000 -- node scripts/refresh-search-discovery.mjs
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 

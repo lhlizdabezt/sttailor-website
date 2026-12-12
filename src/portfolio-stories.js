@@ -239,7 +239,7 @@ export const portfolioCollections = [
     summary: ["On the form, the waistcoat’s front edges, small buttons, stitched buttonholes and lower points are easy to compare.", "Trên ma-nơ-canh, dễ so sánh mép thân trước, khuy nhỏ, khuyết may và hai vạt nhọn của áo ghi-lê."],
     photos: [
       ["silver-grey-waistcoat-front-on-form", "Silver-grey waistcoat on the form with a narrow welt pocket and pointed fronts.", "Áo ghi-lê xám bạc trên ma-nơ-canh, có túi viền hẹp và hai vạt nhọn."],
-      ["silver-grey-waistcoat-lower-buttons", "Lower waistcoat buttons, welt pocket edge and fine weave in close-up.", "Cận các khuy dưới của áo ghi-lê, mép túi viền và bề mặt dệt."],
+      ["silver-grey-waistcoat-lower-buttons", "The lower buttons, pointed front and fine weave of a silver-grey waistcoat.", "Cận các khuy dưới, đầu vạt nhọn và vân dệt mịn của ghi-lê xám bạc."],
       ["silver-grey-waistcoat-stitched-buttonholes", "Two stitched buttonholes beside the folded edge of the silver-grey waistcoat.", "Hai khuyết may cạnh mép gập của áo ghi-lê xám bạc."]
     ]
   },
@@ -265,12 +265,12 @@ export const portfolioCollections = [
   },
   {
     id: "lan-thu-ghi-le-dau", route: silverWaistcoat, album: "fitting",
-    labels: ["The first waistcoat check", "Lần kiểm tra đầu khi thử ghi-lê"],
-    summary: ["The waistcoat is checked with a peach shirt, both from a standing position and at the armhole.", "Thợ may kiểm tra áo ghi-lê khi mặc cùng sơ mi màu đào, từ dáng đứng đến vòng nách."],
+    labels: ["A fitting jacket and a finished waistcoat edge", "Thân áo khoác khi thử và mép ghi-lê đã hoàn thiện"],
+    summary: ["Compare the open armhole of a fitting jacket over a peach polo with the finished edge of a silver-grey waistcoat.", "So sánh vòng nách của áo khoác chưa tra tay mặc ngoài áo polo màu đào với mép vòng nách đã hoàn thiện của ghi-lê xám bạc."],
     photos: [
-      ["silver-grey-waistcoat-client-arms-bent", "Client in a silver-grey waistcoat bending his arms during a showroom fitting.", "Khách mặc ghi-lê xám bạc, gập tay trong buổi thử tại showroom."],
-      ["silver-grey-waistcoat-peach-shirt-fitting", "Client in a silver-grey waistcoat and peach shirt with the tailor behind him.", "Khách mặc ghi-lê xám bạc và sơ mi màu đào, thợ may đứng phía sau."],
-      ["silver-grey-waistcoat-armhole-edge", "Close view of the waistcoat armhole finish beside the peach shirt.", "Cận mép vòng nách áo ghi-lê bên cạnh sơ mi màu đào."]
+      ["silver-grey-waistcoat-client-arms-bent", "Client bending both arms in a pale grey fitting jacket before the sleeves are set.", "Khách gập hai tay khi thử áo khoác xám nhạt chưa tra tay."],
+      ["silver-grey-waistcoat-peach-shirt-fitting", "A tailor checks the back of a pale grey fitting jacket worn over a peach polo.", "Thợ may kiểm tra lưng áo khoác xám nhạt mặc ngoài áo polo màu đào."],
+      ["silver-grey-waistcoat-armhole-edge", "Pale lining visible along the curved armhole of a silver-grey waistcoat.", "Lớp lót sáng màu lộ dọc đường cong vòng nách ghi-lê xám bạc."]
     ]
   }
 ];
@@ -429,12 +429,14 @@ export const portfolioStories = [
   },
   {
     route: silverWaistcoat, section: "fittings",
-    labels: ["Fitting a silver-grey waistcoat", "Thử áo ghi-lê xám bạc"],
-    coverCollection: "lan-thu-ghi-le-dau",
-    description: "See a silver-grey waistcoat at its fitting and on the tailoring form. Compare the armhole, front points, buttonholes and small welt pocket.",
+    labels: ["The silver-grey waistcoat and jacket fitting", "Ghi-lê xám bạc và buổi thử áo khoác"],
+    coverCollection: "cau-tao-ao-ghi-le-xam-bac",
+    cover: 1,
+    summary: ["Five dark buttons follow the V of the silver-grey waistcoat. Compare the finished armhole with the open shoulder of the jacket during a fitting.", "Năm khuy sẫm màu nằm dọc thân ghi-lê xám bạc, ngay dưới cổ chữ V. Hãy so mép vòng nách đã hoàn thiện với phần vai áo khoác chưa tra tay trong buổi thử."],
+    description: "See the silver-grey waistcoat’s five buttons and welt pocket, then compare the finished armhole with the jacket before its sleeves are set.",
     details: [
       ["On the form", "Trên ma-nơ-canh", "The form gives a steady view of the waistcoat’s front points, pocket edges and buttonholes. The close-ups record the alignment of the lower buttons and the finish where the front edges meet.", "Ma-nơ-canh cho góc nhìn ổn định về hai vạt nhọn, mép túi và khuyết áo ghi-lê. Ảnh cận ghi lại sự thẳng hàng của các khuy dưới và đường hoàn thiện ở hai mép thân trước."],
-      ["On the client", "Trên người khách khi thử", "The client tries the waistcoat with a peach shirt. Bending the elbows changes how the shirt and waistcoat meet at the armhole. After moving, settle back into a natural stance and check that the front closes without pulling at the buttons.", "Khách thử áo ghi-lê cùng sơ mi màu đào. Khi gập khuỷu tay, cách sơ mi và ghi-lê tiếp giáp ở vòng nách thay đổi. Sau khi cử động, hãy đứng thả lỏng rồi kiểm tra hai vạt có cài được mà không kéo căng quanh khuy hay không."]
+      ["Two different armholes", "Hai kiểu vòng nách", "In the fitting photographs, the client wears a jacket over a peach polo. The tailor can still shape the shoulder before attaching the sleeve. The waistcoat has a finished edge, with a narrow strip of lining visible in the close-up. When you try a waistcoat, bend your elbows, then let your arms rest and check that the shirt lies flat and the buttons close without pulling.", "Trong ảnh thử đồ, khách mặc áo khoác ngoài áo polo màu đào. Thợ may còn có thể chỉnh vai trước khi tra tay. Ở ghi-lê, vòng nách đã được may hoàn chỉnh, để lộ một dải lót hẹp trong ảnh cận. Khi thử ghi-lê, hãy gập khuỷu tay rồi thả lỏng, xem sơ mi có nằm phẳng và vải quanh khuy có bị kéo căng khi cài không."]
     ],
     related: [silverSuit, silverJacket, "/du-an/buoi-thu-suit-xam-nhat/", fittingProcess]
   }

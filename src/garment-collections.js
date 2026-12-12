@@ -94,7 +94,7 @@ export const garmentCollections = [
     labels: ["The silver-grey suit up close","Cận cảnh suit xám bạc"],
     summary: ["A front fitting view, a shoulder profile and a small welt pocket show the same commission at different distances.","Góc thử chính diện, đường vai nhìn nghiêng và túi viền nhỏ ghi lại cùng một bộ đồ ở các cự ly khác nhau."],
     photos: [
-      ["silver-grey-waistcoat-front-fit-check", "Client in a pale grey waistcoat and matching trousers, wearing a peach shirt and light hat.", "Khách thử ghi-lê xám nhạt và quần đồng bộ, phối sơ mi màu đào và mũ sáng."],
+      ["silver-grey-waistcoat-front-fit-check", "Client tries a pale grey jacket before the sleeves are set, with matching trousers and a peach polo.", "Khách thử áo khoác xám nhạt chưa tra tay, phối quần đồng bộ và áo polo màu đào."],
       ["silver-grey-jacket-shoulder-rear-profile", "Rear shoulder of the silver-grey jacket, with the collar and fine weave in view.", "Phần vai sau của áo khoác xám bạc, thấy cổ áo và thớ dệt mịn."],
       ["silver-grey-waistcoat-welt-pocket", "Small horizontal welt pocket and shaping seam on the silver-grey waistcoat.", "Túi viền ngang nhỏ và đường may tạo dáng trên ghi-lê xám bạc."]
     ]

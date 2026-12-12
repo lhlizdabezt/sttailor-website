@@ -1,5 +1,163 @@
 const newStudies = [
   {
+    id: "co-so-mi-soc-hong-duoi-ao-navy",
+    route: "/san-pham/so-mi-hong-nhat-soc-min/co-ao-duoi-ao-khoac-navy/",
+    album: "shirts-trousers",
+    section: "shirts-and-trousers",
+    labels: ["A pink striped collar under navy", "Cổ sơ mi sọc hồng dưới áo khoác navy"],
+    title: "Pink Striped Shirt Collar With a Navy Jacket | S.T Tailor",
+    description: "See the point collar of a pink striped shirt with the top button fastened, then compare the narrow band of pink above a navy jacket at the back.",
+    summary: ["Fine stripes run down the shirt front and turn across the collar points. From behind, a narrow band of pink shows above the navy jacket.", "Sọc mảnh chạy dọc thân trước rồi đổi hướng trên hai lá cổ. Nhìn từ phía sau, một dải hồng hẹp lộ trên cổ áo khoác navy."],
+    details: [
+      [
+        "The top button and collar points",
+        "Khuy trên cùng và hai lá cổ",
+        "The pale button sits just below the meeting point of the collar leaves. If you plan to wear a tie, bring it to the fitting. Fasten the shirt and check that the knot sits between the points without lifting either one.",
+        "Khuy sáng màu nằm ngay dưới nơi hai lá cổ gặp nhau. Nếu định thắt cà vạt, hãy mang theo khi thử áo. Cài khuy trên cùng rồi xem nút thắt có nằm gọn giữa hai lá cổ mà không làm bên nào bị vểnh lên hay không."
+      ],
+      [
+        "A view from behind",
+        "Nhìn từ phía sau",
+        "Have someone take a photograph at shoulder height with your arms relaxed. Follow the strip of shirt cloth from one side of the neck to the other. A second photograph after you turn your head can help the tailor see where the two collars move apart.",
+        "Thả lỏng hai tay và nhờ người chụp từ phía sau, đặt máy ngang vai. Quan sát phần cổ sơ mi lộ ra từ bên này sang bên kia gáy. Chụp thêm một ảnh sau khi quay đầu để thợ may dễ nhận ra chỗ hai lớp cổ áo tách nhau."
+      ]
+    ],
+    related: ["/san-pham/so-mi-hong-nhat-soc-min/", "/du-an/phoi-co-so-mi-voi-ve-ao/", "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/cam-nang-may-do/chon-co-ao-so-mi/"],
+    photos: [
+      [
+        "/media/2026/12/st-tailor-pink-striped-shirt-collar-and-top-button.webp",
+        "Pale pink striped shirt with its top button fastened between two pointed collar leaves.",
+        "Sơ mi sọc hồng nhạt cài khuy trên cùng giữa hai lá cổ nhọn."
+      ],
+      [
+        "/media/2026/12/st-tailor-navy-jacket-rear-collar-over-pink-stripes.webp",
+        "A narrow band of pink striped shirt collar above the back seam of a navy jacket.",
+        "Dải cổ sơ mi sọc hồng lộ trên đường ráp cổ sau của áo khoác navy."
+      ]
+    ]
+  },
+  {
+    id: "ca-vat-va-khan-vang",
+    route: "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/",
+    album: "appointments",
+    section: "craft-and-style",
+    labels: ["A geometric tie and yellow pocket square", "Cà vạt hình học và khăn túi ngực màu vàng"],
+    title: "Geometric Tie and Yellow Pocket Square | S.T Tailor",
+    description: "Follow a showroom demonstration at S.T Tailor, from a geometric tie on fine shirt stripes to the placement of a yellow pocket square in a navy jacket.",
+    summary: ["The tie brings several colours to a finely striped shirt. A navy jacket frames the pattern, and a small fold of yellow at the breast pocket picks out one of the colours in the tie.", "Cà vạt nhiều màu nổi bật trên nền sơ mi sọc mảnh. Hai ve áo navy ôm lấy phần họa tiết, còn nếp khăn nhỏ ở túi ngực điểm lại sắc vàng trên cà vạt."],
+    details: [
+      [
+        "Two patterns at different scales",
+        "Hai họa tiết khác cỡ",
+        "From a few steps away, the fine stripes recede and the coloured blocks on the tie remain distinct. Up close, the stripes are easiest to see beside the knot. Compare both distances when pairing a patterned tie with a striped shirt.",
+        "Lùi vài bước, các sọc mảnh trên áo mờ dần trong khi từng mảng màu của cà vạt vẫn rõ. Nhìn gần, sọc áo hiện rõ nhất cạnh nút thắt. Khi phối cà vạt họa tiết với sơ mi sọc, hãy ngắm bộ đồ ở cả hai khoảng cách."
+      ],
+      [
+        "How much yellow to show",
+        "Điều chỉnh độ cao của nếp khăn",
+        "Start with a single fold just above the pocket opening. Button the jacket and look in a full-length mirror. Raise the fold a little at a time until you can see the colour clearly alongside the tie.",
+        "Bắt đầu với một nếp khăn vừa nhô khỏi miệng túi. Cài khuy áo khoác rồi nhìn trong gương toàn thân. Nâng nếp khăn từng chút đến khi thấy rõ sắc vàng bên cạnh cà vạt."
+      ]
+    ],
+    related: ["/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-ca-vat-hoa-tiet/mat-sau-ca-vat-hinh-hoc/", "/du-an/phoi-khan-tui-nguc/", "/san-pham/so-mi-hong-nhat-soc-min/co-ao-duoi-ao-khoac-navy/"],
+    photos: [
+      [
+        "/media/2026/12/st-tailor-placing-a-yellow-pocket-square-beside-a-geometric-tie.webp",
+        "A tailor places a yellow pocket square in a navy jacket beside a multicoloured geometric tie.",
+        "Thợ may đặt khăn vàng vào túi ngực áo khoác navy cạnh cà vạt họa tiết hình học nhiều màu."
+      ],
+      [
+        "/media/2026/12/st-tailor-geometric-tie-on-a-fine-striped-shirt.webp",
+        "Full length of a geometric tie against the fine vertical stripes of a pale shirt on a dress form.",
+        "Toàn bộ cà vạt hình học trên nền sơ mi sáng màu sọc dọc mảnh mặc trên ma-nơ-canh."
+      ],
+      [
+        "/media/2026/12/st-tailor-geometric-tie-knot-against-pink-stripes.webp",
+        "Blue, yellow and orange shapes across a tie knot between the points of a pink striped collar.",
+        "Các mảng xanh, vàng và cam trên nút thắt cà vạt giữa hai lá cổ sơ mi sọc hồng."
+      ]
+    ]
+  },
+  {
+    id: "nap-tui-va-duong-vien",
+    route: "/du-an/duong-cat-va-chi-tiet-may/nap-tui-va-duong-vien/",
+    album: "jacket-craft",
+    section: "craft-and-style",
+    labels: ["Jacket pocket flaps and welts", "Nắp túi và viền túi áo khoác"],
+    title: "Jacket Pocket Flaps and Welts in Detail | S.T Tailor",
+    description: "Compare a flap and a narrow welt on tailored jackets, then see how the pocket opening lines up with the sleeve and buttons on a light grey jacket.",
+    summary: ["A flap covers the pocket opening on one jacket. On another, the edge of the pocket forms a narrow line across the cloth. A wider view shows where that line falls beside the sleeve.", "Ở một mẫu áo, nắp túi che miệng túi. Ở mẫu khác, mép túi tạo thành một đường viền hẹp trên thân áo. Góc chụp rộng hơn cho thấy vị trí đường viền ấy so với tay áo."],
+    details: [
+      [
+        "Where the dart ends",
+        "Điểm kết thúc của đường chiết",
+        "Trace the vertical dart down the jacket front to the corner of the flap. The edge of the flap casts a fine shadow. On textured cloth, that shadow makes the outline of the pocket easy to see even when the flap and jacket are cut from the same fabric.",
+        "Lần theo đường chiết dọc thân trước xuống đến góc nắp túi. Mép nắp đổ một vệt bóng mảnh. Trên nền vải có vân, vệt bóng giúp nhìn rõ dáng túi ngay cả khi nắp và thân áo được cắt từ cùng một tấm vải."
+      ],
+      [
+        "The pocket beside the sleeve",
+        "Vị trí túi cạnh tay áo",
+        "On the light grey jacket, the sleeve partly covers the pocket opening. At a fitting, let your arms rest by your sides first. Then reach into the pocket with the item you usually carry to check that the opening is easy to find and wide enough.",
+        "Trên áo khoác xám nhạt, tay áo che một phần miệng túi. Khi thử, trước hết hãy buông tay tự nhiên. Sau đó thử cho món đồ thường mang theo vào túi để xem vị trí túi có thuận tay và miệng túi có đủ rộng không."
+      ]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-tui-vien/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/dich-vu/ao-khoac-may-do/"],
+    photos: [
+      [
+        "/media/2026/12/st-tailor-light-grey-jacket-pocket-and-cuff-buttons.webp",
+        "Welt pocket beside a light grey jacket sleeve with four dark cuff buttons and a white shirt cuff.",
+        "Túi viền cạnh tay áo khoác xám nhạt với bốn khuy tối màu và măng sét sơ mi trắng."
+      ],
+      [
+        "/media/2026/12/st-tailor-navy-jacket-dart-and-pocket-flap.webp",
+        "Vertical dart meeting the corner of a pocket flap on a textured navy jacket.",
+        "Đường chiết dọc gặp góc nắp túi trên nền áo khoác navy có vân dệt."
+      ],
+      [
+        "/media/2026/12/st-tailor-tracing-a-jacket-pocket-welt.webp",
+        "A fingertip follows the narrow welt along a dark jacket pocket opening.",
+        "Đầu ngón tay lần theo đường viền hẹp ở miệng túi áo khoác tối màu."
+      ]
+    ]
+  },
+  {
+    id: "tui-sau-va-cap-quan",
+    route: "/san-pham/quan-tay-xam-bac/tui-sau-va-cap-quan/",
+    album: "trousers",
+    section: "shirts-and-trousers",
+    labels: ["Back pockets on grey trousers", "Túi sau trên quần tây xám"],
+    title: "Grey Trouser Back Pockets and Waistbands | S.T Tailor",
+    description: "Compare the rear pocket, dart and belt loops on silver-grey and charcoal trousers in two close views from S.T Tailor in Ho Chi Minh City.",
+    summary: ["On the silver-grey trousers, a small button sits just below the back pocket. A second pair in charcoal shows how a dart runs down from the waistband to the pocket opening.", "Trên quần xám bạc, một chiếc khuy nhỏ nằm ngay dưới túi sau. Ở chiếc quần xám than, có thể thấy đường chiết từ cạp xuống miệng túi."],
+    details: [
+      [
+        "From the waistband to the pocket",
+        "Từ cạp quần đến miệng túi",
+        "The belt loops cross the waistband, while the dart shapes the cloth below it. Look at the space between the belt and the pocket with your shirt tucked in. If you wear a wide belt, bring it along to check the width of the loops.",
+        "Đỉa quần nằm vắt qua cạp, còn đường chiết tạo dáng cho phần vải bên dưới. Hãy sơ vin để nhìn rõ khoảng cách từ thắt lưng đến túi sau. Nếu thường dùng thắt lưng bản rộng, hãy mang theo để thử xem đỉa quần có vừa không."
+      ],
+      [
+        "Check the pocket when seated",
+        "Thử túi khi ngồi",
+        "Try sitting with an empty pocket, then with the card case you normally carry. Check how the edge lies when you stand again. The tailor can use the case itself to judge the depth you need.",
+        "Thử ngồi khi túi trống, sau đó đặt ví đựng thẻ thường dùng vào túi và ngồi lại. Đứng lên để quan sát mép túi. Thợ may có thể dựa vào kích thước chiếc ví để tính độ sâu phù hợp."
+      ]
+    ],
+    related: ["/san-pham/quan-tay-xam-bac/", "/du-an/suit-ba-manh-xam-bac/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/dich-vu/quan-tay-may-do/"],
+    photos: [
+      [
+        "/media/2026/12/st-tailor-silver-grey-trouser-waistband-and-back-pocket.webp",
+        "Silver-grey trousers on a hanger with belt loops and a small button below the back pocket.",
+        "Quần tây xám bạc trên móc, với đỉa quần và một khuy nhỏ dưới miệng túi sau."
+      ],
+      [
+        "/media/2026/12/st-tailor-charcoal-trousers-rear-pocket-and-belt-loops.webp",
+        "Charcoal trouser waistband with three visible belt loops, a dart and a narrow back pocket opening.",
+        "Cạp quần xám than với ba đỉa quần, một đường chiết và miệng túi sau hẹp."
+      ]
+    ]
+  },
+  {
     id: "co-so-mi-trang-nhin-nghieng",
     route: "/san-pham/so-mi-trang-co-mo-rong/co-ao-nhin-nghieng/",
     album: "shirts-trousers",
@@ -113,6 +271,20 @@ const newStudies = [
 ];
 
 const additionalViews = [
+  {
+    id: "cai-khuy-ao-khoac-tren-ma-no-canh",
+    route: "/du-an/chi-tiet-phong-thu-do/",
+    album: "fitting",
+    labels: ["Fastening the jacket on the stand", "Cài khuy áo khoác trên ma-nơ-canh"],
+    summary: ["The tailor brings the two fronts together at the waist. The white shirt makes the angle of the dark lapels easy to see.", "Thợ may khép hai vạt áo tại eo. Nền sơ mi trắng giúp nhìn rõ góc mở của hai ve áo tối màu."],
+    photos: [
+      [
+        "/media/2026/12/st-tailor-fastening-a-dark-jacket-on-the-stand.webp",
+        "A tailor fastens a dark jacket over a white shirt on a showroom dress form.",
+        "Thợ may cài khuy áo khoác tối màu bên ngoài sơ mi trắng trên ma-nơ-canh tại nhà may."
+      ]
+    ]
+  },
   {
     id: "mieng-tui-trong-vien-jacquard-do",
     route: "/san-pham/ao-khoac-den-lot-do/",

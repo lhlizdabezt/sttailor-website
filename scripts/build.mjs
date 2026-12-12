@@ -670,7 +670,7 @@ function transformHome(html) {
 
 function showroomMapFrame(width, height, descriptionId) {
   const description = descriptionId ? ` aria-describedby="${descriptionId}"` : "";
-  return `<iframe src="${xmlEscape(showroomMapEmbed)}" width="${width}" height="${height}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${showroomMapTitle}"${description}></iframe>`;
+  return `<iframe src="${xmlEscape(showroomMapEmbed)}" width="${width}" height="${height}" loading="lazy" fetchpriority="low" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${showroomMapTitle}"${description}></iframe>`;
 }
 
 function transformFooter(html, route) {
@@ -2281,6 +2281,7 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   indexNowPageSignatures[route] = signature;
   const sourceDate = routeLastModified.get(route) ?? buildTimestamp;
   const lastModified = pageModificationDate(previousPages, route, signature, sourceDate, releaseDate, buildTimestamp);
+  routeLastModified.set(route, lastModified);
   if (lastModified !== sourceDate) {
     const updatedSchema = schemaTag[0].replaceAll(`"dateModified":"${sourceDate}"`, `"dateModified":"${lastModified}"`);
     const updatedPage = pageHtml.replace(schemaTag[0], () => updatedSchema)
@@ -2339,6 +2340,10 @@ Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy dùng các đư�
 
 [Bilingual page index in JSON / Danh mục trang song ngữ dạng JSON](https://sttailor.com${agentPageIndexPath})
 
+Each entry includes the page’s parent, last modification date and lead photograph with its caption. Follow the Markdown link for the full text.
+
+Mỗi mục có đường dẫn đến trang cấp trên, ngày cập nhật và ảnh chính kèm chú thích. Mở liên kết Markdown để đọc toàn văn.
+
 The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
 
 Bản mô tả OpenAPI cũng nêu cách dùng phương thức \`QUERY\`. Gửi nội dung tìm kiếm dưới dạng văn bản thuần UTF-8 hoặc trong trường \`q\` của đối tượng JSON.
@@ -2378,12 +2383,16 @@ Các trang trên giúp bạn tìm lối lên nhà may, xem giá khởi điểm v
 
 ${llmsSections}
 `.normalize("NFC"), "utf8");
-const pageIndex = routes.map(([route, , , description]) => {
+const pageIndex = routes.map(([route, , , description, image, caption]) => {
   const [titleEn, titleVi] = pageLabels.get(route);
   const [descriptionEn, descriptionVi] = bilingualPageDescriptions(route, description);
+  const parent = breadcrumbTrail(route).at(-2);
   return {
     url: `https://sttailor.com${route}`,
     markdown: `https://sttailor.com${markdownPublicPath(route)}`,
+    parent: parent ? `https://sttailor.com${parent.href}` : null,
+    modified: routeLastModified.get(route),
+    image: { url: `https://sttailor.com${image}`, caption },
     title: { en: titleEn, vi: titleVi },
     description: { en: descriptionEn, vi: descriptionVi }
   };

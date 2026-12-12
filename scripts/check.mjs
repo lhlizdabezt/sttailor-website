@@ -1287,6 +1287,15 @@ if (Object.keys(indexNowPageSignatures).length !== expectedRoutes.length ||
 const sitemapLocations = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map(([, location]) => location);
 if (sitemapLocations.length > 50_000) failures.push("The sitemap exceeds the 50,000-URL protocol limit.");
 const sitemapUrls = new Set(sitemapLocations);
+const discoveryRecords = new Map([...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><image:image><image:loc>([^<]+)<\/image:loc>/g)]
+  .map(([, url, modified, image]) => [url, { modified, image }]));
+for (const { url, parent, image, modified } of pageIndex.pages) {
+  const record = discoveryRecords.get(url);
+  const validParent = url === "https://sttailor.com/" ? parent === null : parent !== url && sitemapUrls.has(parent);
+  if (!validParent || !record || record.modified !== modified || record.image !== image?.url || !image?.caption?.trim()) {
+    failures.push(`Search index needs a canonical parent, sitemap date and captioned lead image for ${url}`);
+  }
+}
 if (sitemapLocations.length !== expectedRoutes.length || sitemapUrls.size !== expectedRoutes.length || expectedRoutes.some((route) => !sitemapUrls.has(`https://sttailor.com${route}`)) || sitemap.includes("beta.sttailor.com")) {
   failures.push("Sitemap must list every canonical page exactly once.");
 }

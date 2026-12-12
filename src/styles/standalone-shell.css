@@ -110,8 +110,8 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(20px, 1.7vw, 24px);
-  --st-reading-size: clamp(16px, 1.25vw, 18px);
+  --st-eyebrow-size: clamp(1.3125rem, 1rem + .65vw, 1.625rem);
+  --st-reading-size: clamp(1.0625rem, .9375rem + .3vw, 1.1875rem);
   --st-control-label-size: .9375rem;
   --st-control-translation-size: .875rem;
   --st-control-outline: #795035;
@@ -2285,7 +2285,7 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6_
   }
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission::before {
     display: block !important;
-    background: linear-gradient(180deg, rgba(16, 12, 10, .10) 0%, rgba(16, 12, 10, .35) 34%, rgba(16, 12, 10, .78) 64%, rgba(16, 12, 10, .89) 100%) !important;
+    background: linear-gradient(180deg, rgba(16, 12, 10, .10), rgba(16, 12, 10, .18) 15%, rgba(16, 12, 10, .65) 25%, rgba(16, 12, 10, .78) 64%, rgba(16, 12, 10, .89)) !important;
   }
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6__hero-grid {
     width: min(100% - 34px, 620px) !important;
@@ -2603,6 +2603,20 @@ html body .st-contact-page--v2 .st-contact-gallery-redirect__eyebrow,
 html body .st-policy-refund-link .st-policy-refund-link__eyebrow,
 html body #main-content .st-error-404__eyebrow,
 html body .st-fitting-film .st-lux-eyebrow { font-size: var(--st-eyebrow-size) !important; line-height: 1.55 !important; }
+html body #main-content .st-service-page .st-service-commission-map__head .st-page-kicker > [lang="vi"] {
+  display: block;
+  margin-block-start: 3px;
+  color: #704124 !important;
+  -webkit-text-fill-color: currentColor !important;
+  letter-spacing: .035em;
+}
+@media (max-width: 760px) {
+  html body #st-home-v6.st-home-v6--mission .st-home-v6__kicker,
+  html body #main-content .st-service-page .st-service-commission-map__head .st-page-kicker {
+    text-wrap: balance;
+    letter-spacing: .035em !important;
+  }
+}
 .st-contact-details-kicker {
   display: block;
   margin-block-end: .65em;
@@ -2857,7 +2871,7 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   font-family: var(--st-vietnamese);
 }
 .st-showcase h1 > [lang="vi"] { margin-top: 12px; font-size: max(21px, .42em); line-height: 1.3; letter-spacing: 0; }
-.st-showcase__collection > p {
+.st-showcase__collection > :is(p, .st-prose-pair) {
   margin: 20px 0 0;
   font-size: var(--st-reading-size);
   line-height: 1.7;
@@ -2879,9 +2893,10 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 }
 .st-showcase__collection { padding-block: clamp(22px, 3vw, 44px) clamp(18px, 2.4vw, 30px); }
 .st-showcase__index, .st-showcase__photo-grid {
+  --showcase-photo-gap: clamp(16px, 3vw, 38px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 38px);
+  gap: var(--showcase-photo-gap);
 }
 .st-showcase:is(.st-showcase--garments, .st-showcase--projects, .st-showcase--client-care) {
   --st-catalogue-gap: clamp(14px, 1.7vw, 24px);
@@ -2899,6 +2914,13 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   box-sizing: border-box;
 }
 .st-showcase-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--showcase-rule); }
+.st-showcase-card:focus-within { border-color: var(--showcase-ink); background-color: #fbf1e4; }
+@media (hover: hover) {
+  .st-showcase-card:hover { border-color: var(--showcase-ink); background-color: #fbf1e4; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-showcase-card { transition: border-color var(--st-control-duration) ease, background-color var(--st-control-duration) ease; }
+}
 .st-showcase-card__copy { display: flex; flex: 1; flex-direction: column; padding: clamp(15px, 2vw, 26px); }
 .st-showcase :is(h2, h3) { color: var(--showcase-ink); margin: 0; font: 500 clamp(26px, 3.1vw, 42px)/1.12 var(--st-wordmark); }
 .st-showcase-card :is(h2, h3) { font-size: clamp(22px, 2.2vw, 32px); }
@@ -2980,11 +3002,20 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase__section { min-inline-size: 0; padding-block: clamp(18px, 2.4vw, 30px) 12px; border-block-start: 1px solid var(--showcase-rule); }
 .st-showcase__section p { inline-size: 100%; max-inline-size: none; margin: 14px 0 0; font-size: var(--st-reading-size); line-height: 1.75; }
 .st-showcase__photo-grid { grid-column: 1 / -1; }
+/* An unpaired photograph keeps its companion's width, centred with its caption. */
+@media (min-width: 601px) {
+  .st-showcase:not(.st-showcase--visit) .st-showcase__photo-grid > figure:nth-child(odd):last-child:not(:only-child) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: calc((100% - var(--showcase-photo-gap)) / 2);
+  }
+}
 .st-showcase__detail-photo { width: min(100%, 440px); grid-column: 1 / -1; justify-self: center; }
 .st-showcase :is(.st-showcase__detail-photo, .st-showcase__photo-grid) figcaption { padding: 12px 16px; }
 .st-showcase__story { padding-block: clamp(28px, 4.5vw, 52px) 0; scroll-margin-block-start: 106px; }
 .st-showcase__story > h2 { padding-block-start: 20px; border-top: 1px solid var(--showcase-rule); }
-.st-showcase__story-intro { margin: 12px 0 0; }
+.st-showcase__story-intro { margin: 14px 0 0; font-size: var(--st-reading-size); line-height: 1.75; }
 .st-showcase__story .st-showcase__photo-grid { margin-block-start: 20px; }
 .st-showcase__story .st-showcase__photo-grid img { object-fit: contain; background: var(--showcase-mat); }
 .st-showcase__story .st-showcase__photo-grid:has(> figure:only-child) {
@@ -3049,7 +3080,7 @@ html body #main-content a.st-showcase__action:focus-visible { outline: 2px solid
   .st-showcase__lead { display: contents; }
   .st-showcase__lead > h1 { grid-area: title; }
   .st-showcase__lead > .st-showcase__action { grid-area: consultation; margin: 0; }
-  .st-showcase__portrait { grid-area: portrait; width: min(100%, 520px); }
+  .st-showcase__portrait { grid-area: portrait; width: min(100%, 520px); justify-self: center; }
 }
 @media (max-width: 600px) {
   .st-showcase__collection > h1 { font-size: clamp(33px, 9vw, 45px); }
@@ -3118,9 +3149,10 @@ html body .st-gallery-series__head p {
 }
 .st-gallery-series :is(p, figcaption, a) > [lang="vi"] { display: block; margin-top: 4px; }
 .st-gallery-series__grid {
+  --st-series-gap: clamp(9px, 1.8vw, 18px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(9px, 1.8vw, 18px);
+  gap: var(--st-series-gap);
 }
 .st-gallery-series__grid:has(> figure:only-child) {
   grid-template-columns: minmax(0, 420px);
@@ -3200,6 +3232,32 @@ html body #main-content .st-gallery-series__link[data-gallery-close-up]:is(:hove
 }
 @media (max-width: 440px) {
   .st-gallery-series__grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* Centre the final plate in incomplete rows without changing the reading order. */
+@media (min-width: 900px) {
+  .st-album-grid > .st-album-grid__item:nth-child(3n+1):last-child { grid-column: 2; }
+}
+@media (min-width: 861px) {
+  .st-gallery-series__grid > figure:nth-child(3n+7):last-child { grid-column: 2; }
+}
+@media (min-width: 861px) and (max-width: 1099px) {
+  .st-gallery-series__grid > figure:nth-child(4):last-child { grid-column: 2; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .st-album-grid > .st-album-grid__item:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: calc(50% - 7px);
+  }
+}
+@media (min-width: 441px) and (max-width: 860px) {
+  .st-gallery-series__grid > figure:nth-child(odd):last-child:not(:only-child) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: calc((100% - var(--st-series-gap)) / 2);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html body #main-content a.st-gallery-series__link { transition: background-color .2s ease; }

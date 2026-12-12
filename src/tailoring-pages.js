@@ -1179,8 +1179,8 @@ export const tailoringPages = [
     title: "How to Check the Fit of a Tailored Waistcoat | S.T Tailor",
     description: "Check a tailored waistcoat over your own shirt and trousers. See how to assess the front length, armholes and the fit under your jacket.",
     descriptionVi: "Thử áo ghi-lê may đo cùng sơ mi và quần tây của bạn. Xem cách kiểm tra chiều dài vạt, vòng nách và độ vừa khi mặc thêm áo khoác.",
-    image: "/media/2026/11/st-tailor-silver-grey-waistcoat-client-arms-bent.webp",
-    imageAlt: "Client bends both arms while trying a silver-grey S.T Tailor waistcoat | Khách gập hai tay khi thử áo ghi-lê xám bạc của S.T Tailor"
+    image: "/media/2026/11/st-tailor-silver-grey-waistcoat-front-on-form.webp",
+    imageAlt: "Silver-grey S.T Tailor waistcoat with five dark buttons, narrow pockets and pointed fronts | Áo ghi-lê xám bạc của S.T Tailor với năm khuy sẫm, túi viền hẹp và hai đầu vạt nhọn"
   },
   {
     route: "/cam-nang-may-do/trang-phuc-black-tie/",

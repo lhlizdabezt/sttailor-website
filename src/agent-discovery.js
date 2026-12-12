@@ -99,7 +99,7 @@ const searchResponses = {
 
 const searchDescription = {
   openapi: "3.2.1",
-  info: { title: searchTitle, version: "1.3.0" },
+  info: { title: searchTitle, version: "1.4.0" },
   servers: [{ url: siteOrigin }],
   paths: {
     [searchPath]: {
@@ -158,10 +158,16 @@ const searchDescription = {
                 revision: { type: "string" },
                 pages: { type: "array", items: {
                   type: "object",
-                  required: ["url", "markdown", "title", "description"],
+                  required: ["url", "markdown", "title", "description", "parent", "modified", "image"],
                   properties: {
                     url: { type: "string", format: "uri" },
                     markdown: { type: "string", format: "uri" },
+                    parent: { type: ["string", "null"], format: "uri", description: "Parent in the public breadcrumb trail, or null on the homepage." },
+                    modified: { oneOf: [{ type: "string", format: "date" }, { type: "string", format: "date-time" }] },
+                    image: {
+                      type: "object", required: ["url", "caption"],
+                      properties: { url: { type: "string", format: "uri" }, caption: { type: "string" } }
+                    },
                     title: { $ref: "#/components/schemas/BilingualText" },
                     description: { $ref: "#/components/schemas/BilingualText" }
                   }

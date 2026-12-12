@@ -160,12 +160,12 @@ export const galleryAlbums = [
     labels: ["Fit in motion", "Thử phom khi cử động"],
     subjects: ["Seated fit, forward reach and sleeve movement", "Phom khi ngồi, đưa tay và cử động tay áo"],
     title: "Suit Fittings in Motion | S.T Tailor Gallery",
-    description: "See what changes when a client sits, reaches or turns during a tailored jacket or waistcoat fitting at S.T Tailor in Ho Chi Minh City.",
-    descriptionVi: "Quan sát phom áo khoác và ghi-lê thay đổi thế nào khi khách ngồi, đưa tay hoặc xoay người trong buổi thử tại S.T Tailor.",
+    description: "See what changes when a client sits, reaches or turns during a tailored jacket fitting at S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Quan sát phom áo khoác thay đổi thế nào khi khách ngồi, đưa tay hoặc xoay người trong buổi thử tại S.T Tailor.",
     cover: "2026/11/st-tailor-navy-blazer-fitting-forward-reach.webp",
     introduction: [
-      "Compare the navy blazer at rest and with the wearer’s arm extended. The pale grey suit and waistcoat studies show what happens at the armhole, hem and front opening when the client reaches, sits or turns.",
-      "Hãy so sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Loạt ảnh suit xám nhạt và ghi-lê cho thấy những thay đổi ở vòng nách, lai và hai vạt trước khi khách đưa tay, ngồi hoặc xoay người."
+      "Compare the navy blazer at rest and with the wearer’s arm extended. On the pale grey jacket, the open armhole reveals how the shoulder moves as the client turns before the sleeves are set.",
+      "Hãy so sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Ở áo khoác xám nhạt chưa tra tay, vòng nách còn mở cho thấy vai áo chuyển động ra sao khi khách xoay người."
     ],
     related: ["/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
   },

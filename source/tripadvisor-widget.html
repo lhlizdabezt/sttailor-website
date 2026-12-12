@@ -113,6 +113,16 @@
     }
     #TA_selfserveprop383 .widSSPBullet > li:is([hidden], [data-review-empty]) { display: none !important; }
     #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] { align-content: stretch; padding: 0 !important; }
+    #TA_selfserveprop383 .widSSPBullet > li:focus-within {
+      border-color: var(--review-ink) !important;
+      background: var(--review-paper) !important;
+    }
+    @media (hover: hover) {
+      #TA_selfserveprop383 .widSSPBullet > li[data-review-linked]:hover { background: #f2e2cb !important; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #TA_selfserveprop383 .widSSPBullet > li { transition: background-color .18s ease, border-color .18s ease; }
+    }
     #TA_selfserveprop383 .widSSPQuote {
       display: block !important;
       max-block-size: none !important;
