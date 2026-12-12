@@ -7,3 +7,4 @@
 - Publish through [GitHub Actions](README.md#automated-production-deployment). Verify the deployed revision and use [the search operations guide](docs/SEO-OPERATIONS.md) to check crawler access, sitemap processing and reported indexing status.
 - Check the footer directory and the public JSON index against the current sitemap. When hosted search is rate limited, test the independent lookup paths and report the provider response separately.
 - For Gallery work, check the captions, dimensions and targets in `/photo-index.json` against the rendered albums. Test English, accented Vietnamese and unaccented searches in Edge. Verify that a failed directory request still leaves the fifteen album links usable.
+- Keep the Gallery finder and its read-only browser tool on the same caption dataset. Check that opening the page makes no photo-index request, a search sends no visitor keywords, and a failed request can be retried.

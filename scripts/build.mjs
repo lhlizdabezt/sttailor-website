@@ -757,6 +757,7 @@ function transformPricing(html) {
 function transformContact(html) {
   html = removeElementByClass(html, "section", "st-contact-hero")
     .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note"))
+    .replaceAll("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
     .replace("{{SHOWROOM_DIRECTIONS_URL}}", xmlEscape(showroomDirectionsUrl))
     .replace(/\s*<section class="st-contact-gallery-redirect"[\s\S]*?<\/section>/, "")
     .replace(/\s*<div class="st-contact-line small"><\/div>/, "")
@@ -1534,7 +1535,7 @@ function efficientTileAvifs(webpCandidates, avifCandidates) {
   return paired.map(([, avif]) => avif);
 }
 
-function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages = false, isGallery = false } = {}) {
+function enrichImageAttributes(html, { responsiveSizes, isGallery = false } = {}) {
   const localImages = html.replace(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi, (tag, src) => {
     const asset = decodeURIComponent(src.replace(/^\/media\//, ""));
     const metadata = imageManifest[asset];
@@ -1546,7 +1547,7 @@ function enrichImageAttributes(html, { responsiveSizes, deprioritizeLazyImages =
     if (!/\bheight="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img height="${metadata.height}"`);
     if (isLeadImage) output = output.replace(/\sdecoding="async"/i, "");
     else if (!/\bdecoding=/i.test(output)) output = output.replace(/<img\b/i, '<img decoding="async"');
-    if (deprioritizeLazyImages && /\bloading="lazy"/i.test(output) && !/\bfetchpriority=/i.test(output)) {
+    if (/\bloading="lazy"/i.test(output) && !/\bfetchpriority=/i.test(output)) {
       output = output.replace(/<img\b/i, '<img fetchpriority="low"');
     }
     if (responsiveSizes && metadata.responsive?.length && !/\bsrcset=/i.test(output)) {
@@ -1641,7 +1642,7 @@ const photoStorySources = [
   "src/november-photo-stories.js", "src/raw-photo-collections.js", "src/fitting-detail-stories.js",
   "src/showroom-detail-bundles.js", "src/december-shirt-stories.js", "src/december-cloth-and-suit-stories.js",
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
-  "src/showroom-pairings.js", "src/studio-studies.js"
+  "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -1753,7 +1754,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const markup = transformPage(sourceFile, isGallery ? galleryPages.get(route) : readSource(sourceFile), showcasePage);
   const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(anchorPhotographs(markup)) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
-    deprioritizeLazyImages: Boolean(showcaseHub || showcasePage) || sourceFile === "Home.html" || isGallery,
     isGallery
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
@@ -2373,6 +2373,10 @@ Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy dùng các đư�
 Browsers with WebMCP can use \`search_st_tailor\` with a \`query\` containing English or Vietnamese title keywords or a page path. This read-only tool searches the current page directory locally.
 
 Trình duyệt hỗ trợ WebMCP có thể dùng \`search_st_tailor\` với tham số \`query\` là từ khóa trong tiêu đề tiếng Anh, tiếng Việt hoặc đường dẫn. Công cụ chỉ đọc danh mục trang ngay trong trình duyệt.
+
+On the [Gallery](https://sttailor.com/gallery/), search_st_tailor_photos accepts a query such as "navy lapel" or "ve áo". It returns bilingual captions and direct links to photographs. The [photo index](https://sttailor.com/photo-index.json) also works independently of hosted search.
+
+Trong [thư viện ảnh](https://sttailor.com/gallery/), công cụ search_st_tailor_photos nhận từ khóa về màu sắc, trang phục hoặc chi tiết may. Kết quả gồm chú thích song ngữ và đường dẫn đến từng ảnh. Bạn có thể tra trực tiếp [danh mục ảnh](https://sttailor.com/photo-index.json) khi dịch vụ tìm kiếm tạm gián đoạn.
 
 [Bilingual page index in JSON / Danh mục trang song ngữ dạng JSON](https://sttailor.com${agentPageIndexPath})
 

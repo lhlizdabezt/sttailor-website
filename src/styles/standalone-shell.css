@@ -110,7 +110,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(1.3125rem, 1rem + .65vw, 1.625rem);
+  --st-eyebrow-size: clamp(1.375rem, 1.1rem + .7vw, 1.75rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .3vw, 1.1875rem);
   --st-control-label-size: .9375rem;
   --st-control-translation-size: .875rem;
@@ -413,6 +413,17 @@ html body .st-gallery-numpad__card:focus-visible { outline: 2px solid #6c371e !i
 .stpr-ledger .stpr-priceboard__head .stpr-eyebrow { font-family: var(--st-wordmark) !important; font-weight: 600 !important; letter-spacing: .075em !important; }
 .stpr-ledger .stpr-next-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html body #st-pricing-v5.stpr-ledger :is(.stpr-next-card, .stpr-cta) .stpr-action { font-size: 15px !important; }
+html body #st-pricing-v5.stpr-ledger .stpr-card__copy {
+  width: 100% !important;
+  max-width: none !important;
+}
+html body #st-pricing-v5.stpr-ledger .stpr-price {
+  font-variant-numeric: tabular-nums;
+}
+html body #st-pricing-v5.stpr-ledger .stpr-price small {
+  font-size: .9375rem !important;
+  line-height: 1.5 !important;
+}
 html body #st-pricing-v5.stpr-ledger :is(.stpr-card__copy, .stpr-next-card p:not(.stpr-eyebrow)) { font-size: 1rem !important; line-height: 1.55 !important; }
 html body #st-pricing-v5.stpr-ledger .stpr-next-card { min-height: 0 !important; gap: 14px; }
 html body #st-pricing-v5.stpr-ledger .stpr-next-card > .stpr-eyebrow { margin: 0 !important; }
@@ -2493,7 +2504,7 @@ html body .st-payment-page--focused .st-payment-card {
   padding: clamp(18px, 2.5vw, 36px) !important;
 }
 html body .st-payment-page--focused .st-payment-card:hover { transform: none; }
-/* The card network list has two paragraph pairs. Use the same type, spacing and
+/* Card types, networks and collection have their own paragraph pairs. Use the same type, spacing and
    rule as the single pair in the cash and mobile wallet sections. */
 html body #main-content .st-payment-page--focused .st-prose-pair,
 html body #main-content .st-client-care__header > .st-prose-pair {

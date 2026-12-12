@@ -5,6 +5,7 @@ const previewStatus = widget.querySelector(".st-tripadvisor__fallback-note");
 const unavailableNote = widget.querySelector("[data-review-unavailable]");
 const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
+const listingId = new URL(listing).pathname.match(/-d(\d+)\b/)?.[1];
 const isEmbedded = window.parent !== window;
 // About supplies its own permanent listing action below the official preview.
 widget.toggleAttribute("data-embedded", isEmbedded);
@@ -65,6 +66,12 @@ window.addEventListener("message", (event) => {
   if (event.source === window.parent && event.origin === location.origin && event.data === "st-tailor-tripadvisor-status") shareReviewStatus(true);
 });
 
+function checkListing(link) {
+  const targetId = link.pathname.match(/-d(\d+)\b/)?.[1];
+  if (link.origin !== listingOrigin || link.username || link.password ||
+      (targetId && targetId !== listingId)) link.href = listing;
+}
+
 // The vendor can populate its anchor attributes in separate asynchronous steps.
 function updateWidget() {
   // Tripadvisor uses definition-list tags to lay out its two branding links.
@@ -81,12 +88,15 @@ function updateWidget() {
     const link = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
     // During refresh the same review can have a different slug or a shortened
     // title. Unlinked titles can legitimately match across different clients.
-    const reviewId = link?.origin === listingOrigin ? link.pathname.match(/-r(\d+)\b/)?.[1] : null;
+    if (link) checkListing(link);
+    const reviewId = link?.pathname.match(/-r(\d+)\b/)?.[1];
     // Ignore the vendor's temporary ellipses and invisible placeholders, but
     // keep international titles and single-symbol reviews. The provider can
     // mark the list, row, quote or a nested link as hidden during refresh.
-    const hasTitle = /[\p{L}\p{N}\p{S}]/u.test(quote?.textContent ?? "");
-    const hidden = "[hidden], [aria-hidden='true']";
+    const hidden = "[hidden], [aria-hidden='true'], [inert]";
+    const title = quote?.cloneNode(true);
+    title?.querySelectorAll(hidden).forEach(node => node.remove());
+    const hasTitle = /[\p{L}\p{N}\p{S}]/u.test(title?.textContent ?? "");
     const empty = !hasTitle || Boolean(quote.closest(hidden) || link?.closest(hidden)) || seenReviewIds.has(reviewId);
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
@@ -128,6 +138,11 @@ function updateWidget() {
     heading.dataset.count = String(visibleReviews);
     heading.textContent = visibleReviews === 1 ? "Recent review title" : "Recent review titles";
     addVietnameseLabel(heading, "Tiêu đề đánh giá gần đây");
+    const count = document.createElement("span");
+    count.className = "st-tripadvisor__title-count";
+    count.textContent = String(visibleReviews).padStart(2, "0");
+    count.setAttribute("aria-hidden", "true");
+    heading.prepend(count);
   }
   reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {
@@ -172,10 +187,10 @@ function updateWidget() {
     // Keep only official links and use direct navigation within the sandbox.
     if (link.hasAttribute("onclick")) link.removeAttribute("onclick");
     if (!link.hasAttribute("href")) continue;
-    if (link.origin !== listingOrigin || link.username || link.password) link.href = listing;
+    checkListing(link);
     if (link.target !== "_blank") link.target = "_blank";
     if (link.rel !== "nofollow noopener noreferrer") link.rel = "nofollow noopener noreferrer";
-    const description = link === listingSummary ? "st-tripadvisor-listing-context st-tripadvisor-new-tab"
+    const description = link === listingSummary || link.href === listing ? "st-tripadvisor-listing-context st-tripadvisor-new-tab"
       : link.closest(".widSSPBullet") ? "st-tripadvisor-review-context st-tripadvisor-new-tab"
       : "st-tripadvisor-new-tab";
     if (link.getAttribute("aria-describedby") !== description) {
@@ -245,7 +260,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label", "hidden", "aria-hidden", "lang"],
+  attributeFilter: ["href", "target", "rel", "class", "src", "onclick", "aria-label", "hidden", "aria-hidden", "inert", "lang"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);

@@ -161,3 +161,7 @@ git push origin main
 ```
 
 Then confirm **Build, verify and deploy S.T Tailor** is green in GitHub Actions and `/healthz` reports the published revision. The health response identifies whether production is serving through the Worker or static recovery. Check the IndexNow result separately for crawl notification status.
+
+### Photo lookup in the Gallery
+
+Browsers that expose WebMCP can register `search_st_tailor_photos` on `/gallery/`. Pass a short `query` in English or Vietnamese. Check that accented and unaccented searches return the same links to the matching photographs. Results contain at most eight bilingual captions and the total match count. This tool and the visitor search form share one on-demand request to `/photo-index.json`. Neither sends the search terms to a server. If the provider returns HTTP 429, verify these links independently and report the hosted search status separately.

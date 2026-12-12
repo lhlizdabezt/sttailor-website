@@ -97,6 +97,21 @@
     #TA_selfserveprop383 .widSSPH11[hidden] { display: none !important; }
     #TA_selfserveprop383 .st-tripadvisor__review-heading { display: grid; gap: 5px; text-align: center; text-wrap: balance; }
     #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 16px/1.4 var(--review-vietnamese); }
+    #TA_selfserveprop383 .st-tripadvisor__title-count {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #70452b;
+      font: 500 18px/1.3 var(--review-display);
+      font-variant-numeric: lining-nums;
+    }
+    #TA_selfserveprop383 .st-tripadvisor__title-count::before,
+    #TA_selfserveprop383 .st-tripadvisor__title-count::after {
+      content: "";
+      width: min(64px, 16vw);
+      border-top: 1px solid var(--review-rule);
+    }
     #TA_selfserveprop383 .widSSPBullet { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 10px; padding: 0 !important; }
     #TA_selfserveprop383 .widSSPBullet li {
       box-sizing: border-box;
@@ -137,6 +152,7 @@
       white-space: normal !important;
       text-align: center;
       text-wrap: pretty;
+      unicode-bidi: isolate;
       color: var(--review-ink) !important;
       font: italic 400 clamp(20px, 4.7vw, 24px)/1.45 var(--review-display) !important;
     }

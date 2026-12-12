@@ -36,8 +36,8 @@ async function loadCollection() {
   if (!response.ok) throw new Error("Photo directory unavailable");
   const { photos } = await response.json();
   return photos.map(({ url, caption }) => {
-    const { pathname, hash } = new URL(url);
-    if (!/^\/gallery\/(?:[a-z0-9-]+\/)?$/.test(pathname) || !/^#photo-[a-f0-9]{12}$/.test(hash)) {
+    const { origin, pathname, hash } = new URL(url);
+    if (origin !== "https://sttailor.com" || !/^\/gallery\/(?:[a-z0-9-]+\/)?$/.test(pathname) || !/^#photo-[a-f0-9]{12}$/.test(hash)) {
       throw new Error("Unknown Gallery destination");
     }
     return record(pathname + hash, caption.en, caption.vi);
@@ -47,6 +47,50 @@ async function loadCollection() {
 let collection;
 let matches;
 let request = 0;
+
+// One shared on-demand download. A failed request can be retried by either
+// the visible search field or the browser tool without reloading the page.
+async function findMatches(query) {
+  const items = await (collection ??= loadCollection().catch(error => {
+    collection = undefined;
+    throw error;
+  }));
+  const words = [...new Set(query.split(" "))];
+  const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
+    : titles.some(title => title.includes(query)) ? 1 : 2;
+  const results = items.filter(item => words.every(word => item.text.includes(" " + word)));
+  return results.sort((a, b) => rank(a) - rank(b));
+}
+
+if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "function") {
+  try {
+    document.modelContext.registerTool({
+      name: "search_st_tailor_photos",
+      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions and direct Gallery links.",
+      inputSchema: {
+        type: "object", required: ["query"], additionalProperties: false,
+        properties: { query: { type: "string", minLength: 1, maxLength: 120 } }
+      },
+      annotations: { readOnlyHint: true },
+      async execute(input) {
+        const text = input?.query;
+        const query = typeof text === "string" && text.length <= 120 && fold(text);
+        if (!query) return { error: "Enter photo keywords of up to 120 characters." };
+        try {
+          const found = await findMatches(query);
+          return {
+            total: found.length,
+            photos: found.slice(0, 8).map(({ en, vi, href }) => ({ en, vi, url: "https://sttailor.com" + href }))
+          };
+        } catch {
+          return { error: "Photo search unavailable.", gallery: "https://sttailor.com/gallery/" };
+        }
+      }
+    });
+  } catch {
+    // Experimental browser support must never interrupt the visible finder.
+  }
+}
 
 function display(focus = false) {
   const start = list.childElementCount;
@@ -82,16 +126,11 @@ async function update() {
     status.append(...bilingual("Searching the albums…", "Đang tìm trong các album…"));
   }
   try {
-    const items = await (collection ??= loadCollection());
+    const found = await findMatches(query);
     if (current !== request) return;
-    const words = [...new Set(query.split(" "))];
-    const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
-      : titles.some(title => title.includes(query)) ? 1 : 2;
-    matches = items.filter(item => words.every(word => item.text.includes(" " + word)));
-    matches.sort((a, b) => rank(a) - rank(b));
+    matches = found;
     display();
   } catch {
-    collection = undefined;
     if (current === request) {
       status.replaceChildren(...bilingual("Search is unavailable. Browse the collections below.",
         "Chưa thể tìm kiếm. Bạn có thể xem từng bộ ảnh bên dưới."));

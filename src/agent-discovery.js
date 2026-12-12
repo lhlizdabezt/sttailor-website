@@ -31,6 +31,7 @@ export const agentSearchFrontMatter = `agent:
   method: "GET"
   fallback: "${pageDirectoryUrl}"
   page_index: "${pageIndexUrl}"
+  photo_index: "${photoIndexUrl}"
   documentation: "${searchDocumentation}"`;
 
 export function inspectAgentSearchMetadata(html) {
