@@ -1,4 +1,5 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
+import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -193,7 +194,7 @@ console.log(`Audited ${routes.length} canonical HTML pages.`);
 
 const reviewWidget = await fetchWithRetry(`${origin}${tripadvisorEmbedPath}`);
 const reviewWidgetHtml = await reviewWidget.text();
-expect(reviewWidget.status === 200 && reviewWidget.headers.get("x-robots-tag") === "noindex, follow" && reviewWidget.headers.get("content-security-policy") === contentSecurityPolicy(tripadvisorEmbedPath, `${origin}${tripadvisorScriptHref}`), "Tripadvisor embed headers are incorrect");
+expect(reviewWidget.status === 200 && reviewWidget.headers.get("x-robots-tag") === "noindex, follow" && matchesWidgetPolicy(reviewWidget.headers.get("content-security-policy"), `${origin}${tripadvisorScriptHref}`), "Tripadvisor embed headers are incorrect");
 expect(reviewWidgetHtml.includes('id="TA_selfserveprop383"') && reviewWidgetHtml.includes("wejs?wtype=selfserveprop") && reviewWidgetHtml.includes("&amp;nreviews=2") && reviewWidgetHtml.includes('class="st-tripadvisor__fallback"'), "Tripadvisor embed lost the official review snippets or fallback");
 
 const gatewayHealth = await fetchWithRetry(`${origin}/n31x/healthy`);
@@ -208,7 +209,7 @@ const icon = await fetchWithRetry(`${origin}/icons/simple-instagram-e4405f.svg`)
 expect(icon.status === 200 && icon.headers.get("content-type")?.includes("image/svg+xml"), "First-party social icons are unavailable");
 
 const home = pages.get("/");
-const siteScriptPath = home.match(/<script type="module" src="([^"]+)"/i)?.[1];
+const siteScriptPath = home.match(/<script type="module" src="(\/scripts\/site-[a-f0-9]{12}\.js)"/i)?.[1];
 const siteScriptResponse = siteScriptPath ? await fetchWithRetry(new URL(siteScriptPath, origin)) : null;
 const siteScript = siteScriptResponse ? await siteScriptResponse.text() : "";
 const siteScriptVersion = createHash("sha256").update(siteScript).digest("hex").slice(0, 12);

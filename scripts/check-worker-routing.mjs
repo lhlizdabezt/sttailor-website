@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import worker from "../src/worker.js";
 import wwwWorker from "../src/www-redirect.js";
-import { strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
+import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
+import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
@@ -16,6 +17,21 @@ const env = {
       ? "Page not found" : "Published page", { headers: { "Content-Type": "text/html" } })
   }
 };
+
+test("the deployed review policy allows only the original header or the exact Cloudflare bridge addition", () => {
+  const url = "https://sttailor.com/scripts/tripadvisor-abcdef123456.js";
+  const original = contentSecurityPolicy(tripadvisorEmbedPath, url);
+  const bridge = "https://sttailor.com/.webmcp/bridge.js";
+  const managed = original.replace("; script-src-attr", ` ${bridge}; script-src-attr`);
+  assert.ok(!original.includes(bridge));
+  assert.ok(matchesWidgetPolicy(original, url));
+  assert.ok(matchesWidgetPolicy(managed, url));
+  for (const altered of [null, managed.replace(bridge, "'self'"), managed.replace(bridge, bridge + ".other"),
+    managed.replace(bridge, bridge + " " + bridge), managed.replace(url, "https://example.org"),
+    managed.replace("script-src-attr 'none'", "script-src-attr 'unsafe-inline'")]) {
+    assert.equal(matchesWidgetPolicy(altered, url), false);
+  }
+});
 
 test("public discovery advertises a read-only site search API", async () => {
   const origin = "https://sttailor.com";

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
@@ -191,7 +192,7 @@ if (origin === canonical) {
 }
 
 const widget = await request(tripadvisorEmbedPath);
-assert.equal(widget.headers.get("content-security-policy"), contentSecurityPolicy(tripadvisorEmbedPath, `${canonical}${tripadvisorScriptHref}`));
+assert.ok(matchesWidgetPolicy(widget.headers.get("content-security-policy"), `${canonical}${tripadvisorScriptHref}`), "Unexpected Tripadvisor preview CSP");
 assert.equal(widget.headers.get("x-robots-tag"), "noindex, follow");
 await widget.body?.cancel();
 
