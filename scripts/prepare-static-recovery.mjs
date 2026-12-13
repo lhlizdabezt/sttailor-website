@@ -100,9 +100,6 @@ ${tripadvisorEmbedPath}
 /updates.xml
   ${guideAccess}
   Content-Type: application/atom+xml; charset=utf-8
-  Content-Language: en, vi
-  Content-Signal: ${contentSignal}
-  Link: ${agentApiCatalogLink}
   Cache-Control: ${revalidate}
 
 /llms.txt

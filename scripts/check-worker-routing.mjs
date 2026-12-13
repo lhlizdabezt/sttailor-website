@@ -426,6 +426,9 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
       assert.equal(response.headers.get("Content-Type"), `${contentType}; charset=utf-8`, `${method} ${route}`);
       assert.equal(response.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
       assert.equal(response.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
+      if (route === "/updates.xml") {
+        assert.equal(response.headers.get("Link"), agentApiCatalogLink, `${method} ${route}`);
+      }
       assert.equal(response.headers.get("Cache-Control"), browserCache);
       assert.equal(response.headers.get("Cloudflare-CDN-Cache-Control"), html ? revalidate : null);
       assert.equal(await response.text(), method === "GET" ? body : "");
@@ -445,7 +448,14 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
   const route = "/du-an/nina-campos/";
   const url = `https://sttailor.com${route}`;
   const markdownUrl = new URL(markdownPublicPath(route), url);
-  const markdownLink = `<${url}>; rel=canonical, ${discoveryGuideLink}, ${agentApiCatalogLink}`;
+  const markdownLink = [
+    `<${url}>; rel=canonical`,
+    '</search-index.json>; rel="index"; type="application/json"',
+    '</photo-index.json>; rel="related"; type="application/json"; title="Gallery captions"',
+    '</updates.xml>; rel="alternate"; type="application/atom+xml"; title="S.T Tailor"',
+    discoveryGuideLink,
+    agentApiCatalogLink
+  ].join(", ");
   const heading = "Niña Campos · Trang phục sân khấu";
   const textEnv = { ASSETS: { fetch: async (request) => {
     const { pathname } = new URL(request.url);
@@ -476,15 +486,15 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
     assert.equal(varied.headers.get("Content-Signal"), contentSignal, accept);
     assert.equal(varied.headers.get("X-Robots-Tag"), "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", accept);
     const links = varied.headers.get("Link");
+    for (const resource of ["/search-index.json", "/photo-index.json", "/updates.xml"]) {
+      assert.equal(links.split(`<${resource}>`).length, 2, `Expected one discovery link to ${resource} on ${type}`);
+    }
     if (type === "text/markdown") {
       assert.equal(varied.headers.get("Cache-Control"), "public, max-age=0, must-revalidate", accept);
       assert.equal(varied.headers.get("Cloudflare-CDN-Cache-Control"), null, accept);
       assert.equal(links, markdownLink, accept);
     } else {
       assert.ok(links.includes(`<${markdownUrl}>; rel="alternate"; type="text/markdown"`), accept);
-      for (const resource of ["/search-index.json", "/photo-index.json", "/updates.xml"]) {
-        assert.equal(links.split(`<${resource}>`).length, 2, `Expected one discovery link to ${resource}`);
-      }
       assert.ok(links.includes(discoveryGuideLink), accept);
       assert.match(links, /; rel=preload; as=style/, accept);
     }

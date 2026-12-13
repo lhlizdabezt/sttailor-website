@@ -72,6 +72,9 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-tui-quan-tay/": "hole in pocket trouser repair pocket lining seam keys fix sua tui rach thung lot tui quan tay",
+    "/cham-soc-khach-hang/dat-may-theo-nhom/phan-biet-trang-phuc-khi-ban-giao/": "conference group collection suit bags labels delegates handover nhan doan dai bieu hoi nghi giao nham tui",
+    "/cham-soc-khach-hang/dat-may-lam-qua/nguoi-nhan-ve-viet-nam/": "gift short trip family home visit overseas viet kieu qua tang nguoi than ve nuoc tham nha",
     "/dich-vu/trang-phuc-nam/": "menswear men mens suits mens tailoring do nam vest nam may do nam quan ao nam",
     "/dich-vu/trang-phuc-nu/": "womenswear women womens suits ladies tailoring do nu vest nu may do nu quan ao nu",
     "/du-an/trang-phuc-hoi-nghi/": "asean conference government national meetings hoi nghi dong phuc dai bieu",

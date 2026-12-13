@@ -108,7 +108,13 @@ const [, , llmsHeaders, authHeaders] = await Promise.all([
     assert.equal(headers.get("access-control-allow-credentials"), null, path);
   })
 ]);
-verifyGuideAccess(await verifyDiscovery("/updates.xml", "application/atom+xml"), "/updates.xml");
+const feedHeaders = await verifyDiscovery("/updates.xml", "application/atom+xml");
+verifyGuideAccess(feedHeaders, "/updates.xml");
+assert.equal(feedHeaders.get("content-language"), "en, vi", "/updates.xml");
+assert.equal(feedHeaders.get("content-signal"), contentSignal, "/updates.xml");
+for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
+  assert.equal((feedHeaders.get("link") ?? "").split(link).length, 2, `Expected one ${link} on /updates.xml`);
+}
 verifyGuideAccess(llmsHeaders, "/llms.txt");
 verifyGuideAccess(authHeaders, "/auth.md");
 assert.equal(llmsHeaders.get("content-language"), "en, vi");

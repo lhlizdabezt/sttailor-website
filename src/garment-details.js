@@ -1,5 +1,178 @@
 const studies = [
   {
+    route: "/san-pham/dam-mau-dao-theu-la/co-tron-va-khoa-keo-sau/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["A peach dress neckline from the front and back", "Cổ đầm màu đào nhìn từ trước và sau"],
+    title: "Peach Dress with a Round Neck and Back Zip | S.T Tailor",
+    description: "Compare the embroidered front neckline and plain back of a peach dress. See where the zip ends and how to check the neckline at a dress fitting.",
+    summary: ["The two branches of embroidered leaves stop short of each other below the round neck. Turn the dress around and the only detail at the centre of the neckline is a small zip pull.", "Hai nhánh lá thêu chừa một khoảng trống dưới cổ tròn. Nhìn từ sau, ở giữa đường cổ chỉ thấy một đầu khóa kéo nhỏ."],
+    details: [
+      ["The space above the leaves",
+        "Khoảng trống phía trên lá thêu",
+        "The shorter branch sits high on one side. A longer stem runs diagonally across the bodice. If you have a pendant in mind, wear it to the fitting to see where it falls between the two branches.",
+        "Nhánh ngắn nằm cao ở một bên cổ. Cành dài hơn vắt chéo qua thân trên của đầm. Nếu định đeo dây chuyền, bạn hãy mang theo khi thử đầm để xem mặt dây nằm ở đâu giữa hai nhánh lá."],
+      ["A shallow curve at the back",
+        "Đường cong nhẹ ở cổ sau",
+        "The back neckline dips gently towards the zip. With the zip closed, sit down and turn your head to either side. A second mirror helps you see whether the upper edge lifts away from the nape.",
+        "Đường cổ sau hạ nhẹ về phía khóa kéo. Khi thử đầm, hãy kéo khóa lên hết, ngồi xuống rồi quay đầu sang hai bên. Dùng thêm một chiếc gương để xem mép cổ có bị hở ở gáy hay không."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/san-pham/dam-mau-dao-theu-la/duong-rap-eo-va-than-tren/", "/cam-nang-may-do/thu-dam-va-chan-vay/"],
+    photoCollectionHeading: ["Embroidered front and plain back", "Thân trước thêu lá và thân sau trơn"],
+    photos: [
+      ["/media/2026/12/st-tailor-peach-dress-embroidered-round-neck.webp",
+        "Embroidered leaves in amber and russet frame the round front neckline of a short-sleeved peach dress.",
+        "Hai nhánh lá thêu màu vàng hổ phách và nâu đỏ ôm quanh cổ tròn phía trước chiếc đầm ngắn tay màu đào."],
+      ["/media/2026/12/st-tailor-peach-dress-zip-at-back-neckline.webp",
+        "A small zip pull sits at the centre of the shallow back neckline on the plain peach fabric.",
+        "Đầu khóa kéo nhỏ nằm giữa đường cổ sau hơi cong trên nền vải trơn màu đào."]
+    ]
+  },
+  {
+    route: "/du-an/thu-suit-xanh-la-dam/tu-tui-quan-den-dau-goi/",
+    section: "fittings",
+    album: "trousers",
+    labels: ["The trouser line at a deep green suit fitting", "Dáng ống quần khi thử suit xanh lá đậm"],
+    title: "Deep Green Suit Fitting from Hip to Knee | S.T Tailor",
+    description: "See how deep green suit trousers fall from the hip to the knee. Two fitting photographs show how to check pocket openings and follow the front crease.",
+    summary: ["At this fitting, the client slipped his hands into his trouser pockets. A few folds formed at the hip. From the side, a line of light along the crease makes it easier to follow the leg down to the knee.", "Khi khách đặt tay vào túi quần, phần vải ngang hông xuất hiện vài nếp gấp. Nhìn nghiêng, vệt sáng dọc đường ly giúp người xem theo dõi dáng ống quần từ đùi xuống gối."],
+    details: [
+      ["What happens at the pocket",
+        "Khi đặt tay vào túi",
+        "Look just below the curved edge of the jacket. The pocket opening widens around the wrist. Take both hands out and stand as you usually do so the tailor can see how the cloth settles across the thigh.",
+        "Ngay dưới vạt áo khoác cong, miệng túi quần mở rộng quanh cổ tay. Hãy rút cả hai tay ra rồi đứng tự nhiên để thợ may xem vải ôm đùi ra sao khi bạn buông tay."],
+      ["Following the crease as you walk",
+        "Quan sát đường ly khi bước đi",
+        "Take a few steps, then stop without straightening the trousers by hand. If the crease repeatedly turns towards one side of the knee, show the tailor where it begins to shift.",
+        "Hãy bước vài bước rồi dừng lại, giữ nguyên ống quần mà không dùng tay vuốt. Nếu đường ly thường xuyên lệch sang một bên đầu gối, hãy chỉ cho thợ may chỗ đường ly bắt đầu đổi hướng."]
+    ],
+    related: ["/du-an/thu-suit-xanh-la-dam/", "/du-an/thu-suit-xanh-la-dam/thu-phom-quan-nhin-tu-sau/", "/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/"],
+    photoCollectionHeading: ["Two views of the trouser leg", "Dáng ống quần qua hai góc nhìn"],
+    photos: [
+      ["/media/2026/12/st-tailor-deep-green-trousers-from-pocket-to-knee.webp",
+        "Front view of deep green trousers from the jacket hem to below the knees, with the client’s left hand in a pocket.",
+        "Quần xanh lá đậm nhìn từ trước, từ lai áo khoác xuống dưới đầu gối, khi khách đặt tay trái vào túi quần."],
+      ["/media/2026/12/st-tailor-green-trouser-crease-at-side.webp",
+        "An angled view shows the crease down a deep green trouser leg with the client’s right hand in a pocket.",
+        "Góc nhìn nghiêng cho thấy đường ly dọc ống quần xanh lá đậm khi khách đặt tay phải vào túi."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/xe-tay-va-duong-suon/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["Sleeve placket and side seam on a sage-green shirt", "Nẹp xẻ tay và đường sườn sơ mi xanh xám"],
+    title: "Sage-Green Shirt Sleeve Placket and Side Seam | S.T Tailor",
+    description: "Look closely at the pointed sleeve placket and narrow side seam of a sage-green shirt. See how to check the opening above the cuff while bending your arm.",
+    summary: ["A few pale stitches draw a point above the opening in the sleeve. Further up, a line of reflected light reveals the seam where the front and back of the sage-green shirt meet.", "Vài mũi chỉ sáng màu tạo thành đầu nhọn trên nẹp xẻ tay. Cao hơn, một vệt sáng làm hiện rõ đường ráp nối thân trước và thân sau của chiếc sơ mi xanh xám."],
+    details: [
+      ["Above the cuff",
+        "Phía trên măng sét",
+        "The long strip of cloth beside the opening is the sleeve placket. A short row of stitching crosses it below the point. Undo the cuff and turn it back once to see how far the opening lets the sleeve slide up your forearm.",
+        "Dải vải dài dọc đường xẻ là nẹp tay áo. Ngay dưới đầu nhọn có một hàng chỉ ngang ngắn. Hãy mở khuy măng sét rồi gấp lên một lần để thử xem tay áo có thể kéo lên đến đâu trên cẳng tay."],
+      ["Beneath the armhole",
+        "Dưới vòng nách",
+        "The sleeve hangs in front of the side seam. Bend your elbow and reach across a table. Notice whether the shirt pulls at the side or the cuff catches on your wrist. These are two different places for the tailor to check.",
+        "Tay áo buông phía trước đường sườn. Khi thử áo, hãy co khuỷu tay rồi với lấy một vật trên bàn. Để ý xem thân áo có căng bên sườn hay măng sét có vướng cổ tay. Thợ may sẽ kiểm tra riêng từng vị trí."]
+    ],
+    related: ["/san-pham/so-mi-xanh-xam-nep-mo/", "/san-pham/so-mi-xanh-xam-nep-mo/do-ru-tu-cau-vai-sau/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["The point and the seam", "Đầu nẹp và đường sườn"],
+    photos: [
+      ["/media/2026/12/st-tailor-sage-shirt-pointed-sleeve-placket.webp",
+        "A pointed placket with a short row of horizontal stitches sits above the sleeve opening on a sage-green shirt.",
+        "Đầu nẹp xẻ tay nhọn có một hàng chỉ ngang ngắn phía trên đường xẻ của sơ mi xanh xám."],
+      ["/media/2026/12/st-tailor-sage-shirt-stitching-below-armhole.webp",
+        "A slim line of stitching below the armhole catches the light beside the hanging sleeve of a sage-green shirt.",
+        "Một đường chỉ mảnh dưới nách áo bắt sáng bên cạnh tay áo buông thẳng của chiếc sơ mi xanh xám."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-ca-vat-hoa-tiet/can-than-ca-vat-voi-nep-so-mi/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["The tip of a geometric tie under a navy jacket", "Mũi cà vạt hình học dưới áo khoác navy"],
+    title: "Checking Tie Length with a Navy Jacket | S.T Tailor",
+    description: "Follow the tip of a geometric tie from a pink striped shirt to an open navy jacket. See how trouser rise affects the length of tie to leave below the knot.",
+    summary: ["A hand lifts the tie clear of the pink shirt buttons. Once the navy jacket is on the form, the point of the tie falls beside the lower jacket button. Where should it sit when you wear the suit?", "Thợ may nhấc cà vạt khỏi hàng khuy sơ mi hồng. Khi khoác áo navy lên ma-nơ-canh, mũi cà vạt nằm cạnh khuy dưới của áo khoác. Còn khi bạn mặc suit, mũi cà vạt nên dừng ở đâu?"],
+    details: [
+      ["Find the waistband first",
+        "Xác định vị trí cạp quần",
+        "Put on the trousers you plan to wear. A useful starting point is to let the wide end of the tie just reach the waistband. With a higher waistband, the tie has less distance to cover. Start with the wide end a little higher before tying the knot.",
+        "Hãy mặc chiếc quần bạn định phối cùng. Trước tiên, thử để mũi bản lớn của cà vạt vừa chạm cạp quần. Quần cạp cao có khoảng cách từ cổ áo đến cạp ngắn hơn, nên bạn có thể thu bớt chiều dài bản lớn trước khi thắt."],
+      ["Check the point with the jacket open",
+        "Xem mũi cà vạt khi mở áo khoác",
+        "Let the tie hang over the shirt placket. Open the jacket and look at the point in a full-length mirror. The lower jacket button is a useful landmark in this photograph, but its height varies with the cut of the jacket.",
+        "Để cà vạt buông dọc nẹp sơ mi. Mở áo khoác và nhìn mũi cà vạt trong gương toàn thân. Khuy dưới giúp bạn dễ hình dung vị trí mũi cà vạt trong ảnh, nhưng độ cao của khuy còn tùy vào đường cắt từng chiếc áo."]
+    ],
+    related: ["/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-ca-vat-hoa-tiet/chinh-vai-ao-va-can-ca-vat/", "/du-an/phoi-ca-vat-hoa-tiet/mat-sau-ca-vat-hinh-hoc/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/"],
+    photoCollectionHeading: ["From the shirt buttons to the jacket front", "Từ hàng khuy sơ mi đến thân trước áo khoác"],
+    photos: [
+      ["/media/2026/12/st-tailor-lifting-geometric-tie-from-striped-placket.webp",
+        "A tailor lifts a blue and orange geometric tie away from the buttons of a pale pink striped shirt.",
+        "Thợ may nhấc cà vạt họa tiết hình học xanh và cam khỏi hàng khuy sơ mi sọc hồng nhạt."],
+      ["/media/2026/12/st-tailor-geometric-tie-tip-beside-navy-jacket-buttons.webp",
+        "The pointed end of the tie falls beside the lower button as the tailor smooths the front of an open navy jacket.",
+        "Mũi cà vạt nằm cạnh khuy dưới khi thợ may vuốt phẳng thân trước áo khoác navy đang mở."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-ve-chu-k/tui-hong-va-khuy-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["The hip pocket and front button of a grey jacket", "Túi hông và khuy trước áo khoác xám"],
+    title: "Grey Jacket Hip Pocket and Front Button | S.T Tailor",
+    description: "See the narrow double welts of a grey jacket pocket beside the front dart. Compare the view from the front with the button and pocket seen from an angle.",
+    summary: ["Two narrow strips of grey cloth frame the pocket opening. A vertical seam runs down to its upper edge. From further round the jacket, the pocket seems shorter and the dark front button comes into view.", "Hai dải vải xám hẹp viền quanh miệng túi. Một đường may dọc chạy xuống sát viền trên. Nhìn chếch từ phía trước, miệng túi trông ngắn hơn và chiếc khuy sẫm màu hiện rõ."],
+    details: [
+      ["Where the dart ends",
+        "Điểm cuối của đường chiết",
+        "Look near the inner end of the pocket. The line running down to it is a dart, a fold sewn into the cloth to shape the waist. The two welts below it lie close together, with no flap covering them.",
+        "Hãy nhìn gần đầu túi phía trong. Đường may dọc dẫn xuống miệng túi là đường chiết, nơi thợ may thu bớt vải để tạo dáng eo. Hai viền túi bên dưới nằm sát nhau và không có nắp che."],
+      ["Checking pocket height",
+        "Thử độ cao của túi",
+        "At the fitting, let your arms hang naturally, then reach for the pocket as if taking out a card. If you have to lift your shoulder or twist at the waist, ask to try a different pocket position before the opening is cut.",
+        "Khi thử áo, hãy buông tay tự nhiên rồi đưa tay về phía túi như lúc lấy thẻ. Nếu phải nhấc vai hoặc xoay người, bạn có thể nhờ thợ may đánh dấu thử vị trí khác trước khi cắt miệng túi."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ve-chu-k/", "/san-pham/ao-khoac-xam-ve-chu-k/vien-soc-va-lot-paisley/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/cam-nang-may-do/chon-khuy-ao-khoac/"],
+    photoCollectionHeading: ["The double welt from two angles", "Túi hai viền qua hai góc nhìn"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-jacket-hip-welts-and-front-dart.webp",
+        "Two narrow grey welts meet the vertical dart on a jacket front, with a sleeve resting against the outer end of the pocket.",
+        "Hai viền túi xám mảnh gặp đường chiết dọc trên thân trước áo khoác. Tay áo che một phần đầu túi phía ngoài."],
+      ["/media/2026/12/st-tailor-grey-jacket-front-button-seen-from-side.webp",
+        "Seen at an angle, a dark button stands out beside the grey jacket edge and the pocket opening appears shorter.",
+        "Nhìn nghiêng, chiếc khuy sẫm nổi rõ cạnh mép áo khoác xám và miệng túi trông ngắn hơn."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/anh-sang-tren-vai-va-tay-ao/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Light on a dark shoulder and an ivory sleeve", "Ánh sáng trên vai áo sẫm và tay áo màu ngà"],
+    title: "Comparing Dark and Ivory Jacket Cloth in Light | S.T Tailor",
+    description: "See how light falls on a dark jacket shoulder and an ivory sleeve in the S.T Tailor showroom. Try a simple cloth comparison before choosing a suit colour.",
+    summary: ["On the rail, the curve of a dark shoulder catches a narrow strip of light. An ivory sleeve reflects light across a much wider area. Its pale buttons almost disappear into the cloth.", "Trên giá treo, phần vai cong của áo khoác sẫm màu hứng một vệt sáng hẹp. Tay áo màu ngà phản sáng trên diện rộng hơn, khiến hàng khuy nhạt màu gần như hòa vào nền vải."],
+    details: [
+      ["Over the shoulder",
+        "Trên đường cong của vai",
+        "Notice how quickly the dark cloth moves from blue to near black as it turns away from the light. To see a similar change in a swatch, drape it over your shoulder and turn slowly towards the window.",
+        "Sắc xanh trên mặt vải chuyển dần sang gần như đen khi vòng qua vai, xa nguồn sáng. Để xem sự chuyển sắc ấy trên một mẫu vải, bạn có thể đặt mẫu lên vai rồi từ từ xoay người về phía cửa sổ."],
+      ["At the ivory cuff",
+        "Ở cửa tay màu ngà",
+        "The small shadows beneath the buttons make them easier to count. When choosing a matching button, lay it flat on the cloth and then hold both upright. The second view is closer to what you will see while wearing the jacket.",
+        "Bóng nhỏ dưới từng chiếc khuy giúp bạn nhìn rõ cả hàng khuy. Khi chọn khuy cùng màu, hãy đặt khuy lên mẫu vải trải phẳng, sau đó dựng cả hai lên. Cách thứ hai cho bạn thấy màu khuy sát với lúc mặc áo hơn."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/du-an/chi-tiet-khong-gian-nha-may/khuy-tay-ao-va-sac-vai/", "/san-pham/ao-khoac-mau-nga/khuy-dong-mau-va-khuy-boc-vai/", "/du-an/trang-phuc-sang-mau/"],
+    photos: [
+      ["/media/2026/12/st-tailor-dark-jacket-back-shoulder-on-brass-rail.webp",
+        "A band of light follows the back shoulder of a dark jacket hanging from a brass rail beside a white shirt.",
+        "Một dải sáng chạy dọc vai sau của áo khoác sẫm màu treo cạnh sơ mi trắng trên thanh đồng."],
+      ["/media/2026/12/st-tailor-ivory-sleeve-buttons-beside-dark-cloth.webp",
+        "Pale cuff buttons blend into an ivory sleeve hanging in front of dark folded cloth in the showroom.",
+        "Hàng khuy sáng màu tiệp với tay áo màu ngà phía trước những lớp vải sẫm gấp trên kệ nhà may."]
+    ]
+  },
+  {
     route: "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/",
     section: "suits-and-jackets",
     album: "jacket-craft",

@@ -50,10 +50,10 @@ html body #main-content .st-gallery-numpad__group > h3 > [lang="vi"] {
   gap: 2px 9px;
   flex-basis: 100%;
   color: inherit;
-  font: 500 15px/1.45 var(--st-vietnamese);
+  font: 500 16px/1.45 var(--st-vietnamese);
 }
 
-.st-gallery-close-up-count > [lang="vi"] { font-size: 14px; }
+.st-gallery-close-up-count > [lang="vi"] { font-size: 15px; }
 
 .st-gallery-album__title > .st-gallery-close-up-count {
   margin-block-start: 12px;
@@ -223,14 +223,14 @@ html body #main-content .st-gallery-album__cover .st-gallery-album__cover-image 
   padding: 11px 4px 2px;
   border-block-start: 1px solid var(--album-rule);
   color: var(--album-text);
-  font: 450 15px/1.5 var(--st-vietnamese);
+  font: 450 16px/1.5 var(--st-vietnamese);
 }
 
 .st-gallery-album__cover > figcaption [lang="vi"] {
   display: block;
   margin-block-start: 4px;
   color: var(--album-accent);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .st-gallery-album__intro {
@@ -275,13 +275,13 @@ html body .st-gallery-page .st-gallery-album__siblings small {
   display: block;
   margin-block-end: 5px;
   color: var(--album-accent);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 html body .st-gallery-page .st-gallery-album__siblings small > [lang="vi"] {
   display: inline;
   margin-inline-start: 8px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 html body #main-content .st-gallery-page--single .st-gallery-album__photos-title > [lang="vi"] {

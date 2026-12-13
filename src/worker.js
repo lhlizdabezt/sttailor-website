@@ -90,10 +90,10 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
       const stylesheet = buildManifest.routeStyles[pathname];
       if (stylesheet) headers.set("Link", `<${stylesheet.href}>; rel=preload; as=style`);
       headers.append("Link", `<https://${canonicalHost}${markdownPublicPath(pageRoute)}>; rel="alternate"; type="text/markdown"`);
-      headers.append("Link", `<${agentPageIndexPath}>; rel="index"; type="application/json"`);
-      headers.append("Link", `<${agentPhotoIndexPath}>; rel="related"; type="application/json"; title="Gallery captions"`);
-      headers.append("Link", '</updates.xml>; rel="alternate"; type="application/atom+xml"; title="S.T Tailor"');
     }
+    headers.append("Link", `<${agentPageIndexPath}>; rel="index"; type="application/json"`);
+    headers.append("Link", `<${agentPhotoIndexPath}>; rel="related"; type="application/json"; title="Gallery captions"`);
+    headers.append("Link", '</updates.xml>; rel="alternate"; type="application/atom+xml"; title="S.T Tailor"');
     headers.append("Link", discoveryGuideLink);
     headers.append("Link", agentApiCatalogLink);
   }

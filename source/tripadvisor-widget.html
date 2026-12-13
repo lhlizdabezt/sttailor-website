@@ -23,11 +23,11 @@
       --review-paper: #fffbf3;
       --review-quote: #f8eddd;
       --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, "S.T Vietnamese", serif;
-      --review-copy: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --review-vietnamese: "S.T Vietnamese", var(--review-copy);
+      --review-copy: "S.T Vietnamese", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --review-vietnamese: var(--review-copy);
     }
     body { margin: 0; background: var(--review-paper); color: var(--review-ink); font: 400 1rem/1.5 var(--review-copy); }
-    .st-tripadvisor__widget { position: relative; box-sizing: border-box; min-height: 100vh; max-inline-size: 54rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
+    .st-tripadvisor__widget { position: relative; box-sizing: border-box; min-height: 100vh; min-height: 100svh; max-inline-size: 54rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; padding: clamp(9px, 3.4vw, 18px); }
     .st-tripadvisor__widget[data-ready] { min-height: 0; }
     .st-tripadvisor__widget-title { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; white-space: normal; overflow-wrap: anywhere; clip-path: inset(50%); border: 0; }
     #TA_selfserveprop383, .st-tripadvisor__fallback { grid-area: 1 / 1; }
@@ -45,9 +45,9 @@
     [data-ready][data-provider-action] .st-tripadvisor__fallback { display: none; }
     [data-embedded] :is(.widSSPAll, .st-tripadvisor__fallback) { display: none !important; }
     [data-ready] .st-tripadvisor__fallback { grid-area: 2 / 1; margin-block-start: 12px; }
-    .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 270px; min-height: 84px; padding: 10px; border: 1px solid #815c40; color: var(--review-ink); background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 var(--review-copy); }
+    .st-tripadvisor__fallback { box-sizing: border-box; display: grid; justify-self: center; align-content: center; gap: 6px; width: 100%; max-width: 21rem; min-height: 100px; padding: 16px; border: 1px solid #815c40; color: var(--review-ink); background: #fff7eb; text-align: center; text-decoration: none; font: 600 16px/1.35 var(--review-copy); }
     .st-tripadvisor__fallback span[lang="vi"] { color: var(--review-ink-soft); font: 500 15px/1.35 var(--review-vietnamese); }
-    .st-tripadvisor__fallback-note { grid-area: 2 / 1; margin: 0; color: var(--review-ink-soft); text-align: center; font-size: 15px; }
+    .st-tripadvisor__fallback-note { grid-area: 2 / 1; margin: 0; color: var(--review-ink-soft); text-align: center; font-size: 16px; }
     .st-tripadvisor__fallback-note:not(:empty) { margin-block-start: 10px; }
     .st-tripadvisor__fallback-note [lang="vi"] { display: block; margin-block-start: 4px; font: 400 .94em/1.5 var(--review-vietnamese); }
     .st-tripadvisor__fallback img { justify-self: center; }
@@ -208,9 +208,14 @@
       text-align: center;
       width: 100%;
       min-block-size: 62px !important;
-      padding: 11px clamp(10px, 3vw, 16px);
+      padding-block: 11px;
+      position: relative;
+      padding-inline: clamp(26px, 6vw, 34px);
       text-decoration: underline;
-      text-underline-offset: .2em;
+      text-decoration-thickness: .055em;
+      text-decoration-color: #936744;
+      text-underline-offset: .18em;
+      text-decoration-skip-ink: auto;
       background: transparent;
       border: 0;
     }
@@ -222,7 +227,11 @@
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:focus-visible { outline-offset: -3px !important; }
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:not(.widSSPClickWrap)::after {
       content: "↗" / "";
-      margin-inline-start: .5em;
+      /* Keep the external-link symbol out of the text line. Both vendor
+         link structures use the same centred measure and focus outline. */
+      position: absolute;
+      inset-inline-end: clamp(7px, 2vw, 12px);
+      text-decoration: none;
       color: var(--review-ink-soft);
       font: 500 17px/1 var(--review-copy);
     }
@@ -292,6 +301,24 @@
         padding-inline: 4px;
       }
       #TA_selfserveprop383 .widSSPH18 { font-size: 1.125rem !important; }
+    }
+    /* Clip neither diacritics nor an exceptionally long, unbroken title
+       when a guest zooms in. The review text always stays in full. */
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet .widSSPQuote {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      block-size: auto !important;
+      text-overflow: clip !important;
+      -webkit-line-clamp: unset !important;
+      word-break: normal !important;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]::after {
+        transition: transform 180ms ease;
+      }
+      #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:is(:hover, :focus-visible)::after {
+        transform: translate(1px, -1px);
+      }
     }
     @media (forced-colors: active) {
       #TA_selfserveprop383 .widSSPBullet > li { border-color: CanvasText !important; }

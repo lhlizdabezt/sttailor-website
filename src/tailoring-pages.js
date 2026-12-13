@@ -3,6 +3,36 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-tui-quan-tay/",
+    source: "GuideTrouserPocketRepair.html",
+    labels: ["A torn trouser pocket", "Khi túi quần tây bị rách"],
+    title: "How to Check a Torn Trouser Pocket | S.T Tailor",
+    description: "Check the pocket opening, inner seam and lining of tailored trousers. See when a small repair may be enough and what to bring to S.T Tailor in Ho Chi Minh City.",
+    descriptionVi: "Kiểm tra miệng túi, đường may và vải lót túi quần tây. Xem khi nào chỉ cần khâu lại và nên mang gì đến S.T Tailor để thợ may kiểm tra.",
+    image: "/media/2026/12/st-tailor-deep-green-trousers-from-pocket-to-knee.webp",
+    imageAlt: "Front view of deep green trousers from the jacket hem to below the knees, with the client’s left hand in a pocket. | Quần xanh lá đậm nhìn từ trước, từ lai áo khoác xuống dưới đầu gối, khi khách đặt tay trái vào túi quần."
+  },
+  {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/phan-biet-trang-phuc-khi-ban-giao/",
+    source: "GuideGroupHandover.html",
+    labels: ["Matching each suit to its wearer", "Bàn giao đúng bộ suit cho từng người"],
+    title: "Collecting Similar Suits for a Conference Team | S.T Tailor",
+    description: "Collect a group tailoring order in Ho Chi Minh City. Match jackets, trousers and spare pieces to each delegate while keeping personal measurements private.",
+    descriptionVi: "Nhận trang phục may đo cho đoàn dự hội nghị tại TP. Hồ Chí Minh. Đối chiếu áo khoác, quần và từng món dự phòng mà vẫn giữ kín số đo riêng của mỗi người.",
+    image: "/media/2026/12/st-tailor-dark-jacket-back-shoulder-on-brass-rail.webp",
+    imageAlt: "A band of light follows the back shoulder of a dark jacket hanging from a brass rail beside a white shirt. | Một dải sáng chạy dọc vai sau của áo khoác sẫm màu treo cạnh sơ mi trắng trên thanh đồng."
+  },
+  {
+    route: "/cham-soc-khach-hang/dat-may-lam-qua/nguoi-nhan-ve-viet-nam/",
+    source: "GuideGiftDuringVisit.html",
+    labels: ["A tailoring gift during a visit to Vietnam", "Tặng quà may đo dịp về Việt Nam"],
+    title: "A Bespoke Gift on a Short Visit to Ho Chi Minh City | S.T Tailor",
+    description: "Arrange a fitting for a relative visiting Ho Chi Minh City. Choose what to settle before they arrive and what to leave for the person wearing the garment.",
+    descriptionVi: "Chuẩn bị buổi thử đồ cho người thân về thăm TP. Hồ Chí Minh. Xem việc nào có thể sắp xếp trước và những chi tiết nên để người mặc tự chọn khi đến nhà may.",
+    image: "/media/2026/12/st-tailor-sage-shirt-pointed-sleeve-placket.webp",
+    imageAlt: "A pointed placket with a short row of horizontal stitches sits above the sleeve opening on a sage-green shirt. | Đầu nẹp xẻ tay nhọn có một hàng chỉ ngang ngắn phía trên đường xẻ của sơ mi xanh xám."
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-tiep/so-sanh-so-mi-sau-khi-giat/",
     source: "GuideCompareShirts.html",
     labels: ["Comparing shirts after washing", "So sánh hai chiếc sơ mi sau khi giặt"],
