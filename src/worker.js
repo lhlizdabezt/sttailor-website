@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { agentApiCatalogLink, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown, publicAgentFiles } from "./agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown, publicAgentFiles } from "./agent-discovery.js";
 import { legacyIndexRedirects, legacyRoutes } from "./legacy-routes.js";
 import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
@@ -53,22 +53,23 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
   const cacheable = response.ok || response.status === 304;
   const discoveryType = discoveryTypes.get(pathname);
   if (discoveryType && cacheable) headers.set("Content-Type", `${discoveryType}; charset=utf-8`);
-  if (discoveryType && cacheable && (pathname.startsWith("/.well-known/") ||
-      pathname === agentPageIndexPath || pathname === agentPhotoIndexPath)) {
-    headers.set("Access-Control-Allow-Origin", "*");
-  }
   if (pathname === "/st-tailor.vcf" && cacheable) {
     headers.set("Content-Disposition", 'attachment; filename="st-tailor.vcf"');
   }
-  const publicGuide = pathname === "/updates.xml" || pathname === "/llms.txt" || pathname === "/auth.md";
-  if (cacheable && (publicGuide || (markdownRoute && routes.has(markdownRoute)))) {
+  // Anonymous browser readers can follow the public discovery links and inspect
+  // the publisher's signal without gaining access to HTML or operational files.
+  const publicDiscovery = (discoveryType && pathname !== "/st-tailor.vcf") ||
+    pathname === agentApiCatalogPath || pathname === agentSearchDescriptionPath;
+  if (cacheable && (publicDiscovery || (markdownRoute && routes.has(markdownRoute)))) {
     headers.set("Access-Control-Allow-Origin", "*");
     headers.set("Access-Control-Expose-Headers", "Link, Content-Signal");
   }
-  if (publicGuide && cacheable) {
-    headers.set("Content-Language", "en, vi");
+  if (publicDiscovery && cacheable) {
+    if (pathname === "/updates.xml" || pathname === "/llms.txt" || pathname === "/auth.md") {
+      headers.set("Content-Language", "en, vi");
+    }
     headers.set("Content-Signal", contentSignal);
-    headers.append("Link", agentApiCatalogLink);
+    headers.set("Link", `${discoveryGuideLink}, ${agentApiCatalogLink}`);
   }
   const contentType = headers.get("Content-Type") || "";
   const pageRoute = markdownRoute ?? pathname;

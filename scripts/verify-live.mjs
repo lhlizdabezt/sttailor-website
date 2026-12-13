@@ -362,7 +362,19 @@ for (const mediaPath of [filmPath, playbackPath]) {
 const poster = await fetchWithRetry(`${origin}${posterPath}`, { method: "HEAD" });
 expect(poster.status === 200 && poster.headers.get("content-type")?.includes("image/webp"), "Gallery fitting poster is unavailable");
 
+function verifyGuideAccess({ headers, url }) {
+  const exposed = headers.get("access-control-expose-headers")?.toLowerCase().split(/\s*,\s*/);
+  expect(headers.get("access-control-allow-origin") === "*" && !headers.has("access-control-allow-credentials"),
+    `${url} cannot be read anonymously across origins`);
+  expect(exposed?.includes("link") && exposed.includes("content-signal") && headers.get("content-signal") === contentSignal,
+    `${url} does not expose its discovery links and publisher signal`);
+  for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
+    expect((headers.get("link") ?? "").split(link).length === 2, `Expected one ${link} on ${url}`);
+  }
+}
+
 const robots = await fetchWithRetry(`${origin}/robots.txt`, { redirect: "manual" });
+verifyGuideAccess(robots);
 const robotsText = await readUtf8(robots, "/robots.txt");
 const disclosure = await fetchWithRetry(`${origin}/.well-known/security.txt`);
 const disclosureText = await disclosure.text();
@@ -381,6 +393,7 @@ const searchUrl = `${origin}${searchPath}`;
 const [catalog, description, pageIndexResponse, photoIndexResponse] = await Promise.all([
   fetchWithRetry(catalogUrl), fetchWithRetry(descriptionUrl), fetchWithRetry(pageIndexUrl), fetchWithRetry(origin + agentPhotoIndexPath)
 ]);
+for (const response of [catalog, description, pageIndexResponse, photoIndexResponse]) verifyGuideAccess(response);
 expect(photoIndexResponse.status === 200 && photoIndexResponse.headers.get("content-type") === "application/json; charset=utf-8" &&
   (await readUtf8(photoIndexResponse, agentPhotoIndexPath)) === readFileSync(path.join(dist, agentPhotoIndexPath.slice(1)), "utf8"),
   "The public JSON photograph index differs from the release");
@@ -501,18 +514,14 @@ for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "tex
     (candidate, body) => candidate.ok && body === expected, expectedBuildRevision ? 20 : 1);
   expect(response.status === 200 && text === expected && response.headers.get("content-type")?.toLowerCase() === `${type}; charset=utf-8`,
     `${file} does not match the public build or MIME type`);
-  if (file.startsWith(".well-known/") || file === "auth.md") {
-    expect(response.headers.get("access-control-allow-origin") === "*", `${file} cannot be read across origins`);
-  }
+  if (file !== "st-tailor.vcf") verifyGuideAccess(response);
 }
 const { response: llms, text: llmsText } = await fetchTextUntil(`${origin}/llms.txt`, discoveryRequest,
   (candidate, text) => candidate.ok && text === expectedLlms, expectedBuildRevision ? 20 : 1);
 expect(llms.status === 200 && /^# S\.T Tailor$/m.test(llmsText), "llms.txt is missing its Markdown heading");
 expect(llms.headers.get("cache-control") === revalidate, "llms.txt does not revalidate before reuse");
 expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not declare both audience languages");
-expect(llms.headers.get("access-control-allow-origin") === "*", "llms.txt cannot be read across origins");
-expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
-expect(llms.headers.get("link")?.includes(agentApiCatalogLink), "llms.txt does not link to the public API catalog");
+verifyGuideAccess(llms);
 expect([agentApiCatalogPath, agentSearchDescriptionPath].every((route) => llmsText.includes(`](${origin}${route})`)), "llms.txt needs links to the public search API catalog and OpenAPI description in its body");
 expect(llms.headers.get("content-type")?.toLowerCase() === "text/plain; charset=utf-8" && llmsText === llmsText.normalize("NFC") && llmsText.includes("Địa chỉ: Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định") && !/\uFFFD|á[º»]|Ã[\u0080-\u00BF]/.test(llmsText), "llms.txt does not serve clean, explicitly declared UTF-8 Vietnamese text");
 expect(hasOfficialDiscoveryProfiles(llmsText, home), "llms.txt does not list the ten official LocalBusiness profiles in its profile directory");
@@ -531,13 +540,15 @@ expect(manifestResponse.ok && (!expectedBuildRevision || liveManifest.revision =
 const expectedFeed = expectedBuildRevision ? readFileSync(path.join(dist, "updates.xml"), "utf8") : null;
 const { response: feed, text: feedBody } = await fetchTextUntil(`${origin}/updates.xml`, discoveryRequest,
   (response, body) => response.ok && (!expectedFeed || body === expectedFeed), expectedFeed ? 20 : 1);
+verifyGuideAccess(feed);
 expect(feed.ok && feed.headers.get("content-type")?.toLowerCase() === "application/atom+xml; charset=utf-8" &&
-  feed.headers.get("access-control-allow-origin") === "*" && feed.headers.get("cache-control") === revalidate &&
+  feed.headers.get("cache-control") === revalidate &&
   (!expectedFeed || feedBody === expectedFeed), "The Atom feed must match the published articles and support anonymous readers");
 const expectedSitemap = expectedBuildRevision ? readFileSync(path.join(dist, "sitemap.xml"), "utf8") : null;
 // The edge may serve the previous sitemap briefly after the HTML has updated.
 const { response: sitemap, text: sitemapText } = await fetchTextUntil(`${origin}/sitemap.xml`, discoveryRequest,
   (candidate, text) => candidate.ok && (!expectedSitemap || text === expectedSitemap), expectedSitemap ? 20 : 1);
+verifyGuideAccess(sitemap);
 expect(sitemap.status === 200 && sitemap.headers.get("content-type")?.toLowerCase() === "application/xml; charset=utf-8", `sitemap.xml returned ${sitemap.status} without UTF-8 XML delivery`);
 expect(sitemap.headers.get("cache-control") === revalidate, "sitemap.xml does not revalidate before reuse");
 if (expectedSitemap) expect(sitemapText === expectedSitemap, "Production sitemap differs from the validated release artifact");
@@ -575,8 +586,7 @@ await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
     for (const [pathname, accept] of [[route, "text/markdown"], [markdownPublicPath(route), "text/html"]]) {
       const response = await fetchWithRetry(`${origin}${pathname}`, { redirect: "manual", headers: { Accept: accept } });
       const markdown = await readUtf8(response, `Markdown ${pathname}`);
-      expect(response.headers.get("access-control-allow-origin") === "*" &&
-        !response.headers.has("access-control-allow-credentials"), `${pathname} cannot be read anonymously across origins`);
+      verifyGuideAccess(response);
       const variesOnAccept = response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value));
       expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
         response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&

@@ -28,7 +28,17 @@ reviewSnippets.addEventListener("keydown", event => {
   const index = reviewLinks.indexOf(event.target);
   if (index < 0) return;
   const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: reviewLinks.length - 1 }[event.key];
-  const link = reviewLinks[next];
+  let link = reviewLinks[next];
+  // Left and right stay in the current visual row. A long review can
+  // occupy both columns, and the layout can change when fonts arrive.
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    const current = event.target.closest("li").getBoundingClientRect();
+    link = reviewLinks.find(other => {
+      const row = other.closest("li").getBoundingClientRect();
+      return row.width && Math.abs(row.top - current.top) < 1 &&
+        (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
+    });
+  }
   if (link && link !== event.target && link.isConnected) {
     event.preventDefault();
     link.focus();
@@ -200,7 +210,15 @@ function updateWidget() {
   for (const item of reviewItems) {
     const quote = item.querySelector(".widSSPQuote");
     const title = visibleReviewTitle(quote);
-    const link = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
+    const anchor = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
+    const link = anchor && !isSuppressed(anchor) && !anchor.matches("[aria-disabled='true' i]") ? anchor : null;
+    if (anchor && !link && !anchor.hasAttribute("tabindex")) {
+      anchor.tabIndex = -1;
+      anchor.setAttribute("data-review-skipped", "");
+    } else if (link?.hasAttribute("data-review-skipped")) {
+      link.removeAttribute("tabindex");
+      link.removeAttribute("data-review-skipped");
+    }
     // During refresh the same review can have a different slug or a shortened
     // title. Unlinked titles can legitimately match across different clients.
     if (link) checkListing(link);
@@ -234,7 +252,7 @@ function updateWidget() {
   const visibleReviews = titles.length;
   reviewLinks = titles.map(({ link }) => link).filter(Boolean);
   for (const link of reviewLinks) {
-    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown Home End");
+    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight Home End");
     else link.removeAttribute("aria-keyshortcuts");
   }
   const hadReviews = hasReviews;
@@ -279,6 +297,8 @@ function updateWidget() {
     reviewList.setAttribute("role", "list");
     if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
     else reviewList.removeAttribute("aria-labelledby");
+    if (reviewLinks.length > 1) reviewList.setAttribute("aria-describedby", "st-tripadvisor-navigation");
+    else reviewList.removeAttribute("aria-describedby");
   }
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");

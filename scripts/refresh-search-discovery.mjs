@@ -1,17 +1,18 @@
 import { readFile } from "node:fs/promises";
-import { agentPageIndexPath, agentPhotoIndexPath, publicAgentFiles } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, publicAgentFiles } from "../src/agent-discovery.js";
+import { fetchWithRetry } from "./fetch-with-retry.mjs";
 
 const api = "https://api.cloudflare.com/client/v4";
 const origin = "https://sttailor.com";
-const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", "/auth.md", agentPageIndexPath, agentPhotoIndexPath,
-  ...publicAgentFiles.map(([url]) => url)];
+const discoveryPaths = ["/sitemap.xml", "/robots.txt", "/llms.txt", "/auth.md", "/updates.xml",
+  agentPageIndexPath, agentPhotoIndexPath, agentApiCatalogPath, agentSearchDescriptionPath, ...publicAgentFiles.map(([url]) => url)];
 
-const statuses = await Promise.all(discoveryPaths.map(async (path) => {
-  const expected = await readFile(new URL(`../dist${path}`, import.meta.url));
+async function compareFile(path) {
+  // Static recovery materializes the same two API documents directly from the Worker.
+  const document = agentApiResponse(path, "GET");
+  const expected = document ? Buffer.from(await document.arrayBuffer()) : await readFile(new URL(`../dist${path}`, import.meta.url));
   try {
-    const response = await fetch(`${origin}${path}`, {
-      redirect: "manual", signal: AbortSignal.timeout(10000)
-    });
+    const response = await fetchWithRetry(`${origin}${path}`, { redirect: "manual" }, 2);
     if (response.status !== 200) {
       await response.body?.cancel();
       return { path, state: "unreachable" };
@@ -21,7 +22,12 @@ const statuses = await Promise.all(discoveryPaths.map(async (path) => {
   } catch {
     return { path, state: "unreachable" };
   }
-}));
+}
+
+const statuses = [];
+for (let start = 0; start < discoveryPaths.length; start += 5) {
+  statuses.push(...await Promise.all(discoveryPaths.slice(start, start + 5).map(compareFile)));
+}
 
 const unreachable = statuses.filter(({ state }) => state === "unreachable");
 if (unreachable.length) {

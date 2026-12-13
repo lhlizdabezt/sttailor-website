@@ -90,10 +90,12 @@ ${tripadvisorEmbedPath}
   Cache-Control: no-store
 
 /robots.txt
+  ${guideAccess}
   Content-Type: text/plain; charset=utf-8
   Cache-Control: ${revalidate}
 
 /sitemap.xml
+  ${guideAccess}
   Content-Type: application/xml; charset=utf-8
   Cache-Control: ${revalidate}
 
@@ -114,7 +116,7 @@ ${tripadvisorEmbedPath}
 
 ${publicAgentFiles.map(([url, mime]) => `${url}
   Content-Type: ${mime}; charset=utf-8
-  Access-Control-Allow-Origin: *
+  ${guideAccess}
   Cache-Control: ${revalidate}`).join("\n\n")}
 
 /st-tailor.vcf
@@ -136,22 +138,22 @@ ${publicAgentFiles.map(([url, mime]) => `${url}
 
 ${agentApiCatalogPath}
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
-  Access-Control-Allow-Origin: *
+  ${guideAccess}
   Cache-Control: ${revalidate}
 
 ${agentSearchDescriptionPath}
   Content-Type: application/json
-  Access-Control-Allow-Origin: *
+  ${guideAccess}
   Cache-Control: ${revalidate}
 
 ${agentPageIndexPath}
   Content-Type: application/json; charset=utf-8
-  Access-Control-Allow-Origin: *
+  ${guideAccess}
   Cache-Control: ${revalidate}
 
 ${agentPhotoIndexPath}
   Content-Type: application/json; charset=utf-8
-  Access-Control-Allow-Origin: *
+  ${guideAccess}
   Cache-Control: ${revalidate}
 
 /build-manifest.json

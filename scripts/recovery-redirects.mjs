@@ -1,9 +1,12 @@
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 
-// A native photograph has no WordPress page, but old clients can still construct
-// an uploads URL. Use the Worker's existing HEAD check for those aliases only.
-// Keep the real /media/ files, original imports and canonical pages on Static Assets.
+// Keep all page aliases and original imports in the 2,000 exact redirects.
+// November 2026 onward contains native photographs. A client can still construct
+// an uploads URL, so let the Worker check for that individual image first.
+// Requests for the photographs themselves continue to use Static Assets.
+const firstNativeMonth = "2026/11";
+
 export function recoveryRedirects(routes, mediaPaths) {
   const published = new Set(routes);
   const redirects = new Map(renamedMedia);
@@ -28,7 +31,7 @@ export function recoveryRedirects(routes, mediaPaths) {
     const to = legacyUploadTarget(from);
     if (!to || redirects.has(from)) continue;
     const month = mediaPath.slice(0, 7);
-    if (month >= "2026/12") workerPrefixes.add(legacyUploadsPrefix + month + "/*");
+    if (month >= firstNativeMonth) workerPrefixes.add(legacyUploadsPrefix + month + "/*");
     else add(from, to);
   }
   if (redirects.size > 2000) throw new Error(`Static release needs ${redirects.size} redirects. Limit is 2000.`);

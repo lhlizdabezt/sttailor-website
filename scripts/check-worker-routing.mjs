@@ -12,6 +12,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
+import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchMetadata, ardPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const env = {
@@ -201,17 +202,41 @@ test("public discovery advertises a read-only site search API", async () => {
   }
 });
 
-test("public guides and article Markdown expose discovery links without credentials", async () => {
-  for (const path of ["/auth.md", "/llms.txt", "/index.md", "/lien-he/index.md", "/lien-he/", "/st-tailor.vcf", "/unknown-page/index.md"]) {
+test("public discovery files and article Markdown expose links and publisher signals without credentials", async () => {
+  const readable = [
+    "/auth.md", "/llms.txt", "/robots.txt", "/sitemap.xml", "/updates.xml", "/index.md", "/lien-he/index.md",
+    agentPageIndexPath, agentPhotoIndexPath, agentApiCatalogPath, agentSearchDescriptionPath,
+    ...publicAgentFiles.map(([path]) => path)
+  ];
+  const excluded = ["/lien-he/", "/st-tailor.vcf", "/healthz", "/build-manifest.json", "/image-manifest.json", "/unknown-page/index.md"];
+  for (const path of [...readable, ...excluded]) {
     for (const method of ["GET", "HEAD"]) {
       const headers = { Origin: "https://reader.example" };
       const response = await worker.fetch(new Request("https://sttailor.com" + path, { method, headers }), env);
-      const guide = response.ok && (path.endsWith(".md") || path === "/llms.txt");
+      const guide = readable.includes(path);
       assert.equal(response.status, path.startsWith("/unknown-page/") ? 404 : 200, path);
       assert.equal(response.headers.get("access-control-allow-origin"), guide ? "*" : null, path);
       assert.equal(response.headers.get("access-control-expose-headers"), guide ? "Link, Content-Signal" : null, path);
       assert.equal(response.headers.get("access-control-allow-credentials"), null, path);
+      if (guide) {
+        assert.equal(response.headers.get("content-signal"), contentSignal, path);
+        for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
+          assert.equal((response.headers.get("link") ?? "").split(link).length, 2, `${method} ${path}: ${link}`);
+        }
+      }
       await response.body?.cancel();
+    }
+  }
+});
+
+test("failed requests for discovery files do not advertise a public document", async () => {
+  const failedAssets = { ASSETS: { fetch: async () => new Response(null, { status: 503 }) } };
+  for (const route of ["/sitemap.xml", "/robots.txt", agentPageIndexPath, agentPhotoIndexPath, "/lien-he/index.md"]) {
+    const response = await worker.fetch(new Request("https://sttailor.com" + route), failedAssets);
+    assert.equal(response.status, 503, route);
+    assert.equal(response.headers.get("cache-control"), "no-store", route);
+    for (const key of ["link", "content-signal", "access-control-allow-origin", "access-control-expose-headers"]) {
+      assert.equal(response.headers.get(key), null, `${route} ${key}`);
     }
   }
 });
@@ -425,10 +450,7 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("Content-Type"), `${contentType}; charset=utf-8`, `${method} ${route}`);
       assert.equal(response.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
-      assert.equal(response.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
-      if (route === "/updates.xml") {
-        assert.equal(response.headers.get("Link"), agentApiCatalogLink, `${method} ${route}`);
-      }
+      assert.equal(response.headers.get("Content-Signal"), contentSignal);
       assert.equal(response.headers.get("Cache-Control"), browserCache);
       assert.equal(response.headers.get("Cloudflare-CDN-Cache-Control"), html ? revalidate : null);
       assert.equal(await response.text(), method === "GET" ? body : "");
@@ -437,7 +459,12 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
     assert.equal(cached.status, 304);
     assert.equal(cached.headers.get("Content-Type"), `${contentType}; charset=utf-8`, route);
     assert.equal(cached.headers.get("Content-Language"), isBilingual ? "en, vi" : null);
-    assert.equal(cached.headers.get("Content-Signal"), isBilingual ? contentSignal : null);
+    assert.equal(cached.headers.get("Content-Signal"), contentSignal);
+    if (!html) {
+      assert.equal(cached.headers.get("Access-Control-Allow-Origin"), "*", route);
+      assert.equal(cached.headers.get("Access-Control-Expose-Headers"), "Link, Content-Signal", route);
+      assert.equal(cached.headers.get("Link"), `${discoveryGuideLink}, ${agentApiCatalogLink}`, route);
+    }
     assert.equal(cached.headers.get("Cache-Control"), browserCache);
     assert.equal(cached.headers.get("Cloudflare-CDN-Cache-Control"), html ? revalidate : null);
     assert.equal(cached.body, null);
@@ -685,6 +712,7 @@ test("the static release fits the redirect budget without wildcard redirects for
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
   assert.ok(redirects.size <= 2000);
   assert.ok(uploadRoutes.length + 7 <= 100);
+  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/11/*"));
   assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/12/*"));
   assert.ok(uploadRoutes.every(pattern => /^\/wp-content\/uploads\/\d{4}\/\d\d\/\*$/.test(pattern)));
   assert.ok([...redirects.keys()].every(from => !from.includes("*")));
@@ -694,6 +722,32 @@ test("the static release fits the redirect budget without wildcard redirects for
   }
   assert.equal(redirects.get("/wp-content/uploads/2026/06/store-sttailor-1.webp"), "/media/2026/06/store-sttailor-1.webp");
   assert.throws(() => recoveryRedirects(Array.from({ length: 1001 }, (_, i) => `/test-${i}/`), []), /2000/);
+});
+
+test("every dated photo retains its static or checked Worker alias in recovery", async () => {
+  const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
+  const photos = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
+    .map(path => path.replaceAll("\\", "/")).filter(path => legacyUploadTarget(legacyUploadsPrefix + path));
+  const { redirects, uploadRoutes } = recoveryRedirects(routes, photos);
+  const available = new Set(photos.map(path => "/media/" + path));
+  const photoEnv = { ASSETS: { fetch: async request => {
+    assert.equal(request.method, "HEAD");
+    assert.ok(available.has(new URL(request.url).pathname), request.url);
+    return new Response(null, { headers: { "Content-Type": "image/webp" } });
+  } } };
+  for (const photo of photos) {
+    const alias = legacyUploadsPrefix + photo;
+    const target = "/media/" + photo;
+    if (uploadRoutes.some(pattern => alias.startsWith(pattern.slice(0, -1)))) {
+      const request = new Request(`https://sttailor.com${alias}?source=reference`, { method: "HEAD" });
+      const response = await worker.fetch(request, photoEnv);
+      assert.equal(response.status, 301, alias);
+      assert.equal(response.headers.get("Location"), `https://sttailor.com${target}?source=reference`, alias);
+    } else {
+      assert.equal(redirects.get(alias), target, alias);
+    }
+  }
+  for (const [from, to] of renamedMedia) assert.equal(redirects.get(from), to, from);
 });
 
 test("legacy uploads redirect only to an existing original image", async () => {

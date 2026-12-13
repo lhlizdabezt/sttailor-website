@@ -10,13 +10,19 @@ For an existing order, open the page that matches the stage of the work. Read it
 - For a conference team, see [how to check each person's garments](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/phan-biet-trang-phuc-khi-ban-giao/).
 - For a change of plan, distinguish [changes to a garment](https://sttailor.com/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/) from [pausing or cancelling the order](https://sttailor.com/cham-soc-khach-hang/tam-dung-hoac-huy-don/).
 
+For a conference speaker, see [how to try a lapel microphone with a jacket](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/).
+
 ## After collection
+
+If the parcel arrives wet, check [which layers to inspect before cleaning](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-uot/).
 
 If a garment looks lighter or darker than the sample, see [how to compare the cloth at home](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/). The showroom can check the original reference.
 
 Use the guide to [missing or incorrect pieces](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/thieu-hoac-nham-mon/) for an incomplete order. For a fit concern, read [aftercare](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/) and [sending a garment for repair](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/). Check [returns and refunds](https://sttailor.com/doi-tra-hoan-tien/) before describing possible remedies.
 
 ## Tra cứu theo tình trạng đơn may
+
+Khi chuẩn bị phát biểu, xem cách [thử áo với micro cài ve](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/). Nếu [kiện hàng bị ướt](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-uot/), hãy kiểm tra từng lớp trước khi làm sạch.
 
 Khi khách sắp rời Việt Nam, xem hướng dẫn [đổi lịch thử](https://sttailor.com/cham-soc-khach-hang/doi-lich-thu-do/) hoặc [nhờ người nhận thay](https://sttailor.com/cham-soc-khach-hang/nho-nguoi-nhan-trang-phuc/). Nếu nhận đủ số món nhưng một chi tiết khác với mẫu đã chọn, xem [cách đối chiếu với đơn may](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/chi-tiet-khac-voi-don-may/). Nếu khách đã về nước, hãy hướng dẫn họ [trao đổi với nhà may trước khi gửi đồ về sửa](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/).
 

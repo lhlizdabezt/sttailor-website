@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/",
+    source: "GuideStageFitting.html",
+    labels: ["Fitting a jacket with a lapel microphone", "Thử áo khoác với micro cài ve"],
+    title: "Conference Suit Fittings with a Lapel Microphone | S.T Tailor",
+    description: "Preparing to speak at a conference? Try the microphone clip, cable and transmitter with your jacket before the event, both seated and standing.",
+    descriptionVi: "Khi chuẩn bị phát biểu tại hội nghị, hãy thử kẹp micro, dây và bộ phát cùng áo khoác lúc đứng lẫn lúc ngồi.",
+    image: "/media/2026/11/st-tailor-dark-suit-lapel-and-front-button.webp",
+    imageAlt: "Close view of a dark lapel, front button and gold shirt. | Cận ve áo tối màu, khuy trước và sơ mi vàng."
+  },
+  {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-uot/",
+    source: "GuideDampParcel.html",
+    labels: ["If a garment parcel arrives wet", "Khi nhận kiện trang phục bị ướt"],
+    title: "What to Do When a Garment Parcel Arrives Wet | S.T Tailor",
+    description: "How to record a wet parcel, check the garment bag and lining and contact S.T Tailor before pressing, cleaning or returning a delivered garment.",
+    descriptionVi: "Cách ghi nhận kiện hàng bị ướt, kiểm tra túi đựng và lớp lót rồi liên hệ nhà may trước khi ủi, giặt hoặc gửi lại trang phục.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Two people hold a brown garment bag in the S.T Tailor showroom after the fitting. | Hai người cầm túi đựng trang phục màu nâu tại showroom S.T Tailor sau buổi thử."
+  },
+  {
     route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/kiem-tra-chu-theu/",
     source: "GuideInitials.html",
     labels: ["Checking initials before embroidery", "Kiểm tra chữ trước khi thêu"],

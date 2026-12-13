@@ -33,6 +33,7 @@ async function verifyDiscovery(path, type) {
   const response = await request(path);
   assert.equal(response.headers.get("content-type"), `${type}; charset=utf-8`, path);
   assert.equal(response.headers.get("cache-control"), revalidate, path);
+  if (path !== "/st-tailor.vcf") verifyGuideAccess(response.headers, path);
   const body = utf8.decode(await response.arrayBuffer());
   const release = readFileSync(new URL(`../dist${path}`, import.meta.url), "utf8");
   assert.ok(body === release, `${path} differs from the release`);
@@ -90,43 +91,31 @@ function verifyGuideAccess(headers, path) {
   assert.equal(headers.get("access-control-allow-credentials"), null, path);
   const exposed = headers.get("access-control-expose-headers")?.toLowerCase().split(/\s*,\s*/);
   for (const name of ["link", "content-signal"]) assert.ok(exposed?.includes(name), path);
+  assert.equal(headers.get("content-signal"), contentSignal, path);
+  for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
+    assert.equal((headers.get("link") ?? "").split(link).length, 2, `Expected one ${link} on ${path}`);
+  }
 }
 
-const [, , llmsHeaders, authHeaders] = await Promise.all([
+const [llmsHeaders, feedHeaders] = await Promise.all([
+  verifyDiscovery("/llms.txt", "text/plain"),
+  verifyDiscovery("/updates.xml", "application/atom+xml"),
   verifyDiscovery("/sitemap.xml", "application/xml"),
   verifyDiscovery("/robots.txt", "text/plain"),
-  verifyDiscovery("/llms.txt", "text/plain"),
   verifyDiscovery("/auth.md", "text/markdown"),
-  ...publicAgentFiles.map(async ([path, mime]) => {
-    const headers = await verifyDiscovery(path, mime);
-    assert.equal(headers.get("access-control-allow-origin"), "*", path);
-  }),
+  ...publicAgentFiles.map(([path, mime]) => verifyDiscovery(path, mime)),
   verifyDiscovery("/st-tailor.vcf", "text/vcard"),
-  ...[agentPageIndexPath, agentPhotoIndexPath].map(async path => {
-    const headers = await verifyDiscovery(path, "application/json");
-    assert.equal(headers.get("access-control-allow-origin"), "*", path);
-    assert.equal(headers.get("access-control-allow-credentials"), null, path);
-  })
+  ...[agentPageIndexPath, agentPhotoIndexPath].map(path => verifyDiscovery(path, "application/json"))
 ]);
-const feedHeaders = await verifyDiscovery("/updates.xml", "application/atom+xml");
-verifyGuideAccess(feedHeaders, "/updates.xml");
 assert.equal(feedHeaders.get("content-language"), "en, vi", "/updates.xml");
-assert.equal(feedHeaders.get("content-signal"), contentSignal, "/updates.xml");
-for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
-  assert.equal((feedHeaders.get("link") ?? "").split(link).length, 2, `Expected one ${link} on /updates.xml`);
-}
-verifyGuideAccess(llmsHeaders, "/llms.txt");
-verifyGuideAccess(authHeaders, "/auth.md");
 assert.equal(llmsHeaders.get("content-language"), "en, vi");
-assert.equal(llmsHeaders.get("content-signal"), contentSignal);
-assert.ok(llmsHeaders.get("link")?.includes(agentApiCatalogLink), "llms.txt must advertise the public API catalog");
 assert.equal((await read(`/${indexNowKeyFile}`, "text/plain")).trim(), indexNowKey);
 
 for (const path of [agentApiCatalogPath, agentSearchDescriptionPath]) {
   const response = await request(path);
   const release = agentApiResponse(path, "GET");
   assert.equal(response.headers.get("content-type"), release.headers.get("content-type"), path);
-  assert.equal(response.headers.get("access-control-allow-origin"), "*", path);
+  verifyGuideAccess(response.headers, path);
   assert.ok(await response.text() === await release.text(), `${path} differs from the release`);
 }
 

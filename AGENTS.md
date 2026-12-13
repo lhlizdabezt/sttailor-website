@@ -21,3 +21,5 @@
 - Check new Client Care articles through both their parent page and the Client Care directory with scripts disabled. Match the visible links to the structured list. Keep fibre, origin and finish claims specific to the documented cloth.
 - Check Gallery searches with both accented and unaccented input. Verify that “đầm” and “đậm” stay distinct, including with decomposed Unicode. The visible search and the browser tool must return the same results for each spelling.
 - Check the same spellings in the footer directory and its browser tool. Keep exact URL lookups working. Test public transport and walking directions against the showroom pin, and check keyboard movement between review titles after the provider refreshes them.
+- Before publishing new routes, count the generated static redirects and header rules. Check old upload links for both an existing image and a missing file. Recheck discovery headers on the public sitemap and crawler directives from a separate origin.
+- In the review widget, test a single column and paired titles. Check that the arrow keys skip disabled links and stay within the correct row after a title wraps.
