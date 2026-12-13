@@ -12,7 +12,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, ardPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchMetadata, ardPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -20,6 +20,16 @@ const env = {
       ? "Page not found" : "Published page", { headers: { "Content-Type": "text/html" } })
   }
 };
+
+test("Cloudflare's managed search instructions and the HTML agree", () => {
+  const managed = "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
+  const source = Object.entries(agentSearchMetadata).map(([key, value]) =>
+    `<meta name="agent:${key}" content="${value}">`).join("\n");
+  const inspect = (instructions) => inspectAgentSearchMetadata(
+    `<head><meta name="agent:instructions" content="${instructions}">${source}</head>`);
+  assert.deepEqual(inspect(managed), { invalid: [], repeated: ["instructions"] });
+  assert.deepEqual(inspect("Conflicting guidance").invalid, ["instructions"]);
+});
 
 test("the deployed review policy allows only the original header or the exact Cloudflare bridge addition", () => {
   const url = "https://sttailor.com/scripts/tripadvisor-abcdef123456.js";

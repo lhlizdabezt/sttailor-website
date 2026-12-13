@@ -79,7 +79,9 @@ const catalogFormat = "application/linkset+json";
 export const agentApiCatalogLink = `<${agentApiCatalogPath}>; rel="api-catalog"; type="${catalogFormat}"`;
 export const agentSearchEndpoint = `${searchUrl}?q={query}`;
 export const agentSearchMetadata = {
-  instructions: "Search in English or Vietnamese for relevant Markdown passages. On HTTP 429 or 503 respect Retry-After and filter /search-index.json or /photo-index.json locally.",
+  // Search for Agents also inserts this field at the edge. Keep fallback guidance
+  // in the Markdown front matter, OpenAPI description and response links.
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.",
   endpoint: agentSearchEndpoint,
   method: "GET",
   documentation: searchDocumentation
