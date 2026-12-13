@@ -95,8 +95,11 @@ const [, , llmsHeaders] = await Promise.all([
     assert.equal(headers.get("access-control-allow-origin"), "*", path);
   }),
   verifyDiscovery("/st-tailor.vcf", "text/vcard"),
-  verifyDiscovery(agentPageIndexPath, "application/json"),
-  verifyDiscovery(agentPhotoIndexPath, "application/json")
+  ...[agentPageIndexPath, agentPhotoIndexPath].map(async path => {
+    const headers = await verifyDiscovery(path, "application/json");
+    assert.equal(headers.get("access-control-allow-origin"), "*", path);
+    assert.equal(headers.get("access-control-allow-credentials"), null, path);
+  })
 ]);
 assert.equal(llmsHeaders.get("content-language"), "en, vi");
 assert.equal(llmsHeaders.get("content-signal"), contentSignal);

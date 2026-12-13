@@ -1,11 +1,43 @@
 import { createHash } from "node:crypto";
 import { agentPhotoIndexPath } from "../src/agent-discovery.js";
+import { galleryAlbums } from "../src/gallery-albums.js";
 
 const titles = {
   "/gallery/": ["Find a photograph", "Tìm ảnh", "Silk · Lụa"],
   "/san-pham/": ["Find a garment", "Tìm trang phục", "Shirt · Sơ mi"],
   "/du-an/": ["Find a project", "Tìm dự án", "Fitting · Thử đồ"]
 };
+
+// Compact labels keep both languages visible in the native phone picker.
+// Use the album registry for order, links and browser-tool scope.
+const albumNames = {
+  tuxedo: "Evening · Lễ phục",
+  suits: "Suits · Suit và blazer",
+  womenswear: "Women · Đồ nữ",
+  occasionwear: "Silk · Lụa và đồ dự tiệc",
+  "shirts-trousers": "Shirts · Sơ mi",
+  trousers: "Trousers · Quần tây",
+  "jacket-craft": "Jackets · Kỹ thuật may",
+  "jacket-linings": "Linings · Lót và túi trong",
+  cloth: "Cloth · Chất liệu",
+  fitting: "Fittings · Thử đồ",
+  "fit-in-motion": "Movement · Cử động",
+  appointments: "Visits · Tư vấn và giao đồ",
+  "client-portraits": "Portraits · Chân dung",
+  stagewear: "Stage · Biểu diễn",
+  showroom: "Showroom · Nhà may"
+};
+
+function albumPicker() {
+  const options = galleryAlbums.map(({ id, route }) => {
+    if (!albumNames[id]) throw new Error(`Missing Gallery picker label for ${id}`);
+    return `<option value="${route}">${albumNames[id]}</option>`;
+  });
+  return `<select id="st-work-album" aria-label="Photo album / Bộ ảnh" aria-controls="st-work-results">
+        <option value="">All albums · Tất cả bộ ảnh</option>
+        ${options.join("\n        ")}
+      </select>`;
+}
 
 export function collectionFinder(route) {
   const [title, translation, example] = titles[route];
@@ -14,6 +46,7 @@ export function collectionFinder(route) {
     <div class="st-work-search__field">
       <label for="st-work-query" id="st-work-label">${title}<span lang="vi">${translation}</span></label>
       <input id="st-work-query" type="search" maxlength="120" placeholder="${example}" autocomplete="off" aria-controls="st-work-results" data-clarity-mask="true">
+      ${source ? albumPicker() : ""}
       <button type="button" data-clear disabled>Clear<span lang="vi">Xóa</span></button>
     </div>
     <div role="status" aria-atomic="true"></div>

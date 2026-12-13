@@ -13,3 +13,5 @@
 - Keep the Gallery finder and its read-only browser tool on the same caption dataset. Check that opening the page makes no photo-index request, a search sends no visitor keywords, and a failed request can be retried.
 - Check each new article from its parent page with JavaScript disabled. Some parents use hand-written introductions and link lists. Test the cover at tablet width as well as at phone and desktop widths.
 - For address sharing, test success, cancellation and unavailable sharing without sending a message. The embedded map, directions and contact download must be usable independently.
+- Test the Gallery picker against the current album list, including a selection without keywords. Keep searches local. Check that clearing a selection resets both fields and that an invalid browser-tool album never fetches the directory.
+- Check that the two public search indexes are readable without credentials across origins. Verify provider status independently of the direct HTML, Markdown and index responses. Record live coverage against the exact released revision.

@@ -147,6 +147,21 @@ if (directoryFinder) {
   };
 
   input.addEventListener("input", updateDirectory);
+  // Jump to a result without opening it. Keep IME composition and the
+  // browser's native search-field shortcuts available for editing the query.
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing || event.repeat || event.altKey ||
+      event.ctrlKey || event.metaKey || event.shiftKey || results.hidden) return;
+    const first = links.querySelector("a");
+    if (!first) return;
+    event.preventDefault();
+    first.focus();
+  });
+  results.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.isComposing || event.repeat) return;
+    event.preventDefault();
+    input.focus();
+  });
   more.addEventListener("click", () => appendDirectoryResults(true));
   clear.addEventListener("click", () => {
     input.value = "";

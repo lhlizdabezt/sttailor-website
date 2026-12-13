@@ -79,13 +79,14 @@ function checkListing(link) {
 // just one hidden span. Inspect the vendor's own visibility hints independently
 // of the preview's CSS, which hides the whole feed until a title is ready.
 function isSuppressed(node) {
-  return node.matches("[hidden], [aria-hidden='true'], [inert]") ||
-    node.style.display === "none" || node.style.visibility === "hidden";
+  return node.matches("[hidden], [aria-hidden='true' i], [inert], script, style, template, noscript") ||
+    node.style.display === "none" || node.style.contentVisibility === "hidden" ||
+    node.style.visibility === "hidden" || node.style.visibility === "collapse";
 }
 
 function visibleReviewTitle(quote) {
   if (!quote) return "";
-  for (let node = quote; node && node !== reviewSnippets; node = node.parentElement) {
+  for (let node = quote; node && node !== widget; node = node.parentElement) {
     if (isSuppressed(node)) return "";
   }
   const content = document.createTreeWalker(quote, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -168,11 +169,9 @@ function updateWidget() {
     reviewTitle = document.createElement(reviews.tagName === "DL" ? "dt" : "div");
     reviewTitle.className = "widSSPH11";
     reviewTitle.setAttribute("data-review-heading", "");
-    const heading = document.createElement("span");
+    const heading = document.createElement("h2");
     heading.className = "st-tripadvisor__review-heading";
     heading.id = "st-tripadvisor-recent-reviews";
-    heading.setAttribute("role", "heading");
-    heading.setAttribute("aria-level", "2");
     reviewTitle.append(heading);
     reviews.prepend(reviewTitle);
   }
@@ -254,7 +253,12 @@ function updateWidget() {
   }
   // Reviews can arrive even if the provider's separate logo request is delayed or blocked.
   branding?.toggleAttribute("data-logo-ready", Boolean(logo?.complete && logo.naturalWidth));
-  const hasProviderAction = action?.href === listing;
+  // Some responses include a disabled or hidden action. The standalone
+  // fallback stays available until a usable official link replaces it.
+  let hasProviderAction = action?.href === listing;
+  for (let node = action; node && hasProviderAction && node !== widget; node = node.parentElement) {
+    hasProviderAction = !isSuppressed(node) && !node.matches("[aria-disabled='true' i]");
+  }
   const focused = document.activeElement;
   if ((hasReviews && hasProviderAction && focused === fallback) || (!hasReviews && reviewSnippets.contains(focused))) {
     shareReviewStatus();
@@ -297,7 +301,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "hidden", "aria-hidden", "inert", "lang", "dir"],
+  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "aria-disabled", "hidden", "aria-hidden", "inert", "lang", "dir"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);

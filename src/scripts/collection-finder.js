@@ -1,6 +1,8 @@
 // Only the three collection indexes load this module. Search terms stay here.
 const panel = document.querySelector(".st-work-search");
 const field = panel.querySelector("input");
+const album = panel.querySelector("#st-work-album");
+const albumPaths = Array.from(album?.options ?? [], option => option.value).filter(Boolean);
 const reset = panel.querySelector("[data-clear]");
 const more = panel.querySelector("[data-more]");
 const status = panel.querySelector("[role=status]");
@@ -64,7 +66,7 @@ let request = 0;
 
 // One shared on-demand download. A failed request can be retried by either
 // the visible search field or the browser tool without reloading the page.
-async function findMatches(query) {
+async function findMatches(query, scope = "") {
   const items = await (collection ??= loadCollection().catch(error => {
     collection = undefined;
     throw error;
@@ -76,7 +78,8 @@ async function findMatches(query) {
     word.includes(" ") || /^(tie|button|khuy|suit)$/.test(word) ? ` ${word} ` : ` ${word}`);
   const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
     : titles.some(title => title.includes(query)) ? 1 : 2;
-  const results = items.filter(item => words.every(word => item.text.includes(word)));
+  const results = items.filter(item => (!scope || item.href.startsWith(scope + "#")) &&
+    words.every(word => item.text.includes(word)));
   return results.sort((a, b) => rank(a) - rank(b));
 }
 
@@ -87,15 +90,21 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
       description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions, Gallery links and available garment or project pages.",
       inputSchema: {
         type: "object", required: ["query"], additionalProperties: false,
-        properties: { query: { type: "string", minLength: 1, maxLength: 120 } }
+        properties: {
+          query: { type: "string", minLength: 1, maxLength: 120 },
+          album: { type: "string", enum: albumPaths, description: "Optional Gallery album path." }
+        }
       },
       annotations: { readOnlyHint: true },
       async execute(input) {
         const text = input?.query;
         const query = typeof text === "string" && text.length <= 120 && fold(text);
         if (!query) return { error: "Enter photo keywords of up to 120 characters." };
+        if (input.album !== undefined && !albumPaths.includes(input.album)) {
+          return { error: "Choose a listed Gallery album path." };
+        }
         try {
-          const found = await findMatches(query);
+          const found = await findMatches(query, input.album);
           return {
             total: found.length,
             photos: found.slice(0, 8).map(({ en, vi, href, showcase }) => ({
@@ -147,16 +156,17 @@ function display(focus = false) {
 async function update() {
   const current = ++request;
   const query = fold(field.value);
-  reset.disabled = !field.value;
+  const scope = album?.value ?? "";
+  reset.disabled = !field.value && !scope;
   list.replaceChildren();
   list.hidden = more.hidden = true;
   status.replaceChildren();
-  if (!query) return;
+  if (!query && !scope) return;
   if (!collection && panel.dataset.photoIndex) {
     status.append(...bilingual("Searching the albums…", "Đang tìm trong các album…"));
   }
   try {
-    const found = await findMatches(query);
+    const found = await findMatches(query, scope);
     if (current !== request) return;
     matches = found;
     display();
@@ -169,13 +179,15 @@ async function update() {
 }
 
 field.addEventListener("input", update);
+album?.addEventListener("change", update);
 reset.addEventListener("click", () => {
   field.value = "";
+  if (album) album.value = "";
   field.focus();
   update();
 });
 more.addEventListener("click", () => display(true));
 window.addEventListener("pageshow", event => {
-  if (!event.persisted && field.value) update();
+  if (!event.persisted && (field.value || album?.value)) update();
 });
 panel.hidden = false;

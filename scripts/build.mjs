@@ -717,9 +717,9 @@ function transformServices(html) {
   <section class="st-bespoke-process" aria-labelledby="st-bespoke-process-title">
     <div class="st-service-shell">
       <header class="st-bespoke-process__head st-motion st-motion-1">
-        <p class="st-page-kicker">THE BESPOKE PROCESS <span lang="vi">/ QUY TRÌNH MAY ĐO</span></p>
-        <h2 id="st-bespoke-process-title">From conversation to a garment that belongs to you.<span lang="vi">Từ cuộc trò chuyện đến trang phục thực sự thuộc về bạn.</span></h2>
-        <p>Five considered stages keep proportion, cloth and purpose aligned from the first appointment to the final handover.<span lang="vi">Năm giai đoạn được chăm chút để phom dáng, chất liệu và mục đích sử dụng luôn nhất quán từ buổi hẹn đầu tiên đến khi bàn giao.</span></p>
+        <p class="st-page-kicker">THE BESPOKE PROCESS <span lang="vi">QUY TRÌNH MAY ĐO</span></p>
+        <h2 id="st-bespoke-process-title">From the first conversation to the final fitting<span lang="vi">Từ buổi tư vấn đầu tiên đến lần thử cuối</span></h2>
+        <p>We start with where you’ll wear the garment. Each of the five stages gives you a chance to see how the cloth, cut and proportions work together before you take it home.<span lang="vi">Trước hết, nhà may muốn biết bạn sẽ mặc bộ đồ trong dịp nào. Qua năm bước, bạn sẽ thấy chất vải, đường cắt và tỷ lệ trang phục kết hợp với nhau ra sao trước khi nhận đồ.</span></p>
       </header>
       <ol class="st-bespoke-process__steps">
         <li class="st-motion st-motion-1"><span class="st-bespoke-process__number">01</span><div><h3>Private consultation<span lang="vi">Tư vấn riêng</span></h3><p>We begin with the occasion, your wardrobe and how the garment should feel in motion.<span lang="vi">Bắt đầu từ dịp sử dụng, tủ đồ và cảm giác bạn mong muốn khi vận động.</span></p></div></li>
@@ -1300,7 +1300,7 @@ function transformAbout(html) {
 <section class="st-cloth-heritage" aria-labelledby="st-cloth-heritage-title">
   <div class="st-lux-shell">
     <header class="st-cloth-heritage__head st-motion st-motion-1">
-      <p class="st-lux-eyebrow">THE CLOTH LIBRARY <span lang="vi">/ THƯ VIỆN CHẤT LIỆU</span></p>
+      <p class="st-lux-eyebrow">THE CLOTH LIBRARY <span lang="vi">THƯ VIỆN CHẤT LIỆU</span></p>
       <h2 id="st-cloth-heritage-title">British and Italian suiting, Vietnamese silk<span lang="vi">Vải may suit của Anh và Ý, lụa Việt Nam</span></h2>
       <p>At the showroom, compare how each cloth drapes, how it looks over a lining and how it feels when you move. We consider all three alongside the climate and how often you expect to wear the garment.<span lang="vi">Tại nhà may, bạn có thể so độ rủ, xem vải khi đặt trên lớp lót và thử cảm giác khi cử động. Chúng tôi cân nhắc cả ba yếu tố cùng khí hậu và tần suất bạn dự định mặc trang phục.</span></p>
     </header>
@@ -1315,7 +1315,7 @@ function transformAbout(html) {
 <section class="st-about-discovery" aria-labelledby="st-about-discovery-title">
   <div class="st-lux-shell st-about-discovery__shell">
     <header class="st-about-discovery__head st-motion st-motion-1">
-      <p class="st-lux-eyebrow">PRIVATE TAILORING IN HO CHI MINH CITY <span lang="vi">/ MAY ĐO RIÊNG TẠI TP. HỒ CHÍ MINH</span></p>
+      <p class="st-lux-eyebrow">PRIVATE TAILORING IN HO CHI MINH CITY <span lang="vi">MAY ĐO RIÊNG TẠI TP. HỒ CHÍ MINH</span></p>
       <h2 id="st-about-discovery-title">A clear place to begin.<span lang="vi">Một khởi đầu rõ ràng.</span></h2>
       <p>At our 258 Le Thanh Ton showroom, a consultation connects the occasion, cloth, fit and finishing before an order is confirmed.<span lang="vi">Tại showroom 258 Lê Thánh Tôn, buổi tư vấn kết nối dịp sử dụng, chất liệu, phom dáng và hoàn thiện trước khi xác nhận đơn may.</span></p>
     </header>
@@ -1332,7 +1332,7 @@ function transformAbout(html) {
     <a class="st-about-gallery-bridge__frame st-motion st-motion-2" href="/gallery/" aria-describedby="st-about-gallery-bridge-description">
       <figure><img src="/media/2026/09/st-tailor-floral-dinner-jacket-showroom.png" alt="Magenta and violet floral evening jacket in the S.T Tailor showroom | Áo khoác dự tiệc họa tiết hoa hồng tím tại showroom S.T Tailor" width="1086" height="1448" loading="lazy" decoding="async"></figure>
       <span class="st-about-gallery-bridge__copy">
-        <span class="st-lux-eyebrow">THE S.T TAILOR GALLERY <span lang="vi">/ THƯ VIỆN HÌNH ẢNH S.T TAILOR</span></span>
+        <span class="st-lux-eyebrow">THE S.T TAILOR GALLERY <span lang="vi">THƯ VIỆN HÌNH ẢNH S.T TAILOR</span></span>
         <strong id="st-about-gallery-bridge-title">See the work in full.<span lang="vi">Khám phá tác phẩm trọn vẹn.</span></strong>
         <small id="st-about-gallery-bridge-description">Cloth, fittings, finished garments and the showroom, gathered in one visual archive.<span lang="vi">Chất liệu, buổi thử đồ, trang phục hoàn thiện và showroom trong một thư viện hình ảnh.</span></small>
         <b>VIEW THE GALLERY <span lang="vi">XEM THƯ VIỆN HÌNH ẢNH</span><i aria-hidden="true">→</i></b>
@@ -1648,7 +1648,7 @@ const photoStorySources = [
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
   "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js",
   "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js", "src/craft-studies.js",
-  "src/tailoring-studies.js", "src/showroom-collection.js"
+  "src/tailoring-studies.js", "src/showroom-collection.js", "src/garment-details.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -1706,7 +1706,7 @@ function header(activePath, trail) {
 function footer(route) {
   const carePaths = clientCareGuides.map(({ route: href }) => href);
   const collectionPaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sap-xep-giao-trang-phuc/`) ||
-    href === `${clientCareHubRoute}nho-nguoi-nhan-trang-phuc/` || href === `${clientCareHubRoute}bao-van-de-khi-nhan-do/`);
+    href === `${clientCareHubRoute}nho-nguoi-nhan-trang-phuc/` || href.startsWith(`${clientCareHubRoute}bao-van-de-khi-nhan-do/`));
   const aftercarePaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sua-chua-sau-khi-nhan-do/`) ||
     href === `${clientCareHubRoute}mang-suit-khi-di-xa/`);
   const groups = [
@@ -2218,7 +2218,10 @@ const retiredThemeSymbols = ["header", "header-wrapper", "header-main", "header-
   "header-logo", "footer", "footer-1", "footer-2", "section", "section-content", "section-bg", "bg-fill",
   "absolute-footer", "header-button", "menu-item", "button", "menu-item-button", "header-nav-main", "header-inner",
   "nav-spacing-xlarge", "nav-icon", "main-menu", "nav-left", "nav-right", "hide-for-medium", "flex-left",
-  "flex-right", "show-for-medium"].filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
+  "flex-right", "show-for-medium"].filter((symbol) => !publishedTokens.has(symbol) &&
+    // Analytics uses closest("header") and closest("footer") for native elements.
+    // Neither creates a legacy class or ID with the same name.
+    (symbol === "header" || symbol === "footer" || !usedBySiteScript(symbol)));
 const projectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
 const unusedProjectSymbols = projectSymbols.filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
 const leanCss = minifyCss({

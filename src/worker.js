@@ -52,7 +52,10 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
   const cacheable = response.ok || response.status === 304;
   const discoveryType = discoveryTypes.get(pathname);
   if (discoveryType && cacheable) headers.set("Content-Type", `${discoveryType}; charset=utf-8`);
-  if (discoveryType && cacheable && pathname.startsWith("/.well-known/")) headers.set("Access-Control-Allow-Origin", "*");
+  if (discoveryType && cacheable && (pathname.startsWith("/.well-known/") ||
+      pathname === agentPageIndexPath || pathname === agentPhotoIndexPath)) {
+    headers.set("Access-Control-Allow-Origin", "*");
+  }
   if (pathname === "/st-tailor.vcf" && cacheable) {
     headers.set("Content-Disposition", 'attachment; filename="st-tailor.vcf"');
   }

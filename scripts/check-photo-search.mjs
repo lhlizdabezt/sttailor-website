@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { indexShowcasePhotos } from "./collection-finder.mjs";
+import { collectionFinder, indexShowcasePhotos } from "./collection-finder.mjs";
+import { galleryAlbums } from "../src/gallery-albums.js";
 
 const source = readFileSync(new URL("../src/scripts/collection-finder.js", import.meta.url), "utf8");
 const caption = { en: "Navy jacket at the fitting", vi: "Áo khoác xanh đậm khi thử" };
@@ -12,7 +13,9 @@ function setup(fetch, registerTool) {
   let tool;
   const panel = {
     dataset: { photoIndex: "/photo-index.json" }, hidden: true,
-    querySelector: () => ({ addEventListener() {} })
+    querySelector: selector => selector === "#st-work-album"
+      ? { options: galleryAlbums.map(({ route }) => ({ value: route })), addEventListener() {} }
+      : { addEventListener() {} }
   };
   const document = {
     querySelector: () => panel,
@@ -40,6 +43,33 @@ test("photo searches share a lazy index and return stable bilingual anchors with
     assert.equal(result.total, 1);
     assert.deepEqual({ ...result.photos[0] }, { ...caption, url });
   }
+  assert.equal(reads, 1);
+});
+
+test("the optional album filter shares all fifteen paths with the Gallery and never sends the scope", async () => {
+  const paths = [...collectionFinder("/gallery/").matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(paths, galleryAlbums.map(album => album.route));
+  assert.equal(new Set(paths).size, 15);
+  for (const route of ["/san-pham/", "/du-an/"]) assert.doesNotMatch(collectionFinder(route), /<select/);
+  let reads = 0;
+  const tool = setup(async path => {
+    assert.equal(path, "/photo-index.json");
+    reads++;
+    return { ok: true, json: async () => ({ photos: paths.map(album => ({
+      url: `https://sttailor.com${album}#photo-123456abcdef`, caption
+    })) }) };
+  });
+  assert.deepEqual([...tool.inputSchema.properties.album.enum], paths);
+  for (const album of [null, "/gallery/", "../../", "https://example.org/"]) {
+    assert.ok((await tool.execute({ query: "navy", album })).error);
+  }
+  assert.equal(reads, 0);
+  for (const album of paths) {
+    const result = await tool.execute({ query: "ao khoac", album });
+    assert.equal(result.total, 1);
+    assert.equal(new URL(result.photos[0].url).pathname, album);
+  }
+  assert.equal((await tool.execute({ query: "navy" })).total, 15);
   assert.equal(reads, 1);
 });
 

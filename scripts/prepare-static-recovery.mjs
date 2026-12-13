@@ -135,10 +135,12 @@ ${agentSearchDescriptionPath}
 
 ${agentPageIndexPath}
   Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
   Cache-Control: ${revalidate}
 
 ${agentPhotoIndexPath}
   Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
   Cache-Control: ${revalidate}
 
 /build-manifest.json

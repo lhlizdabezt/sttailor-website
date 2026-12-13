@@ -14,6 +14,13 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Rounded patch pockets on a plum blazer · Túi đắp trên blazer màu mận](https://sttailor.com/san-pham/blazer-mau-man/tui-dap-khi-dung-va-ngoi/)
+- [Flap pockets on three jackets · Nắp túi trên ba mẫu áo khoác](https://sttailor.com/san-pham/blazer-xanh-hai-hang-khuy/khuy-cai-va-nap-tui/)
+- [Choosing shirt and suit cloth together · Chọn vải sơ mi và vải suit](https://sttailor.com/du-an/thu-vien-vai/so-mau-vai-so-mi-va-suit/)
+- [A yellow square and a geometric tie · Khăn vàng và cà vạt họa tiết](https://sttailor.com/du-an/phoi-khan-tui-nguc/khan-vang-ben-ca-vat-hinh-hoc/)
+- [A navy suit fitting for a group photograph · Thử suit navy để chụp ảnh tập thể](https://sttailor.com/du-an/buoi-thu-suit-navy/hai-tay-dat-truoc-eo/)
+- [Gold details on ceremonial jackets · Chi tiết màu vàng trên lễ phục](https://sttailor.com/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-van-vang-ben-ao-navy/)
+- [Help with damaged parcels · Hỗ trợ khi kiện hàng bị hư hỏng](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-hu-hong/)
 - [Men’s tailoring and fittings in Ho Chi Minh City](https://sttailor.com/dich-vu/trang-phuc-nam/)
 - [How a tailor checks the shoulder before fitting the sleeves](https://sttailor.com/du-an/buoi-thu-suit-xam-nhat/khoanh-tay-va-kiem-tra-vai/)
 - [How the sleeve and side vent meet on three jackets](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/duong-xe-va-hang-khuy-tay/)

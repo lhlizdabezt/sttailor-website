@@ -185,6 +185,10 @@ test("public discovery advertises a read-only site search API", async () => {
   assert.equal(indexResponse.status, 200);
   assert.equal(indexResponse.headers.get("Content-Type"), "application/json; charset=utf-8");
   assert.equal(indexResponse.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+  for (const response of [indexResponse, galleryResponse]) {
+    assert.equal(response.headers.get("access-control-allow-origin"), "*");
+    assert.equal(response.headers.get("access-control-allow-credentials"), null);
+  }
 });
 
 test("the fitting film supports media seeking on Workers Static Assets", async () => {

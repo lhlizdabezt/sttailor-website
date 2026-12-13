@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-hu-hong/",
+    source: "GuideDamagedParcel.html",
+    labels: ["A damaged parcel", "Khi kiện hàng bị hư hỏng"],
+    title: "If Your Tailoring Parcel Arrives Damaged | S.T Tailor",
+    description: "What to photograph, what to keep and how to reach S.T Tailor if a garment arrives in damaged packaging at home, at a hotel or after an overseas delivery.",
+    descriptionVi: "Hướng dẫn chụp ảnh, giữ bao bì và liên hệ S.T Tailor khi nhận kiện hàng bị hư hỏng tại nhà, ở khách sạn hoặc ở nước ngoài.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A tailor and client hold a garment bag at the S.T Tailor showroom | Thợ may và khách cầm túi đựng trang phục tại nhà may S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/vang-buoi-thu-dau/",
     source: "GuideAbsentAtFirstGroupFitting.html",
     labels: ["When a group member misses the first fitting", "Khi một người vắng buổi thử đầu tiên"],
