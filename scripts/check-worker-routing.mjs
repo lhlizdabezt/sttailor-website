@@ -201,6 +201,21 @@ test("public discovery advertises a read-only site search API", async () => {
   }
 });
 
+test("public guides and article Markdown expose discovery links without credentials", async () => {
+  for (const path of ["/auth.md", "/llms.txt", "/index.md", "/lien-he/index.md", "/lien-he/", "/st-tailor.vcf", "/unknown-page/index.md"]) {
+    for (const method of ["GET", "HEAD"]) {
+      const headers = { Origin: "https://reader.example" };
+      const response = await worker.fetch(new Request("https://sttailor.com" + path, { method, headers }), env);
+      const guide = response.ok && (path.endsWith(".md") || path === "/llms.txt");
+      assert.equal(response.status, path.startsWith("/unknown-page/") ? 404 : 200, path);
+      assert.equal(response.headers.get("access-control-allow-origin"), guide ? "*" : null, path);
+      assert.equal(response.headers.get("access-control-expose-headers"), guide ? "Link, Content-Signal" : null, path);
+      assert.equal(response.headers.get("access-control-allow-credentials"), null, path);
+      await response.body?.cancel();
+    }
+  }
+});
+
 test("the fitting film supports media seeking on Workers Static Assets", async () => {
   const file = new Uint8Array([0, 1, 2, 3, 4, 5]);
   const filmEnv = {
@@ -475,6 +490,7 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
   assert.equal(htmlConditional.status, 200);
   const markdownConditional = await worker.fetch(new Request(url, { headers: { Accept: "text/markdown", "If-None-Match": '"markdown"' } }), textEnv);
   assert.equal(markdownConditional.status, 304);
+  assert.equal(markdownConditional.headers.get("access-control-allow-origin"), "*");
   assert.equal(markdownConditional.headers.get("Link"), markdownLink);
   const head = await worker.fetch(new Request(url, { method: "HEAD", headers: { Accept: "text/markdown" } }), textEnv);
   assert.equal(head.headers.get("Content-Type"), "text/markdown; charset=utf-8");
@@ -751,6 +767,8 @@ test("retired tailoring pages redirect to related content and preserve campaign 
 
 test("former Vietnamese product and editorial links retain HTML, Markdown and campaign parameters", async () => {
   for (const [oldPath, destination] of [
+    ["/en/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
+    ["/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
     ["/product-category/shirt/page/2/", "/dich-vu/so-mi-may-do/"],
     ["/san-pham/blazer-xanh-duong/", "/san-pham/ao-khoac-xanh-da-troi/"],
     ["/san-pham/blazer-xanh-navy-2/", "/san-pham/blazer-xanh-hai-hang-khuy/"],

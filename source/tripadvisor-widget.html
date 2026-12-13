@@ -230,6 +230,13 @@
       justify-content: center;
       text-align: center;
     }
+    /* The provider logo has its own white canvas. Preserve its original colours. */
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBranding a[data-logo-ready] {
+      background: #fff;
+    }
+    #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPSummary) a:is(:hover, :focus-visible) {
+      box-shadow: inset 0 0 0 2px var(--review-quote), inset 0 0 0 3px var(--review-rule);
+    }
     #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPComponent:has(.widSSPSummary), .widSSPSummary),
     #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPSummary) :is(dl, dt) {
       display: grid !important;
@@ -260,23 +267,20 @@
       .st-tripadvisor__fallback { transition: background-color 180ms ease; }
     }
     @media (min-width: 25.625em) {
-      #TA_selfserveprop383 .widSSPBullet:has(> li:not([hidden], [data-review-empty]) ~ li:not([hidden], [data-review-empty])) {
+      #TA_selfserveprop383 .widSSPBullet {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: 1fr;
       }
     }
-    @media (max-width: 35em) {
-      /* Keep four short titles even. A long review gets the entire measure. */
-      #TA_selfserveprop383 .widSSPBullet[data-wide-titles] {
-        grid-template-columns: minmax(0, 1fr) !important;
-        grid-auto-rows: auto !important;
-      }
+    /* Keep adjacent short titles together. A long title can wrap naturally
+       without changing every other row's height or the provider's order. */
+    @media (25.625em <= width <= 35em) {
+      #TA_selfserveprop383 .widSSPBullet[data-wide-titles] { grid-auto-rows: auto; }
+      #TA_selfserveprop383 .widSSPBullet > li[data-single-compact] { grid-column: 1 / -1; }
     }
-    /* Extended titles should never stretch the other three into tall, empty
-       boxes. Keep their source order in one column with natural row heights. */
-    #TA_selfserveprop383 .widSSPBullet[data-long-titles] {
-      grid-template-columns: minmax(0, 1fr) !important;
-      grid-auto-rows: auto !important;
+    @media (width > 35em) {
+      #TA_selfserveprop383 .widSSPBullet[data-long-titles] { grid-auto-rows: auto; }
+      #TA_selfserveprop383 .widSSPBullet > li[data-single-wide] { grid-column: 1 / -1; }
     }
     @media (width < 19.375em) {
       #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }
@@ -285,12 +289,6 @@
         padding-inline: 4px;
       }
       #TA_selfserveprop383 .widSSPH18 { font-size: 1.125rem !important; }
-    }
-    @media (min-width: 25.625em) {
-      /* Let a single remaining title span both tracks after a provider refresh. */
-      #TA_selfserveprop383 .widSSPBullet > li:nth-child(odd of :not([hidden], [data-review-empty])):nth-last-child(1 of :not([hidden], [data-review-empty])) {
-        grid-column: 1 / -1;
-      }
     }
     @media (forced-colors: active) {
       #TA_selfserveprop383 .widSSPBullet > li { border-color: CanvasText !important; }

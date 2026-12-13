@@ -6,6 +6,10 @@ No account, sign-in or API key is needed to read this website. S.T Tailor does n
 
 Agents can browse anonymously. Start with the [resource catalogue](https://sttailor.com/.well-known/ard.json) for the public guides and search interface. Read pages with GET or check availability with HEAD. There is no registration endpoint or token exchange.
 
+## Reading from another website
+
+Request the public indexes and Markdown files without credentials. The `Link` header of a page such as [the showroom guide](https://sttailor.com/lien-he/index.md) identifies its canonical HTML page. Use that address when sharing a page with a visitor.
+
 Use the [page index](https://sttailor.com/search-index.json) and [photo captions](https://sttailor.com/photo-index.json) to find garments, fittings and showroom information. Each page has a Markdown version at its URL followed by `index.md`. If [hosted search](https://sttailor.com/.well-known/api-catalog) returns 429 or 503, respect Retry-After and use the public indexes.
 
 For an appointment or a question about an existing order, choose a [direct contact channel](https://sttailor.com/lien-he/#st-contact-channel-title). Keep measurements, receipts and personal photographs out of search queries.
@@ -15,6 +19,8 @@ For an appointment or a question about an existing order, choose a [direct conta
 Trợ lý AI có thể xem [danh mục tài nguyên](https://sttailor.com/.well-known/ard.json) để tìm các hướng dẫn và công cụ tra cứu. Dùng GET để đọc nội dung hoặc HEAD để kiểm tra đường dẫn. Trang web không cấp mã truy cập cho trợ lý.
 
 Bạn có thể đọc các trang công khai mà không cần tài khoản, đăng nhập hay khóa API. Trang web không có chức năng đăng ký, thanh toán trực tuyến hoặc đặt lịch qua API.
+
+Khi tra cứu từ một website khác, hãy gửi yêu cầu đọc danh mục và tệp Markdown mà không kèm thông tin đăng nhập. Trường `Link` trong phản hồi của [trang liên hệ](https://sttailor.com/lien-he/index.md) cho biết đường dẫn HTML chính thức để chia sẻ với khách.
 
 Tra cứu trang phục, buổi thử đồ và thông tin nhà may trong [danh mục trang](https://sttailor.com/search-index.json) và [chú thích ảnh](https://sttailor.com/photo-index.json). Để đọc bản Markdown, thêm `index.md` vào cuối đường dẫn của trang. Nếu dịch vụ tìm kiếm trả về mã 429 hoặc 503, hãy dùng các danh mục trên và chờ theo thời gian ghi trong Retry-After trước khi thử lại.
 

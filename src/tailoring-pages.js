@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/chi-tiet-khac-voi-don-may/",
+    source: "GuideOrderDetail.html",
+    labels: ["When a detail differs from your order", "Khi chi tiết khác với đơn may"],
+    title: "If a Finished Detail Differs from Your Order | S.T Tailor",
+    description: "Check a sleeve buttonhole, pocket or lining against your order. Learn what to send S.T Tailor and how to arrange an inspection before an alteration.",
+    descriptionVi: "Đối chiếu khuyết tay áo, kiểu túi hoặc lớp lót với đơn may. Xem cách báo cho S.T Tailor và sắp xếp kiểm tra trước khi chỉnh sửa.",
+    image: "/media/2026/11/st-tailor-black-evening-sleeve-and-white-cuff.webp",
+    imageAlt: "Dark buttons on a black evening jacket above a white shirt cuff | Hàng khuy sẫm trên tay áo lễ phục đen, phía dưới là măng sét sơ mi trắng"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-hu-hong/",
     source: "GuideDamagedParcel.html",
     labels: ["A damaged parcel", "Khi kiện hàng bị hư hỏng"],

@@ -85,7 +85,14 @@ if (origin === canonical) {
   }));
 }
 
-const [, , llmsHeaders] = await Promise.all([
+function verifyGuideAccess(headers, path) {
+  assert.equal(headers.get("access-control-allow-origin"), "*", path);
+  assert.equal(headers.get("access-control-allow-credentials"), null, path);
+  const exposed = headers.get("access-control-expose-headers")?.toLowerCase().split(/\s*,\s*/);
+  for (const name of ["link", "content-signal"]) assert.ok(exposed?.includes(name), path);
+}
+
+const [, , llmsHeaders, authHeaders] = await Promise.all([
   verifyDiscovery("/sitemap.xml", "application/xml"),
   verifyDiscovery("/robots.txt", "text/plain"),
   verifyDiscovery("/llms.txt", "text/plain"),
@@ -101,6 +108,8 @@ const [, , llmsHeaders] = await Promise.all([
     assert.equal(headers.get("access-control-allow-credentials"), null, path);
   })
 ]);
+verifyGuideAccess(llmsHeaders, "/llms.txt");
+verifyGuideAccess(authHeaders, "/auth.md");
 assert.equal(llmsHeaders.get("content-language"), "en, vi");
 assert.equal(llmsHeaders.get("content-signal"), contentSignal);
 assert.ok(llmsHeaders.get("link")?.includes(agentApiCatalogLink), "llms.txt must advertise the public API catalog");
@@ -147,6 +156,7 @@ async function verifyRoute(route) {
   if (repeated.length) repeatedAgentMetadataPages += 1;
   const alternate = await request(alternatePath);
   assert.equal(alternate.headers.get("content-type"), "text/markdown; charset=utf-8", route);
+  verifyGuideAccess(alternate.headers, alternatePath);
   assert.equal(alternate.headers.get("content-language"), "en, vi", route);
   assert.equal(alternate.headers.get("content-signal"), contentSignal, route);
   assert.equal(alternate.headers.get("cache-control"), revalidate, route);

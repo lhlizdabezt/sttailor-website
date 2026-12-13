@@ -15,3 +15,4 @@
 - For address sharing, test success, cancellation and unavailable sharing without sending a message. The embedded map, directions and contact download must be usable independently.
 - Test the Gallery picker against the current album list, including a selection without keywords. Keep searches local. Check that clearing a selection resets both fields and that an invalid browser-tool album never fetches the directory.
 - Check that the two public search indexes are readable without credentials across origins. Verify provider status independently of the direct HTML, Markdown and index responses. Record live coverage against the exact released revision.
+- When adding a public file with special response headers, test it through the actual asset router and in static recovery. Confirm that a browser on another origin can read the anonymous guides and the canonical link on direct Markdown pages.

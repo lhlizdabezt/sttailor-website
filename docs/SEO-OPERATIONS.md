@@ -2,6 +2,8 @@
 
 ## Finding a page when hosted search is unavailable
 
+From a browser on another origin, use `fetch(url, { credentials: "omit" })` for both indexes, `/llms.txt`, `/auth.md` and the direct Markdown pages. Check the Markdown response's `Link` header for the canonical page and `Content-Signal` for the publisher's preferences. For example, the Contact page uses `/lien-he/index.md` and links back to `/lien-he/`. Verify these paths on both the Worker and Static Assets. The public vCard should download as an attachment when opened directly.
+
 After an HTTP 429 or 503, respect `Retry-After`. Read the public page and photograph indexes with credentials omitted and search their text locally. Check the revision in each response against the deployed build. Both public indexes allow cross-origin reads in normal and static recovery modes. A successful index download establishes access to the published directory only. Record any managed ingestion errors and the date of the last successful hosted search separately.
 
 The Gallery picker lists the fifteen canonical album paths. Choose an album alone to browse its captions, or combine it with a keyword. The browser tool accepts the same paths in the optional `album` field alongside a required `query`. Check the list after moving an album. The single introductory photograph on the Gallery landing page remains searchable with all albums selected.

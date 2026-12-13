@@ -102,6 +102,22 @@ function visibleReviewTitle(quote) {
   return title.normalize("NFC").replace(/\s+/gu, " ").trim();
 }
 
+// Pair only adjacent short titles. A longer title and any unpaired neighbour
+// get their own row. CSS picks the layout for the current iframe width.
+function pairReviewTitles(list, titles, limit, attribute, overflowAttribute) {
+  list.toggleAttribute(overflowAttribute, titles.some(({ length }) => length > limit));
+  for (let index = 0; index < titles.length; index++) {
+    const { item, length } = titles[index];
+    const next = titles[index + 1];
+    const paired = length <= limit && next?.length <= limit;
+    item.toggleAttribute(attribute, !paired);
+    if (paired) {
+      next.item.removeAttribute(attribute);
+      index++;
+    }
+  }
+}
+
 // The vendor can populate its anchor attributes in separate asynchronous steps.
 function updateWidget() {
   // Tripadvisor uses definition-list tags to lay out its two branding links.
@@ -111,8 +127,7 @@ function updateWidget() {
   const reviews = reviewSnippets.querySelector(".widSSPReviews");
   const reviewList = reviews?.querySelector(".widSSPBullet");
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
-  let visibleReviews = 0;
-  let longestTitle = 0;
+  const titles = [];
   const seenReviewIds = new Set();
   for (const item of reviewItems) {
     const quote = item.querySelector(".widSSPQuote");
@@ -131,15 +146,14 @@ function updateWidget() {
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
-      longestTitle = Math.max(longestTitle, Array.from(title).length);
+      titles.push({ item, length: Array.from(title).length });
       if (reviewId) seenReviewIds.add(reviewId);
-      visibleReviews += 1;
     }
     if (!quote) continue;
     if (quote.dir !== "auto") quote.dir = "auto";
     if (!quote.lang || quote.hasAttribute("data-guessed-vi")) {
       // A refreshed row can change language. Never override a provider label.
-      const vi = /[Ạ-ỹƠơƯư]/u.test(title);
+      const vi = /[Ạ-ỹĂăĐđƠơƯư]/u.test(title);
       if (vi && !quote.lang) {
         quote.lang = "vi";
         quote.setAttribute("data-guessed-vi", "");
@@ -149,6 +163,7 @@ function updateWidget() {
       }
     }
   }
+  const visibleReviews = titles.length;
   const hadReviews = hasReviews;
   hasReviews = visibleReviews > 0;
   if (hasReviews) {
@@ -184,8 +199,8 @@ function updateWidget() {
   }
   reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {
-    reviewList.toggleAttribute("data-wide-titles", longestTitle > 44);
-    reviewList.toggleAttribute("data-long-titles", longestTitle > 72);
+    pairReviewTitles(reviewList, titles, 44, "data-single-compact", "data-wide-titles");
+    pairReviewTitles(reviewList, titles, 72, "data-single-wide", "data-long-titles");
     // Safari can omit a list's role when its visual bullets are suppressed.
     reviewList.setAttribute("role", "list");
     if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");

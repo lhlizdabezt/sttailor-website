@@ -46,6 +46,23 @@ test("photo searches share a lazy index and return stable bilingual anchors with
   assert.equal(reads, 1);
 });
 
+test("watch and shirt cuff terms match accented captions without unrelated colour or buttonhole results", async () => {
+  const rows = [
+    { en: "Shirt cuffs and a watch", vi: "Măng sét sơ mi và đồng hồ" },
+    { en: "Cufflinks and a watchful tailor", vi: "Khuy măng sét màu đồng với họa tiết" }
+  ];
+  const tool = setup(async () => ({
+    ok: true, json: async () => ({ photos: rows.map((caption, i) => ({
+      url: url.slice(0, -1) + i, caption
+    })) })
+  }));
+  for (const query of ["wristwatch", "watches", "wrist watches", "shirt cuff", "đồng hồ", "dong ho", "dongho", "mangset dong ho", "măng sét đồng hồ đeo tay"]) {
+    const result = await tool.execute({ query });
+    assert.equal(result.total, 1, query);
+    assert.equal(result.photos[0].vi, rows[0].vi);
+  }
+});
+
 test("the optional album filter shares all fifteen paths with the Gallery and never sends the scope", async () => {
   const paths = [...collectionFinder("/gallery/").matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(paths, galleryAlbums.map(album => album.route));

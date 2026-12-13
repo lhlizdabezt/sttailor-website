@@ -53,6 +53,8 @@ await writeFile(join(assets, "_redirects"), `${redirectRules.join("\n")}\n`, "ut
 
 const revalidate = "public, max-age=0, must-revalidate";
 const immutable = "public, max-age=31536000, immutable";
+const guideAccess = `Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: Link, Content-Signal`;
 // Exact rules hint the current stylesheet without sending it on Markdown or media requests.
 const landingStyles = manifest.routes.filter(receivesRecoveryStylesheetHint);
 const styleHints = landingStyles.map(route => {
@@ -96,10 +98,12 @@ ${tripadvisorEmbedPath}
   Cache-Control: ${revalidate}
 
 /llms.txt
+  ${guideAccess}
   Content-Type: text/plain; charset=utf-8
   Cache-Control: ${revalidate}
 
 /auth.md
+  ${guideAccess}
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
 
@@ -114,11 +118,13 @@ ${publicAgentFiles.map(([url, mime]) => `${url}
   Content-Disposition: attachment; filename="st-tailor.vcf"
 
 /*/index.md
+  ${guideAccess}
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
   Link: <https://sttailor.com/:splat/>; rel=canonical
 
 /index.md
+  ${guideAccess}
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
   Link: <https://sttailor.com/>; rel=canonical

@@ -14,6 +14,14 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Jacket sleeves when checking a watch · Tay áo khoác khi xem đồng hồ](https://sttailor.com/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/)
+- [Opening a striped inside pocket on a navy jacket · Mở túi trong viền sọc trên áo khoác navy](https://sttailor.com/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/thu-mieng-tui-trong/)
+- [How a jacket sleeve hangs after release · Kiểm tra độ rủ của tay áo khoác](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/kiem-tra-do-ru-cua-tay-ao/)
+- [The open collar and shirt front under a grey jacket · Cổ mở và nẹp sơ mi dưới áo khoác xám](https://sttailor.com/du-an/phoi-co-so-mi-voi-ve-ao/co-mo-va-nep-so-mi-duoi-ao-xam/)
+- [A silver-grey breast pocket and a gold square on navy · Túi ngực áo xám bạc và khăn vàng trên áo navy](https://sttailor.com/du-an/phoi-khan-tui-nguc/tui-nguc-tren-ao-xam-bac-va-navy/)
+- [From the pleated shirt front to the back yoke · Từ thân trước xếp ly đến cầu vai sau của sơ mi lễ phục](https://sttailor.com/san-pham/so-mi-le-phuc-xep-ly/cau-vai-sau-va-duong-tra-tay/)
+- [When a detail differs from your order · Khi chi tiết khác với đơn may](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/chi-tiet-khac-voi-don-may/)
+
 - [Rounded patch pockets on a plum blazer · Túi đắp trên blazer màu mận](https://sttailor.com/san-pham/blazer-mau-man/tui-dap-khi-dung-va-ngoi/)
 - [Flap pockets on three jackets · Nắp túi trên ba mẫu áo khoác](https://sttailor.com/san-pham/blazer-xanh-hai-hang-khuy/khuy-cai-va-nap-tui/)
 - [Choosing shirt and suit cloth together · Chọn vải sơ mi và vải suit](https://sttailor.com/du-an/thu-vien-vai/so-mau-vai-so-mi-va-suit/)

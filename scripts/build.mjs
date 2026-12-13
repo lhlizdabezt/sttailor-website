@@ -1275,8 +1275,7 @@ function transformPayment(html) {
   const methods = html.slice(range.start, range.end)
     .replace('<h2 id="st-methods-title">', '<h1 id="st-methods-title">')
     .replace('</h2>', '</h1>')
-    .replaceAll("<h3>", "<h2>")
-    .replaceAll("</h3>", "</h2>");
+    .replace(/<h3>([\s\S]*?)<\/h3>/g, "<h2>$1</h2>");
   return `<div class="st-payment-page st-payment-page--focused">${methods}</div>`;
 }
 

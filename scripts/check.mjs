@@ -1455,7 +1455,7 @@ if (!Array.isArray(workerPaths) || workerPaths.some(pattern => !/^\/(?:[^*!]*\*?
   for (const route of manifest.routes) {
     if (!runsWorker(route) || !runsWorker(`${route}index.html`) || (route !== "/" && !runsWorker(route.slice(0, -1)))) failures.push(`Worker negotiation or canonical redirect can be bypassed for ${route}`);
   }
-  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath]) {
+  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/auth.md", "/st-tailor.vcf", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath, agentPhotoIndexPath]) {
     if (!runsWorker(path)) failures.push(`The Worker must handle ${path}`);
   }
   if (!workerPaths.includes(fittingFilm.playback)) failures.push("The video playback URL requires an exact Worker route.");

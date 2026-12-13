@@ -16,6 +16,10 @@ const fold = value => value.normalize("NFD").toLowerCase().replace(/\p{M}/gu, ""
   .replace(/\bdress forms?\b/g, "mannequin").replace(/\bdress shirts?\b/g, "formal shirt")
   .replace(/\b(?:pants|slacks)\b/g, "trouser").replace(/\bdresses\b/g, "dress")
   .replace(/\b(?:neckties?|ties)\b/g, "tie")
+  .replace(/\b(?:wrist ?watch(?:es)?|watches)\b/g, "watch")
+  .replace(/\bpocket squares\b/g, "pocket square").replace(/\bbuttonholes\b/g, "buttonhole")
+  .replace(/\b(?:mangset|manchette|mang sec|mang set)\b/g, "mang set")
+  .replace(/\b(?:dongho|dong ho deo tay)\b/g, "dong ho")
   .replace(/\b(blazer|button|collar|cuff|jacket|lapel|pocket|shirt|sleeve|suit|trouser|tuxedo|waistcoat)s\b/g, "$1")
   .replace(/\bao (?:vet|vest|veston)\b/g, "ao khoac").replace(/\bbo (?:vet|vest|veston)\b/g, "suit")
   .replace(/\bsomi\b/g, "so mi").replace(/\bcavat\b/g, "ca vat")
@@ -73,9 +77,9 @@ async function findMatches(query, scope = "") {
   }));
   // Match common Vietnamese phrases as units. “Xanh lá” must not find
   // “xanh lam”, and an English tie must not match “tiệc” or “tiết”.
-  const terms = query.match(/\b(?:xanh la|ca vat|so mi|ghi le|ao khoac|nut that)\b|\S+/g);
+  const terms = query.match(/\b(?:xanh la|ca vat|so mi|ghi le|ao khoac|nut that|dong ho|mang set|tui trong|pocket square|inside pocket)\b|\S+/g);
   const words = [...new Set(terms)].map(word =>
-    word.includes(" ") || /^(tie|button|khuy|suit)$/.test(word) ? ` ${word} ` : ` ${word}`);
+    word.includes(" ") || /^(tie|button|khuy|suit|watch|cuff)$/.test(word) ? ` ${word} ` : ` ${word}`);
   const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
     : titles.some(title => title.includes(query)) ? 1 : 2;
   const results = items.filter(item => (!scope || item.href.startsWith(scope + "#")) &&

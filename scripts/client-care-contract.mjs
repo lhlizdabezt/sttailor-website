@@ -16,6 +16,9 @@ export function clientCareFailures(html, payment = false) {
       if (!main.includes(expected)) failures.push(`Payment channel or bilingual cash information missing: ${expected}`);
     }
     const cards = main.match(/<article\b[^>]* id="st-payment-cards"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+    if (!/<h2>Payment cards[\s\S]*?<\/h2>[\s\S]*?<h3 id="st-payment-networks-title">[^<]+<span lang="vi">[^<]+<\/span><\/h3>/.test(cards)) {
+      failures.push("Payment networks must have a bilingual third-level heading inside the card section.");
+    }
     for (const expected of ["Visa Debit", "Visa Electron", "Debit Mastercard", "Maestro", "American Express", "JCB", "UnionPay", "Discover", "Diners Club International", "RuPay", "NAPAS", "credit and debit", "thẻ tín dụng", "thẻ ghi nợ", "prepaid cards", "thẻ trả trước", "charge cards", "thẻ thanh toán toàn bộ dư nợ khi đến hạn"]) {
       if (!cards.includes(expected)) failures.push(`Showroom card network or type missing: ${expected}`);
     }

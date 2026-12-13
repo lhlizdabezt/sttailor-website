@@ -4,6 +4,8 @@ export const legacyRoutes = new Map([
   ["/en/", "/"],
   ["/en/gioi-thieu/", "/gioi-thieu/"],
   ["/en/bang-gia/", "/bang-gia/"],
+  ["/en/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
+  ["/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
   ["/about/", "/gioi-thieu/"],
   ["/services/", "/dich-vu/"],
   ["/gallery-page/", "/gallery/"],

@@ -1,5 +1,7 @@
 # Cloudflare production settings
 
+On 13 December 2026 the zone began exposing the existing `Link` and `Retry-After` headers to anonymous cross-origin GET and HEAD requests at `/.well-known/search` when the service returns a plain-text, non-cacheable 429 or 503. The response rule excludes requests with cookies or authorization. Check with a credential-free browser request, retain the provider status and respect its retry interval. The 429 case was observed in production.
+
 The table records the production settings verified during the 28 November 2026 audit in Ho Chi Minh City.
 
 For a current read-only API check, run **Audit Cloudflare production (read-only)** from GitHub Actions, or `gh workflow run audit-cloudflare.yml --ref main`. It uses the existing encrypted production token, runs the audit's GET-only and secret-redaction test, and reports each endpoint's status in the run summary and sanitized job log. A denied or unreachable endpoint is marked unverified and causes the audit to fail. The production deployment runs separately.

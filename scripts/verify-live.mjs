@@ -501,7 +501,7 @@ for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "tex
     (candidate, body) => candidate.ok && body === expected, expectedBuildRevision ? 20 : 1);
   expect(response.status === 200 && text === expected && response.headers.get("content-type")?.toLowerCase() === `${type}; charset=utf-8`,
     `${file} does not match the public build or MIME type`);
-  if (file.startsWith(".well-known/")) {
+  if (file.startsWith(".well-known/") || file === "auth.md") {
     expect(response.headers.get("access-control-allow-origin") === "*", `${file} cannot be read across origins`);
   }
 }
@@ -510,6 +510,7 @@ const { response: llms, text: llmsText } = await fetchTextUntil(`${origin}/llms.
 expect(llms.status === 200 && /^# S\.T Tailor$/m.test(llmsText), "llms.txt is missing its Markdown heading");
 expect(llms.headers.get("cache-control") === revalidate, "llms.txt does not revalidate before reuse");
 expect(llms.headers.get("content-language") === "en, vi", "llms.txt does not declare both audience languages");
+expect(llms.headers.get("access-control-allow-origin") === "*", "llms.txt cannot be read across origins");
 expect(llms.headers.get("content-signal") === contentSignal, "llms.txt has incorrect search and AI input usage signals");
 expect(llms.headers.get("link")?.includes(agentApiCatalogLink), "llms.txt does not link to the public API catalog");
 expect([agentApiCatalogPath, agentSearchDescriptionPath].every((route) => llmsText.includes(`](${origin}${route})`)), "llms.txt needs links to the public search API catalog and OpenAPI description in its body");
@@ -568,6 +569,8 @@ await Promise.all(Array.from({ length: verificationConcurrency }, async () => {
     for (const [pathname, accept] of [[route, "text/markdown"], [markdownPublicPath(route), "text/html"]]) {
       const response = await fetchWithRetry(`${origin}${pathname}`, { redirect: "manual", headers: { Accept: accept } });
       const markdown = await readUtf8(response, `Markdown ${pathname}`);
+      expect(response.headers.get("access-control-allow-origin") === "*" &&
+        !response.headers.has("access-control-allow-credentials"), `${pathname} cannot be read anonymously across origins`);
       const variesOnAccept = response.headers.get("vary")?.split(/\s*,\s*/).some((value) => /^(?:accept|\*)$/i.test(value));
       expect(response.status === 200 && response.headers.get("content-type")?.toLowerCase() === "text/markdown; charset=utf-8" &&
         response.headers.get("content-language") === "en, vi" && response.headers.get("content-signal") === contentSignal &&

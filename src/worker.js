@@ -59,7 +59,12 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
   if (pathname === "/st-tailor.vcf" && cacheable) {
     headers.set("Content-Disposition", 'attachment; filename="st-tailor.vcf"');
   }
-  if ((pathname === "/llms.txt" || pathname === "/auth.md") && cacheable) {
+  const publicGuide = pathname === "/llms.txt" || pathname === "/auth.md";
+  if (cacheable && (publicGuide || (markdownRoute && routes.has(markdownRoute)))) {
+    headers.set("Access-Control-Allow-Origin", "*");
+    headers.set("Access-Control-Expose-Headers", "Link, Content-Signal");
+  }
+  if (publicGuide && cacheable) {
     headers.set("Content-Language", "en, vi");
     headers.set("Content-Signal", contentSignal);
     headers.append("Link", agentApiCatalogLink);

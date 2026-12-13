@@ -1,5 +1,182 @@
 const studies = [
   {
+    route: "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["Jacket sleeves when checking a watch", "Tay áo khoác khi xem đồng hồ"],
+    title: "How Jacket Cuffs Sit Around a Watch | S.T Tailor",
+    description: "Compare a navy suit and a plum blazer at two fittings in Ho Chi Minh City. See how the jacket sleeve clears a watch and settles as the arm drops.",
+    summary: ["The navy sleeve draws back to reveal a white cuff. On the plum blazer, the edge of the sleeve sits just behind a two-tone bracelet. Both photographs catch the moment the wearer turns his wrist to check the time.", "Tay áo suit navy lùi lên, để lộ măng sét trắng. Ở chiếc blazer màu mận, cửa tay dừng ngay phía trên dây đồng hồ hai màu. Cả hai ảnh đều ghi lại lúc khách xoay cổ tay để xem giờ."],
+    details: [
+      ["The watch you wear most often",
+        "Chiếc đồng hồ bạn thường đeo",
+        "Bring it to your fitting with the shirt you plan to wear. Fasten the shirt cuff first and turn the watch face towards you. If the case catches on the cuff, show the tailor where the two meet.",
+        "Khi đi thử áo, hãy mang theo đồng hồ và chiếc sơ mi bạn định mặc cùng. Cài khuy măng sét trước rồi xoay mặt đồng hồ về phía mình. Nếu vỏ đồng hồ vướng vào măng sét, hãy chỉ cho thợ may đúng chỗ bị vướng."],
+      ["Lower your hand again",
+        "Khi buông tay xuống",
+        "Let your arm hang without tugging the sleeve. Compare how much shirt shows on each side. Sometimes a little more room in the shirt cuff on the watch side is enough to let the jacket fall back into place.",
+        "Buông tay tự nhiên, đừng kéo lại tay áo. Hãy so sánh phần măng sét lộ ra ở hai bên. Đôi khi chỉ cần nới nhẹ măng sét bên đeo đồng hồ là tay áo khoác đã có thể buông về đúng vị trí."]
+    ],
+    related: ["/du-an/thu-mang-set-voi-tay-ao-khoac/", "/san-pham/suit-navy-mot-hang-khuy/", "/san-pham/blazer-mau-man/", "/san-pham/so-mi-mau-nga-co-nhon/mang-set-khi-deo-dong-ho/", "/cam-nang-may-do/chon-mang-set-so-mi/"],
+    photoCollectionHeading: ["A striped tie and a floral shirt", "Cà vạt sọc và sơ mi hoa"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-cuff-and-watch-below-striped-tie.webp",
+        "A shirt cuff shows beside a watch as the wearer bends his arm in a navy suit and striped tie.",
+        "Khách mặc suit navy, thắt cà vạt sọc. Khi khách co tay, măng sét sơ mi lộ ra bên đồng hồ."],
+      ["/media/2026/12/st-tailor-plum-blazer-cuff-and-watch-bracelet.webp",
+        "Four dark buttons line the raised sleeve of a plum blazer beside a two-tone watch bracelet.",
+        "Bốn khuy sẫm màu xếp dọc cửa tay blazer màu mận, cạnh dây đồng hồ hai màu khi khách nâng cổ tay."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/thu-mieng-tui-trong/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["Opening a striped inside pocket on a navy jacket", "Mở túi trong viền sọc trên áo khoác navy"],
+    title: "Inside a Navy Jacket with a Striped Pocket Welt | S.T Tailor",
+    description: "Look inside a navy jacket at S.T Tailor. Two close views show how its gold and brown striped trim frames the pocket and where to try a card case.",
+    summary: ["A narrow line of gold follows the facing inside this navy jacket. Lower down, brown and gold stripes turn across the pocket opening. A second view shows the depth of the shadow between the two edges.", "Đường viền vàng mảnh chạy theo mép đáp của áo khoác navy. Phía dưới, những sọc nâu và vàng chạy ngang miệng túi. Khi hai mép túi hé mở, có thể nhìn thấy lớp vải sẫm màu bên trong."],
+    details: [
+      ["The edge nearest the shirt",
+        "Mép túi gần sơ mi",
+        "Open the jacket with the lining facing you. Alongside the vertical stripes of the pink shirt, the short diagonal lines on the pocket are easy to pick out. Two small buttons sit just below the opening.",
+        "Mở vạt áo để nhìn rõ mặt lót. Bên cạnh những sọc dọc trên sơ mi hồng, từng đường sọc chéo ngắn ở viền túi hiện lên rõ nét. Ngay dưới miệng túi là hai chiếc khuy nhỏ."],
+      ["Try a card case",
+        "Thử với ví đựng thẻ",
+        "At the fitting, slip your usual card case into the pocket. Fasten the jacket and check the lapel in the mirror. If one edge of the case shows through, try a different position with the tailor before settling on the pocket depth.",
+        "Khi thử áo, hãy đặt chiếc ví đựng thẻ bạn thường dùng vào túi. Cài áo rồi nhìn ve áo trong gương. Nếu một cạnh ví hằn ra ngoài, bạn có thể cùng thợ may thử vị trí khác trước khi chọn độ sâu của túi."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/", "/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/duong-vien-va-van-xoay/", "/du-an/thu-tui-trong-ao-khoac/", "/cam-nang-may-do/chon-lot-ao-khoac/"],
+    photoCollectionHeading: ["The pocket closed and open", "Miệng túi khi khép và khi mở"],
+    photos: [
+      ["/media/2026/12/st-tailor-patterned-welt-below-inner-lapel.webp",
+        "A gold and brown pocket welt curves beside a pink striped shirt inside a navy jacket.",
+        "Viền túi sọc vàng nâu uốn nhẹ bên sơ mi sọc hồng ở mặt trong áo khoác navy."],
+      ["/media/2026/12/st-tailor-checking-the-striped-inside-pocket.webp",
+        "A hand parts the striped pocket edges, revealing the dark interior above two buttons.",
+        "Bàn tay tách hai mép viền sọc để lộ lòng túi sẫm màu phía trên hai chiếc khuy."]
+    ]
+  },
+  {
+    route: "/du-an/duong-cat-va-chi-tiet-may/kiem-tra-do-ru-cua-tay-ao/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["How a jacket sleeve hangs after release", "Kiểm tra độ rủ của tay áo khoác"],
+    title: "Jacket Sleeve Drape from Shoulder to Cuff | S.T Tailor",
+    description: "Follow the sleeve seam from shoulder to cuff on two dark jackets. See what a tailor checks when the wearer relaxes an arm during a fitting.",
+    summary: ["At the shoulder, the cloth rounds over the top of the sleeve. Near the wrist, the cuff hangs beside the curved jacket front. The tailor checks both ends to see where the sleeve settles after a movement.", "Ở đầu vai, vải ôm tròn theo đầu tay áo. Gần cổ tay, cửa tay buông cạnh vạt áo cong. Thợ may quan sát cả hai đầu để xem tay áo trở về vị trí nào sau khi người mặc cử động."],
+    details: [
+      ["Where the sleeve joins the body",
+        "Đường tra tay vào thân áo",
+        "Light from the side catches the ridge of the seam on the navy jacket. On the other jacket a hand steadies the cloth just below the shoulder. Let go and look along the outside of the sleeve for a fold that stays in the same place.",
+        "Ánh sáng xiên làm nổi đường tra tay trên áo khoác navy. Ở chiếc áo còn lại, bàn tay giữ nhẹ phần vải ngay dưới vai. Khi thả ra, hãy nhìn dọc mặt ngoài tay áo để xem có nếp gấp nào vẫn nằm nguyên một chỗ không."],
+      ["A second look at the wrist",
+        "Nhìn lại ở cổ tay",
+        "At a fitting, reach forward as you would to take a seat at a table, then relax. If the cuff turns or stays high, repeat the movement. Seeing it twice helps the tailor distinguish a passing crease from a recurring pull.",
+        "Khi thử áo, hãy đưa tay ra trước như lúc chuẩn bị ngồi vào bàn rồi thả lỏng. Nếu cửa tay bị xoay hoặc vẫn co lên cao, hãy làm lại động tác. Nhìn cả hai lần, thợ may có thể phân biệt nếp nhăn thoáng qua với chỗ vải thường xuyên bị kéo căng."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/duong-cat-va-chi-tiet-may/duong-tra-tay-ao-navy/", "/du-an/thu-mang-set-voi-tay-ao-khoac/", "/du-an/buoi-thu-suit-navy/tay-ao-khi-co-khuyu/"],
+    photoCollectionHeading: ["Three views of two dark jackets", "Ba góc nhìn trên hai chiếc áo khoác sẫm màu"],
+    photos: [
+      ["/media/2026/12/st-tailor-suit-sleeve-and-shoulder-in-hand.webp",
+        "A hand steadies a dark sleeve just below the seam where it joins the shoulder.",
+        "Bàn tay giữ nhẹ tay áo sẫm màu ngay dưới đường tra tay ở đầu vai."],
+      ["/media/2026/12/st-tailor-rounded-navy-shoulder-seam-in-close-view.webp",
+        "Side light picks out the curved seam and the fine weave at the top of a navy sleeve.",
+        "Ánh sáng xiên làm nổi đường tra tay cong và vân dệt mịn ở đầu tay áo navy."],
+      ["/media/2026/12/st-tailor-navy-suit-sleeve-held-at-the-wrist.webp",
+        "A hand holds the lower edge of a dark jacket sleeve beside the rounded front hem.",
+        "Bàn tay giữ mép cửa tay áo khoác sẫm màu bên cạnh vạt trước bo tròn."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-co-so-mi-voi-ve-ao/co-mo-va-nep-so-mi-duoi-ao-xam/",
+    section: "craft-and-style",
+    album: "suits",
+    labels: ["The open collar and shirt front under a grey jacket", "Cổ mở và nẹp sơ mi dưới áo khoác xám"],
+    title: "Open White Shirt Collar with a Silver-Grey Jacket | S.T Tailor",
+    description: "See the white shirt front framed by a silver-grey jacket. Compare the position of each collar point with the lapels when wearing the shirt without a tie.",
+    summary: ["Two dark jacket buttons stand out against the white shirt front. Higher up, the collar points rest on the grey lapels. This is how we tried the combination without a tie on the showroom form.", "Hai khuy sẫm của áo khoác nổi bật bên nẹp sơ mi trắng. Phía trên, hai lá cổ nằm trên ve áo xám. Nhà may phối thử bộ này trên ma-nơ-canh, để mở cổ sơ mi và không dùng cà vạt."],
+    details: [
+      ["The line of the placket",
+        "Đường nẹp sơ mi",
+        "With the jacket open, follow the white buttons from the chest towards the waist. Fasten the upper jacket button and sit down briefly. As you stand, check whether the shirt front has slipped to one side.",
+        "Khi áo khoác để mở, hãy nhìn dọc hàng khuy trắng từ ngực xuống eo. Cài khuy trên của áo khoác rồi ngồi xuống một lát. Lúc đứng lên, hãy xem nẹp sơ mi có lệch sang một bên không."],
+      ["Two ways to wear the collar",
+        "Hai cách đặt lá cổ",
+        "The spread collar shown here lies over the lapels. For a quieter outline, tuck both points underneath and turn your head. Bring the jacket to a shirt fitting so you can compare the two positions in the mirror.",
+        "Ở mẫu này, hai lá cổ sơ mi mở rộng phủ lên ve áo. Nếu thích đường cổ gọn hơn, hãy luồn cả hai đầu lá cổ xuống dưới ve rồi quay đầu nhẹ. Khi thử sơ mi, bạn nên mang theo áo khoác để so sánh hai cách mặc trước gương."]
+    ],
+    related: ["/du-an/phoi-co-so-mi-voi-ve-ao/", "/san-pham/ao-khoac-xam-ve-chu-k/", "/san-pham/so-mi-trang-co-mo-rong/nep-khuy-ao-so-mi/", "/cam-nang-may-do/chon-co-ao-so-mi/"],
+    photoCollectionHeading: ["Above the shirt buttons", "Phía trên hàng khuy sơ mi"],
+    photos: [
+      ["/media/2026/12/st-tailor-shirt-placket-in-open-silver-grey-jacket.webp",
+        "The white shirt placket runs between two dark buttons and their buttonholes on an open grey jacket.",
+        "Nẹp sơ mi trắng nằm giữa hàng hai khuy sẫm màu và hai khuyết khuy của áo khoác xám để mở."],
+      ["/media/2026/12/st-tailor-open-white-collar-on-grey-jacket.webp",
+        "An open white shirt collar spreads over the grey lapels on a dress form.",
+        "Cổ sơ mi trắng để mở, hai lá cổ trải trên ve áo khoác xám ở ma-nơ-canh."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-khan-tui-nguc/tui-nguc-tren-ao-xam-bac-va-navy/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A silver-grey breast pocket and a gold square on navy", "Túi ngực áo xám bạc và khăn vàng trên áo navy"],
+    title: "A Yellow Pocket Square on Navy and a Grey Welt | S.T Tailor",
+    description: "Compare a folded yellow pocket square on a navy jacket with the unadorned silver-grey breast pocket. See where the lapel meets the welt on each jacket.",
+    summary: ["On navy, the high point of the yellow square sits close to the lapel. On the silver-grey jacket, a fine line of light picks out the top of the empty pocket.", "Trên nền áo navy, đỉnh khăn vàng cao nhất nằm gần ve áo. Ở chiếc áo xám bạc không cài khăn, ánh sáng hắt lên một đường mảnh dọc mép trên của túi."],
+    details: [
+      ["A small fold above the welt",
+        "Nếp khăn nhỏ trên miệng túi",
+        "The yellow cloth makes two uneven peaks and a shorter fold at the outer corner. To try this with a soft square, hold it near the centre, gather the ends and lower the bundle into the pocket a little at a time.",
+        "Khăn vàng tạo hai đỉnh cao thấp khác nhau và một nếp nhỏ ở góc ngoài. Với khăn mềm, bạn có thể cầm gần giữa khăn, gom các góc lại rồi đưa từng chút một vào túi."],
+      ["Where the lapel overlaps",
+        "Chỗ ve áo phủ lên miệng túi",
+        "On the grey jacket, the lapel covers the inner end of the welt. If you wear a square with a lapel like this, move the fold slightly towards the sleeve until the edge of the lapel lies flat.",
+        "Trên áo xám bạc, ve áo che đầu trong của viền túi. Khi cài khăn với kiểu ve này, hãy dịch nếp khăn một chút về phía tay áo để mép ve nằm phẳng."]
+    ],
+    related: ["/du-an/phoi-khan-tui-nguc/", "/san-pham/suit-ba-manh-xam-bac/ao-khoac/", "/san-pham/suit-navy-hai-hang-khuy/duong-ve-va-hang-khuy/", "/du-an/phoi-khan-tui-nguc/nep-khan-vang-va-mieng-tui/"],
+    photoCollectionHeading: ["The silver-grey pocket without a square", "Túi ngực xám bạc khi không cài khăn"],
+    photos: [
+      ["/media/2026/12/st-tailor-yellow-pocket-square-over-two-navy-buttons.webp",
+        "A yellow pocket square sits just above the breast pocket and two dark buttons on a navy jacket.",
+        "Khăn vàng nhô khỏi túi ngực phía trên hai khuy sẫm màu của áo khoác navy."],
+      ["/media/2026/12/st-tailor-breast-pocket-and-silver-grey-lapel.webp",
+        "A silver-grey lapel crosses the inside edge of an empty breast pocket in matching cloth.",
+        "Ve áo xám bạc che một phần đầu trong của miệng túi ngực cùng màu, không cài khăn."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-le-phuc-xep-ly/cau-vai-sau-va-duong-tra-tay/",
+    section: "shirts-and-trousers",
+    album: "tuxedo",
+    labels: ["From the pleated shirt front to the back yoke", "Từ thân trước xếp ly đến cầu vai sau của sơ mi lễ phục"],
+    title: "White Pleated Dress Shirt and Back Yoke | S.T Tailor",
+    description: "See the pleated front, plain sleeve and back yoke of a white formal shirt. Check the shoulder seam and room across the back at a dress shirt fitting.",
+    summary: ["Viewed from the side, the narrow pleats on the front stop well before the sleeve. Turn the shirt around and the line to follow is the seam across the back of the shoulders.", "Nhìn nghiêng, dải ly nhỏ nằm gọn trên thân trước, cách tay áo một khoảng vải trơn. Khi xoay áo lại, bạn có thể nhìn theo đường may cầu vai chạy ngang lưng trên."],
+    details: [
+      ["Pleats beside a plain sleeve",
+        "Nếp ly cạnh tay áo trơn",
+        "On this white shirt, the pleats show most clearly in the shadows between the folds. Try it under your dinner jacket and fasten the front to see how much of the pleated panel remains visible on either side.",
+        "Trên nền sơ mi trắng, bóng đổ giữa các nếp gấp làm từng đường ly hiện rõ. Hãy mặc thử cùng áo khoác tuxedo rồi cài khuy áo khoác để xem phần xếp ly còn lộ ra bao nhiêu ở mỗi bên."],
+      ["Room across the back",
+        "Độ rộng ngang lưng",
+        "The yoke seam meets the armhole near the top of the sleeve. At a fitting, reach towards the far side of a table. Tell the tailor whether you feel the pull across both shoulder blades or close to one armhole.",
+        "Đường may cầu vai gặp vòng nách gần đầu tay áo. Khi thử sơ mi, hãy đưa tay về phía mép bàn đối diện. Cho thợ may biết bạn thấy căng ngang hai bả vai hay chỉ căng sát một bên vòng nách."]
+    ],
+    related: ["/san-pham/so-mi-le-phuc-xep-ly/", "/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/", "/san-pham/so-mi-le-phuc-xep-ly/mang-set-trang-va-ao-khoac-den/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/do-cu-dong-than-sau/"],
+    photoCollectionHeading: ["The back yoke at the armhole", "Đường cầu vai tại vòng nách"],
+    photos: [
+      ["/media/2026/12/st-tailor-profile-of-white-pleated-dress-shirt.webp",
+        "Narrow pleats run down the front of a white dress shirt beside its plain sleeve and a dark jacket.",
+        "Dải ly nhỏ chạy dọc thân trước sơ mi lễ phục trắng, bên cạnh tay áo trơn và áo khoác sẫm màu."],
+      ["/media/2026/12/st-tailor-pleated-white-shirt-back-yoke-seam.webp",
+        "On the back of the white dress shirt, the yoke seam meets the curved seam around the armhole.",
+        "Ở mặt sau sơ mi lễ phục trắng, đường may cầu vai gặp đường tra tay cong quanh vòng nách."]
+    ]
+  },
+  {
     route: "/san-pham/blazer-mau-man/tui-dap-khi-dung-va-ngoi/",
     section: "suits-and-jackets",
     album: "suits",
