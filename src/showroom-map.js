@@ -17,6 +17,7 @@ export const showroomMapEmbed =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.511418070831!2d106.6957664!3d10.7720874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752fb4f44194ed%3A0x41bcd1d4050c41ea!2sNh%C3%A0%20May%20S.T%20Tailor!5e0!3m2!1svi!2s!4v1782878984939!5m2!1svi!2s";
 export const showroomMapTitle = "S.T Tailor showroom map, 258 Le Thanh Ton, Tan Dinh / Bản đồ nhà may S.T Tailor, 258 Lê Thánh Tôn, Tân Định";
 export const showroomWalkingUrl = showroomDirectionsUrl + "&travelmode=walking";
+export const showroomTransitUrl = showroomDirectionsUrl + "&travelmode=transit";
 
 // A local contact card keeps the first-floor directions available without mobile data.
 // vCard continuations include a leading space in the 75-octet physical line.

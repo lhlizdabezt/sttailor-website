@@ -17,6 +17,13 @@ export const poppyPath = "/.well-known/poppy.json";
 
 // ARD 0.91 uses ard.json. Older clients discover the same entries at ai-catalog.json.
 const guideTopics = {
+  "st-tailor-cloth": {
+    displayName: "S.T Tailor fabrics and swatch references",
+    representativeQueries: [
+      "Where can I see Vitale Barberis Canonico cloth at S.T Tailor?",
+      "Làm sao đối chiếu màu vải với mẫu lụa đã chọn?"
+    ]
+  },
   "st-tailor-visit": {
     displayName: "S.T Tailor showroom and fittings",
     representativeQueries: [

@@ -1,5 +1,179 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-den-lot-do/hoa-tiet-hac-tren-hai-vat-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["Cranes and blossoms on both sides of a black jacket", "Họa tiết hạc và hoa trên lớp lót hai vạt áo đen"],
+    title: "Crane Lining Inside a Black Suit Jacket | S.T Tailor",
+    description: "See the crane motif and curved piping beside the Vitale Barberis Canonico label, then compare the pocket on the other side of this black suit jacket.",
+    summary: ["The black jacket opens to a flight of cranes among crimson blossoms. On one side the pattern sweeps up to the cloth label. Across the other, a narrow black pocket cuts a straight line through the flowers.", "Mở hai vạt áo khoác đen, bạn sẽ thấy những cánh hạc xen giữa hoa đỏ thẫm. Một bên, họa tiết chạy lên sát nhãn vải. Ở vạt bên kia, miệng túi đen kẻ một đường ngang qua những cụm hoa."],
+    details: [
+      ["The curve below the armhole",
+        "Nét cong dưới vòng nách",
+        "A pale cord follows the edge of the black facing. Beside the Vitale Barberis Canonico label, the curve leaves room for a whole wing to show. Lower down, a fold brings two clusters of flowers together.",
+        "Đường viền sáng ôm theo mép nẹp đen. Bên cạnh nhãn vải Vitale Barberis Canonico, đoạn viền uốn cong để lộ trọn một cánh hạc. Xuống gần lai áo, nếp gấp kéo hai cụm hoa lại gần nhau."],
+      ["A pocket across the print",
+        "Miệng túi trên nền hoa",
+        "The opposite front carries the S.T Tailor label and an inside pocket. If you’re choosing a large motif, hold a strip of the jacket cloth across the sample where the pocket will sit. You can see which part of the design will still be visible.",
+        "Vạt đối diện có nhãn S.T Tailor và túi trong. Khi chọn họa tiết lớn, bạn có thể đặt một dải vải áo ngang mẫu lót ở vị trí dự định làm túi để hình dung phần hoa văn sẽ còn lộ ra."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-den-lot-do/nhan-vai-vitale-barberis-canonico/", "/san-pham/ao-khoac-den-lot-do/tiep-giap-vai-lot-va-nep-trong/", "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/"],
+    photoCollectionHeading: ["Two views inside the jacket", "Hai mặt trong của áo khoác"],
+    photos: [
+      ["/media/2026/12/st-tailor-crimson-cranes-below-curved-jacket-piping.webp",
+        "A hand draws back the black jacket to show crimson cranes and flowers below the curved piping.",
+        "Một bàn tay kéo vạt áo đen sang bên, để lộ họa tiết hạc và hoa đỏ thẫm dưới đường viền cong."],
+      ["/media/2026/12/st-tailor-inside-pocket-across-crimson-crane-lining.webp",
+        "A narrow black pocket runs across the crimson crane lining below the S.T Tailor label.",
+        "Miệng túi đen mảnh nằm ngang trên nền lót họa tiết hạc đỏ thẫm, ngay dưới nhãn S.T Tailor."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-co-so-mi-voi-ve-ao/soc-hong-va-ca-ro-xanh/",
+    section: "craft-and-style",
+    album: "suits",
+    labels: ["Pink stripes and a blue check at the shirt collar", "Sọc hồng và ca rô xanh trên cổ áo sơ mi"],
+    title: "Pink Stripes and Blue Checks at the Collar | S.T Tailor",
+    description: "Compare a pink striped shirt buttoned against a textured navy lapel with a white shirt that reveals a blue check when the collar opens.",
+    summary: ["A pink stripe runs to the tip of one collar. A fine blue check sits inside the other. How you wear the top button determines how much pattern you see.", "Sọc hồng chạy đến tận đầu lá cổ chiếc sơ mi thứ nhất. Ở chiếc thứ hai, ô ca rô xanh nằm phía trong chân cổ. Cài hay mở khuy trên cùng sẽ thay đổi phần họa tiết nhìn thấy."],
+    details: [
+      ["With the top button fastened",
+        "Khi cài khuy cổ",
+        "The stripe changes direction where the collar folds over the band. Look at the point against the navy lapel. The pale pink lines are close in colour, so it is the outline of the collar that catches the eye first.",
+        "Sọc vải đổi hướng ở chỗ lá cổ gập xuống chân cổ. Nhìn đầu lá cổ trên nền ve áo navy, bạn sẽ thấy đường nét cổ áo trước rồi mới nhận ra những sọc hồng nhạt gần màu nhau."],
+      ["With the shirt open",
+        "Khi mở khuy trên cùng",
+        "The white collar turns out just enough to show a few rows of blue checks. At a fitting, open the shirt as you would wear it to dinner. Turn your head both ways and see whether the two points settle comfortably inside the jacket.",
+        "Lá cổ trắng lật ra vừa đủ để lộ vài hàng ca rô xanh. Khi thử áo, hãy mở khuy như lúc đi ăn tối, xoay đầu sang hai bên rồi xem hai đầu lá cổ có nằm gọn bên trong ve áo khoác hay không."]
+    ],
+    related: ["/du-an/phoi-co-so-mi-voi-ve-ao/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/san-pham/so-mi-soc-nho-co-trang/", "/du-an/phoi-co-so-mi-voi-ve-ao/co-mo-va-nep-so-mi-duoi-ao-xam/"],
+    photoCollectionHeading: ["At the tip and inside the band", "Đầu lá cổ và mặt trong chân cổ"],
+    photos: [
+      ["/media/2026/12/st-tailor-pink-stripe-shirt-collar-point-at-navy-lapel.webp",
+        "The tip of a buttoned pink striped shirt collar rests against a textured navy lapel.",
+        "Khi cài khuy cổ, đầu lá cổ sơ mi sọc hồng nhạt chạm vào ve áo xanh navy có vân dệt nổi."],
+      ["/media/2026/12/st-tailor-blue-check-inside-open-white-shirt-collar.webp",
+        "The open white shirt reveals a fine blue check inside the collar band next to a black lapel.",
+        "Cổ áo sơ mi trắng mở để lộ ô ca rô xanh nhỏ ở mặt trong chân cổ, cạnh ve áo đen."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-nu-trang/khuyet-do-va-co-chu-v/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["Red accents at the neckline and buttonhole of an ivory suit", "Cổ áo chữ V và khuyết áo cùng tông đỏ trên bộ suit màu ngà"],
+    title: "Red Buttonhole Detail on an Ivory Women’s Suit | S.T Tailor",
+    description: "See how a short line of red thread at the waist echoes the V-neck worn under an ivory women’s suit, from the notched lapels to the flap pocket.",
+    summary: ["The red top forms a deep V between two ivory lapels. Just above the flap pocket, a few red stitches pick up the same colour at the end of the buttonhole.", "Áo đỏ mặc trong tạo thành chữ V sâu giữa hai ve áo màu ngà. Ngay trên nắp túi, vài mũi chỉ ở đầu khuyết nhắc lại sắc đỏ ấy."],
+    details: [
+      ["Two lines around the neckline",
+        "Hai đường viền quanh cổ áo",
+        "The notches sit high on the jacket. Below them, the lapels angle inwards around the softer folds of the top. Try the two pieces together to see where the V ends when the jacket is fastened.",
+        "Điểm gãy của ve chữ K nằm cao trên thân áo. Từ đó, hai ve thu dần vào giữa, ôm lấy những nếp rủ mềm của áo trong. Hãy thử cả hai món để xem đáy chữ V nằm ở đâu khi cài khuy áo khoác."],
+      ["A small choice of thread",
+        "Chọn một đoạn chỉ màu",
+        "Only the end of the buttonhole is red. The button, the rest of the stitching and the pocket flap stay close to the colour of the jacket. Before choosing the thread, hold it against the other tops you plan to wear with the suit.",
+        "Chỉ phần đầu khuyết có màu đỏ. Khuy, phần chỉ còn lại và nắp túi đều gần với màu áo. Trước khi chọn chỉ, bạn hãy đặt sợi chỉ cạnh những chiếc áo khác dự định phối cùng bộ suit."]
+    ],
+    related: ["/san-pham/suit-nu-trang/", "/san-pham/suit-nu-trang/chon-ao-mac-trong/", "/san-pham/suit-nu-trang/tui-va-chieu-dai-ao/", "/dich-vu/trang-phuc-nu/"],
+    photoCollectionHeading: ["From the red V to the last stitch", "Từ cổ chữ V đến mũi chỉ đỏ"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-notched-lapels-over-red-v-neck.webp",
+        "An ivory jacket on a dress form frames the red V-neck top between its notched lapels.",
+        "Hai ve chữ K của áo khoác màu ngà trên ma-nơ-canh ôm lấy phần cổ chữ V của áo đỏ mặc trong."],
+      ["/media/2026/12/st-tailor-red-buttonhole-stitching-beside-ivory-flap-pocket.webp",
+        "Red thread marks the end of the buttonhole above the ivory jacket’s flap pocket.",
+        "Chỉ đỏ ở đầu khuyết áo nổi bật ngay phía trên nắp túi của áo khoác màu ngà."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/ao-ca-ro-xam-giua-xanh-va-hong/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["A grey check between navy and rose jackets", "Áo ca rô xám giữa hai áo xanh navy và hồng"],
+    title: "Grey Checks Between Navy and Rose Jackets | S.T Tailor",
+    description: "Compare three jackets on the showroom rail. A grey windowpane check sits beside a navy flap pocket on one side and a muted rose lapel on the other.",
+    summary: ["A grey checked jacket hangs between navy and rose. Seen from one side, its pocket is almost a pencil line. From the other, the checks lead across the sleeve to a pink lapel.", "Chiếc áo ca rô xám nằm giữa áo xanh navy và áo hồng trầm. Nhìn từ một phía, miệng túi áo xám mảnh như nét chì. Sang phía kia, các đường kẻ trên tay áo dẫn mắt đến ve áo hồng."],
+    details: [
+      ["Two ways to finish a hip pocket",
+        "Hai cách làm miệng túi hông",
+        "On the navy jacket, the flap casts a small shadow on the cloth below. Alongside it, the narrow welts of the grey pocket leave almost the entire check in view. Compare the depth of the flap with the height of one square.",
+        "Nắp túi áo navy đổ một vệt bóng ngắn xuống thân áo. Bên cạnh, hai cơi túi nhỏ trên áo xám để lộ gần trọn ô ca rô. Bạn có thể so chiều cao nắp túi với một ô vuông để thấy rõ sự khác biệt."],
+      ["A check beside a plain weave",
+        "Ô ca rô bên nền vải trơn",
+        "The grey sleeve covers part of the rose jacket. The straight check lines make the angle of the neighbouring lapel easier to see. Holding two swatches edge to edge at the showroom gives a similar view of colour and scale.",
+        "Tay áo xám che một phần áo hồng. Những đường kẻ thẳng làm nổi rõ độ nghiêng của ve áo bên cạnh. Khi đến nhà may, bạn có thể đặt sát mép hai mẫu vải để so màu và độ lớn của họa tiết theo cách tương tự."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/du-an/chi-tiet-khong-gian-nha-may/mau-vai-tren-gia-treo/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/"],
+    photoCollectionHeading: ["The grey jacket from either side", "Nhìn áo xám từ hai phía"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-flap-pocket-and-grey-check-jetted-pocket.webp",
+        "A navy sleeve hangs between a flap pocket and the narrow jetted pocket of a grey checked jacket.",
+        "Tay áo xanh navy buông giữa túi có nắp và miệng túi hai viền nhỏ của chiếc áo ca rô xám."],
+      ["/media/2026/12/st-tailor-grey-checked-sleeve-against-rose-lapel.webp",
+        "A grey checked sleeve overlaps the lapel and breast pocket of a muted rose jacket on the rail.",
+        "Tay áo ca rô xám che một phần ve và túi ngực của chiếc áo hồng trầm trên giá treo."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-ve-va-lop-lot/mau-do-o-ve-va-lai-ao/",
+    section: "craft-and-style",
+    album: "jacket-linings",
+    labels: ["Crimson lining at the lapels and hem", "Lớp lót đỏ thẫm ở ve và lai áo"],
+    title: "Where Crimson Lining Shows on a Dark Jacket | S.T Tailor",
+    description: "Follow the opening of a dark jacket from the lapels to the hem. Two close views show how the fastening point changes the shape of the crimson lining in view.",
+    summary: ["Above the button, a fine point of crimson sits between the lapels. Below it, the rounded fronts open out to show a wider triangle of the same colour.", "Phía trên khuy cài, một chóp đỏ nhỏ nằm giữa hai ve áo. Bên dưới, hai vạt cong tách dần ra, để lộ một mảng tam giác cùng màu rộng hơn."],
+    details: [
+      ["Where the lapels meet",
+        "Chỗ hai ve áo gặp nhau",
+        "The dark cloth has fine horizontal streaks. They are easy to follow across the front until the lapel turns and the edge falls into shadow. The narrow strip of red stops well above the fastening.",
+        "Trên nền vải sẫm có những vệt ngang mảnh. Bạn có thể nhìn theo các vệt này cho đến chỗ ve áo lật ra và mép ve đổ bóng. Dải đỏ nhỏ kết thúc khá xa phía trên khuy cài."],
+      ["A wider opening below",
+        "Khoảng mở rộng dần ở lai áo",
+        "At the lower buttonhole, follow the front edge as it curves away from the centre. When trying a contrasting lining, look in a full-length mirror with your arms down, then take a step. Notice how much colour appears as the hem moves.",
+        "Từ khuyết dưới, hãy nhìn theo đường cong của vạt áo hướng ra hai bên. Khi thử áo có lót tương phản, bạn hãy buông tay trước gương toàn thân rồi bước một bước để xem phần màu lộ ra thay đổi thế nào khi lai áo chuyển động."]
+    ],
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/du-an/chi-tiet-ve-va-lop-lot/vien-sang-tren-hai-mau-ao/", "/du-an/phom-ao-khoac/duong-cong-o-vat-truoc/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/"],
+    photoCollectionHeading: ["Above and below the fastening", "Phía trên và phía dưới khuy cài"],
+    photos: [
+      ["/media/2026/12/st-tailor-point-of-crimson-lining-between-dark-lapels.webp",
+        "A narrow triangle of crimson lining appears between the dark lapels above the fastening button.",
+        "Một khoảng lót đỏ thẫm hình tam giác hẹp hiện ra giữa hai ve áo sẫm màu, phía trên khuy cài."],
+      ["/media/2026/12/st-tailor-crimson-lining-between-rounded-jacket-fronts.webp",
+        "The crimson lining widens into view as the rounded fronts of the dark jacket part at the hem.",
+        "Mảng lót đỏ thẫm rộng dần về phía lai áo, nơi hai vạt áo sẫm màu lượn cong và tách ra."]
+    ]
+  },
+  {
+    route: "/du-an/phom-ao-khoac/hai-vat-ao-xam-va-xanh-navy/",
+    section: "craft-and-style",
+    album: "suits",
+    labels: ["The front opening of a grey jacket and the overlap of a navy jacket", "Độ mở của áo xám và phần vạt chồng của áo xanh navy"],
+    title: "Single and Double-Breasted Jacket Fronts | S.T Tailor",
+    description: "Compare the stitched edges of an open grey two-button jacket with the broad overlap of a buttoned double-breasted navy jacket at S.T Tailor.",
+    summary: ["A blue tie with pale dots shows between the fronts of the open grey jacket. On the navy jacket, one front crosses the other and fastens near the waist.", "Giữa hai vạt áo xám đang mở là chiếc cà vạt xanh chấm bi nhạt. Ở áo navy, một vạt phủ lên vạt kia và cài lại gần eo."],
+    details: [
+      ["A line of small stitches",
+        "Hàng mũi chỉ nhỏ",
+        "Tiny pick stitches trace each front edge of the grey jacket. Start at the upper button and follow the stitching down. The tie is still visible between the two lower edges, beside the narrow welt of the hip pocket.",
+        "Những mũi chỉ đột nhỏ chạy dọc mép hai vạt áo xám. Từ khuy trên nhìn xuống, bạn vẫn thấy cà vạt giữa hai mép vạt ở gần miệng túi hông viền mảnh."],
+      ["Where one front crosses the other",
+        "Khi hai vạt áo chồng lên nhau",
+        "A long diagonal runs from the navy lapel to the fastening. The two columns of buttons make the overlap easy to judge. At a fitting, fasten the jacket and let your shoulders settle before checking whether the front lies flat across the waist.",
+        "Ve áo navy tạo một đường chéo dài xuống khuy cài. Hai hàng khuy giúp bạn nhìn rõ độ chồng của hai vạt. Khi thử áo, hãy cài khuy rồi thả lỏng vai trước khi xem phần thân trước có nằm phẳng ngang eo hay không."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/vi-tri-cai-khuy/", "/du-an/phom-ao-khoac/duong-cong-o-vat-truoc/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/"],
+    photoCollectionHeading: ["Open grey fronts and fastened navy fronts", "Áo xám mở khuy và áo navy cài khuy"],
+    photos: [
+      ["/media/2026/12/st-tailor-pick-stitched-grey-jacket-fronts-over-dotted-tie.webp",
+        "Fine stitches follow the open edges of a grey two-button jacket over a blue polka-dot tie.",
+        "Những mũi chỉ nhỏ chạy dọc mép hai vạt áo xám hai khuy, để lộ chiếc cà vạt xanh chấm bi."],
+      ["/media/2026/12/st-tailor-overlapping-navy-jacket-fronts-at-waist-button.webp",
+        "The sloping navy lapel meets the waist button where the double-breasted jacket fronts overlap.",
+        "Ve áo xanh navy chạy chéo xuống khuy cài ở eo, nơi hai vạt áo hai hàng khuy chồng lên nhau."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-ve-va-lop-lot/vien-sang-tren-hai-mau-ao/",
     section: "craft-and-style",
     album: "jacket-linings",

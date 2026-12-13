@@ -25,7 +25,7 @@ Two response-header rules on the production zone also apply in static recovery m
 
 ## Hosted search availability
 
-The response header rule `sttailor_search_unavailable_directory_links` was enabled on 12 December 2026 and verified again on 13 December for the exact apex path `/.well-known/search`. It appends discovery links on HTTP 429 and 503. Verify the links to `/search-index.json`, `/photo-index.json`, `/llms.txt` and `/.well-known/api-catalog` when the provider is unavailable. Preserve the original status, cache policy and Retry-After guidance. A working page index does not establish that hosted queries or ingestion have recovered.
+The response header rule `sttailor_search_unavailable_directory_links` was enabled on 12 December 2026 and extended on 13 December for the exact apex path `/.well-known/search`. It appends discovery links on HTTP 429 and 503. Verify the links to both JSON indexes, the public guides including Client Care, `/llms.txt`, `/.well-known/api-catalog`, the Atom feed at `/updates.xml` and the public access notes at `/auth.md`. Preserve the original status, cache policy and Retry-After guidance. Check the hosted query and ingestion state separately from the public files.
 
 ## Markdown negotiation in static recovery
 

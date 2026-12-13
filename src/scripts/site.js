@@ -68,29 +68,39 @@ if (directoryFinder) {
   const more = results.querySelector("[data-directory-more]");
   const batchSize = 12;
   const searchable = (text) => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
-    .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+    .replace(/\bgray\b/g, "grey").replace(/\bcolor(s?)\b/g, "colour$1")
+    .replace(/\b(?:pants|slacks)\b/g, "trouser").replace(/\bdresses\b/g, "dress")
+    .replace(/\b(suit|jacket|blazer|trouser|shirt|button|lapel|collar|cuff|pocket|sleeve|waistcoat)s\b/g, "$1");
+  // A keyboard without tone marks can find both “đầm” and “đậm”. Keep
+  // the exact meaning when the visitor has supplied the distinguishing marks.
+  const distinctWords = new Set("đầm đậm đỏ đồ đo độ vải cổ có cỡ cờ lá là lụa lót vạt nơ túi".split(" "));
+  const spellings = text => text.normalize("NFC").toLowerCase().split(/[^\p{L}]+/u)
+    .filter(word => distinctWords.has(word));
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
     "/cham-soc-khach-hang/thu-do-khi-ngoi/thu-ao-voi-the-hoi-nghi/": "badge holder clip lanyard delegation day deo the cai dai bieu",
-    "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/": "change jacket lining piping pocket depth doi vai lot doi mau vien do sau bao tui",
-    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-tui-quan-tay/": "hole in pocket trouser repair pocket lining seam keys fix sua tui rach thung lot tui quan tay",
+    "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/": "change jacket lining piping pocket depth đổi vải lót đổi màu viền độ sâu bao túi",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-tui-quan-tay/": "hole in pocket trouser repair pocket lining seam keys fix sửa túi rách thủng lót túi quần tây",
+    "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/kiem-tra-chu-theu/": "monogram initials embroidery spelling shirt cuff dấu tiếng Việt thêu tên lên cổ tay áo sơ mi",
+    "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/": "fabric colour mismatch swatch wrong shade nhận đồ sai màu vải khác mẫu",
     "/cham-soc-khach-hang/dat-may-theo-nhom/phan-biet-trang-phuc-khi-ban-giao/": "conference group collection suit bags labels delegates handover nhan doan dai bieu hoi nghi giao nham tui",
     "/cham-soc-khach-hang/dat-may-lam-qua/nguoi-nhan-ve-viet-nam/": "gift short trip family home visit overseas viet kieu qua tang nguoi than ve nuoc tham nha",
-    "/dich-vu/trang-phuc-nam/": "menswear men mens suits mens tailoring do nam vest nam may do nam quan ao nam",
-    "/dich-vu/trang-phuc-nu/": "womenswear women womens suits ladies tailoring do nu vest nu may do nu quan ao nu",
+    "/dich-vu/trang-phuc-nam/": "menswear men mens suits mens tailoring đồ nam vest nam may đo nam quần áo nam",
+    "/dich-vu/trang-phuc-nu/": "womenswear women womens suits ladies tailoring đồ nữ vest nữ may đo nữ quần áo nữ",
     "/du-an/trang-phuc-hoi-nghi/": "asean conference government national meetings hoi nghi dong phuc dai bieu",
-    "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/": "vbc perennial italian suiting wool len y vai y",
-    "/lien-he/": "opening hours open today showroom address phone walking directions map appointment whatsapp zalo email gio mo cua dia chi so dien thoai dat lich ban do 258 le thanh ton tan dinh",
+    "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/": "vbc perennial italian suiting wool len Ý vải Ý",
+    "/lien-he/": "opening hours open today showroom address phone walking directions bus transit public transport map appointment whatsapp zalo email giờ mở cửa địa chỉ số điện thoại đặt lịch bản đồ xe buýt 258 Lê Thánh Tôn Tân Định",
     "/lien-he/loi-vao-nha-may/": "entrance street front door stairs loi vao cau thang",
     "/bang-gia/": "prices price list cost how much bao nhieu gia may",
     "/phuong-thuc-thanh-toan/": "cash vnd credit card debit cards prepaid charge cards visa electron mastercard maestro american express amex jcb unionpay napas discover diners club international rupay qr tien mat the tin dung ghi no tra truoc chuyen khoan",
-    "/chinh-sua-trang-phuc/": "tailor repairs resize shorten sleeves sua quan ao len lai cat ngan tay ao",
+    "/chinh-sua-trang-phuc/": "tailor repairs resize shorten sleeves sửa đồ sửa quần áo lên lai cắt ngắn tay áo",
     "/cham-soc-khach-hang/doi-lich-thu-do/": "reschedule appointment doi lich hen",
-    "/quy-trinh-thu-do/": "fittings how long timeline thoi gian may thu do",
+    "/quy-trinh-thu-do/": "fittings how long timeline thời gian may thử đồ",
     "/doi-tra-hoan-tien/": "deposit cancellation refund missing item huy don tien coc thieu hang",
-    "/chon-vai-may-do/": "fabric selection swatches european wool vitale barberis canonico vbc vai chau au",
-    "/san-pham/bo-suu-tap-lua-100/": "vietnamese mulberry silk lua to tam viet nam"
+    "/chon-vai-may-do/": "fabric selection swatches european wool vitale barberis canonico vbc vải châu Âu may đo",
+    "/san-pham/bo-suu-tap-lua-100/": "vietnamese mulberry silk lụa tơ tằm Việt Nam"
   };
   let pages;
   let matches = [];
@@ -140,8 +150,10 @@ if (directoryFinder) {
       const en = link.firstChild.textContent.trim();
       const vi = link.querySelector("[lang='vi']").textContent.trim();
       const fields = [en, vi, link.pathname].map(searchable);
-      if (directoryHints[link.pathname]) fields.push(directoryHints[link.pathname]);
-      return { item: link, en, vi, path: link.pathname, fields, words: fields.join(" ").split(" ") };
+      const hint = directoryHints[link.pathname] ?? "";
+      if (hint) fields.push(searchable(hint));
+      const original = new Set(spellings(vi + " " + hint));
+      return { item: link, en, vi, path: link.pathname, fields, original, words: fields.join(" ").split(" ") };
     });
     const exactPage = pages.find((page) => page.path === path);
     if (exactPage) return [exactPage];
@@ -152,8 +164,10 @@ if (directoryFinder) {
       return 3;
     };
     const terms = [...new Set(query.split(" "))];
-    const found = pages.filter(({ words }) =>
-      query && terms.every((term) => words.some((word) => word.startsWith(term))));
+    const exactWords = path ? [] : spellings(value);
+    const found = pages.filter(({ words, original }) =>
+      query && exactWords.every(word => original.has(word)) &&
+      terms.every((term) => words.some((word) => word.startsWith(term))));
     return found.sort((left, right) => matchRank(left) - matchRank(right));
   };
 

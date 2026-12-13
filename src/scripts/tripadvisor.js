@@ -18,6 +18,22 @@ let providerDeadline;
 let widgetUpdatePending = false;
 let waitingForReviewFonts = false;
 let readingLink;
+let reviewLinks = [];
+
+// Keep the normal Tab order. A guest using a keyboard can also move through
+// the live titles without leaving the frame or opening a review.
+reviewSnippets.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+      event.metaKey || event.shiftKey) return;
+  const index = reviewLinks.indexOf(event.target);
+  if (index < 0) return;
+  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: reviewLinks.length - 1 }[event.key];
+  const link = reviewLinks[next];
+  if (link && link !== event.target && link.isConnected) {
+    event.preventDefault();
+    link.focus();
+  }
+});
 
 // The provider can rebuild its list while a visitor is reading a review
 // link. Only restore focus while this document still owns the keyboard.
@@ -140,6 +156,20 @@ function visibleReviewTitle(quote) {
   return title.normalize("NFC").replace(/\s+/gu, " ").trim();
 }
 
+// A CJK character occupies roughly two Latin letters. Count joined emoji
+// once, and ignore combining marks so a decomposed accent never adds a row.
+const graphemes = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+function titleMeasure(title) {
+  let units = 0;
+  for (const part of graphemes ? graphemes.segment(title) : title) {
+    const character = part.segment ?? part;
+    if (/^[\p{M}\p{Cf}]+$/u.test(character)) continue;
+    units += /[\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}\p{Extended_Pictographic}]/u.test(character) ? 2 : 1;
+  }
+  return units;
+}
+
 // Pair only adjacent short titles. A longer title and any unpaired neighbour
 // get their own row. CSS picks the layout for the current iframe width.
 function pairReviewTitles(list, titles, limit, attribute, overflowAttribute) {
@@ -184,7 +214,7 @@ function updateWidget() {
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
-      titles.push({ item, link, reviewId, title, length: Array.from(title).length });
+      titles.push({ item, link, reviewId, title, length: titleMeasure(title) });
       if (reviewId) seenReviewIds.add(reviewId);
     }
     if (!quote) continue;
@@ -202,6 +232,11 @@ function updateWidget() {
     }
   }
   const visibleReviews = titles.length;
+  reviewLinks = titles.map(({ link }) => link).filter(Boolean);
+  for (const link of reviewLinks) {
+    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown Home End");
+    else link.removeAttribute("aria-keyshortcuts");
+  }
   const hadReviews = hasReviews;
   hasReviews = visibleReviews > 0;
   if (hasReviews) {

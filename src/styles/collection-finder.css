@@ -21,7 +21,8 @@
 .st-work-search[data-photo-index] .st-work-search__field {
   grid-template-columns: minmax(175px, 1fr) minmax(0, 1.5fr) minmax(264px, 1.2fr) minmax(92px, auto);
 }
-html body #main-content .st-work-search :is(label, button, input, select, a, [role="status"], [lang="vi"]) {
+/* The shared face must not outrank label sizing or the local input font. */
+html body #main-content .st-work-search :where(label, button, input, select, a, [role="status"], [lang="vi"]) {
   font: 500 18px/1.45 var(--st-wordmark) !important;
   letter-spacing: .01em !important;
   text-transform: none !important;
@@ -29,7 +30,7 @@ html body #main-content .st-work-search :is(label, button, input, select, a, [ro
   -webkit-text-fill-color: currentColor !important;
   margin: 0;
 }
-html body #main-content .st-work-search label { font-size: clamp(22px, 2.2vw, 27px) !important; }
+html body #main-content .st-work-search label { font-size: clamp(22px, 2.2vw, 27px) !important; line-height: 1.2 !important; }
 html body #main-content .st-work-search [lang="vi"] {
   display: block;
   font: 400 15px/1.55 var(--st-vietnamese) !important;
@@ -51,6 +52,7 @@ html body #main-content .st-work-search :is(input, select, button, a) {
 }
 html body #main-content .st-work-search :is(input, select) {
   font: 400 16px/1.5 var(--st-vietnamese) !important;
+  letter-spacing: normal !important;
   align-self: stretch;
   scroll-margin-block-start: 172px;
 }

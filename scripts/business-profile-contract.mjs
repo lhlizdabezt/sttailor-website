@@ -1,4 +1,4 @@
-import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomWalkingUrl } from "../src/showroom-map.js";
+import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
 
 const englishAddress = "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward";
 const vietnameseAddress = "Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
@@ -86,10 +86,15 @@ export function showroomMapFailures(html, footer, route) {
     failures.push("Google Maps must use the approved pin, descriptive title, supported dimensions, lazy loading and fullscreen");
   }
   if (contact) {
-    const walkingHref = `href="${showroomWalkingUrl.replaceAll("&", "&amp;")}"`;
-    const links = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].filter(([link]) => link.includes(walkingHref));
-    if (links.length !== 1 || !/Walking directions[\s\S]*?lang="vi">Chỉ đường đi bộ/.test(links[0][1])) {
-      failures.push("Use one bilingual walking-directions link to the showroom pin");
+    const anchors = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+    for (const [url, en, vi] of [
+      [showroomWalkingUrl, "Walking directions", "Chỉ đường đi bộ"],
+      [showroomTransitUrl, "Public transport", "Đi bằng phương tiện công cộng"]
+    ]) {
+      const links = anchors.filter(([link]) => link.includes(`href="${url.replaceAll("&", "&amp;")}"`));
+      if (links.length !== 1 || !links[0][1].includes(en) || !links[0][1].includes(`lang="vi">${vi}`)) {
+        failures.push(`Use one bilingual link to the showroom for ${en}`);
+      }
     }
   }
   if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||

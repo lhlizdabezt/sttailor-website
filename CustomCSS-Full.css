@@ -12161,10 +12161,11 @@ html body .st-lux-text-link:focus-visible {
   font-display: swap;
 }
 
-/* Keep the local Vietnamese face ahead of the preserved WordPress serif rules. */
+/* Use one local copy face for both languages, including when a legacy
+   display rule sets a serif on the English heading. */
 @layer st-language {
   :lang(vi) {
-    font-family: "S.T Vietnamese", var(--st-vietnamese) !important;
+    font-family: var(--st-vietnamese) !important;
   }
 
   /* Keep the translated title above the overline at phone widths. Cap
@@ -12265,11 +12266,11 @@ html body .st-lux-text-link:focus-visible {
 
 :root {
   --st-system-copy: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
-  --st-vietnamese: var(--st-system-copy);
+  --st-vietnamese: "S.T Vietnamese", var(--st-system-copy);
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(1.8125rem, 1.5rem + .85vw, 2.25rem);
+  --st-eyebrow-size: clamp(1.875rem, 1.5rem + .9vw, 2.3125rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .3vw, 1.1875rem);
   --st-control-label-size: 1rem;
   --st-control-translation-size: .9375rem;
@@ -12586,7 +12587,6 @@ html body .st-gallery-numpad__card:focus-visible { outline: 2px solid #6c371e !i
 /* Pricing ends with two equally weighted, legible choices: quotation and payment. */
 .stpr-ledger .stpr-hero .stpr-kicker,
 .stpr-ledger .stpr-priceboard__head .stpr-eyebrow { font-family: var(--st-wordmark) !important; font-weight: 600 !important; letter-spacing: .075em !important; }
-.stpr-ledger .stpr-next-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html body #st-pricing-v5.stpr-ledger :is(.stpr-next-card, .stpr-cta) .stpr-action { font-size: 16px !important; }
 html body #st-pricing-v5.stpr-ledger .stpr-card__copy {
   width: 100% !important;
@@ -12600,8 +12600,18 @@ html body #st-pricing-v5.stpr-ledger .stpr-price small {
   line-height: 1.5 !important;
 }
 html body #st-pricing-v5.stpr-ledger :is(.stpr-card__copy, .stpr-next-card p:not(.stpr-eyebrow)) { font-size: 1rem !important; line-height: 1.55 !important; }
-html body #st-pricing-v5.stpr-ledger .stpr-next-card { min-height: 0 !important; gap: 14px; }
-html body #st-pricing-v5.stpr-ledger .stpr-next-card > .stpr-eyebrow { margin: 0 !important; }
+html body #st-pricing-v5.stpr-ledger .stpr-next-card {
+  min-height: 0 !important;
+  min-width: 0;
+  padding-inline: clamp(14px, 4vw, 50px) !important;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+html body #st-pricing-v5.stpr-ledger .stpr-next-card > .stpr-eyebrow {
+  margin: 0 !important;
+  letter-spacing: .035em !important;
+  text-wrap: balance;
+}
 html body #st-pricing-v5.stpr-ledger .stpr-next-card > p:not(.stpr-eyebrow) { margin: 0 0 8px !important; }
 html body #st-pricing-v5.stpr-ledger .stpr-next-card > .stpr-action {
   width: 100%;
@@ -12863,6 +12873,7 @@ html body .st-cloth-heritage__head > p span[lang="vi"] { display: block !importa
 html body .st-cloth-heritage__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 html body .st-cloth-heritage__gallery figure {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   min-inline-size: 0;
   margin: 0;
@@ -12888,8 +12899,6 @@ html body .st-cloth-heritage__gallery figcaption b { color: #fff8ef !important; 
 html body .st-cloth-heritage__gallery figcaption > span[lang="vi"] { margin-block-start: 9px; color: #edc58e; font: 500 16px/1.4 var(--st-vietnamese) !important; }
 html body .st-cloth-heritage__gallery figcaption small { margin-top: 15px !important; color: #e8d7c8 !important; -webkit-text-fill-color: #e8d7c8 !important; font: 400 16px/1.55 var(--st-vietnamese) !important; }
 html body .st-cloth-heritage__gallery figcaption small span[lang="vi"] { display: block !important; margin-top: 9px !important; color: #d1b293 !important; -webkit-text-fill-color: #d1b293 !important; }
-
-html body .st-lux-page.st-lux-about .st-lux-provenance__cloth h3 { overflow-wrap: anywhere; }
 
 /* The reviews lead. The adjacent visit information answers the next practical question. */
 html body .st-tripadvisor { padding: clamp(36px, 5.5vw, 76px) 0 !important; background: #f4e5ce !important; color: #2f1e15 !important; border-block: 1px solid #c5a17b !important; }
@@ -12934,8 +12943,18 @@ html body .st-tripadvisor__card {
 html body .st-tripadvisor__card--visit { background: #faeddc; }
 html body .st-tripadvisor__card h3 { margin: 0; color: #352116; font: 500 clamp(23px, 2.05vw, 30px)/1.2 var(--st-wordmark); }
 html body #main-content .st-tripadvisor__card h3 > span[lang="vi"] { display: block; margin-top: 4px; color: #624330; -webkit-text-fill-color: #624330; font: 500 16px/1.4 var(--st-vietnamese) !important; }
-html body .st-tripadvisor__card-copy :is(p, address) { margin: 12px 0 0; color: #4e3527; font: 400 16px/1.6 var(--st-vietnamese); }
-html body .st-tripadvisor__card-copy :is(p, address) [lang="vi"] { display: block; margin-top: 8px; font-size: .94em; }
+html body .st-tripadvisor__card-copy :is(p, address),
+html body .st-tripadvisor__arrival p {
+  margin: 12px 0 0;
+  color: #4e3527;
+  font: 400 1rem/1.6 var(--st-vietnamese);
+  text-wrap: pretty;
+}
+html body .st-tripadvisor__card :is(p, address) > [lang="vi"] {
+  display: block;
+  margin-block-start: 8px;
+  color: #68432e;
+}
 html body .st-tripadvisor__embed {
   container: st-reviews / inline-size;
   position: relative;
@@ -12949,15 +12968,16 @@ html body .st-tripadvisor__embed {
 html body #main-content .st-tripadvisor__placeholder {
   grid-area: 1 / 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   padding: clamp(12px, 4%, 24px);
   place-items: center;
-  align-content: start;
+  align-content: center;
   background: #fffbf3;
 }
 html body #main-content .st-tripadvisor__embed-link {
   display: grid;
-  width: min(100%, 21rem);
+  width: 100%;
   min-width: 0;
   padding: 14px 18px;
   place-items: center;
@@ -13005,6 +13025,7 @@ html body #main-content .st-tripadvisor__status {
   color: #624330 !important;
   font: 400 16px/1.4 var(--st-vietnamese) !important;
   text-align: center;
+  text-wrap: pretty;
 }
 html body #main-content .st-tripadvisor__status:not(:empty) { border-block-start-color: #d0ad86; }
 html body #main-content .st-tripadvisor__status > [lang="vi"] { display: block; margin-block-start: 5px; font-size: .9375em; }
@@ -13014,8 +13035,8 @@ html body #main-content .st-tripadvisor__embed-link:focus-visible { outline: 3px
 html body #main-content .st-tripadvisor__retry:not([hidden]) {
   display: grid;
   gap: 3px;
-  max-inline-size: 100%;
-  min-height: 44px;
+  inline-size: 100%;
+  min-height: 60px;
   margin-block-start: 8px;
   padding: 7px 12px;
   border: 1px solid var(--st-control-outline);
@@ -13026,7 +13047,7 @@ html body #main-content .st-tripadvisor__retry:not([hidden]) {
   overflow-wrap: anywhere;
 }
 html body #main-content .st-tripadvisor__retry:not([aria-disabled]):is(:hover, :focus-visible) { background: #f2e2cb; }
-html body #main-content .st-tripadvisor__retry[aria-disabled] { cursor: not-allowed; }
+html body #main-content .st-tripadvisor__retry[aria-disabled] { cursor: not-allowed; border-style: dashed; }
 html body #main-content .st-tripadvisor__retry:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
 html body .st-tripadvisor__frame {
   /* Reserve two rows of provider titles. Longer titles report their actual height. */
@@ -13081,17 +13102,7 @@ html body .st-tripadvisor__embed[data-reviews-ready]:focus-within { outline: 2px
 @container st-reviews (max-width: 309px) {
   html body .st-tripadvisor__frame { --st-review-preview-height: 544px; }
 }
-html body .st-tripadvisor__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid #b99672; }
-html body .st-tripadvisor__link { display: grid !important; box-sizing: border-box; min-height: 64px !important; padding: 9px !important; align-content: center !important; justify-items: center !important; gap: 3px !important; border: 1px solid var(--st-control-outline) !important; background: transparent !important; color: #352116 !important; -webkit-text-fill-color: #352116 !important; font: 650 16px/1.35 var(--st-vietnamese) !important; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-decoration: none !important; }
-html body .st-tripadvisor__link span[lang="vi"] { color: inherit !important; -webkit-text-fill-color: inherit !important; font-size: 15px; }
-html body .st-tripadvisor__actions .st-tripadvisor__link:not(.st-tripadvisor__link--outline) {
-  background: #4c3021 !important;
-  color: #fff7eb !important;
-  -webkit-text-fill-color: #fff7eb !important;
-}
-html body .st-tripadvisor__link:is(:hover, :focus-visible) { background: #f2e2cb !important; }
-html body .st-tripadvisor__actions .st-tripadvisor__link:not(.st-tripadvisor__link--outline):is(:hover, :focus-visible) { background: #65402d !important; }
-html body #main-content .st-tripadvisor__actions .st-tripadvisor__link:focus-visible { outline: 3px solid #764225 !important; outline-offset: 4px !important; }
+html body .st-tripadvisor__actions { padding-top: 14px; border-top: 1px solid #b99672; }
 html body .st-tripadvisor__arrival {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
@@ -13118,24 +13129,22 @@ html body .st-tripadvisor__entrance img { display: block; width: 100%; height: c
   }
   html body .st-tripadvisor__entrance img { position: absolute; inset: 0; height: 100%; }
 }
-html body .st-tripadvisor__arrival p { margin: 0; color: #4e3527; font: 400 16px/1.55 var(--st-vietnamese); text-wrap: pretty; }
-html body .st-tripadvisor__arrival p + p { margin-top: 12px; }
-html body .st-tripadvisor__arrival p > [lang="vi"] { display: block; margin-top: 6px; font-size: 15px; }
 html body .st-tripadvisor__arrival .st-tripadvisor__hours {
+  margin-top: 0;
   padding-block-end: 12px;
   border-block-end: 1px solid #b99672;
   font-weight: 650;
   font-variant-numeric: lining-nums tabular-nums;
 }
 html body .st-tripadvisor__hours span { font-weight: 400; }
-html body .st-tripadvisor__arrival-links {
+html body :is(.st-tripadvisor__actions, .st-tripadvisor__arrival-links) {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 10px;
 }
-html body #main-content .st-tripadvisor__arrival-links a {
+html body #main-content :is(.st-tripadvisor__actions, .st-tripadvisor__arrival-links) a {
   display: grid;
   align-content: center;
   justify-items: center;
@@ -13145,14 +13154,20 @@ html body #main-content .st-tripadvisor__arrival-links a {
   min-block-size: 64px;
   padding: 8px 10px;
   border: 1px solid var(--st-control-outline);
-  color: #4e3020;
+  color: #352116;
+  -webkit-text-fill-color: currentColor;
   font: 600 16px/1.35 var(--st-vietnamese);
   overflow-wrap: anywhere;
   text-decoration: none;
 }
-html body #main-content .st-tripadvisor__arrival-links a > [lang="vi"] { font-size: 15px; font-weight: 500; }
-html body #main-content .st-tripadvisor__arrival-links a:is(:hover, :focus-visible) { background: #f2e2cb; }
-html body #main-content .st-tripadvisor__arrival-links a:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
+html body .st-tripadvisor__card a > [lang="vi"] { font-weight: 500; }
+html body #main-content :is(.st-tripadvisor__actions, .st-tripadvisor__arrival-links) a:is(:hover, :focus-visible) { background: #f2e2cb; }
+html body #main-content #st-tripadvisor-full-reviews { background: #4c3021; color: #fff7eb; }
+html body #main-content #st-tripadvisor-full-reviews:is(:hover, :focus-visible) { background: #65402d; }
+html body #main-content .st-tripadvisor__card a:focus-visible { outline: 3px solid #764225 !important; outline-offset: 3px !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .st-tripadvisor__card :is(a, button) { transition: background-color var(--st-control-duration) ease; }
+}
 
 html body .st-fitting-film {
   display: grid;
@@ -13599,7 +13614,6 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   html body .st-payment-gallery-suite__frame img { min-height: 520px !important; }
   html body .st-contact-page--v2 .st-contact-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   html body .st-gallery-numpad__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .stpr-ledger .stpr-next-steps { grid-template-columns: 1fr !important; }
 }
 
 @media (max-width: 760px) {
@@ -13742,10 +13756,7 @@ html body #st-home-v6 .st-home-v6__hero-copy.st-home-v6__rise {
 /* Make the hero photograph an explicit responsive LCP image. The former CSS
    background made the browser report the entire header as the LCP candidate
    and delayed its final paint on mobile. */
-html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission {
-  background-image: none !important;
-}
-html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-media {
+html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6__hero-media {
   position: absolute !important;
   z-index: 0 !important;
   inset: 0 !important;
@@ -13755,13 +13766,6 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-media {
   max-width: none !important;
   object-fit: cover !important;
   object-position: center !important;
-  pointer-events: none !important;
-}
-html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission::before {
-  content: "" !important;
-  position: absolute !important;
-  z-index: 1 !important;
-  inset: 0 !important;
   pointer-events: none !important;
 }
 html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-grid { position: relative !important; z-index: 2 !important; }
@@ -13915,6 +13919,7 @@ html body .st-guide-bilingual > p[lang="vi"] {
 html body .st-guide-next {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-auto-rows: 1fr;
   margin-top: 22px !important;
   gap: 12px !important;
 }
@@ -14062,7 +14067,7 @@ html body .st-info-hero__link, html body .st-info-next a { display: inline-flex 
 html body .st-info-hero__link span[lang="vi"], html body .st-info-next a span[lang="vi"] { color: inherit !important; }
 html body .st-info-hero__link:hover, html body .st-info-hero__link:focus-visible { background: #fff9f0 !important; color: #452618 !important; transform: translateY(-2px) !important; outline: 2px solid #9d6c48 !important; outline-offset: 3px !important; }
 html body .st-info-body { padding: clamp(70px, 9vw, 128px) 0 !important; }
-html body .st-info-section { display: grid !important; grid-template-columns: minmax(260px, .72fr) minmax(0, 1fr) !important; gap: clamp(34px, 7vw, 112px) !important; padding: clamp(42px, 5vw, 66px) 0 !important; border-top: 1px solid var(--info-rule) !important; }
+html body .st-info-section { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; padding: clamp(42px, 5vw, 66px) 0 !important; border-top: 1px solid var(--info-rule) !important; }
 html body .st-info-section .st-info-kicker { margin-bottom: 15px !important; font-size: 12px !important; }
 html body .st-info-section h2 { margin: 0 !important; color: var(--info-ink) !important; font: 500 clamp(34px, 3.7vw, 52px)/1.02 var(--st-wordmark) !important; }
 html body .st-info-section h2 span[lang="vi"] { display: block !important; margin-top: 10px !important; color: #7b492e !important; font: 550 .49em/1.22 var(--st-vietnamese) !important; }
@@ -14477,16 +14482,15 @@ html body .st-lux-page .st-lux-values .st-lux-value h3 span[lang="vi"] { color: 
    The inner grid owns spacing so legacy outer padding cannot push the CTA below the fold.
    A single translucent scrim provides contrast without a separate color band. */
 html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission {
-  background-color: #1d1a18 !important;
+  background: #1d1a18 !important;
   padding: 0 !important;
 }
-html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6__hero-media {
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-position: center !important;
-}
 html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
   background: linear-gradient(90deg, rgba(16, 12, 10, .74) 0%, rgba(18, 13, 11, .59) 40%, rgba(18, 13, 11, .22) 77%, rgba(18, 13, 11, .08) 100%) !important;
 }
 /* Corner guides echo a tailor's marking lines without covering the photograph. */
@@ -14629,12 +14633,17 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-actions .st-home-v6_
     font-size: clamp(30px, 9.7vw, 42px) !important;
   }
 }
+/* Keep each place name on one line without changing the wider hero. */
+@media (max-width: 360px) {
+  .st-home-v6__hero-copy { --st-eyebrow-size: 7.85vw; }
+}
 @media (max-width: 360px) and (max-height: 680px) {
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6__hero-grid {
-    padding-block-start: clamp(198px, 32svh, 216px) !important;
+    padding-block-start: clamp(177px, 31svh, 204px) !important;
   }
   html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-copy .st-home-v6__kicker {
-    font-size: clamp(18px, 5.55vw, 20px) !important;
+    font-size: clamp(20px, 6vw, 22px) !important;
+    line-height: 1.35 !important;
     letter-spacing: 0 !important;
     margin-block-end: 12px !important;
   }
@@ -14778,16 +14787,14 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
 /* Keep the same numerals and bilingual type on the payment overview and
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
-  --st-payment-copy: "S.T Vietnamese", var(--st-system-copy);
-  --st-vietnamese: var(--st-payment-copy);
-  font-family: var(--st-payment-copy);
+  font-family: var(--st-vietnamese);
   font-variant-numeric: lining-nums tabular-nums;
 }
 html body .st-payment-page--focused .st-payment-methods {
   padding-top: clamp(32px, 4.5vw, 66px) !important;
 }
 html body #main-content .st-payment-page--focused .st-page-kicker {
-  font-family: var(--st-payment-copy) !important;
+  font-family: var(--st-vietnamese) !important;
   font-weight: 600 !important;
   padding-inline-start: .7em;
   border-inline-start: 2px solid #ab7446;
@@ -14830,7 +14837,7 @@ html body #main-content .st-payment-topics a.st-showcase__action {
   border: 1px solid var(--st-control-outline);
   background: #fffaf3;
   color: #492b1b !important;
-  font: 600 var(--st-reading-size)/1.4 var(--st-payment-copy) !important;
+  font: 600 var(--st-reading-size)/1.4 var(--st-vietnamese) !important;
   text-decoration: none;
   text-align: center;
   text-wrap: balance;
@@ -14964,7 +14971,8 @@ html body .st-payment-networks li {
   padding-block: 13px;
   border-block-start: 1px solid #ddc4a9;
   color: #473127 !important;
-  font: 600 var(--st-reading-size)/1.5 var(--st-payment-copy) !important;
+  font: 600 var(--st-reading-size)/1.5 var(--st-vietnamese) !important;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 .st-payment-networks li > span,
@@ -14972,8 +14980,11 @@ html body .st-payment-networks li span[lang="vi"] {
   display: block;
   margin-block-start: .4em;
   color: #674c3d !important;
-  font: 400 .94em/1.55 var(--st-payment-copy);
+  font: 400 .94em/1.55 var(--st-vietnamese);
 }
+/* A translated network description is nested inside the English description.
+   Apply the size step only once and keep both lines above the reading floor. */
+.st-payment-networks li > span:has([lang]) { font-size: 1em; }
 html body .st-payment-networks a:any-link {
   display: inline-grid;
   place-items: center;
@@ -15036,7 +15047,7 @@ html body #main-content .st-payment-library__links a {
   border: 1px solid #8d6448;
   background: #fffaf3;
   color: #492b1b !important;
-  font: 600 var(--st-reading-size)/1.4 var(--st-payment-copy) !important;
+  font: 600 var(--st-reading-size)/1.4 var(--st-vietnamese) !important;
   text-wrap: pretty;
   overflow-wrap: anywhere;
   text-decoration: none !important;
@@ -15046,7 +15057,7 @@ html body #main-content .st-payment-library__links a [lang="vi"] {
   display: block;
   margin-block-start: 3px;
   color: #66432d !important;
-  font: 500 .94em/1.45 var(--st-payment-copy) !important;
+  font: 500 .94em/1.45 var(--st-vietnamese) !important;
 }
 html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) {
   background: #f2e2ce;
@@ -15062,7 +15073,7 @@ html body #main-content .st-payment-methods__action {
   padding: 12px 16px !important;
   border-color: var(--st-control-outline) !important;
   box-shadow: none !important;
-  font: 600 var(--st-reading-size)/1.4 var(--st-payment-copy) !important;
+  font: 600 var(--st-reading-size)/1.4 var(--st-vietnamese) !important;
   letter-spacing: normal !important;
   text-wrap: balance;
 }
@@ -15123,7 +15134,7 @@ html body .st-payment-topics ul { grid-template-columns: repeat(4, minmax(0, 1fr
 @media (max-width: 380px) {
   html body .st-client-care__topics ul { grid-template-columns: minmax(0, 1fr); }
 }
-html body .st-client-care .st-info-section { padding: 28px 0 !important; gap: 24px !important; grid-template-columns: minmax(0, 1fr) !important; }
+html body .st-client-care .st-info-section { padding: 28px 0 !important; }
 html body .st-client-care :is(.st-info-section, .st-info-section__heading)[id] { scroll-margin-block-start: 110px; }
 html body .st-client-care .st-info-section h2 { font-size: clamp(27px, 2.6vw, 36px) !important; font-weight: 500 !important; line-height: 1.15 !important; }
 html body .st-client-care .st-info-section__copy p { margin-bottom: 14px !important; font-size: var(--st-reading-size) !important; line-height: 1.72 !important; overflow-wrap: anywhere; }
@@ -15252,12 +15263,16 @@ html body #main-content .st-contact-map__actions > a {
   min-block-size: 64px;
   margin: 0 !important;
   padding: 9px 8px !important;
-  border: 1px solid var(--st-control-outline-light) !important;
+  border: 1px solid var(--st-control-outline) !important;
+  color: #4e3020 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: #fff6e9 !important;
   row-gap: 2px;
   text-align: center;
   font: 600 var(--st-control-label-size)/1.4 var(--st-vietnamese) !important;
   text-decoration: none !important;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 html body #main-content .st-contact-map__actions > a > [lang="vi"] {
   color: inherit !important;
@@ -15945,13 +15960,13 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__eyebrow {
 /* Navigation and social labels remain legible at the end of every page. */
 html body .st-footer-v7.st-footer-v8 :is(.st-footer-v7__nav, .st-footer-v7__visit) h3,
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__social-label {
-  font-size: 16px !important;
-  letter-spacing: .08em !important;
+  font-size: 18px !important;
+  letter-spacing: .06em !important;
   line-height: 1.5 !important;
 }
 html body .st-footer-v7.st-footer-v8 :is(.st-footer-v7__nav, .st-footer-v7__visit) h3 [lang="vi"],
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__social-label span[lang="vi"] {
-  font-size: 15px !important;
+  font-size: 16px !important;
   letter-spacing: .02em !important;
   line-height: 1.5 !important;
 }
@@ -15999,7 +16014,7 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview .st-footer-v7__m
   line-height: 1.4 !important;
   text-align: center;
 }
-html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview { max-width: none !important; }
+html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview { position: relative; max-width: none !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview .st-footer-v7__map [lang="vi"] {
   margin: 0 !important;
   color: inherit !important;
@@ -16039,6 +16054,8 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview .st-footer-v7__m
 /* Give each language the full editorial content track at every viewport. */
 html body #main-content .st-prose-pair {
   display: grid !important;
+  grid-column: 1 / -1;
+  min-inline-size: 0;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 1.25vw, 18px);
   width: 100% !important;
@@ -16393,14 +16410,16 @@ html body #main-content .st-service-page--folio .st-service-commission-map__cata
   margin-top: auto;
 }
 html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__cloth h3 {
+  overflow-wrap: anywhere;
   font-size: clamp(19px, 1.8vw, 25px) !important;
   line-height: 1.25 !important;
 }
 html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__cloth, .st-lux-value) p {
   font-size: 16px !important;
 }
-html body #main-content .st-lux-page.st-lux-about .st-lux-provenance__cloth--silk p[lang="vi"] {
-  color: #ffdeb4 !important;
+html body #main-content .st-lux-provenance__cloth :is(p, h3 > span)[lang="vi"] {
+  color: #ffe2bd !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-lux-page.st-lux-about :is(.st-lux-provenance__cloth, .st-lux-value) h3 > [lang="vi"],
 html body #main-content #st-pricing-v5.stpr-ledger .stpr-card h2 > [lang="vi"] {
@@ -16520,7 +16539,6 @@ html body #main-content .st-guide-sources > a:is(:hover, :focus-visible) { backg
 
 /* Let keyboard users reach the direct links before entering either embed. */
 html body #main-content :is(.st-contact-map, .st-tripadvisor__embed) { position: relative; }
-html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview { position: relative; }
 html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip),
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > .st-skip-link {
   position: absolute;
@@ -16627,16 +16645,9 @@ html body #main-content #st-showroom-map-note > [lang] {
 html body #main-content #st-showroom-map-note > [lang="vi"] { margin-block-start: 12px; }
 html body #main-content .st-contact-map__arrival {
   margin-block-start: clamp(16px, 2vw, 24px);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-@media (max-width: 720px) {
-  html body #main-content .st-contact-map__arrival { grid-template-columns: minmax(0, 1fr); }
-}
-html body #main-content .st-contact-map__actions > a {
-  color: #4e3020 !important;
-  -webkit-text-fill-color: #4e3020 !important;
-  border-color: var(--st-control-outline) !important;
-  background: #fff6e9 !important;
+@media (min-width: 981px) {
+  html body #main-content .st-contact-map__arrival { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 html body #main-content .st-contact-map__actions > a:is(:hover, :focus-visible) { background: #f2e2cb !important; }
 html body #main-content .st-contact-map__actions > :is(#st-showroom-map-directions, [href="#st-contact-channel-title"]) {
@@ -17179,7 +17190,8 @@ html body #main-content .st-gallery-numpad__card:is(:target, :has(:target)) {
 .st-work-search[data-photo-index] .st-work-search__field {
   grid-template-columns: minmax(175px, 1fr) minmax(0, 1.5fr) minmax(264px, 1.2fr) minmax(92px, auto);
 }
-html body #main-content .st-work-search :is(label, button, input, select, a, [role="status"], [lang="vi"]) {
+/* The shared face must not outrank label sizing or the local input font. */
+html body #main-content .st-work-search :where(label, button, input, select, a, [role="status"], [lang="vi"]) {
   font: 500 18px/1.45 var(--st-wordmark) !important;
   letter-spacing: .01em !important;
   text-transform: none !important;
@@ -17187,7 +17199,7 @@ html body #main-content .st-work-search :is(label, button, input, select, a, [ro
   -webkit-text-fill-color: currentColor !important;
   margin: 0;
 }
-html body #main-content .st-work-search label { font-size: clamp(22px, 2.2vw, 27px) !important; }
+html body #main-content .st-work-search label { font-size: clamp(22px, 2.2vw, 27px) !important; line-height: 1.2 !important; }
 html body #main-content .st-work-search [lang="vi"] {
   display: block;
   font: 400 15px/1.55 var(--st-vietnamese) !important;
@@ -17209,6 +17221,7 @@ html body #main-content .st-work-search :is(input, select, button, a) {
 }
 html body #main-content .st-work-search :is(input, select) {
   font: 400 16px/1.5 var(--st-vietnamese) !important;
+  letter-spacing: normal !important;
   align-self: stretch;
   scroll-margin-block-start: 172px;
 }

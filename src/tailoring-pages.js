@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/kiem-tra-chu-theu/",
+    source: "GuideInitials.html",
+    labels: ["Checking initials before embroidery", "Kiểm tra chữ trước khi thêu"],
+    title: "Shirt Monograms | Checking Initials and Placement | S.T Tailor",
+    description: "Planning initials on a shirt cuff? Check the spelling, Vietnamese accents, thread colour and position with the tailor before the first stitch.",
+    descriptionVi: "Trước khi thêu chữ lên măng sét sơ mi, hãy đối chiếu thứ tự chữ cái, dấu tiếng Việt, màu chỉ và vị trí khi mặc áo khoác.",
+    image: "/media/2026/12/st-tailor-white-pleated-shirt-cuff-fold.webp",
+    imageAlt: "Side view of a white dress shirt cuff held in a loop, with a fine weave along the folded edge. | Măng sét sơ mi lễ phục trắng nhìn nghiêng, uốn thành vòng để lộ vân dệt nhỏ ở mép gập."
+  },
+  {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/",
+    source: "GuideColourOnDelivery.html",
+    labels: ["When the cloth looks different on arrival", "Khi màu vải nhận được khác mẫu đã chọn"],
+    title: "When a Garment Looks Different from the Swatch | S.T Tailor",
+    description: "How to compare a garment with your original swatch, photograph a difference in colour or weave and ask S.T Tailor to review the order after delivery.",
+    descriptionVi: "Cách đặt mẫu cạnh trang phục vừa nhận, chụp chỗ khác màu hoặc vân dệt và nhờ S.T Tailor đối chiếu với mã vải trên đơn may.",
+    image: "/media/2026/12/st-tailor-grey-pinstriped-swatch-in-book.webp",
+    imageAlt: "Evenly spaced pale pinstripes on a mid-grey swatch inside the open Vitale Barberis Canonico book. | Những đường sọc sáng mảnh cách đều trên mẫu vải xám vừa trong sổ Vitale Barberis Canonico đang mở."
+  },
+  {
     route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/",
     source: "GuideChangeLining.html",
     labels: ["Changing the lining or inside pocket", "Đổi lớp lót hoặc túi trong áo khoác"],

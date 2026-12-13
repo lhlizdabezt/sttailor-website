@@ -14,6 +14,27 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+How much of a shirt’s pattern shows with the collar open? Where does the lining meet the pocket inside a jacket? These six pairs of photographs show the details as a garment moves.
+
+Mở khuy cổ sơ mi thì thấy được bao nhiêu họa tiết? Bên trong áo khoác, đường viền túi gặp lớp lót ở đâu? Sáu cặp ảnh dưới đây giúp bạn xem từng chi tiết khi mặc và khi mở áo.
+
+- [Cranes and blossoms on a black jacket lining · Hạc và hoa trên lớp lót áo đen](https://sttailor.com/san-pham/ao-khoac-den-lot-do/hoa-tiet-hac-tren-hai-vat-ao/)
+- [Pink stripes and blue checks at the collar · Sọc hồng và ca rô xanh ở cổ sơ mi](https://sttailor.com/du-an/phoi-co-so-mi-voi-ve-ao/soc-hong-va-ca-ro-xanh/)
+- [Two red accents on an ivory suit · Hai điểm nhấn đỏ trên bộ suit màu ngà](https://sttailor.com/san-pham/suit-nu-trang/khuyet-do-va-co-chu-v/)
+- [Grey checks between navy and rose · Áo ca rô xám giữa hai áo xanh navy và hồng](https://sttailor.com/du-an/chi-tiet-khong-gian-nha-may/ao-ca-ro-xam-giua-xanh-va-hong/)
+- [Crimson lining at the lapels and hem · Lớp lót đỏ thẫm ở ve và lai áo](https://sttailor.com/du-an/chi-tiet-ve-va-lop-lot/mau-do-o-ve-va-lai-ao/)
+- [How two jackets close · Cách hai vạt áo khép lại](https://sttailor.com/du-an/phom-ao-khoac/hai-vat-ao-xam-va-xanh-navy/)
+
+### Client Care · Chăm sóc khách hàng
+
+- [Checking initials before embroidery · Kiểm tra chữ trước khi thêu](https://sttailor.com/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/kiem-tra-chu-theu/)
+- [Comparing a garment with a fabric swatch · Đối chiếu trang phục với mẫu vải](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/)
+
+[Browse the fifteen albums · Xem 15 bộ ảnh](https://sttailor.com/gallery/) · [Visit the showroom · Đến nhà may](https://sttailor.com/lien-he/)
+
+<details>
+<summary>More garments, fittings and guides · Trang phục, thử đồ và hướng dẫn khác</summary>
+
 - [Fine checks on a grey jacket back · Đường ca rô trên lưng áo khoác xám](https://sttailor.com/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/)
 - [A silver-grey lapel and waistcoat · Ve áo và cổ ghi lê xám bạc](https://sttailor.com/san-pham/suit-ba-manh-xam-bac/mep-ve-ao-va-co-chu-v-ghi-le/)
 - [Shirt and jacket buttonholes · Khuyết trên sơ mi và áo khoác](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/khuyet-co-so-mi-va-than-ao-khoac/)
@@ -235,6 +256,8 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - [Arrange delivery of a tailored garment](https://sttailor.com/cham-soc-khach-hang/sap-xep-giao-trang-phuc/)
 - [Check a delayed garment delivery](https://sttailor.com/cham-soc-khach-hang/sap-xep-giao-trang-phuc/van-don-chua-cap-nhat/)
 - [Aftercare and minor repairs](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/)
+
+</details>
 
 ## URL behaviour
 

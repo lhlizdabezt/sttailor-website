@@ -87,3 +87,56 @@ test("crossing the layout breakpoint resets the menu and keeps desktop links ava
   menu.resize(true);
   assert.equal(menu.nav.inert, true);
 });
+
+function pageSearch() {
+  let tool;
+  const element = { addEventListener() {}, replaceChildren() {}, value: "" };
+  const records = [
+    ["/dam/", "Red dress", "Đầm đỏ"],
+    ["/dam-navy/", "Dark navy jacket", "Áo khoác xanh đậm"],
+    ["/vai/", "Grey cloth", "Vải xám"],
+    ["/vai-ao/", "Shirt shoulders", "Vai áo sơ mi"],
+    ["/lien-he/", "Contact", "Liên hệ"],
+    ["/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/", "Checking colour", "Đối chiếu màu vải"]
+  ];
+  const directory = {
+    ...element, closest() { return directory; }, querySelector() { return directory; },
+    querySelectorAll: () => records.map(([pathname, en, vi]) => ({
+      pathname, firstChild: { textContent: en }, querySelector: () => ({ textContent: vi })
+    }))
+  };
+  const document = {
+    querySelector: selector => selector === "[data-directory-finder]" ? directory : null,
+    querySelectorAll: () => [], addEventListener() {},
+    modelContext: { registerTool(value) { tool = value; } }
+  };
+  runInNewContext(source, { document, window: { addEventListener() {} } });
+  return query => tool.execute({ query });
+}
+
+test("directory and assistant retain Vietnamese meaning with optional tone marks", () => {
+  const find = pageSearch();
+  for (const query of ["đầm", "ĐẦM ĐỎ", "đầm đỏ".normalize("NFD"), "red dresses"]) {
+    assert.equal(find(query).total, 1);
+    assert.equal(find(query).pages[0].vi, "Đầm đỏ");
+  }
+  assert.equal(find("đậm").pages[0].en, "Dark navy jacket");
+  assert.equal(find("đầm đậm").total, 0);
+  assert.equal(find("dam").total, 2);
+  assert.equal(find("vai").total, 3);
+  assert.equal(find("vải").total, 2);
+  assert.equal(find("gray").pages[0].vi, "Vải xám");
+});
+
+test("directory respects exact paths and bilingual directions and order questions", () => {
+  const find = pageSearch();
+  for (const query of ["xe buýt", "bản đồ", "public transport", "gio mo cua"]) {
+    assert.equal(find(query).pages[0].url, "https://sttailor.com/lien-he/");
+  }
+  for (const query of ["sai màu vải", "fabric color mismatch", "nhận đồ sai màu"]) {
+    assert.equal(find(query).pages[0].vi, "Đối chiếu màu vải");
+  }
+  assert.equal(find("https://sttailor.com/dam-navy/index.md#detail").total, 1);
+  assert.equal(find("/dam/").total, 1);
+  assert.ok(find(" ").error);
+});
