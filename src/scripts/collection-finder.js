@@ -31,9 +31,15 @@ const bilingual = (en, vi) => {
   return [en, " ", translation];
 };
 
+// Keep the original spelling for words whose accents change the subject.
+// Plain keyboard input and the synonym rules above still use the folded text.
+const distinctWords = new Set("đầm đậm đỏ đồ đo độ vải cổ có cỡ cờ lá là lụa lót vạt nơ túi".split(" "));
+const spelling = value => value.normalize("NFC").toLowerCase().split(/[^\p{L}]+/u);
+
 function record(href, en, vi, details = "") {
   const titles = [fold(en), fold(vi)];
-  return { href, en, vi, titles, text: ` ${titles.join(" ")} ${fold(details)} ` };
+  const original = new Set(spelling(vi + " " + details).filter(word => distinctWords.has(word)));
+  return { href, en, vi, titles, original, text: ` ${titles.join(" ")} ${fold(details)} ` };
 }
 
 async function loadCollection() {
@@ -70,7 +76,9 @@ let request = 0;
 
 // One shared on-demand download. A failed request can be retried by either
 // the visible search field or the browser tool without reloading the page.
-async function findMatches(query, scope = "") {
+async function findMatches(value, scope = "") {
+  const query = fold(value);
+  const exact = spelling(value).filter(word => distinctWords.has(word));
   const items = await (collection ??= loadCollection().catch(error => {
     collection = undefined;
     throw error;
@@ -83,6 +91,7 @@ async function findMatches(query, scope = "") {
   const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
     : titles.some(title => title.includes(query)) ? 1 : 2;
   const results = items.filter(item => (!scope || item.href.startsWith(scope + "#")) &&
+    exact.every(word => item.original.has(word)) &&
     words.every(word => item.text.includes(word)));
   return results.sort((a, b) => rank(a) - rank(b));
 }
@@ -108,7 +117,7 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
           return { error: "Choose a listed Gallery album path." };
         }
         try {
-          const found = await findMatches(query, input.album);
+          const found = await findMatches(text, input.album);
           return {
             total: found.length,
             photos: found.slice(0, 8).map(({ en, vi, href, showcase }) => ({
@@ -170,7 +179,7 @@ async function update() {
     status.append(...bilingual("Searching the albums…", "Đang tìm trong các album…"));
   }
   try {
-    const found = await findMatches(query, scope);
+    const found = await findMatches(field.value, scope);
     if (current !== request) return;
     matches = found;
     display();

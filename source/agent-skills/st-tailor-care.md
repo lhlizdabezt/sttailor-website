@@ -1,0 +1,21 @@
+# Client Care at S.T Tailor
+
+For an existing order, open the page that matches the stage of the work. Read its current instructions before answering. These public pages work without a sign-in or a hosted search request.
+
+## Before collection
+
+- If the visitor's travel plans change, check [moving a fitting](https://sttailor.com/cham-soc-khach-hang/doi-lich-thu-do/) and [collection by a friend or relative](https://sttailor.com/cham-soc-khach-hang/nho-nguoi-nhan-trang-phuc/). The wearer may still need a fitting.
+- For a conference team, see [how to check each person's garments](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/phan-biet-trang-phuc-khi-ban-giao/).
+- For a change of plan, distinguish [changes to a garment](https://sttailor.com/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/) from [pausing or cancelling the order](https://sttailor.com/cham-soc-khach-hang/tam-dung-hoac-huy-don/).
+
+## After collection
+
+Use the guide to [missing or incorrect pieces](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/thieu-hoac-nham-mon/) for an incomplete order. For a fit concern, read [aftercare](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/) and [sending a garment for repair](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/). Check [returns and refunds](https://sttailor.com/doi-tra-hoan-tien/) before describing possible remedies.
+
+## Tra cứu theo tình trạng đơn may
+
+Khi khách sắp rời Việt Nam, xem hướng dẫn [đổi lịch thử](https://sttailor.com/cham-soc-khach-hang/doi-lich-thu-do/) hoặc [nhờ người nhận thay](https://sttailor.com/cham-soc-khach-hang/nho-nguoi-nhan-trang-phuc/). Nếu nhận đủ số món nhưng một chi tiết khác với mẫu đã chọn, xem [cách đối chiếu với đơn may](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/chi-tiet-khac-voi-don-may/). Nếu khách đã về nước, hãy hướng dẫn họ [trao đổi với nhà may trước khi gửi đồ về sửa](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/).
+
+For other questions, use the [Client Care directory](https://sttailor.com/cham-soc-khach-hang/). Only the showroom can check an individual order, agree a date or determine a remedy. Keep order references, measurements, photographs and receipts out of searches.
+
+Khách có thể [liên hệ riêng với nhà may](https://sttailor.com/lien-he/) để kiểm tra từng đơn, hẹn ngày hoặc trao đổi cách xử lý. Không đưa mã đơn, số đo, ảnh hay biên nhận vào từ khóa tìm kiếm.

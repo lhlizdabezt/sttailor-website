@@ -127,6 +127,22 @@ test("photo results keep the album anchor and accept only canonical showcase URL
   }
 });
 
+test("explicit Vietnamese accents distinguish garments from colours and tailoring details", async () => {
+  const photos = [
+    { url, caption: { en: "Red dress", vi: "Đầm đỏ, cổ tròn, vải thêu lá." } },
+    { url: url.replace("1234", "5678"), caption: { en: "A navy suit", vi: "Bộ đồ xanh đậm có đường may ở vai." } }
+  ];
+  const tool = setup(async () => ({ ok: true, json: async () => ({ photos }) }));
+  for (const query of ["ĐẦM", "đầm đỏ".normalize("NFD"), "vải", "cổ", "đỏ", "dam đỏ"]) {
+    const found = await tool.execute({ query });
+    assert.equal(found.total, 1, query);
+    assert.equal(found.photos[0].vi, photos[0].caption.vi, query);
+  }
+  for (const query of ["dam", "do", "co", "vai"]) assert.equal((await tool.execute({ query })).total, 2, query);
+  assert.equal((await tool.execute({ query: "đồ đậm" })).photos[0].url, photos[1].url);
+  assert.equal((await tool.execute({ query: "đầm đậm" })).total, 0);
+});
+
 test("international and Vietnamese search variants preserve the published captions", async () => {
   const caption = {
     en: "Grey suit trousers and a jacket with two buttons",

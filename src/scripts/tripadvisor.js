@@ -22,7 +22,15 @@ let readingLink;
 // The provider can rebuild its list while a visitor is reading a review
 // link. Only restore focus while this document still owns the keyboard.
 reviewSnippets.addEventListener("focusin", (event) => {
-  readingLink = event.target.closest(".widSSPBullet a[href]");
+  const link = event.target.closest(".widSSPBullet a[href]");
+  // A refresh may recycle the focused anchor for a different guest. Keep
+  // its identity at focus time, before the provider rewrites the href.
+  readingLink = link && {
+    link,
+    reviewId: link.pathname.match(/-r(\d+)\b/)?.[1],
+    href: link.href,
+    title: visibleReviewTitle(link.closest("li")?.querySelector(".widSSPQuote"))
+  };
 });
 window.addEventListener("blur", () => { readingLink = null; });
 document.addEventListener("pointerdown", () => { readingLink = null; }, true);
@@ -30,20 +38,22 @@ document.addEventListener("pointerdown", () => { readingLink = null; }, true);
 function keepReviewPosition(heading, titles) {
   if (!readingLink || !document.hasFocus()) return;
   const active = document.activeElement;
-  if (active !== readingLink && active !== document.body) {
+  if (active !== readingLink.link && active !== document.body) {
     readingLink = null;
     return;
   }
-  if (titles.some(({ link }) => link === readingLink)) {
-    if (active !== readingLink) readingLink = null;
+  const { link, reviewId, href, title } = readingLink;
+  const sameReview = reviewId
+    ? titles.find((row) => row.reviewId === reviewId)
+    : titles.find((row) => row.link === link && row.link.href === href && row.title === title);
+  if (sameReview?.link === link) {
+    if (active !== link) readingLink = null;
     return;
   }
-  const reviewId = readingLink.pathname.match(/-r(\d+)\b/)?.[1];
   readingLink = null;
   if (!titles.length) return;
-  const replacement = reviewId && titles.find((row) => row.reviewId === reviewId);
   // Never give a different client's review the focus of the removed link.
-  (replacement?.link ?? heading).focus({ preventScroll: true });
+  (sameReview?.link ?? heading).focus({ preventScroll: true });
 }
 
 function addVietnameseLabel(element, translation) {
@@ -174,7 +184,7 @@ function updateWidget() {
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
-      titles.push({ item, link, reviewId, length: Array.from(title).length });
+      titles.push({ item, link, reviewId, title, length: Array.from(title).length });
       if (reviewId) seenReviewIds.add(reviewId);
     }
     if (!quote) continue;

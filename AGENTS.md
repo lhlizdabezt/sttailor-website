@@ -19,3 +19,4 @@
 - For publication dates, compare the visible English and Vietnamese dates, sitemap, search index and Atom entries. Test midnight in Ho Chi Minh City and preserve stable IDs when an article changes.
 - Compare image preview URLs with the deployed media manifest. Check the opening photograph and both captions when a crop changes. For discovery header changes, verify that GET and HEAD resolve to the same targets without duplicate links in both serving modes.
 - Check new Client Care articles through both their parent page and the Client Care directory with scripts disabled. Match the visible links to the structured list. Keep fibre, origin and finish claims specific to the documented cloth.
+- Check Gallery searches with both accented and unaccented input. Verify that “đầm” and “đậm” stay distinct, including with decomposed Unicode. The visible search and the browser tool must return the same results for each spelling.

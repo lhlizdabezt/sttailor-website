@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/",
+    source: "GuideChangeLining.html",
+    labels: ["Changing the lining or inside pocket", "Đổi lớp lót hoặc túi trong áo khoác"],
+    title: "Changing a Jacket Lining or Inside Pocket | S.T Tailor",
+    description: "Ask about changing a lining after ordering a jacket. Check whether the cloth has been cut, whether the pocket can move and how this affects the next fitting.",
+    descriptionVi: "Những điều cần hỏi khi muốn đổi lót hoặc dời túi trong sau khi đặt may áo khoác, từ phần vải đã cắt đến chi phí và lịch thử tiếp theo.",
+    image: "/media/2026/12/st-tailor-ivory-welts-in-silver-grey-jacket.webp",
+    imageAlt: "A pair of ivory welts frames an inside pocket where the silver-grey facing meets the fan-patterned lining. | Hai viền màu ngà ôm lấy miệng túi trong, ngay chỗ nẹp áo xám bạc tiếp giáp lớp lót họa tiết hình quạt."
+  },
+  {
+    route: "/cham-soc-khach-hang/thu-do-khi-ngoi/thu-ao-voi-the-hoi-nghi/",
+    source: "GuideConferenceBadge.html",
+    labels: ["Trying a jacket with a conference badge", "Thử áo khoác cùng thẻ hội nghị"],
+    title: "Trying a Suit with a Conference Badge | S.T Tailor",
+    description: "Check where a badge, clip or lanyard sits on a suit jacket. Try the jacket seated and standing before a conference or delegation photograph.",
+    descriptionVi: "Thử áo khoác với thẻ cài hoặc dây đeo khi ngồi và đứng. Kiểm tra ve áo, túi ngực và vị trí thẻ trước buổi họp hoặc buổi chụp ảnh của đoàn.",
+    image: "/media/2026/12/st-tailor-tailor-guides-navy-lapel-at-chest.webp",
+    imageAlt: "The tailor adjusts the navy lapels over a dark crew-neck shirt while the client keeps his arms down. | Thợ may chỉnh hai ve áo navy trên nền áo thun cổ tròn sẫm màu khi khách buông tay."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-tui-quan-tay/",
     source: "GuideTrouserPocketRepair.html",
     labels: ["A torn trouser pocket", "Khi túi quần tây bị rách"],

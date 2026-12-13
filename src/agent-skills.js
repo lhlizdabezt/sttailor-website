@@ -8,6 +8,10 @@ export const publicSkills = [
   {
     name: "st-tailor-photos",
     description: "Find S.T Tailor garments and details in the bilingual photograph index and open the relevant Gallery image and garment or project page."
+  },
+  {
+    name: "st-tailor-care",
+    description: "Find bilingual guidance on an existing S.T Tailor order, from changing a fitting to checking a delivery or arranging a repair."
   }
 ].map(skill => ({ ...skill, type: "skill-md", url: `/.well-known/agent-skills/${skill.name}/SKILL.md` }));
 

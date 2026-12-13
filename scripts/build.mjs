@@ -2452,7 +2452,7 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 
 [Public access without sign-in / Truy cập không cần đăng nhập](https://sttailor.com/auth.md)
 
-[Read-only guides for visits and photograph searches / Hướng dẫn tra cứu thông tin đến nhà may và tìm ảnh](https://sttailor.com${skillIndexPath})
+[Showroom, photograph and Client Care guides / Hướng dẫn đến nhà may, tìm ảnh và tra cứu dịch vụ chăm sóc khách hàng](https://sttailor.com${skillIndexPath})
 
 [Guide and API directory / Danh mục hướng dẫn và API](https://sttailor.com${ardPath}) · [Website access for personal agents / Quyền truy cập trang web dành cho trợ lý cá nhân](https://sttailor.com${poppyPath})
 

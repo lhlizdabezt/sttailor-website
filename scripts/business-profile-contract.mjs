@@ -85,8 +85,12 @@ export function showroomMapFailures(html, footer, route) {
       !frame.includes(`src="${showroomMapEmbed}"`) || !frame.includes(`title="${showroomMapTitle}"`)) {
     failures.push("Google Maps must use the approved pin, descriptive title, supported dimensions, lazy loading and fullscreen");
   }
-  if (contact && html.split(`href="${showroomWalkingUrl.replaceAll("&", "&amp;")}"`).length !== 3) {
-    failures.push("Provide walking directions to the showroom pin in both languages");
+  if (contact) {
+    const walkingHref = `href="${showroomWalkingUrl.replaceAll("&", "&amp;")}"`;
+    const links = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].filter(([link]) => link.includes(walkingHref));
+    if (links.length !== 1 || !/Walking directions[\s\S]*?lang="vi">Chỉ đường đi bộ/.test(links[0][1])) {
+      failures.push("Use one bilingual walking-directions link to the showroom pin");
+    }
   }
   if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||
       !frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||

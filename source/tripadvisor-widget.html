@@ -107,6 +107,10 @@
       text-wrap: balance;
     }
     #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 1.125rem/1.45 var(--review-vietnamese); }
+    #TA_selfserveprop383 .st-tripadvisor__review-heading:focus-visible {
+      outline-offset: 4px !important;
+      background: var(--review-quote);
+    }
     #TA_selfserveprop383 .st-tripadvisor__review-heading::before {
       content: "";
       justify-self: center;
@@ -224,7 +228,12 @@
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet > li :is([hidden], [inert], [aria-hidden="true"]) {
       display: none !important;
     }
-    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:focus-visible { outline-offset: -3px !important; }
+    #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:focus-visible {
+      outline-offset: -4px !important;
+      text-decoration-color: currentColor;
+      text-decoration-thickness: .09em;
+      background: var(--review-paper);
+    }
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:not(.widSSPClickWrap)::after {
       content: "↗" / "";
       /* Keep the external-link symbol out of the text line. Both vendor
@@ -318,6 +327,13 @@
       }
       #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:is(:hover, :focus-visible)::after {
         transform: translate(1px, -1px);
+      }
+    }
+    @media (prefers-contrast: more) {
+      :root { --review-ink: #21150f; --review-ink-soft: #352116; --review-rule: #795035; }
+      #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:not(.widSSPClickWrap) {
+        text-decoration-color: currentColor;
+        text-decoration-thickness: .09em;
       }
     }
     @media (forced-colors: active) {

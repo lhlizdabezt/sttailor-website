@@ -30,6 +30,13 @@ const guideTopics = {
       "Show me photographs of navy jackets made by S.T Tailor.",
       "Tôi có thể xem ảnh chi tiết lớp lót áo ở đâu?"
     ]
+  },
+  "st-tailor-care": {
+    displayName: "S.T Tailor Client Care",
+    representativeQueries: [
+      "Can a friend collect my suit on my behalf?",
+      "Tôi đã về nước và muốn gửi áo về nhà may để sửa thì cần làm gì?"
+    ]
   }
 };
 const resourceCatalog = {
