@@ -14,6 +14,12 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Fine checks on a grey jacket back · Đường ca rô trên lưng áo khoác xám](https://sttailor.com/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/)
+- [A silver-grey lapel and waistcoat · Ve áo và cổ ghi lê xám bạc](https://sttailor.com/san-pham/suit-ba-manh-xam-bac/mep-ve-ao-va-co-chu-v-ghi-le/)
+- [Shirt and jacket buttonholes · Khuyết trên sơ mi và áo khoác](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/khuyet-co-so-mi-va-than-ao-khoac/)
+- [Vietnamese silk under a wool jacket · Thử sơ mi lụa cùng áo khoác len](https://sttailor.com/du-an/khach-hang-quoc-te/thu-so-mi-lua-voi-ao-khoac-len/)
+- [Comparing shirts after washing · So sánh hai chiếc sơ mi sau khi giặt](https://sttailor.com/cham-soc-khach-hang/dat-may-tiep/so-sanh-so-mi-sau-khi-giat/)
+
 - [Pocket welts on a red lining · Viền túi trên nền lót đỏ](https://sttailor.com/san-pham/ao-khoac-den-lot-do/hai-kieu-vien-tui-trong/)
 - [The curved hem of a sand jacket · Gấu cong của áo khoác màu cát](https://sttailor.com/san-pham/ao-khoac-mau-cat-ve-chu-k/tui-duoi-va-gau-ao/)
 - [Opening a double-breasted jacket · Mở khuy áo khoác hai hàng khuy](https://sttailor.com/san-pham/suit-navy-hai-hang-khuy/hai-than-truoc-khi-mo-khuy/)

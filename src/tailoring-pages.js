@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/dat-may-tiep/so-sanh-so-mi-sau-khi-giat/",
+    source: "GuideCompareShirts.html",
+    labels: ["Comparing shirts after washing", "So sánh hai chiếc sơ mi sau khi giặt"],
+    title: "Checking Shirt Fit After Washing | S.T Tailor Client Care",
+    description: "Compare a favourite shirt with a new one at the collar, cuff and shoulder. See what to bring to S.T Tailor before adjusting the fit or placing a repeat order.",
+    descriptionVi: "Đối chiếu cổ áo, măng sét và vai của chiếc sơ mi thường mặc với áo mới. Xem cần mang gì đến S.T Tailor trước khi chỉnh phom hoặc đặt may tiếp.",
+    image: "/media/2026/12/st-tailor-white-pleated-shirt-cuff-fold.webp",
+    imageAlt: "Side view of a white dress shirt cuff with a fine weave along the folded edge | Măng sét sơ mi trắng nhìn nghiêng, lộ rõ thớ vải mịn dọc mép gấp"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/chi-tiet-khac-voi-don-may/",
     source: "GuideOrderDetail.html",
     labels: ["When a detail differs from your order", "Khi chi tiết khác với đơn may"],

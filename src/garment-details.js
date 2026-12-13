@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Fine checks across the back of a grey jacket", "Đường ca rô nhỏ trên lưng áo khoác xám"],
+    title: "Fine Checks on a Grey Jacket Back | S.T Tailor",
+    description: "Follow the fine checks on a grey jacket from the centre back seam to the curve of the armhole, then see what to look for at a jacket fitting in Ho Chi Minh City.",
+    summary: ["At a distance the jacket looks almost plain. Up close, fine pale lines cross the grey ground. They are easiest to follow beneath the collar, where the two halves of the back meet.", "Nhìn từ xa, chiếc áo khoác xám trông gần như trơn màu. Lại gần mới thấy những đường kẻ mảnh đan thành ô nhỏ. Dễ nhìn nhất là đoạn ngay dưới cổ áo, nơi hai nửa thân sau gặp nhau."],
+    details: [
+      ["From the collar to the waist",
+        "Từ cổ áo xuống eo",
+        "The white shirt draws a narrow arc above the grey collar. Below it, the centre seam runs through the checks. To judge the scale of this pattern from a swatch, hold it at shoulder height and step back from the mirror.",
+        "Một dải cổ sơ mi trắng cong nhẹ phía trên cổ áo khoác xám. Bên dưới, đường may giữa lưng chạy dọc qua các ô vải. Khi chọn vải, hãy đặt mẫu ngang vai rồi lùi lại trước gương để xem ô ca rô còn hiện rõ đến đâu."],
+      ["At the back of the armhole",
+        "Ở vòng nách sau",
+        "The second view follows the checks out towards the sleeve. The cloth turns over the shoulder here. At a fitting, reach forward as if taking a seat at a desk, then let your arms hang. Ask the tailor to look at any fold that remains beside the seam.",
+        "Ảnh thứ hai cho thấy những ô ca rô chạy về phía tay áo, nơi mặt vải ôm theo độ cong của vai. Khi thử, hãy đưa tay về trước như lúc ngồi vào bàn làm việc rồi buông tay. Nếu cạnh đường ráp vẫn còn nếp gấp, hãy nhờ thợ may xem lại vị trí ấy."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/", "/du-an/duong-cat-va-chi-tiet-may/duong-giua-lung-va-nep-xe/", "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/canh-hoa-tiet-ca-ro/", "/du-an/chi-tiet-ve-va-lop-lot/hai-kieu-det-tren-ao-xam/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["The centre seam and the sleeve seam", "Đường may giữa lưng và đường ráp tay"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-checked-jacket-collar-and-centre-seam.webp",
+        "A narrow band of white shirt shows above the grey jacket collar, with a straight seam down the centre of the checked back.",
+        "Cổ sơ mi trắng lộ một dải mảnh phía trên cổ áo khoác xám, bên dưới là đường may thẳng giữa lưng áo ca rô."],
+      ["/media/2026/12/st-tailor-grey-checks-at-back-armhole.webp",
+        "Fine grey checks follow the curve of the back towards the sleeve seam on a jacket shoulder.",
+        "Những đường ca rô nhỏ trên nền xám uốn theo dáng lưng đến đường ráp tay ở vai sau áo khoác."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-ba-manh-xam-bac/mep-ve-ao-va-co-chu-v-ghi-le/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["The lapel and waistcoat V of a silver-grey suit", "Mép ve áo và cổ chữ V của ghi lê trong bộ suit xám bạc"],
+    title: "Silver-Grey Suit Lapel and Waistcoat Neckline | S.T Tailor",
+    description: "Compare a silver-grey lapel beside a white shirt collar with the stitched V of the matching waistcoat against its ivory fan-patterned lining.",
+    summary: ["A small buttonhole picks out the line of the silver-grey lapel. Under the jacket, the waistcoat brings the same grey cloth closer to the shirt, with a fine row of stitches just inside the V.", "Một khuyết nhỏ nằm dọc theo mép ve áo xám bạc. Bên dưới áo khoác, chiếc ghi lê cùng vải ôm sát sơ mi hơn. Hàng chỉ mảnh chạy men theo mép cổ chữ V."],
+    details: [
+      ["At the notch",
+        "Tại góc ve áo",
+        "The fine ribs run in different directions on the collar and the turned lapel. Look just below the notch. The short buttonhole follows the angle of the join, and a sliver of shadow separates the lapel from the front of the jacket.",
+        "Các đường gân mảnh trên cổ và ve áo chạy theo hai hướng khác nhau. Ngay dưới góc ve, khuyết áo ngắn nằm chếch theo đường ráp. Một vệt bóng mảnh phân rõ mép ve với thân trước áo khoác."],
+      ["How much shirt shows above the V",
+        "Khoảng sơ mi lộ phía trên cổ chữ V",
+        "With the waistcoat open, the ivory lining reveals a woven fan motif. Close the waistcoat over the shirt and tie you intend to wear. Before choosing the depth of the V, look in the mirror with the jacket both open and fastened.",
+        "Khi mở ghi lê, có thể thấy họa tiết hình quạt dệt trên lớp lót màu ngà. Hãy cài ghi lê bên ngoài sơ mi và cà vạt dự định mặc. Trước khi chọn độ sâu của cổ chữ V, hãy ngắm bộ suit trong gương cả lúc mở lẫn lúc cài khuy áo khoác."]
+    ],
+    related: ["/san-pham/suit-ba-manh-xam-bac/", "/san-pham/suit-ba-manh-xam-bac/ao-khoac/", "/san-pham/ao-ghi-le-xam-bac/", "/du-an/chi-tiet-ve-va-lop-lot/lot-ghi-le-va-ao-khoac-xam/", "/cam-nang-may-do/thu-ao-ghi-le/"],
+    photoCollectionHeading: ["A lapel in profile and the edge of the V", "Ve áo nhìn nghiêng và mép cổ chữ V"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-grey-buttonhole-below-notch-lapel.webp",
+        "A short buttonhole follows the angle of the notch on a ribbed silver-grey lapel beneath a white shirt collar.",
+        "Dưới cổ sơ mi trắng, khuyết áo ngắn nằm theo góc chữ K trên ve áo xám bạc có vân nổi."],
+      ["/media/2026/12/st-tailor-waistcoat-v-stitching-and-ivory-fan-lining.webp",
+        "Small stitches follow the V of a silver-grey waistcoat, framing an ivory lining woven with fan shapes.",
+        "Mũi chỉ nhỏ chạy dọc cổ chữ V của ghi lê xám bạc, ôm lấy lớp lót màu ngà dệt hoa văn hình quạt."]
+    ]
+  },
+  {
+    route: "/du-an/duong-cat-va-chi-tiet-may/khuyet-co-so-mi-va-than-ao-khoac/",
+    section: "craft-and-style",
+    album: "shirts-trousers",
+    labels: ["Buttonholes on a shirt collar and a jacket front", "Khuyết trên cổ sơ mi và thân trước áo khoác"],
+    title: "Shirt and Jacket Buttonholes in Close-Up | S.T Tailor",
+    description: "Compare a straight buttonhole on a white stand collar with the rounded end of a dark jacket buttonhole. See how to test both fastenings during a fitting.",
+    summary: ["The white shirt has a short horizontal opening at the neck. The jacket buttonhole beside the patterned tie has a small round eye at one end. The easiest way to see the difference is to follow the stitching around each opening.", "Trên cổ sơ mi trắng là một khuyết ngắn nằm ngang. Khuyết trên áo khoác sẫm màu, cạnh chiếc cà vạt hoa văn, lại có một đầu tròn. Nhìn theo đường chỉ quanh hai miệng khuyết sẽ thấy rõ sự khác biệt."],
+    details: [
+      ["Fastening the stand collar",
+        "Cài khuy cổ đứng",
+        "On the shirt, the stitches almost disappear into the white weave. At a fitting, close the collar and turn your head to either side. If the edge presses against the throat, show the tailor where the pressure starts.",
+        "Trên sơ mi, màu chỉ gần như tiệp hẳn vào nền vải trắng. Khi thử áo, hãy cài khuy cổ rồi quay đầu sang hai bên. Nếu mép cổ tì vào cổ họng, hãy chỉ cho thợ may vị trí bắt đầu thấy cấn."],
+      ["The round end of a keyhole buttonhole",
+        "Đầu tròn của khuyết mắt phụng",
+        "The small eye gives the thread shank beneath a jacket button somewhere to sit. Fasten the jacket as you normally would, then release it. If the button catches, let the tailor check the opening and the space beneath the button before anyone cuts a stitch.",
+        "Đầu tròn của khuyết mắt phụng tạo khoảng trống cho chân khuy áo khoác. Hãy thử cài rồi mở khuy như thường ngày. Nếu khuy bị vướng, hãy để thợ may kiểm tra miệng khuyết và khoảng hở dưới khuy trước khi cắt bất kỳ mũi chỉ nào."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-trang-co-dung/khuy-co-va-duong-vai/", "/cam-nang-may-do/chon-khuy-ao-khoac/", "/du-an/phoi-ca-vat-hoa-tiet/"],
+    photoCollectionHeading: ["Two shapes in contrasting cloths", "Hai dáng khuyết trên hai nền vải"],
+    photos: [
+      ["/media/2026/12/st-tailor-white-stand-collar-horizontal-buttonhole.webp",
+        "A narrow horizontal buttonhole lies beside a pale button on the band of a white stand-collar shirt.",
+        "Khuyết nhỏ nằm ngang cạnh chiếc khuy sáng màu trên cổ đứng của áo sơ mi trắng."],
+      ["/media/2026/12/st-tailor-dark-jacket-keyhole-buttonhole-beside-tie.webp",
+        "A fingertip points to a dark jacket buttonhole with a rounded eye at one end beside a colourful geometric tie.",
+        "Bên cạnh cà vạt họa tiết hình học nhiều màu, đầu ngón tay chỉ vào khuyết áo khoác sẫm màu có một đầu tròn."]
+    ]
+  },
+  {
     route: "/san-pham/ao-khoac-den-lot-do/hai-kieu-vien-tui-trong/",
     section: "suits-and-jackets",
     album: "jacket-linings",

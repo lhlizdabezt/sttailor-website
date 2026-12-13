@@ -8,10 +8,13 @@ if (copyAddress) {
   const shareAddress = document.querySelector(".st-address-share");
   const text = ["S.T Tailor", ...[...address.querySelectorAll("[lang]")].map(line => line.textContent.trim())].join("\n");
   const place = { title: "S.T Tailor", text, url: pin.href };
-  copyAddress.hidden = !navigator.clipboard?.writeText;
+  const directions = text + "\n" + pin.href;
+  let manualCopy;
+  copyAddress.hidden = false;
   if (navigator.share && (!navigator.canShare || navigator.canShare(place))) {
     shareAddress.hidden = false;
     shareAddress.addEventListener("click", async () => {
+      manualCopy?.remove();
       notice.replaceChildren();
       try {
         await navigator.share(place);
@@ -28,12 +31,28 @@ if (copyAddress) {
     const vi = document.createElement("span");
     vi.lang = "vi";
     try {
-      await navigator.clipboard.writeText(text + "\n" + pin.href);
+      await navigator.clipboard.writeText(directions);
+      manualCopy?.remove();
       vi.textContent = "Đã sao chép địa chỉ và ghim bản đồ.";
       notice.replaceChildren("Address and map pin copied. ", vi);
     } catch {
-      vi.textContent = "Hãy chọn địa chỉ ở trên để sao chép.";
-      notice.replaceChildren("Please select the address above to copy it. ", vi);
+      // Keep the pin with both addresses when automatic copying is unavailable.
+      // A native read-only field also supports the phone's selection menu.
+      vi.textContent = "Bạn có thể sao chép địa chỉ và liên kết bản đồ trong ô bên dưới.";
+      notice.replaceChildren("Copy the address and map link from the field below. ", vi);
+      if (!manualCopy) {
+        manualCopy = document.createElement("textarea");
+        manualCopy.readOnly = true;
+        manualCopy.rows = 6;
+        manualCopy.setAttribute("aria-label", "Address and map link / Địa chỉ và liên kết bản đồ");
+        manualCopy.value = directions;
+      }
+      notice.after(manualCopy);
+      if (document.activeElement === copyAddress) {
+        manualCopy.focus();
+        manualCopy.select();
+        manualCopy.scrollTop = 0;
+      }
     }
   });
 }
@@ -60,7 +79,7 @@ if (directoryFinder) {
     "/lien-he/": "opening hours open today showroom address phone walking directions map appointment whatsapp zalo email gio mo cua dia chi so dien thoai dat lich ban do 258 le thanh ton tan dinh",
     "/lien-he/loi-vao-nha-may/": "entrance street front door stairs loi vao cau thang",
     "/bang-gia/": "prices price list cost how much bao nhieu gia may",
-    "/phuong-thuc-thanh-toan/": "cash vnd credit card debit cards visa mastercard amex jcb unionpay napas qr tien mat the tin dung chuyen khoan",
+    "/phuong-thuc-thanh-toan/": "cash vnd credit card debit cards prepaid charge cards visa electron mastercard maestro american express amex jcb unionpay napas discover diners club international rupay qr tien mat the tin dung ghi no tra truoc chuyen khoan",
     "/chinh-sua-trang-phuc/": "tailor repairs resize shorten sleeves sua quan ao len lai cat ngan tay ao",
     "/cham-soc-khach-hang/doi-lich-thu-do/": "reschedule appointment doi lich hen",
     "/quy-trinh-thu-do/": "fittings how long timeline thoi gian may thu do",

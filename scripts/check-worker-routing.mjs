@@ -482,6 +482,9 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
       assert.equal(links, markdownLink, accept);
     } else {
       assert.ok(links.includes(`<${markdownUrl}>; rel="alternate"; type="text/markdown"`), accept);
+      for (const resource of ["/search-index.json", "/photo-index.json", "/updates.xml"]) {
+        assert.equal(links.split(`<${resource}>`).length, 2, `Expected one discovery link to ${resource}`);
+      }
       assert.ok(links.includes(discoveryGuideLink), accept);
       assert.match(links, /; rel=preload; as=style/, accept);
     }
@@ -830,6 +833,8 @@ test("the review embed has its own script policy and stays out of search results
 });
 
 const retiredArticles = [
+  ["/the/vest-nam-dep/", "/dich-vu/suit-may-do/", "?utm_source=archive"],
+  ["/en/the/vest-nam-dep/", "/dich-vu/suit-may-do/", "?utm_source=archive&lang=en"],
   ["/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/", "/bao-quan-giat-la/", "?utm_source=bing"],
   ["/how-to-choose-the-right-mens-suit-for-your-body-type/", "/cam-nang-may-do/kiem-tra-phom-suit/", "?utm_source=google&gclid=example"]
 ];

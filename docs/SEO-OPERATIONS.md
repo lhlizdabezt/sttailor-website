@@ -2,6 +2,10 @@
 
 ## Finding a page when hosted search is unavailable
 
+Check a nested canonical HTML URL using GET and HEAD. Resolve its Markdown alternate against that URL. The normal Worker supplies the absolute path. The static zone rule supplies a relative `index.md` when the response lacks these discovery links. Each response should advertise the page index, photograph index and Atom feed once. Check that the stylesheet preload survives and that error responses do not advertise page alternates.
+
+For each Gallery image and each page cover, compare the structured image format and pixel dimensions to the master. The thumbnail should use the smallest uncropped WebP at least 320 pixels wide when available. A file fingerprint can change across builds. Compare the thumbnail to the media manifest from the same deployment.
+
 From a browser on another origin, use `fetch(url, { credentials: "omit" })` for both indexes, `/llms.txt`, `/auth.md` and the direct Markdown pages. Check the Markdown response's `Link` header for the canonical page and `Content-Signal` for the publisher's preferences. For example, the Contact page uses `/lien-he/index.md` and links back to `/lien-he/`. Verify these paths on both the Worker and Static Assets. The public vCard should download as an attachment when opened directly.
 
 After an HTTP 429 or 503, respect `Retry-After`. Read the public page and photograph indexes with credentials omitted and search their text locally. Check the revision in each response against the deployed build. Both public indexes allow cross-origin reads in normal and static recovery modes. A successful index download establishes access to the published directory only. Record any managed ingestion errors and the date of the last successful hosted search separately.

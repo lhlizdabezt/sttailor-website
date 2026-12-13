@@ -261,6 +261,11 @@ const canonicalAliases = [
   ["/7-bi-quyet-chon-bo-vest-phu-hop-voi-dang-nguoi-nam-gioi/index.md", "/cam-nang-may-do/kiem-tra-phom-suit/index.md"],
   ["/how-to-choose-the-right-mens-suit-for-your-body-type/index.html", "/cam-nang-may-do/kiem-tra-phom-suit/"],
   ["/how-to-choose-the-right-mens-suit-for-your-body-type/index.md", "/cam-nang-may-do/kiem-tra-phom-suit/index.md"],
+  ...["/the/vest-nam-dep/", "/en/the/vest-nam-dep/"].flatMap(path => [
+    [path, "/dich-vu/suit-may-do/"],
+    [path + "index.html", "/dich-vu/suit-may-do/"],
+    [path + "index.md", "/dich-vu/suit-may-do/index.md"]
+  ]),
   ["/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/index.html", "/bao-quan-giat-la/"],
   ["/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/index.md", "/bao-quan-giat-la/index.md"],
   ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chuc/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"],

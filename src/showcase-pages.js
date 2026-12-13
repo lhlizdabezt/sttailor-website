@@ -484,6 +484,27 @@ export const showcaseEntries = [
     related: ["/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/tu-van-may-do-tu-xa/", "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/giao-trang-phuc-ra-nuoc-ngoai/", "/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/"]
   },
   {
+    route: "/du-an/khach-hang-quoc-te/thu-so-mi-lua-voi-ao-khoac-len/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Fitting a silk shirt under a wool jacket", "Thử sơ mi lụa cùng áo khoác len"],
+    title: "Vietnamese Silk Shirts with Wool Jackets | S.T Tailor",
+    description: "Visiting Ho Chi Minh City with a wool jacket? Bring it to a silk shirt fitting to compare collar height, cuff length and the colour of the cloth in daylight.",
+    summary: [
+      "If you are visiting Ho Chi Minh City to have a silk shirt made, bring the jacket you plan to wear with it back home. Just a few centimetres of silk will show at each wrist, while a much larger area catches the light between the lapels.",
+      "Nếu dịp về TP. Hồ Chí Minh này bạn định may sơ mi lụa, hãy mang theo chiếc áo khoác sẽ mặc cùng khi trở về nơi mình sống. Ở mỗi cổ tay chỉ lộ một dải lụa nhỏ, còn khoảng lụa giữa hai ve áo rộng hơn và bắt sáng rõ hơn."
+    ],
+    image: "/media/2026/12/st-tailor-grey-pinstriped-swatch-in-book.webp",
+    imageAlt: "Pale pinstripes across a grey sample in an open Vitale Barberis Canonico cloth book | Sọc mảnh sáng màu trên mẫu vải xám trong cuốn vải Vitale Barberis Canonico đang mở",
+    collections: [],
+    details: [
+      ["Place the silk beside the lapel", "Đặt lụa cạnh ve áo", "Fold the silk sample to the width of a shirt front and slip one edge under the lapel. Turn towards the window, then step away. With a fine stripe like the one in this Vitale Barberis Canonico book, check whether the stripe still stands out when the silk catches the light.", "Gấp mẫu lụa theo bề rộng phần sơ mi lộ ra trước ngực rồi luồn một mép xuống dưới ve áo. Hãy xoay người về phía cửa sổ rồi lùi lại. Với sọc mảnh như trên mẫu vải Vitale Barberis Canonico trong ảnh, hãy xem đường sọc có còn rõ khi mặt lụa bắt sáng không."],
+      ["Try the collar as you wear it", "Thử cổ áo theo thói quen", "If you usually leave the top button open, try the shirt that way. Sit down and turn your head. Look at the tips of the collar. If one slips outside the lapel, show us how you would like the collar to sit before we adjust the point length.", "Nếu thường mở khuy trên cùng, bạn cứ để như vậy khi thử áo. Hãy ngồi xuống, quay đầu sang hai bên rồi quan sát hai đầu lá cổ. Nếu một bên trượt ra ngoài ve áo, hãy chỉ cho nhà may vị trí bạn muốn trước khi chỉnh độ dài lá cổ."],
+      ["Check each cuff before travelling", "Kiểm tra từng măng sét trước khi lên đường", "Put your watch on and reach for a bag. Check where each cuff settles when you lower your arms. Before leaving, ask us to note the cloth code and care instructions for the shirt separately from those for the jacket. Our Vietnamese silk comes from a producer with more than 35 years of experience making mulberry silk.", "Đeo đồng hồ rồi thử với lấy túi xách. Khi buông tay, hãy xem hai măng sét nằm ở đâu. Trước khi về, bạn có thể nhờ nhà may ghi riêng mã vải và cách chăm sóc sơ mi, tránh nhầm với hướng dẫn dành cho áo khoác. Lụa Việt Nam tại S.T Tailor đến từ đơn vị có hơn 35 năm kinh nghiệm sản xuất lụa tơ tằm."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/vai-len-y/", "/du-an/phoi-co-so-mi-voi-ve-ao/", "/cham-soc-khach-hang/dat-may-tiep/so-sanh-so-mi-sau-khi-giat/", "/lien-he/"]
+  },
+  {
     route: "/du-an/khach-hang-quoc-te/chinh-sua-suit-trong-chuyen-di-ngan/",
     section: "client-work",
     source: "ShowcasePhotoStory.html",

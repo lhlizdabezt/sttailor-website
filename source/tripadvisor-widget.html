@@ -52,7 +52,7 @@
     .st-tripadvisor__fallback-note [lang="vi"] { display: block; margin-block-start: 4px; font: 400 .94em/1.5 var(--review-vietnamese); }
     .st-tripadvisor__fallback img { justify-self: center; }
     .st-tripadvisor__fallback:hover { background: #eed9bd; }
-    .st-tripadvisor__widget a:focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
+    .st-tripadvisor__widget :is(a, h2):focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
     #TA_selfserveprop383 #CDSWIDSSP { width: 100% !important; margin: 0 !important; border: 0 !important; background: transparent !important; }
     #TA_selfserveprop383 .widSSPData {
       display: grid !important;
@@ -92,7 +92,7 @@
       margin-block: 0 15px !important;
       padding: 0 !important;
       color: var(--review-ink) !important;
-      font: 500 clamp(1.375rem, 5.5vw, 1.8125rem)/1.25 var(--review-display) !important;
+      font: 500 clamp(1.5rem, 5.8vw, 1.875rem)/1.25 var(--review-display) !important;
       overflow-wrap: anywhere;
     }
     #TA_selfserveprop383 .widSSPH11[hidden] { display: none !important; }
@@ -106,7 +106,7 @@
       text-align: center;
       text-wrap: balance;
     }
-    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 1.0625rem/1.45 var(--review-vietnamese); }
+    #TA_selfserveprop383 .widSSPH11 [lang="vi"] { color: var(--review-ink-soft); font: 500 1.125rem/1.45 var(--review-vietnamese); }
     #TA_selfserveprop383 .st-tripadvisor__review-heading::before {
       content: "";
       justify-self: center;
@@ -151,6 +151,9 @@
     #TA_selfserveprop383 .widSSPBullet > li:focus-within {
       border-color: var(--review-ink) !important;
       background: var(--review-paper) !important;
+    }
+    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked]:focus-within {
+      box-shadow: inset 0 0 0 3px var(--review-quote), inset 0 0 0 4px var(--review-rule);
     }
     @media (hover: hover) {
       #TA_selfserveprop383 .widSSPBullet > li[data-review-linked]:hover { background: #f2e2cb !important; }
@@ -293,7 +296,7 @@
     @media (forced-colors: active) {
       #TA_selfserveprop383 .widSSPBullet > li { border-color: CanvasText !important; }
       #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] { border-color: LinkText !important; }
-      .st-tripadvisor__widget a:focus-visible { outline-color: Highlight !important; }
+      .st-tripadvisor__widget :is(a, h2):focus-visible { outline-color: Highlight !important; }
       .st-tripadvisor__widget img { forced-color-adjust: none; background: #fffaf4 !important; }
     }
   </style>

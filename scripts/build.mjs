@@ -1496,8 +1496,13 @@ const galleryDetailDescriptions = new Map(photoCollections.flatMap(({ photos }) 
   .filter(([file]) => galleryCloseUps.has(file))
   .map(([file, english, vietnamese]) => [photoSource(file), [english, vietnamese]]));
 
-function imageDimensions({ width, height }) {
+function imageProperties(src, { width, height, responsive }) {
+  // All thumbnails come from the same uncropped master, including portrait photos.
+  const preview = responsive.find(item => item.width >= 320 && item.src.endsWith(".webp"));
+  const extension = src.split(".").at(-1).toLowerCase();
   return {
+    encodingFormat: extension === "jpg" ? "image/jpeg" : `image/${extension}`,
+    ...(preview && { thumbnailUrl: `https://sttailor.com${preview.src}` }),
     width: { "@type": "QuantitativeValue", value: width, unitText: "px" },
     height: { "@type": "QuantitativeValue", value: height, unitText: "px" }
   };
@@ -1520,7 +1525,7 @@ function galleryCloseUpMetadata(html) {
     return {
       "@type": "ImageObject", contentUrl: `https://sttailor.com${src}`,
       name, alternateName, caption: `${name} | ${alternateName}`,
-      ...imageDimensions(metadata)
+      ...imageProperties(src, metadata)
     };
   });
 }
@@ -1533,7 +1538,7 @@ function galleryPhotographMetadata(html, primaryImage) {
     const [name, alternateName] = caption.split(" | ");
     if (!name || !alternateName) throw new Error(`Gallery photograph needs bilingual image metadata: ${src}`);
     const metadata = imageManifest[decodeURIComponent(src.slice("/media/".length))];
-    return { "@type": "ImageObject", contentUrl, name, alternateName, caption, ...imageDimensions(metadata) };
+    return { "@type": "ImageObject", contentUrl, name, alternateName, caption, ...imageProperties(src, metadata) };
   });
 }
 
@@ -1851,7 +1856,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const primaryImageOfPage = {
     "@type": "ImageObject", "@id": `${canonical}#primaryimage`, url: primaryImageUrl, contentUrl: primaryImageUrl,
     name: imageName, alternateName: imageNameVi, caption: shareImageAlt, representativeOfPage: true,
-    ...imageDimensions(shareMetadata)
+    ...imageProperties(shareImage, shareMetadata)
   };
   const webPage = { "@type": pageType, "@id": `${canonical}#webpage`, url: canonical, name: title, alternateName, description, isPartOf: { "@id": "https://sttailor.com/#website" }, about: { "@id": business["@id"] }, primaryImageOfPage, inLanguage: ["en", "vi"], dateModified: lastModified };
   if (pageType === "AboutPage" || pageType === "ContactPage") webPage.mainEntity = { "@id": business["@id"] };

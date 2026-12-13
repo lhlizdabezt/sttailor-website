@@ -55,10 +55,15 @@ function visibleAndAccessibleText(html) {
   return `${text} ${alts.join(" ")}`;
 }
 
-function hasIntrinsicPhotoDimensions(photo) {
+function matchesPublishedImage(photo) {
   const asset = photo?.contentUrl?.match(/^https:\/\/sttailor\.com\/media\/([^?#]+)$/)?.[1];
   const metadata = asset && imageManifest[decodeURIComponent(asset)];
-  return Boolean(metadata) && ["width", "height"].every((axis) => {
+  if (!metadata) return false;
+  const mime = { jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", png: "image/png" };
+  if (photo.encodingFormat !== mime[asset.split(".").at(-1).toLowerCase()]) return false;
+  const thumbnails = metadata.responsive.filter(item => item.width >= 320 && item.src.endsWith(".webp"));
+  if (thumbnails.length ? photo.thumbnailUrl !== "https://sttailor.com" + thumbnails[0].src : photo.thumbnailUrl != null) return false;
+  return ["width", "height"].every((axis) => {
     const size = photo[axis];
     return size?.["@type"] === "QuantitativeValue" && size.unitText === "px" &&
       Number.isInteger(size.value) && size.value > 0 && size.value === metadata[axis];
@@ -235,8 +240,8 @@ for (const route of expectedRoutes) {
   const primaryPhoto = pageSchema?.primaryImageOfPage;
   if (primaryPhoto?.["@type"] !== "ImageObject" || !primaryPhoto.url?.startsWith("https://sttailor.com/media/") ||
       primaryPhoto.contentUrl !== primaryPhoto.url || !/ (?:\||\/) /.test(primaryPhoto.caption ?? "") ||
-      !hasIntrinsicPhotoDimensions(primaryPhoto)) {
-    failures.push(`The page schema needs a bilingual primary photo and valid dimensions: ${route}`);
+      !matchesPublishedImage(primaryPhoto)) {
+    failures.push(`Primary photo, format, preview or dimensions disagree with the media register: ${route}`);
   }
   if (route.startsWith(galleryRoute)) {
     const declaredPhotos = (pageSchema?.image ?? []).map((image) =>
@@ -253,7 +258,7 @@ for (const route of expectedRoutes) {
     }
     if (declaredPhotos.some((photo, index) => photo?.["@type"] !== "ImageObject" || !photo.name || !photo.alternateName ||
         photo.caption !== visiblePhotos[index]?.[1] || `${photo.name} | ${photo.alternateName}` !== photo.caption ||
-        !hasIntrinsicPhotoDimensions(photo))) {
+        !matchesPublishedImage(photo))) {
       failures.push(`Gallery image metadata must match each photograph's bilingual alt text and intrinsic dimensions: ${route}`);
     }
   }
@@ -1035,7 +1040,7 @@ for (const { id, route, cover } of galleryAlbums) {
   if (details.length !== detailCount || details.some((photo) => {
     const { contentUrl, name, alternateName, caption } = photo;
     return !album.includes(`href="${contentUrl?.replace("https://sttailor.com", "")}" data-gallery-close-up`) ||
-      !name || !alternateName || caption !== `${name} | ${alternateName}` || !hasIntrinsicPhotoDimensions(photo);
+      !name || !alternateName || caption !== `${name} | ${alternateName}` || !matchesPublishedImage(photo);
   })) {
     failures.push(`Gallery must describe each linked close-up in structured data: ${route}`);
   }
