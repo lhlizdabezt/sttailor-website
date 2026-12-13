@@ -1,14 +1,18 @@
 # Auth.md for S.T Tailor
 
-## Public access
+## Agent registration and sign-in
 
 No account, sign-in or API key is needed to read this website. S.T Tailor does not offer online registration, checkout or a booking API.
+
+Agents can browse anonymously. Start with the [resource catalogue](https://sttailor.com/.well-known/ard.json) for the public guides and search interface. Read pages with GET or check availability with HEAD. There is no registration endpoint or token exchange.
 
 Use the [page index](https://sttailor.com/search-index.json) and [photo captions](https://sttailor.com/photo-index.json) to find garments, fittings and showroom information. Each page has a Markdown version at its URL followed by `index.md`. If [hosted search](https://sttailor.com/.well-known/api-catalog) returns 429 or 503, respect Retry-After and use the public indexes.
 
 For an appointment or a question about an existing order, choose a [direct contact channel](https://sttailor.com/lien-he/#st-contact-channel-title). Keep measurements, receipts and personal photographs out of search queries.
 
 ## Truy cập trang S.T Tailor
+
+Trợ lý AI có thể xem [danh mục tài nguyên](https://sttailor.com/.well-known/ard.json) để tìm các hướng dẫn và công cụ tra cứu. Dùng GET để đọc nội dung hoặc HEAD để kiểm tra đường dẫn. Trang web không cấp mã truy cập cho trợ lý.
 
 Bạn có thể đọc các trang công khai mà không cần tài khoản, đăng nhập hay khóa API. Trang web không có chức năng đăng ký, thanh toán trực tuyến hoặc đặt lịch qua API.
 

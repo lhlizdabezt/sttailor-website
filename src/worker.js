@@ -1,10 +1,9 @@
 import buildManifest from "../dist/build-manifest.json" with { type: "json" };
 import { indexNowKeyFile } from "./indexnow.js";
-import { skillFiles } from "./agent-skills.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { agentApiCatalogLink, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown } from "./agent-discovery.js";
+import { agentApiCatalogLink, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown, publicAgentFiles } from "./agent-discovery.js";
 import { legacyIndexRedirects, legacyRoutes } from "./legacy-routes.js";
 import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
@@ -14,7 +13,7 @@ const routes = new Set(buildManifest.routes);
 const legacyIndexes = legacyIndexRedirects(routes);
 const staticPrefixes = ["/media/", "/icons/", "/styles/", "/scripts/", "/fonts/"];
 const discoveryTypes = new Map([
-  ...skillFiles,
+  ...publicAgentFiles,
   ["/robots.txt", "text/plain"],
   ["/sitemap.xml", "application/xml"],
   ["/llms.txt", "text/plain"],
@@ -53,6 +52,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
   const cacheable = response.ok || response.status === 304;
   const discoveryType = discoveryTypes.get(pathname);
   if (discoveryType && cacheable) headers.set("Content-Type", `${discoveryType}; charset=utf-8`);
+  if (discoveryType && cacheable && pathname.startsWith("/.well-known/")) headers.set("Access-Control-Allow-Origin", "*");
   if (pathname === "/st-tailor.vcf" && cacheable) {
     headers.set("Content-Disposition", 'attachment; filename="st-tailor.vcf"');
   }

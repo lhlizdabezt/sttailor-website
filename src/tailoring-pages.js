@@ -653,6 +653,16 @@ export const tailoringPages = [
     imageAlt: "Front view of navy formalwear at S.T Tailor | Mặt trước lễ phục xanh navy tại S.T Tailor"
   },
   {
+    route: "/dich-vu/trang-phuc-nam/",
+    source: "ServiceMenswear.html",
+    labels: ["Tailored menswear", "Trang phục nam may đo"],
+    title: "Men’s Tailoring in Ho Chi Minh City | S.T Tailor",
+    description: "Plan a men’s fitting at S.T Tailor. Compare a matching suit with a separate blazer and trousers, choose a shirt and schedule fittings around your visit.",
+    descriptionVi: "Đặt may trang phục nam tại S.T Tailor ở TP. Hồ Chí Minh. So sánh suit đồng bộ với blazer phối quần riêng, chọn sơ mi và sắp xếp lịch thử đồ.",
+    image: "/media/2026/12/st-tailor-navy-striped-tie-and-white-pocket-square.webp",
+    imageAlt: "Navy suit with a striped tie and a white pocket square at S.T Tailor | Suit navy phối cà vạt sọc và khăn túi ngực trắng tại S.T Tailor"
+  },
+  {
     route: "/dich-vu/trang-phuc-nu/",
     source: "ServiceWomenswear.html",
     labels: ["Tailored womenswear", "Trang phục nữ may đo"],

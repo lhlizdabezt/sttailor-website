@@ -1,6 +1,6 @@
 import test from "node:test";
 import { createHash } from "node:crypto";
-import { publicSkills, skillFiles, skillIndexPath } from "../src/agent-skills.js";
+import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { recoveryRedirects } from "./recovery-redirects.mjs";
@@ -12,7 +12,7 @@ import { tailoringPages } from "../src/tailoring-pages.js";
 import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, ardPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -75,16 +75,47 @@ test("agent discovery serves only the public guides and matches their exact SHA-
     assert.equal(digest, "sha256:" + createHash("sha256").update(text).digest("hex"));
     for (const [link] of text.matchAll(/https?:\/\/[^\s)]+/g)) assert.ok(available.has(link), link);
   }
-  for (const [path, type] of skillFiles) {
+  for (const [path, type] of publicAgentFiles) {
+    const body = read(path);
+    assert.equal(body, body.normalize("NFC"));
     for (const method of ["GET", "HEAD"]) {
       const response = await worker.fetch(new Request(origin + path, { method }), env);
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("content-type"), type + "; charset=utf-8");
+      assert.equal(response.headers.get("access-control-allow-origin"), "*");
       assert.equal(response.headers.get("cache-control"), "public, max-age=0, must-revalidate");
     }
     assert.equal((await worker.fetch(new Request(origin + path, { method: "POST" }), env)).status, 405);
   }
   assert.equal((await worker.fetch(new Request(origin + "/.well-known/agent-skills/other/SKILL.md"), env)).status, 404);
+});
+
+test("the agent catalog advertises public guides and search, with only signed-out access in Poppy", async () => {
+  const origin = "https://sttailor.com";
+  const read = path => readFileSync(new URL("../dist" + path, import.meta.url), "utf8");
+  const catalog = JSON.parse(read(ardPath));
+  assert.equal(read(ardPath), read("/.well-known/ai-catalog.json"));
+  assert.equal(catalog.specVersion, "1.0");
+  assert.equal(catalog.host.displayName, "S.T Tailor");
+  assert.equal(catalog.host.documentationUrl, origin + "/auth.md");
+  assert.ok(read("/index.html").includes(`<link rel="ard" href="${ardPath}" type="application/json">`));
+  assert.deepEqual(JSON.parse(read(poppyPath)), {
+    protocol_version: "1.0", organization: { name: "S.T Tailor", domain: "sttailor.com" }, web: {}
+  });
+  for (const path of [ardPath, poppyPath]) assert.ok(read("/llms.txt").includes(origin + path));
+  const targets = new Map(publicSkills.map(skill => [origin + skill.url, "text/markdown"]));
+  targets.set(origin + agentSearchDescriptionPath, "application/json");
+  assert.equal(new Set(catalog.entries.map(entry => entry.identifier)).size, targets.size);
+  for (const entry of catalog.entries) {
+    assert.match(entry.identifier, /^urn:air:sttailor\.com:(guide|api):[a-z-]+$/);
+    assert.ok(entry.displayName && entry.description && !("data" in entry));
+    assert.equal(entry.type, targets.get(entry.url));
+    assert.ok(targets.delete(entry.url), entry.url);
+    assert.ok(entry.representativeQueries.length >= 2 && entry.representativeQueries.length <= 5);
+    assert.ok(entry.representativeQueries.some(query => /[À-ỹ]/u.test(query)));
+    assert.ok(entry.representativeQueries.some(query => /^[\x20-\x7e]+$/.test(query)));
+  }
+  assert.equal(targets.size, 0);
 });
 
 test("public discovery advertises a read-only site search API", async () => {
@@ -141,6 +172,7 @@ test("public discovery advertises a read-only site search API", async () => {
   for (const route of [catalogUrl, descriptionUrl]) {
     const head = await fetchRoute(route, "HEAD");
     assert.equal(head.status, 200);
+    assert.equal(head.headers.get("access-control-allow-origin"), "*");
     assert.equal(head.body, null);
     assert.equal(head.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
     assert.equal((await fetchRoute(route, "POST")).status, 405);
@@ -705,6 +737,11 @@ test("retired tailoring pages redirect to related content and preserve campaign 
 
 test("former Vietnamese product and editorial links retain HTML, Markdown and campaign parameters", async () => {
   for (const [oldPath, destination] of [
+    ["/product-category/shirt/page/2/", "/dich-vu/so-mi-may-do/"],
+    ["/san-pham/blazer-xanh-duong/", "/san-pham/ao-khoac-xanh-da-troi/"],
+    ["/san-pham/blazer-xanh-navy-2/", "/san-pham/blazer-xanh-hai-hang-khuy/"],
+    ["/danh-muc/blog/", "/cam-nang-may-do/"],
+    ["/tag-san-pham/thoitrangnam/", "/dich-vu/trang-phuc-nam/"],
     ["/danh-muc-san-pham/blazer/", "/dich-vu/ao-khoac-may-do/"],
     ["/danh-muc-san-pham/so-mi/", "/dich-vu/so-mi-may-do/"],
     ["/danh-muc-san-pham/tuxedo/", "/gallery/le-phuc/"],
@@ -728,7 +765,7 @@ test("former Vietnamese product and editorial links retain HTML, Markdown and ca
       }
     }
   }
-  const emptyTag = await worker.fetch(new Request("https://sttailor.com/tag-san-pham/thoitrangnam/"), env);
+  const emptyTag = await worker.fetch(new Request("https://sttailor.com/tag-san-pham/unknown-tag/"), env);
   assert.equal(emptyTag.status, 404);
   assert.equal(emptyTag.headers.get("Location"), null);
 });

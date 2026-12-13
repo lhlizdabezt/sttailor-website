@@ -1,17 +1,34 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
 const copyAddress = document.querySelector(".st-address-copy");
-if (copyAddress && navigator.clipboard?.writeText) {
+if (copyAddress) {
   const address = document.querySelector("#st-visit-address");
   const pin = document.querySelector("#st-showroom-pin");
   const notice = document.querySelector(".st-address-status");
-  copyAddress.hidden = false;
+  const shareAddress = document.querySelector(".st-address-share");
+  const text = ["S.T Tailor", ...[...address.querySelectorAll("[lang]")].map(line => line.textContent.trim())].join("\n");
+  const place = { title: "S.T Tailor", text, url: pin.href };
+  copyAddress.hidden = !navigator.clipboard?.writeText;
+  if (navigator.share && (!navigator.canShare || navigator.canShare(place))) {
+    shareAddress.hidden = false;
+    shareAddress.addEventListener("click", async () => {
+      notice.replaceChildren();
+      try {
+        await navigator.share(place);
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        const vi = document.createElement("span");
+        vi.lang = "vi";
+        vi.textContent = "Bạn có thể sao chép địa chỉ hoặc mở ghim trong Google Maps.";
+        notice.replaceChildren("Copy the address or open the pin in Google Maps. ", vi);
+      }
+    });
+  }
   copyAddress.addEventListener("click", async () => {
-    const lines = [...address.querySelectorAll("[lang]")].map((line) => line.textContent.trim());
     const vi = document.createElement("span");
     vi.lang = "vi";
     try {
-      await navigator.clipboard.writeText(["S.T Tailor", ...lines, pin.href].join("\n"));
+      await navigator.clipboard.writeText(text + "\n" + pin.href);
       vi.textContent = "Đã sao chép địa chỉ và ghim bản đồ.";
       notice.replaceChildren("Address and map pin copied. ", vi);
     } catch {
@@ -36,6 +53,10 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/dich-vu/trang-phuc-nam/": "menswear men mens suits mens tailoring do nam vest nam may do nam quan ao nam",
+    "/dich-vu/trang-phuc-nu/": "womenswear women womens suits ladies tailoring do nu vest nu may do nu quan ao nu",
+    "/du-an/trang-phuc-hoi-nghi/": "asean conference government national meetings hoi nghi dong phuc dai bieu",
+    "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/": "vbc perennial italian suiting wool len y vai y",
     "/lien-he/": "opening hours open today showroom address phone walking directions map appointment whatsapp zalo email gio mo cua dia chi so dien thoai dat lich ban do 258 le thanh ton tan dinh",
     "/lien-he/loi-vao-nha-may/": "entrance street front door stairs loi vao cau thang",
     "/bang-gia/": "prices price list cost how much bao nhieu gia may",
@@ -233,6 +254,7 @@ const pageTypes = {
   "/dich-vu/suit-may-do/": "service_suits",
   "/dich-vu/le-phuc-cuoi/": "service_wedding",
   "/dich-vu/trang-phuc-nu/": "service_womenswear",
+  "/dich-vu/trang-phuc-nam/": "service_menswear",
   "/dich-vu/so-mi-may-do/": "service_shirts",
   "/dich-vu/quan-tay-may-do/": "service_trousers",
   "/dich-vu/ao-khoac-may-do/": "service_jackets",

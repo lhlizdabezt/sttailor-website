@@ -1,12 +1,11 @@
 import { cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { skillFiles } from "../src/agent-skills.js";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
 import { recoveryRedirects } from "./recovery-redirects.mjs";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
-import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink } from "../src/agent-discovery.js";
+import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink, publicAgentFiles } from "../src/agent-discovery.js";
 
 const [destination, revision] = process.argv.slice(2);
 if (!destination) throw new Error("Choose a new output directory for the static recovery build.");
@@ -104,8 +103,9 @@ ${tripadvisorEmbedPath}
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: ${revalidate}
 
-${skillFiles.map(([url, mime]) => `${url}
+${publicAgentFiles.map(([url, mime]) => `${url}
   Content-Type: ${mime}; charset=utf-8
+  Access-Control-Allow-Origin: *
   Cache-Control: ${revalidate}`).join("\n\n")}
 
 /st-tailor.vcf
@@ -125,10 +125,12 @@ ${skillFiles.map(([url, mime]) => `${url}
 
 ${agentApiCatalogPath}
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Access-Control-Allow-Origin: *
   Cache-Control: ${revalidate}
 
 ${agentSearchDescriptionPath}
   Content-Type: application/json
+  Access-Control-Allow-Origin: *
   Cache-Control: ${revalidate}
 
 ${agentPageIndexPath}

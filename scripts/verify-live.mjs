@@ -2,7 +2,6 @@ import { clientCareFailures } from "./client-care-contract.mjs";
 import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { createHash } from "node:crypto";
-import { skillFiles } from "../src/agent-skills.js";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +12,7 @@ import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-a
 import { fittingFilm } from "../src/fitting-film.js";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { fetchWithRetry } from "./fetch-with-retry.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -496,12 +495,15 @@ expect(unknownUpload.status === 404 && !unknownUpload.headers.get("location") &&
 
 const expectedLlms = readFileSync(path.join(dist, "llms.txt"), "utf8");
 const discoveryRequest = { redirect: "manual", headers: { "Cache-Control": "no-cache" } };
-for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "text/vcard"], ...skillFiles.map(([url, type]) => [url.slice(1), type])]) {
+for (const [file, type] of [["auth.md", "text/markdown"], ["st-tailor.vcf", "text/vcard"], ...publicAgentFiles.map(([url, type]) => [url.slice(1), type])]) {
   const expected = readFileSync(path.join(dist, file), "utf8");
   const { response, text } = await fetchTextUntil(`${origin}/${file}`, discoveryRequest,
     (candidate, body) => candidate.ok && body === expected, expectedBuildRevision ? 20 : 1);
   expect(response.status === 200 && text === expected && response.headers.get("content-type")?.toLowerCase() === `${type}; charset=utf-8`,
     `${file} does not match the public build or MIME type`);
+  if (file.startsWith(".well-known/")) {
+    expect(response.headers.get("access-control-allow-origin") === "*", `${file} cannot be read across origins`);
+  }
 }
 const { response: llms, text: llmsText } = await fetchTextUntil(`${origin}/llms.txt`, discoveryRequest,
   (candidate, text) => candidate.ok && text === expectedLlms, expectedBuildRevision ? 20 : 1);

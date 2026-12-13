@@ -10,6 +10,10 @@ export function legacyUploadTarget(pathname) {
 export const renamedMedia = new Map();
 // Social platforms still fetch these exact, previously published JPEGs.
 renamedMedia.set(
+  "/media/_responsive/2026/09/st-tailor-gallery-jacket-lining-mannequin-share-ea474d472078.jpg",
+  "/media/_responsive/2026/09/st-tailor-gallery-jacket-lining-mannequin-share-650415597868.jpg"
+);
+renamedMedia.set(
   "/media/_responsive/2026/12/st-tailor-100-percent-silk-collection-share-bdbd16df3c09.jpg",
   "/media/_responsive/2026/12/st-tailor-100-percent-silk-collection-share-258eaad20618.jpg"
 );

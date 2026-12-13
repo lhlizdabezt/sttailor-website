@@ -20,11 +20,10 @@ import { fittingDetailsRoute } from "../src/fitting-detail-stories.js";
 import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
-import { agentApiCatalogPath, agentPageIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, contentSignal, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogPath, agentManifests, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, ardPath, contentSignal, markdownAssetPath, markdownPublicPath, poppyPath } from "../src/agent-discovery.js";
 import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomWalkingUrl } from "../src/showroom-map.js";
 import { pageMarkdown } from "./page-markdown.mjs";
 import { anchorPhotographs, collectionFinder, indexShowcasePhotos, photoEntries } from "./collection-finder.mjs";
-import { agentPhotoIndexPath } from "../src/agent-discovery.js";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,12 +82,7 @@ const suitFitHeroSizes = "(max-width: 560px) min(calc(100vw - 28px), 420px), (ma
 const liningGuide = tailoringPages.find(({ source }) => source === "GuideJacketLining.html");
 const suitPiecesGuide = tailoringPages.find(({ source }) => source === "GuideSuitPieces.html");
 const liningHeroSizes = "(max-width: 860px) min(calc(100vw - 48px), 480px), min(calc(45vw - 46px), 480px)";
-const editorialGuideHeroes = tailoringPages.filter(({ source }) =>
-  ["GuideFirstConsultation.html", "GuideGarmentCollection.html", "GuideWeddingPlanning.html", "GuideAftercare.html", "GuideShirtCollars.html", "GuideReferencePhotos.html",
-    "GuideOrderQuotation.html", "GuideGroupSampleFitting.html", "GuideArrangeDelivery.html", "GuidePackingSuit.html", "GuideBlackTie.html", "GuideShirtCuffs.html",
-    "GuideShirtFit.html", "GuideTrouserHem.html", "GuideJacketLapels.html", "GuideJacketPockets.html", "GuideWorkWardrobe.html", "GuideTrouserRise.html",
-    "GuideHumidWeatherSuiting.html", "ServiceShirts.html", "ServiceTrousers.html", "ServiceWomensTrousers.html", "ServiceJackets.html"].includes(source)
-);
+// The guide hero occupies the full row through 860px, including on tablets.
 const editorialGuideHeroSizes = "(max-width: 560px) calc(100vw - 28px), (max-width: 860px) calc(100vw - 48px), min(calc(46vw - 36px), 540px)";
 
 function minifyCss(options) {
@@ -1654,7 +1648,7 @@ const photoStorySources = [
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
   "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js",
   "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js", "src/craft-studies.js",
-  "src/tailoring-studies.js"
+  "src/tailoring-studies.js", "src/showroom-collection.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -1758,7 +1752,9 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const showcasePage = showcasePages.find((page) => page.route === route);
   const showcaseHub = showcaseHubs.find(({ route: href }) => href === route);
   const isPaymentGuide = paymentGuides.some((page) => page.route === route);
-  const hasEditorialGuideHero = isPaymentGuide || editorialGuideHeroes.some((page) => page.route === route);
+  const isGallery = sourceFile === "Gallery.html";
+  const markup = transformPage(sourceFile, isGallery ? galleryPages.get(route) : readSource(sourceFile), showcasePage);
+  const hasEditorialGuideHero = isPaymentGuide || markup.includes('class="st-guide-hero__media');
   const responsiveSizes = {
     "/": homeEditorialSizes,
     // The square guide photo covers a 560px-tall frame on desktop.
@@ -1768,8 +1764,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     "/san-pham/": showcaseCardSizes,
     "/du-an/": showcaseCardSizes
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
-  const isGallery = sourceFile === "Gallery.html";
-  const markup = transformPage(sourceFile, isGallery ? galleryPages.get(route) : readSource(sourceFile), showcasePage);
   const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(anchorPhotographs(markup)) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
     isGallery
@@ -1777,7 +1771,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
   const photoLink = isGallery ? `<link rel="describedby" href="${agentPhotoIndexPath}" type="application/json">` : "";
-  const searchMetaTags = photoLink + Object.entries(agentSearchMetadata)
+  const resourceLink = route === "/" ? `<link rel="ard" href="${ardPath}" type="application/json">` : "";
+  const searchMetaTags = resourceLink + photoLink + Object.entries(agentSearchMetadata)
     .map(([name, value]) => `<meta name="agent:${name}" content="${xmlEscape(value)}">`)
     .join("");
   const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="describedby" href="/search-index.json" type="application/json">${searchMetaTags}`;
@@ -2358,6 +2353,9 @@ writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T T
 mkdirSync(path.join(dist, ".well-known"), { recursive: true });
 copyFileSync(path.join(root, "source", "security.txt"), path.join(dist, ".well-known", "security.txt"));
 copyFileSync(path.join(root, "source", "auth.md"), path.join(dist, "auth.md"));
+for (const [url, document] of agentManifests) {
+  writeFileSync(path.join(dist, url.slice(1)), JSON.stringify(document, null, 2).normalize("NFC") + "\n", "utf8");
+}
 const skills = publicSkills.map(skill => {
   const text = readFileSync(path.join(root, "source", "agent-skills", skill.name + ".md"), "utf8");
   const artifact = `---\nname: ${skill.name}\ndescription: ${JSON.stringify(skill.description)}\n---\n\n${text.trim()}\n`
@@ -2404,6 +2402,8 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 [Public access without sign-in / Truy cập không cần đăng nhập](https://sttailor.com/auth.md)
 
 [Read-only guides for visits and photograph searches / Hướng dẫn tra cứu thông tin đến nhà may và tìm ảnh](https://sttailor.com${skillIndexPath})
+
+[Guide and API directory / Danh mục hướng dẫn và API](https://sttailor.com${ardPath}) · [Website access for personal agents / Quyền truy cập trang web dành cho trợ lý cá nhân](https://sttailor.com${poppyPath})
 
 [Public search API catalog / Danh mục API tìm kiếm công khai](https://sttailor.com${agentApiCatalogPath}) · [OpenAPI description / Mô tả OpenAPI](https://sttailor.com${agentSearchDescriptionPath})
 

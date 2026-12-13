@@ -114,8 +114,8 @@
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-eyebrow-size: clamp(1.5rem, 1.2rem + .8vw, 1.9375rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .3vw, 1.1875rem);
-  --st-control-label-size: .9375rem;
-  --st-control-translation-size: .875rem;
+  --st-control-label-size: 1rem;
+  --st-control-translation-size: .9375rem;
   --st-control-outline: #795035;
   --st-control-outline-light: #ddb684;
   --st-control-duration: 200ms;
@@ -692,11 +692,11 @@ html body .st-service-page .st-bespoke-process__actions a:focus-visible { backgr
 
 /* About: a visual cloth triptych grounded in the actual S.T Tailor archive. */
 html body .st-cloth-heritage { padding: clamp(72px, 9vw, 126px) 0 !important; background: #f4e5d0 !important; color: #342017 !important; }
-html body .st-cloth-heritage__head { display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; gap: 18px clamp(34px, 7vw, 108px) !important; margin: 0 0 clamp(38px, 5vw, 64px) !important; align-items: end !important; }
-html body .st-cloth-heritage__head .st-lux-eyebrow { grid-column: 1 / -1 !important; margin: 0 !important; color: #874921 !important; -webkit-text-fill-color: #874921 !important; font-size: var(--st-eyebrow-size) !important; letter-spacing: .13em !important; }
-html body .st-cloth-heritage__head h2 { margin: 0 !important; color: #2e1a12 !important; -webkit-text-fill-color: #2e1a12 !important; font-family: var(--st-wordmark) !important; font-size: clamp(36px, 4.65vw, 66px) !important; font-weight: 500 !important; line-height: 1.04 !important; }
+html body .st-cloth-heritage__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 0 0 clamp(38px, 5vw, 64px); }
+html body .st-cloth-heritage__head .st-lux-eyebrow { margin: 0 !important; color: #874921 !important; -webkit-text-fill-color: #874921 !important; font-size: var(--st-eyebrow-size) !important; letter-spacing: .075em !important; text-wrap: balance; }
+html body .st-cloth-heritage__head h2 { margin: 0 !important; color: #2e1a12 !important; -webkit-text-fill-color: #2e1a12 !important; font-family: var(--st-wordmark) !important; font-size: clamp(36px, 4.65vw, 66px) !important; font-weight: 500 !important; line-height: 1.08 !important; text-wrap: balance; }
 html body .st-cloth-heritage__head h2 span[lang="vi"] { display: block !important; margin-top: 12px !important; color: #7c4328 !important; -webkit-text-fill-color: #7c4328 !important; font-size: .46em !important; line-height: 1.12 !important; }
-html body .st-cloth-heritage__head > p { max-width: 580px !important; margin: 0 !important; color: #5e3b29 !important; -webkit-text-fill-color: #5e3b29 !important; font: 400 clamp(16px, 1.45vw, 20px)/1.7 var(--st-vietnamese) !important; }
+html body .st-cloth-heritage__head > p { margin: 0 !important; color: #5e3b29 !important; -webkit-text-fill-color: #5e3b29 !important; font: 400 var(--st-reading-size)/1.7 var(--st-vietnamese) !important; }
 html body .st-cloth-heritage__head > p span[lang="vi"] { display: block !important; margin-top: 8px !important; color: #754d37 !important; -webkit-text-fill-color: #754d37 !important; }
 html body .st-cloth-heritage__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 html body .st-cloth-heritage__gallery figure {
@@ -936,7 +936,7 @@ html body .st-tripadvisor__entrance img { display: block; width: 100%; height: c
   html body .st-tripadvisor__embed { align-self: center; }
   html body .st-tripadvisor__entrance img { height: clamp(168px, 15vw, 216px); }
 }
-html body .st-tripadvisor__arrival p { margin: 0; color: #4e3527; font: 400 16px/1.55 var(--st-vietnamese); }
+html body .st-tripadvisor__arrival p { margin: 0; color: #4e3527; font: 400 16px/1.55 var(--st-vietnamese); text-wrap: pretty; }
 html body .st-tripadvisor__arrival p + p { margin-top: 12px; }
 html body .st-tripadvisor__arrival p > [lang="vi"] { display: block; margin-top: 6px; font-size: 15px; }
 html body .st-tripadvisor__arrival .st-tripadvisor__hours { font-weight: 650; }
@@ -951,6 +951,9 @@ html body .st-tripadvisor__arrival-links {
 html body #main-content .st-tripadvisor__arrival-links a {
   display: grid;
   align-content: center;
+  justify-items: center;
+  text-align: center;
+  text-wrap: balance;
   gap: 3px;
   min-block-size: 64px;
   padding: 8px 10px;
@@ -1400,7 +1403,6 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   .st-site-nav a { flex-shrink: 0; }
   .st-site-nav a, .st-site-nav a:visited { width: calc(100% - 32px); min-height: 54px; margin: 4px 16px; padding: 10px 14px; align-items: flex-start; color: #fffaf4; text-align: left; }
   .st-site-header .st-site-nav a:focus-visible { outline-color: #f0dbc0; outline-offset: -4px; }
-  html body .st-cloth-heritage__head { grid-template-columns: 1fr !important; }
   html body .st-service-gallery-suite__frame,
   html body .st-pricing-gallery-suite__frame,
   html body .st-payment-gallery-suite__frame { grid-template-columns: 1fr !important; }
@@ -1675,6 +1677,15 @@ html body .st-guide-article__body > section {
   padding-block: clamp(30px, 5vw, 64px) !important;
   border-top: 1px solid rgba(96, 51, 31, .32) !important;
 }
+/* A title or a photograph may share a row. Narrative copy always starts
+   on its own row, including when a linked name has no break points. */
+:is(.st-guide-bilingual, .st-guide-hero__intro, .st-showcase__hero-intro,
+  .st-showcase__section, .st-info-section__copy) {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  max-inline-size: none;
+  justify-self: stretch;
+}
 html body .st-guide-article__body > section > .st-guide-kicker { margin: 0 0 -8px !important; }
 .st-guide-article__body > section[id] { scroll-margin-block-start: 110px; }
 html body .st-guide-article__body > section h2 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(32px, 4vw, 52px)/1.1 var(--st-wordmark) !important; }
@@ -1709,7 +1720,8 @@ html body .st-guide-hero__intro {
 html body .st-guide-bilingual {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: clamp(12px, 1.25vw, 18px);
+  text-wrap: pretty;
 }
 html body .st-guide-bilingual > p {
   margin: 0 !important;
@@ -2554,8 +2566,14 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
   html body .st-tripadvisor__entrance img { height: clamp(170px, 54vw, 220px); }
 }
 /* Focused payment band and compact, bilingual client-care pages. */
-html body .st-payment-page--focused .st-payment-methods { padding-top: clamp(32px, 4.5vw, 66px) !important; }
+html body .st-payment-page--focused .st-payment-methods {
+  /* Use the loaded typeface for both languages, including the card names and amounts. */
+  --st-payment-copy: "S.T Vietnamese", var(--st-vietnamese);
+  padding-top: clamp(32px, 4.5vw, 66px) !important;
+}
 html body #main-content .st-payment-page--focused .st-page-kicker {
+  font-family: var(--st-payment-copy) !important;
+  font-weight: 600 !important;
   padding-inline-start: .7em;
   border-inline-start: 2px solid #ab7446;
   margin-block-end: clamp(18px, 2vw, 24px) !important;
@@ -2595,7 +2613,7 @@ html body #main-content .st-payment-topics a.st-showcase__action {
   border: 1px solid var(--st-control-outline);
   background: #fffaf3;
   color: #492b1b !important;
-  font: 600 1.0625rem/1.4 var(--st-vietnamese) !important;
+  font: 600 1.0625rem/1.4 var(--st-payment-copy) !important;
   text-decoration: none;
   text-align: center;
   text-wrap: balance;
@@ -2660,6 +2678,7 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang="vi"] {
   -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,.st-prose-pair) {
+  font-family: var(--st-payment-copy) !important;
   font-variant-numeric: lining-nums tabular-nums;
   max-inline-size: none !important;
   letter-spacing: normal !important;
@@ -2727,14 +2746,16 @@ html body #main-content .st-payment-library__links > .st-payment-library__networ
 html body #main-content .st-payment-library__links a {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(10px, 2vw, 18px);
   height: 100%;
   min-height: 88px;
   padding: 12px clamp(14px, 2vw, 23px);
   border: 1px solid #8d6448;
   background: #fffaf3;
   color: #492b1b !important;
-  font: 600 clamp(17px, 1.6vw, 21px)/1.3 var(--st-vietnamese) !important;
+  font: 600 var(--st-reading-size)/1.4 var(--st-payment-copy) !important;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
   text-decoration: none !important;
   transition: background-color .18s ease, border-color .18s ease;
 }
@@ -2742,7 +2763,7 @@ html body #main-content .st-payment-library__links a [lang="vi"] {
   display: block;
   margin-block-start: 3px;
   color: #66432d !important;
-  font: 500 clamp(14px, 1.3vw, 16px)/1.5 var(--st-vietnamese) !important;
+  font: 500 .9375em/1.5 var(--st-payment-copy) !important;
 }
 html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) {
   background: #f2e2ce;
@@ -2757,7 +2778,7 @@ html body #main-content .st-payment-methods__action {
   padding: 12px 16px !important;
   border-color: var(--st-control-outline) !important;
   box-shadow: none !important;
-  font: 650 1rem/1.4 var(--st-vietnamese) !important;
+  font: 600 1.0625rem/1.4 var(--st-payment-copy) !important;
   letter-spacing: normal !important;
   text-wrap: balance;
 }
@@ -2781,6 +2802,10 @@ html body .st-payment-guide-page .st-guide-article__body > section { padding-blo
   html body #main-content .st-payment-library__links > li:nth-child(n) { grid-column: auto; }
   html body #main-content .st-payment-library__links { grid-template-columns: minmax(0, 1fr); }
   html body #main-content .st-payment-library__links a { min-height: 76px; }
+}
+@media (max-width: 400px) {
+  .st-payment-library .st-payment-mark { width: 72px; min-height: 48px; }
+  html body .st-payment-page--focused .st-payment-card { padding-inline: 14px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body #main-content .st-payment-library__links a { transition: none; }
@@ -3701,6 +3726,7 @@ html body #main-content .st-prose-pair > :is([lang="en"], [lang="vi"]) {
   display: block;
   margin: 0 !important;
   min-width: 0;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 html body #main-content .st-prose-pair > [lang="en"] {
@@ -3728,9 +3754,21 @@ html body #main-content #st-pricing-v5.stpr-ledger .stpr-priceboard__head > .st-
 }
 html body #main-content .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-hero-grid {
   grid-template-areas: "heading" "lead" "process";
+  grid-template-columns: minmax(0, 1fr) !important;
+  min-height: 0 !important;
   gap: clamp(24px, 3vw, 42px) !important;
 }
-html body .st-about-lux-hero .st-lux-hero-copy { grid-area: heading; }
+html body .st-about-lux-hero .st-lux-hero-copy {
+  grid-area: heading;
+  max-width: none !important;
+  padding: 0 !important;
+  text-wrap: balance;
+}
+html body .st-about-lux-hero .st-lux-hero-copy h1 [lang="vi"] { max-width: none !important; }
+html body .st-about-lux-hero .st-lux-hero-copy h1 { line-height: 1.08 !important; }
+@media (min-width: 761px) {
+  .st-about-lux-hero h1 br { display: none; }
+}
 html body .st-about-hero__details { grid-area: lead; }
 html body .st-about-lux-hero .st-about-tailoring-panel { grid-area: process; }
 html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-lead {
@@ -3744,16 +3782,17 @@ html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lu
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
   gap: 10px !important;
-  max-inline-size: 580px;
+  align-items: stretch !important;
   margin-block-start: 22px !important;
 }
 html body #main-content .st-about-hero__details .st-lux-actions > .st-lux-text-link {
   display: grid !important;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  text-wrap: balance;
   min-inline-size: 0;
-  font-size: 15px !important;
-}
-html body #main-content .st-about-hero__details .st-lux-actions > .st-lux-text-link > [lang="vi"] {
-  font-size: 14px !important;
+  font-size: 1rem !important;
 }
 @media (min-width: 600px) {
   html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-actions {
@@ -3933,7 +3972,6 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
   border: 0 !important;
 }
 @media (min-width: 861px) {
-  html body #main-content :is(.st-cloth-heritage__head, .st-tripadvisor__copy) > .st-prose-pair { grid-column: 1 / -1; }
   html body #main-content .st-service-page--folio .st-service-commission-map__head h1 {
     max-width: 25ch !important;
     font-size: clamp(46px, 4.6vw, 68px) !important;
@@ -3968,15 +4006,9 @@ html body #main-content .st-service-commission-map__head > .st-prose-pair:last-c
   html body #main-content .st-gallery-hero__summary { padding-block-start: 20px; border-block-start: 1px solid #a6724e; }
 }
 @media (min-width: 1025px) {
-  html body #main-content .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-hero-grid {
-    grid-template-areas: "heading" "lead" "process";
-    grid-template-columns: minmax(0, 1fr) !important;
-    min-height: 0 !important;
-  }
   html body #main-content .st-lux-page.st-lux-about .st-about-lux-hero .st-lux-hero-copy h1 {
-    max-width: 24ch !important;
+    max-width: none !important;
     font-size: clamp(49px, 4.85vw, 72px) !important;
-    line-height: 1.02 !important;
   }
   html body #main-content .st-about-hero__details { padding-block-start: 12px; }
   html body #main-content .st-lux-about .st-about-tailoring-panel {
@@ -4107,7 +4139,7 @@ html body #main-content :is(
   display: inline;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding: 0 .18em;
+  padding: 1px .18em;
   border: 1px solid #9e7658;
   border-radius: 0;
   color: inherit !important;
@@ -4121,6 +4153,7 @@ html body #main-content :is(.st-showcase, .st-contact-page) p a:any-link:is(:hov
   border-color: currentColor;
 }
 html body #main-content :is(.st-prose-pair, .st-guide-bilingual) > [lang] a:any-link {
+  padding-block: 1px;
   border-color: #ad8464;
   text-decoration-thickness: .055em;
   text-decoration-color: #896044;

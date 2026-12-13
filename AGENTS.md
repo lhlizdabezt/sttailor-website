@@ -11,3 +11,5 @@
 - For Gallery work, check the captions, dimensions and targets in `/photo-index.json` against the rendered albums. Test English, accented Vietnamese and unaccented searches in Edge. Verify that a failed directory request still leaves the fifteen album links usable.
 - Keep public agent guides limited to approved, read-only discovery tasks. After editing one, verify the published UTF-8 bytes against its discovery digest in both serving modes. Keep local operating instructions out of public assets.
 - Keep the Gallery finder and its read-only browser tool on the same caption dataset. Check that opening the page makes no photo-index request, a search sends no visitor keywords, and a failed request can be retried.
+- Check each new article from its parent page with JavaScript disabled. Some parents use hand-written introductions and link lists. Test the cover at tablet width as well as at phone and desktop widths.
+- For address sharing, test success, cancellation and unavailable sharing without sending a message. The embedded map, directions and contact download must be usable independently.

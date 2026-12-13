@@ -83,10 +83,10 @@ function isSuppressed(node) {
     node.style.display === "none" || node.style.visibility === "hidden";
 }
 
-function hasReviewTitle(quote) {
-  if (!quote) return false;
+function visibleReviewTitle(quote) {
+  if (!quote) return "";
   for (let node = quote; node && node !== reviewSnippets; node = node.parentElement) {
-    if (isSuppressed(node)) return false;
+    if (isSuppressed(node)) return "";
   }
   const content = document.createTreeWalker(quote, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
@@ -94,10 +94,11 @@ function hasReviewTitle(quote) {
       return isSuppressed(node) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
     }
   });
-  while (content.nextNode()) {
-    if (/[\p{L}\p{N}\p{S}]/u.test(content.currentNode.data)) return true;
-  }
-  return false;
+  let title = "";
+  while (content.nextNode()) title += content.currentNode.data;
+  // Use only the text a visitor can read for layout and language detection.
+  // Leave the original quotation, punctuation and spelling intact in the DOM.
+  return title.normalize("NFC").replace(/\s+/gu, " ").trim();
 }
 
 // The vendor can populate its anchor attributes in separate asynchronous steps.
@@ -110,10 +111,11 @@ function updateWidget() {
   const reviewList = reviews?.querySelector(".widSSPBullet");
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
   let visibleReviews = 0;
-  let hasWideTitle = false;
+  let longestTitle = 0;
   const seenReviewIds = new Set();
   for (const item of reviewItems) {
     const quote = item.querySelector(".widSSPQuote");
+    const title = visibleReviewTitle(quote);
     const link = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
     // During refresh the same review can have a different slug or a shortened
     // title. Unlinked titles can legitimately match across different clients.
@@ -122,15 +124,28 @@ function updateWidget() {
     // Ignore the vendor's temporary ellipses and invisible placeholders, but
     // keep international titles and single-symbol reviews. The provider can
     // mark the list, row, quote or a nested link as hidden during refresh.
-    const empty = !hasReviewTitle(quote) || seenReviewIds.has(reviewId);
+    const empty = !/[\p{L}\p{N}\p{S}]/u.test(title) || seenReviewIds.has(reviewId);
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
-      if (Array.from(quote.textContent.trim().normalize("NFC")).length > 44) hasWideTitle = true;
+      longestTitle = Math.max(longestTitle, Array.from(title).length);
       if (reviewId) seenReviewIds.add(reviewId);
       visibleReviews += 1;
+    }
+    if (!quote) continue;
+    if (quote.dir !== "auto") quote.dir = "auto";
+    if (!quote.lang || quote.hasAttribute("data-guessed-vi")) {
+      // A refreshed row can change language. Never override a provider label.
+      const vi = /[Ạ-ỹƠơƯư]/u.test(title);
+      if (vi && !quote.lang) {
+        quote.lang = "vi";
+        quote.setAttribute("data-guessed-vi", "");
+      } else if (!vi || quote.lang !== "vi") {
+        if (quote.lang === "vi") quote.removeAttribute("lang");
+        quote.removeAttribute("data-guessed-vi");
+      }
     }
   }
   const hadReviews = hasReviews;
@@ -170,27 +185,12 @@ function updateWidget() {
   }
   reviewTitle?.toggleAttribute("hidden", !hasReviews);
   if (reviewList) {
-    reviewList.toggleAttribute("data-wide-titles", hasWideTitle);
+    reviewList.toggleAttribute("data-wide-titles", longestTitle > 44);
+    reviewList.toggleAttribute("data-long-titles", longestTitle > 72);
     // Safari can omit a list's role when its visual bullets are suppressed.
     reviewList.setAttribute("role", "list");
     if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
     else reviewList.removeAttribute("aria-labelledby");
-  }
-  for (const quote of reviewSnippets.querySelectorAll(".widSSPQuote")) {
-    // The provider sends review titles, with links when available.
-    if (quote.dir !== "auto") quote.dir = "auto";
-    // Keep the provider's language if present. Handle unlabelled titles with
-    // distinctive Vietnamese vowel marks, including decomposed Unicode input.
-    if (!quote.lang || quote.hasAttribute("data-guessed-vi")) {
-      const vi = /[Ạ-ỹƠơƯư]/u.test(quote.textContent.normalize("NFC"));
-      if (vi && !quote.lang) {
-        quote.lang = "vi";
-        quote.setAttribute("data-guessed-vi", "");
-      } else if (!vi || quote.lang !== "vi") {
-        if (quote.lang === "vi") quote.removeAttribute("lang");
-        quote.removeAttribute("data-guessed-vi");
-      }
-    }
   }
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");

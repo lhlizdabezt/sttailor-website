@@ -14,6 +14,11 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Men’s tailoring and fittings in Ho Chi Minh City](https://sttailor.com/dich-vu/trang-phuc-nam/)
+- [How a tailor checks the shoulder before fitting the sleeves](https://sttailor.com/du-an/buoi-thu-suit-xam-nhat/khoanh-tay-va-kiem-tra-vai/)
+- [How the sleeve and side vent meet on three jackets](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/duong-xe-va-hang-khuy-tay/)
+- [A pale olive jacket, its fastening and flap pockets](https://sttailor.com/san-pham/ao-khoac-mau-o-liu/khuy-va-nap-tui/)
+- [Comparing cobalt and charcoal cloth](https://sttailor.com/du-an/thu-vien-vai/vai-xanh-coban-va-xam-than/)
 - [Grey checked jacket with a notch lapel](https://sttailor.com/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/)
 - [White spread-collar shirt in profile](https://sttailor.com/san-pham/so-mi-trang-co-mo-rong/co-ao-nhin-nghieng/)
 - [Lapels and welt pockets on grey jackets](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-tui-vien/)

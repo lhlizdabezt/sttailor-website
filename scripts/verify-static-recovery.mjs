@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { skillFiles } from "../src/agent-skills.js";
 import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, publicAgentFiles } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { renamedMedia } from "../src/legacy-media.js";
@@ -91,7 +90,10 @@ const [, , llmsHeaders] = await Promise.all([
   verifyDiscovery("/robots.txt", "text/plain"),
   verifyDiscovery("/llms.txt", "text/plain"),
   verifyDiscovery("/auth.md", "text/markdown"),
-  ...skillFiles.map(([path, mime]) => verifyDiscovery(path, mime)),
+  ...publicAgentFiles.map(async ([path, mime]) => {
+    const headers = await verifyDiscovery(path, mime);
+    assert.equal(headers.get("access-control-allow-origin"), "*", path);
+  }),
   verifyDiscovery("/st-tailor.vcf", "text/vcard"),
   verifyDiscovery(agentPageIndexPath, "application/json"),
   verifyDiscovery(agentPhotoIndexPath, "application/json")
@@ -105,6 +107,7 @@ for (const path of [agentApiCatalogPath, agentSearchDescriptionPath]) {
   const response = await request(path);
   const release = agentApiResponse(path, "GET");
   assert.equal(response.headers.get("content-type"), release.headers.get("content-type"), path);
+  assert.equal(response.headers.get("access-control-allow-origin"), "*", path);
   assert.ok(await response.text() === await release.text(), `${path} differs from the release`);
 }
 
@@ -214,6 +217,11 @@ const canonicalAliases = [
   ["/shop/", "/san-pham/"],
   ["/shop/index.html", "/san-pham/"],
   ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
+  ["/product-category/shirt/page/2/", "/dich-vu/so-mi-may-do/"],
+  ["/san-pham/blazer-xanh-duong/", "/san-pham/ao-khoac-xanh-da-troi/"],
+  ["/san-pham/blazer-xanh-navy-2/index.md", "/san-pham/blazer-xanh-hai-hang-khuy/index.md"],
+  ["/danh-muc/blog/index.html", "/cam-nang-may-do/"],
+  ["/tag-san-pham/thoitrangnam/", "/dich-vu/trang-phuc-nam/"],
   ["/wp-sitemap.xml", "/sitemap.xml"],
   ["/gallery", "/gallery/"],
   ["/gallery/suit-va-blazer/index.html", "/gallery/suit-va-blazer/"],

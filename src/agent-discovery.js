@@ -1,3 +1,5 @@
+import { publicSkills, skillFiles } from "./agent-skills.js";
+
 export const contentSignal = "search=yes, ai-input=yes";
 export const discoveryGuideLink = '</llms.txt>; rel="describedby"; type="text/plain"';
 const siteOrigin = "https://sttailor.com";
@@ -10,6 +12,63 @@ export const agentSearchDescriptionPath = "/search.openapi.json";
 export const agentPageDirectoryPath = "/llms.txt";
 export const agentPageIndexPath = "/search-index.json";
 export const agentPhotoIndexPath = "/photo-index.json";
+export const ardPath = "/.well-known/ard.json";
+export const poppyPath = "/.well-known/poppy.json";
+
+// ARD 0.91 uses ard.json. Older clients discover the same entries at ai-catalog.json.
+const guideTopics = {
+  "st-tailor-visit": {
+    displayName: "S.T Tailor showroom and fittings",
+    representativeQueries: [
+      "How do I find S.T Tailor on Le Thanh Ton?",
+      "Tôi có thể đến thử đồ tại S.T Tailor vào giờ nào?"
+    ]
+  },
+  "st-tailor-photos": {
+    displayName: "S.T Tailor garment photographs",
+    representativeQueries: [
+      "Show me photographs of navy jackets made by S.T Tailor.",
+      "Tôi có thể xem ảnh chi tiết lớp lót áo ở đâu?"
+    ]
+  }
+};
+const resourceCatalog = {
+  specVersion: "1.0",
+  host: { displayName: "S.T Tailor", documentationUrl: `${siteOrigin}/auth.md` },
+  entries: [
+    ...publicSkills.map(({ name, url, description }) => ({
+      identifier: `urn:air:sttailor.com:guide:${name}`,
+      ...guideTopics[name], description, type: "text/markdown", url: siteOrigin + url
+    })),
+    {
+      identifier: "urn:air:sttailor.com:api:public-search",
+      displayName: searchTitle,
+      description: "Read the OpenAPI description of site search and its independent page and photo indexes.",
+      type: "application/json",
+      url: siteOrigin + agentSearchDescriptionPath,
+      representativeQueries: [
+        "Which S.T Tailor pages describe Vietnamese silk?",
+        "Tìm danh mục song ngữ về dịch vụ may đo và chỉnh sửa trang phục."
+      ]
+    }
+  ]
+};
+// Poppy 1.0 section 3.1. The site offers ordinary signed-out browsing only.
+const websiteAccess = {
+  protocol_version: "1.0",
+  organization: { name: "S.T Tailor", domain: new URL(siteOrigin).hostname },
+  web: {}
+};
+export const agentManifests = new Map([
+  [ardPath, resourceCatalog],
+  ["/.well-known/ai-catalog.json", resourceCatalog],
+  [poppyPath, websiteAccess]
+]);
+export const publicAgentFiles = [
+  ...skillFiles,
+  ...[...agentManifests.keys()].map(url => [url, "application/json"])
+];
+
 const photoIndexUrl = `${siteOrigin}${agentPhotoIndexPath}`;
 const photoIndexOperation = "readGalleryPhotographs";
 const pageIndexUrl = `${siteOrigin}${agentPageIndexPath}`;
@@ -238,7 +297,11 @@ export function agentApiResponse(pathname, method) {
   const document = apiDocuments.get(pathname);
   if (!document) return;
   return new Response(method === "HEAD" ? null : document.body, {
-    headers: { "Content-Type": document.type, "Cache-Control": "public, max-age=0, must-revalidate" }
+    headers: {
+      "Content-Type": document.type,
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Access-Control-Allow-Origin": "*"
+    }
   });
 }
 
