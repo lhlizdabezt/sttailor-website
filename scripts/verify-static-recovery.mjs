@@ -214,7 +214,8 @@ if (origin === canonical) {
 }
 
 const widget = await request(tripadvisorEmbedPath);
-assert.ok(matchesWidgetPolicy(widget.headers.get("content-security-policy"), `${canonical}${tripadvisorScriptHref}`), "Unexpected Tripadvisor preview CSP");
+// Wrangler rewrites absolute response headers, including script-src, to the preview origin.
+assert.ok(matchesWidgetPolicy(widget.headers.get("content-security-policy"), new URL(tripadvisorScriptHref, origin).href), "Unexpected Tripadvisor preview CSP");
 assert.equal(widget.headers.get("x-robots-tag"), "noindex, follow");
 await widget.body?.cancel();
 
