@@ -175,3 +175,7 @@ Then confirm **Build, verify and deploy S.T Tailor** is green in GitHub Actions 
 ### Photo lookup in the Gallery
 
 Browsers that expose WebMCP can register `search_st_tailor_photos` on `/gallery/`. Pass a short `query` in English or Vietnamese. Check that accented and unaccented searches return the same links to the matching photographs. Results contain at most eight bilingual captions and the total match count. This tool and the visitor search form share one on-demand request to `/photo-index.json`. Neither sends the search terms to a server. If the provider returns HTTP 429, verify these links independently and report the hosted search status separately.
+
+## Fitting journal
+
+The [Atom feed](https://sttailor.com/updates.xml) lists up to 30 articles by the modification dates in the public page directory. Its HTML and Markdown links identify the same work. Keep the canonical HTML URL as the entry ID across revisions. Test the feed in a browser with an XML parser, check its MIME type and compare the ordering and dates with the sitemap. Visible dates follow the Ho Chi Minh City calendar. Preserve the published date when only the shared presentation changes.

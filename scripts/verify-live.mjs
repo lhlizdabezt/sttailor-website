@@ -528,6 +528,12 @@ expect(manifestResponse.ok && (!expectedBuildRevision || liveManifest.revision =
   routes.every((route) => liveManifest.indexNowPageSignatures?.[route] === indexNowPageSignatures?.[route]),
   "Production does not serve the expected IndexNow release signatures");
 
+const expectedFeed = expectedBuildRevision ? readFileSync(path.join(dist, "updates.xml"), "utf8") : null;
+const { response: feed, text: feedBody } = await fetchTextUntil(`${origin}/updates.xml`, discoveryRequest,
+  (response, body) => response.ok && (!expectedFeed || body === expectedFeed), expectedFeed ? 20 : 1);
+expect(feed.ok && feed.headers.get("content-type")?.toLowerCase() === "application/atom+xml; charset=utf-8" &&
+  feed.headers.get("access-control-allow-origin") === "*" && feed.headers.get("cache-control") === revalidate &&
+  (!expectedFeed || feedBody === expectedFeed), "The Atom feed must match the published articles and support anonymous readers");
 const expectedSitemap = expectedBuildRevision ? readFileSync(path.join(dist, "sitemap.xml"), "utf8") : null;
 // The edge may serve the previous sitemap briefly after the HTML has updated.
 const { response: sitemap, text: sitemapText } = await fetchTextUntil(`${origin}/sitemap.xml`, discoveryRequest,

@@ -1724,9 +1724,9 @@ html body .st-guide-article__body > section h2 span[lang="vi"] { display: block 
 html body .st-guide-article__body > section p a:any-link,
 html body .st-guide-hero__intro a:any-link,
 html body :is(.st-payment-methods__note, .st-payment-card) a:any-link {
-  display: inline;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  display: inline-block;
+  max-inline-size: calc(100% - .6em);
+  text-wrap: balance;
   padding-inline: .18em;
   border: 1px solid #9e7658;
   color: #57301d !important;
@@ -1935,22 +1935,25 @@ html body .st-info-next p span[lang="vi"] { display: block !important; margin-to
 html body .st-info-next a { flex-shrink: 0 !important; border-color: #f0d0a8 !important; background: #f0d0a8 !important; color: #3b2116 !important; }
 html body .st-info-next a:hover, html body .st-info-next a:focus-visible { background: #fffaf3 !important; color: #3b2116 !important; transform: translateY(-2px) !important; outline: 2px solid #f0d0a8 !important; outline-offset: 3px !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal { background: #2d1d15 !important; }
-html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal .st-footer-v7__shell { display: grid !important; min-height: 0 !important; grid-template-columns: 230px minmax(0, 1fr) !important; gap: 24px !important; align-items: end !important; padding: 28px 0 30px !important; }
+html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal .st-footer-v7__shell { display: grid !important; min-height: 0 !important; grid-template-columns: clamp(230px, 23vw, 275px) minmax(0, 1fr) !important; gap: 24px !important; align-items: end !important; padding: 28px 0 30px !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal .st-footer-v8__copyright { max-width: none !important; margin: 0 !important; padding-bottom: 0 !important; background: #2d1d15 !important; color: #f1dbc2 !important; -webkit-text-fill-color: #f1dbc2 !important; font: 500 var(--st-control-label-size)/1.55 var(--st-vietnamese) !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__copyright > span { display: block !important; }
-html body .st-footer-v7.st-footer-v8 .st-footer-v8__copyright > span [lang="vi"] { display: inline !important; margin: 0 0 0 5px !important; color: #eac8a2 !important; -webkit-text-fill-color: #eac8a2 !important; }
+html body .st-footer-v7.st-footer-v8 .st-footer-v8__copyright > span [lang="vi"] { display: block !important; margin: 0 !important; text-wrap: balance; color: #eac8a2 !important; -webkit-text-fill-color: #eac8a2 !important; }
+.st-footer-v8__copyright time { display: block; margin-block-end: 9px; text-wrap: balance; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal-links { min-width: 0 !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal-label { margin: 0 0 12px !important; color: #e9bc87 !important; font: 650 1rem/1.45 var(--st-vietnamese) !important; letter-spacing: .09em !important; text-align: right !important; }
-html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal-label span[lang="vi"] { display: block !important; margin-top: 5px !important; color: #eac8a2 !important; font-weight: 550 !important; letter-spacing: .03em !important; }
+html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal-label span[lang="vi"] { display: block !important; margin: 5px 0 0 !important; color: #eac8a2 !important; font-weight: 550 !important; letter-spacing: .03em !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a { display: grid !important; align-content: center; min-width: 0 !important; min-height: 60px; box-sizing: border-box; margin: 0 !important; padding: 8px 9px !important; border: 1px solid #bc9773 !important; background: #39261b !important; color: #fff5e6 !important; -webkit-text-fill-color: #fff5e6 !important; font: 650 15px/1.4 var(--st-vietnamese) !important; letter-spacing: .025em !important; text-align: center !important; text-decoration: none !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a span[lang="vi"] { display: block !important; margin: 4px 0 0 !important; color: #eac8a2 !important; -webkit-text-fill-color: #eac8a2 !important; font: 500 14px/1.4 var(--st-vietnamese) !important; letter-spacing: 0 !important; text-transform: none !important; }
-html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:hover, html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:focus-visible { border-color: #efd1ab !important; background: #4d3426 !important; }
+html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:is(:hover, :focus-visible) { border-color: #efd1ab !important; background: #4d3426 !important; }
 html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:focus-visible { outline: 2px solid #f0d1a9 !important; outline-offset: 5px !important; }
-html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:hover span[lang="vi"], html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:focus-visible span[lang="vi"] { color: #f0d1a9 !important; -webkit-text-fill-color: #f0d1a9 !important; }
+html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav a:is(:hover, :focus-visible) span[lang="vi"] { color: #f0d1a9 !important; -webkit-text-fill-color: #f0d1a9 !important; }
 @media (max-width: 900px) { html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal .st-footer-v7__shell { grid-template-columns: 1fr !important; align-items: start !important; } html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal-label { text-align: left !important; } }
 @media (max-width: 600px) {
-  html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+  html body .st-footer-v7.st-footer-v8 .st-footer-v8__legal nav { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+  .st-footer-v8__legal nav a { grid-column: span 2; }
+  .st-footer-v8__legal nav a:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 }
 
 html body .st-footer-v7.st-footer-v8 .st-footer-directory {
@@ -2071,23 +2074,20 @@ nav.st-footer-directory__groups:not(:has(> details[open])) { grid-auto-rows: 1fr
   color: #6d4935 !important;
   font: 500 14px/1.45 var(--st-vietnamese) !important;
 }
-.st-footer-directory__groups ul {
+.st-footer-directory__groups .st-paths {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Equal links within each row, without letting one long slug stretch the whole directory. */
-  grid-auto-rows: auto;
+  /* Clear the summary focus ring before the first link. */
+  margin-block-start: 12px;
   gap: 8px;
 }
-/* Clear the summary's focus ring before the first row of links. */
-.st-footer .st-footer-directory ul { margin-block-start: 12px !important; }
-html body .st-footer .st-footer-directory__groups li { min-width: 0; margin: 0 !important; }
-html body .st-footer .st-footer-directory__groups li > a {
+html body .st-footer .st-footer-directory__groups .st-paths > a {
   display: grid !important;
   grid-template-rows: auto 1fr auto;
   gap: 5px;
   width: 100% !important;
   min-height: 84px;
-  height: 100%;
+  min-width: 0;
   padding: 12px 14px;
   color: #452b20 !important;
   font: 600 var(--st-control-label-size)/1.4 var(--st-vietnamese) !important;
@@ -2098,7 +2098,7 @@ html body .st-footer .st-footer-directory__groups li > a {
 .st-footer-directory__groups a span[lang="vi"] { color: #684631; font-size: var(--st-control-translation-size); font-weight: 500; }
 /* Display the canonical path from the link itself, even without script.
    Keep the spoken link name to the two human-readable titles. */
-.st-footer-directory__groups li > a::after {
+.st-footer-directory__groups .st-paths > a::after {
   content: attr(href);
   content: attr(href) / "";
   min-width: 0;
@@ -2110,12 +2110,12 @@ html body .st-footer .st-footer-directory__groups li > a {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-@media (max-width: 1000px) { .st-footer-directory__groups ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .st-footer-directory__groups .st-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1001px) {
-  .st-footer-directory__groups ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-footer-directory__groups .st-paths:has(> a:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.st-footer-directory__groups ul:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 560px) { .st-footer-directory__groups ul { grid-template-columns: minmax(0, 1fr); } }
+.st-footer-directory__groups .st-paths:has(> a:only-child) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) { .st-footer-directory__groups .st-paths { grid-template-columns: minmax(0, 1fr); } }
 
 html body .st-tailoring-detail .st-guide-kicker span[lang="vi"] { line-height: 1.5; }
 html body .st-tailoring-detail .st-guide-next { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2747,10 +2747,6 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] {
   word-spacing: normal !important;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
-  display: inline;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  overflow-wrap: anywhere;
   font: inherit !important;
   font-weight: 600 !important;
   line-height: 1.45 !important;
@@ -2958,7 +2954,8 @@ html body .st-client-care .st-info-section__copy > p:not([lang="vi"]) + p[lang="
 }
 html body .st-client-care :is(.st-client-care__header, .st-info-section__copy) a {
   display: inline-block !important;
-  max-inline-size: 100%;
+  max-inline-size: calc(100% - .6em);
+  text-wrap: balance;
   padding: 0 4px !important;
   border: 1px solid #a88665 !important;
   background: #f3e3ce !important;
@@ -4283,19 +4280,19 @@ html body #main-content .st-guide-bilingual[data-long-prose] > p[lang="vi"] {
   }
 }
 
-/* Leave room for the cloned border and stacked diacritics when a link wraps. */
+/* Let the whole outlined action move to a new line. Long names can wrap
+   inside the frame. Reserve a little room for punctuation after the frame. */
 html body #main-content :is(.st-prose-pair, .st-guide-bilingual) > [lang]:has(a:any-link) {
-  padding-inline-end: .28em;
+  text-wrap: pretty;
 }
 html body #main-content :is(
   .stpr-card__copy, .stpr-priceboard__head, .st-showcase__collection p, .st-showcase__section p,
   .st-showcase__hero-intro, .st-showcase__story-intro, .st-showcase--client-care .st-showcase-card__copy p,
   .st-lux-provenance__cloth p, .st-contact-summary, .st-contact-cta__lead, .st-contact-map__note
 ) a:any-link {
-  /* Let long garment names follow the sentence, with a border around each line. */
-  display: inline;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  display: inline-block;
+  max-inline-size: calc(100% - .6em);
+  text-wrap: balance;
   padding: 1px .18em;
   border: 1px solid #9e7658;
   border-radius: 0;

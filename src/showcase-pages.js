@@ -308,6 +308,24 @@ export const showcaseEntries = [
     related: ["/san-pham/suit-nu-trang/", "/san-pham/suit-nu-trang/tui-va-chieu-dai-ao/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/dich-vu/trang-phuc-nu/", "/gallery/trang-phuc-nu/"]
   },
   {
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-le-ky-ket/",
+    section: "client-work",
+    source: "ShowcasePhotoStory.html",
+    labels: ["Fitting a jacket for a signing ceremony", "Thử áo khoác cho lễ ký kết"],
+    title: "A Suit Fitting for a Signing Ceremony in HCMC | S.T Tailor",
+    description: "At a fitting in Ho Chi Minh City, check jacket sleeves, shirt cuffs and the fit across your back as you sit to sign, exchange documents and stand for photographs.",
+    summary: ["A jacket that looks right with your arms at your sides can feel quite different when you reach across a table. At the fitting, try the three movements you will make at the ceremony with a pen and a folder.", "Chiếc áo khoác vừa vặn khi buông tay có thể hơi căng lúc bạn vươn người qua bàn. Khi thử đồ, hãy dùng một cây bút và bìa hồ sơ để thử ba động tác thường gặp trong lễ ký kết."],
+    image: "/media/2026/12/st-tailor-navy-suit-fitting-reaching-forward.webp",
+    imageAlt: "The client extends both arms as the tailor checks the navy jacket. Four cuff buttons follow the raised forearm. | Khách đưa hai tay về trước khi thử áo navy. Bốn khuy ở cửa tay áo nằm dọc theo cẳng tay đang nâng lên.",
+    collections: [],
+    details: [
+      ["Sit down and sign", "Ngồi vào bàn và ký tên", "Wear your usual watch and fasten the shirt cuffs. Rest your writing arm on the table and sign near the bottom of a sheet. Tell the tailor if the cuff catches on the watch or the sleeve presses against the inside of your elbow.", "Đeo chiếc đồng hồ thường dùng rồi cài khuy măng sét. Đặt cẳng tay thuận lên bàn và ký gần cuối trang giấy. Hãy cho thợ may biết nếu măng sét vướng vào đồng hồ hoặc tay áo ép vào mặt trong khuỷu tay."],
+      ["Pass the folder across the table", "Trao hồ sơ qua bàn", "Hold the folder in both hands and pass it to someone sitting opposite. The navy fitting photograph shows a similar reach. Check whether the collar lifts away from the shirt or the back feels tight between the shoulder blades.", "Cầm bìa hồ sơ bằng hai tay và trao cho người ngồi đối diện. Trong ảnh thử áo navy, khách cũng đưa tay về phía trước như vậy. Hãy để ý xem cổ áo khoác có hở khỏi cổ sơ mi hay phần lưng giữa hai bả vai có bị căng không."],
+      ["Stand for the photograph", "Đứng chụp ảnh", "Stand up, fasten the jacket and hold the open folder at the height planned for the photograph. Lower it again. If the front stays caught on the waistband, show the tailor where the fabric gathers before you smooth it down.", "Đứng dậy, cài khuy áo khoác rồi mở bìa hồ sơ và nâng đến độ cao dự kiến khi chụp ảnh. Sau đó hạ tay xuống. Nếu vạt áo còn mắc ở lưng quần, hãy chỉ cho thợ may chỗ vải bị dồn trước khi vuốt phẳng."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/du-an/buoi-thu-suit-navy/cai-khuy-va-dua-tay-ve-truoc/", "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/", "/lien-he/"]
+  },
+  {
     route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/ngoai-troi-va-phong-hop/",
     section: "client-work",
     source: "ShowcasePhotoStory.html",

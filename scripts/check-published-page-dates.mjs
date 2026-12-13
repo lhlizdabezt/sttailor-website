@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { updatesFeed, visiblePageDate } from "./updates-feed.mjs";
 import { pageModificationDate, publishedPages } from "./published-page-dates.mjs";
 
 const original = "a".repeat(64);
@@ -34,4 +35,26 @@ test("changed or newly published pages get an appropriate newer date", () => {
   assert.equal(pageModificationDate(previous, "/gallery/", changed, earlierSource, earlierSource, buildDate), buildDate);
   assert.equal(pageModificationDate(previous, "/new/", changed, earlierSource, revisionDate, buildDate), revisionDate);
   assert.equal(pageModificationDate(null, "/gallery/", changed, earlierSource, revisionDate, buildDate), earlierSource);
+});
+
+test("visible dates follow the Ho Chi Minh City calendar", () => {
+  assert.match(visiblePageDate("2026-11-30T16:59:59Z"), /Updated 30 November 2026/);
+  assert.match(visiblePageDate("2026-11-30T17:00:00Z"), /Updated 1 December 2026 .*Cập nhật ngày 1 tháng 12 năm 2026/);
+  assert.match(visiblePageDate("2026-12-01"), /datetime="2026-12-01"/);
+});
+
+test("the Atom journal retains the newest thirty stories and escapes bilingual text", () => {
+  const records = Array.from({length: 31}, (_, n) => ({
+    url: "https://sttailor.com/" + String(n).padStart(2, "0") + "/",
+    markdown: "https://sttailor.com/" + String(n).padStart(2, "0") + "/index.md",
+    title: {en: "Cuffs & collars", vi: "Cổ tay và cổ áo"},
+    description: {en: "Red < black", vi: "Áo".normalize("NFD")},
+    modified: n === 0 ? "2026-11-30T16:59:59Z" : "2026-12-01"
+  })).reverse();
+  const xml = updatesFeed(records);
+  assert.equal(xml.match(/<entry>/g).length, 30);
+  assert.ok(!xml.includes("/00/") && xml.indexOf("/01/") < xml.indexOf("/30/"));
+  assert.ok(xml.includes("Cuffs &amp; collars") && xml.includes("Red &amp;lt; black") && xml.includes("Áo"));
+  assert.ok(xml.includes("2026-12-01T00:00:00+07:00"));
+  assert.equal(records[0].url, "https://sttailor.com/30/");
 });

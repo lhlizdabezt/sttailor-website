@@ -3,6 +3,7 @@ import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { transformSync as transformJavaScript } from "esbuild";
+import { updatesFeed, visiblePageDate } from "./updates-feed.mjs";
 import { Features, transform } from "lightningcss";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1755,10 +1756,10 @@ function footer(route) {
       ])];
     })
   ];
-  const directoryList = (paths) => `<ul>${paths.map((href) => {
+  const directoryList = (paths) => `<div class="st-paths">${paths.map((href) => {
     const [title, translation] = pageLabels.get(href);
-    return `<li><a href="${href}"${href === route ? ' aria-current="page"' : ''}>${xmlEscape(title)} <span lang="vi">${xmlEscape(translation)}</span></a></li>`;
-  }).join("")}</ul>`;
+    return `<a href="${href}"${href === route ? ' aria-current="page"' : ''}>${xmlEscape(title)} <span lang="vi">${xmlEscape(translation)}</span></a>`;
+  }).join("")}</div>`;
   const directory = groups.map(([english, vietnamese, paths, sections = []], groupIndex) => {
     const containsCurrentPage = paths.includes(route) || sections.some(([, , entries]) => entries.includes(route));
     return `
@@ -1802,7 +1803,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const searchMetaTags = resourceLink + photoLink + Object.entries(agentSearchMetadata)
     .map(([name, value]) => `<meta name="agent:${name}" content="${xmlEscape(value)}">`)
     .join("");
-  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="describedby" href="/search-index.json" type="application/json">${searchMetaTags}`;
+  const discoveryLinks = sourceFile === "Error.html" ? "" : `<link rel="canonical" href="${canonical}"><link rel="alternate" href="https://sttailor.com${markdownPublicPath(route)}" type="text/markdown"><link rel="describedby" href="/llms.txt" type="text/plain"><link rel="describedby" href="/search-index.json" type="application/json"><link rel="alternate" type="application/atom+xml" title="S.T Tailor · Fitting journal / Nhật ký nhà may" href="https://sttailor.com/updates.xml">${searchMetaTags}`;
   const business = {
     "@type": ["LocalBusiness", "ClothingStore"],
     "@id": "https://sttailor.com/#business",
@@ -2348,6 +2349,7 @@ function indexedAssetSignature(asset) {
   return indexedAssetSignatures.get(asset);
 }
 
+const articleUrls = new Set();
 const sitemapEntries = routes.map(([route, , title, description, shareImage, shareImageAlt]) => {
   const pagePath = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const pageHtml = readFileSync(pagePath, "utf8");
@@ -2365,6 +2367,7 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   if (route === fittingFilmRoute) indexedAssets.push(galleryFilm.src, galleryFilm.poster);
   const schemaTag = pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
   const schema = JSON.parse(schemaTag[1]);
+  if (schema["@graph"].some(entry => entry["@type"] === "Article")) articleUrls.add(`https://sttailor.com${route}`);
   // Publication dates and the shared shell can change without a change to this page's content.
   const pageContent = JSON.stringify({ markdown, shareImageAlt, schema, media: indexedAssets.map(indexedAssetSignature) },
     (key, value) => key === "dateModified" ? undefined : value);
@@ -2373,12 +2376,16 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const sourceDate = routeLastModified.get(route) ?? buildTimestamp;
   const lastModified = pageModificationDate(previousPages, route, signature, sourceDate, releaseDate, buildTimestamp);
   routeLastModified.set(route, lastModified);
+  // Stamp only after computing the signature. A date change must not trigger a new submission.
+  const stamp = '<p class="st-footer-v8__copyright">';
+  let updatedPage = pageHtml.replace(stamp, () => stamp + visiblePageDate(lastModified));
   if (lastModified !== sourceDate) {
     const updatedSchema = schemaTag[0].replaceAll(`"dateModified":"${sourceDate}"`, `"dateModified":"${lastModified}"`);
-    const updatedPage = pageHtml.replace(schemaTag[0], () => updatedSchema)
+    updatedPage = updatedPage.replace(schemaTag[0], () => updatedSchema)
       .replace(`property="article:modified_time" content="${sourceDate}"`, `property="article:modified_time" content="${lastModified}"`);
-    writeFileSync(pagePath, updatedPage, "utf8");
   }
+  if (updatedPage === pageHtml) throw new Error(`No visible update date on ${route}`);
+  writeFileSync(pagePath, updatedPage, "utf8");
   if (imageLocations.size > 1000) throw new Error(`${route} exceeds the sitemap limit of 1,000 images per page.`);
   const imageEntries = [...imageLocations].map((src) => `<image:image><image:loc>https://sttailor.com${xmlEscape(src)}</image:loc></image:image>`).join("");
   const videoEntry = route === fittingFilmRoute
@@ -2436,6 +2443,7 @@ Services include bespoke and made-to-measure suits, shirts, formalwear, womenswe
 S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉnh sửa trang phục. Nhà may giới thiệu vải châu Âu, trong đó có Vitale Barberis Canonico, cùng lụa tơ tằm Việt Nam. Các trang bên dưới có nội dung tiếng Anh và tiếng Việt.
 
 [XML sitemap / Sơ đồ trang web XML](https://sttailor.com/sitemap.xml)
+[Latest articles in Atom / Bài viết mới cập nhật qua Atom](https://sttailor.com/updates.xml)
 
 [Public access without sign-in / Truy cập không cần đăng nhập](https://sttailor.com/auth.md)
 
@@ -2526,6 +2534,7 @@ const pageIndex = routes.map(([route, , , description, image, caption]) => {
     description: { en: descriptionEn, vi: descriptionVi }
   };
 });
+writeFileSync(path.join(dist, "updates.xml"), updatesFeed(pageIndex.filter(page => articleUrls.has(page.url))), "utf8");
 writeFileSync(path.join(dist, agentPageIndexPath.slice(1)), `${JSON.stringify({ revision: buildRevision, pages: pageIndex }).normalize("NFC")}\n`, "utf8");
 for (const photo of photoIndex) {
   const match = photoShowcases.get(new URL(photo.image).pathname);

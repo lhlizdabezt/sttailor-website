@@ -274,15 +274,15 @@
     }
     /* Keep adjacent short titles together. A long title can wrap naturally
        without changing every other row's height or the provider's order. */
-    @media (25.625em <= width <= 35em) {
+    @media (min-width: 25.625em) and (max-width: 35em) {
       #TA_selfserveprop383 .widSSPBullet[data-wide-titles] { grid-auto-rows: auto; }
       #TA_selfserveprop383 .widSSPBullet > li[data-single-compact] { grid-column: 1 / -1; }
     }
-    @media (width > 35em) {
+    @media (min-width: 35.001em) {
       #TA_selfserveprop383 .widSSPBullet[data-long-titles] { grid-auto-rows: auto; }
       #TA_selfserveprop383 .widSSPBullet > li[data-single-wide] { grid-column: 1 / -1; }
     }
-    @media (width < 19.375em) {
+    @media (max-width: 19.375em) {
       #TA_selfserveprop383 .widSSPData { grid-template-columns: minmax(0, 1fr); }
       #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBranding, .widSSPSummary) a {
         min-block-size: 54px !important;

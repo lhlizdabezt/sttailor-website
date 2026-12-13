@@ -108,6 +108,7 @@ const [, , llmsHeaders, authHeaders] = await Promise.all([
     assert.equal(headers.get("access-control-allow-credentials"), null, path);
   })
 ]);
+verifyGuideAccess(await verifyDiscovery("/updates.xml", "application/atom+xml"), "/updates.xml");
 verifyGuideAccess(llmsHeaders, "/llms.txt");
 verifyGuideAccess(authHeaders, "/auth.md");
 assert.equal(llmsHeaders.get("content-language"), "en, vi");

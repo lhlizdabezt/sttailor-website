@@ -404,11 +404,12 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
     ["/", "text/html", `<p lang="vi">${copy}</p>`],
     ["/llms.txt", "text/plain", copy],
     ["/robots.txt", "text/plain", "User-agent: *\nAllow: /\n"],
+    ["/updates.xml", "application/atom+xml", `<feed xmlns="http://www.w3.org/2005/Atom"><title>${copy}</title></feed>`],
     ["/sitemap.xml", "application/xml", '<?xml version="1.0" encoding="UTF-8"?><urlset/>']
   ];
   for (const [route, contentType, body] of cases) {
     const url = `https://sttailor.com${route}`;
-    const isBilingual = route === "/" || route === "/llms.txt";
+    const isBilingual = route === "/" || route === "/llms.txt" || route === "/updates.xml";
     const html = contentType === "text/html";
     const revalidate = "public, max-age=0, must-revalidate";
     const browserCache = html ? "public, max-age=60, must-revalidate" : revalidate;

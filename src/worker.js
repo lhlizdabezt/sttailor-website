@@ -16,6 +16,7 @@ const discoveryTypes = new Map([
   ...publicAgentFiles,
   ["/robots.txt", "text/plain"],
   ["/sitemap.xml", "application/xml"],
+  ["/updates.xml", "application/atom+xml"],
   ["/llms.txt", "text/plain"],
   ["/auth.md", "text/markdown"],
   ["/st-tailor.vcf", "text/vcard"],
@@ -59,7 +60,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
   if (pathname === "/st-tailor.vcf" && cacheable) {
     headers.set("Content-Disposition", 'attachment; filename="st-tailor.vcf"');
   }
-  const publicGuide = pathname === "/llms.txt" || pathname === "/auth.md";
+  const publicGuide = pathname === "/updates.xml" || pathname === "/llms.txt" || pathname === "/auth.md";
   if (cacheable && (publicGuide || (markdownRoute && routes.has(markdownRoute)))) {
     headers.set("Access-Control-Allow-Origin", "*");
     headers.set("Access-Control-Expose-Headers", "Link, Content-Signal");

@@ -45,7 +45,7 @@ if (directoryFinder) {
   const clear = directoryFinder.querySelector("[data-directory-clear]");
   const status = directoryFinder.querySelector("[role='status']");
   const results = directory.querySelector("[data-directory-results]");
-  const links = results.querySelector("ul");
+  const links = results.querySelector(".st-paths");
   const more = results.querySelector("[data-directory-more]");
   const batchSize = 12;
   const searchable = (text) => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
@@ -86,7 +86,7 @@ if (directoryFinder) {
     const first = links.childElementCount;
     const batch = matches.slice(first, first + batchSize).map(({ item }) => item.cloneNode(true));
     links.append(...batch);
-    if (focusFirst) batch[0]?.querySelector("a").focus();
+    if (focusFirst) batch[0]?.focus();
 
     const shown = links.childElementCount;
     const count = matches.length;
@@ -112,12 +112,12 @@ if (directoryFinder) {
     const query = searchable(path ?? value);
     if (!path && !query) return [];
 
-    pages ??= [...groups.querySelectorAll("li > a")].map((link) => {
+    pages ??= [...groups.querySelectorAll(".st-paths > a")].map((link) => {
       const en = link.firstChild.textContent.trim();
       const vi = link.querySelector("[lang='vi']").textContent.trim();
       const fields = [en, vi, link.pathname].map(searchable);
       if (directoryHints[link.pathname]) fields.push(directoryHints[link.pathname]);
-      return { item: link.parentElement, en, vi, path: link.pathname, fields, words: fields.join(" ").split(" ") };
+      return { item: link, en, vi, path: link.pathname, fields, words: fields.join(" ").split(" ") };
     });
     const exactPage = pages.find((page) => page.path === path);
     if (exactPage) return [exactPage];

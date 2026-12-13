@@ -97,6 +97,14 @@ ${tripadvisorEmbedPath}
   Content-Type: application/xml; charset=utf-8
   Cache-Control: ${revalidate}
 
+/updates.xml
+  ${guideAccess}
+  Content-Type: application/atom+xml; charset=utf-8
+  Content-Language: en, vi
+  Content-Signal: ${contentSignal}
+  Link: ${agentApiCatalogLink}
+  Cache-Control: ${revalidate}
+
 /llms.txt
   ${guideAccess}
   Content-Type: text/plain; charset=utf-8

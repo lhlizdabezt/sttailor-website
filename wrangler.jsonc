@@ -27,7 +27,7 @@
       "/phuong-thuc-thanh-toan", "/phuong-thuc-thanh-toan/*",
       "/quy-trinh-thu-do", "/quy-trinh-thu-do/*",
       "/san-pham", "/san-pham/*",
-      "/robots.txt", "/sitemap.xml", "/llms.txt", "/security.txt",
+      "/robots.txt", "/sitemap.xml", "/updates.xml", "/llms.txt", "/security.txt",
       "/build-manifest.json", "/image-manifest.json", "/site.webmanifest",
       "/healthz", "/search.openapi.json", "/search-index.json", "/photo-index.json",
       "/auth.md", "/st-tailor.vcf", "/.well-known/*", "/embed/*",

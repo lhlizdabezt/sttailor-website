@@ -140,9 +140,12 @@ if (reviewFrame) {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) requestReviewStatus();
   });
-  const retryReviewPreview = (event) => {
+  const retryReviewPreview = () => {
     if (!reachedReviewPreview || !reviewUnavailable || reviewsReady || navigator.onLine === false) return;
-    restoreReviewFocus = event.type === "click" && document.activeElement === retryButton;
+    // A keyboard user may have reached Reload during a connection loss.
+    // When connectivity returns, offer the same skip link as a manual retry.
+    // Leave focus elsewhere untouched, including on the direct listing.
+    restoreReviewFocus = document.activeElement === retryButton;
     setReviewUnavailable(false);
     loadReviewPreview();
   };

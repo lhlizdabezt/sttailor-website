@@ -14,6 +14,13 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## Visit S.T Tailor
 
+- [Pocket welts on a red lining · Viền túi trên nền lót đỏ](https://sttailor.com/san-pham/ao-khoac-den-lot-do/hai-kieu-vien-tui-trong/)
+- [The curved hem of a sand jacket · Gấu cong của áo khoác màu cát](https://sttailor.com/san-pham/ao-khoac-mau-cat-ve-chu-k/tui-duoi-va-gau-ao/)
+- [Opening a double-breasted jacket · Mở khuy áo khoác hai hàng khuy](https://sttailor.com/san-pham/suit-navy-hai-hang-khuy/hai-than-truoc-khi-mo-khuy/)
+- [Inside a patterned waistcoat · Mặt trong áo ghi lê có hoa văn](https://sttailor.com/san-pham/ao-ghi-le-den-hoa-tiet-nho/mieng-tui-va-nep-trong/)
+- [A fitting for a signing ceremony · Thử áo cho lễ ký kết](https://sttailor.com/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-le-ky-ket/)
+- [Fitting journal in Atom format · Nhật ký nhà may dạng Atom](https://sttailor.com/updates.xml)
+
 - [Jacket sleeves when checking a watch · Tay áo khoác khi xem đồng hồ](https://sttailor.com/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/)
 - [Opening a striped inside pocket on a navy jacket · Mở túi trong viền sọc trên áo khoác navy](https://sttailor.com/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/thu-mieng-tui-trong/)
 - [How a jacket sleeve hangs after release · Kiểm tra độ rủ của tay áo khoác](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/kiem-tra-do-ru-cua-tay-ao/)

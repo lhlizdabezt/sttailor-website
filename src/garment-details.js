@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-den-lot-do/hai-kieu-vien-tui-trong/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["Reversing red and black at two inside pockets", "Cách phối đỏ và đen ở hai miệng túi trong"],
+    title: "Red and Black Inside Pocket Welts | S.T Tailor",
+    description: "Look inside a black jacket made in Ho Chi Minh City. Two close-ups show how the pocket welts pick up the colours of the bird and floral lining.",
+    summary: ["A pair of narrow black strips outlines a pocket among red flowers and birds. On the black facing, the colours change places. A slip of the patterned lining marks the opening of the smaller pocket.", "Hai dải vải đen mảnh viền lấy miệng túi giữa những cánh chim và đóa hoa trên nền lót đỏ. Sang phần nẹp đen, nhà may đổi cách phối màu, dùng chính vải lót có hoa văn để viền miệng túi nhỏ."],
+    details: [
+      ["How much pattern to show",
+        "Chọn phần hoa văn lộ ra",
+        "A welt is the folded strip of cloth along a pocket opening. Only a fraction of the lining design fits on one. When choosing a print, try folding the swatch to the width of the welt to see which colours will show.",
+        "Viền túi là dải vải gấp lại dọc theo miệng túi. Dải viền hẹp chỉ giữ được một phần nhỏ của họa tiết. Khi chọn vải lót, quý khách có thể gấp mẫu vải theo bề rộng đường viền để xem màu nào sẽ nổi bật."],
+      ["Finding a pocket by touch",
+        "Thử lấy đồ trong túi",
+        "Bring the card case you carry most often. With the jacket open, slip it into the pocket and take it out with one hand. Let the tailor know if your knuckles catch on the upper edge.",
+        "Khi thử áo, quý khách có thể mang theo chiếc ví đựng thẻ thường dùng. Mở khuy áo rồi thử cất và lấy ví bằng một tay. Nếu các đốt ngón tay vướng vào mép trên của túi, hãy chỉ cho thợ may chỗ bị vướng."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/san-pham/ao-khoac-den-lot-do/nhan-vai-vitale-barberis-canonico/", "/du-an/chi-tiet-ve-va-lop-lot/vien-tui-tren-hai-nen-lot/", "/du-an/thu-tui-trong-ao-khoac/nep-dap-va-vien-tui/"],
+    photoCollectionHeading: ["Black on red, then red on black", "Viền đen trên nền đỏ và viền đỏ trên nền đen"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-pocket-welts-on-crimson-bird-lining.webp",
+        "Two black welts frame an inside pocket on red lining patterned with birds and flowers.",
+        "Hai dải viền đen ôm lấy miệng túi trong trên nền lót đỏ dệt họa tiết chim và hoa."],
+      ["/media/2026/12/st-tailor-red-pocket-welts-on-black-jacket-facing.webp",
+        "Red patterned welts form a small pocket opening on the black jacket facing, above a fine line of pale piping.",
+        "Trên nẹp đen bên trong áo khoác, miệng túi nhỏ viền vải đỏ có hoa văn nằm phía trên đường lé sáng màu."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-mau-cat-ve-chu-k/tui-duoi-va-gau-ao/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["The lower pocket and curved hem of a sand jacket", "Túi dưới và gấu cong của áo khoác màu cát"],
+    title: "Lower Pocket and Curved Hem on a Sand Jacket | S.T Tailor",
+    description: "Follow the folded edges of the lower pocket and the curved hem of a sand-coloured jacket, photographed close up at S.T Tailor in Ho Chi Minh City.",
+    summary: ["The straight line of the pocket ends just above the curve of the jacket front. In the first photograph, a hand parts the two welts. In the second, a fingertip traces the turn into the hem.", "Miệng túi chạy thẳng phía trên phần vạt áo bo tròn. Trong ảnh đầu, bàn tay tách nhẹ hai viền túi. Ở ảnh sau, đầu ngón tay men theo đường cong từ mép vạt xuống gấu áo."],
+    details: [
+      ["Where the two folds meet",
+        "Nơi hai mép vải gặp nhau",
+        "Look at the short ends of the pocket. Here the folds come together again after the hand eases the opening apart. The fine flecks in the sand cloth make it easy to follow each fold to the corner.",
+        "Khi bàn tay tách nhẹ miệng túi, hai mép vải vẫn gặp nhau ở hai đầu. Những đốm sợi nhỏ trên nền vải màu cát giúp người xem dễ nhận ra từng nếp gấp chạy đến góc túi."],
+      ["Judging the curve in a mirror",
+        "Ngắm dáng vạt áo trước gương",
+        "Wear the trousers intended for the jacket and stand with your arms loose. Look at how much of the trousers shows between the two fronts below the fastening. A more rounded cut reveals a little more of the trouser front.",
+        "Hãy mặc chiếc quần định phối cùng áo và đứng thả lỏng hai tay. Nhìn vào khoảng hở giữa hai vạt bên dưới khuy cài. Vạt áo càng bo tròn thì phần thân trước của quần lộ ra càng nhiều."]
+    ],
+    related: ["/san-pham/ao-khoac-mau-cat-ve-chu-k/", "/san-pham/ao-khoac-mau-cat-ve-chu-k/van-vai-va-khuy-dong-mau/", "/san-pham/ao-khoac-mau-cat-tui-dap/tui-dap-bo-tron/", "/du-an/phom-ao-khoac/duong-cong-o-vat-truoc/", "/cam-nang-may-do/chon-tui-ao-khoac/"],
+    photoCollectionHeading: ["From the pocket corner to the hem", "Từ góc túi đến gấu áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-sand-jacket-lower-pocket-open-at-welts.webp",
+        "Fingers part the two narrow welts of a lower pocket on a sand-coloured jacket, revealing the folded edge.",
+        "Ngón tay tách hai dải viền mảnh ở miệng túi dưới của áo khoác màu cát, để lộ mép vải gấp vào trong."],
+      ["/media/2026/12/st-tailor-sand-jacket-rounded-front-hem.webp",
+        "A fingertip follows the curve where the front edge of the sand-coloured jacket turns into the hem.",
+        "Đầu ngón tay chỉ vào chỗ mép vạt trước uốn cong xuống gấu áo khoác màu cát."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-navy-hai-hang-khuy/hai-than-truoc-khi-mo-khuy/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Opening a navy double-breasted jacket", "Hai thân trước khi mở khuy áo khoác navy"],
+    title: "How a Navy Double-Breasted Jacket Closes | S.T Tailor",
+    description: "See the overlap of a navy double-breasted jacket over a pink shirt, then look beneath the top panel at the working buttonhole and its matching button.",
+    summary: ["With the jacket fastened, the navy fronts overlap across the pale pink shirt. Lifting the outer panel brings a single pair of details into view. The stitching around the buttonhole sits opposite a dark button.", "Khi áo cài khuy, hai thân áo navy chồng lên nhau bên ngoài chiếc sơ mi hồng nhạt. Nhấc nhẹ vạt ngoài lên sẽ thấy rõ đường chỉ quanh khuyết áo và chiếc khuy sẫm màu ở vạt đối diện."],
+    details: [
+      ["Following the overlap",
+        "Quan sát phần giao nhau của hai thân áo",
+        "Start at the lower end of the lapel and follow the front edge down to the fastening. In the angled view, the distance from this edge to the other row of buttons gives a sense of the width of the overlap.",
+        "Từ cuối ve áo, nhìn dọc mép thân trước xuống vị trí cài khuy. Ở góc chụp nghiêng, khoảng cách từ mép vạt đến hàng khuy bên kia giúp hình dung bề rộng phần hai thân áo chồng lên nhau."],
+      ["Fastening the jacket yourself",
+        "Tự cài khuy khi thử áo",
+        "Try closing the jacket without looking down, then relax your shoulders. If you have to pull one side across to reach the button, show the tailor where you feel the pull before smoothing the cloth.",
+        "Hãy thử cài áo mà không cúi đầu, sau đó thả lỏng vai. Nếu phải kéo mạnh một vạt mới cài được khuy, hãy để nguyên nếp vải và chỉ cho thợ may vị trí quý khách cảm thấy căng."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/san-pham/suit-navy-hai-hang-khuy/duong-ve-va-hang-khuy/", "/san-pham/ao-khoac-xanh-tren-ma-no-canh/ve-nhon-va-hai-hang-khuy/", "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/vi-tri-cai-khuy/", "/cam-nang-may-do/chon-khuy-ao-khoac/"],
+    photoCollectionHeading: ["The closed front and the open buttonhole", "Thân áo khi cài khuy và khuyết áo khi mở"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-double-breasted-jacket-front-overlap.webp",
+        "An angled view shows the overlapping fronts and dark buttons of a navy double-breasted jacket over a pale pink shirt.",
+        "Góc nhìn nghiêng cho thấy hai thân trước chồng lên nhau và hàng khuy sẫm trên áo khoác navy mặc ngoài sơ mi hồng nhạt."],
+      ["/media/2026/12/st-tailor-navy-jacket-button-and-open-buttonhole.webp",
+        "The lifted front of the navy jacket reveals a stitched buttonhole opposite a dark button on the other panel.",
+        "Khi một bên thân trước áo khoác navy được nâng lên, khuyết áo hiện rõ đối diện chiếc khuy sẫm màu trên thân còn lại."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-ghi-le-den-hoa-tiet-nho/mieng-tui-va-nep-trong/",
+    section: "suits-and-jackets",
+    album: "tuxedo",
+    labels: ["A black waistcoat from the pocket to the facing", "Từ miệng túi đến nẹp trong của áo ghi lê đen"],
+    title: "Pocket and Facing of a Patterned Black Waistcoat | S.T Tailor",
+    description: "Examine the small pattern beside a black waistcoat pocket and follow the cloth inside to the diagonal seam where the facing meets the plain lining.",
+    summary: ["The small motif runs right up to the waistcoat pocket. Open the front and the same cloth continues inside as a facing, ending in a diagonal line against the plain lining.", "Hoa văn li ti chạy đến sát miệng túi áo ghi lê. Mở vạt áo ra, quý khách sẽ thấy phần vải ấy tiếp tục ở mặt trong làm nẹp, rồi nối với lớp lót trơn theo một đường chéo."],
+    details: [
+      ["A pocket close to the buttons",
+        "Miệng túi gần hàng khuy",
+        "The buttonhole gives a useful sense of scale. Compare the length of its stitching with the depth of the pocket welt, then look at how many repeats of the small motif fit between them.",
+        "Khuyết áo giúp người xem hình dung kích thước của các chi tiết. Hãy so chiều dài đường chỉ quanh khuyết với bề rộng viền túi, rồi nhìn những hàng hoa văn nhỏ nằm giữa hai chi tiết này."],
+      ["What shows when the front opens",
+        "Phần nẹp lộ ra khi mở áo",
+        "The facing keeps the patterned cloth in view as the front turns back. At a fitting, sit down in the shirt you plan to wear and check whether the lining rolls into sight along the edge.",
+        "Nhờ có nẹp, khi vạt áo lật nhẹ ra ngoài, phần vải có hoa văn vẫn hiện ra dọc mép áo. Khi thử đồ, hãy mặc chiếc sơ mi định phối cùng, ngồi xuống và xem lớp lót có cuộn ra ngoài mép vạt hay không."]
+    ],
+    related: ["/san-pham/ao-ghi-le-den-hoa-tiet-nho/", "/san-pham/ao-ghi-le-mau-da-tui-vien/", "/san-pham/tuxedo-den-ve-sam/tui-va-vat-truoc/", "/san-pham/ao-khoac-xanh-da-troi/tui-vien-khong-nap/", "/cam-nang-may-do/chon-tui-ao-khoac/"],
+    photoCollectionHeading: ["The pocket welt and the inside seam", "Viền túi và đường ráp nẹp bên trong"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-waistcoat-welt-beside-buttonhole.webp",
+        "A small buttonhole sits beside the pocket welt on the finely patterned front of a black waistcoat.",
+        "Một khuyết áo nhỏ nằm cạnh viền túi trên thân trước áo ghi lê đen dệt hoa văn li ti."],
+      ["/media/2026/12/st-tailor-patterned-waistcoat-facing-beside-plain-lining.webp",
+        "The patterned cloth turns inside the black waistcoat to meet the smooth, plain lining along a diagonal seam.",
+        "Vải có hoa văn gập vào mặt trong áo ghi lê đen, nối với lớp lót trơn theo một đường may chéo."]
+    ]
+  },
+  {
     route: "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/",
     section: "fittings",
     album: "fit-in-motion",

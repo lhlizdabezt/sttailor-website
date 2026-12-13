@@ -16,3 +16,4 @@
 - Test the Gallery picker against the current album list, including a selection without keywords. Keep searches local. Check that clearing a selection resets both fields and that an invalid browser-tool album never fetches the directory.
 - Check that the two public search indexes are readable without credentials across origins. Verify provider status independently of the direct HTML, Markdown and index responses. Record live coverage against the exact released revision.
 - When adding a public file with special response headers, test it through the actual asset router and in static recovery. Confirm that a browser on another origin can read the anonymous guides and the canonical link on direct Markdown pages.
+- For publication dates, compare the visible English and Vietnamese dates, sitemap, search index and Atom entries. Test midnight in Ho Chi Minh City and preserve stable IDs when an article changes.

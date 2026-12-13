@@ -151,7 +151,7 @@ for (const route of expectedRoutes) {
         contents.length > 80000 || !contents.includes(Buffer.from(".st-guide-hero"))
       )) failures.push(`Guide stylesheet must be shared, complete and under 80 KB: ${route}`);
       if (!contents.includes(Buffer.from(".st-site-header")) || !contents.includes(Buffer.from(".st-site-nav"))) failures.push(`Page stylesheet lost common navigation: ${route}`);
-      if (!/\.st-footer-directory__groups li>a::?after\{[^}]*content:attr\(href\)/.test(contents.toString())) failures.push(`Missing visible directory paths on ${route}`);
+      if (!/\.st-footer-directory__groups \.st-paths>a::?after\{[^}]*content:attr\(href\)/.test(contents.toString())) failures.push(`Missing visible directory paths on ${route}`);
       if (!contents.includes(Buffer.from("(max-width:980px)")) || !contents.includes(Buffer.from("--st-dynamic-viewport-height:100vh"))) failures.push(`Page stylesheet lost mobile navigation fallbacks: ${route}`);
       const restoredSymbols = [...new Set([...contents.toString().matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))].filter((symbol) => !siteCssSymbols.has(symbol));
       if (restoredSymbols.length) failures.push(`Page stylesheet restored selectors removed from the common bundle on ${route}: ${restoredSymbols.join(", ")}`);
@@ -285,6 +285,9 @@ for (const route of expectedRoutes) {
       failures.push("Client Care structured data must describe the bilingual guides and policies linked from its page.");
     }
   }
+  if (!html.includes(`<time datetime="${pageSchema?.dateModified}">Updated `) ||
+      !html.includes('Cập nhật ngày ') || !html.includes('rel="alternate" type="application/atom+xml"') ||
+      !html.includes('href="https://sttailor.com/updates.xml"')) failures.push(`Missing content date or journal discovery on ${route}`);
   pageDiscovery.set(route, { lastModified: pageSchema?.dateModified, primaryImage: pageSchema?.primaryImageOfPage?.url });
   const breadcrumb = schemaGraph.find((item) => item["@type"] === "BreadcrumbList");
   const breadcrumbHtml = mainContent.match(/<nav class="st-breadcrumb"[\s\S]*?<\/nav>/)?.[0];
@@ -430,7 +433,7 @@ for (const route of expectedRoutes) {
     if (!footerLinks.has(publishedRoute)) failures.push(`Footer on ${route} omits published page ${publishedRoute}`);
   }
   const directory = footer.match(/<nav class="st-footer-directory__groups"[\s\S]*?<\/nav>/)?.[0] ?? "";
-  const directoryLinks = [...directory.matchAll(/<li><a href="([^"]+)"[^>]*>([^<]+) <span lang="vi">([^<]+)<\/span><\/a><\/li>/g)];
+  const directoryLinks = [...directory.matchAll(/<a href="([^"]+)"[^>]*>([^<]+) <span lang="vi">([^<]+)<\/span><\/a>/g)];
   if (directoryLinks.length !== expectedRoutes.length || new Set(directoryLinks.map(([, href]) => href)).size !== expectedRoutes.length || directoryLinks.some(([, href, en, vi]) => !expectedRoutes.includes(href) || !en.trim() || !vi.trim())) {
     failures.push(`The footer directory must show every complete canonical path on ${route}`);
   }
@@ -1343,6 +1346,14 @@ for (const [, route, summary] of llmsEntries) {
 if (existsSync(path.join(dist, indexNowKeyFile)) && readFileSync(path.join(dist, indexNowKeyFile), "utf8") !== `${indexNowKey}\n`) {
   failures.push("IndexNow ownership key file does not contain the expected key.");
 }
+const journal = utf8.decode(readFileSync(path.join(dist, "updates.xml")));
+const feedDates = [...journal.matchAll(/<entry>\s*<id>https:\/\/sttailor\.com([^<]+)<\/id>\s*<title>[^<]+<\/title>\s*<updated>([^<]+)<\/updated>/g)];
+if (feedDates.length !== 30 || new Set(feedDates.map(row => row[1])).size !== 30 ||
+    feedDates.some(([, path, date], i) => date !== pageDiscovery.get(path)?.lastModified ||
+      (i > 0 && Date.parse(date) > Date.parse(feedDates[i - 1][2]))) ||
+    journal !== journal.normalize("NFC") || !llmsText.includes("https://sttailor.com/updates.xml")) {
+  failures.push("The Atom feed must list the thirty latest articles with distinct URLs and verified dates.");
+}
 const sitemap = readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 if (Buffer.byteLength(sitemap, "utf8") > 50 * 1024 * 1024) failures.push("The uncompressed sitemap exceeds the 50 MB protocol limit.");
 if (sitemap.includes("/media/sources/")) failures.push("The image sitemap must exclude full-resolution photo archives.");
@@ -1455,7 +1466,7 @@ if (!Array.isArray(workerPaths) || workerPaths.some(pattern => !/^\/(?:[^*!]*\*?
   for (const route of manifest.routes) {
     if (!runsWorker(route) || !runsWorker(`${route}index.html`) || (route !== "/" && !runsWorker(route.slice(0, -1)))) failures.push(`Worker negotiation or canonical redirect can be bypassed for ${route}`);
   }
-  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/llms.txt", "/auth.md", "/st-tailor.vcf", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath, agentPhotoIndexPath]) {
+  for (const path of ["/index.md", "/robots.txt", "/sitemap.xml", "/updates.xml", "/llms.txt", "/auth.md", "/st-tailor.vcf", "/healthz", "/build-manifest.json", "/image-manifest.json", "/__markdown/index.md", "/media/sources/source.heic", fittingFilm.src, tripadvisorEmbedPath, agentApiCatalogPath, agentSearchDescriptionPath, agentPageIndexPath, agentPhotoIndexPath]) {
     if (!runsWorker(path)) failures.push(`The Worker must handle ${path}`);
   }
   if (!workerPaths.includes(fittingFilm.playback)) failures.push("The video playback URL requires an exact Worker route.");
