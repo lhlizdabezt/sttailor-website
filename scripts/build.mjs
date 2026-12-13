@@ -2252,24 +2252,20 @@ const retiredThemeSymbols = ["header", "header-wrapper", "header-main", "header-
     (symbol === "header" || symbol === "footer" || !usedBySiteScript(symbol)));
 const projectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
 const unusedProjectSymbols = projectSymbols.filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
+// Preserve every original keyframe in the fallback. Only prune project
+// variables without a consumer in CSS, page markup or browser scripts.
+const runtimeSources = [siteScript, reviewPreviewScript, ...["tripadvisor.js", "collection-finder.js"]
+  .map(name => readFileSync(path.join(root, "src", "scripts", name), "utf8"))];
+const unusedProperties = [...new Set([...productionCss.matchAll(/(--st[\w-]+):/g)].map(match => match[1]))]
+  .filter(name => !productionCss.includes("var(" + name) && !publishedMarkup.includes(name) &&
+    !runtimeSources.some(source => source.includes(name)));
 const leanCss = minifyCss({
   filename: "site.css",
   code: Buffer.from(compactCss),
   minify: true,
-  unusedSymbols: ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5", ...unusedProjectSymbols, ...retiredThemeSymbols]
+  unusedSymbols: ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5", ...unusedProjectSymbols, ...retiredThemeSymbols, ...unusedProperties]
 }).code.toString();
 if (leanCss.length < productionCss.length) productionCss = leanCss;
-function trimUnusedAnimations(trimmed) {
-  // Pruning the last selector using an animation leaves its keyframes behind.
-  // Only remove names that appear once, at their definition.
-  const css = trimmed.toString();
-  const unusedAnimations = Array.from(css.matchAll(/@keyframes (st[\w-]+)\{/g), ([, name]) => name)
-    .filter(name => css.indexOf(name) === css.lastIndexOf(name) && !siteScript.includes(name));
-  return unusedAnimations.length ? minifyCss({
-    filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
-  }).code : trimmed;
-}
-productionCss = trimUnusedAnimations(Buffer.from(productionCss)).toString();
 const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, productionCss);
 writeFileSync(path.join(dist, fallbackStylesheetHref.slice(1)), productionCss, "utf8");
 writeFileSync(path.join(dist, stylesheetHref.slice(1)), productionCss, "utf8");
@@ -2294,7 +2290,14 @@ function pageStyles(tokens) {
     filename: "site.css", code: Buffer.from(productionCss), minify: true,
     unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...omitted]
   }).code;
-  const bundle = trimUnusedAnimations(trimmed);
+  // Pruning the last selector using an animation leaves its keyframes behind.
+  // Only remove names that appear once, at their definition.
+  const css = trimmed.toString();
+  const unusedAnimations = Array.from(css.matchAll(/@keyframes (st[\w-]+)\{/g), ([, name]) => name)
+    .filter(name => css.indexOf(name) === css.lastIndexOf(name) && !siteScript.includes(name));
+  const bundle = unusedAnimations.length ? minifyCss({
+    filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
+  }).code : trimmed;
   pageBundles.set(cacheKey, bundle);
   return bundle;
 }
