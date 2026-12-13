@@ -85,6 +85,34 @@ const liningHeroSizes = "(max-width: 860px) min(calc(100vw - 48px), 480px), min(
 // The guide hero occupies the full row through 860px, including on tablets.
 const editorialGuideHeroSizes = "(max-width: 560px) calc(100vw - 28px), (max-width: 860px) calc(100vw - 48px), min(calc(46vw - 36px), 540px)";
 
+// Combine adjacent states only when the rest of the selector matches exactly.
+// All these states have the same specificity. Keep default rules separate and
+// leave the complete editable export intact.
+function groupInteractionStates(css) {
+  const lines = css.split(/\r?\n/);
+  const selector = /^([\w .#>\[\]="-]+)(:hover|:focus-visible|:focus|:active|:link|:visited)((?:[ \t*>a-zA-Z\[\]=".-]|:is\([^(){}]+\))*?)(,|[ \t]*\{.*)$/;
+  const output = [];
+  for (let i = 0; i < lines.length; i++) {
+    const match = lines[i].match(selector);
+    if (!match || match[4] !== ",") {
+      output.push(lines[i]);
+      continue;
+    }
+    const [, prefix, state, suffix] = match;
+    const states = [state];
+    let end = ",";
+    while (end === ",") {
+      const next = lines[i + 1]?.match(selector);
+      if (!next || next[1] !== prefix || next[3] !== suffix) break;
+      states.push(next[2]);
+      end = next[4];
+      i++;
+    }
+    output.push(states.length === 1 ? lines[i] : `${prefix}:is(${states.join(",")})${suffix}${end}`);
+  }
+  return output.join("\n");
+}
+
 function minifyCss(options) {
   // Keep traditional width breakpoints for Safari versions that predate
   // media query range syntax, including after route-specific pruning.
@@ -2165,9 +2193,10 @@ const fullCustomCss = `${wordpressCss}\n\n/* Cloudflare Worker standalone shell.
 // These legacy page IDs are absent from every published route. Keep their
 // reference CSS in CustomCSS-Full.css; prune selectors dedicated to them
 // from the deployed bundle while retaining mixed selectors used elsewhere.
+const compactCss = groupInteractionStates(fullCustomCss);
 let productionCss = minifyCss({
   filename: "site.css",
-  code: Buffer.from(fullCustomCss),
+  code: Buffer.from(compactCss),
   minify: true,
   unusedSymbols: ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5"]
 }).code.toString();
@@ -2225,11 +2254,22 @@ const projectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|
 const unusedProjectSymbols = projectSymbols.filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
 const leanCss = minifyCss({
   filename: "site.css",
-  code: Buffer.from(fullCustomCss),
+  code: Buffer.from(compactCss),
   minify: true,
   unusedSymbols: ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5", ...unusedProjectSymbols, ...retiredThemeSymbols]
 }).code.toString();
 if (leanCss.length < productionCss.length) productionCss = leanCss;
+function trimUnusedAnimations(trimmed) {
+  // Pruning the last selector using an animation leaves its keyframes behind.
+  // Only remove names that appear once, at their definition.
+  const css = trimmed.toString();
+  const unusedAnimations = Array.from(css.matchAll(/@keyframes (st[\w-]+)\{/g), ([, name]) => name)
+    .filter(name => css.indexOf(name) === css.lastIndexOf(name) && !siteScript.includes(name));
+  return unusedAnimations.length ? minifyCss({
+    filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
+  }).code : trimmed;
+}
+productionCss = trimUnusedAnimations(Buffer.from(productionCss)).toString();
 const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, productionCss);
 writeFileSync(path.join(dist, fallbackStylesheetHref.slice(1)), productionCss, "utf8");
 writeFileSync(path.join(dist, stylesheetHref.slice(1)), productionCss, "utf8");
@@ -2254,14 +2294,7 @@ function pageStyles(tokens) {
     filename: "site.css", code: Buffer.from(productionCss), minify: true,
     unusedSymbols: [...legacyPageSymbols, ...retiredThemeSymbols, ...omitted]
   }).code;
-  // Pruning the last selector using an animation leaves its keyframes behind.
-  // Only remove names that appear once, at their definition.
-  const css = trimmed.toString();
-  const unusedAnimations = Array.from(css.matchAll(/@keyframes (st[\w-]+)\{/g), ([, name]) => name)
-    .filter(name => css.indexOf(name) === css.lastIndexOf(name) && !siteScript.includes(name));
-  const bundle = unusedAnimations.length ? minifyCss({
-    filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
-  }).code : trimmed;
+  const bundle = trimUnusedAnimations(trimmed);
   pageBundles.set(cacheKey, bundle);
   return bundle;
 }
