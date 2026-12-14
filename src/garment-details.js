@@ -1,5 +1,156 @@
 const studies = [
   {
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/",
+    section: "client-work",
+    album: "client-portraits",
+    labels: ["Two friends, two suits", "Hai người bạn, hai bộ suit"],
+    title: "Two Friends in Ivory and Charcoal Suits | S.T Tailor",
+    description: "Two friends try on ivory and charcoal suits at S.T Tailor in Ho Chi Minh City. See the portraits they posed for and the moments between photographs.",
+    summary: ["One friend settled on the bench in his ivory suit. The other, in charcoal, took a step closer with his phone. A smile appeared before he could take the picture.", "Một vị khách mặc suit màu ngà ngồi xuống ghế. Người bạn trong bộ suit xám than bước lại gần, đưa điện thoại lên. Máy còn chưa kịp bấm, anh bạn ngồi trên ghế đã mỉm cười."],
+    details: [
+      ["A favourite moment on Lê Thánh Tôn",
+        "Một khoảnh khắc đáng nhớ ở Lê Thánh Tôn",
+        "Earlier, the gentleman in ivory had given his friend a broad smile and a thumbs-up. We were delighted to see both guests so pleased with their suits. Our warmest thanks to these two very special clients for the laughter they brought to the showroom.",
+        "Trước đó, anh khách mặc suit màu ngà đã giơ ngón tay cái và cười thật tươi trước ống kính của bạn. Thấy hai anh ưng ý với bộ suit của mình, chúng tôi cũng vui lây. S.T Tailor cảm ơn hai vị khách quý đã mang đến cho nhà may một buổi thử đồ rộn tiếng cười."],
+      ["Dressing together, each in his own way",
+        "Mỗi người một cách phối",
+        "An open blue collar gives the ivory suit a relaxed air. A white shirt and dark tie draw a sharper line down the charcoal jacket. If you come for a fitting together, bring the shirts you each like to wear. Seeing the collars side by side makes it easier to choose between an open neck and a tie.",
+        "Sơ mi xanh nhạt mở khuy cổ tạo vẻ thoải mái cho bộ suit màu ngà. Bên kia, cà vạt sẫm màu nổi rõ trên nền sơ mi trắng và áo khoác xám than. Nếu đi thử đồ cùng nhau, mỗi người có thể mang theo chiếc sơ mi mình thích. Đứng cạnh nhau trước gương, hai bạn sẽ dễ hình dung nên để cổ mở hay thắt cà vạt."]
+    ],
+    related: ["/san-pham/suit-mau-nga-so-mi-xanh-nhat/", "/san-pham/suit-xam-than-ca-vat-navy/", "/cam-nang-may-do/sap-lich-thu-do-theo-nhom/", "/lien-he/loi-vao-nha-may/"],
+    photoCollectionHeading: ["A smile across the showroom", "Nụ cười trước ống kính của bạn"],
+    photos: [
+      ["/media/2026/12/st-tailor-two-friends-smile-for-a-seated-suit-portrait.webp",
+        "A client in an ivory suit smiles at his friend in charcoal as he takes a photograph at S.T Tailor.",
+        "Khách mặc suit màu ngà mỉm cười khi người bạn trong bộ suit xám than chụp ảnh tại S.T Tailor."],
+      ["/media/2026/12/st-tailor-client-in-ivory-and-friend-in-charcoal-at-the-showroom.webp",
+        "One friend poses with his hands in his pockets while the other frames a full-length portrait on his phone.",
+        "Một người đút tay vào túi quần tạo dáng, người kia dùng điện thoại chụp ảnh toàn thân cho bạn."]
+    ]
+  },
+  {
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/",
+    section: "client-work",
+    album: "appointments",
+    labels: ["A portrait taken by a friend", "Khi bạn thân cầm máy"],
+    title: "Taking Suit Portraits at a Shared Fitting | S.T Tailor",
+    description: "A thumbs-up, a turn and a laugh at a suit fitting in Ho Chi Minh City. See how a friend’s camera catches the shape of a jacket away from the mirror.",
+    summary: ["The first photograph began with a thumbs-up. Then the phone came down and the gentleman in ivory turned to his friend. We caught the smile that followed.", "Anh vừa kịp giơ ngón tay cái để bạn chụp một tấm. Khi người bạn hạ điện thoại xuống, anh xoay người. Đúng lúc ấy, chúng tôi ghi lại được nụ cười của anh."],
+    details: [
+      ["Leave the shoes in the frame",
+        "Chụp trọn cả đôi giày",
+        "For a full-length portrait, leave a little space below the shoes. In the first photograph you can see where the light trousers meet the black loafers. Cropping at the knee would lose the very detail his friend came over to check.",
+        "Khi chụp toàn thân, hãy chừa một khoảng nhỏ dưới đế giày. Trong tấm đầu tiên, bạn thấy rõ chỗ lai quần sáng màu chạm vào đôi giày lười đen. Nếu chỉ chụp đến đầu gối, bạn sẽ bỏ lỡ chính chi tiết mà người bạn bước đến xem kỹ."],
+      ["Keep the moment after the pose",
+        "Giữ cả tấm ảnh sau khi tạo dáng",
+        "Take one more picture as your friend turns to speak. Here, the open fronts of the ivory jacket swing apart and reveal more of the blue shirt. It is a useful view if you usually leave your jacket unbuttoned.",
+        "Hãy chụp thêm một tấm lúc người bạn quay sang trò chuyện. Hai vạt áo màu ngà tách nhẹ theo chuyển động, để lộ thêm phần sơ mi xanh. Góc chụp này đặc biệt hữu ích nếu bạn thường mặc áo khoác không cài khuy."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/san-pham/suit-mau-nga-so-mi-xanh-nhat/", "/du-an/hai-nguoi-ban-hai-bo-suit/lai-quan-va-giay-luoi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["Turning away from the camera", "Khi xoay người khỏi ống kính"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-suit-thumbs-up-through-a-friends-phone.webp",
+        "A smiling guest in an ivory suit gives a thumbs-up as his friend photographs him in the fitting room.",
+        "Khách mặc suit màu ngà cười tươi, giơ ngón tay cái khi người bạn chụp ảnh trong phòng thử."],
+      ["/media/2026/12/st-tailor-ivory-and-charcoal-suits-a-turn-between-portraits.webp",
+        "The ivory jacket opens over a pale blue shirt as the client laughs and turns beside his friend in grey.",
+        "Vị khách bật cười và xoay người bên bạn mặc suit xám, hai vạt áo màu ngà mở ra trên nền sơ mi xanh nhạt."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-mau-nga-so-mi-xanh-nhat/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["An ivory suit with a pale blue shirt", "Suit màu ngà và sơ mi xanh nhạt"],
+    title: "Ivory Suit with a Pale Blue Open Collar | S.T Tailor",
+    description: "See an ivory two-piece suit worn with an untucked pale blue shirt and black loafers. Compare the open jacket standing and seated at S.T Tailor.",
+    summary: ["A pale blue shirt shows between the ivory lapels and again below the jacket button. Our guest wore it loose over matching trousers, with black loafers and no tie.", "Màu xanh nhạt của sơ mi hiện lên giữa hai ve áo màu ngà rồi thấp thoáng dưới hàng khuy. Vị khách để sơ mi ngoài quần, mặc cùng quần tây đồng màu với áo khoác, đi giày lười đen và không thắt cà vạt."],
+    details: [
+      ["The open collar",
+        "Để mở khuy cổ",
+        "A narrow strip of blue follows each lapel. Try the jacket with the top shirt button undone and turn your head to either side. The collar points should settle where you like them without needing a hand to tuck them back.",
+        "Một dải xanh hẹp chạy dọc theo mỗi ve áo. Bạn hãy mở khuy trên cùng của sơ mi, khoác áo rồi quay đầu sang hai bên. Nếu hai đầu lá cổ vẫn nằm đúng vị trí bạn thích mà không cần chỉnh lại, dáng cổ đã hợp với cách mặc này."],
+      ["The length of the shirt",
+        "Độ dài của sơ mi",
+        "Notice the curved edge of the shirt when he stands. If you like to wear yours untucked, look at the front and sides in a long mirror. Sit down as well, so the tailor can see how much fabric gathers at the waist.",
+        "Khi khách đứng, đường cong của lai sơ mi hiện rõ giữa hai vạt áo. Nếu thích mặc sơ mi ngoài quần, bạn hãy soi gương toàn thân cả chính diện lẫn hai bên. Khi bạn ngồi xuống, thợ sẽ thấy lượng vải dồn lại ở eo để cùng bạn cân nhắc độ dài áo."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/san-pham/suit-xam-than-ca-vat-navy/", "/dich-vu/suit-may-do/", "/cam-nang-may-do/chon-co-ao-so-mi/"],
+    photoCollectionHeading: ["The shirt below the lapels", "Sơ mi dưới hai ve áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-seated-portrait-in-ivory-with-black-loafers.webp",
+        "Seated client in an ivory two-piece suit and black loafers, smiling beside two display jackets.",
+        "Khách mặc suit hai mảnh màu ngà, đi giày lười đen, ngồi cười bên hai mẫu áo khoác trưng bày."],
+      ["/media/2026/12/st-tailor-ivory-suit-with-open-pale-blue-shirt.webp",
+        "Ivory notch lapels frame an open pale blue collar, with the curved shirt hem visible below the jacket button.",
+        "Hai ve chữ K màu ngà ôm lấy cổ sơ mi xanh nhạt để mở, lai sơ mi cong hiện dưới khuy áo khoác."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-xam-than-ca-vat-navy/",
+    section: "suits-and-jackets",
+    album: "fit-in-motion",
+    labels: ["A charcoal suit behind the camera", "Bộ suit xám than của người cầm máy"],
+    title: "Charcoal Suit, White Shirt and Navy Tie | S.T Tailor",
+    description: "Follow a charcoal suit from a seated portrait to a low camera angle. See the navy tie, lapel pins and sleeve line as the client raises his phone.",
+    summary: ["The gentleman taking the photographs wore a charcoal suit, a white shirt and a navy tie. Two small lapel pins catch the light as he turns from the bench to look up.", "Vị khách cầm máy mặc suit xám than, sơ mi trắng và thắt cà vạt navy. Hai chiếc ghim nhỏ trên ve áo bắt sáng khi anh ngồi trên ghế và quay nhìn về phía chúng tôi."],
+    details: [
+      ["From the knot to the lapels",
+        "Từ nút thắt đến ve áo",
+        "The dark knot sits between the points of the white collar. Below it, a sliver of white on each side separates the tie from the jacket. Bring your usual tie to a fitting to see how its width looks beside the lapels.",
+        "Nút thắt sẫm màu nằm giữa hai đầu lá cổ trắng. Ngay bên dưới, hai dải trắng mảnh tách cà vạt khỏi nền áo khoác. Hãy mang chiếc cà vạt bạn thường dùng đến buổi thử để xem bản cà vạt có cân đối với bề rộng ve áo hay không."],
+      ["An easy reach for the phone",
+        "Khi đưa điện thoại lên chụp",
+        "Rest one hand on your knee, then lift your phone to take a picture. The sleeve will crease at the elbow. If the collar lifts away from the neck or the jacket stays caught when you lower your arm, show your tailor that movement.",
+        "Bạn hãy đặt một tay lên đầu gối rồi đưa điện thoại lên chụp. Tay áo sẽ tạo nếp ở khuỷu. Nếu cổ áo nhấc khỏi gáy hoặc thân áo vẫn vướng khi bạn hạ tay xuống, hãy làm lại động tác đó để thợ xem và chỉnh phom."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/san-pham/suit-mau-nga-so-mi-xanh-nhat/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/dua-tay-ra-truoc/"],
+    photoCollectionHeading: ["At rest and reaching forward", "Khi ngồi nghỉ và lúc đưa tay ra trước"],
+    photos: [
+      ["/media/2026/12/st-tailor-charcoal-lapels-and-dark-tie-on-white-shirt.webp",
+        "Seated portrait of a client in a charcoal suit with two lapel pins, a white shirt and a navy tie.",
+        "Chân dung vị khách đang ngồi, mặc suit xám than với hai ghim ve áo, sơ mi trắng và cà vạt navy."],
+      ["/media/2026/12/st-tailor-charcoal-suit-seated-beside-ivory-suit.webp",
+        "The client in charcoal holds his phone just above his knee beside his friend in an ivory jacket.",
+        "Khách mặc suit xám than cầm điện thoại ngay trên đầu gối bên người bạn mặc áo khoác màu ngà."],
+      ["/media/2026/12/st-tailor-charcoal-suit-and-tie-behind-the-camera.webp",
+        "The man in charcoal bends one knee and lifts his phone for a low-angle portrait under the S.T Tailor sign.",
+        "Vị khách mặc suit xám than quỳ một gối, giơ điện thoại chụp từ góc thấp dưới biển hiệu S.T Tailor."]
+    ]
+  },
+  {
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/lai-quan-va-giay-luoi/",
+    section: "fittings",
+    album: "trousers",
+    labels: ["The trouser hem above a black loafer", "Lai quần trên đôi giày lười đen"],
+    title: "Ivory Trouser Length with Black Loafers | S.T Tailor",
+    description: "A friend straightens an ivory trouser hem before a portrait. Compare how the cloth falls over black loafers when standing and how it rises when seated.",
+    summary: ["Before the next photograph, the friend in charcoal crouched beside the bench to straighten a trouser hem. Against black leather, even a small change in the length of ivory trousers is easy to see.", "Trước tấm ảnh tiếp theo, người bạn mặc suit xám than cúi xuống bên ghế, chỉnh lại lai quần cho bạn. Trên nền da giày đen, chỉ một thay đổi nhỏ ở độ dài ống quần màu ngà cũng dễ nhận ra."],
+    details: [
+      ["Start on your feet",
+        "Xem độ dài khi đứng",
+        "Stand with your weight evenly distributed and let the trousers drop over the shoes. Look at the first fold above the front of each loafer. A higher shoe can lift the same hem, so wear the pair you intend to use most often.",
+        "Hãy đứng thẳng, dồn trọng lượng đều lên hai chân và để ống quần buông tự nhiên. Nhìn nếp gấp đầu tiên trên mu giày. Giày có phần mu cao hơn có thể đẩy lai quần lên, vì vậy bạn nên thử cùng đôi giày mình sẽ mang thường xuyên nhất."],
+      ["Then pull up a chair",
+        "Ngồi xuống và so sánh",
+        "Bending the knee draws the trouser leg up and exposes more of the ankle. After sitting, stand and take a few steps. If a hem catches on the shoe, ask the tailor to check the width of the opening as well as the length.",
+        "Khi gập gối, ống quần được kéo lên và để lộ cổ chân nhiều hơn. Bạn hãy đứng dậy, bước vài bước. Nếu lai quần mắc ở giày, nhờ thợ xem cả độ rộng cửa ống lẫn chiều dài quần."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/san-pham/suit-mau-nga-so-mi-xanh-nhat/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/dich-vu/quan-tay-may-do/"],
+    photoCollectionHeading: ["One pair of trousers, two positions", "Cùng một chiếc quần khi đứng và khi ngồi"],
+    photos: [
+      ["/media/2026/12/st-tailor-friends-straighten-an-ivory-trouser-hem.webp",
+        "A friend in a charcoal suit reaches down to straighten the ivory trouser hem above a black loafer.",
+        "Người bạn mặc suit xám than cúi xuống chỉnh lai quần màu ngà ngay trên đôi giày lười đen."],
+      ["/media/2026/12/st-tailor-ivory-trousers-and-black-loafers-standing.webp",
+        "The client looks down at the way his ivory trousers fall over his black shoes while standing.",
+        "Vị khách đứng nhìn độ rủ của hai ống quần màu ngà trên đôi giày đen."],
+      ["/media/2026/12/st-tailor-seated-ivory-jacket-and-trousers-in-profile.webp",
+        "Side view of the seated client showing how the ivory trouser leg rises above the loafer as his knee bends.",
+        "Góc nhìn nghiêng khi khách ngồi cho thấy lai quần màu ngà nhích lên trên giày lười khi gập gối."]
+    ]
+  },
+  {
     route: "/san-pham/tuxedo-den-ve-sam/khan-tui-nguc-va-lop-lot-den/",
     section: "suits-and-jackets",
     album: "jacket-linings",

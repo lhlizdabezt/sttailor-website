@@ -32,7 +32,7 @@ export const galleryAlbums = [
       "Full-length photographs show the balance of each suit, while the side and back views reveal how the jacket falls. Close views make it easier to compare notch and peak lapels, pocket placement and the overlap of a double-breasted front.",
       "Ảnh toàn thân cho thấy tỷ lệ của từng bộ suit, còn góc nghiêng và góc sau giúp quan sát độ rủ của áo khoác. Ảnh cận cảnh cho phép so sánh ve chữ K, ve nhọn, vị trí túi và độ chồng của hai thân trước trên áo hai hàng khuy."
     ],
-    related: ["/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-khuyet-khuy/", sandSlubJacket, "/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
+    related: ["/san-pham/suit-mau-nga-so-mi-xanh-nhat/", "/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-khuyet-khuy/", sandSlubJacket, "/cam-nang-may-do/chon-suit-hai-manh-ba-manh/", "/san-pham/suit-xam-nhat-hai-hang-khuy/", "/san-pham/ao-khoac-xanh-da-troi/", "/san-pham/suit-den-ve-chu-k/", "/du-an/suit-le-phuc-navy/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/"]
   },
   {
     id: "womenswear",
@@ -92,7 +92,7 @@ export const galleryAlbums = [
       "Follow the crease from the front of the leg to where it meets the folded cloth. The open waistband shows the fastening and its inner finish. Use the checked trousers and darker pairs to compare how pocket openings read in different cloths.",
       "Quan sát nếp ly ủi dọc thân trước đến chỗ vải gấp. Ảnh cạp mở cho thấy cách cài và đường hoàn thiện bên trong. Hãy đối chiếu quần ca rô với quần tông tối để thấy miệng túi hiện ra khác nhau trên từng chất vải."
     ],
-    related: ["/dich-vu/quan-tay-may-do/", "/san-pham/quan-tay-ca-ro-xam/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/san-pham/quan-tay-xanh-xam-xep-ly/tui-va-duong-vien/", "/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/gallery/so-mi-may-do/"]
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/lai-quan-va-giay-luoi/", "/dich-vu/quan-tay-may-do/", "/san-pham/quan-tay-ca-ro-xam/", "/san-pham/quan-tay-xanh-xam-xep-ly/", "/san-pham/quan-tay-xanh-xam-xep-ly/tui-va-duong-vien/", "/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/gallery/so-mi-may-do/"]
   },
   {
     id: "jacket-craft",
@@ -167,7 +167,7 @@ export const galleryAlbums = [
       "Compare the navy blazer at rest and with the wearer’s arm extended. The side views show where folds form at the elbow as the client bends his arm. On the pale grey jacket, the open armhole reveals how the shoulder moves when the client turns before the sleeves are set.",
       "So sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Góc chụp nghiêng cho thấy vị trí các nếp gấp hình thành khi khách gập khuỷu tay. Ở áo khoác xám nhạt chưa tra tay, vòng nách còn mở cho thấy vai áo chuyển động ra sao khi khách xoay người."
     ],
-    related: ["/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
+    related: ["/san-pham/suit-xam-than-ca-vat-navy/", "/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
   },
   {
     id: "appointments",
@@ -182,7 +182,7 @@ export const galleryAlbums = [
       "Meet the showroom’s tailoring consultants and follow a commission from a private appointment and a look through fabric swatches to the handover. The collection guide explains what to check when you pick up the finished pieces.",
       "Album giới thiệu đội ngũ tư vấn may đo và ghi lại các bước từ buổi hẹn riêng, trao đổi về mẫu vải đến bàn giao trang phục. Cẩm nang nhận đồ hướng dẫn bạn kiểm tra từng món đã hoàn thiện khi đến lấy."
     ],
-    related: ["/du-an/chi-tiet-khong-gian-nha-may/tu-ke-vai-den-gia-treo/", "/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/chi-tiet-khong-gian-nha-may/tu-ke-vai-den-gia-treo/", "/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
   },
   {
     id: "client-portraits",
@@ -197,7 +197,7 @@ export const galleryAlbums = [
       "See how clients wear tailored jackets, shirts and suits in the showroom and outdoors. A roll-neck changes the neckline of a grey jacket, while a patterned tie or a different pair of shoes can shift the balance of the whole outfit.",
       "Xem cách khách phối áo khoác, sơ mi và suit may đo tại nhà may và ngoài trời. Áo cổ lọ làm thay đổi đường nét quanh cổ áo khoác xám, còn cà vạt họa tiết hoặc một đôi giày khác có thể thay đổi tỷ lệ của cả bộ trang phục."
     ],
-    related: ["/du-an/trang-phuc-khi-mac/so-mi-trang-va-so-mi-anh-vang/", "/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/trang-phuc-khi-mac/so-mi-trang-va-so-mi-anh-vang/", "/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
   },
   {
     id: "stagewear",
