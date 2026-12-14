@@ -1,5 +1,403 @@
 const studies = [
   {
+    route: "/du-an/lay-so-do-may-suit/vi-tri-cap-va-vong-mong/",
+    section: "fittings",
+    album: "appointments",
+    labels: ["Measuring the waist and seat for trousers", "Lấy số đo vòng eo và vòng mông để may quần"],
+    title: "Trouser Fitting Guide to Waist and Seat | S.T Tailor",
+    description: "See where a tailor measures the waist and hips for suit trousers. Learn how to choose the height of the waistband and check the fit when seated.",
+    summary: ["The red tape sits at two different heights. One tells us where the client wants his trousers to sit. The other helps us shape them through the hips.", "Thước dây đỏ được đặt ở hai vị trí. Một vòng cho biết khách muốn cạp quần nằm ở đâu. Vòng còn lại giúp nhà may định hình phần hông quần."],
+    details: [
+      ["Start with the trousers you like",
+        "Bắt đầu từ chiếc quần bạn thích mặc",
+        "Before the tailor takes a measurement, point to where you like the top of the waistband to sit. If a favourite pair stays there without a belt, bring it along. The distance from the waistband to the seat can change even when two pairs measure the same around the waist.",
+        "Trước khi đo, hãy chỉ cho thợ may vị trí bạn muốn đặt mép trên của cạp quần. Nếu có chiếc quần vẫn nằm đúng chỗ ấy khi không thắt lưng, bạn có thể mang theo. Hai chiếc quần có cùng vòng eo vẫn có thể khác nhau về độ sâu đáy quần."],
+      ["What the side view tells us",
+        "Nhìn từ bên hông",
+        "In profile, you can see the tape lower down, level with the hip. Empty your pockets and stand as you normally would. At the fitting, sit in a chair and then stand up again. Tell the tailor if the waistband drops at the back or the pockets pull open.",
+        "Ở góc nghiêng, bạn thấy thước dây hạ xuống ngang hông. Hãy lấy hết đồ trong túi ra và đứng như thường ngày. Khi thử quần, bạn ngồi xuống ghế rồi đứng lên. Nếu cạp sau bị tụt hoặc miệng túi bị kéo hở, hãy chỉ cho thợ may xem."]
+    ],
+    related: ["/du-an/lay-so-do-may-suit/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/du-an/ben-trong-cap-quan-tay/", "/dich-vu/quan-tay-may-do/"],
+    photoCollectionHeading: ["Two positions for the tape", "Hai vị trí đặt thước dây"],
+    photos: [
+      ["/media/2026/12/st-tailor-tailor-measuring-at-hip-level-in-profile.webp",
+        "The tailor kneels to check the tape at hip level while the client stands in profile.",
+        "Thợ may quỳ xuống kiểm tra thước dây ngang hông khi khách đứng nghiêng."],
+      ["/media/2026/12/st-tailor-checking-the-waist-with-a-red-tape.webp",
+        "A red tape circles the client’s waist as the tailor reads the measurement at the front.",
+        "Thước dây đỏ vòng quanh eo khách, thợ may đọc số đo ở phía trước."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-nu-mau-nga-ru-cheo/duong-co-lech-vai/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["The asymmetric neckline of an ivory top", "Đường cổ lệch vai trên áo màu ngà"],
+    title: "An Ivory Top with an Asymmetric Neckline | S.T Tailor",
+    description: "Follow the diagonal neckline of a made-to-measure ivory top from one shoulder to the other. Two fitting views show the folds at the waist and the lace edge.",
+    summary: ["A glimpse of bare shoulder sets the direction of the first fold. The next folds cross the waist, and a band of lace carries the line down over the trousers.", "Bờ vai vừa hé dưới mép cổ áo mở đầu cho nếp vải chéo. Các nếp tiếp theo ôm ngang eo, rồi dải ren ở lai áo kéo dài đường chéo xuống thân quần."],
+    details: [
+      ["One shoulder sits higher",
+        "Hai bên vai cao thấp khác nhau",
+        "Look at the narrow strip of ivory above the armhole. On this side the cloth reaches the top of the shoulder. Across the front it dips below the other shoulder, leaving a little skin visible. The client can decide how much to reveal while looking straight into the mirror.",
+        "Hãy nhìn phần vải màu ngà ngay trên vòng nách. Ở một bên, vải phủ lên đỉnh vai. Sang phía đối diện, đường cổ hạ xuống để lộ một phần vai. Khi đứng thẳng nhìn vào gương, người mặc có thể chọn độ trễ mình thích."],
+      ["Let the folds settle",
+        "Để nếp vải rủ tự nhiên",
+        "Raise an arm as if reaching for a bag, then lower it without smoothing the top. Notice where the neckline comes to rest. The dark trousers make it easy to see whether the lace has returned to the same point at the hip.",
+        "Bạn thử đưa tay ra lấy túi rồi hạ tay xuống, cứ để vải tự rủ. Hãy nhìn lại vị trí mép cổ áo. Trên nền quần tối màu, bạn cũng dễ thấy dải ren có trở về đúng chỗ cũ ở hông hay không."]
+    ],
+    related: ["/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-nu-mau-nga-ru-cheo/lai-cheo-vien-ren/", "/san-pham/ao-nu-mau-nga-ru-cheo/khi-xoay-nguoi/", "/dich-vu/trang-phuc-nu/"],
+    photoCollectionHeading: ["The neckline from two angles", "Đường cổ áo qua hai góc nhìn"],
+    photos: [
+      ["/media/2026/12/st-tailor-off-shoulder-ivory-top-as-the-client-steps.webp",
+        "An ivory neckline dips below one shoulder while the lace hem falls diagonally over dark trousers.",
+        "Cổ áo màu ngà trễ nhẹ một bên vai, lai viền ren rủ chéo trên nền quần tối màu."],
+      ["/media/2026/12/st-tailor-ivory-draped-neckline-and-one-covered-shoulder.webp",
+        "A client turns towards the camera, showing the higher shoulder and soft folds across the ivory top.",
+        "Khách xoay về phía máy ảnh, để lộ bên vai áo cao hơn và các nếp rủ mềm trên thân áo màu ngà."]
+    ]
+  },
+  {
+    route: "/du-an/buoi-thu-suit-lot-vang/hai-vat-ao-truoc-va-sau-khi-cai-khuy/",
+    section: "fittings",
+    album: "client-portraits",
+    labels: ["A dark jacket worn open and buttoned", "Áo khoác tối màu khi mở và cài khuy"],
+    title: "A Dark Suit Jacket, Open and Buttoned | S.T Tailor",
+    description: "Compare the fronts of a dark suit jacket at a fitting in Ho Chi Minh City. A yellow shirt makes the line of the lapels and the position of the button clear.",
+    summary: ["With the jacket open, the yellow shirt shows all the way down to the waistband. One button brings the lapels together and leaves a narrow triangle of colour above the waist.", "Khi mở áo khoác, bạn nhìn thấy sơ mi vàng từ cổ xuống tận cạp quần. Cài một chiếc khuy, hai ve áo khép lại và chỉ còn một khoảng màu vàng hình tam giác phía trên eo."],
+    details: [
+      ["Where the fronts meet",
+        "Chỗ hai thân trước gặp nhau",
+        "The tailor brings the fronts together just below the lower end of the lapels. Follow the edge of each lapel up towards the collar. With the client standing at ease, the two edges frame the shirt and the pocket square remains in view.",
+        "Thợ may khép hai thân trước ngay dưới điểm cuối của ve áo. Nhìn dọc theo mép ve lên phía cổ, bạn sẽ thấy hai đường viền ôm lấy phần sơ mi vàng. Khi khách đứng thoải mái, chiếc khăn túi ngực vẫn hiện rõ."],
+      ["Try it the way you wear it",
+        "Thử theo thói quen mặc áo",
+        "At a reception you might stand for a photograph and sit for dinner a moment later. Try both positions. Undo the button before sitting, then stand and fasten it again. If you have to tug one front down each time, show the tailor before straightening it.",
+        "Trong một buổi tiệc, bạn có thể vừa đứng chụp ảnh xong đã ngồi vào bàn. Hãy thử cả hai tư thế. Mở khuy trước khi ngồi, rồi đứng lên cài lại. Nếu lần nào cũng phải kéo một vạt áo xuống, hãy để thợ may xem trước khi bạn vuốt lại áo."]
+    ],
+    related: ["/du-an/buoi-thu-suit-lot-vang/", "/cam-nang-may-do/chon-khuy-ao-khoac/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["The button, the shirt and the lapels", "Khuy áo, sơ mi và đường ve"],
+    photos: [
+      ["/media/2026/12/st-tailor-smile-in-a-buttoned-dark-suit-and-yellow-shirt.webp",
+        "A client smiles in a buttoned dark suit with a yellow shirt and matching pocket square.",
+        "Khách mỉm cười trong bộ suit tối màu cài khuy, phối sơ mi vàng và khăn túi ngực cùng tông."],
+      ["/media/2026/12/st-tailor-open-dark-jacket-under-a-gold-pocket-square.webp",
+        "The client holds the jacket open, showing the yellow shirt down to the trouser waistband.",
+        "Khách giữ hai vạt áo khoác mở, để lộ sơ mi vàng từ cổ áo đến cạp quần."],
+      ["/media/2026/12/st-tailor-fastening-a-dark-jacket-over-a-yellow-shirt.webp",
+        "The tailor brings the two fronts together at the waist, below the yellow pocket square.",
+        "Thợ may khép hai thân trước của áo khoác ở ngang eo, bên dưới khăn túi ngực màu vàng."]
+    ]
+  },
+  {
+    route: "/du-an/thu-so-mi-trang-va-quan-toi-mau/so-mi-so-vin-khi-di-lai/",
+    section: "fittings",
+    album: "shirts-trousers",
+    labels: ["A white shirt tucked into dark trousers", "Sơ mi trắng sơ vin cùng quần tối màu"],
+    title: "How a White Shirt Sits When Tucked In | S.T Tailor",
+    description: "A white shirt and dark trousers show where fabric gathers above the waistband. See how to check shirt length at the front and back while moving.",
+    summary: ["The client settles his shirt at the front, then reaches round to the back. The dark waistband gives us a clear line to follow all the way round the white shirt.", "Khách chỉnh sơ mi ở phía trước rồi đưa tay ra sau lưng. Trên nền cạp quần tối màu, từng nếp vải trắng quanh eo hiện lên rất rõ."],
+    details: [
+      ["Leave a little room above the belt",
+        "Chừa một chút độ dư phía trên cạp quần",
+        "Fasten the trousers where you usually wear them. Smooth the front of the shirt once, then reach for something at shoulder height. A little cloth should come up with you. If the shirt pulls tight across your chest, show the tailor how far you can comfortably reach.",
+        "Cài quần ở vị trí bạn vẫn mặc. Vuốt phẳng thân trước sơ mi một lần rồi với tay lấy một món đồ ngang vai. Một ít vải sẽ nhô lên theo cử động. Nếu áo căng ngang ngực, hãy cho thợ may thấy bạn có thể với tay đến đâu mà vẫn thoải mái."],
+      ["Look just above the back pocket",
+        "Nhìn ngay phía trên túi sau",
+        "In the second view the client’s hand is near the back pocket. Walk a few steps and sit down before checking that spot. Mention whether the tail slips out, stays tucked but bunches at one side, or feels comfortable. Each observation helps us decide where to adjust the shirt.",
+        "Trong ảnh thứ hai, tay khách ở gần túi quần phía sau. Hãy đi vài bước rồi ngồi xuống trước khi nhìn lại chỗ ấy. Vạt áo có tuột ra ngoài, vẫn nằm trong quần nhưng dồn vải sang một bên, hay đã vừa ý bạn? Biết rõ điều này, thợ may sẽ dễ xác định vị trí cần chỉnh."]
+    ],
+    related: ["/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/chon-lai-ao-so-mi/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/do-cu-dong-than-sau/"],
+    photoCollectionHeading: ["A front adjustment and a view from behind", "Chỉnh thân trước và xem lại thân sau"],
+    photos: [
+      ["/media/2026/12/st-tailor-tucking-a-white-shirt-in-profile.webp",
+        "Side view of a client adjusting a white shirt where it meets the front of a dark trouser waistband.",
+        "Góc nghiêng khi khách chỉnh sơ mi trắng ở chỗ thân trước tiếp giáp với cạp quần tối màu."],
+      ["/media/2026/12/st-tailor-adjusting-a-white-shirt-at-the-back-waistband.webp",
+        "Seen from behind, the client settles the white shirt just above the back pocket of his trousers.",
+        "Nhìn từ sau, khách chỉnh lại thân áo sơ mi trắng ngay trên miệng túi sau của quần."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-phong-thu-do/dau-phan-tren-vai-ao/",
+    section: "craft-and-style",
+    album: "fitting",
+    labels: ["A chalk line at the shoulder", "Dấu phấn trên vai áo"],
+    title: "Tailor’s Chalk at an Unfinished Jacket Shoulder | S.T Tailor",
+    description: "A close look at a navy jacket during a fitting at S.T Tailor. See the chalk mark at the shoulder and the open armhole before the sleeve is set.",
+    summary: ["The pale pink sleeve belongs to the shirt underneath. Above it, the edge of the navy jacket is still open, leaving the tailor room to mark the shoulder.", "Tay áo hồng nhạt là tay sơ mi mặc bên trong. Phía trên, vòng nách áo khoác navy vẫn để mở để thợ may đánh dấu trên vai."],
+    details: [
+      ["The mark above the armhole",
+        "Nét phấn phía trên vòng nách",
+        "The close view catches the chalk just as it touches the navy cloth. The mark records a point the tailor can find again once the jacket is off the client. Turn to the side view to see how little distance there is between that point and the edge of the shoulder.",
+        "Ảnh cận cảnh ghi lại lúc viên phấn vừa chạm vào vải navy. Dấu phấn giúp thợ may tìm lại đúng điểm vừa xem sau khi khách cởi áo. Nhìn nghiêng, bạn sẽ thấy điểm ấy nằm rất gần mép vai."],
+      ["What to wear underneath",
+        "Chiếc sơ mi bên trong",
+        "Bring a shirt similar to the one you plan to wear with your suit. Let your arms hang naturally while the tailor checks the shoulder. Once the sleeves are in place, try reaching forward as you would across a desk and mention any pressure under the arm.",
+        "Hãy mang theo chiếc sơ mi gần giống mẫu bạn định mặc cùng bộ suit. Khi thợ may xem vai áo, cứ buông tay tự nhiên. Sau khi tra tay áo, bạn thử đưa tay ra trước như khi với lấy đồ trên bàn và cho biết có chỗ nào cấn dưới nách hay không."]
+    ],
+    related: ["/du-an/chi-tiet-phong-thu-do/", "/quy-trinh-thu-do/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-vai-va-vong-nach/", "/dich-vu/ao-khoac-may-do/"],
+    photoCollectionHeading: ["Chalk and the open armhole", "Dấu phấn và vòng nách chưa tra tay"],
+    photos: [
+      ["/media/2026/12/st-tailor-marking-the-navy-shoulder-with-white-chalk.webp",
+        "A tailor draws a short chalk line on a navy shoulder above the unfinished armhole.",
+        "Thợ may vạch một đường phấn ngắn trên vai áo xanh navy, ngay trên vòng nách chưa hoàn thiện."],
+      ["/media/2026/12/st-tailor-pink-shirt-sleeve-beneath-navy-shoulder.webp",
+        "A pale pink shirt sleeve shows beneath the open edge of the navy shoulder at the fitting.",
+        "Tay sơ mi hồng nhạt lộ ra dưới mép vai áo xanh navy chưa khép kín trong buổi thử đồ."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-nu-trang/tui-xach-va-chieu-dai-tay-ao/",
+    section: "womenswear",
+    album: "fit-in-motion",
+    labels: ["Ivory jacket sleeves and a handbag", "Tay áo khoác màu ngà khi cầm túi xách"],
+    title: "Women’s Suit Sleeves and a Handbag | S.T Tailor",
+    description: "See a light women’s suit in motion by the water. Compare the sleeve at the wrist as the client holds her jacket and carries a handbag at her side.",
+    summary: ["On the promenade, the client holds one side of her jacket while her bag swings from the other hand. You can see the two sleeves at different points in the same step.", "Trên lối đi ven biển, khách giữ một bên vạt áo, tay kia xách túi. Trong cùng một bước chân, hai tay áo dừng ở hai vị trí khác nhau."],
+    details: [
+      ["Which wrist should you look at?",
+        "Nên nhìn bên cổ tay nào?",
+        "Start with the arm carrying the bag. It hangs almost straight, so the edge of the pale sleeve is easy to compare with the wrist. On the other side the elbow bends to hold the jacket. The sleeve draws back a little with that movement.",
+        "Hãy nhìn cánh tay xách túi trước. Tay buông gần như thẳng nên bạn dễ so mép tay áo sáng màu với cổ tay. Bên kia, khuỷu tay gập lại để giữ vạt áo, kéo tay áo lên một chút."],
+      ["Bring the bag you carry most often",
+        "Mang theo chiếc túi bạn hay dùng",
+        "At the fitting, try your usual bag in each hand. Notice whether the cuff brushes the handle or catches on a watch. Then put the bag down and let both arms rest before choosing the final sleeve length.",
+        "Khi thử đồ, bạn hãy lần lượt xách chiếc túi quen dùng bằng từng tay. Để ý xem cửa tay áo có chạm quai túi hay vướng vào đồng hồ không. Sau đó đặt túi xuống, buông lỏng hai tay rồi chọn chiều dài tay áo vừa ý."]
+    ],
+    related: ["/san-pham/suit-nu-trang/", "/san-pham/suit-nu-trang/chon-ao-mac-trong/", "/cam-nang-may-do/thu-suit-nu-voi-ao-trong/", "/dich-vu/trang-phuc-nu/"],
+    photoCollectionHeading: ["A bent elbow and a relaxed arm", "Một tay gập và một tay buông tự nhiên"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-jacket-and-coral-top-in-daylight.webp",
+        "A client in an ivory suit and coral top holds her jacket with one hand and a bag strap with the other.",
+        "Khách mặc suit màu ngà với áo hồng san hô, một tay giữ vạt áo khoác, tay kia cầm quai túi."],
+      ["/media/2026/12/st-tailor-dark-handbag-beside-ivory-trousers-and-white-shoes.webp",
+        "A dark handbag swings beside wide ivory trousers and white shoes on the promenade.",
+        "Túi xách tối màu đung đưa cạnh quần ống rộng màu ngà và đôi giày trắng trên lối đi dạo."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/mau-vai-qua-guong/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["A sage-green shirt in the mirror", "Sắc xanh xám của áo sơ mi qua gương"],
+    title: "A Sage-Green Shirt in Two Lights | S.T Tailor",
+    description: "One shirt, two shades of green in a single photograph. Compare the collar, sleeve and reflected back of a sage-green shirt before choosing a swatch.",
+    summary: ["The shoulder nearest the light looks almost silver. In the mirror, the back of the very same shirt is a deep, muted green.", "Phần vai áo gần nguồn sáng ánh lên sắc bạc. Trong gương, thân sau của chính chiếc sơ mi ấy lại hiện lên với màu xanh trầm."],
+    details: [
+      ["Look past the brightest fold",
+        "Nhìn sang phần vải bên cạnh nếp gấp",
+        "At the top of the sleeve a narrow ridge catches the light. Follow it down to the flatter cloth below the shoulder seam. The green is easier to see here than at the brightest point on the collar.",
+        "Một gờ vải nhỏ ở đầu tay áo bắt sáng. Hãy nhìn dọc xuống phần vải phẳng hơn bên dưới đường may vai. Ở đây bạn sẽ thấy rõ sắc xanh hơn so với chỗ sáng nhất trên cổ áo."],
+      ["A swatch beside the shirt",
+        "Đặt mẫu vải cạnh áo",
+        "If you like the shade in the reflection, show us that part of the photograph. At the showroom we can fold a swatch over the shoulder and turn it towards and away from the light. Compare it with the jacket you plan to wear before settling on a colour.",
+        "Nếu thích màu áo trong gương, bạn hãy chỉ cho nhà may đúng phần ảnh đó. Tại cửa hàng, chúng tôi có thể đặt mẫu vải lên vai rồi xoay về phía sáng và phía khuất sáng. Bạn thử đặt mẫu cạnh áo khoác định mặc cùng trước khi chọn màu."]
+    ],
+    related: ["/san-pham/so-mi-xanh-xam-nep-mo/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/san-pham/so-mi-xanh-xam-nep-mo/do-ru-tu-cau-vai-sau/", "/dich-vu/so-mi-may-do/"],
+    photoCollectionHeading: ["A reflection and a side view", "Hình trong gương và góc nhìn nghiêng"],
+    photos: [
+      ["/media/2026/12/st-tailor-sage-green-sleeve-and-back-reflected-in-the-mirror.webp",
+        "Light catches a sage-green shirt at the collar and shoulder, while its back appears darker in the mirror.",
+        "Ánh sáng hắt lên cổ và vai áo sơ mi xanh xám, còn thân sau hiện trong gương với sắc đậm hơn."],
+      ["/media/2026/12/st-tailor-sage-shirt-in-profile-beside-green-foliage.webp",
+        "Side view of the sage shirt with a bright fold at the top of the sleeve and a soft sheen below.",
+        "Góc nghiêng của sơ mi xanh xám cho thấy nếp vải bắt sáng ở đầu tay và ánh dịu dọc thân tay áo."]
+    ]
+  },
+  {
+    route: "/du-an/khong-gian-trung-bay-le-thanh-ton/ma-no-canh-va-phom-ao/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Jackets and dress forms on Lê Thánh Tôn", "Áo khoác và ma-nơ-canh tại nhà may trên đường Lê Thánh Tôn"],
+    title: "Jacket Shapes in the Lê Thánh Tôn Showroom | S.T Tailor",
+    description: "Two dark jackets and an uncovered dress form stand side by side at S.T Tailor. Compare shoulder lines, waist shaping and jacket length before a fitting.",
+    summary: ["Two dark jackets stand along the showroom wall. Beyond them, a bare dress form shows the curve from shoulder to waist that a layer of cloth can soften or emphasise.", "Hai chiếc áo khoác sẫm màu được trưng bày dọc theo tường. Phía trong là ma-nơ-canh chưa mặc áo, để lộ đường cong từ vai xuống eo mà lớp vải có thể làm mềm đi hoặc nhấn rõ hơn."],
+    details: [
+      ["Where the eye meets the lapel",
+        "Khoảng sáng giữa hai ve áo",
+        "A pale shirt draws the eye to the space between the dark lapels. The second jacket has a patterned tie at the centre. Stand a few steps back and compare how much shirt you can see on either side of the tie.",
+        "Sơ mi sáng màu làm nổi bật khoảng mở giữa hai ve áo sẫm màu. Ở bộ thứ hai, chiếc cà vạt họa tiết nằm chính giữa. Bạn thử lùi lại vài bước để nhìn phần sơ mi lộ ra hai bên cà vạt."],
+      ["From a display to a fitting",
+        "Từ mẫu trưng bày đến buổi thử",
+        "The uncovered form makes the waist easy to locate. If you like the way a display jacket narrows there, point it out when you visit. At the fitting we can compare that line with your own waist and see how the jacket falls when you turn.",
+        "Trên ma-nơ-canh chưa mặc áo, bạn dễ nhận ra vị trí eo. Nếu thích độ ôm eo của một mẫu áo trưng bày, bạn cứ chỉ cho thợ may khi ghé cửa hàng. Lúc thử, hai bên có thể so đường chiết ấy với vị trí eo của bạn và xem vạt áo rủ thế nào khi bạn xoay người."]
+    ],
+    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/", "/du-an/khong-gian-trung-bay-le-thanh-ton/hai-phom-ao-va-giay-den/", "/lien-he/loi-vao-nha-may/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["Along the showroom wall", "Một góc trưng bày tại nhà may"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-and-navy-jackets-with-ivory-dress-form.webp",
+        "A black jacket over a white shirt and a navy jacket with a patterned tie stand beside an ivory dress form.",
+        "Áo khoác đen phối sơ mi trắng và áo khoác navy phối cà vạt họa tiết được trưng bày cạnh ma-nơ-canh màu ngà."],
+      ["/media/2026/12/st-tailor-plain-ivory-dress-form-in-raking-light.webp",
+        "Side lighting traces the shoulders and waist of an ivory dress form against the textured showroom wall.",
+        "Ánh sáng chiếu nghiêng làm nổi đường vai và eo của ma-nơ-canh màu ngà trên nền tường nhám của nhà may."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["A long ivory shirt for women", "Áo sơ mi nữ dáng dài màu ngà"],
+    title: "A Long Ivory Shirt for Women in Ho Chi Minh City | S.T Tailor",
+    description: "See a made-to-measure ivory shirt with a broad collar, wide cuffs and a calf-length hem. Follow its silhouette from a fitting at S.T Tailor in Ho Chi Minh City.",
+    summary: ["From the side, the long ivory shirt falls clear of the waist. A broad collar frames the neck, and a single pleat gives the back room to open as the wearer walks.", "Nhìn nghiêng, chiếc sơ mi dài màu ngà buông qua eo. Cổ áo bản rộng ôm quanh gáy, còn một ly giữa lưng mở ra theo từng bước chân."],
+    details: [
+      ["A long line from the shoulder",
+        "Đường rủ từ vai xuống lai",
+        "Start at the shoulder seam and follow the sleeve to the wide cuff. The fabric gathers in soft folds above the wrist. Beside it the body of the shirt continues well below the knee, with a long, uninterrupted line down the side.",
+        "Từ đường may vai, bạn có thể nhìn dọc theo tay áo xuống măng sét bản rộng. Vải đọng thành những nếp mềm phía trên cổ tay. Bên cạnh là thân áo dài quá gối, tạo thành một đường liền mạch dọc sườn."],
+      ["Choosing what to wear underneath",
+        "Chọn trang phục mặc bên trong",
+        "Light passes through a single layer of this pale cloth more readily than through the collar or cuff. Bring the pieces you plan to wear underneath. Look at the combination near a window, then take a few steps away from the light to judge the coverage for yourself.",
+        "Ánh sáng xuyên qua lớp vải mỏng ở thân áo rõ hơn ở cổ và măng sét. Khi đến thử, bạn hãy mang theo trang phục dự định mặc bên trong. Đứng gần cửa sổ rồi lùi vài bước vào trong, bạn sẽ dễ chọn độ kín đáo vừa ý."]
+    ],
+    related: ["/san-pham/", "/du-an/thu-ao-so-mi-dang-dai/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/", "/lien-he/"],
+    photoCollectionHeading: ["The long shirt in profile", "Dáng áo khi nhìn nghiêng"],
+    photos: [
+      ["/media/2026/12/st-tailor-long-ivory-shirt-in-profile.webp",
+        "A client in profile wears an ivory shirt with a pointed collar and a soft fold along the sleeve.",
+        "Góc nghiêng của khách trong áo sơ mi màu ngà, với lá cổ nhọn và nếp vải mềm dọc tay áo."],
+      ["/media/2026/12/st-tailor-long-ivory-shirt-held-at-the-waist.webp",
+        "The client holds the front edges of the ivory shirt together at her waist, bending one sleeve at the elbow.",
+        "Khách khép hai vạt áo sơ mi màu ngà ở eo, tay áo gập thành nếp ở khuỷu tay."],
+      ["/media/2026/12/st-tailor-ivory-shirt-collar-and-cuffs-in-profile.webp",
+        "With both hands raised, the client shows the wide cuffs and the way the collar sits at the back of the neck.",
+        "Khi khách đưa hai tay lên, măng sét bản rộng và phần cổ áo sau gáy hiện rõ ở góc nghiêng."],
+      ["/media/2026/12/st-tailor-long-ivory-shirt-full-length-in-the-fitting-room.webp",
+        "Full-length view from behind as the client walks between the clothes rail and chairs in a calf-length ivory shirt.",
+        "Nhìn từ sau, vạt sơ mi màu ngà dài tới bắp chân khi khách bước giữa giá treo đồ và hàng ghế."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/cau-vai-va-ly-lung/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["The back yoke and centre pleat", "Cầu vai và ly giữa lưng áo"],
+    title: "Back Yoke and Centre Pleat of an Ivory Shirt | S.T Tailor",
+    description: "Look beneath the broad ivory collar to see the yoke seam and the pleat at the centre back. Compare the folds of a long shirt at rest and as it moves.",
+    summary: ["Just below the curved collar, a straight seam runs across the shoulders. The centre pleat begins here and opens down the back of the shirt.", "Ngay dưới đường cong của cổ áo, một đường may chạy ngang hai vai. Từ chính giữa đường may ấy, ly áo mở dần xuống thân sau."],
+    details: [
+      ["Three edges to follow",
+        "Ba đường nét trên lưng áo",
+        "The edge closest to the neck belongs to the collar. The next line marks the lower edge of the yoke, the panel that spans the upper back. Below that seam the cloth folds back on itself. The resulting pleat runs vertically, in contrast to the horizontal seam above.",
+        "Đường viền gần gáy nhất là mép cổ áo. Đường kế tiếp là chân cầu vai, phần vải nối hai bên vai ở lưng trên. Ngay bên dưới, vải được gấp lại thành một ly dọc, vuông góc với đường may ngang phía trên."],
+      ["How the pleat opens",
+        "Khi ly lưng mở ra",
+        "Look at the shadow inside the fold. It widens as the wearer moves her arms. During a fitting, bring both hands forward and then relax them. Notice whether the shirt settles back into place without a pull at the shoulders.",
+        "Hãy nhìn phần bóng đổ bên trong nếp gấp. Khi người mặc đưa tay, khoảng tối ấy rộng ra. Lúc thử áo, bạn có thể đưa cả hai tay ra trước rồi buông xuống. Để ý xem thân áo có tự trở về vị trí cũ mà không kéo căng hai vai hay không."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/san-pham/so-mi-xanh-xam-nep-mo/do-ru-tu-cau-vai-sau/", "/du-an/so-mi-xanh-o-liu-khi-mac/cau-vai-va-do-rong-than-sau/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["Where the pleat begins", "Điểm bắt đầu của ly lưng"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-shirt-yoke-under-a-curved-collar.webp",
+        "A curved ivory collar sits above the back yoke, with a single pleat opening below the middle of the yoke.",
+        "Cổ áo màu ngà uốn cong trên cầu vai, một nếp ly mở ra từ giữa đường may ngang lưng."],
+      ["/media/2026/12/st-tailor-centre-pleat-at-the-ivory-shirt-yoke.webp",
+        "Close view of the horizontal seam across the back and the two edges of the centre pleat below it.",
+        "Cận cảnh đường may ngang lưng áo và hai mép ly giữa lưng ngay bên dưới."],
+      ["/media/2026/12/st-tailor-ivory-shirt-back-pleat-as-the-wearer-turns.webp",
+        "As the client turns, light crosses the shoulder and the centre pleat runs at an angle down the back.",
+        "Khi khách xoay người, ánh sáng lướt qua vai áo và đường ly chạy chéo xuống thân sau."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mang-set-ban-rong/",
+    section: "womenswear",
+    album: "shirts-trousers",
+    labels: ["Wide cuffs on an ivory shirt", "Măng sét bản rộng trên sơ mi màu ngà"],
+    title: "Wide Cuffs on a Long Ivory Shirt | S.T Tailor",
+    description: "Compare a wide shirt cuff as the wearer bends and extends her arm. See how the soft sleeve folds above the wrist during a womenswear fitting in Ho Chi Minh City.",
+    summary: ["The cuff keeps its broad, straight edge as the sleeve folds above it. A change in the angle of the elbow brings the wrist into view.", "Măng sét bản rộng giữ đường viền thẳng, còn phần tay áo phía trên xếp thành nếp mềm. Khi khuỷu tay gập lại, cổ tay dần lộ ra."],
+    details: [
+      ["The width of the cuff",
+        "Bề rộng măng sét",
+        "Compare the flat face of the cuff with the folds just above it. The light catches each fold differently, while the cuff shows a single, even band of ivory. On this long shirt, that band echoes the width of the collar.",
+        "Hãy so mặt phẳng của măng sét với những nếp vải ngay phía trên. Mỗi nếp bắt sáng một khác, còn măng sét hiện lên thành một dải màu ngà đều đặn. Bề rộng của dải vải này cân xứng với bản cổ áo."],
+      ["Where it ends on the hand",
+        "Mép tay áo dừng ở đâu",
+        "Let your arm hang, then reach forward as if lifting a cup. Show the tailor where you want the edge to sit in both positions. If you wear a watch, fasten it on your usual wrist to check that the cuff passes over it comfortably.",
+        "Buông tay tự nhiên rồi đưa tay ra trước như khi nhấc tách trà. Hãy chỉ cho thợ may vị trí bạn muốn mép tay áo dừng lại ở cả hai tư thế. Nếu thường đeo đồng hồ, bạn nên đeo đúng bên quen thuộc để xem măng sét có trượt qua dễ dàng không."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/san-pham/so-mi-mau-nga-co-nhon/mang-set-khi-deo-dong-ho/", "/du-an/thu-ao-so-mi-dang-dai/"],
+    photoCollectionHeading: ["Sleeve folds at the wrist", "Nếp tay áo bên cổ tay"],
+    photos: [
+      ["/media/2026/12/st-tailor-wide-ivory-shirt-cuff-at-rest.webp",
+        "A broad ivory cuff rests over the back of the hand, below a curved fold in the sleeve.",
+        "Măng sét bản rộng màu ngà phủ lên mu bàn tay, bên dưới nếp vải cong ở tay áo."],
+      ["/media/2026/12/st-tailor-open-ivory-cuff-beside-a-wristwatch.webp",
+        "The open corners of an ivory cuff fall away from a wristwatch as the client raises her hand to the shoulder.",
+        "Khi khách đưa tay lên vai, hai góc măng sét màu ngà mở ra, để lộ đồng hồ đeo tay."],
+      ["/media/2026/12/st-tailor-two-buttons-at-the-ivory-shirt-cuff.webp",
+        "Two small buttons show at the edge of the ivory cuff as the sleeve hangs beside the shirt.",
+        "Hai chiếc khuy nhỏ hiện ở mép măng sét màu ngà khi tay áo buông dọc thân áo."]
+    ]
+  },
+  {
+    route: "/du-an/thu-ao-so-mi-dang-dai/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["Adjusting a long ivory shirt at the mirror", "Thử áo sơ mi dáng dài trước gương"],
+    title: "Fitting a Long Ivory Shirt at the Mirror | S.T Tailor",
+    description: "Follow a client as she turns down the wide collar of her ivory shirt in the mirror. See how it rests across the shoulders and above the centre pleat.",
+    summary: ["At the mirror, the client lifts the collar with both hands, folds it down and turns. The broad edge comes to rest above the seam across her back.", "Trước gương, khách dùng hai tay nâng cổ áo, bẻ xuống rồi xoay người. Mép cổ bản rộng nằm ngay phía trên đường may ngang lưng."],
+    details: [
+      ["Setting the collar",
+        "Bẻ cổ áo",
+        "One hand holds the collar away from the neck while the other guides the edge down. With the collar lifted, you can see the cloth underneath. Once it is folded, the outer edge describes a shallow curve from one shoulder to the other.",
+        "Một tay giữ cổ áo cách gáy, tay kia đưa mép cổ xuống. Khi cổ áo được nâng lên, bạn nhìn thấy lớp vải bên dưới. Lúc bẻ xuống, mép ngoài tạo thành một đường cong nhẹ từ vai này sang vai kia."],
+      ["A check without the mirror",
+        "Thử quay đầu sang hai bên",
+        "Once the collar is in place, lower your hands and turn your head as you would when speaking to someone beside you. If one edge presses against the neck or lifts from the shoulder, pause there so the tailor can see what you feel.",
+        "Khi cổ áo đã nằm đúng vị trí, hãy hạ tay và quay đầu như lúc trò chuyện với người đứng cạnh. Nếu một bên cổ áo tì vào gáy hoặc nhấc lên khỏi vai, bạn cứ giữ nguyên tư thế ấy để thợ may xem chỗ chưa thoải mái."]
+    ],
+    related: ["/du-an/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/cau-vai-va-ly-lung/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["The collar before and after the fold", "Cổ áo trước và sau khi bẻ"],
+    photos: [
+      ["/media/2026/12/st-tailor-raising-the-collar-at-an-ivory-shirt-fitting.webp",
+        "The client lifts one side of the ivory collar behind her neck with both elbows raised.",
+        "Khách nâng hai khuỷu tay và lật một bên cổ áo màu ngà phía sau gáy."],
+      ["/media/2026/12/st-tailor-spreading-the-ivory-collar-at-the-mirror.webp",
+        "Seen from behind at the mirror, the client spreads the broad collar across the back of her neck.",
+        "Nhìn từ sau, khách đứng trước gương và trải rộng lá cổ áo ngang gáy."],
+      ["/media/2026/12/st-tailor-ivory-shirt-collar-folded-down-at-the-mirror.webp",
+        "The collar lies flat above the yoke as the client adjusts the front of the shirt beside the lit mirror.",
+        "Lá cổ nằm phẳng trên cầu vai khi khách chỉnh thân trước áo bên chiếc gương viền sáng."]
+    ]
+  },
+  {
+    route: "/du-an/thu-ao-so-mi-dang-dai/vat-ao-khi-xoay-nguoi/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["How the long hem moves through a turn", "Vạt áo dài khi xoay người"],
+    title: "A Calf-Length Shirt Hem in Motion | S.T Tailor",
+    description: "See the hem of a long ivory shirt as the wearer turns and walks. Compare the swing of the back panel with the folds that settle around the calves.",
+    summary: ["The client has already changed direction, but the lower edge of her shirt is still swinging out behind her. A few steps later it falls close to the legs again.", "Khách đã đổi hướng mà lai áo phía sau vẫn còn bay nhẹ. Đi thêm vài bước, vạt áo lại buông xuống gần chân."],
+    details: [
+      ["Watch the lower edge",
+        "Nhìn theo đường lai",
+        "At the turn, one side of the hem moves away from the calf and the other draws closer. Against the pale floor you can follow the shadow under the edge. It gives a clearer sense of the width of the shirt than a front view alone.",
+        "Khi khách xoay người, một bên lai áo tách khỏi bắp chân, bên kia lại gần hơn. Trên nền sàn sáng màu, bạn có thể nhìn theo bóng đổ dưới mép vải để hình dung độ rộng thân áo rõ hơn khi chỉ nhìn từ phía trước."],
+      ["Choosing a length you can walk in",
+        "Chọn chiều dài cho bước chân",
+        "Walk at your usual pace, turn and take a longer step. If you find yourself shortening your stride or holding up a corner of the shirt, show the tailor where it catches. Try a second length with the hem pinned before deciding.",
+        "Hãy đi với tốc độ quen thuộc, quay lại rồi bước dài hơn một chút. Nếu bạn phải bước ngắn lại hoặc nhấc một góc áo lên, hãy chỉ cho thợ may xem chỗ vướng. Bạn có thể nhờ ghim lai ở độ dài khác và đi thử lần nữa trước khi chọn."]
+    ],
+    related: ["/du-an/thu-ao-so-mi-dang-dai/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/cam-nang-may-do/chon-lai-ao-so-mi/", "/dich-vu/trang-phuc-nu/"],
+    photoCollectionHeading: ["A turn and the next few steps", "Một vòng xoay và những bước tiếp theo"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-shirt-hem-swinging-to-one-side.webp",
+        "The ivory hem sweeps to one side above the calves as the client pivots with one heel raised.",
+        "Vạt áo màu ngà đưa sang một bên ngang bắp chân khi khách nhấc gót xoay người."],
+      ["/media/2026/12/st-tailor-front-edges-of-the-long-ivory-shirt-at-rest.webp",
+        "The two front edges of the long ivory shirt fall beside one another as the client stands still.",
+        "Hai mép vạt trước của áo sơ mi dáng dài màu ngà buông cạnh nhau khi khách đứng yên."],
+      ["/media/2026/12/st-tailor-ivory-shirt-hem-during-a-short-step.webp",
+        "A side step lifts the back edge of the ivory shirt beside a low display of leather shoes.",
+        "Khi khách bước ngang cạnh bục trưng bày giày da, mép vạt sau của áo màu ngà nhấc nhẹ."]
+    ]
+  },
+  {
     route: "/du-an/hai-nguoi-ban-hai-bo-suit/",
     section: "client-work",
     album: "client-portraits",

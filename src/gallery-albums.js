@@ -47,7 +47,7 @@ export const galleryAlbums = [
       "See how a white suit frames the shoulder and how wide-leg trousers fall when worn. The fitting photographs and film show how the hem and balance change as the wearer moves. On the champagne wrap dress, look at where the waist tie holds the two front panels together. For embroidered dresses and jacquard jackets, see the silk and occasionwear album.",
       "Quan sát đường vai của suit trắng và độ rủ của quần ống rộng khi mặc. Ảnh và phim thử đồ cho thấy lai và độ cân bằng thay đổi ra sao khi người mặc cử động. Ở mẫu đầm quấn màu vàng kem, hãy xem vị trí đai eo giữ hai vạt trước. Album lụa và trang phục dự tiệc có thêm ảnh đầm thêu và áo khoác jacquard."
     ],
-    related: ["/san-pham/jumpsuit-mau-nga-tui-dap/", "/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/", "/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/cau-vai-va-ly-lung/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/san-pham/ao-nu-mau-nga-ru-cheo/duong-co-lech-vai/", "/san-pham/jumpsuit-mau-nga-tui-dap/", "/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/", "/dich-vu/trang-phuc-nu/", champagneWrapDressTie, "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/", "/san-pham/ao-co-cao-trang-hoa-thuc-vat/", "/gallery/lua-va-trang-phuc-du-tiec/"]
   },
   {
     id: "occasionwear",
@@ -77,7 +77,7 @@ export const galleryAlbums = [
       "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder. In the crimson and petrol-blue series, look at how the motifs meet the shoulder seam and follow the curved hem.",
       "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống. Trong các bộ ảnh sơ mi đỏ thẫm và xanh cổ vịt, hãy quan sát họa tiết ở đường ráp vai và dọc đường lai cong."
     ],
-    related: ["/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/", "/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mang-set-ban-rong/", "/san-pham/so-mi-xanh-xam-nep-mo/mau-vai-qua-guong/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/so-mi-so-vin-khi-di-lai/", "/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/", "/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
   },
   {
     id: "trousers",
@@ -152,7 +152,7 @@ export const galleryAlbums = [
       "These photographs show the tailor comparing measurements with the garment on the wearer. Look at how the shoulder settles, how the two front edges fall and where the tailor marks a change. For seated and reaching checks, see the companion album.",
       "Các ảnh cho thấy thợ may đối chiếu số đo với trang phục khi khách mặc thử. Hãy quan sát đường vai, độ rủ của hai vạt trước và vị trí thợ may đánh dấu để chỉnh. Album kế bên ghi lại bước kiểm tra khi ngồi và đưa tay."
     ],
-    related: ["/du-an/buoi-thu-suit-navy/tay-ao-khi-co-khuyu/", "/gallery/thu-do-khi-cu-dong/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
+    related: ["/du-an/thu-ao-so-mi-dang-dai/", "/du-an/chi-tiet-phong-thu-do/dau-phan-tren-vai-ao/", "/du-an/buoi-thu-suit-navy/tay-ao-khi-co-khuyu/", "/gallery/thu-do-khi-cu-dong/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/du-an/thu-suit-den-tai-showroom/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/"]
   },
   {
     id: "fit-in-motion",
@@ -167,7 +167,7 @@ export const galleryAlbums = [
       "Compare the navy blazer at rest and with the wearer’s arm extended. The side views show where folds form at the elbow as the client bends his arm. On the pale grey jacket, the open armhole reveals how the shoulder moves when the client turns before the sleeves are set.",
       "So sánh blazer xanh navy khi khách thả tay và khi đưa tay ra trước. Góc chụp nghiêng cho thấy vị trí các nếp gấp hình thành khi khách gập khuỷu tay. Ở áo khoác xám nhạt chưa tra tay, vòng nách còn mở cho thấy vai áo chuyển động ra sao khi khách xoay người."
     ],
-    related: ["/san-pham/suit-xam-than-ca-vat-navy/", "/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
+    related: ["/du-an/thu-ao-so-mi-dang-dai/vat-ao-khi-xoay-nguoi/", "/san-pham/suit-nu-trang/tui-xach-va-chieu-dai-tay-ao/", "/san-pham/suit-xam-than-ca-vat-navy/", "/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/phom-ao-khoac/tu-dau-vai-den-cua-tay/", "/gallery/phong-thu-do/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/phim-thu-do/"]
   },
   {
     id: "appointments",
@@ -182,7 +182,7 @@ export const galleryAlbums = [
       "Meet the showroom’s tailoring consultants and follow a commission from a private appointment and a look through fabric swatches to the handover. The collection guide explains what to check when you pick up the finished pieces.",
       "Album giới thiệu đội ngũ tư vấn may đo và ghi lại các bước từ buổi hẹn riêng, trao đổi về mẫu vải đến bàn giao trang phục. Cẩm nang nhận đồ hướng dẫn bạn kiểm tra từng món đã hoàn thiện khi đến lấy."
     ],
-    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/chi-tiet-khong-gian-nha-may/tu-ke-vai-den-gia-treo/", "/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
+    related: ["/du-an/lay-so-do-may-suit/vi-tri-cap-va-vong-mong/", "/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/chi-tiet-khong-gian-nha-may/tu-ke-vai-den-gia-treo/", "/du-an/khach-hang-quoc-te/", "/gioi-thieu/", "/gallery/chan-dung-khach-hang/", "/du-an/ban-giao-trang-phuc-tai-showroom/", "/du-an/ban-giao-trang-phuc-tai-showroom/nhan-va-doi-chieu-tung-mon/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/nhan-trang-phuc-may-do/", "/gallery/trang-phuc-bieu-dien/"]
   },
   {
     id: "client-portraits",
@@ -197,7 +197,7 @@ export const galleryAlbums = [
       "See how clients wear tailored jackets, shirts and suits in the showroom and outdoors. A roll-neck changes the neckline of a grey jacket, while a patterned tie or a different pair of shoes can shift the balance of the whole outfit.",
       "Xem cách khách phối áo khoác, sơ mi và suit may đo tại nhà may và ngoài trời. Áo cổ lọ làm thay đổi đường nét quanh cổ áo khoác xám, còn cà vạt họa tiết hoặc một đôi giày khác có thể thay đổi tỷ lệ của cả bộ trang phục."
     ],
-    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/trang-phuc-khi-mac/so-mi-trang-va-so-mi-anh-vang/", "/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
+    related: ["/du-an/buoi-thu-suit-lot-vang/hai-vat-ao-truoc-va-sau-khi-cai-khuy/", "/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/trang-phuc-khi-mac/so-mi-trang-va-so-mi-anh-vang/", "/gallery/khach-hang-va-lich-hen/", "/du-an/ao-khoac-xam-cua-anh-thai/", "/du-an/phoi-blazer-xanh-navy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", "/du-an/khach-hang-quoc-te/chon-giay-truoc-buoi-thu/", "/san-pham/"]
   },
   {
     id: "stagewear",
@@ -227,7 +227,7 @@ export const galleryAlbums = [
       "Follow the photographs from the street entrance at 258 Le Thanh Ton to the first-floor showroom. At the consultation table, compare samples from the cloth wall with finished jackets on the rail. On the navy jacket, see how the yellow pocket square picks up a small patch of colour in the patterned tie.",
       "Theo ảnh từ lối vào ở mặt đường số 258 Lê Thánh Tôn lên nhà may tại lầu 1. Ở bàn tư vấn, bạn có thể so mẫu vải lấy từ tủ với những chiếc áo khoác đã may xong trên giá. Trên áo khoác xanh navy, chiếc khăn túi ngực màu vàng cùng tông với một chi tiết nhỏ trên cà vạt họa tiết."
     ],
-    related: [geometricTieReverse, greyJacketDottedTie, "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/du-an/buoi-tu-van-may-do/", "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
+    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/ma-no-canh-va-phom-ao/", geometricTieReverse, greyJacketDottedTie, "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/du-an/buoi-tu-van-may-do/", "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
 

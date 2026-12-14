@@ -500,6 +500,9 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
     [null, "text/html"], ["*/*", "text/html"], ["text/*", "text/html"],
     ["text/html, text/markdown;q=0.2", "text/html"],
     ["text/markdown;q=0, */*", "text/html"], ["text/markdown", "text/markdown"],
+    ["text/markdown; charset=UTF-8, text/html;q=0.7", "text/markdown"],
+    ["text/markdown;q=1.000, */*;q=0.5", "text/markdown"],
+    ["text/markdown; q=0, text/html", "text/html"],
     ["TEXT/MARKDOWN; q=0.8, text/html; q=0.5, */*", "text/markdown"],
     ["text/html;q=0, text/*;q=0.8", "text/markdown"],
     ["text/html;q=0, */*;q=0.8", "text/markdown"],
@@ -833,8 +836,26 @@ test("retired tailoring pages redirect to related content and preserve campaign 
   }
 });
 
+test("retired site and suit-care feeds lead to the bilingual Atom feed in both serving modes", async () => {
+  const article = "10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/";
+  const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
+  const { redirects } = recoveryRedirects(routes, []);
+  assert.match(readFileSync(new URL("../dist/updates.xml", import.meta.url), "utf8"), /<feed\b/);
+  for (const prefix of ["/", "/en/", "/" + article, "/en/" + article]) {
+    for (const path of [prefix + "feed", prefix + "feed/"]) {
+      assert.equal(redirects.get(path), "/updates.xml");
+      for (const method of ["GET", "HEAD"]) {
+        const res = await worker.fetch(new Request(`https://sttailor.com${path}?ref=reader`, { method }), env);
+        assert.equal(res.status, 301);
+        assert.equal(res.headers.get("Location"), "https://sttailor.com/updates.xml?ref=reader");
+      }
+    }
+  }
+});
+
 test("former Vietnamese product and editorial links retain HTML, Markdown and campaign parameters", async () => {
   for (const [oldPath, destination] of [
+    ["/en/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/", "/bao-quan-giat-la/"],
     ["/en/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
     ["/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
     ["/product-category/shirt/page/2/", "/dich-vu/so-mi-may-do/"],

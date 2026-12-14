@@ -142,6 +142,7 @@
     }
     #TA_selfserveprop383 .widSSPBullet > li:is([hidden], [data-review-empty]) { display: none !important; }
     /* The vendor's display rules also apply to hidden links during updates. */
+    #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPReviews, .widSSPBullet):is([hidden], [inert], [aria-hidden="true" i]),
     #TA_selfserveprop383 #CDSWIDSSP :is(.widSSPBullet, .widSSPAll) [hidden],
     #TA_selfserveprop383 #CDSWIDSSP .widSSPAll[hidden],
     #TA_selfserveprop383 #CDSWIDSSP #allreviews[hidden] { display: none !important; }
@@ -315,6 +316,19 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: 1fr;
       }
+      /* The live provider also sends plain, unlinked quotations. Group
+         them on a single sheet so only true links look like buttons. */
+      #TA_selfserveprop383 .widSSPBullet:not(:has([data-review-linked])) {
+        gap: 1px;
+        border-block: 1px solid var(--review-rule);
+        background: var(--review-rule) !important;
+      }
+      #TA_selfserveprop383 .widSSPBullet:not(:has([data-review-linked])) > li {
+        min-block-size: 92px;
+        padding: 16px 14px !important;
+        border: 0 !important;
+        background: #fff6e6 !important;
+      }
     }
     /* In a narrow frame, typeset a run of unlinked titles as one list.
        Genuine review links retain their individual borders and targets. */
@@ -394,7 +408,7 @@
     <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
     <p id="st-tripadvisor-listing-context" hidden>Official S.T Tailor listing on Tripadvisor. <span lang="vi">Trang chính thức của S.T Tailor trên Tripadvisor.</span></p>
     <p id="st-tripadvisor-review-context" hidden>Read this review on Tripadvisor. <span lang="vi">Đọc bài đánh giá này trên Tripadvisor.</span></p>
-    <p id="st-tripadvisor-navigation" hidden>Use up and down to move between reviews, or left and right within a row. Type the first letter of a title to find it. Home and End move to the first and last reviews. <span lang="vi">Dùng phím lên và xuống để chuyển bài, phím trái và phải để chuyển trong cùng một hàng. Gõ chữ cái đầu của tiêu đề để tìm bài. Nhấn Home để đến bài đầu hoặc End để đến bài cuối.</span></p>
+    <p id="st-tripadvisor-navigation" hidden>Use up and down to move between reviews, or left and right within a row. Type the first letters of a title to find it. Home and End move to the first and last reviews. <span lang="vi">Dùng phím lên và xuống để chuyển bài, phím trái và phải để chuyển trong cùng một hàng. Gõ các chữ đầu của tiêu đề để tìm bài. Nhấn Home để đến bài đầu hoặc End để đến bài cuối.</span></p>
     <p id="st-tripadvisor-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </main>
   <template data-review-provider="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=383&amp;locationId=34701232&amp;lang=en_US&amp;rating=true&amp;nreviews=4&amp;writereviewlink=false&amp;popIdx=false&amp;iswide=false&amp;border=false&amp;display_version=2"></template>

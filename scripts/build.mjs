@@ -1773,9 +1773,12 @@ function footer(route) {
   }).join("")}</div>`;
   const directory = groups.map(([english, vietnamese, paths, sections = []], groupIndex) => {
     const containsCurrentPage = paths.includes(route) || sections.some(([, , entries]) => entries.includes(route));
+    const count = sections.reduce((total, [, , entries]) => total + entries.length, paths.length);
     return `
     <details name="st-site-directory"${containsCurrentPage ? " data-current-group" : ""}>
-      <summary><span>${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></span></summary>
+      <summary><span>${xmlEscape(english)}<span lang="vi">${xmlEscape(vietnamese)}</span></span>
+        <small class="st-footer-directory__count">${count}<span> ${count === 1 ? "page" : "pages"} <span lang="vi">${count} trang</span></span></small>
+      </summary>
       ${directoryList(paths)}
       ${sections.filter(([, , entries]) => entries.length).map(([title, translation, entries]) => `
       <details class="st-footer-directory__collection" name="st-directory-collection-${groupIndex}"${entries.includes(route) ? " open" : ""}>
@@ -2281,6 +2284,26 @@ const leanCss = minifyCss({
   unusedSymbols: ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5", ...unusedProjectSymbols, ...retiredThemeSymbols, ...unusedProperties]
 }).code.toString();
 if (leanCss.length < productionCss.length) productionCss = leanCss;
+// Shorten private CSS variables once, before splitting by route. Keep the
+// original names in the editable export and for all runtime consumers.
+const externalVariables = new Set(["--st-dynamic-viewport-height"]);
+for (const source of [publishedMarkup, readSource("Error.html"), ...runtimeSources]) {
+  for (const match of source.matchAll(/--[\w-]+/g)) externalVariables.add(match[0]);
+}
+const reservedVariables = new Set([...productionCss.matchAll(/--[\w-]+/g)].map(m => m[0]));
+const privateVariables = new Map();
+let aliasCounter = 0;
+for (const [, name] of productionCss.matchAll(/[{;](--st[\w-]+):/g)) {
+  if (privateVariables.has(name) || externalVariables.has(name) ||
+      name.startsWith("--st-catalogue-rows-") || productionCss.includes("@property " + name)) continue;
+  let alias;
+  do {
+    alias = "--v" + (aliasCounter++).toString(36);
+  } while (reservedVariables.has(alias) || externalVariables.has(alias));
+  privateVariables.set(name, alias);
+}
+productionCss = productionCss.replace(/(var\(|[{;])(--st[\w-]+)(?=[,:)])/g,
+  (_, prefix, name) => prefix + (privateVariables.get(name) ?? name));
 const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, productionCss);
 writeFileSync(path.join(dist, fallbackStylesheetHref.slice(1)), productionCss, "utf8");
 writeFileSync(path.join(dist, stylesheetHref.slice(1)), productionCss, "utf8");

@@ -19,6 +19,12 @@ let widgetUpdatePending = false;
 let waitingForReviewFonts = false;
 let readingLink;
 let reviewLinks = [];
+let typedPrefix = "";
+let lastTypedAt = 0;
+
+function reviewLetters(text) {
+  return text.normalize("NFD").toLowerCase().replaceAll("đ", "d").replace(/[^\p{L}\p{N}]/gu, "");
+}
 
 // The provider can disable a link or its entire row while refreshing.
 // ARIA alone leaves native anchors active, including middle-clicks.
@@ -50,12 +56,20 @@ reviewSnippets.addEventListener("keydown", event => {
         (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
     });
   }
-  // Jump to a title by its first letter, cycling through repeated initials.
+  // A repeated initial cycles through matches. Subsequent letters narrow
+  // the title, ignoring quotation marks and Vietnamese tone marks.
   if (/^[\p{L}\p{N}]$/u.test(event.key)) {
-    const initial = text => text.normalize("NFD").toLowerCase().match(/[\p{L}\p{N}]/u)?.[0]?.replace("đ", "d");
-    link = [...links.slice(index + 1), ...links.slice(0, index)].find(other =>
-      initial(visibleReviewTitle(other.closest("li").querySelector(".widSSPQuote"))) === initial(event.key));
-  }
+    const letter = reviewLetters(event.key);
+    const now = performance.now();
+    const prefix = now - lastTypedAt < 800 && typedPrefix !== letter ? typedPrefix + letter : letter;
+    const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
+    const matches = (other, term) =>
+      reviewLetters(visibleReviewTitle(other.closest("li").querySelector(".widSSPQuote"))).startsWith(term);
+    const continuing = prefix !== letter && [event.target, ...ordered].find(other => matches(other, prefix));
+    link = continuing || ordered.find(other => matches(other, letter));
+    typedPrefix = continuing ? prefix : letter;
+    lastTypedAt = now;
+  } else typedPrefix = "";
   if (link && link !== event.target && link.isConnected) {
     event.preventDefault();
     link.focus();
@@ -89,10 +103,8 @@ function keepReviewPosition(heading, titles) {
   const sameReview = reviewId
     ? titles.find((row) => row.reviewId === reviewId)
     : titles.find((row) => row.link === link && row.link.href === href && row.title === title);
-  if (sameReview?.link === link) {
-    if (active !== link) readingLink = null;
-    return;
-  }
+  // Reattaching the exact same link can also reset focus to the body.
+  if (sameReview?.link === link && active === link) return;
   readingLink = null;
   if (!titles.length) return;
   // Never give a different client's review the focus of the removed link.
@@ -165,11 +177,15 @@ function isSuppressed(node) {
     node.style.visibility === "hidden" || node.style.visibility === "collapse";
 }
 
-function visibleReviewTitle(quote) {
-  if (!quote) return "";
-  for (let node = quote; node && node !== widget; node = node.parentElement) {
-    if (isSuppressed(node)) return "";
+function activeReviewNode(element) {
+  for (let node = element; node && node !== widget; node = node.parentElement) {
+    if (isSuppressed(node)) return false;
   }
+  return Boolean(element);
+}
+
+function visibleReviewTitle(quote) {
+  if (!activeReviewNode(quote)) return "";
   const content = document.createTreeWalker(quote, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
@@ -219,8 +235,15 @@ function updateWidget() {
   for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) dl")) {
     if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
-  const reviews = reviewSnippets.querySelector(".widSSPReviews");
-  const reviewList = reviews?.querySelector(".widSSPBullet");
+  // During a refresh, the previous list may remain in the document but
+  // be hidden or inert while the replacement already has usable titles.
+  const reviewList = [...reviewSnippets.querySelectorAll(".widSSPReviews .widSSPBullet")].find(activeReviewNode);
+  const reviews = reviewList?.closest(".widSSPReviews");
+  // Only the active group owns the accessible heading. A provider refresh
+  // may retain an inert copy of the previous group with the same ID.
+  for (const label of reviewSnippets.querySelectorAll("[data-review-heading]")) {
+    if (label.parentElement !== reviews) label.remove();
+  }
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
   const titles = [];
   const seenReviewIds = new Set();
@@ -228,7 +251,7 @@ function updateWidget() {
     const quote = item.querySelector(".widSSPQuote");
     const title = visibleReviewTitle(quote);
     const anchor = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
-    const link = anchor && !isSuppressed(anchor) && !disabledReview(anchor) ? anchor : null;
+    const link = activeReviewNode(anchor) && !disabledReview(anchor) ? anchor : null;
     if (link) checkListing(link);
     const reviewId = link?.pathname.match(/-r(\d+)\b/)?.[1];
     const empty = !/[\p{L}\p{N}\p{S}]/u.test(title) || seenReviewIds.has(reviewId);
@@ -249,7 +272,7 @@ function updateWidget() {
     // keep international titles and single-symbol reviews. The provider can
     // mark the list, row, quote or a nested link as hidden during refresh.
     item.toggleAttribute("data-review-empty", empty);
-    item.toggleAttribute("data-review-linked", Boolean(link));
+    item.toggleAttribute("data-review-linked", Boolean(link && !empty));
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
