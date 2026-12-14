@@ -66,7 +66,13 @@ export function anchorPhotographs(html) {
   return html.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi, (figure) => {
     const src = figure.match(/<img\b[^>]*\bsrc="(\/media\/[^"]+)"/i)?.[1];
     if (!src) return figure;
-    return figure.replace(/^<figure([^>]*)>/i, `<figure$1 id="${photographId(src)}" tabindex="-1">`);
+    // Keep the fragment on the whole figure. The browser can choose a small
+    // responsive image while the link always opens the uncropped master.
+    // A separate original-format download may already follow the caption.
+    return figure
+      .replace(/^<figure([^>]*)>/i, `<figure$1 id="${photographId(src)}" tabindex="-1">`)
+      .replace(/<img\b[^>]*>/i, image =>
+        `<a class="st-photo-link" href="${src}" title="Open full-size photograph / Mở ảnh kích thước đầy đủ">${image}</a>`);
   }).replace(/<a\b([^>]*\bhref="(\/media\/[^" ]+)" data-gallery-close-up)>/g,
     (_, attributes, detail) => `<a id="${photographId(detail)}"${attributes}>`);
 }

@@ -1245,6 +1245,13 @@ for (const [asset, expectedHash] of publicPhotoArchives) {
 }
 const galleryDownloads = new Set();
 for (const [figure] of galleryArchive.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)) {
+  const master = figure.match(/<img\b[^>]*\bsrc="(\/media\/[^"]+)"/)?.[1];
+  if (master) {
+    const links = [...figure.matchAll(/<a class="st-photo-link" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    if (links.length !== 1 || links[0][1] !== master || !links[0][2].includes(`src="${master}"`)) {
+      failures.push(`Gallery image does not link to its own full-size file: ${master}`);
+    }
+  }
   const match = figure.match(/<a\b[^>]*\bhref="(\/media\/sources\/[^"]+)"[^>]*>[\s\S]*?<\/a>/);
   if (!match) continue;
   const [link, original] = match;

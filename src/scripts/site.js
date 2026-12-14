@@ -7,15 +7,23 @@ if (showroomClock) {
   const clock = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Ho_Chi_Minh", hourCycle: "h23", hour: "2-digit", minute: "2-digit"
   });
+  const [open, close] = Array.from(showroomClock.previousElementSibling.querySelectorAll("time"), time => time.dateTime);
   let tick;
   const refreshTime = () => {
     clearTimeout(tick);
     if (document.hidden) return;
     const now = Date.now();
-    for (const label of showroomClock.querySelectorAll("[data-local-time]")) label.textContent = clock.format(now);
+    const local = clock.format(now);
+    for (const label of showroomClock.querySelectorAll("[data-local-time]")) label.textContent = local;
+    const [en, vi] = local < open ? [`Opens at ${open} today`, `Hôm nay mở cửa lúc ${open}`]
+      : local < close ? [`Open until ${close}`, `Mở cửa đến ${close}`]
+      : [`Opens tomorrow at ${open}`, `Ngày mai mở cửa lúc ${open}`];
+    showroomClock.querySelector("[data-hours-en]").textContent = " · " + en;
+    showroomClock.querySelector("[data-hours-vi]").textContent = " · " + vi;
     tick = setTimeout(refreshTime, 60000 - now % 60000);
   };
   document.addEventListener("visibilitychange", refreshTime);
+  window.addEventListener("pageshow", refreshTime);
   refreshTime();
 }
 const copyAddress = document.querySelector(".st-address-copy");
@@ -110,6 +118,8 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/hen-thu-do-khac-mui-gio/": "flight arrival appointment opening hours timezone giờ Việt Nam giờ mở cửa lịch bay",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-sua-o-noi-ban-song/": "alterations overseas local tailor abroad sửa đồ ở nước ngoài thợ may gần nhà",
     "/cam-nang-may-do/phu-kien-cho-suit/": "suit accessories cufflinks tie clip bar pocket square kẹp cà vạt khăn túi ngực khuy măng sét",
     "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/": "parcel marked delivered missing tracking reception courier lost package vận đơn thất lạc lễ tân nhận hộ",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/": "shiny suit pressing iron lapel trousers vết bóng bàn là ủi quần tây ve áo",

@@ -1,5 +1,150 @@
 const studies = [
   {
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/lai-ao-khi-buoc-ngang/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["The long ivory shirt in a side step", "Lai sơ mi dáng dài khi bước ngang"],
+    title: "Long Ivory Shirt Hem in Motion | S.T Tailor",
+    description: "Follow the hem of a long ivory shirt below the knee, from the back and in profile. Try a side step at your fitting to see how much room the shirt gives you.",
+    summary: ["One step to the side brings the edge of the shirt close to the left calf. In profile, a raised heel gives a better sense of the length below the knee.", "Khi khách bước ngang, một bên lai áo khẽ chạm vào bắp chân trái. Nhìn nghiêng lúc khách nhấc gót, bạn có thể thấy rõ phần lai dài qua gối."],
+    details: [
+      ["Watch the outside leg",
+        "Nhìn theo chân bước ra ngoài",
+        "Take a short step to the side, then a longer one. If the fabric catches at the knee, show the tailor where you feel it. A little more room at the side may let you keep the length you chose.",
+        "Hãy bước ngang một bước ngắn rồi thử bước dài hơn. Nếu vải vướng ở đầu gối, bạn hãy chỉ cho thợ vị trí đó. Đôi khi chỉ cần nới nhẹ đường sườn là bạn vẫn giữ được chiều dài áo như ý."],
+      ["Let the shirt settle",
+        "Để áo buông tự nhiên",
+        "Bring your feet together without smoothing the shirt. Look at the two sides in a mirror. If you plan to wear wide trousers beneath it, try them on now and repeat the step.",
+        "Khép hai chân lại, để áo tự buông rồi nhìn hai bên lai trong gương. Nếu định phối áo với quần ống rộng, hãy mặc thử cả bộ và bước ngang thêm một lần."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/cau-vai-va-ly-lung/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/", "/du-an/thu-ao-so-mi-dang-dai/"],
+    photoCollectionHeading: ["The hem from behind and in profile", "Lai áo nhìn từ sau và từ bên hông"],
+    photos: [
+      ["/media/2026/12/st-tailor-long-ivory-shirt-in-a-side-step.webp",
+        "Seen from behind, the hem of a long ivory shirt swings towards the client’s left calf as she steps sideways.",
+        "Nhìn từ sau, lai sơ mi dáng dài màu ngà nghiêng về phía bắp chân trái khi khách bước ngang."],
+      ["/media/2026/12/st-tailor-ivory-shirt-hem-in-profile.webp",
+        "Side view of the ivory shirt hem falling below the knee as the wearer lifts her back heel.",
+        "Góc nhìn nghiêng cho thấy lai áo màu ngà buông dưới gối khi khách nhấc gót chân sau."]
+    ]
+  },
+  {
+    route: "/san-pham/quan-tay-xam-bac/duong-may-doc-ong-quan/",
+    section: "shirts-and-trousers",
+    album: "trousers",
+    labels: ["The leg seam on two pairs of grey trousers", "Đường may dọc ống quần trên hai mẫu quần xám"],
+    title: "Trouser Leg Seams in Silver Grey and Charcoal | S.T Tailor",
+    description: "Compare the fine crosswise texture of silver-grey trousers with charcoal checks. See how the line of a trouser seam differs from the pressed front crease.",
+    summary: ["A fine horizontal line changes direction at the seam of the silver-grey trousers. On the charcoal pair, the small checks make the taper towards the ankle easier to follow.", "Ở mẫu quần xám bạc, đường vân ngang đổi hướng ngay chỗ ráp ống. Trên chiếc quần xám than, những ô ca rô nhỏ giúp bạn nhìn rõ phần ống thu dần về cổ chân."],
+    details: [
+      ["Seam and crease",
+        "Đường ráp và đường ly",
+        "A seam joins two cut edges. The crease is pressed into one panel. Stand in profile at the fitting and ask the tailor to point out both lines before you decide how narrow the leg should be.",
+        "Đường ráp nối hai mép vải đã cắt. Đường ly được ủi trên một thân quần. Khi thử, hãy đứng nghiêng và nhờ thợ chỉ rõ hai đường này trước khi chọn độ ôm của ống quần."],
+      ["Check the taper in motion",
+        "Thử độ thuôn của ống khi bước đi",
+        "Walk a few paces, sit and stand again. Watch whether the cloth drops back over the calf on its own. If the seam swings forward on one leg, show that side before turning to the other.",
+        "Đi vài bước, ngồi xuống rồi đứng lên. Hãy để ý xem ống quần có tự buông qua bắp chân không. Nếu đường ráp một bên xoay về phía trước, hãy chỉ cho thợ bên đó rồi mới xoay người để so với bên còn lại."]
+    ],
+    related: ["/san-pham/quan-tay-xam-bac/", "/san-pham/quan-tay-xam-bac/tui-sau-va-cap-quan/", "/du-an/thu-lai-quan-voi-giay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/"],
+    photoCollectionHeading: ["Two textures along the seam", "Hai bề mặt vải dọc đường ráp ống"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-grey-trouser-seam-and-texture.webp",
+        "Fine horizontal lines change angle where two panels meet along the silver-grey trouser leg.",
+        "Các đường vân ngang mảnh đổi hướng ở đường ráp hai mảnh vải trên ống quần xám bạc."],
+      ["/media/2026/12/st-tailor-seam-on-charcoal-checked-trouser-leg.webp",
+        "A vertical seam runs through the subtle check of a charcoal trouser leg as it narrows towards the hem.",
+        "Đường may chạy dọc ống quần xám than có họa tiết ca rô chìm, phần ống thu dần về phía lai."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-mau-nga-so-mi-xanh-nhat/than-ao-khi-ngoi-cui-nguoi/",
+    section: "suits-and-jackets",
+    album: "fit-in-motion",
+    labels: ["An ivory jacket as the wearer leans forward", "Phom áo khoác màu ngà khi ngồi cúi người"],
+    title: "Ivory Suit Jacket Back and Side Vent When Seated | S.T Tailor",
+    description: "See an ivory suit jacket from behind, then follow the side vent as the client sits and leans forward. Learn what to check at the next fitting.",
+    summary: ["The side vent is easiest to see when the client sits and puts his hands on his knees. The pocket flap tips forward and the two edges of the vent part over the hip.", "Đường xẻ bên hiện rõ nhất khi khách ngồi và đặt hai tay lên gối. Nắp túi nghiêng về phía trước, hai mép đường xẻ tách nhẹ ở hông."],
+    details: [
+      ["Turning with one hand in a pocket",
+        "Xoay người khi đặt một tay trong túi",
+        "In the rear view, follow the hem across the hips. Try the same turn with both hands free. A fold that appears only when you reach into a pocket tells us which movement to repeat at the fitting.",
+        "Nhìn từ sau, hãy quan sát gấu áo ngang hông. Thử xoay người lần nữa khi buông cả hai tay. Nếu chỉ xuất hiện nếp gấp khi đưa tay vào túi, thợ may sẽ biết cần xem lại áo ở tư thế nào."],
+      ["From the chair back to standing",
+        "Từ lúc ngồi đến khi đứng dậy",
+        "Unfasten the jacket and lean forward as you would at a meeting. Then stand without tugging at the front. Check that the vent falls closed and tell the tailor if the lining catches on the seat.",
+        "Mở khuy áo rồi hơi nghiêng người về trước như khi dự họp. Đứng lên mà không kéo lại hai vạt trước. Hãy xem đường xẻ có khép lại tự nhiên không và báo cho thợ nếu lớp lót bị vướng ở mặt ghế."]
+    ],
+    related: ["/san-pham/suit-mau-nga-so-mi-xanh-nhat/", "/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/cham-soc-khach-hang/thu-do-khi-ngoi/"],
+    photoCollectionHeading: ["A turn and a forward lean", "Khi xoay người và khi cúi về trước"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-jacket-back-as-the-client-turns.webp",
+        "Rear view of the ivory jacket as the client turns with one hand in his trouser pocket.",
+        "Nhìn từ sau, áo khoác màu ngà phủ qua hông khi khách xoay người và đặt một tay trong túi quần."],
+      ["/media/2026/12/st-tailor-ivory-jacket-as-seated-client-leans-forward.webp",
+        "The side vent opens and the pocket flap tilts as the seated client leans forward with his hands on his knees.",
+        "Đường xẻ bên mở ra và nắp túi áo nghiêng xuống khi khách ngồi cúi về trước, hai tay chống lên gối."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-theu-va-jacquard/hoa-tiet-chim-tren-nen-den/",
+    section: "craft-and-style",
+    album: "occasionwear",
+    labels: ["A dark pattern seen in changing light", "Họa tiết chìm trên nền đen dưới ánh sáng"],
+    title: "Black-on-Black Pattern on Formalwear | S.T Tailor",
+    description: "See how a dark pattern appears on a sleeve and in folds beside a gold panel. Compare the cloth in different light before choosing it for an evening jacket.",
+    summary: ["The pattern almost disappears in the valleys of the dark folds. On the shoulder beside a pink shirt, the light catches a larger patch of the same colour and reveals the shape of the motif.", "Hoa văn gần như khuất hẳn ở những chỗ vải sẫm màu gấp sâu. Ở vai áo bên cạnh chiếc sơ mi hồng, ánh sáng trải trên một mảng vải rộng hơn, làm hiện rõ đường nét của họa tiết cùng tông."],
+    details: [
+      ["Beside a brighter panel",
+        "Cạnh mảng vải sáng màu",
+        "The red dragon stands out against gold. The adjacent dark cloth takes a second look. Cover the gold with your hand and follow the pattern from a ridge into the next fold.",
+        "Hình rồng đỏ nổi bật trên nền vàng. Muốn nhìn rõ tấm vải sẫm bên cạnh, bạn hãy dùng tay che phần màu vàng rồi nhìn theo hoa văn từ đỉnh nếp gấp xuống phần vải trũng."],
+      ["Across a curved shoulder",
+        "Trên đường cong của vai áo",
+        "At the showroom, drape a sample over your shoulder and turn towards the light. Take a few steps back from the mirror. Decide whether you want the motif to register across the room or only when someone comes closer.",
+        "Tại nhà may, hãy đặt mẫu vải lên vai rồi xoay về phía ánh sáng. Lùi vài bước trước gương để xem bạn muốn người đối diện thấy hoa văn từ xa hay chỉ nhận ra khi đến gần."]
+    ],
+    related: ["/du-an/chi-tiet-theu-va-jacquard/", "/du-an/chi-tiet-theu-va-jacquard/hoa-tiet-cung-tong-tren-nen-than/", "/du-an/chi-tiet-theu-va-jacquard/hoa-tiet-o-co-va-cua-tay/", "/chon-vai-may-do/"],
+    photoCollectionHeading: ["Dark folds and a patterned sleeve", "Nếp vải sẫm màu và tay áo có hoa văn"],
+    photos: [
+      ["/media/2026/12/st-tailor-charcoal-folds-beside-gold-pattern.webp",
+        "A subtle pattern runs through dark folds beside a red dragon motif on a golden panel.",
+        "Họa tiết chìm hiện trên các nếp vải sẫm màu bên cạnh hình rồng đỏ trên nền vàng."],
+      ["/media/2026/12/st-tailor-black-patterned-shoulder-beside-pink-shirt.webp",
+        "Light picks out the black pattern across the shoulder and sleeve beside a pale pink shirt.",
+        "Ánh sáng làm nổi hoa văn đen trên vai và tay áo bên cạnh chiếc sơ mi hồng nhạt."]
+    ]
+  },
+  {
+    route: "/du-an/duong-cat-va-chi-tiet-may/nep-ve-ao-va-duong-rap-eo/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A lapel fold and a waist seam", "Nếp ve áo và đường ráp eo"],
+    title: "Lapel Roll and Waist Seam on Tailored Jackets | S.T Tailor",
+    description: "Look closely at a sand jacket lapel and the waist seam of a long grey jacket. Compare the shape made by a fold with the lines where cut panels meet.",
+    summary: ["A narrow band of shade follows the lapel on the sand jacket. On the long grey jacket, a hand lifts the sleeve clear of the waist, revealing two upright seams that end at a horizontal join.", "Một vệt bóng mảnh chạy theo nếp ve áo màu cát. Ở chiếc áo xám dáng dài, khi tay áo được vén sang bên, bạn thấy hai đường may dọc kết thúc ở đường ráp ngang eo."],
+    details: [
+      ["Where the lapel turns",
+        "Nơi ve áo lật ra",
+        "Follow the soft edge towards the fastening. At a fitting, button the jacket and look down the front in a mirror. Show the tailor where you prefer the lapel to begin turning away from the chest.",
+        "Nhìn dọc mép cong mềm của ve áo về phía khuy cài. Khi thử, hãy cài áo và nhìn thân trước trong gương. Bạn có thể chỉ cho thợ vị trí muốn ve áo bắt đầu lật ra khỏi ngực."],
+      ["Where the panels meet",
+        "Điểm gặp nhau của các thân áo",
+        "With your arm relaxed, find the seam at your waist. Move the sleeve aside for a moment, then let it fall. This gives the tailor a clear view of the join and lets you see how much of the shaping remains visible when you stand naturally.",
+        "Thả lỏng cánh tay và tìm đường ráp ngang eo. Vén tay áo sang một bên trong giây lát rồi buông xuống. Thợ may có thể xem rõ điểm ráp, còn bạn sẽ thấy đường nét chiết eo hiện ra thế nào khi đứng tự nhiên."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-khuyet-khuy/", "/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-tui-vien/", "/du-an/duong-cat-va-chi-tiet-may/duong-giua-lung-va-nep-xe/"],
+    photoCollectionHeading: ["A fold and a stitched join", "Một nếp gập và một đường ráp"],
+    photos: [
+      ["/media/2026/12/st-tailor-fold-of-a-sand-coloured-lapel.webp",
+        "The folded lapel casts a narrow shadow across the textured front of a sand-coloured jacket.",
+        "Nếp gập của ve áo tạo một vệt bóng mảnh trên nền vải nổi vân ở thân trước áo khoác màu cát."],
+      ["/media/2026/12/st-tailor-shaped-waist-seam-on-long-grey-jacket.webp",
+        "A hand holds the sleeve aside to show two vertical seams meeting the waist seam on a long grey jacket.",
+        "Một bàn tay vén tay áo để lộ hai đường may dọc gặp đường ráp eo trên áo khoác xám dáng dài."]
+    ]
+  },
+  {
     route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/",
     section: "womenswear",
     album: "womenswear",

@@ -12,6 +12,20 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
 
+## Details from the fitting room · Chi tiết trong phòng thử
+
+When a client takes a step or leans forward, a hem shifts and a vent opens. These five pairs show those movements alongside the seams, folds and patterns that give a garment its shape. Select any [Gallery photograph](https://sttailor.com/gallery/) to see it at full size.
+
+Khi khách bước ngang hay cúi về trước, lai áo chuyển động và đường xẻ mở ra. Năm cặp ảnh dưới đây ghi lại những cử động ấy cùng đường ráp, nếp gấp và hoa văn trên trang phục. Chọn ảnh trong [thư viện](https://sttailor.com/gallery/) để xem ở kích thước đầy đủ.
+
+- [The long ivory shirt in a side step · Lai sơ mi dáng dài khi bước ngang](https://sttailor.com/san-pham/ao-so-mi-nu-dang-dai-mau-nga/lai-ao-khi-buoc-ngang/)
+- [The leg seam on two pairs of grey trousers · Đường may dọc ống quần trên hai mẫu quần xám](https://sttailor.com/san-pham/quan-tay-xam-bac/duong-may-doc-ong-quan/)
+- [An ivory jacket as the wearer leans forward · Phom áo khoác màu ngà khi ngồi cúi người](https://sttailor.com/san-pham/suit-mau-nga-so-mi-xanh-nhat/than-ao-khi-ngoi-cui-nguoi/)
+- [A dark pattern seen in changing light · Họa tiết chìm trên nền đen dưới ánh sáng](https://sttailor.com/du-an/chi-tiet-theu-va-jacquard/hoa-tiet-chim-tren-nen-den/)
+- [A lapel fold and a waist seam · Nếp ve áo và đường ráp eo](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/nep-ve-ao-va-duong-rap-eo/)
+- [Booking across time zones · Hẹn thử khi ở khác múi giờ](https://sttailor.com/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/hen-thu-do-khac-mui-gio/)
+- [Alterations after your trip · Chỉnh sửa khi đã về nước](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-sua-o-noi-ban-song/)
+
 ## Fittings in motion · Thử đồ khi cử động
 
 A jacket may sit neatly while you stand still. What happens across the back when you turn? See how the cloth moves at the shoulder, the elbow and the waist in these fittings at S.T Tailor in Ho Chi Minh City.

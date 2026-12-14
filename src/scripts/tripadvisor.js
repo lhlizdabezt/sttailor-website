@@ -23,8 +23,9 @@ let reviewLinks = [];
 let typedPrefix = "";
 let lastTypedAt = 0;
 
-function reviewLetters(text) {
-  return text.normalize("NFD").toLowerCase().replaceAll("đ", "d").replace(/[^\p{L}\p{N}]/gu, "");
+function reviewWords(text) {
+  return text.normalize("NFD").toLowerCase().replaceAll("đ", "d").replace(/\p{M}/gu, "")
+    .match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 // The provider can disable a link or its entire row while refreshing.
@@ -57,17 +58,19 @@ reviewSnippets.addEventListener("keydown", event => {
         (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
     });
   }
-  // A repeated initial cycles through matches. Subsequent letters narrow
-  // the title, ignoring quotation marks and Vietnamese tone marks.
+  // Prefer the beginning of a title, then a word inside it. For example,
+  // “tay” can find “Đường viền tay áo”. Reuse the visible, normalized text
+  // until Tripadvisor replaces it, including during a keyboard search.
   if (/^[\p{L}\p{N}]$/u.test(event.key)) {
-    const letter = reviewLetters(event.key);
+    const [letter] = reviewWords(event.key);
+    if (!letter) return;
     const now = performance.now();
     const prefix = now - lastTypedAt < 800 && typedPrefix !== letter ? typedPrefix + letter : letter;
     const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
-    const matches = (other, term) =>
-      reviewLetters(visibleReviewTitle(other.closest("li").querySelector(".widSSPQuote"))).startsWith(term);
-    const continuing = prefix !== letter && [event.target, ...ordered].find(other => matches(other, prefix));
-    link = continuing || ordered.find(other => matches(other, letter));
+    const find = (choices, term) => choices.find(other => reviewTerms.get(other)?.[0]?.startsWith(term))
+      ?? choices.find(other => reviewTerms.get(other)?.some(word => word.startsWith(term)));
+    const continuing = prefix !== letter && find([event.target, ...ordered], prefix);
+    link = continuing || find(ordered, letter);
     typedPrefix = continuing ? prefix : letter;
     lastTypedAt = now;
   } else typedPrefix = "";
@@ -90,8 +93,13 @@ reviewSnippets.addEventListener("focusin", (event) => {
     title: visibleReviewTitle(link.closest("li")?.querySelector(".widSSPQuote"))
   };
 });
-window.addEventListener("blur", () => { readingLink = null; });
-document.addEventListener("pointerdown", () => { readingLink = null; }, true);
+const reviewTerms = new WeakMap();
+function finishReading() {
+  typedPrefix = "";
+  readingLink = null;
+}
+window.addEventListener("blur", finishReading);
+document.addEventListener("pointerdown", finishReading, true);
 
 function keepReviewPosition(heading, titles) {
   // The vendor can empty the list in one frame and replace it in another.
@@ -302,6 +310,7 @@ function updateWidget() {
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
+      if (link) reviewTerms.set(link, reviewWords(title));
       titles.push({ item, link, reviewId, title, length: titleMeasure(title) });
       if (reviewId) seenReviewIds.add(reviewId);
     }

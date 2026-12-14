@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/hen-thu-do-khac-mui-gio/",
+    source: "GuideFittingTimeZones.html",
+    labels: ["Fitting appointments across time zones", "Hẹn thử đồ khi ở khác múi giờ"],
+    title: "Booking a Fitting in Vietnam from Abroad | S.T Tailor",
+    description: "Use Ho Chi Minh City time to plan your S.T Tailor fitting. See how to share flight dates, choose a time and check the appointment on your phone.",
+    descriptionVi: "Hẹn thử đồ từ nước ngoài theo giờ TP.HCM. Xem cách báo ngày đến, chọn giờ thử tại S.T Tailor và kiểm tra lịch hẹn trên điện thoại.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "Consultation desk and garments on display at the S.T Tailor showroom | Bàn tư vấn và trang phục trưng bày tại nhà may S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-sua-o-noi-ban-song/",
+    source: "GuideLocalAlteration.html",
+    labels: ["An alteration after you return home", "Chỉnh sửa trang phục khi đã về nước"],
+    title: "Having a Suit Altered After Your Trip | S.T Tailor",
+    description: "Back home with a sleeve or hem that needs adjusting? See what to show S.T Tailor, what to ask a local tailor and how to compare the two options.",
+    descriptionVi: "Khi đã về nước mà tay áo hay lai quần cần chỉnh, hãy xem nên gửi gì cho S.T Tailor và hỏi thợ may gần nhà những gì trước khi quyết định.",
+    image: "/media/2026/11/st-tailor-grey-jacket-floral-lining-inside-pocket.webp",
+    imageAlt: "Floral lining and an inside pocket in a grey tailored jacket | Lớp lót hoa và túi trong của áo khoác xám may đo"
+  },
+  {
     route: "/cam-nang-may-do/phu-kien-cho-suit/",
     source: "GuideSuitAccessories.html",
     labels: ["Accessories for a suit", "Phụ kiện cho suit"],
