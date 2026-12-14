@@ -766,6 +766,9 @@ if (!hasContactIntroduction(contact)) {
 const contactFacts = contact.match(/<dl class="st-contact-info">([\s\S]*?)<\/dl>/)?.[1] ?? "";
 const contactHours = contactFacts.match(/<dd><p>Monday–Sunday, ([\s\S]*?)<\/p><\/dd>/)?.[1] ?? "";
 const hoursTimes = [...contactHours.matchAll(/<time datetime="(09:00|20:00)">\1<\/time>/g)].map(([, time]) => time);
+if (!contactFacts.includes("data-showroom-clock") || (contactFacts.match(/data-local-time/g) ?? []).length !== 2) {
+  failures.push("Contact needs a local time reading in both languages and a time zone when JavaScript is disabled.");
+}
 if (hoursTimes.join(" ") !== "09:00 20:00 09:00 20:00" || !/<br\s*\/?>\s*<span lang="vi">Thứ Hai–Chủ nhật/.test(contactHours)) {
   failures.push("Contact must display bilingual local opening times on separate lines.");
 }
@@ -982,7 +985,9 @@ for (const { id, route, cover } of galleryAlbums) {
   const detailCount = (album.match(/data-gallery-close-up>/g) ?? []).length;
   const dialogs = [...album.matchAll(/<dialog class="st-gallery-preview"[^>]*>[\s\S]*?<\/dialog>/g)];
   if (dialogs.length !== Number(detailCount > 0) || dialogs.some(([dialog]) =>
-    !dialog.includes('<form method="dialog">') || !dialog.includes("data-gallery-original") || /<img\b/i.test(dialog))) {
+    !dialog.includes('<form method="dialog">') || !dialog.includes("data-gallery-original") ||
+    !dialog.includes('class="st-gallery-steps" hidden') || !dialog.includes('aria-keyshortcuts="ArrowLeft"') ||
+    !dialog.includes('aria-keyshortcuts="ArrowRight"') || /<img\b/i.test(dialog))) {
     failures.push(`Gallery detail viewer must be keyboard closable and load images on request: ${route}.`);
   }
   if (dialogs.some(([dialog]) => !dialog.includes('class="st-gallery-preview__status" role="status"') ||

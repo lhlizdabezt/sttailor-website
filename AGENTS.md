@@ -23,3 +23,5 @@
 - Check the same spellings in the footer directory and its browser tool. Keep exact URL lookups working. Test public transport and walking directions against the showroom pin, and check keyboard movement between review titles after the provider refreshes them.
 - Before publishing new routes, count the generated static redirects and header rules. Check old upload links for both an existing image and a missing file. Recheck discovery headers on the public sitemap and crawler directives from a separate origin.
 - In the review widget, test a single column and paired titles. Check that the arrow keys skip disabled links and stay within the correct row after a title wraps.
+- Use a finished build for parallel Edge tests. Wait for local readers to release it before rebuilding. Match the final browser evidence, inventory and media hashes to the deployed revision.
+- On albums with multiple close-ups, verify both directions at the first and last photograph. Check the caption, full-size link and focus return after closing. Test the Contact clock from a different time zone and keep the static hours and map usable without scripts.

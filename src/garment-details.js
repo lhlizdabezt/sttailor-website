@@ -1,5 +1,237 @@
 const studies = [
   {
+    route: "/san-pham/tuxedo-den-ve-sam/khan-tui-nguc-va-lop-lot-den/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["A black pocket square and a glimpse of the lining", "Khăn túi ngực và lớp lót cùng màu đen"],
+    title: "Black Tuxedo Details from Pocket to Lining | S.T Tailor",
+    description: "A close look at a black tuxedo with a tonal pocket square, a satin pocket welt and a dark lining. See how each surface catches the light.",
+    summary: ["Two small points of black cloth rise above the breast pocket. They stand out against the jacket because the fabric catches the light along each fold. Open the jacket and a much broader sheen appears inside.", "Hai góc khăn đen nhô lên khỏi túi ngực. Ánh sáng bắt dọc từng nếp gấp làm khăn nổi rõ trên nền áo cùng màu. Khi mở vạt áo, bạn sẽ thấy một mảng sáng rộng hơn trên lớp lót bên trong."],
+    details: [
+      ["How high should the square sit?",
+        "Nên để khăn nhô cao bao nhiêu?",
+        "The satin strip at the pocket mouth gives you a line to work from. Tuck the square down until just the tips show, then lift one corner a little. Look in a mirror from a few steps away to see whether both tips remain distinct.",
+        "Lấy mép viền satin ở miệng túi làm mốc. Xếp khăn vào sâu đến khi chỉ còn lộ hai góc, rồi nhấc nhẹ một góc lên. Lùi lại vài bước trước gương để xem hai góc khăn còn tách bạch hay không."],
+      ["When the front opens",
+        "Khi mở vạt áo",
+        "The inside edge of the lapel meets a softer lining that falls in loose folds. Try sitting down with the jacket unfastened. From the side, you can see how much of the lining shows where the front turns back.",
+        "Bên trong áo, mép đáp ve tiếp giáp với lớp lót mềm buông thành nếp. Hãy mở khuy áo rồi ngồi xuống. Nhìn nghiêng, bạn sẽ thấy phần lót lộ ra bao nhiêu khi vạt áo lật sang bên."]
+    ],
+    related: ["/san-pham/tuxedo-den-ve-sam/", "/san-pham/tuxedo-den-ve-sam/tui-va-vat-truoc/", "/cam-nang-may-do/trang-phuc-black-tie/", "/san-pham/tuxedo-den-ve-sam/phoi-so-mi-va-no/"],
+    photoCollectionHeading: ["Light on the pocket square and lining", "Ánh sáng trên khăn và lớp lót đen"],
+    photos: [
+      ["/media/2026/12/st-tailor-tonal-pocket-square-and-satin-welt-on-dinner-jacket.webp",
+        "Two points of a black pocket square above the satin welt on a black dinner jacket.",
+        "Hai góc khăn đen nhô lên trên viền satin ở miệng túi ngực áo tuxedo đen."],
+      ["/media/2026/12/st-tailor-open-dinner-jacket-turned-facing-and-black-lining.webp",
+        "The front of a black dinner jacket folds back to reveal the lining and the seam beside the facing.",
+        "Vạt áo tuxedo đen lật sang bên, để lộ lớp lót và đường ráp dọc mép đáp ve."]
+    ]
+  },
+  {
+    route: "/du-an/buoi-thu-suit-navy/dua-khuyu-tay-ra-sau/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["How a navy sleeve settles after movement", "Tay áo navy khi khách thả lỏng cánh tay"],
+    title: "Navy Suit Fitting with Both Elbows Drawn Back | S.T Tailor",
+    description: "See the folds that form below the shoulder of a navy suit as the client draws his elbows back, then compare the sleeve with his arm relaxed.",
+    summary: ["When the client draws both elbows back, the navy cloth gathers in short folds just below the shoulder. As his arm drops, the sleeve falls into a longer, smoother line.", "Khi khách đưa hai khuỷu tay ra sau, vải xanh navy dồn thành vài nếp ngắn ngay dưới vai. Lúc khách buông tay, phần vải này duỗi ra và tay áo rủ thẳng hơn."],
+    details: [
+      ["The fold below the shoulder",
+        "Nếp gấp dưới đầu vai",
+        "Watch the upper arm nearest the camera. The deepest fold runs across the sleeve where the arm moves behind the chest. Tell the tailor if you feel a pull at the front of the armhole as you repeat the movement.",
+        "Hãy nhìn phần bắp tay gần máy ảnh. Nếp sâu nhất chạy ngang tay áo khi cánh tay đưa về phía sau. Bạn có thể lặp lại động tác này và cho thợ biết nếu thấy căng ở mép trước vòng nách."],
+      ["Your usual stance",
+        "Tư thế đứng thường ngày",
+        "Let your hands hang naturally and take a breath. If you normally stand with your arms slightly forward, keep them there. This is the position in which the tailor can judge the angle of the sleeve.",
+        "Hãy hít thở nhẹ và buông tay tự nhiên. Nếu thường đứng với hai cánh tay hơi đưa về trước, bạn cứ giữ tư thế đó để thợ xem tay áo đã được tra đúng góc chưa."]
+    ],
+    related: ["/du-an/buoi-thu-suit-navy/", "/du-an/buoi-thu-suit-navy/tay-ao-khi-co-khuyu/", "/du-an/buoi-thu-suit-navy/cai-khuy-va-dua-tay-ve-truoc/", "/du-an/buoi-thu-suit-navy/kiem-tra-eo-ao-nhin-nghieng/"],
+    photoCollectionHeading: ["Elbows back and arms at rest", "Khi đưa khuỷu tay ra sau và khi thả lỏng"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-suit-sleeves-as-both-elbows-move-back.webp",
+        "Navy cloth folds across the upper sleeve as the client draws both elbows behind him.",
+        "Vải navy tạo nếp ngang bắp tay áo khi khách đưa cả hai khuỷu tay về sau."],
+      ["/media/2026/12/st-tailor-navy-suit-shoulder-after-the-arm-drops.webp",
+        "Side view of the relaxed navy sleeve beside a notched lapel, breast pocket and hip pocket flap.",
+        "Nhìn nghiêng tay áo navy khi khách buông tay, bên cạnh ve chữ K, túi ngực và nắp túi hông."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-le-phuc-xep-ly/so-co-ao-voi-so-mi-soc-hong/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["Comparing a dress shirt with a pink striped shirt", "So sánh cổ sơ mi lễ phục và sơ mi sọc hồng"],
+    title: "Pleated Dress Shirt and Pink Striped Collar | S.T Tailor",
+    description: "Compare the collar of a white pleated dress shirt with a finely striped pink shirt. Learn which details to bring to a bespoke shirt fitting.",
+    summary: ["An old favourite can be a useful starting point for a new evening shirt. Seen from behind, the pink stripes trace the curve of the collar. Seen from the front, the white collar points meet the first pleats.", "Chiếc sơ mi bạn mặc vừa ý có thể giúp thợ hình dung dáng cổ cho áo lễ phục mới. Nhìn từ sau, sọc hồng chạy theo đường cong của cổ áo. Nhìn từ trước, đầu lá cổ trắng chạm vào những nếp ly đầu tiên."],
+    details: [
+      ["Bring the shirt you still reach for",
+        "Mang theo chiếc sơ mi bạn vẫn thích mặc",
+        "If the collar feels comfortable through a working day, bring the shirt along. Fasten the top button so the tailor can see how high the band sits at the nape and where the edge touches your neck.",
+        "Nếu cổ áo vẫn dễ chịu sau cả ngày làm việc, bạn hãy mang áo đến buổi đo. Cài chiếc khuy trên cùng để thợ xem chiều cao chân cổ ở gáy và vị trí mép cổ chạm vào da."],
+      ["Leave room for the bow",
+        "Chừa chỗ cho nơ",
+        "A bow tie covers more of the shirt front than a narrow tie knot. Centre your bow over the fastening and check how its ends sit against the pleats before choosing the length of the collar points.",
+        "Nơ che phần thân trước rộng hơn nút thắt cà vạt nhỏ. Hãy đặt tâm nơ ngay trên khuy cổ rồi xem hai cánh nơ nằm ở đâu so với mảng xếp ly trước khi chọn độ dài lá cổ."]
+    ],
+    related: ["/san-pham/so-mi-le-phuc-xep-ly/", "/san-pham/so-mi-hong-nhat-soc-min/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/"],
+    photoCollectionHeading: ["The back of the collar and the pleated front", "Cổ áo nhìn từ sau và mảng xếp ly phía trước"],
+    photos: [
+      ["/media/2026/12/st-tailor-pink-and-white-collar-bands-on-rail.webp",
+        "A hand draws a white shirt forward beside a pink striped collar on a brass rail.",
+        "Một bàn tay kéo sơ mi trắng ra trước, bên cạnh cổ áo sọc hồng trên thanh treo bằng đồng."],
+      ["/media/2026/12/st-tailor-pleated-white-shirt-next-to-pink-stripes.webp",
+        "A white collar point lies above narrow pleats with a pale pink shirt to the left.",
+        "Đầu lá cổ sơ mi trắng nằm trên các nếp ly nhỏ, bên trái là sơ mi hồng nhạt."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/khoang-cach-giua-cac-soc-tren-ve-ao/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["How wide will the stripes look on a lapel?", "Sọc vải sẽ trông thế nào khi lên ve áo?"],
+    title: "Choosing Pinstripe Spacing for a Suit Lapel | S.T Tailor",
+    description: "Visit the S.T Tailor cloth library in Ho Chi Minh City. Use a grey swatch and the width of a favourite lapel to compare pinstripe spacing.",
+    summary: ["The shelves hold several Vitale Barberis Canonico sample books. A separate close view of a grey swatch shows how much space lies between the fine white lines. A lapel from a suit you already wear can help you judge that interval.", "Trên kệ có nhiều cuốn mẫu của Vitale Barberis Canonico. Ảnh cận cảnh một mẫu vải xám cho thấy rõ khoảng trống giữa các sọc trắng mảnh. Bạn có thể dùng ve của chiếc áo suit đang mặc để ước lượng khoảng cách này khi lên áo."],
+    details: [
+      ["Use the widest part of the lapel",
+        "Đo ở phần rộng nhất của ve áo",
+        "Lay your jacket flat and measure from the lapel fold to its outer edge at the widest point. Mark that distance on a strip of paper and hold it across the swatch to see how many stripes fit.",
+        "Trải áo khoác trên bàn, đo từ nếp gập đến mép ngoài tại chỗ rộng nhất của ve áo. Đánh dấu khoảng này trên một dải giấy rồi đặt ngang mẫu vải để đếm số sọc nằm trong bề rộng đó."],
+      ["Turn the cloth",
+        "Đổi góc nhìn trên mẫu vải",
+        "The stripes change direction where the lapel turns away from the chest. Fold the sample on a slant and step back. Compare the diagonal lines on the fold with the upright lines below it.",
+        "Sọc đổi hướng ở chỗ ve áo lật ra khỏi thân trước. Hãy gấp chéo mẫu vải rồi lùi lại một bước để so các sọc nghiêng trên nếp gấp với những sọc thẳng đứng bên dưới."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/doc-thong-tin-mau-vai/"],
+    photoCollectionHeading: ["Sample books and the space between stripes", "Sách mẫu và khoảng cách giữa các sọc"],
+    photos: [
+      ["/media/2026/12/st-tailor-vitale-barberis-canonico-burgundy-sample-book-spines.webp",
+        "Vitale Barberis Canonico sample books with gold lettering on burgundy spines.",
+        "Các cuốn mẫu Vitale Barberis Canonico có chữ vàng trên gáy màu đỏ rượu vang."],
+      ["/media/2026/12/st-tailor-hand-against-spacing-of-grey-pinstripe.webp",
+        "Two fingertips rest beside the fine white pinstripes on a grey cloth swatch.",
+        "Hai đầu ngón tay đặt cạnh những sọc trắng mảnh trên mẫu vải xám."]
+    ]
+  },
+  {
+    route: "/du-an/buoi-thu-suit-xam-nhat/dat-vai-ao-truoc-khi-tra-tay/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["Setting the shoulders of a pale grey jacket", "Chỉnh vai áo khoác xám nhạt trước khi tra tay"],
+    title: "Shoulder Balance at a Pale Grey Suit Fitting | S.T Tailor",
+    description: "Two views of a pale grey suit fitting show the tailor lifting cloth behind one shoulder and checking both fronts before the sleeves go in.",
+    summary: ["A small lift at the back of one shoulder changes the way the front hangs. With the sleeves still off this pale grey jacket, you can follow the edge of the armhole all the way down to the side of the chest.", "Chỉ cần nhấc nhẹ phần vải sau vai, độ rủ của thân trước đã thay đổi. Áo khoác xám nhạt còn chưa tra tay nên có thể nhìn rõ đường vòng nách từ đầu vai xuống bên ngực."],
+    details: [
+      ["Where the tailor lifts the cloth",
+        "Chỗ thợ nhấc vải sau vai",
+        "The tailor holds the open edge just above the sleeve of the peach polo shirt. The client keeps his arm down. From the side, the long seam below the armhole gives a clear line to follow as the cloth moves.",
+        "Người thợ giữ mép vải ngay phía trên tay áo polo màu đào. Khách vẫn buông tay dọc thân người. Nhìn từ bên hông, có thể theo dõi đường ráp dài dưới vòng nách khi thợ dịch chuyển phần vai."],
+      ["Checking both sides together",
+        "So hai bên vai từ phía trước",
+        "From the front, the chalk lines on the lapels make it easier to see where each side sits. During your fitting, let the tailor place both shoulders before you draw the fronts together. Pulling one side higher can change the balance.",
+        "Nhìn từ trước, các nét phấn trên ve giúp nhìn rõ vị trí hai bên thân áo. Khi thử áo, bạn hãy để thợ đặt hai vai áo vào đúng vị trí rồi mới khép hai vạt. Kéo một vạt lên cao có thể làm áo mất cân đối."]
+    ],
+    related: ["/du-an/buoi-thu-suit-xam-nhat/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/", "/du-an/buoi-thu-suit-xam-nhat/dau-phan-tren-ve-ao/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["One shoulder in profile and both from the front", "Góc nhìn nghiêng một bên vai và chính diện cả hai vai"],
+    photos: [
+      ["/media/2026/12/st-tailor-tailor-lifts-cloth-at-back-of-pale-grey-shoulder.webp",
+        "A tailor lifts the back of a pale grey jacket shoulder above the short sleeve of a peach polo shirt.",
+        "Thợ nhấc vải phía sau vai áo khoác xám nhạt, ngay trên tay áo polo màu đào."],
+      ["/media/2026/12/st-tailor-both-shoulders-checked-above-chalked-lapels.webp",
+        "The tailor holds both shoulders while the client brings the grey fronts together below the chalked lapels.",
+        "Thợ giữ hai bên vai áo khi khách khép hai vạt áo xám bên dưới ve áo có dấu phấn."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-theu-va-jacquard/soc-nho-va-hoa-tiet-lon-tren-le-phuc/",
+    section: "craft-and-style",
+    album: "occasionwear",
+    labels: ["Fine stripes beside a gold ceremonial cuff", "Sọc mảnh bên cửa tay lễ phục màu vàng"],
+    title: "Fine Stripes and Gold Motifs in Formalwear | S.T Tailor",
+    description: "Compare a striped shirt cuff and a small waistcoat weave with the larger gold motifs of a ceremonial jacket. See how the patterns read together.",
+    summary: ["At arm’s length, the pink shirt looks almost plain beside the gold cuff of a ceremonial jacket. Close up, the fine stripes change direction at the cuff seam. A similarly small pattern runs across the dark waistcoat.", "Khi cầm áo ở tầm tay, bạn sẽ thấy sơ mi hồng trông gần như trơn màu bên cửa tay lễ phục màu vàng. Nhìn sát, bạn sẽ thấy sọc nhỏ đổi hướng ngay đường ráp măng sét. Mặt vải của chiếc ghi lê sẫm màu cũng có hoa văn li ti."],
+    details: [
+      ["Compare patterns at the wrist",
+        "So hoa văn ở cổ tay",
+        "On the rail, the two sleeves hang side by side. To judge how they would look when worn together, tuck the shirt cuff behind the patterned band. Leave just the amount of shirt you like to see when your arm is down.",
+        "Trên giá treo, hai tay áo nằm cạnh nhau. Để hình dung cách phối khi mặc, hãy đặt măng sét sơ mi sau dải vải có hoa văn. Chỉ chừa phần măng sét bạn muốn để lộ khi buông tay."],
+      ["A closer look at the waistcoat",
+        "Nhìn gần mặt vải ghi lê",
+        "Look for the narrow pocket on the dark waistcoat. Its outline is easier to pick out than the tiny woven marks around it. Beside the waistcoat, the outline of the dragon remains clear even from a few steps away.",
+        "Trên thân áo ghi lê sẫm màu, đường viền túi nhỏ dễ nhận ra hơn những chấm dệt li ti xung quanh. Bên cạnh chiếc ghi lê, đường nét của hình rồng vẫn hiện rõ khi bạn lùi ra vài bước."]
+    ],
+    related: ["/du-an/chi-tiet-theu-va-jacquard/", "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-rong-tren-nep-truoc/", "/san-pham/ao-ghi-le-den-hoa-tiet-nho/", "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-o-cua-tay/"],
+    photoCollectionHeading: ["A cuff seam and a waistcoat pocket", "Đường ráp măng sét và túi áo ghi lê"],
+    photos: [
+      ["/media/2026/12/st-tailor-pink-shirt-sleeve-beside-patterned-gold-jacket-cuff.webp",
+        "A pale pink striped shirt cuff hangs beside a gold patterned cuff on a burgundy sleeve.",
+        "Măng sét sơ mi sọc hồng nhạt bên cửa tay dệt hoa văn vàng của áo màu đỏ rượu vang."],
+      ["/media/2026/12/st-tailor-fine-dark-waistcoat-weave-beside-red-and-gold-dragon.webp",
+        "Fine dots around a dark waistcoat pocket contrast with a red dragon on a gold panel.",
+        "Chấm nhỏ quanh túi áo ghi lê sẫm màu nằm cạnh họa tiết rồng đỏ trên nền vải vàng."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-co-so-mi-voi-ve-ao/co-ao-va-cau-vai-nhin-tu-sau/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A shirt and jacket seen from behind", "Cổ sơ mi và cổ áo khoác nhìn từ sau"],
+    title: "Shirt Yoke and Jacket Collar Seen from Behind | S.T Tailor",
+    description: "Follow the back yoke on a sage shirt and the centre seam on a sand jacket. Learn where to look when fitting a shirt under a tailored jacket.",
+    summary: ["On the sage shirt, a seam curves across the back of the shoulder to meet the sleeve. On the sand jacket, the eye follows a vertical seam up to the collar. These two views show where to look when you try on the layers together.", "Trên sơ mi xanh xám, đường ráp cầu vai uốn nhẹ ra phía tay áo. Trên áo khoác màu cát, đường giữa lưng chạy thẳng lên chân cổ. Hai góc chụp cho thấy những vị trí nên quan sát khi bạn mặc thử sơ mi bên trong áo khoác."],
+    details: [
+      ["Smooth the shirt first",
+        "Vuốt phẳng lưng sơ mi",
+        "Before you put on the jacket, run your hand along the seam across the upper back. Check that the yoke lies flat at the corner where it meets the sleeve. A turned edge here can show through a light jacket.",
+        "Trước khi mặc áo khoác, hãy vuốt dọc đường ráp ngang phần lưng trên. Kiểm tra xem cầu vai có nằm phẳng ở góc tiếp giáp với tay áo không. Một mép vải bị gập ở đây có thể hằn qua lớp áo khoác mỏng."],
+      ["Check the collar from the centre out",
+        "Xem cổ áo từ giữa gáy sang hai bên",
+        "With the jacket on, ask for a view of the back in a second mirror. Start where the centre seam reaches the collar. Follow the sliver of shirt above it towards each shoulder and see whether one side disappears under the jacket.",
+        "Khi đã mặc áo khoác, bạn có thể nhờ thợ đặt thêm gương để nhìn từ phía sau. Bắt đầu ở chỗ đường giữa lưng gặp cổ áo. Nhìn theo dải cổ sơ mi lộ ra về hai bên vai để xem bên nào có bị khuất dưới cổ áo khoác hay không."]
+    ],
+    related: ["/du-an/phoi-co-so-mi-voi-ve-ao/", "/san-pham/so-mi-xanh-xam-nep-mo/do-ru-tu-cau-vai-sau/", "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/", "/du-an/thu-than-sau-ao-suit/"],
+    photoCollectionHeading: ["The yoke seam and the centre back seam", "Đường ráp cầu vai và đường giữa lưng"],
+    photos: [
+      ["/media/2026/12/st-tailor-yoke-meets-sleeve-of-sage-shirt-at-back.webp",
+        "The back yoke of a sage shirt curves towards the seam at the top of the sleeve.",
+        "Đường ráp cầu vai sau của sơ mi xanh xám cong nhẹ về phía đầu tay áo."],
+      ["/media/2026/12/st-tailor-centre-seam-below-sand-jacket-collar.webp",
+        "A vertical seam meets the back of the collar on a sand jacket hanging on a dark hanger.",
+        "Đường giữa lưng gặp cổ áo khoác màu cát trên móc treo sẫm màu."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/chon-ca-vat-theo-mau-vai-di-tiec/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Choosing a tie to go with a partner’s outfit", "Chọn cà vạt theo màu trang phục của người đi cùng"],
+    title: "How to Choose a Tie for a Wedding Portrait | S.T Tailor",
+    description: "Explore the tie rail and patterned cloth at S.T Tailor. Learn how a fabric swatch can guide the choice of tie for a wedding photograph together.",
+    summary: ["A tie fills a narrow strip of a wedding portrait. A dress or an áo dài takes up much more of the frame. In the showroom, start with a small piece of the cloth your partner will wear and bring it over to the tie rail.", "Trong ảnh cưới, cà vạt chỉ chiếm một dải hẹp, còn váy hoặc áo dài chiếm diện tích lớn hơn nhiều. Khi đến nhà may, bạn có thể mang một mẩu vải trang phục của người đi cùng đến cạnh giá cà vạt để so màu."],
+    details: [
+      ["Pick out a smaller colour",
+        "Chọn một màu phụ trong hoa văn",
+        "Look at the gold flowers on the pink cloth. A tie with a few warm flecks can pick up that gold while leaving the main pink tone to the other outfit. Check the tie against your shirt as well.",
+        "Hãy nhìn những bông hoa vàng trên nền vải hồng. Một chiếc cà vạt điểm vài chấm màu ấm có thể gợi lại sắc vàng ấy, còn màu hồng vẫn là điểm nhấn trên trang phục của người đi cùng. Bạn cũng nên ướm cà vạt lên sơ mi."],
+      ["Frame the two outfits together",
+        "Đặt hai bộ trang phục vào cùng khung hình",
+        "Cover the sides of the tie with your jacket lapels so that only the part you will see in the photograph remains. Hold the swatch alongside in the same light and look at both from the distance of the camera.",
+        "Khép hai ve áo khoác để chỉ còn phần cà vạt sẽ xuất hiện trong ảnh. Đặt mẫu vải cạnh áo dưới cùng một nguồn sáng rồi lùi ra vị trí dự kiến đặt máy ảnh để xem hai màu đi cùng nhau thế nào."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/du-an/phoi-ca-vat-hoa-tiet/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/du-an/phoi-trang-phuc-du-tiec-doi/"],
+    photoCollectionHeading: ["Ties on the rail and patterned cloth on the shelf", "Cà vạt trên giá và vải hoa văn trên kệ"],
+    photos: [
+      ["/media/2026/12/st-tailor-checked-and-spotted-ties-on-wooden-display.webp",
+        "Navy spotted ties, orange and blue checks and small geometric motifs on a wooden tie display.",
+        "Cà vạt navy chấm bi, ca rô cam, ca rô xanh và họa tiết hình học nhỏ trên giá gỗ."],
+      ["/media/2026/12/st-tailor-rolls-of-purple-gold-and-pink-patterned-cloth.webp",
+        "A roll of pink cloth with gold flowers sits between deep purple and darker patterned fabrics.",
+        "Cuộn vải hồng dệt hoa vàng nằm giữa vải tím đậm và vải hoa văn sẫm màu."]
+    ]
+  },
+  {
     route: "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-rong-tren-nep-truoc/",
     section: "suits-and-jackets",
     album: "tuxedo",

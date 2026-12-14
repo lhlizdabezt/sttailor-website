@@ -1,5 +1,23 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
+const showroomClock = document.querySelector("[data-showroom-clock]");
+if (showroomClock) {
+  // A visitor planning a call from abroad needs the time at the pin.
+  // Keep opening hours static, including when the device is offline.
+  const clock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh", hourCycle: "h23", hour: "2-digit", minute: "2-digit"
+  });
+  let tick;
+  const refreshTime = () => {
+    clearTimeout(tick);
+    if (document.hidden) return;
+    const now = Date.now();
+    for (const label of showroomClock.querySelectorAll("[data-local-time]")) label.textContent = clock.format(now);
+    tick = setTimeout(refreshTime, 60000 - now % 60000);
+  };
+  document.addEventListener("visibilitychange", refreshTime);
+  refreshTime();
+}
 const copyAddress = document.querySelector(".st-address-copy");
 if (copyAddress) {
   const address = document.querySelector("#st-visit-address");
@@ -80,6 +98,8 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/len-lai-dam-theu/": "shorten formal dress embroidered hem alteration lên lai váy dạ hội sửa đầm thêu gấu váy",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-khuyet-ao-khoac/": "repair loose buttonhole frayed button thread khuyết nút áo khoác bị rộng bung chỉ tuột khuy",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/mang-set-so-mi-bi-son/": "repair worn shirt cuffs replacement folded edge buttonhole thay sửa cổ tay áo sơ mi bị sờn mép khuyết nút",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/quan-tay-bi-mon-mat-trong-dui/": "repair trouser rubbing thinning cloth reinforcement patch hole vá quần rách vải mỏng cọ xát gia cố đùi trong",
     "/cham-soc-khach-hang/thu-do-khi-ngoi/thu-ao-voi-the-hoi-nghi/": "badge holder clip lanyard delegation day deo the cai dai bieu",
@@ -405,35 +425,56 @@ if (canonicalPath?.startsWith("/gallery/")) {
     const original = preview.querySelector("[data-gallery-original]");
     const status = preview.querySelector(".st-gallery-preview__status");
     const errorMessage = preview.querySelector("[data-gallery-preview-error]").content;
-    for (const link of document.querySelectorAll("[data-gallery-close-up]")) {
+    const closeUps = [...document.querySelectorAll("[data-gallery-close-up]")];
+    const steps = preview.querySelector(".st-gallery-steps");
+    let position = 0;
+    const showDetail = (index) => {
+      position = (index + closeUps.length) % closeUps.length;
+      const link = closeUps[position];
+      steps.querySelector("output").value = `${position + 1} / ${closeUps.length}`;
+      const { previewAlt, previewWidth, previewHeight, previewSizes, previewSrcset } = link.dataset;
+      const image = new Image(Number(previewWidth), Number(previewHeight));
+      image.alt = previewAlt;
+      image.decoding = "async";
+      image.sizes = previewSizes;
+      image.addEventListener("error", () => {
+        if (!preview.open || !image.isConnected) return;
+        if (image.hasAttribute("srcset") && image.currentSrc !== image.src) {
+          image.removeAttribute("srcset");
+          return;
+        }
+        image.remove();
+        caption.removeAttribute("aria-hidden");
+        status.replaceChildren(errorMessage.cloneNode(true));
+      });
+      image.srcset = previewSrcset;
+      image.src = link.href;
+      status.replaceChildren();
+      caption.setAttribute("aria-hidden", "true");
+      [captionEn.textContent, captionVi.textContent] = previewAlt.split(" | ");
+      original.href = link.href;
+      figure.querySelector("img")?.remove();
+      figure.prepend(image);
+      if (!preview.open) preview.showModal();
+      preview.scrollTop = 0;
+    };
+    closeUps.forEach((link, index) => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
-        const { previewAlt, previewWidth, previewHeight, previewSizes, previewSrcset } = link.dataset;
-        const image = new Image(Number(previewWidth), Number(previewHeight));
-        image.alt = previewAlt;
-        image.decoding = "async";
-        image.sizes = previewSizes;
-        image.addEventListener("error", () => {
-          if (!preview.open || !image.isConnected) return;
-          if (image.hasAttribute("srcset") && image.currentSrc !== image.src) {
-            image.removeAttribute("srcset");
-            return;
-          }
-          image.remove();
-          caption.removeAttribute("aria-hidden");
-          status.replaceChildren(errorMessage.cloneNode(true));
-        });
-        image.srcset = previewSrcset;
-        image.src = link.href;
-        status.replaceChildren();
-        caption.setAttribute("aria-hidden", "true");
-        [captionEn.textContent, captionVi.textContent] = previewAlt.split(" | ");
-        original.href = link.href;
-        figure.querySelector("img")?.remove();
-        figure.prepend(image);
-        preview.showModal();
+        showDetail(index);
+      });
+    });
+    if (closeUps.length > 1) {
+      steps.hidden = false;
+      steps.firstElementChild.addEventListener("click", () => showDetail(position - 1));
+      steps.lastElementChild.addEventListener("click", () => showDetail(position + 1));
+      preview.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        showDetail(position + (event.key === "ArrowLeft" ? -1 : 1));
       });
     }
     preview.addEventListener("close", () => {

@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/len-lai-dam-theu/",
+    source: "GuideEmbroideredHem.html",
+    labels: ["Shortening an embroidered dress", "Lên lai đầm thêu"],
+    title: "Shortening a Dress With an Embroidered Hem | S.T Tailor",
+    description: "Try your dress with the shoes you plan to wear. See how S.T Tailor checks the embroidery, lining and sweep of the skirt before marking a shorter hem.",
+    descriptionVi: "Thử đầm cùng đôi giày bạn định mang. S.T Tailor kiểm tra khoảng cách từ họa tiết thêu đến gấu đầm, độ xòe và lớp lót trước khi đánh dấu lai mới.",
+    image: "/media/2026/12/st-tailor-peach-dress-leaf-trail-towards-hem.webp",
+    imageAlt: "Orange and yellow embroidered leaves taper away above the plain hem of the peach dress. | Những chiếc lá thêu vàng cam thưa dần phía trên gấu đầm màu đào."
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-khuyet-ao-khoac/",
+    source: "GuideJacketButtonhole.html",
+    labels: ["A worn jacket buttonhole", "Khuyết áo khoác bị sờn"],
+    title: "Repairing a Worn Jacket Buttonhole | S.T Tailor",
+    description: "When a button slips out or catches, compare the stitching and the cloth around the opening. Bring the jacket and its original button for a fitting in Ho Chi Minh City.",
+    descriptionVi: "Khi khuy dễ tuột hoặc khó cài, hãy kiểm tra chỉ viền và vải quanh khuyết. Mang áo khoác và khuy gốc đến S.T Tailor tại TP.HCM để thử trước khi sửa.",
+    image: "/media/2026/12/st-tailor-sand-jacket-tone-on-tone-button.webp",
+    imageAlt: "A brown four-hole button beside a stitched buttonhole and the darker threads of the sand-coloured cloth. | Khuy nâu bốn lỗ bên khuyết áo và các sợi sẫm màu trên nền vải màu cát."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/mang-set-so-mi-bi-son/",
     source: "GuideFrayedShirtCuffs.html",
     labels: ["Frayed shirt cuffs", "Măng sét sơ mi bị sờn"],

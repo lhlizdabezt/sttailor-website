@@ -367,6 +367,14 @@ html body #main-content .st-gallery-series-index [lang="vi"],
 
 .st-gallery-preview::backdrop { background: rgb(35 21 16 / .76); }
 
+.st-gallery-steps:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .st-gallery-preview__header {
   display: flex;
   flex-wrap: wrap;

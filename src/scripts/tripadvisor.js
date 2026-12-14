@@ -25,7 +25,7 @@ let reviewLinks = [];
 const disabledReview = link => Boolean(link.closest("[aria-disabled='true' i]"));
 function preventDisabledReview(event) {
   const link = event.target.closest(".widSSPBullet a[href]");
-  if (link && disabledReview(link)) event.preventDefault();
+  if (link && (disabledReview(link) || link.closest("[data-review-empty], [data-review-skipped]"))) event.preventDefault();
 }
 reviewSnippets.addEventListener("click", preventDisabledReview, true);
 reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
@@ -35,19 +35,26 @@ reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
 reviewSnippets.addEventListener("keydown", event => {
   if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
       event.metaKey || event.shiftKey) return;
-  const index = reviewLinks.indexOf(event.target);
+  const links = reviewLinks.filter(link => link.isConnected && !disabledReview(link) && link.getClientRects().length);
+  const index = links.indexOf(event.target);
   if (index < 0) return;
-  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: reviewLinks.length - 1 }[event.key];
-  let link = reviewLinks[next];
+  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1 }[event.key];
+  let link = links[next];
   // Left and right stay in the current visual row. A long review can
   // occupy both columns, and the layout can change when fonts arrive.
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     const current = event.target.closest("li").getBoundingClientRect();
-    link = reviewLinks.find(other => {
+    link = links.find(other => {
       const row = other.closest("li").getBoundingClientRect();
       return row.width && Math.abs(row.top - current.top) < 1 &&
         (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
     });
+  }
+  // Jump to a title by its first letter, cycling through repeated initials.
+  if (/^[\p{L}\p{N}]$/u.test(event.key)) {
+    const initial = text => text.normalize("NFD").toLowerCase().match(/[\p{L}\p{N}]/u)?.[0]?.replace("đ", "d");
+    link = [...links.slice(index + 1), ...links.slice(0, index)].find(other =>
+      initial(visibleReviewTitle(other.closest("li").querySelector(".widSSPQuote"))) === initial(event.key));
   }
   if (link && link !== event.target && link.isConnected) {
     event.preventDefault();
@@ -173,7 +180,7 @@ function visibleReviewTitle(quote) {
   while (content.nextNode()) title += content.currentNode.data;
   // Use only the text a visitor can read for layout and language detection.
   // Leave the original quotation, punctuation and spelling intact in the DOM.
-  return title.normalize("NFC").replace(/\s+/gu, " ").trim();
+  return title.normalize("NFC").replace(/[\u200B\u2060\uFEFF]/gu, "").replace(/\s+/gu, " ").trim();
 }
 
 // A CJK character occupies roughly two Latin letters. Count joined emoji
@@ -222,9 +229,15 @@ function updateWidget() {
     const title = visibleReviewTitle(quote);
     const anchor = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
     const link = anchor && !isSuppressed(anchor) && !disabledReview(anchor) ? anchor : null;
-    if (anchor && !link && !anchor.hasAttribute("data-review-skipped")) {
-      anchor.dataset.reviewSkipped = anchor.getAttribute("tabindex") ?? "";
-      anchor.tabIndex = -1;
+    if (link) checkListing(link);
+    const reviewId = link?.pathname.match(/-r(\d+)\b/)?.[1];
+    const empty = !/[\p{L}\p{N}\p{S}]/u.test(title) || seenReviewIds.has(reviewId);
+    if (anchor && (!link || empty)) {
+      anchor.removeAttribute("aria-keyshortcuts");
+      if (!anchor.hasAttribute("data-review-skipped")) {
+        anchor.dataset.reviewSkipped = anchor.getAttribute("tabindex") ?? "";
+      }
+      if (anchor.tabIndex !== -1) anchor.tabIndex = -1;
     } else if (link?.hasAttribute("data-review-skipped")) {
       if (link.dataset.reviewSkipped) link.setAttribute("tabindex", link.dataset.reviewSkipped);
       else link.removeAttribute("tabindex");
@@ -232,12 +245,9 @@ function updateWidget() {
     }
     // During refresh the same review can have a different slug or a shortened
     // title. Unlinked titles can legitimately match across different clients.
-    if (link) checkListing(link);
-    const reviewId = link?.pathname.match(/-r(\d+)\b/)?.[1];
     // Ignore the vendor's temporary ellipses and invisible placeholders, but
     // keep international titles and single-symbol reviews. The provider can
     // mark the list, row, quote or a nested link as hidden during refresh.
-    const empty = !/[\p{L}\p{N}\p{S}]/u.test(title) || seenReviewIds.has(reviewId);
     item.toggleAttribute("data-review-empty", empty);
     item.toggleAttribute("data-review-linked", Boolean(link));
     if (!empty) {
@@ -422,7 +432,7 @@ new MutationObserver(scheduleWidgetUpdate).observe(reviewSnippets, {
   childList: true,
   characterData: true,
   subtree: true,
-  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "aria-disabled", "hidden", "aria-hidden", "inert", "lang", "dir"],
+  attributeFilter: ["href", "target", "rel", "class", "style", "src", "onclick", "aria-label", "aria-disabled", "hidden", "aria-hidden", "inert", "lang", "dir", "tabindex"],
 });
 // Observe the entire layout, including the fallback in a partial response.
 if (typeof ResizeObserver === "function") new ResizeObserver(() => shareReviewStatus()).observe(widget);
