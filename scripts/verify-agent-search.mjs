@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { agentPageDirectoryPath, agentSearchEndpoint, markdownPublicPath } from "../src/agent-discovery.js";
+import { agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchEndpoint, markdownPublicPath } from "../src/agent-discovery.js";
 
 const queries = [
   { language: "English", text: "Vietnamese silk at S.T Tailor", route: "/chon-vai-may-do/lua-viet-nam/" },
@@ -78,7 +78,7 @@ async function readPublicUtf8(url, mediaType) {
   return new TextDecoder("utf-8", { fatal: true }).decode(await response.arrayBuffer());
 }
 
-async function verifyPageDirectory() {
+async function verifyPageDirectory(routes) {
   const directoryUrl = new URL(agentPageDirectoryPath, agentSearchEndpoint);
   try {
     const directory = await readPublicUtf8(directoryUrl, "text/plain");
@@ -86,7 +86,6 @@ async function verifyPageDirectory() {
       throw new Error("invalid bilingual page directory");
     }
 
-    const routes = [...new Set(queries.map(({ route }) => route))];
     const verified = await Promise.allSettled(routes.map(async (route) => {
       const canonical = new URL(route, directoryUrl).href;
       const markdownUrl = new URL(markdownPublicPath(route), directoryUrl);
@@ -105,11 +104,42 @@ async function verifyPageDirectory() {
   }
 }
 
+// Check the local search path independently. An unavailable llms.txt or a
+// delayed managed index must not hide working JSON lookups (and vice versa).
+async function verifyIndexes(routes) {
+  const readIndex = async path => {
+    const text = await readPublicUtf8(new URL(path, agentSearchEndpoint), "application/json");
+    if (text !== text.normalize("NFC")) throw new Error(`unnormalized text in ${path}`);
+    try { return JSON.parse(text); }
+    catch { throw new Error(`invalid JSON in ${path}`); }
+  };
+  try {
+    const [{ revision, pages }, { revision: photoRevision, photos }] = await Promise.all([
+      readIndex(agentPageIndexPath), readIndex(agentPhotoIndexPath)
+    ]);
+    if (!revision || revision !== photoRevision) throw new Error("page and photograph revisions do not match");
+    const origin = new URL(agentSearchEndpoint).origin;
+    const urls = new Set(pages.map(page => page.url));
+    if (urls.size !== pages.length || !routes.every(route => urls.has(origin + route)) ||
+        !pages.every(({ url, title, markdown }) => url.startsWith(origin + "/") &&
+          title?.en && title.vi && markdown === markdownPublicPath(url))) {
+      throw new Error("incomplete bilingual results or incorrect Markdown links");
+    }
+    if (!photos?.length || !photos.every(({ url, caption, image }) =>
+      caption?.en && caption.vi && image.startsWith(origin + "/media/") &&
+      url.startsWith(origin + "/gallery/") && url.includes("#photo-") && urls.has(url.split("#")[0]))) {
+      throw new Error("incomplete Gallery captions or unknown album");
+    }
+    console.log(`Bilingual JSON search verified for ${pages.length} pages and ${photos.length} photographs at revision ${revision}.`);
+  } catch (error) {
+    console.log(`Bilingual JSON search failed: ${error.message}.`);
+  }
+}
+
 const maxRetryAfterMs = 15000;
 let retriedBackoff = false;
 let completed = 0;
 let found = 0;
-let hostedUnavailable = false;
 for (const query of queries) {
   const { language, contentType, route } = query;
   const transport = contentType ? `QUERY (${contentType})` : "GET";
@@ -125,13 +155,15 @@ for (const query of queries) {
   completed += 1;
   if (result.found) found += 1;
   if (shouldBackOff(result)) {
-    hostedUnavailable = true;
     if (completed < queries.length) {
       console.log(`Deferred ${queries.length - completed} further probes while the hosted search service is unavailable.`);
     }
     break;
   }
 }
-if (hostedUnavailable) await verifyPageDirectory();
-console.log(`Search for Agents retrieved ${found} of ${queries.length} expected canonical pages.`);
-if (found !== queries.length) process.exitCode = 1;
+console.log(`Search for Agents returned the expected canonical URL for ${found} of ${completed} completed probes. Deferred: ${queries.length - completed}.`);
+if (found !== queries.length) {
+  const routes = [...new Set(queries.map(({ route }) => route))];
+  await Promise.all([verifyPageDirectory(routes), verifyIndexes(routes)]);
+  process.exitCode = 1;
+}

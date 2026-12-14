@@ -27,3 +27,5 @@
 - Finish editing route, photo and guide registries before starting a build. Rebuild if any changes arrive during generation. For a pasted link, test the footer finder and the read-only browser tool before the keyword index has been used.
 - On albums with multiple close-ups, verify both directions at the first and last photograph. Check the caption, full-size link and focus return after closing. Test the Contact clock from a different time zone and keep the static hours and map usable without scripts.
 - When changing public guide formats, compare the media type in both resource catalogues with the GET and HEAD responses and verify the digest of each guide. Keep the agent profile off ordinary page Markdown.
+- When editing the embedded review preview, test Esc with focus inside a linked title and outside the frame. Only a focused preview should return focus to the full reviews link. Keep direct listing access available on provider failure.
+- For directions, verify that walking, public transport and driving share the showroom Place ID. Check that the address link scrolls clear of the header. Keep all map actions usable without a provider script.

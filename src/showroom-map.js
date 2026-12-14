@@ -18,6 +18,7 @@ export const showroomMapEmbed =
 export const showroomMapTitle = "S.T Tailor showroom map, 1st Floor, 258 Le Thanh Ton, Tan Dinh / Bản đồ nhà may S.T Tailor, Lầu 1, 258 Lê Thánh Tôn, Tân Định";
 export const showroomWalkingUrl = showroomDirectionsUrl + "&travelmode=walking";
 export const showroomTransitUrl = showroomDirectionsUrl + "&travelmode=transit";
+export const showroomDrivingUrl = showroomDirectionsUrl + "&travelmode=driving";
 
 // A local contact card keeps the first-floor directions available without mobile data.
 // vCard continuations include a leading space in the 75-octet physical line.

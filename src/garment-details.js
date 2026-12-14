@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/san-pham/dam-mau-dao-theu-la/mat-trong-tay-dam/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["Inside the short sleeve of a peach dress", "Mặt trong tay ngắn của đầm màu đào"],
+    title: "Inside the Sleeve of a Peach Dress | S.T Tailor",
+    description: "Look through the short sleeve of a peach dress to see the seam allowance. At a fitting, check where the inside edge rests as you bend your arm.",
+    summary: ["A hand holds the short sleeve open. Light passes through the peach cloth, leaving a darker line where two edges meet. A second, paler line follows the cut edge.", "Khi tay áo được mở ra, ánh sáng xuyên qua lớp vải màu đào. Chỗ hai mép vải ráp vào nhau hiện lên thành một dải đậm hơn. Sát mép cắt là một hàng chỉ nhạt màu."],
+    details: [
+      ["The join under the arm",
+        "Đường ráp dưới cánh tay",
+        "Follow the seam from the sleeve opening towards the underarm. The extra width of cloth beside the stitching is the seam allowance. You can see its outline particularly well against the light.",
+        "Nhìn từ cửa tay về phía nách, bạn sẽ thấy phần vải chừa bên cạnh đường ráp. Khi soi qua ánh sáng, ranh giới giữa phần vải chừa và phần tay áo một lớp hiện lên rất rõ."],
+      ["How the edge feels",
+        "Cảm giác khi mặc",
+        "Let your arm hang loosely, then reach across to the opposite shoulder. If an edge presses against your arm, show us the spot while you are still in that position. We can check the seam and the width of the sleeve together.",
+        "Thả lỏng cánh tay rồi đưa tay chạm vai bên kia. Nếu mép vải cấn vào da, bạn hãy giữ nguyên tư thế và chỉ cho thợ chỗ bị cấn để cùng kiểm tra đường ráp và độ rộng của tay áo."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/san-pham/dam-mau-dao-theu-la/duong-may-o-lai-tay-ngan/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/du-an/duong-cat-va-chi-tiet-may/duong-rap-vai-va-cua-tay-ao/"],
+    photoCollectionHeading: ["Two views inside the sleeve", "Hai góc nhìn bên trong tay áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-peach-dress-sleeve-held-open.webp",
+        "A hand holds the short peach sleeve open, revealing the inner seam and a glimpse of leaf embroidery on the left.",
+        "Một bàn tay mở rộng cửa tay của chiếc đầm màu đào, để lộ đường may bên trong và một phần lá thêu bên trái."],
+      ["/media/2026/12/st-tailor-inner-seam-of-the-peach-dress-sleeve.webp",
+        "Light passes through the peach fabric, picking out the fine loops of stitching along the sleeve seam.",
+        "Ánh sáng xuyên qua lớp vải màu đào, làm nổi rõ từng vòng chỉ nhỏ dọc đường ráp tay đầm."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-dang-dai/khuy-ben-trong-co-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["The button inside the long grey jacket’s collar", "Khuy bên trong cổ áo khoác xám dáng dài"],
+    title: "Inside the Collar of a Long Grey Jacket | S.T Tailor",
+    description: "See the small four-hole button just inside a long grey jacket, with a second view of the zip and patterned blue lining beside the facing.",
+    summary: ["Open the collar and a small button comes into view on the inside of the grey cloth. The blue pattern starts just below the curve of the facing. From the side, you can follow the zip alongside it.", "Mở cổ áo, bạn sẽ thấy một chiếc khuy nhỏ ở mặt trong lớp vải xám. Hoa văn trên lớp lót xanh bắt đầu ngay dưới đường cong của đáp cổ. Nhìn nghiêng, bạn có thể thấy đường khóa kéo chạy bên cạnh."],
+    details: [
+      ["A button beneath the collar",
+        "Chiếc khuy dưới cổ áo",
+        "Seen straight on, the four holes and the raised rim are easy to distinguish. In the side view, notice how far the button sits above the lining. This is a useful angle to show us if you ever need a matching button.",
+        "Nhìn thẳng, bạn có thể thấy rõ bốn lỗ khuy và đường gờ tròn. Góc nghiêng cho thấy khoảng cách từ khuy đến lớp lót. Nếu sau này cần tìm khuy cùng kiểu, bạn có thể chụp cả hai góc này để nhà may đối chiếu."],
+      ["Try it over your usual shirt",
+        "Thử cùng chiếc sơ mi thường mặc",
+        "Settle the jacket over your shirt collar and turn your head slowly to each side. A raised shirt collar can catch the inside edge of the jacket. Let us see how the two layers sit before adjusting either one.",
+        "Mặc áo khoác bên ngoài sơ mi, chỉnh cổ áo rồi từ từ quay đầu sang hai bên. Cổ sơ mi dựng cao có thể vướng vào mép trong của áo khoác. Bạn hãy để thợ xem vị trí hai lớp cổ áo trước khi chỉnh sửa."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-dang-dai/", "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-trong-lop-lot/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-lop-lot-ao-khoac/"],
+    photoCollectionHeading: ["The grey facing and blue lining", "Đáp cổ màu xám và lớp lót xanh"],
+    photos: [
+      ["/media/2026/12/st-tailor-four-hole-button-above-blue-lining.webp",
+        "A pale four-hole button sits above the dark piping that separates the grey collar from the patterned blue lining.",
+        "Chiếc khuy bốn lỗ màu nhạt nằm ngay trên đường viền sẫm ngăn giữa cổ áo xám và lớp lót xanh dệt hoa văn."],
+      ["/media/2026/12/st-tailor-inner-button-and-zip-on-grey-jacket.webp",
+        "An angled view inside the jacket shows the collar button, the patterned blue lining and the zip teeth at the lower right.",
+        "Góc nhìn nghiêng vào trong áo cho thấy khuy cổ, lớp lót xanh có hoa văn và hàng răng khóa kéo ở góc dưới bên phải."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/lai-ao-khoac-va-vat-so-mi/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["A checked jacket over a striped shirttail", "Lai áo khoác ca rô và vạt sơ mi kẻ sọc"],
+    title: "Jacket Length Against a Curved Shirt Tail | S.T Tailor",
+    description: "Compare the back and side of a grey checked jacket over a pink striped shirt. See how the curved shirt tail changes the line of the jacket at the hip.",
+    summary: ["A band of pink stripes follows the lower edge of the grey jacket. From behind, the curve is broad and shallow. At the side, the end of the sleeve comes into view beside the two hems.", "Một dải sọc hồng hiện ra dưới lai áo khoác xám. Nhìn từ sau, vạt sơ mi cong nhẹ thành một cung rộng. Nhìn từ bên hông, bạn sẽ thấy cả cửa tay áo khoác cạnh hai đường lai."],
+    details: [
+      ["Where the lines meet",
+        "Nơi hai đường lai gặp nhau",
+        "Start at the centre seam of the jacket and look down to the lowest point of the shirt. Now follow the pink stripes out towards the side. The amount of shirt you see changes along that curve.",
+        "Từ đường may giữa lưng áo khoác, nhìn xuống điểm thấp nhất của vạt sơ mi rồi dõi theo các sọc hồng về phía sườn. Phần sơ mi lộ ra thay đổi theo đường cong của vạt áo."],
+      ["One jacket, two ways to wear the shirt",
+        "Thử hai cách mặc sơ mi",
+        "If you usually tuck your shirt in, bring the trousers you will wear and check the back again with the shirt tucked. For an untucked shirt, decide how much of the tail you want to show before choosing the jacket length.",
+        "Nếu thường sơ vin, bạn hãy mang theo chiếc quần định mặc, sơ vin rồi xem lại dáng áo từ sau. Nếu thích để sơ mi ngoài quần, hãy chọn phần vạt muốn để lộ trước khi quyết định chiều dài áo khoác."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/", "/du-an/trang-phuc-khi-mac/so-vin-hay-de-ngoai-quan/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/so-mi-so-vin-khi-di-lai/", "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/"],
+    photoCollectionHeading: ["The shirt tail from behind and at the side", "Vạt sơ mi nhìn từ sau và từ bên hông"],
+    photos: [
+      ["/media/2026/12/st-tailor-pink-shirt-hem-below-checked-jacket.webp",
+        "Seen from the back, the curved pink shirttail extends below the hem of the grey checked jacket.",
+        "Nhìn từ phía sau, vạt sơ mi hồng cắt cong dài hơn lai áo khoác xám ca rô."],
+      ["/media/2026/12/st-tailor-pink-stripes-beside-grey-jacket-vent.webp",
+        "Four dark sleeve buttons sit beside the jacket vent, with fine pink shirt stripes visible below the hem.",
+        "Bốn khuy sẫm màu trên tay áo nằm cạnh đường xẻ tà, bên dưới lai áo là những sọc hồng mảnh của sơ mi."]
+    ]
+  },
+  {
     route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/lai-ao-khi-buoc-ngang/",
     section: "womenswear",
     album: "womenswear",

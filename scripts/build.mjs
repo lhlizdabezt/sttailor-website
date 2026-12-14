@@ -22,8 +22,8 @@ import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentManifests, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, ardPath, contentSignal, markdownAssetPath, markdownPublicPath, poppyPath } from "../src/agent-discovery.js";
-import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
-import { pageMarkdown } from "./page-markdown.mjs";
+import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomDrivingUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
+import { formatDirectoryLinks, pageMarkdown } from "./page-markdown.mjs";
 import { anchorPhotographs, collectionFinder, indexShowcasePhotos, photoEntries } from "./collection-finder.mjs";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
 
@@ -796,6 +796,7 @@ function transformContact(html) {
     .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note"))
     .replaceAll("{{SHOWROOM_WALKING_URL}}", xmlEscape(showroomWalkingUrl))
     .replaceAll("{{SHOWROOM_TRANSIT_URL}}", xmlEscape(showroomTransitUrl))
+    .replaceAll("{{SHOWROOM_DRIVING_URL}}", xmlEscape(showroomDrivingUrl))
     .replaceAll("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
     .replace("{{SHOWROOM_DIRECTIONS_URL}}", xmlEscape(showroomDirectionsUrl))
     .replace(/\s*<section class="st-contact-gallery-redirect"[\s\S]*?<\/section>/, "")
@@ -2299,13 +2300,23 @@ for (const source of [publishedMarkup, readSource("Error.html"), ...runtimeSourc
 }
 const reservedVariables = new Set([...productionCss.matchAll(/--[\w-]+/g)].map(m => m[0]));
 const privateVariables = new Map();
+// Give frequently used custom properties the shortest available names.
+// Keep aliases independent of the page so the fallback has the same meaning.
+const aliasLetters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const variableCounts = new Map();
+for (const [, name] of productionCss.matchAll(/var\((--st[\w-]+)/g)) {
+  variableCounts.set(name, (variableCounts.get(name) ?? 0) + 1);
+}
 let aliasCounter = 0;
-for (const [, name] of productionCss.matchAll(/[{;](--st[\w-]+):/g)) {
+const declarations = new Set([...productionCss.matchAll(/[{;](--st[\w-]+):/g)].map(match => match[1]));
+const frequency = name => variableCounts.get(name) ?? 0;
+for (const name of [...declarations].sort((a,b) => frequency(b) - frequency(a))) {
   if (privateVariables.has(name) || externalVariables.has(name) ||
       name.startsWith("--st-catalogue-rows-") || productionCss.includes("@property " + name)) continue;
   let alias;
   do {
-    alias = "--v" + (aliasCounter++).toString(36);
+    alias = "--" + (aliasLetters[aliasCounter] ?? "v" + (aliasCounter - aliasLetters.length).toString(36));
+    aliasCounter++;
   } while (reservedVariables.has(alias) || externalVariables.has(alias));
   privateVariables.set(name, alias);
 }
@@ -2405,8 +2416,10 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const [, descriptionVi] = bilingualPageDescriptions(route, description);
   const markdown = pageMarkdown(main, { canonical: `https://sttailor.com${route}`, title, description, descriptionVi });
   mkdirSync(path.dirname(canonicalMarkdownPath), { recursive: true });
-  // Advertise the hosted index in the served representation without changing IndexNow's content signature.
-  writeFileSync(canonicalMarkdownPath, markdown.replace("\n---\n\n", `\n${agentSearchFrontMatter}\n---\n\n`), "utf8");
+  // Discovery metadata and list formatting do not change the article's
+  // content signature, publication history or IndexNow notification.
+  const servedMarkdown = formatDirectoryLinks(markdown).replace("\n---\n\n", `\n${agentSearchFrontMatter}\n---\n\n`);
+  writeFileSync(canonicalMarkdownPath, servedMarkdown, "utf8");
   const indexedAssets = [...imageLocations];
   if (route === fittingFilmRoute) indexedAssets.push(galleryFilm.src, galleryFilm.poster);
   const schemaTag = pageHtml.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);

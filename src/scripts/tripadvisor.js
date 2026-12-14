@@ -94,6 +94,15 @@ reviewSnippets.addEventListener("focusin", (event) => {
   };
 });
 const reviewTerms = new WeakMap();
+// Give keyboard users an exit even when the provider replaces or disables
+// the link they were reading. Leave standalone previews and IMEs alone.
+if (isEmbedded) document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  finishReading();
+  window.parent.postMessage("st-tailor-tripadvisor-exit", location.origin);
+});
 function finishReading() {
   typedPrefix = "";
   readingLink = null;

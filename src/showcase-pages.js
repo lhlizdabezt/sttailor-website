@@ -84,6 +84,150 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/do-rong-ong-quan-khi-gap-goi/",
+    section: "client-work",
+    labels: ["Room at the knee in charcoal trousers", "Độ rộng ngang gối của quần tây xám than"],
+    title: "Trouser Fit at the Knee, Seated and Kneeling | S.T Tailor",
+    description: "A client drops to one knee for a portrait of his friend. Follow the folds in his charcoal trousers and see how to check the fit above and below the knee.",
+    summary: [
+      "For a lower angle, the gentleman in charcoal went down on one knee. As he rested his free hand on the other knee, the trouser hem lifted above his ankle.",
+      "Để chụp bạn từ góc thấp hơn, vị khách mặc suit xám than quỳ một gối. Khi anh đặt tay lên đầu gối bên kia, lai quần nhấc lên trên mắt cá chân."
+    ],
+    views: [
+      ["suit-xam-than-ca-vat-navy", "/media/2026/12/st-tailor-charcoal-suit-and-tie-behind-the-camera.webp", "/media/2026/12/st-tailor-charcoal-suit-seated-beside-ivory-suit.webp"],
+      ["hai-nguoi-ban-hai-bo-suit", "/media/2026/12/st-tailor-client-in-ivory-and-friend-in-charcoal-at-the-showroom.webp"]
+    ],
+    details: [
+      ["Two knees at different angles", "Hai chân co ở hai góc khác nhau",
+        "On the bench, one foot sits close to the seat and the other reaches forward. Look at the folds behind each knee. You can try both positions in a chair at your fitting and tell us where the cloth feels tight.",
+        "Khi ngồi trên ghế dài, anh đặt một chân sát ghế, chân kia đưa ra trước. Hãy nhìn các nếp vải sau mỗi đầu gối. Khi thử quần, bạn có thể ngồi trên ghế, lần lượt co và duỗi chân rồi chỉ cho thợ chỗ vải bị căng."],
+      ["Where the hem stops", "Khi ống quần vướng ở bắp chân",
+        "Stand up and leave the hems alone for a moment. If one leg catches on the calf, show the tailor exactly where it stops. Try a little more width there before deciding to lengthen the trousers.",
+        "Đứng lên và khoan kéo lại lai quần. Nếu một bên ống vướng ở bắp chân, hãy chỉ cho thợ đúng chỗ đó. Bạn có thể thử nới ống tại đây trước khi quyết định xả lai cho quần dài thêm."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/lai-quan-va-giay-luoi/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/gau-quan-khi-ngoi/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/jumpsuit-mau-nga-tui-dap/duong-eo-cua-jumpsuit-va-suit-nu/",
+    section: "womenswear",
+    labels: ["The waist of an ivory jumpsuit and trouser suit", "Đường eo trên jumpsuit và suit nữ màu ngà"],
+    title: "Ivory Jumpsuit or Trouser Suit? Fitting the Waist | S.T Tailor",
+    description: "Compare two ivory outfits at S.T Tailor. See how a gathered jumpsuit waist moves with the shoulders and how to choose the rise of separate trousers.",
+    summary: [
+      "On the jumpsuit, the row of shirt buttons ends at a gathered waist just below the patch pockets. On the suit, a single ivory button draws the jacket in over wide-leg trousers.",
+      "Trên bộ jumpsuit, hàng khuy sơ mi kết thúc ở đường eo nhún nhẹ bên dưới hai túi đắp. Với bộ suit nữ, chiếc áo khoác phối cùng quần ống rộng chỉ có một khuy màu ngà ở eo."
+    ],
+    views: [
+      ["jumpsuit-mau-nga-tui-dap", "/media/2026/12/st-tailor-white-garment-on-stand.webp", "/media/2026/12/st-tailor-navy-jacket-beside-ivory-outfit.webp"],
+      ["suit-nga-quan-ong-rong", "ivory-suit-wide-trousers-full-length"]
+    ],
+    details: [
+      ["A little length above the gathers", "Độ chùng phía trên đường eo",
+        "Place a finger at the gathered seam and reach forward with your other hand. Notice how far the seam travels. Ask the tailor to pin a little more fullness above the waist and compare the way the shirt front falls over the gathers.",
+        "Đặt một ngón tay lên đường ráp eo rồi với tay kia về phía trước. Bạn sẽ cảm nhận được đường eo dịch chuyển bao nhiêu. Hãy nhờ thợ ghim thử để thân trên chùng thêm một chút rồi xem vạt áo buông thế nào trên phần eo nhún."],
+      ["Two heights to choose separately", "Chọn riêng vị trí cạp quần và khuy áo",
+        "With the suit, settle the trouser waistband where it feels comfortable when seated. Stand, put on the jacket and ask to see the fastening pinned at two heights. Watch how much of the red neckline shows between the lapels each time.",
+        "Với bộ suit, trước tiên hãy ngồi để chọn vị trí cạp quần dễ chịu nhất. Sau đó đứng lên, mặc áo khoác và nhờ thợ ghim thử chỗ cài khuy ở hai độ cao. Mỗi lần ghim, hãy nhìn phần cổ áo đỏ lộ giữa hai ve."]
+    ],
+    related: ["/dich-vu/trang-phuc-nu/", "/du-an/thu-quan-ong-rong-nu/", "/cam-nang-may-do/thu-suit-nu-voi-ao-trong/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/vi-tri-mang-hoa-tiet-tren-than-ao/",
+    section: "client-work",
+    labels: ["A plum motif on one side of a petrol-blue shirt", "Mảng hoa văn màu mận trên một bên thân sơ mi xanh cổ vịt"],
+    title: "Placing a Floral Panel on a Petrol-Blue Shirt | S.T Tailor",
+    description: "Follow a plum floral panel from the showroom form to a client wearing the shirt. See how to position a one-sided motif beside the buttons before cutting.",
+    summary: [
+      "The plum flowers run down one side of the button band. On the form, the panel looks broad and almost flat. On the wearer, its outer edge curves away under the arm.",
+      "Dải hoa màu mận chạy dọc một bên nẹp khuy. Khi áo ở trên ma-nơ-canh, mảng hoa trải rộng và gần như phẳng. Khi khách mặc, mép ngoài của dải hoa ôm theo thân người về phía dưới cánh tay."
+    ],
+    views: [
+      ["so-mi-do-tham-va-xanh-co-vit-khi-mac", "/media/2026/12/st-tailor-petrol-plum-shirt-on-body.webp"],
+      ["so-mi-xanh-co-vit-phoi-sac-man", "/media/2026/12/st-tailor-petrol-plum-shirt-front.webp", "/media/2026/12/st-tailor-petrol-plum-shirt-three-quarter.webp"]
+    ],
+    details: [
+      ["Choose the side on your own shirt", "Chọn bên đặt hoa văn theo người mặc",
+        "A mirror can make left and right surprisingly hard to describe. Put a small clip on the side where you want the flowers. Ask the tailor to note the side from your point of view, especially if you send a mirror photograph.",
+        "Nhìn ảnh chụp qua gương rất dễ nhầm bên trái với bên phải. Dùng một chiếc kẹp nhỏ để đánh dấu bên áo bạn muốn đặt hoa văn. Khi gửi ảnh, hãy ghi rõ bên trái hay bên phải theo hướng của người mặc."],
+      ["Leave room for the fold", "Chừa phần vải gấp vào nẹp",
+        "Before cutting, fold the cloth where the finished button band will sit. Hold it against the chest and shift the fold by the width of a petal. Notice which flowers stay whole beside the buttons and which disappear into the fold.",
+        "Trước khi cắt, hãy nhờ thợ gấp vải theo mép nẹp khuy dự kiến rồi ướm lên ngực. Thử dịch nếp gấp một khoảng bằng chiều rộng một cánh hoa. Bạn sẽ thấy bông nào còn nguyên cạnh hàng khuy, bông nào khuất vào nẹp."]
+    ],
+    related: ["/san-pham/so-mi-xanh-co-vit-phoi-sac-man/co-ao-lai-va-hoa-tiet/", "/san-pham/bo-lua-satin-hoa-tim/bo-tri-hoa-tiet-khi-cat/", "/cam-nang-may-do/chuan-bi-anh-tham-khao/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-ghi-le-mau-da-tui-vien/vien-tui-tren-vai-tron-va-vai-hoa-tiet/",
+    section: "suits-and-jackets",
+    labels: ["Waistcoat welts on plain and patterned cloth", "Viền túi ghi-lê trên vải trơn và vải họa tiết"],
+    title: "Waistcoat Pocket Welts in Stone and Black | S.T Tailor",
+    description: "Look closely at two waistcoat pockets. Compare a narrow stone welt with a fine black pattern and see how to choose the width and angle of the pocket opening.",
+    summary: [
+      "A welt is the strip of cloth that finishes the pocket opening. On the stone waistcoat, a dark line of shadow traces its upper edge. On the black one, tiny flecks of colour continue across the strip.",
+      "Viền túi là dải vải may dọc miệng túi. Trên chiếc ghi-lê be xám, một vệt bóng mảnh chạy theo mép trên của dải viền. Ở chiếc ghi-lê đen, những chấm màu li ti trải cả trên phần viền túi."
+    ],
+    views: [
+      ["ao-ghi-le-mau-da-tui-vien", "/media/2026/12/st-tailor-stone-waistcoat-pocket-welt-and-hem.webp", "/media/2026/12/st-tailor-stone-waistcoat-pocket-in-hand.webp", "/media/2026/12/st-tailor-stone-waistcoat-pocket-interior.webp"],
+      ["mieng-tui-va-nep-trong", "/media/2026/12/st-tailor-black-waistcoat-welt-beside-buttonhole.webp"]
+    ],
+    details: [
+      ["Set the angle before cutting", "Chọn độ nghiêng trước khi cắt túi",
+        "Pin a narrow strip across the waistcoat front. Keep the end nearest the buttons in place and lower the other end a little. Compare the space between the strip and the hem with the waistcoat fastened.",
+        "Ghim thử một dải vải hẹp lên thân trước áo ghi-lê. Giữ nguyên đầu gần hàng khuy và hạ đầu còn lại xuống một chút. Cài khuy áo rồi so khoảng cách từ dải vải đến lai áo ở hai đầu."],
+      ["Count the rows of pattern", "Đếm số hàng họa tiết",
+        "On the black waistcoat, follow a row of pale dots up to the pocket. A wider welt would show more rows. Fold a sample at two widths and hold each against the waistcoat to see how distinct you want the edge to be.",
+        "Trên áo ghi-lê đen, hãy nhìn theo một hàng chấm sáng đến miệng túi. Viền càng rộng càng lộ nhiều hàng chấm. Gấp mẫu vải thành hai bản rộng khác nhau rồi ướm lần lượt lên áo để chọn mức độ nổi bật của đường viền."]
+    ],
+    related: ["/san-pham/ao-ghi-le-den-hoa-tiet-nho/", "/cam-nang-may-do/thu-ao-ghi-le/", "/du-an/thu-ao-ghi-le-xam-bac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/duong-cat-va-chi-tiet-may/ba-hay-bon-khuy-tay-ao/",
+    section: "craft-and-style",
+    labels: ["Three or four buttons at the cuff", "Ba hay bốn khuy ở cửa tay áo khoác"],
+    title: "Three or Four Buttons on a Jacket Sleeve? | S.T Tailor",
+    description: "Compare three dark buttons on a pale sleeve with four on a grey jacket. Try both arrangements and check the room for buttonholes at your fitting.",
+    summary: [
+      "The four dark buttons on the grey sleeve sit close together beside four stitched buttonholes. The pale jacket carries the same close spacing through a row of three.",
+      "Trên tay áo xám, bốn khuy sẫm màu nằm sát nhau bên bốn đường khuyết viền chỉ. Tay áo khoác sáng màu cũng đính khuy sát nhau nhưng chỉ có ba chiếc."
+    ],
+    views: [
+      ["ao-khoac-xam-lot-hoa", "grey-floral-lined-jacket-sleeve-buttons", "grey-floral-lined-jacket-front"],
+      ["duong-cat-va-lop-lot", "pale-jacket-three-cuff-buttons"]
+    ],
+    details: [
+      ["Keep the first button in place", "Giữ nguyên vị trí khuy đầu tiên",
+        "Lay three loose buttons along the cuff, starting near the sleeve edge. Add a fourth towards the elbow. If you prefer the shorter row but like all four buttons, try a smaller diameter or bring the edges closer together.",
+        "Đặt thử ba chiếc khuy dọc cửa tay, bắt đầu từ chiếc gần lai tay nhất. Thêm chiếc thứ tư về phía khuỷu tay. Nếu vẫn muốn có bốn khuy trong một hàng ngắn, hãy thử khuy nhỏ hơn hoặc xếp các khuy sát nhau hơn."],
+      ["Before the buttonholes are cut", "Trước khi trổ khuyết",
+        "Ask which buttons will unfasten. Once a buttonhole is cut, shortening the sleeve at the cuff brings the hole closer to the edge. Check both sleeves with your shirt on while there is still room to adjust the length.",
+        "Hãy hỏi thợ những khuy nào có thể mở được. Khi đã trổ khuyết, nếu lên lai tay áo thì khuyết sẽ nằm gần mép tay hơn. Hãy mặc sơ mi để thử lại chiều dài hai tay áo khoác trước khi thợ trổ khuyết."]
+    ],
+    related: ["/cam-nang-may-do/chon-khuy-ao-khoac/", "/du-an/thu-mang-set-voi-tay-ao-khoac/", "/du-an/thu-mang-set-voi-tay-ao-khoac/bon-khuy-tren-tay-ao-navy/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-do-gach/so-mi-do-gach-va-do-tham-duoi-ao-khoac/",
+    section: "shirts-and-trousers",
+    labels: ["Choosing a red shirt to wear with a jacket", "Chọn sơ mi đỏ gạch hay đỏ thẫm để phối với áo khoác"],
+    title: "Rust Red or Crimson? Choosing a Shirt for a Jacket | S.T Tailor",
+    description: "Compare a rust-red shirt with a crimson shirt covered in dark swirls. Use the opening between your jacket lapels to judge how much pattern will show.",
+    summary: [
+      "On the rust-red shirt, a coppery highlight runs from the collar towards the shoulder. Dark swirls fill the same space on the crimson shirt. A jacket will hide most of that shoulder.",
+      "Ở chiếc sơ mi đỏ gạch, một vệt sáng ánh đồng chạy từ cổ áo về phía vai. Trên chiếc đỏ thẫm, những vân xoáy sẫm màu phủ kín vùng này. Khi mặc thêm áo khoác, phần lớn vai sơ mi sẽ khuất đi."
+    ],
+    views: [
+      ["so-mi-do-gach", "rust-red-shirt-collar-and-placket", "rust-red-tailored-shirt-front"],
+      ["so-mi-do-tham-hoa-tiet", "/media/2026/12/st-tailor-crimson-shirt-three-quarter.webp", "/media/2026/12/st-tailor-crimson-shirt-front.webp"]
+    ],
+    details: [
+      ["Frame the shirt with the lapels", "Nhìn phần sơ mi giữa hai ve áo",
+        "Bring the jacket you wear most often. With it buttoned, hold each swatch inside the V of the lapels. On the crimson sample, shift the cloth until a whole swirl sits beside the shirt buttons. Compare that small area with the quieter rust red.",
+        "Mang theo chiếc áo khoác bạn thường mặc nhất. Cài khuy áo rồi lần lượt ướm hai mẫu vải vào khoảng chữ V giữa hai ve. Dịch mẫu đỏ thẫm để một vân xoáy nằm trọn bên hàng khuy. So phần hoa văn đó với sắc đỏ gạch dịu hơn."],
+      ["A second glimpse at the wrist", "Một dải màu ở cổ tay",
+        "Fold the sample into a narrow band and hold it just below the jacket sleeve. At that width you may see only a dark curve from the crimson motif. If you like the effect, mark that part of the cloth for the cuff.",
+        "Gấp mẫu vải thành một dải hẹp rồi đặt sát dưới mép tay áo khoác. Ở bề rộng này, họa tiết trên nền đỏ thẫm có thể chỉ còn một nét cong sẫm màu. Nếu thích chi tiết ấy, hãy đánh dấu đoạn vải đó để may măng sét."]
+    ],
+    related: ["/san-pham/so-mi-do-tham-hoa-tiet/nep-khuy-va-van-xoay/", "/du-an/phoi-co-so-mi-voi-ve-ao/", "/cam-nang-may-do/chon-mang-set-so-mi/"]
+  }),
+  illustratedStudy({
     route: "/du-an/trang-phuc-sang-mau/ao-ru-va-so-mi-trang/",
     section: "client-work",
     labels: ["An ivory draped top and a white shirt", "Áo màu ngà dáng rủ và sơ mi trắng"],
@@ -2603,6 +2747,8 @@ const thumbnailSpacing = 6;
 const navyFormalPortrait = "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg";
 const doubleBreastedLook = "/media/2026/09/st-tailor-gallery-beige-double-breasted-suit.png";
 const similarThumbnailKeys = new Map([
+  ["/media/2026/12/st-tailor-charcoal-suit-and-tie-behind-the-camera.webp", "/media/2026/12/st-tailor-two-friends-smile-for-a-seated-suit-portrait.webp"],
+  ["/media/2026/12/st-tailor-white-garment-on-stand.webp", "/media/2026/12/st-tailor-navy-jacket-beside-ivory-outfit.webp"],
   ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-archive-navy-formal-back.jpg", navyFormalPortrait],
   ["/media/2026/09/st-tailor-gallery-gray-double-breasted-suit.png", doubleBreastedLook],

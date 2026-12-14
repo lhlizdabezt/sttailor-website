@@ -12,6 +12,22 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
 
+## Inside the garment · Bên trong trang phục
+
+Turn back a collar, hold a sleeve to the light or watch a trouser knee as it bends. The photographs below show what to look for when trying on a garment.
+
+Lật cổ áo, soi tay áo qua ánh sáng hoặc nhìn phần gối quần khi co chân. Những hình ảnh dưới đây gợi ý các chi tiết bạn có thể tự kiểm tra khi thử đồ.
+
+- [Inside the short sleeve of a peach dress · Mặt trong tay ngắn của đầm màu đào](https://sttailor.com/san-pham/dam-mau-dao-theu-la/mat-trong-tay-dam/)
+- [The button inside the long grey jacket’s collar · Khuy bên trong cổ áo khoác xám dáng dài](https://sttailor.com/san-pham/ao-khoac-xam-dang-dai/khuy-ben-trong-co-ao/)
+- [A checked jacket over a striped shirttail · Lai áo khoác ca rô và vạt sơ mi kẻ sọc](https://sttailor.com/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/lai-ao-khoac-va-vat-so-mi/)
+- [Room at the knee in charcoal trousers · Độ rộng ngang gối của quần tây xám than](https://sttailor.com/du-an/hai-nguoi-ban-hai-bo-suit/do-rong-ong-quan-khi-gap-goi/)
+- [The waist of an ivory jumpsuit and trouser suit · Đường eo trên jumpsuit và suit nữ màu ngà](https://sttailor.com/san-pham/jumpsuit-mau-nga-tui-dap/duong-eo-cua-jumpsuit-va-suit-nu/)
+- [A plum motif on one side of a petrol-blue shirt · Mảng hoa văn màu mận trên một bên thân sơ mi xanh cổ vịt](https://sttailor.com/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/vi-tri-mang-hoa-tiet-tren-than-ao/)
+- [Waistcoat welts on plain and patterned cloth · Viền túi ghi-lê trên vải trơn và vải họa tiết](https://sttailor.com/san-pham/ao-ghi-le-mau-da-tui-vien/vien-tui-tren-vai-tron-va-vai-hoa-tiet/)
+- [Three or four buttons at the cuff · Ba hay bốn khuy ở cửa tay áo khoác](https://sttailor.com/du-an/duong-cat-va-chi-tiet-may/ba-hay-bon-khuy-tay-ao/)
+- [Choosing a red shirt to wear with a jacket · Chọn sơ mi đỏ gạch hay đỏ thẫm để phối với áo khoác](https://sttailor.com/san-pham/so-mi-do-gach/so-mi-do-gach-va-do-tham-duoi-ao-khoac/)
+
 ## Details from the fitting room · Chi tiết trong phòng thử
 
 When a client takes a step or leans forward, a hem shifts and a vent opens. These five pairs show those movements alongside the seams, folds and patterns that give a garment its shape. Select any [Gallery photograph](https://sttailor.com/gallery/) to see it at full size.

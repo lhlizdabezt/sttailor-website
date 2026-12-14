@@ -1,5 +1,17 @@
 import TurndownService from "turndown";
 
+// Card grids become long runs of links after HTML conversion. Keep each
+// destination with its bilingual label on its own line. Leave links in
+// sentences, inline pairs, image links and existing lists alone.
+export function formatDirectoryLinks(markdown) {
+  return markdown.split("\n").map(line => {
+    if (!line.startsWith("[") || !line.endsWith(">)")) return line;
+    const items = line.split(/(?<=>\)) +(?=\[)/);
+    if (items.length < 3 || !items.every(item => /^\[[^\[\]]+\]\(<https?:\/\/[^>]+>\)$/.test(item))) return line;
+    return items.map(item => "- " + item).join("\n");
+  }).join("\n");
+}
+
 export function pageMarkdown(main, { canonical, title, description, descriptionVi }) {
   const converter = new TurndownService({ headingStyle: "atx", bulletListMarker: "-" });
   converter.remove(["script", "style", "iframe", "source", "dialog", "template", "button"]);

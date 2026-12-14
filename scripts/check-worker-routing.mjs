@@ -4,6 +4,7 @@ import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { recoveryRedirects } from "./recovery-redirects.mjs";
+import { formatDirectoryLinks, pageMarkdown } from "./page-markdown.mjs";
 import worker from "../src/worker.js";
 import wwwWorker from "../src/www-redirect.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
@@ -22,6 +23,21 @@ const env = {
   }
 };
 
+test("Markdown separates card directories without breaking prose, image links or inline pairs", () => {
+  const labels = ["Cloth / Vải", "Fittings / Thử đồ", "Care / Bảo quản"];
+  const metadata = { canonical: "https://sttailor.com/", title: "S.T Tailor" };
+  const cards = labels.map((label, i) => `<a href="/guide-${i}/">${label}</a>`);
+  const links = labels.map((label, i) => `[${label}](<https://sttailor.com/guide-${i}/>)`);
+  const raw = pageMarkdown(`<nav>${cards.join("")}</nav>`, metadata);
+  const formatted = formatDirectoryLinks(raw);
+  assert.ok(formatted.endsWith(links.map(link => "- " + link).join("\n") + "\n"));
+  assert.equal(formatDirectoryLinks(formatted), formatted);
+  for (const line of [
+    links.slice(0, 2).join(" "), links.join(" and "), "Read " + links.join(" "),
+    "[!" + links[0] + "](<https://sttailor.com/>) " + links.join(" ")
+  ]) assert.equal(formatDirectoryLinks(line), line);
+});
+
 test("Cloudflare's managed search instructions and the HTML agree", () => {
   const managed = "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
   const source = Object.entries(agentSearchMetadata).map(([key, value]) =>
@@ -31,6 +47,41 @@ test("Cloudflare's managed search instructions and the HTML agree", () => {
   assert.deepEqual(inspect(managed), { invalid: [], repeated: ["instructions"] });
   assert.deepEqual(inspect("Conflicting guidance").invalid, ["instructions"]);
 });
+
+for (const status of [429, 503]) {
+  test(`HTTP ${status} defers hosted search and checks direct Markdown and JSON independently`, async t => {
+    const logs = [];
+    let probes = 0;
+    t.mock.method(console, "log", text => logs.push(text));
+    t.mock.method(globalThis, "fetch", async url => {
+      const { pathname } = url;
+      if (pathname === "/.well-known/search") {
+        probes++;
+        return new Response(null, { status, headers: { "Retry-After": "3600" } });
+      }
+      const file = pathname.endsWith("/index.md") ? "/__markdown" + pathname : pathname;
+      const body = readFileSync(new URL("../dist" + file, import.meta.url), "utf8");
+      // A stale photograph index must not invalidate working direct pages.
+      if (status === 503 && pathname === agentPhotoIndexPath) {
+        return Response.json({ ...JSON.parse(body), revision: "stale" });
+      }
+      const type = file.endsWith(".md") ? "text/markdown" : file.endsWith(".json") ? "application/json" : "text/plain";
+      return new Response(body, { headers: { "Content-Type": type + "; charset=utf-8" } });
+    });
+    const original = process.exitCode;
+    try {
+      await import(`./verify-agent-search.mjs?test=${status}`);
+      assert.equal(process.exitCode, 1, "working fallback must not mask hosted service status");
+    } finally {
+      process.exitCode = original;
+    }
+    assert.equal(probes, 1);
+    const output = logs.join("\n");
+    assert.match(output, /0 of 1 completed probes. Deferred: 3/);
+    assert.match(output, /Bilingual search fallback verified/);
+    assert.match(output, status === 429 ? /Bilingual JSON search verified/ : /page and photograph revisions do not match/);
+  });
+}
 
 test("the deployed review policy allows only the original header or the exact Cloudflare bridge addition", () => {
   const url = "https://sttailor.com/scripts/tripadvisor-abcdef123456.js";

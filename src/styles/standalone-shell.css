@@ -116,9 +116,9 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(min(2.1875rem, 10.4vw), 1.8125rem + 1vw, 2.75rem);
+  --st-eyebrow-size: clamp(min(2.25rem, 10.4vw), 1.875rem + 1vw, 2.875rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
-  --st-language-gap: clamp(14px, 1.4vw, 20px);
+  --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
   --st-control-translation-size: .9375rem;
   --st-control-outline: #795035;
@@ -2754,7 +2754,7 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
 /* Keep the same numerals and bilingual type on the payment overview and
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
-  --st-payment-link-size: 1.0625rem;
+  --st-payment-link-size: clamp(1.0625rem, .975rem + .22vw, 1.1875rem);
   font-family: var(--st-vietnamese);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -2924,6 +2924,10 @@ html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,
   letter-spacing: normal !important;
   text-align: start !important;
 }
+html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,.st-prose-pair) > [lang] {
+  text-wrap: pretty;
+  font-kerning: normal;
+}
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] {
   letter-spacing: normal !important;
   word-spacing: normal !important;
@@ -2982,7 +2986,7 @@ html body .st-payment-networks li {
   display: grid;
   align-content: start;
   margin: 0 !important;
-  padding-block: 13px;
+  padding-block: 16px;
   border-block-start: 1px solid #ddc4a9;
   color: #473127 !important;
   font: 600 var(--st-payment-link-size)/1.5 var(--st-vietnamese) !important;
@@ -3028,8 +3032,8 @@ html body .st-payment-networks a:any-link::after {
   .st-payment-networks li > span { align-self: start; }
 }
 @media (max-width: 739px) {
-  .st-payment-networks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .st-payment-networks li:nth-child(-n+3) { grid-column: 1 / -1; }
+  .st-payment-networks ul { grid-template-columns: 1fr 1fr; }
+  .st-payment-networks li:nth-child(3) { grid-column: 1 / -1; }
   html body .st-payment-networks li { padding-block: 10px; }
 }
 @media (max-width: 359px) {
@@ -3332,7 +3336,15 @@ html body #main-content .st-contact-map__actions > a > [lang="vi"] {
   font-weight: 500;
 }
 /* Reserve header clearance when tabbing backwards through page and footer links. */
-html body .st-site-frame :is(main, footer) :is(a, button, summary) { scroll-margin-block: 120px 28px; }
+html body .st-site-frame :is(main, footer) :is(a, button, summary, address) { scroll-margin-block: 120px 28px; }
+#st-visit-address:target { outline: 1px solid var(--st-control-outline); outline-offset: 4px; }
+/* Keep accents and short final words together without narrowing the text column. */
+#main-content :is(.st-prose-pair, .st-guide-bilingual) > [lang] { text-wrap: pretty; }
+@media (hover: hover) {
+  .st-site-frame :is(.st-showcase__action, .st-contact-map__actions a, .st-paths a, .st-tripadvisor__link):hover {
+    box-shadow: inset 0 0 0 3px #a4794e36;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .st-footer-directory summary,

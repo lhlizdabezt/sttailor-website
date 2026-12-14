@@ -152,7 +152,7 @@
     #TA_selfserveprop383 #CDSWIDSSP [data-review-inactive] { display: none !important; }
     /* Keep shortcut guidance next to the titles only when navigation
        between real review links is possible. Never imply plain text is a link. */
-    #st-tripadvisor-navigation { display: none; }
+    #st-tripadvisor-navigation, .st-tripadvisor__widget:not([data-embedded]) .st-review-exit { display: none; }
     @media (any-pointer: fine) {
       [data-ready][data-review-shortcuts] #st-tripadvisor-navigation {
         display: block;
@@ -439,7 +439,7 @@
     <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
     <p id="st-tripadvisor-listing-context" hidden>Official S.T Tailor listing on Tripadvisor. <span lang="vi">Trang chính thức của S.T Tailor trên Tripadvisor.</span></p>
     <p id="st-tripadvisor-review-context" hidden>Read this review on Tripadvisor. <span lang="vi">Đọc bài đánh giá này trên Tripadvisor.</span></p>
-    <p id="st-tripadvisor-navigation">Use the arrow keys to move between titles, or type the start of any word in a title. <span lang="vi">Dùng phím mũi tên để chuyển bài hoặc gõ vài chữ đầu của một từ trong tiêu đề. Bạn có thể gõ không dấu.</span></p>
+    <p id="st-tripadvisor-navigation">Use the arrow keys or type the start of a word to find a title.<span class="st-review-exit"> Press Esc to leave the preview.</span> <span lang="vi">Dùng phím mũi tên hoặc gõ vài chữ đầu của một từ trong tiêu đề, có dấu hoặc không dấu.<span class="st-review-exit"> Nhấn Esc để ra khỏi phần xem trước.</span></span></p>
     <p id="st-tripadvisor-boundaries" hidden>Up and down move through the list. Left and right stay in the same row. Home and End move to the first and last titles. <span lang="vi">Phím lên và xuống chuyển bài trong danh sách, phím trái và phải chuyển bài trong cùng một hàng. Nhấn Home để đến bài đầu hoặc End để đến bài cuối.</span></p>
     <p id="st-tripadvisor-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </main>

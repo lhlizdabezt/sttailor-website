@@ -110,6 +110,13 @@ if (reviewFrame) {
   window.addEventListener("message", (event) => {
     if (event.source !== reviewFrame.contentWindow || event.origin !== "null") return;
     const status = event.data;
+    if (status === "st-tailor-tripadvisor-exit") {
+      // Focus only. Never let an idle frame redirect the visitor or open a tab.
+      if (document.activeElement === reviewFrame && document.hasFocus()) {
+        document.getElementById("st-tripadvisor-full-reviews")?.focus();
+      }
+      return;
+    }
     if (status?.type !== "st-tailor-tripadvisor-status" || typeof status.ready !== "boolean") return;
     if (status.ready && (!Number.isSafeInteger(status.height) || status.height < 1)) return;
     const wasReady = reviewsReady;

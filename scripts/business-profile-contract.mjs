@@ -1,4 +1,4 @@
-import { showroomCoordinates, showroomDirectionsUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
+import { showroomCoordinates, showroomDirectionsUrl, showroomDrivingUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
 
 const englishAddress = "1st Floor, 258 Le Thanh Ton, Tan Dinh Ward";
 const vietnameseAddress = "Lầu 1, 258 Lê Thánh Tôn, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam";
@@ -89,7 +89,8 @@ export function showroomMapFailures(html, footer, route) {
     const anchors = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
     for (const [url, en, vi] of [
       [showroomWalkingUrl, "Walking directions", "Chỉ đường đi bộ"],
-      [showroomTransitUrl, "Public transport", "Đi bằng phương tiện công cộng"]
+      [showroomTransitUrl, "Public transport", "Đi bằng phương tiện công cộng"],
+      [showroomDrivingUrl, "Driving directions", "Đường đi bằng ô tô"]
     ]) {
       const links = anchors.filter(([link]) => link.includes(`href="${url.replaceAll("&", "&amp;")}"`));
       if (links.length !== 1 || !links[0][1].includes(en) || !links[0][1].includes(`lang="vi">${vi}`)) {
