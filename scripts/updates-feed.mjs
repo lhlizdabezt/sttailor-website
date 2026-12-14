@@ -1,15 +1,5 @@
 const origin = "https://sttailor.com";
 const escapeXml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const vietnam = { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" };
-const english = new Intl.DateTimeFormat("en-GB", vietnam);
-const vietnamese = new Intl.DateTimeFormat("vi-VN", { ...vietnam, month: "numeric" });
-
-// A value known only to the day retains day precision in the public HTML.
-export function visiblePageDate(modified) {
-  const instant = new Date(modified);
-  const parts = Object.fromEntries(vietnamese.formatToParts(instant).map(({ type, value }) => [type, value]));
-  return `<span><time datetime="${modified}">Updated ${english.format(instant)} <span lang="vi">Cập nhật ngày ${parts.day} tháng ${parts.month} năm ${parts.year}</span></time></span>`;
-}
 
 function feedInstant(modified) {
   return modified.length === 10 ? modified + "T00:00:00+07:00" : modified;

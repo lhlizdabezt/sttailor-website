@@ -3,7 +3,7 @@ import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { transformSync as transformJavaScript } from "esbuild";
-import { updatesFeed, visiblePageDate } from "./updates-feed.mjs";
+import { updatesFeed } from "./updates-feed.mjs";
 import { Features, transform } from "lightningcss";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1531,13 +1531,13 @@ function galleryCloseUpMetadata(html) {
   });
 }
 
-function galleryPhotographMetadata(html, primaryImage) {
+function photographMetadata(html, primaryImage) {
   return localImageTags(html).map(([tag, src]) => {
     const contentUrl = `https://sttailor.com${src}`;
     if (contentUrl === primaryImage.contentUrl) return { "@id": primaryImage["@id"] };
     const caption = xmlUnescape(tag.match(/\balt="([^"]+)"/)?.[1] ?? "");
     const [name, alternateName] = caption.split(" | ");
-    if (!name || !alternateName) throw new Error(`Gallery photograph needs bilingual image metadata: ${src}`);
+    if (!name || !alternateName) throw new Error(`Photograph needs bilingual image metadata: ${src}`);
     const metadata = imageManifest[decodeURIComponent(src.slice("/media/".length))];
     return { "@type": "ImageObject", contentUrl, name, alternateName, caption, ...imageProperties(src, metadata) };
   });
@@ -1873,7 +1873,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.mainEntity = { "@id": `${canonical}#service` };
   }
   if (isGallery) {
-    webPage.image = galleryPhotographMetadata(body, primaryImageOfPage);
+    webPage.image = photographMetadata(body, primaryImageOfPage);
     const closeUpImages = galleryCloseUpMetadata(body);
     photoIndex.push(...photoEntries(route, primaryImageOfPage, webPage.image, closeUpImages));
     if (closeUpImages.length) webPage.associatedMedia = closeUpImages;
@@ -1984,7 +1984,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
       : { "@type": "Thing", name: showcasePage.labels[0], alternateName: showcasePage.labels[1] };
     graph.push({
       "@type": "Article", "@id": articleId, headline: showcasePage.labels[0], alternativeHeadline: alternateName, description,
-      image: [...new Set([shareImage, ...imagePaths(body)])].map((src) => `https://sttailor.com${src}`),
+      image: photographMetadata(body, primaryImageOfPage),
       about, dateModified: lastModified, inLanguage: ["en", "vi"],
       author: { "@id": business["@id"] }, publisher: { "@id": business["@id"] }, mainEntityOfPage: { "@id": webPage["@id"] }
     });
@@ -2378,23 +2378,29 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   const schema = JSON.parse(schemaTag[1]);
   if (schema["@graph"].some(entry => entry["@type"] === "Article")) articleUrls.add(`https://sttailor.com${route}`);
   // Publication dates and the shared shell can change without a change to this page's content.
+  // An expanded image description for an existing article does not make the
+  // story new. Compare the same ordered source URLs used in earlier releases.
   const pageContent = JSON.stringify({ markdown, shareImageAlt, schema, media: indexedAssets.map(indexedAssetSignature) },
-    (key, value) => key === "dateModified" ? undefined : value);
+    function (key, value) {
+      if (key === "dateModified") return undefined;
+      if (key === "image" && this["@type"] === "Article" && Array.isArray(value)) {
+        return value.map(photo => photo.contentUrl ?? `https://sttailor.com${shareImage}`);
+      }
+      return value;
+    });
   const signature = createHash("sha256").update(pageContent).digest("hex");
   indexNowPageSignatures[route] = signature;
   const sourceDate = routeLastModified.get(route) ?? buildTimestamp;
   const lastModified = pageModificationDate(previousPages, route, signature, sourceDate, releaseDate, buildTimestamp);
   routeLastModified.set(route, lastModified);
-  // Stamp only after computing the signature. A date change must not trigger a new submission.
-  const stamp = '<p class="st-footer-v8__copyright">';
-  let updatedPage = pageHtml.replace(stamp, () => stamp + visiblePageDate(lastModified));
+  // Keep update times in search and feed metadata. The showroom footer is undated.
   if (lastModified !== sourceDate) {
     const updatedSchema = schemaTag[0].replaceAll(`"dateModified":"${sourceDate}"`, `"dateModified":"${lastModified}"`);
-    updatedPage = updatedPage.replace(schemaTag[0], () => updatedSchema)
+    if (updatedSchema === schemaTag[0]) throw new Error(`Missing dateModified on ${route}`);
+    const updatedPage = pageHtml.replace(schemaTag[0], () => updatedSchema)
       .replace(`property="article:modified_time" content="${sourceDate}"`, `property="article:modified_time" content="${lastModified}"`);
+    writeFileSync(pagePath, updatedPage, "utf8");
   }
-  if (updatedPage === pageHtml) throw new Error(`No visible update date on ${route}`);
-  writeFileSync(pagePath, updatedPage, "utf8");
   if (imageLocations.size > 1000) throw new Error(`${route} exceeds the sitemap limit of 1,000 images per page.`);
   const imageEntries = [...imageLocations].map((src) => `<image:image><image:loc>https://sttailor.com${xmlEscape(src)}</image:loc></image:image>`).join("");
   const videoEntry = route === fittingFilmRoute

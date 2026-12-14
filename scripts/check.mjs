@@ -243,8 +243,11 @@ for (const route of expectedRoutes) {
       !matchesPublishedImage(primaryPhoto)) {
     failures.push(`Primary photo, format, preview or dimensions disagree with the media register: ${route}`);
   }
-  if (route.startsWith(galleryRoute)) {
-    const declaredPhotos = (pageSchema?.image ?? []).map((image) =>
+  const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
+  const album = route.startsWith(galleryRoute);
+  const showcase = !album && mainEntity?.["@type"] === "Article" && showcasePages.some(page => page.route === route);
+  if (album || showcase) {
+    const declaredPhotos = ((album ? pageSchema : mainEntity)?.image ?? []).map((image) =>
       image?.["@id"] && image["@id"] === primaryPhoto?.["@id"] ? primaryPhoto : image);
     const imageSources = pageEditorialImages.get(route);
     const visiblePhotos = [...mainContent.matchAll(/<img\b[^>]*\bsrc="(\/media\/[^"?#]+)"[^>]*>/gi)]
@@ -254,15 +257,15 @@ for (const route of expectedRoutes) {
       ]);
     if (declaredPhotos.length !== visiblePhotos.length || visiblePhotos.length !== imageSources.size ||
         visiblePhotos.some(([url], index) => declaredPhotos[index]?.contentUrl !== url)) {
-      failures.push(`Gallery structured data must list the visible photographs once and in order: ${route}`);
+      failures.push(`Structured data must list the visible photographs once and in order: ${route}`);
     }
     if (declaredPhotos.some((photo, index) => photo?.["@type"] !== "ImageObject" || !photo.name || !photo.alternateName ||
         photo.caption !== visiblePhotos[index]?.[1] || `${photo.name} | ${photo.alternateName}` !== photo.caption ||
         !matchesPublishedImage(photo))) {
-      failures.push(`Gallery image metadata must match each photograph's bilingual alt text and intrinsic dimensions: ${route}`);
+      failures.push(`Image metadata must match each photograph's bilingual alt text and intrinsic dimensions: ${route}`);
     }
+    if (showcase && declaredPhotos[0] !== primaryPhoto) failures.push(`Lead photograph differs from the showcase cover: ${route}`);
   }
-  const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
   const openGraphType = mainEntity?.["@type"] === "Article" ? "article" : mainEntity?.["@type"] === "VideoObject" ? "video.other" : "website";
   if (!html.includes(`<meta property="og:type" content="${openGraphType}">`) ||
       (openGraphType === "article" && (!html.includes(`<meta property="article:modified_time" content="${pageSchema.dateModified}">`) || !/<meta property="article:section" content="[^"]+">/.test(html)))) {
@@ -290,8 +293,8 @@ for (const route of expectedRoutes) {
       failures.push("Client Care structured data must describe the bilingual guides and policies linked from its page.");
     }
   }
-  if (!html.includes(`<time datetime="${pageSchema?.dateModified}">Updated `) ||
-      !html.includes('Cập nhật ngày ') || !html.includes('rel="alternate" type="application/atom+xml"') ||
+  if (/<time\b[^>]*>\s*Updated\b|Cập nhật ngày /i.test(html)) failures.push(`Unexpected visible update date on ${route}`);
+  if (!Number.isFinite(Date.parse(pageSchema?.dateModified)) || !html.includes('rel="alternate" type="application/atom+xml"') ||
       !html.includes('href="https://sttailor.com/updates.xml"')) failures.push(`Missing content date or journal discovery on ${route}`);
   pageDiscovery.set(route, { lastModified: pageSchema?.dateModified, primaryImage: pageSchema?.primaryImageOfPage?.url });
   const breadcrumb = schemaGraph.find((item) => item["@type"] === "BreadcrumbList");

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
+import { verifyMarkdownLinks } from "./verify-markdown-links.mjs";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
@@ -175,6 +176,7 @@ if (repeatedAgentMetadataPages) {
 }
 
 if (origin === canonical) {
+  await verifyMarkdownLinks(origin);
   const headers = { Accept: "text/markdown" };
   for (const route of ["/", "/gallery/", "/lien-he/loi-vao-nha-may/"]) {
     const html = await request(route, 200, { Accept: "text/html" });

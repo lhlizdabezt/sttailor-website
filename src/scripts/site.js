@@ -80,6 +80,8 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/mang-set-so-mi-bi-son/": "repair worn shirt cuffs replacement folded edge buttonhole thay sửa cổ tay áo sơ mi bị sờn mép khuyết nút",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/quan-tay-bi-mon-mat-trong-dui/": "repair trouser rubbing thinning cloth reinforcement patch hole vá quần rách vải mỏng cọ xát gia cố đùi trong",
     "/cham-soc-khach-hang/thu-do-khi-ngoi/thu-ao-voi-the-hoi-nghi/": "badge holder clip lanyard delegation day deo the cai dai bieu",
     "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/": "change jacket lining piping pocket depth đổi vải lót đổi màu viền độ sâu bao túi",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-tui-quan-tay/": "hole in pocket trouser repair pocket lining seam keys fix sửa túi rách thủng lót túi quần tây",

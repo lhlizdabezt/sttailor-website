@@ -20,6 +20,16 @@ let waitingForReviewFonts = false;
 let readingLink;
 let reviewLinks = [];
 
+// The provider can disable a link or its entire row while refreshing.
+// ARIA alone leaves native anchors active, including middle-clicks.
+const disabledReview = link => Boolean(link.closest("[aria-disabled='true' i]"));
+function preventDisabledReview(event) {
+  const link = event.target.closest(".widSSPBullet a[href]");
+  if (link && disabledReview(link)) event.preventDefault();
+}
+reviewSnippets.addEventListener("click", preventDisabledReview, true);
+reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
+
 // Keep the normal Tab order. A guest using a keyboard can also move through
 // the live titles without leaving the frame or opening a review.
 reviewSnippets.addEventListener("keydown", event => {
@@ -211,12 +221,13 @@ function updateWidget() {
     const quote = item.querySelector(".widSSPQuote");
     const title = visibleReviewTitle(quote);
     const anchor = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
-    const link = anchor && !isSuppressed(anchor) && !anchor.matches("[aria-disabled='true' i]") ? anchor : null;
-    if (anchor && !link && !anchor.hasAttribute("tabindex")) {
+    const link = anchor && !isSuppressed(anchor) && !disabledReview(anchor) ? anchor : null;
+    if (anchor && !link && !anchor.hasAttribute("data-review-skipped")) {
+      anchor.dataset.reviewSkipped = anchor.getAttribute("tabindex") ?? "";
       anchor.tabIndex = -1;
-      anchor.setAttribute("data-review-skipped", "");
     } else if (link?.hasAttribute("data-review-skipped")) {
-      link.removeAttribute("tabindex");
+      if (link.dataset.reviewSkipped) link.setAttribute("tabindex", link.dataset.reviewSkipped);
+      else link.removeAttribute("tabindex");
       link.removeAttribute("data-review-skipped");
     }
     // During refresh the same review can have a different slug or a shortened

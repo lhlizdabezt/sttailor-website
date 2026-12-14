@@ -1,5 +1,6 @@
 import { clientCareFailures } from "./client-care-contract.mjs";
 import { matchesWidgetPolicy } from "./verify-widget-policy.mjs";
+import { verifyMarkdownLinks } from "./verify-markdown-links.mjs";
 import { businessProfileFailures, hasContactIntroduction, hasOfficialDiscoveryProfiles, showroomMapFailures } from "./business-profile-contract.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -374,6 +375,7 @@ function verifyGuideAccess({ headers, url }) {
 }
 
 const robots = await fetchWithRetry(`${origin}/robots.txt`, { redirect: "manual" });
+await verifyMarkdownLinks(origin);
 verifyGuideAccess(robots);
 const robotsText = await readUtf8(robots, "/robots.txt");
 const disclosure = await fetchWithRetry(`${origin}/.well-known/security.txt`);

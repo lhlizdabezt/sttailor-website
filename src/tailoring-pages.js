@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/mang-set-so-mi-bi-son/",
+    source: "GuideFrayedShirtCuffs.html",
+    labels: ["Frayed shirt cuffs", "Măng sét sơ mi bị sờn"],
+    title: "Repairing or Replacing Frayed Shirt Cuffs | S.T Tailor",
+    description: "Bring your shirt and any spare fabric to S.T Tailor in Ho Chi Minh City. Compare cuff repairs, cloth matching and sleeve length before choosing a finish.",
+    descriptionVi: "Mang sơ mi và vải dư đến S.T Tailor tại TP.HCM để kiểm tra mép măng sét bị sờn, đối chiếu màu vải và thử chiều dài tay áo trước khi sửa hoặc thay mới.",
+    image: "/media/2026/12/st-tailor-white-pleated-shirt-cuff-fold.webp",
+    imageAlt: "Side view of a white dress shirt cuff held in a loop, with a fine weave along the folded edge. | Măng sét sơ mi lễ phục trắng nhìn nghiêng, uốn thành vòng để lộ vân dệt nhỏ ở mép gập."
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/quan-tay-bi-mon-mat-trong-dui/",
+    source: "GuideTrouserWear.html",
+    labels: ["Wear on the inner thigh of suit trousers", "Quần tây bị mòn ở mặt trong đùi"],
+    title: "Repairing Worn Inner Thighs on Suit Trousers | S.T Tailor",
+    description: "Learn how S.T Tailor checks thinning trouser cloth, what a reinforcement may look like and how to test the repair when seated or walking.",
+    descriptionVi: "Tìm hiểu cách S.T Tailor kiểm tra chỗ vải mỏng ở mặt trong đùi quần tây, độ lộ của phần gia cố và cách thử lại khi đi hoặc ngồi.",
+    image: "/media/2026/12/st-tailor-deep-green-trousers-from-pocket-to-knee.webp",
+    imageAlt: "Front view of deep green trousers from the jacket hem to below the knees, with the client’s left hand in a pocket. | Quần xanh lá đậm nhìn từ trước, từ lai áo khoác xuống dưới đầu gối, khi khách đặt tay trái vào túi quần."
+  },
+  {
     route: "/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/",
     source: "GuideStageFitting.html",
     labels: ["Fitting a jacket with a lapel microphone", "Thử áo khoác với micro cài ve"],
