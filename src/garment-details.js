@@ -1,5 +1,127 @@
 const studies = [
   {
+    route: "/du-an/mat-tien-nha-may-le-thanh-ton/tu-loi-di-den-cua-phong-thu/",
+    section: "client-work",
+    album: "showroom",
+    labels: ["From the fabric aisle to the first-floor showroom", "Từ lối đi giữa các kệ vải đến nhà may trên lầu một"],
+    title: "Finding S.T Tailor Upstairs at 258 Lê Thánh Tôn",
+    description: "See the cloth aisle, the turn in the wooden staircase and the glass door to S.T Tailor on the first floor at 258 Lê Thánh Tôn, Ho Chi Minh City.",
+    summary: ["Once you find number 258 on Lê Thánh Tôn, look for the aisle between the fabric shelves. The wooden stairs lead up to S.T Tailor on the first floor.", "Khi đến số 258 Lê Thánh Tôn, bạn hãy tìm lối đi giữa hai dãy kệ vải. Cầu thang gỗ dẫn lên nhà may S.T Tailor ở lầu một."],
+    details: [
+      ["From the street to the stairs",
+        "Từ mặt đường đến cầu thang",
+        "The cloth rolls on the ground floor are a useful landmark. Walk along the aisle towards the stairs. The dark wooden treads change direction at the landing. If you need help with the stairs or a garment bag, please call before setting out so we can discuss the entrance with you.",
+        "Những cuộn vải ở tầng trệt là dấu hiệu dễ nhận ra khi mới bước vào. Bạn đi dọc lối giữa các kệ vải để đến cầu thang. Các bậc gỗ sẫm màu đổi hướng ở chiếu nghỉ. Nếu cần hỗ trợ khi lên cầu thang hoặc mang túi đựng trang phục, bạn hãy gọi trước khi đến để nhà may cùng bạn thu xếp."],
+      ["At the glass door",
+        "Đến cửa kính trên lầu",
+        "Through the glass you can see jackets on the left and chairs further inside. The display changes as garments come and go. If you are meeting someone for a fitting, the first-floor door makes an easy place to meet.",
+        "Qua lớp kính, bạn có thể thấy áo khoác treo bên trái và ghế ngồi phía trong. Trang phục trưng bày có thể thay đổi theo từng hôm. Nếu có người đi cùng đến buổi thử đồ, bạn có thể hẹn gặp ngay trước cửa kính ở lầu một."]
+    ],
+    related: ["/du-an/mat-tien-nha-may-le-thanh-ton/", "/lien-he/loi-vao-nha-may/", "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/", "/lien-he/"],
+    photoCollectionHeading: ["Three landmarks on the way upstairs", "Ba dấu hiệu nhận biết trên đường lên nhà may"],
+    photos: [
+      ["/media/2026/12/st-tailor-aisle-of-coloured-fabrics-near-the-stairs.webp",
+        "Colourful rolls of cloth line the ground-floor aisle beside a stand of scarves.",
+        "Những cuộn vải nhiều màu xếp dọc lối đi ở tầng trệt, cạnh giá treo khăn."],
+      ["/media/2026/12/st-tailor-wooden-stairs-turning-to-the-first-floor.webp",
+        "Dark wooden steps turn at a landing beside a pale wall on the way to the first floor.",
+        "Các bậc thang gỗ sẫm màu đổi hướng ở chiếu nghỉ sát bức tường sáng màu trên lối lên lầu một."],
+      ["/media/2026/12/st-tailor-jacket-rail-through-glass-showroom-door.webp",
+        "Through the glass door, jackets hang to the left of the aisle with chairs by the curtains at the back.",
+        "Nhìn qua cửa kính thấy áo khoác treo bên trái lối đi và ghế đặt gần rèm ở cuối phòng."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/so-mau-lanh-va-am-tren-cuon/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["Comparing warm and cool colours on the roll", "So sánh gam màu ấm và lạnh trên cuộn vải"],
+    title: "Warm and Cool Fabric Colours on the Roll | S.T Tailor",
+    description: "Compare ivory with pale blue, fuchsia with apricot and red with navy. See how neighbouring colours on a fabric rack can guide a choice of cloth.",
+    summary: ["An ivory roll looks warmer beside pale blue. A narrow band of apricot brings out the cooler pink in fuchsia. The shelf offers a first glimpse of how two fabrics might look together.", "Cuộn vải màu ngà trông ấm hơn khi đặt cạnh xanh nhạt. Bên dải màu cam mơ, sắc hồng cánh sen lại có vẻ lạnh hơn. Nhìn các cuộn vải trên cùng một kệ, bạn có thể hình dung hai màu sẽ phối với nhau ra sao."],
+    details: [
+      ["Bring a colour you already wear",
+        "Mang theo một màu bạn thường mặc",
+        "If you are choosing cloth for a jacket, bring a shirt you wear often. Lay the collar against two rolls under the same light. An ivory collar may pick up the warmth of a tan cloth or stand out more clearly against navy.",
+        "Khi chọn vải may áo khoác, bạn có thể mang theo chiếc sơ mi hay mặc. Lần lượt đặt cổ áo cạnh hai cuộn vải dưới cùng một nguồn sáng. Cổ áo màu ngà có thể tiệp với tông ấm của vải nâu nhạt hoặc nổi bật hơn trên nền navy."],
+      ["Try a small accent first",
+        "Thử một mảng màu nhỏ trước",
+        "Red and turquoise occupy whole rows on the rack. For a scarf or a pocket square, fold the brighter cloth until only a narrow edge shows against the main colour. Step back to see how much of that edge you want in view.",
+        "Trên kệ, màu đỏ và xanh ngọc trải rộng trên cả cuộn vải. Nếu định dùng màu tươi làm khăn choàng hoặc khăn túi ngực, hãy gấp vải sao cho chỉ một dải nhỏ lộ ra trên nền màu chính. Lùi lại vài bước để xem nên để lộ bao nhiêu là vừa mắt."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/du-an/chon-vai-cung-khach/xem-mau-vai-tren-mang-lon/", "/chon-vai-may-do/lua-viet-nam/"],
+    photoCollectionHeading: ["Three colour pairings on the shelf", "Ba cách phối màu trên kệ vải"],
+    photos: [
+      ["/media/2026/12/st-tailor-pale-blue-patterned-cloth-below-ivory-rolls.webp",
+        "Pale blue fabrics with small patterns lie beneath rolls of ivory and olive cloth.",
+        "Vải xanh nhạt có hoa văn nhỏ nằm dưới các cuộn vải màu ngà và xanh ô liu."],
+      ["/media/2026/12/st-tailor-fuchsia-and-apricot-beneath-a-burgundy-roll.webp",
+        "Fuchsia cloth sits between a burgundy roll and a length of apricot fabric.",
+        "Cuộn vải hồng cánh sen nằm giữa vải đỏ rượu vang và vải màu cam mơ."],
+      ["/media/2026/12/st-tailor-red-navy-and-turquoise-on-the-cloth-rack.webp",
+        "A roll of navy fabric separates bright red from turquoise, with ivory cloth just below.",
+        "Cuộn vải xanh navy nằm giữa hai cuộn đỏ tươi và xanh ngọc, ngay dưới là vải màu ngà."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-ve-va-lop-lot/khuyet-ve-va-van-vai-toi-mau/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A lapel buttonhole and the grain of dark cloth", "Khuyết ve áo và vân vải sẫm màu"],
+    title: "A Tonal Lapel Buttonhole on a Dark Jacket | S.T Tailor",
+    description: "Look closely at the dark stitching below a jacket notch and the fine ridges in charcoal cloth. Compare thread and texture when choosing a lapel finish.",
+    summary: ["A fingertip lifts the lapel and a short line of dark stitching comes into view. A second close-up shows the fine ridges that catch the light at a fold.", "Khi đầu ngón tay nâng ve áo lên, một đường chỉ sẫm màu ngắn hiện ra. Ảnh cận cảnh thứ hai cho thấy những gân vải mảnh bắt sáng ở nếp gấp."],
+    details: [
+      ["Just below the notch",
+        "Ngay dưới góc ve",
+        "The buttonhole sits below the point where the collar meets the lapel. Its thread is close in colour to the jacket. The red lining catches the eye first, then the raised stitches become easier to see as the lapel tilts.",
+        "Khuyết nằm ngay dưới chỗ cổ áo gặp ve áo. Màu chỉ gần với màu vải ngoài. Thoạt nhìn, lớp lót đỏ nổi bật hơn cả. Khi ve áo hơi nghiêng, bạn sẽ thấy rõ các mũi chỉ nổi quanh khuyết."],
+      ["Compare the thread across a fold",
+        "So màu chỉ trên nếp gấp",
+        "On a ridged cloth, the same thread can look lighter on one side of a fold than on the other. Lay a short length across a folded swatch, then turn it towards the window. This is a good way to decide how distinct the buttonhole should be.",
+        "Trên vải có gân, cùng một sợi chỉ có thể trông sáng hơn ở một bên nếp gấp. Hãy đặt một đoạn chỉ ngang mẫu vải đã gấp rồi xoay về phía cửa sổ. Bạn sẽ dễ chọn được màu chỉ để khuyết ve nổi bật vừa ý."]
+    ],
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/du-an/chi-tiet-ve-va-lop-lot/mau-do-o-ve-va-lai-ao/", "/cam-nang-may-do/chon-ve-ao-khoac/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/"],
+    photoCollectionHeading: ["Stitching and surface texture", "Đường chỉ và bề mặt vải"],
+    photos: [
+      ["/media/2026/12/st-tailor-red-lining-along-a-dark-lapel.webp",
+        "A hand lifts a dark notched lapel to show its stitched buttonhole beside the red jacket lining.",
+        "Bàn tay nâng ve chữ K sẫm màu, để lộ đường chỉ quanh khuyết ve bên cạnh lớp lót đỏ."],
+      ["/media/2026/12/st-tailor-fine-grain-of-charcoal-jacket-cloth.webp",
+        "Fine raised lines run across the charcoal cloth and curve at the folded edge.",
+        "Những đường gân mảnh chạy ngang mặt vải xám than rồi uốn theo mép gấp."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-hong-nhat-soc-min/nep-khuy-va-soc-doc/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["Pink stripes at the collar and button line", "Sọc hồng trên cổ áo và dọc nẹp khuy"],
+    title: "Fine Pink Shirt Stripes at the Collar and Placket | S.T Tailor",
+    description: "Two close views of a pale pink tailored shirt show where the stripes change direction at the shoulder and how a light button sits against the placket.",
+    summary: ["The stripes run across the back yoke and turn down the shirt front. A pale button sits over the narrow lines of pink and white.", "Sọc chạy ngang cầu vai sau và xuôi dọc thân trước. Trên nẹp áo, chiếc khuy sáng màu nằm giữa những đường sọc hồng trắng mảnh."],
+    details: [
+      ["Follow the shoulder seam",
+        "Nhìn theo đường ráp vai",
+        "Start at the seam beside the collar. The bands of pink on the yoke meet the upright stripes on the front. If you often wear your shirt open at the neck, look at this junction with the collar folded as you usually wear it.",
+        "Bắt đầu từ đường ráp vai cạnh cổ áo. Các sọc hồng trên cầu vai gặp những đường sọc dọc ở thân trước. Nếu thường mở khuy cổ, bạn hãy bẻ cổ áo như khi mặc hằng ngày rồi nhìn chỗ hai hướng sọc gặp nhau."],
+      ["Choose the button against the stripe",
+        "Chọn khuy trên nền sọc",
+        "The rim of the light button casts a small shadow on the placket. To compare two finishes, set both buttons on the striped cloth. Look first from close up, then from across the fitting room to see which one draws your eye.",
+        "Viền chiếc khuy sáng màu đổ một bóng nhỏ lên nẹp áo. Khi phân vân giữa hai mẫu khuy, bạn hãy đặt cả hai lên vải sọc. Nhìn gần rồi lùi ra phía bên kia phòng thử để xem mẫu nào dễ thu hút ánh nhìn hơn."]
+    ],
+    related: ["/san-pham/so-mi-hong-nhat-soc-min/", "/san-pham/so-mi-hong-nhat-soc-min/co-ao-duoi-ao-khoac-navy/", "/san-pham/so-mi-trang-co-mo-rong/nep-khuy-ao-so-mi/", "/dich-vu/so-mi-may-do/"],
+    photoCollectionHeading: ["The shoulder seam and a single button", "Đường ráp vai và chiếc khuy trên nẹp áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-pink-shirt-stripes-at-the-shoulder-seam.webp",
+        "Fine pink stripes change direction where the yoke meets the shirt front beside the open collar.",
+        "Sọc hồng mảnh đổi hướng ở đường ráp giữa cầu vai và thân trước, ngay cạnh cổ áo mở."],
+      ["/media/2026/12/st-tailor-pale-button-on-fine-pink-stripes.webp",
+        "A small pale button casts a shadow across the narrow pink and white stripes on the shirt placket.",
+        "Chiếc khuy nhỏ sáng màu đổ bóng lên các sọc hồng trắng mảnh trên nẹp sơ mi."]
+    ]
+  },
+  {
     route: "/du-an/lay-so-do-may-suit/vi-tri-cap-va-vong-mong/",
     section: "fittings",
     album: "appointments",

@@ -3,6 +3,7 @@ const widget = document.querySelector(".st-tripadvisor__widget");
 const fallback = widget.querySelector(".st-tripadvisor__fallback");
 const previewStatus = widget.querySelector(".st-tripadvisor__fallback-note");
 const unavailableNote = widget.querySelector("[data-review-unavailable]");
+const updatingNote = widget.querySelector("[data-review-updating]");
 const listing = fallback.href;
 const listingOrigin = new URL(listing).origin;
 const listingId = new URL(listing).pathname.match(/-d(\d+)\b/)?.[1];
@@ -93,7 +94,9 @@ window.addEventListener("blur", () => { readingLink = null; });
 document.addEventListener("pointerdown", () => { readingLink = null; }, true);
 
 function keepReviewPosition(heading, titles) {
-  if (!readingLink || !document.hasFocus()) return;
+  // The vendor can empty the list in one frame and replace it in another.
+  // Keep the identity until a replacement arrives or the visitor moves on.
+  if (!readingLink || !titles.length || !document.hasFocus()) return;
   const active = document.activeElement;
   if (active !== readingLink.link && active !== document.body) {
     readingLink = null;
@@ -106,7 +109,6 @@ function keepReviewPosition(heading, titles) {
   // Reattaching the exact same link can also reset focus to the body.
   if (sameReview?.link === link && active === link) return;
   readingLink = null;
-  if (!titles.length) return;
   // Never give a different client's review the focus of the removed link.
   (sameReview?.link ?? heading).focus({ preventScroll: true });
 }
@@ -304,9 +306,12 @@ function updateWidget() {
   if (hasReviews) {
     window.clearTimeout(providerDeadline);
     providerUnavailable = false;
+    if (isEmbedded && !hadReviews) previewStatus.replaceChildren();
   } else if (hadReviews) {
     // The provider can replace its review list asynchronously. Give it time
-    // to repopulate before switching a previously loaded preview to retry.
+    // to repopulate. About keeps the frame on screen while it owns focus,
+    // so a visitor inside it needs a local announcement during this gap.
+    if (isEmbedded) previewStatus.replaceChildren(updatingNote.content.cloneNode(true));
     armProviderDeadline();
   }
   // This feed contains titles. Keep the bilingual heading precise even when
@@ -437,6 +442,7 @@ function scheduleWidgetUpdate() {
 
 function showUnavailableNotice() {
   window.clearTimeout(providerDeadline);
+  if (!hasReviews) readingLink = null;
   providerUnavailable = true;
   shareReviewStatus();
 }

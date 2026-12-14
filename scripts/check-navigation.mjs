@@ -88,7 +88,7 @@ test("crossing the layout breakpoint resets the menu and keeps desktop links ava
   assert.equal(menu.nav.inert, true);
 });
 
-function pageSearch() {
+function pageSearch(onIndex = () => {}) {
   let tool;
   const element = { addEventListener() {}, replaceChildren() {}, value: "" };
   const records = [
@@ -99,11 +99,20 @@ function pageSearch() {
     ["/lien-he/", "Contact", "Liên hệ"],
     ["/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/", "Checking colour", "Đối chiếu màu vải"]
   ];
+  const anchors = records.map(([pathname, en, vi]) => ({
+    pathname, firstChild: { textContent: en }, querySelector: () => ({ textContent: vi })
+  }));
   const directory = {
-    ...element, closest() { return directory; }, querySelector() { return directory; },
-    querySelectorAll: () => records.map(([pathname, en, vi]) => ({
-      pathname, firstChild: { textContent: en }, querySelector: () => ({ textContent: vi })
-    }))
+    ...element, closest() { return directory; },
+    querySelector(selector) {
+      if (!selector.startsWith(".st-paths > a[")) return directory;
+      return anchors.find(link => selector === `.st-paths > a[href="${link.pathname}"]`) ?? null;
+    },
+    querySelectorAll(selector) {
+      assert.equal(selector, ".st-paths > a");
+      onIndex();
+      return anchors;
+    }
   };
   const document = {
     querySelector: selector => selector === "[data-directory-finder]" ? directory : null,
@@ -113,6 +122,19 @@ function pageSearch() {
   runInNewContext(source, { document, window: { addEventListener() {} } });
   return query => tool.execute({ query });
 }
+
+test("pasted links resolve before keyword indexing and repeated searches reuse the index", () => {
+  let scans = 0;
+  const find = pageSearch(() => scans++);
+  for (const value of ["/dam", "/dam/index.html", "https://sttailor.com/dam/index.md?ref=visit#dress"]) {
+    assert.equal(find(value).pages[0].vi, "Đầm đỏ");
+  }
+  assert.equal(scans, 0);
+  assert.equal(find("/missing/").total, 0);
+  assert.equal(find('/missing"]app/').total, 0);
+  assert.equal(find("dress").total, 1);
+  assert.equal(scans, 1);
+});
 
 test("directory and assistant retain Vietnamese meaning with optional tone marks", () => {
   const find = pageSearch();

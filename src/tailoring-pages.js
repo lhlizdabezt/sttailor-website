@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/",
+    source: "GuideSilkSnag.html",
+    labels: ["A pulled thread in silk", "Khi lụa bị rút sợi"],
+    title: "A Pulled Thread in Silk Satin | S.T Tailor Aftercare",
+    description: "A loop has caught on your silk sleeve. See what to leave untouched, how to photograph the weave and what a tailor can check before attempting a repair.",
+    descriptionVi: "Nếu tay áo lụa bị móc sợi, hãy giữ nguyên vòng sợi và chụp lại mặt vải. Tìm hiểu cách nhà may kiểm tra vết rút trước khi đề xuất cách sửa.",
+    image: "/media/2026/11/st-tailor-mulberry-satin-silk-purple-shirt-and-shorts.webp",
+    imageAlt: "A purple floral silk satin shirt and matching shorts on wooden hangers. | Sơ mi lụa satin hoa tím và quần short cùng họa tiết trên hai móc gỗ."
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/xa-lai-quan-tay/",
+    source: "GuideLengthenTrousers.html",
+    labels: ["Letting down a trouser hem", "Xả lai quần tây"],
+    title: "Can Suit Trousers Be Lengthened? | S.T Tailor",
+    description: "Bring your trousers and shoes to S.T Tailor in Ho Chi Minh City. Check the fabric inside each hem, the old fold and the new length before you decide.",
+    descriptionVi: "Muốn quần tây dài thêm? Mang quần và giày đến S.T Tailor tại TP.HCM để kiểm tra vải chừa trong lai, nếp gấp cũ và thử chiều dài mới.",
+    image: "/media/2026/12/st-tailor-friends-straighten-an-ivory-trouser-hem.webp",
+    imageAlt: "A man in a charcoal suit straightens his friend’s ivory trouser hem above a black loafer. | Người mặc suit xám than chỉnh lại lai quần màu ngà của bạn ngay trên đôi giày lười đen."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/len-lai-dam-theu/",
     source: "GuideEmbroideredHem.html",
     labels: ["Shortening an embroidered dress", "Lên lai đầm thêu"],

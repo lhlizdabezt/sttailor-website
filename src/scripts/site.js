@@ -98,6 +98,10 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/du-an/mat-tien-nha-may-le-thanh-ton/tu-loi-di-den-cua-phong-thu/": "showroom entrance stairs glass door first floor wooden staircase 258 cầu thang gỗ cửa kính lối lên lầu 1",
+    "/du-an/thu-vien-vai/so-mau-lanh-va-am-tren-cuon/": "warm cool colours swatches fabric rolls tông nóng lạnh sổ mẫu cuộn vải",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/": "silk snag pulled thread silk satin loop repair móc sợi xước vải lụa satin bị rút sợi",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/xa-lai-quan-tay/": "lengthen suit pants let down trouser hems turn-ups fold kéo dài xả gấu quần tây lai lật chừa vải",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/len-lai-dam-theu/": "shorten formal dress embroidered hem alteration lên lai váy dạ hội sửa đầm thêu gấu váy",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-khuyet-ao-khoac/": "repair loose buttonhole frayed button thread khuyết nút áo khoác bị rộng bung chỉ tuột khuy",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/mang-set-so-mi-bi-son/": "repair worn shirt cuffs replacement folded edge buttonhole thay sửa cổ tay áo sơ mi bị sờn mép khuyết nút",
@@ -161,24 +165,32 @@ if (directoryFinder) {
     status.replaceChildren(message, " ", translatedStatus);
   };
 
+  const readEntry = (item) => ({
+    item, path: item.pathname, en: item.firstChild.textContent.trim(),
+    vi: item.querySelector("[lang='vi']").textContent.trim()
+  });
+
   // Both the visible finder and browser assistants use the links in this
   // document. Queries never leave the browser or depend on a remote index.
   const findPages = (value) => {
     const path = directoryPath(value);
+    // A pasted canonical link (including index.md) needs only one title.
+    // Only site slugs are safe to interpolate in the attribute selector.
+    if (path && /^\/(?:[a-z0-9-]+\/)*$/.test(path)) {
+      const target = groups.querySelector(`.st-paths > a[href="${path}"]`);
+      if (target) return [readEntry(target)];
+    }
     const query = searchable(path ?? value);
-    if (!path && !query) return [];
+    if (!query) return [];
 
     pages ??= [...groups.querySelectorAll(".st-paths > a")].map((link) => {
-      const en = link.firstChild.textContent.trim();
-      const vi = link.querySelector("[lang='vi']").textContent.trim();
-      const fields = [en, vi, link.pathname].map(searchable);
-      const hint = directoryHints[link.pathname] ?? "";
+      const entry = readEntry(link);
+      const fields = [entry.en, entry.vi, entry.path].map(searchable);
+      const hint = directoryHints[entry.path] ?? "";
       if (hint) fields.push(searchable(hint));
-      const original = new Set(spellings(vi + " " + hint));
-      return { item: link, en, vi, path: link.pathname, fields, original, words: fields.join(" ").split(" ") };
+      const original = new Set(spellings(entry.vi + " " + hint));
+      return { ...entry, fields, original, words: fields.join(" ").split(" ") };
     });
-    const exactPage = pages.find((page) => page.path === path);
-    if (exactPage) return [exactPage];
     const matchRank = ({ fields }) => {
       if (fields.includes(query)) return 0;
       if (fields.some((field) => field.startsWith(`${query} `))) return 1;
@@ -187,10 +199,14 @@ if (directoryFinder) {
     };
     const terms = [...new Set(query.split(" "))];
     const exactWords = path ? [] : spellings(value);
-    const found = pages.filter(({ words, original }) =>
-      query && exactWords.every(word => original.has(word)) &&
-      terms.every((term) => words.some((word) => word.startsWith(term))));
-    return found.sort((left, right) => matchRank(left) - matchRank(right));
+    // Each hit is ranked once. Within each rank keep the directory order.
+    const ranks = [[], [], [], []];
+    for (const page of pages) {
+      if (!exactWords.every(word => page.original.has(word))) continue;
+      if (!terms.every(term => page.words.some(word => word.startsWith(term)))) continue;
+      ranks[matchRank(page)].push(page);
+    }
+    return ranks.flat();
   };
 
   const updateDirectory = () => {

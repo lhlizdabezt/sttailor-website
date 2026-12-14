@@ -77,7 +77,7 @@ export const galleryAlbums = [
       "Start with the collar and cuff, then follow the placket and the line of the shirt hem. Folded shirts show the reverse of the cuff and concealed checked trim. Photographs on the wearer show how the sleeve falls from the shoulder. In the crimson and petrol-blue series, look at how the motifs meet the shoulder seam and follow the curved hem.",
       "Bắt đầu từ cổ áo và măng sét rồi quan sát nẹp khuy cùng đường lai sơ mi. Ảnh áo gấp cho thấy mặt trong măng sét và phần viền ca rô giấu bên trong. Ảnh trên người mặc thể hiện độ rủ của tay áo từ vai xuống. Trong các bộ ảnh sơ mi đỏ thẫm và xanh cổ vịt, hãy quan sát họa tiết ở đường ráp vai và dọc đường lai cong."
     ],
-    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mang-set-ban-rong/", "/san-pham/so-mi-xanh-xam-nep-mo/mau-vai-qua-guong/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/so-mi-so-vin-khi-di-lai/", "/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/", "/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
+    related: ["/san-pham/so-mi-hong-nhat-soc-min/nep-khuy-va-soc-doc/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mang-set-ban-rong/", "/san-pham/so-mi-xanh-xam-nep-mo/mau-vai-qua-guong/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/so-mi-so-vin-khi-di-lai/", "/san-pham/so-mi-le-phuc-xep-ly/co-ao-va-nep-ly/", "/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/", "/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/san-pham/so-mi-mau-nga-co-nhon/lai-ao-khi-mac-ngoai/", "/san-pham/so-mi-xanh-co-vit-hoa-tiet/phoi-so-mi-hoa-tiet-nho/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/gallery/quan-tay/"]
   },
   {
     id: "trousers",
@@ -107,7 +107,7 @@ export const galleryAlbums = [
       "Basting stitches show how a jacket takes shape before the final seams are sewn. Follow the curve of the sleeve head at the shoulder, then trace the seam down to the cuff buttons. Compare the roll of a finished lapel with the straight edge of a jetted pocket. The lining album shows the work inside the jacket.",
       "Đường chỉ lược cho thấy áo khoác dần thành hình trước khi thợ may ráp cố định. Hãy nhìn theo đường cong của đầu tay áo ở vai rồi lần theo đường ráp đến hàng khuy ở cửa tay. Đối chiếu độ cuộn của ve áo đã hoàn thiện với mép thẳng của túi viền. Album lớp lót cho thấy cách hoàn thiện mặt trong áo."
     ],
-    related: [navySleeveSeam, blackSuitLapel, "/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/khuyet-ve-va-van-vai-toi-mau/", navySleeveSeam, blackSuitLapel, "/gallery/lop-lot-va-tui-trong/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/du-an/duong-luoc-tren-ao-khoac/", "/san-pham/ao-khoac-xam-ve-chu-k/khuyet-tren-ve-ao/", "/san-pham/ao-khoac-den-lot-do/tui-trong-vien/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/"]
   },
   {
     id: "jacket-linings",
@@ -137,7 +137,7 @@ export const galleryAlbums = [
       "Compare the scale of a weave in a swatch with its appearance across a larger piece of cloth. In the Perennial book from Vitale Barberis Canonico, look for the fine stripes on grey and navy. The showroom also uses silk and lining samples to show how colour and drape work together.",
       "So sánh kích thước vân dệt trên mẫu nhỏ với cách vân hiện ra trên một mảng vải lớn. Trong sổ mẫu Perennial của Vitale Barberis Canonico, hãy để ý những đường sọc mảnh trên nền xám và navy. Nhà may còn dùng mẫu lụa và vải lót để bạn xem màu sắc thay đổi thế nào theo độ rủ của vải."
     ],
-    related: ["/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/du-an/chi-tiet-ve-va-lop-lot/vien-tui-tren-hai-nen-lot/", "/du-an/buoi-tu-van-may-do/doi-chieu-ma-vai/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
+    related: ["/du-an/thu-vien-vai/so-mau-lanh-va-am-tren-cuon/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/du-an/chi-tiet-ve-va-lop-lot/vien-tui-tren-hai-nen-lot/", "/du-an/buoi-tu-van-may-do/doi-chieu-ma-vai/", "/chon-vai-may-do/vai-len-y/", "/chon-vai-may-do/lua-viet-nam/", "/du-an/thu-vien-vai/phoi-len-y-va-lua-viet/", "/du-an/thu-vien-vai/doc-thong-tin-tren-bien-vai/", "/chon-vai-may-do/vai-suit-cho-thoi-tiet-nong-am/", "/du-an/chon-vai-cung-khach/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
   },
   {
     id: "fitting",
@@ -227,7 +227,7 @@ export const galleryAlbums = [
       "Follow the photographs from the street entrance at 258 Le Thanh Ton to the first-floor showroom. At the consultation table, compare samples from the cloth wall with finished jackets on the rail. On the navy jacket, see how the yellow pocket square picks up a small patch of colour in the patterned tie.",
       "Theo ảnh từ lối vào ở mặt đường số 258 Lê Thánh Tôn lên nhà may tại lầu 1. Ở bàn tư vấn, bạn có thể so mẫu vải lấy từ tủ với những chiếc áo khoác đã may xong trên giá. Trên áo khoác xanh navy, chiếc khăn túi ngực màu vàng cùng tông với một chi tiết nhỏ trên cà vạt họa tiết."
     ],
-    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/ma-no-canh-va-phom-ao/", geometricTieReverse, greyJacketDottedTie, "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/du-an/buoi-tu-van-may-do/", "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
+    related: ["/du-an/mat-tien-nha-may-le-thanh-ton/tu-loi-di-den-cua-phong-thu/", "/du-an/khong-gian-trung-bay-le-thanh-ton/ma-no-canh-va-phom-ao/", geometricTieReverse, greyJacketDottedTie, "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-va-khan-vang/", "/du-an/buoi-tu-van-may-do/", "/lien-he/#loi-vao-nha-may", "/lien-he/loi-vao-nha-may/", "/lien-he/"]
   }
 ].map(({ slug, ...album }) => ({ ...album, route: `${galleryRoute}${slug}/` }));
 

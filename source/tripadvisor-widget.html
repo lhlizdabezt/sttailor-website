@@ -50,6 +50,14 @@
     .st-tripadvisor__fallback-note { grid-area: 2 / 1; margin: 0; color: var(--review-ink-soft); text-align: center; font-size: 16px; }
     .st-tripadvisor__fallback-note:not(:empty) { margin-block-start: 10px; }
     .st-tripadvisor__fallback-note [lang="vi"] { display: block; margin-block-start: 4px; font: 400 .94em/1.5 var(--review-vietnamese); }
+    [data-embedded] .st-tripadvisor__fallback-note:not(:empty) {
+      justify-self: center;
+      margin-block: 0;
+      padding-block: 1em;
+      border-block: 1px solid var(--review-rule);
+      max-inline-size: 28ch;
+      text-wrap: balance;
+    }
     .st-tripadvisor__fallback img { justify-self: center; }
     .st-tripadvisor__fallback:hover { background: #eed9bd; }
     .st-tripadvisor__widget :is(a, h2):focus-visible { outline: 2px solid #6c371e !important; outline-offset: 2px !important; }
@@ -405,6 +413,7 @@
       <span lang="vi">Đọc đánh giá trên Tripadvisor</span>
     </a>
     <p class="st-tripadvisor__fallback-note" role="status" aria-atomic="true"></p>
+    <template data-review-updating>Updating the latest reviews…<span lang="vi">Đang cập nhật các đánh giá mới nhất…</span></template>
     <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
     <p id="st-tripadvisor-listing-context" hidden>Official S.T Tailor listing on Tripadvisor. <span lang="vi">Trang chính thức của S.T Tailor trên Tripadvisor.</span></p>
     <p id="st-tripadvisor-review-context" hidden>Read this review on Tripadvisor. <span lang="vi">Đọc bài đánh giá này trên Tripadvisor.</span></p>

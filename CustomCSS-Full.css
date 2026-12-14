@@ -12270,9 +12270,9 @@ html body .st-lux-text-link:focus-visible {
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(2rem, 1.625rem + .9vw, 2.4375rem);
+  --st-eyebrow-size: clamp(2.0625rem, 1.6875rem + .9vw, 2.5rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
-  --st-language-gap: clamp(12px, 1.25vw, 18px);
+  --st-language-gap: clamp(14px, 1.4vw, 20px);
   --st-control-label-size: 1rem;
   --st-control-translation-size: .9375rem;
   --st-control-outline: #795035;
@@ -12427,6 +12427,10 @@ html body .st-service-booking__inner {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.5vw, 32px) !important;
+}
+html body .st-service-booking .st-page-kicker {
+  letter-spacing: .035em !important;
+  overflow-wrap: anywhere;
 }
 html body .st-service-booking h2 { max-width: none; }
 html body .st-service-booking h2 > [lang="vi"] { display: block; margin-block-start: 8px; }
@@ -13087,7 +13091,7 @@ html body :is(.stpr-card__copy, .st-showcase--client-care .st-showcase-card__cop
 #main-content .st-tripadvisor__retry:focus-visible { outline: 3px solid #764225; outline-offset: 3px; }
 .st-tripadvisor__frame {
   /* Reserve two rows of provider titles. Longer titles report their actual height. */
-  --st-review-preview-height: 414px;
+  --st-review-preview-height: 420px;
   grid-area: 1 / 1;
   display: block;
   align-self: center;
@@ -13133,10 +13137,10 @@ html body :is(.stpr-card__copy, .st-showcase--client-care .st-showcase-card__cop
   #main-content .st-tripadvisor__status:empty { display: none; }
 }
 @container st-reviews (max-width: 411px) {
-  .st-tripadvisor__frame { --st-review-preview-height: 492px; }
+  .st-tripadvisor__frame { --st-review-preview-height: 450px; }
 }
 @container st-reviews (max-width: 309px) {
-  .st-tripadvisor__frame { --st-review-preview-height: 544px; }
+  .st-tripadvisor__frame { --st-review-preview-height: 504px; }
 }
 .st-tripadvisor__actions { padding-top: 14px; border-top: 1px solid #b99672; }
 .st-tripadvisor__arrival {
@@ -14889,6 +14893,7 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
 /* Keep the same numerals and bilingual type on the payment overview and
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
+  --st-payment-link-size: 1.0625rem;
   font-family: var(--st-vietnamese);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -14907,13 +14912,14 @@ html body #main-content .st-payment-page--focused .st-page-kicker {
 html body #main-content .st-payment-page--focused .st-page-kicker > [lang="vi"] {
   display: block;
   margin-block-start: .1em !important;
+  line-height: 1.35 !important;
   font-weight: 500 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
 }
 @media (max-width: 440px) {
   html body #main-content .st-payment-page--focused .st-page-kicker {
-    font-size: clamp(1.625rem, 7.6vw, var(--st-eyebrow-size)) !important;
+    font-size: clamp(1.6875rem, 7.9vw, var(--st-eyebrow-size)) !important;
     padding-inline-start: .5em;
     line-height: 1.3 !important;
   }
@@ -14962,18 +14968,19 @@ html body #main-content .st-payment-topics a.st-showcase__action {
   border: 1px solid var(--st-control-outline);
   background: #fffaf3;
   color: #492b1b !important;
-  font: 600 var(--st-reading-size)/1.4 var(--st-vietnamese) !important;
+  font: 600 var(--st-payment-link-size)/1.4 var(--st-vietnamese) !important;
   text-decoration: none;
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-html body #main-content :is(.st-payment-help__links, .st-payment-topics) a > [lang="vi"] {
+html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .st-payment-topics) a > [lang="vi"] {
   display: block;
   margin: 0 !important;
   font-weight: 500 !important;
-  line-height: 1.45;
+  line-height: 1.45 !important;
   color: #68442e !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .st-payment-topics) a:is(:hover, :focus-visible) {
   background: #f2e2ce !important;
@@ -15199,7 +15206,7 @@ html body #main-content .st-payment-library__links a {
   border: 1px solid #8d6448;
   background: #fffaf3;
   color: #492b1b !important;
-  font: 600 var(--st-reading-size)/1.4 var(--st-vietnamese) !important;
+  font: 600 var(--st-payment-link-size)/1.4 var(--st-vietnamese) !important;
   text-wrap: pretty;
   overflow-wrap: anywhere;
   text-decoration: none !important;
@@ -15226,7 +15233,7 @@ html body #main-content .st-payment-methods__action {
   padding: 12px 16px !important;
   border-color: var(--st-control-outline) !important;
   box-shadow: none !important;
-  font: 600 var(--st-reading-size)/1.4 var(--st-vietnamese) !important;
+  font: 600 var(--st-payment-link-size)/1.4 var(--st-vietnamese) !important;
   letter-spacing: normal !important;
   text-wrap: balance;
 }
@@ -16284,6 +16291,8 @@ html body #main-content .st-prose-pair > :is([lang="en"], [lang="vi"]) {
   display: block;
   margin: 0 !important;
   min-width: 0;
+  max-inline-size: none !important;
+  justify-self: stretch;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }

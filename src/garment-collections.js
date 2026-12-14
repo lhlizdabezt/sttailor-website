@@ -290,7 +290,7 @@ export const garmentStories = [
         "Lớp lót hồng nhạt lộ ra khi lật tay áo xanh. Khi thử, hãy gập khuỷu tay để xem tay áo khoác có trượt nhẹ trên sơ mi hay không. Gập mẫu vải giúp hình dung phần màu sẽ lộ ra khi mở áo."
       ]
     ],
-    related: [liningGuide, jacketConstruction, "/san-pham/ao-khoac-navy-lot-xanh/", "/san-pham/ao-khoac-navy-lot-vang/"]
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/khuyet-ve-va-van-vai-toi-mau/", liningGuide, jacketConstruction, "/san-pham/ao-khoac-navy-lot-xanh/", "/san-pham/ao-khoac-navy-lot-vang/"]
   },
   {
     route: "/du-an/chi-tiet-theu-va-jacquard/",

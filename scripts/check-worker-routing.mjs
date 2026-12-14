@@ -836,12 +836,18 @@ test("retired tailoring pages redirect to related content and preserve campaign 
   }
 });
 
-test("retired site and suit-care feeds lead to the bilingual Atom feed in both serving modes", async () => {
+test("retired site, collection and article feeds lead to the bilingual Atom feed in both serving modes", async () => {
   const article = "10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/";
   const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
   const { redirects } = recoveryRedirects(routes, []);
   assert.match(readFileSync(new URL("../dist/updates.xml", import.meta.url), "utf8"), /<feed\b/);
-  for (const prefix of ["/", "/en/", "/" + article, "/en/" + article]) {
+  const prefixes = [
+    "/", "/en/", "/" + article, "/en/" + article,
+    "/en/the/vest-doanh-nhan/",
+    "/en/quy-trinh-may-do-vest-cao-cap-tai-s-t-tailor-dien-ra-nhu-the-nao/",
+    "/danh-muc-san-pham/jacket/",
+  ];
+  for (const prefix of prefixes) {
     for (const path of [prefix + "feed", prefix + "feed/"]) {
       assert.equal(redirects.get(path), "/updates.xml");
       for (const method of ["GET", "HEAD"]) {
@@ -855,6 +861,14 @@ test("retired site and suit-care feeds lead to the bilingual Atom feed in both s
 
 test("former Vietnamese product and editorial links retain HTML, Markdown and campaign parameters", async () => {
   for (const [oldPath, destination] of [
+    ["/en/chinh-sach-bao-mat/", "/chinh-sach-bao-mat/"],
+    ["/en/phuong-thuc-thanh-toan/", "/phuong-thuc-thanh-toan/"],
+    ["/en/dieu-khoan-dieu-kien/", "/dieu-khoan-dieu-kien/"],
+    ["/en/the/may-do-vest-cao-cap/", "/dich-vu/suit-may-do/"],
+    ["/dich-vu-may-do-cao-cap/", "/dich-vu/"],
+    ["/product-category/blazer/blazer-men/", "/dich-vu/ao-khoac-may-do/"],
+    ["/shop-listing/", "/san-pham/"],
+    ["/san-pham/ao-khoac-mau-nga/vai-sau-va-khuy-tay/", "/du-an/chi-tiet-khong-gian-nha-may/anh-sang-tren-vai-va-tay-ao/"],
     ["/en/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/", "/bao-quan-giat-la/"],
     ["/en/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],
     ["/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],

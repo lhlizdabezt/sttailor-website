@@ -216,7 +216,7 @@ const collections = [
     details: [
       ["Find the first-floor showroom", "Nhận ra nhà may ở tầng một", "Look for the tailoring lettering across the slatted frontage above the street-level shops. The projecting signs are easier to see from the pavement. Use the entrance photos on Contact to locate the stairs after you reach 258 Lê Thánh Tôn.", "Hãy tìm dòng chữ may đo trên mặt tiền nan gỗ phía trên các cửa hàng tầng trệt. Biển hiệu nhô ra dễ thấy hơn khi đứng trên vỉa hè. Khi đến số 258 Lê Thánh Tôn, xem ảnh lối vào ở trang Liên hệ để tìm cầu thang."]
     ],
-    related: ["/lien-he/", "/du-an/khong-gian-trung-bay-le-thanh-ton/", "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/"]
+    related: ["/du-an/mat-tien-nha-may-le-thanh-ton/tu-loi-di-den-cua-phong-thu/", "/lien-he/", "/du-an/khong-gian-trung-bay-le-thanh-ton/", "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/"]
   },
   {
     id: "trung-bay-le-thanh-ton", route: "/du-an/khong-gian-trung-bay-le-thanh-ton/", album: "showroom", section: "client-work",

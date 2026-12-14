@@ -14,6 +14,8 @@ For a conference speaker, see [how to try a lapel microphone with a jacket](http
 
 ## After collection
 
+For a loop caught on jewellery, see [a pulled thread in silk](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/). If trousers feel short, check [how the original fold and hem allowance affect lengthening](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/xa-lai-quan-tay/).
+
 If the parcel arrives wet, check [which layers to inspect before cleaning](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-uot/).
 
 If a garment looks lighter or darker than the sample, see [how to compare the cloth at home](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/). The showroom can check the original reference.
@@ -21,6 +23,8 @@ If a garment looks lighter or darker than the sample, see [how to compare the cl
 Use the guide to [missing or incorrect pieces](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/thieu-hoac-nham-mon/) for an incomplete order. For a fit concern, read [aftercare](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/) and [sending a garment for repair](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/). Check [returns and refunds](https://sttailor.com/doi-tra-hoan-tien/) before describing possible remedies.
 
 ## Tra cứu theo tình trạng đơn may
+
+Nếu vòng tay móc vào áo, xem cách xử lý khi [lụa bị rút sợi](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/). Nếu quần tây hơi ngắn, xem cách [kiểm tra vải chừa và nếp gấp trước khi xả lai](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/xa-lai-quan-tay/).
 
 Khi chuẩn bị phát biểu, xem cách [thử áo với micro cài ve](https://sttailor.com/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/). Nếu [kiện hàng bị ướt](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-bi-uot/), hãy kiểm tra từng lớp trước khi làm sạch.
 
