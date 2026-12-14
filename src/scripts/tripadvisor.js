@@ -201,6 +201,32 @@ function visibleReviewTitle(quote) {
   return title.normalize("NFC").replace(/[\u200B\u2060\uFEFF]/gu, "").replace(/\s+/gu, " ").trim();
 }
 
+const hasReviewText = title => /[\p{L}\p{N}\p{S}]/u.test(title);
+
+function currentReviewList() {
+  // The provider can leave an empty list or a complete older edition
+  // alongside the next one. Prefer the list a guest is reading, and
+  // replace it only after the provider removes its titles or hides it.
+  const lists = [...reviewSnippets.querySelectorAll(".widSSPReviews .widSSPBullet")];
+  const available = lists.filter(activeReviewNode);
+  const populated = available.filter(list => [...list.querySelectorAll(":scope > li .widSSPQuote")]
+    .some(quote => hasReviewText(visibleReviewTitle(quote))));
+  const selected = populated.find(list => list.contains(document.activeElement)) ??
+    populated.at(-1) ?? available[0];
+  for (const list of lists) {
+    list.toggleAttribute("data-review-inactive", list !== selected);
+    if (list !== selected) {
+      list.removeAttribute("aria-labelledby");
+      list.removeAttribute("aria-describedby");
+    }
+  }
+  const group = selected?.closest(".widSSPReviews");
+  for (const reviews of reviewSnippets.querySelectorAll(".widSSPReviews")) {
+    reviews.toggleAttribute("data-review-inactive", reviews !== group);
+  }
+  return selected;
+}
+
 // A CJK character occupies roughly two Latin letters. Count joined emoji
 // once, and ignore combining marks so a decomposed accent never adds a row.
 const graphemes = typeof Intl.Segmenter === "function"
@@ -237,9 +263,7 @@ function updateWidget() {
   for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) dl")) {
     if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
-  // During a refresh, the previous list may remain in the document but
-  // be hidden or inert while the replacement already has usable titles.
-  const reviewList = [...reviewSnippets.querySelectorAll(".widSSPReviews .widSSPBullet")].find(activeReviewNode);
+  const reviewList = currentReviewList();
   const reviews = reviewList?.closest(".widSSPReviews");
   // Only the active group owns the accessible heading. A provider refresh
   // may retain an inert copy of the previous group with the same ID.
@@ -256,7 +280,7 @@ function updateWidget() {
     const link = activeReviewNode(anchor) && !disabledReview(anchor) ? anchor : null;
     if (link) checkListing(link);
     const reviewId = link?.pathname.match(/-r(\d+)\b/)?.[1];
-    const empty = !/[\p{L}\p{N}\p{S}]/u.test(title) || seenReviewIds.has(reviewId);
+    const empty = !hasReviewText(title) || seenReviewIds.has(reviewId);
     if (anchor && (!link || empty)) {
       anchor.removeAttribute("aria-keyshortcuts");
       if (!anchor.hasAttribute("data-review-skipped")) {
@@ -285,7 +309,9 @@ function updateWidget() {
     if (quote.dir !== "auto") quote.dir = "auto";
     if (!quote.lang || quote.hasAttribute("data-guessed-vi")) {
       // A refreshed row can change language. Never override a provider label.
-      const vi = /[Ạ-ỹĂăĐđƠơƯư]/u.test(title);
+      const labelled = quote.querySelector("[lang]") ?? quote.parentElement.closest("[lang]");
+      const vi = (!labelled || labelled === document.documentElement) &&
+        /[Ạ-ỹĂăĐđƠơƯư]/u.test(title);
       if (vi && !quote.lang) {
         quote.lang = "vi";
         quote.setAttribute("data-guessed-vi", "");
@@ -346,9 +372,10 @@ function updateWidget() {
     reviewList.setAttribute("role", "list");
     if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
     else reviewList.removeAttribute("aria-labelledby");
-    if (reviewLinks.length > 1) reviewList.setAttribute("aria-describedby", "st-tripadvisor-navigation");
+    if (reviewLinks.length > 1) reviewList.setAttribute("aria-describedby", "st-tripadvisor-navigation st-tripadvisor-boundaries");
     else reviewList.removeAttribute("aria-describedby");
   }
+  widget.toggleAttribute("data-review-shortcuts", reviewLinks.length > 1);
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
   if (listingSummary) {

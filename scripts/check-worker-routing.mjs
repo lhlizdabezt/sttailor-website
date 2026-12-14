@@ -114,13 +114,16 @@ test("the agent catalog advertises public guides and search, with only signed-ou
     protocol_version: "1.0", organization: { name: "S.T Tailor", domain: "sttailor.com" }, web: {}
   });
   for (const path of [ardPath, poppyPath]) assert.ok(read("/llms.txt").includes(origin + path));
-  const targets = new Map(publicSkills.map(skill => [origin + skill.url, "text/markdown"]));
+  const targets = new Map(publicSkills.map(skill => [origin + skill.url, 'text/markdown; profile="urn:air:agent-skills"']));
   targets.set(origin + agentSearchDescriptionPath, "application/json");
   assert.equal(new Set(catalog.entries.map(entry => entry.identifier)).size, targets.size);
   for (const entry of catalog.entries) {
     assert.match(entry.identifier, /^urn:air:sttailor\.com:(guide|api):[a-z-]+$/);
     assert.ok(entry.displayName && entry.description && !("data" in entry));
     assert.equal(entry.type, targets.get(entry.url));
+    const served = await worker.fetch(new Request(entry.url, { method: "HEAD" }), env);
+    assert.equal(served.status, 200);
+    assert.equal(served.headers.get("content-type").replace(/; charset=utf-8$/, ""), entry.type);
     assert.ok(targets.delete(entry.url), entry.url);
     assert.ok(entry.representativeQueries.length >= 2 && entry.representativeQueries.length <= 5);
     assert.ok(entry.representativeQueries.some(query => /[À-ỹ]/u.test(query)));
@@ -868,6 +871,7 @@ test("former Vietnamese product and editorial links retain HTML, Markdown and ca
     ["/dich-vu-may-do-cao-cap/", "/dich-vu/"],
     ["/product-category/blazer/blazer-men/", "/dich-vu/ao-khoac-may-do/"],
     ["/shop-listing/", "/san-pham/"],
+    ["/danh-muc-san-pham/phu-kien/", "/cam-nang-may-do/phu-kien-cho-suit/"],
     ["/san-pham/ao-khoac-mau-nga/vai-sau-va-khuy-tay/", "/du-an/chi-tiet-khong-gian-nha-may/anh-sang-tren-vai-va-tay-ao/"],
     ["/en/10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/", "/bao-quan-giat-la/"],
     ["/en/vest-may-do-la-gi-vi-sao-doanh-nhan-nen-chon-vest-may-do/", "/dich-vu/suit-may-do/"],

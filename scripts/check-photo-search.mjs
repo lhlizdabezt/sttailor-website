@@ -46,6 +46,30 @@ test("photo searches share a lazy index and return stable bilingual anchors with
   assert.equal(reads, 1);
 });
 
+test("accessory names find the matching detail without conflating the shirt cuff and cufflinks", async () => {
+  const captions = [
+    { en: "Dotted tie with a tie bar", vi: "Cà vạt chấm bi có kẹp" },
+    { en: "Boxed cufflinks", vi: "Khuy măng sét trong hộp" },
+    { en: "Gold pocket square", vi: "Khăn túi ngực màu vàng" },
+    { en: "Buttoned shirt cuff", vi: "Măng sét sơ mi cài khuy" }
+  ];
+  const tool = setup(async () => ({
+    ok: true, json: async () => ({ photos: captions.map((caption, i) => ({ url: url.slice(0, -1) + i, caption })) })
+  }));
+  for (const [i, queries] of [
+    ["tie clip", "necktie bars", "kẹp cavat", "kẹp cà vạt".normalize("NFD")],
+    ["cufflink", "cuff links", "cuff-links", "boxed cuff links"],
+    ["pocket handkerchiefs", "pocket squares", "khăn túi ngực"],
+    ["shirt cuffs", "mangset so mi"]
+  ].entries()) {
+    for (const query of queries) {
+      const result = await tool.execute({ query });
+      assert.equal(result.total, 1, query);
+      assert.equal(result.photos[0].vi, captions[i].vi);
+    }
+  }
+});
+
 test("watch and shirt cuff terms match accented captions without unrelated colour or buttonhole results", async () => {
   const rows = [
     { en: "Shirt cuffs and a watch", vi: "Măng sét sơ mi và đồng hồ" },

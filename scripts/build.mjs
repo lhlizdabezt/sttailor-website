@@ -1646,7 +1646,14 @@ function enrichImageAttributes(html, { responsiveSizes, isGallery = false } = {}
         const avif = metadata.mobile_avif?.length
           ? `<source type="image/avif" media="${media}" srcset="${imageSourceSet(metadata.mobile_avif)}" sizes="${sizes}">`
           : "";
-        return `<picture>${avif}<source media="${media}" srcset="${imageSourceSet(phoneSources)}" sizes="${sizes}">${output}</picture>`;
+        // In the two-, three- and five-column layouts a card is at most
+        // 360 CSS pixels wide. Reuse the smaller encodes up to 2x density
+        // without limiting high-resolution tablets to a phone source.
+        const compact = efficientTileAvifs(phoneSources.filter(({ width }) => width >= 360), metadata.mobile_avif);
+        const grid = compact.length
+          ? `<source type="image/avif" media="(min-width: 441px) and (min-resolution: 1.5dppx) and (max-resolution: 2dppx)" srcset="${imageSourceSet(compact)}" sizes="auto, ${homeEditorialSizes}">`
+          : "";
+        return `<picture>${avif}<source media="${media}" srcset="${imageSourceSet(phoneSources)}" sizes="${sizes}">${grid}${output}</picture>`;
       }
     }
     return output;

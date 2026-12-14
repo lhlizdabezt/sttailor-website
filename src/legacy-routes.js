@@ -11,6 +11,7 @@ export const legacyRoutes = new Map([
   ["/dich-vu-may-do-cao-cap/", "/dich-vu/"],
   ["/product-category/blazer/blazer-men/", "/dich-vu/ao-khoac-may-do/"],
   ["/shop-listing/", "/san-pham/"],
+  ["/danh-muc-san-pham/phu-kien/", "/cam-nang-may-do/phu-kien-cho-suit/"],
   ["/san-pham/ao-khoac-mau-nga/vai-sau-va-khuy-tay/", "/du-an/chi-tiet-khong-gian-nha-may/anh-sang-tren-vai-va-tay-ao/"],
   ["/en/the/vest-doanh-nhan/feed/", "/updates.xml"],
   ["/en/quy-trinh-may-do-vest-cao-cap-tai-s-t-tailor-dien-ra-nhu-the-nao/feed/", "/updates.xml"],

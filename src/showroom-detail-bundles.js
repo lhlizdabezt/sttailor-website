@@ -205,7 +205,7 @@ const bundles = [
       ["Bring the intended shoes to a trouser fitting", "Mang đôi giày sẽ phối khi thử quần", "The brown loafers show a low profile and a metal detail at the instep. Bring the shoes you expect to wear most often. Where the trouser hem meets the shoe changes with the shape of the upper and the height of the heel.", "Loafer nâu có dáng thấp và chi tiết kim loại ngang mu bàn chân. Hãy mang đôi giày dự định đi thường xuyên nhất. Vị trí lai quần chạm giày thay đổi theo dáng thân giày và độ cao gót."],
       ["View blue cloth at a second angle", "Xem tấm vải xanh từ góc khác", "The fold shows a darker edge where the cloth turns away from the light. Hold the swatch upright before choosing, then move it near a window or to a different lamp. Bring it next to your proposed shirt or lining to check the colours together.", "Nếp gấp sẫm hơn ở chỗ mặt vải quay khỏi nguồn sáng. Trước khi chọn, hãy dựng mẫu vải lên rồi chuyển tới gần cửa sổ hoặc dưới một đèn khác. Đặt mẫu cạnh sơ mi hoặc lớp lót dự định phối để nhìn các màu cùng nhau."]
     ],
-    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", clothInLight, "/lien-he/loi-vao-nha-may/"]
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/ca-vat-va-giay-cho-suit-toi-mau/", "/du-an/khong-gian-trung-bay-le-thanh-ton/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/", clothInLight, "/lien-he/loi-vao-nha-may/"]
   }
 ];
 

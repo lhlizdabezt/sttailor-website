@@ -19,7 +19,10 @@ export const publicSkills = [
   }
 ].map(skill => ({ ...skill, type: "skill-md", url: `/.well-known/agent-skills/${skill.name}/SKILL.md` }));
 
+// The profile identifies the task-specific guides in the resource catalogue.
+// The Markdown alternates for ordinary website pages retain their base type.
+export const skillMediaType = 'text/markdown; profile="urn:air:agent-skills"';
 export const skillFiles = [
   [skillIndexPath, "application/json"],
-  ...publicSkills.map(({ url }) => [url, "text/markdown"])
+  ...publicSkills.map(({ url }) => [url, skillMediaType])
 ];

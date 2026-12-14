@@ -2,6 +2,8 @@
 
 For an existing order, open the page that matches the stage of the work. Read its current instructions before answering. These public pages work without a sign-in or a hosted search request.
 
+If tracking shows delivery but the parcel is missing, check [where it was handed over](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/). For a shiny patch on a suit, see [how to compare the cloth before another press](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/).
+
 ## Before collection
 
 - For a personalised shirt, check [the order of the initials, accents and cuff position](https://sttailor.com/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/kiem-tra-chu-theu/). Keep the wearer's name out of search queries.
@@ -23,6 +25,8 @@ If a garment looks lighter or darker than the sample, see [how to compare the cl
 Use the guide to [missing or incorrect pieces](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/thieu-hoac-nham-mon/) for an incomplete order. For a fit concern, read [aftercare](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/) and [sending a garment for repair](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/gui-trang-phuc-ve-sua/). Check [returns and refunds](https://sttailor.com/doi-tra-hoan-tien/) before describing possible remedies.
 
 ## Tra cứu theo tình trạng đơn may
+
+Nếu vận đơn báo đã giao nhưng chưa nhận được hàng, xem cách [kiểm tra nơi bàn giao](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/). Khi suit có vết bóng, hãy [so hai vùng vải trước khi ủi lại](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/).
 
 Nếu vòng tay móc vào áo, xem cách xử lý khi [lụa bị rút sợi](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/). Nếu quần tây hơi ngắn, xem cách [kiểm tra vải chừa và nếp gấp trước khi xả lai](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/xa-lai-quan-tay/).
 

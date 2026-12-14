@@ -3,6 +3,36 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cam-nang-may-do/phu-kien-cho-suit/",
+    source: "GuideSuitAccessories.html",
+    labels: ["Accessories for a suit", "Phụ kiện cho suit"],
+    title: "Suit Accessories, Ties and Cufflinks | S.T Tailor",
+    description: "See how a tie bar sits under the lapels, how much pocket square to show and which cuffs take cufflinks. Bring your accessories to a fitting in Ho Chi Minh City.",
+    descriptionVi: "Thử kẹp cà vạt, chỉnh phần khăn lộ trên miệng túi ngực và chọn măng sét phù hợp với khuy cài khi đến thử suit tại S.T Tailor, TP.HCM.",
+    image: "/media/2026/11/st-tailor-boxed-cufflinks-showroom-shelf.webp",
+    imageAlt: "Open boxes of cufflinks and dress accessories on a pale shelf in the S.T Tailor showroom. | Hộp khuy măng sét và phụ kiện lễ phục mở nắp trên kệ sáng màu tại nhà may S.T Tailor."
+  },
+  {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/",
+    source: "GuideDeliveredMissing.html",
+    labels: ["Marked delivered but missing", "Báo đã giao nhưng chưa nhận được hàng"],
+    title: "Parcel Marked Delivered but Missing | S.T Tailor",
+    description: "If your garment is marked delivered but has not arrived, check the handover details and tell S.T Tailor when you need it, especially before a hotel departure.",
+    descriptionVi: "Khi vận đơn báo đã giao nhưng bạn chưa nhận được trang phục, hãy kiểm tra nơi bàn giao và báo S.T Tailor ngày cần dùng, nhất là khi sắp trả phòng.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Two people hold a brown garment bag in the S.T Tailor showroom after a fitting. | Hai người cầm túi đựng trang phục màu nâu tại nhà may S.T Tailor sau buổi thử."
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/",
+    source: "GuidePressShine.html",
+    labels: ["Shine after pressing", "Vết bóng sau khi ủi"],
+    title: "Shine on a Suit After Pressing | S.T Tailor",
+    description: "See how to distinguish a change in the sheen of a dark suit from a crease. Compare both lapels in daylight and ask what a tailor can assess before pressing again.",
+    descriptionVi: "Xem cách nhận biết vết bóng trên suit tối màu sau khi ủi. So hai ve áo dưới ánh sáng tự nhiên và nhờ thợ may kiểm tra mặt vải trước khi ủi lại.",
+    image: "/media/2026/12/st-tailor-tailor-guides-navy-lapel-at-chest.webp",
+    imageAlt: "A tailor adjusts the navy lapels over a dark round-neck shirt at a fitting. | Thợ may chỉnh hai ve áo khoác navy trên nền áo cổ tròn tối màu trong buổi thử."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/",
     source: "GuideSilkSnag.html",
     labels: ["A pulled thread in silk", "Khi lụa bị rút sợi"],

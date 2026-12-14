@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["How the ivory shirt moves at the elbow", "Tay áo sơ mi màu ngà khi co khuỷu tay"],
+    title: "Sleeve Fit on a Long Ivory Shirt for Women | S.T Tailor",
+    description: "See how a broad cuff and a soft sleeve move as a client raises her hands and reaches forward in a long ivory shirt at S.T Tailor in Ho Chi Minh City.",
+    summary: ["The wide cuffs keep their shape as the client lifts her hands. Between the wrist and the elbow, the ivory cloth gathers in folds that lengthen as she reaches forward.", "Măng sét bản rộng vẫn giữ phom khi khách đưa hai tay lên. Từ cổ tay đến khuỷu tay, vải màu ngà xếp thành những nếp mềm rồi duỗi dần khi khách vươn tay ra trước."],
+    details: [
+      ["With the elbows bent",
+        "Khi co khuỷu tay",
+        "Try a familiar gesture, such as pinning up your hair. Notice where the cuff sits on your forearm and whether the sleeve catches at the elbow. If you wear a watch, try the movement again with it on.",
+        "Khi thử áo, bạn có thể đưa hai tay lên như lúc kẹp tóc. Hãy để ý xem măng sét trượt đến đâu trên cẳng tay và vải có vướng ở khuỷu tay không. Nếu thường đeo đồng hồ, bạn hãy đeo vào rồi thử lại."],
+      ["Reaching for the mirror",
+        "Khi đưa tay về phía gương",
+        "From behind, you can see the seam across the shoulders and the pleat below it. Reach ahead with both hands, then lower them. Tell the tailor if you feel a pull between your shoulders or if the collar rides up at the nape.",
+        "Nhìn từ sau, bạn có thể thấy đường may ngang cầu vai và ly áo ngay bên dưới. Hãy vươn cả hai tay ra trước rồi hạ xuống. Nếu thấy căng giữa hai bả vai hoặc cổ áo xô lên sau gáy, bạn hãy chỉ cho thợ may xem."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mang-set-ban-rong/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/cau-vai-va-ly-lung/", "/du-an/thu-ao-so-mi-dang-dai/"],
+    photoCollectionHeading: ["Bent elbows and a forward reach", "Hai tư thế co và duỗi tay"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-shirt-with-arms-raised-in-profile.webp",
+        "In profile, a client raises both hands above eye level, gathering the ivory shirt sleeves into folds at the elbows.",
+        "Góc nghiêng cho thấy tay áo sơ mi màu ngà xếp nếp ở khuỷu tay khi khách đưa hai tay lên cao quá tầm mắt."],
+      ["/media/2026/12/st-tailor-ivory-shirt-back-when-reaching-forward.webp",
+        "The client reaches towards the mirror, showing the long ivory sleeves, broad collar and pleat below the back yoke.",
+        "Khi khách đưa tay về phía gương, có thể thấy tay áo dài màu ngà, cổ áo bản rộng và ly áo dưới cầu vai sau."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-so-mi-may-do/duong-vong-nach-tren-so-mi-trang/",
+    section: "craft-and-style",
+    album: "shirts-trousers",
+    labels: ["The armhole seam on a white shirt", "Đường tra tay trên áo sơ mi trắng"],
+    title: "White Shirt Armhole and Sleeve Fit | S.T Tailor",
+    description: "Follow the curved seam between a white shirt and its sleeve. See where a tailor checks the upper arm and how to describe a tight spot at a fitting.",
+    summary: ["A narrow line of light follows the seam where the sleeve meets the body of a white shirt. On a second shirt, the tailor checks the cloth just beyond that curve as the client bends his arm.", "Ánh sáng hắt lên đường may cong nối tay áo với thân sơ mi trắng. Trên chiếc áo thứ hai, thợ may kiểm tra phần vải phía bắp tay, sát đường tra tay, khi khách co khuỷu tay."],
+    details: [
+      ["Where the sleeve joins the shirt",
+        "Chỗ ráp tay áo vào thân",
+        "Follow the curve down from the shoulder. Light falls across the rounded sleeve and leaves a narrow shadow beside the seam. On white cloth, that change in light makes the shape easier to see than the stitches themselves.",
+        "Hãy nhìn theo đường cong từ vai xuống. Ánh sáng trải trên phần tay áo tròn và để lại một vệt bóng mảnh sát đường may. Trên nền vải trắng, nhờ mảng sáng tối này mà bạn dễ nhận ra dáng tay áo dù khó thấy từng mũi chỉ."],
+      ["Where do you feel the pull?",
+        "Bạn thấy căng ở đâu?",
+        "Bend your arm as you would to fasten a cuff, then reach across your body. If the sleeve feels snug, show the tailor where you first feel it. Point to the upper arm, the seam under the arm or the cloth across your back while you hold that position.",
+        "Co tay như khi cài khuy măng sét rồi đưa tay ngang qua người. Nếu thấy chật, bạn hãy giữ nguyên tư thế và chỉ cho thợ may nơi bắt đầu thấy căng. Đó có thể là phần bắp tay, đường may dưới nách hoặc phần vải ngang lưng."]
+    ],
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-trang-co-dung/khuy-co-va-duong-vai/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/do-cu-dong-than-sau/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["The seam in close-up and on the wearer", "Đường tra tay khi nhìn gần và khi mặc thử"],
+    photos: [
+      ["/media/2026/12/st-tailor-white-shirt-sleeve-at-the-armhole-seam.webp",
+        "Light catches the curved seam where a white shirt sleeve joins the body, revealing the fine texture of the cloth.",
+        "Ánh sáng làm nổi rõ thớ vải và đường may cong nối tay áo với thân áo sơ mi trắng."],
+      ["/media/2026/12/st-tailor-checking-a-white-shirt-at-the-upper-sleeve.webp",
+        "A tailor holds the fabric near the top of a white shirt sleeve, beside the curved seam below the back yoke.",
+        "Thợ may giữ phần vải ở đầu tay áo sơ mi trắng, sát đường may cong bên dưới cầu vai sau."]
+    ]
+  },
+  {
+    route: "/du-an/buoi-thu-suit-lot-vang/than-sau-khi-xoay-nguoi/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["How a dark suit jacket moves in a turn", "Thân sau áo suit tối màu khi xoay người"],
+    title: "A Dark Suit Jacket at Rest and in Motion | S.T Tailor",
+    description: "Compare the back of a dark suit jacket at rest with a side view as the client turns. Look at the collar, centre seam and side vent during a fitting.",
+    summary: ["A sliver of yellow shirt shows above the dark jacket collar. As the client turns with his arms apart, the edge of the side vent lifts away from the trousers.", "Một dải nhỏ màu vàng của cổ sơ mi lộ trên cổ áo khoác tối màu. Khi khách dang tay xoay người, mép đường xẻ bên hơi tách khỏi thân quần."],
+    details: [
+      ["Start with the collar",
+        "Nhìn từ cổ áo xuống",
+        "Stand as you usually do, with your shoulders relaxed. From behind, follow the centre seam down to the hem. A second mirror helps you see the back without turning your head and changing the way the collar sits.",
+        "Hãy đứng như thường ngày và thả lỏng vai. Nhìn từ sau, bạn có thể dõi theo đường may giữa lưng xuống gấu áo. Dùng thêm một chiếc gương sẽ giúp bạn thấy thân sau mà không cần ngoái đầu làm cổ áo xê dịch."],
+      ["Watch the vent as you turn back",
+        "Quan sát đường xẻ khi trở về tư thế ban đầu",
+        "Turn as if greeting someone beside you. Let your arms fall and face forward again. Before smoothing the jacket by hand, check whether the vent settles over the hip or stays caught on the trousers.",
+        "Hãy xoay người như khi chào một người đứng bên cạnh. Sau đó, buông tay và quay lại nhìn thẳng. Trước khi vuốt áo, bạn hãy xem mép đường xẻ có tự buông xuống ôm theo hông hay còn mắc vào quần."]
+    ],
+    related: ["/du-an/buoi-thu-suit-lot-vang/", "/du-an/buoi-thu-suit-lot-vang/hai-vat-ao-truoc-va-sau-khi-cai-khuy/", "/du-an/thu-than-sau-ao-suit/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["From the back and from the side", "Góc nhìn từ sau và từ bên hông"],
+    photos: [
+      ["/media/2026/12/st-tailor-back-of-dark-suit-with-a-hint-of-yellow.webp",
+        "Rear view of a dark suit jacket with a centre seam and a narrow band of yellow shirt collar above the jacket collar.",
+        "Góc nhìn từ sau cho thấy đường may giữa lưng áo khoác tối màu và dải cổ sơ mi màu vàng ngay trên cổ áo khoác."],
+      ["/media/2026/12/st-tailor-dark-suit-at-a-turn-with-arms-apart.webp",
+        "The client turns with arms outstretched, revealing the side vent below the waist of a dark jacket with a yellow pocket square.",
+        "Khách dang tay xoay người, để lộ đường xẻ bên dưới eo áo khoác tối màu có khăn túi ngực màu vàng."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/ca-vat-va-giay-cho-suit-toi-mau/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Ties and shoes for a dark suit", "Cà vạt và giày cho suit tối màu"],
+    title: "Choosing a Tie and Shoes for a Dark Suit | S.T Tailor",
+    description: "Compare a coral stripe with patterned ties, then try brown lace-ups or black loafers with dark trousers at the S.T Tailor showroom in Ho Chi Minh City.",
+    summary: ["A coral stripe sits between a bold geometric tie and a muted taupe one. Beside the mirror, two pairs of shoes offer a similar contrast, from the warm brown of the lace-ups to the deep black of the loafers.", "Trên giá, chiếc cà vạt sọc màu san hô nằm giữa một mẫu họa tiết hình học nổi bật và một mẫu nâu xám dịu màu. Bên gương, bạn có thể so màu giày buộc dây nâu và loafer đen khi phối cùng suit tối màu."],
+    details: [
+      ["A stripe or a closer pattern",
+        "Sọc chéo hay họa tiết nhỏ",
+        "Place the coral tie against your shirt and close the jacket. Then try the small blue and orange pattern at the end of the row. Step back from the mirror to see whether the individual shapes still stand out or blend into a single colour.",
+        "Đặt cà vạt màu san hô trước sơ mi rồi cài khuy áo khoác. Tiếp theo, thử mẫu họa tiết nhỏ màu xanh và cam ở cuối hàng. Lùi vài bước khỏi gương để xem bạn còn thấy rõ từng nét hoa văn hay các màu đã hòa vào nhau."],
+      ["The view below the trouser hem",
+        "Phần giày lộ dưới ống quần",
+        "With dark trousers, the warm brown toes draw the eye. On the black loafers, a small metal bar catches the light. Try each pair with the same trousers and take a few steps to see how much of the laces or metalwork shows as you walk.",
+        "Dưới ống quần tối màu, mũi giày nâu ấm dễ thu hút ánh nhìn. Ở đôi loafer đen, thanh khóa kim loại nhỏ bắt sáng. Hãy thử từng đôi với cùng một chiếc quần rồi đi vài bước để xem dây giày hay thanh khóa lộ ra bao nhiêu."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/cam-nang-may-do/phu-kien-cho-suit/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-giay-voi-suit/"],
+    photoCollectionHeading: ["On the tie rack and beside the mirror", "Trên giá cà vạt và bên gương thử đồ"],
+    photos: [
+      ["/media/2026/12/st-tailor-patterned-ties-beside-a-coral-diagonal-stripe.webp",
+        "A coral tie with diagonal stripes hangs among geometric, paisley and floral ties on a wooden display.",
+        "Cà vạt sọc chéo màu san hô treo trên giá gỗ giữa các mẫu họa tiết hình học, paisley và hoa nhỏ."],
+      ["/media/2026/12/st-tailor-black-and-brown-shoes-beside-fitting-mirror.webp",
+        "Brown lace-ups and black loafers with metal bars sit side by side on a pale ledge beneath the fitting mirror.",
+        "Giày buộc dây nâu và loafer đen có thanh khóa kim loại đặt cạnh nhau trên bệ sáng màu dưới gương thử đồ."]
+    ]
+  },
+  {
     route: "/du-an/mat-tien-nha-may-le-thanh-ton/tu-loi-di-den-cua-phong-thu/",
     section: "client-work",
     album: "showroom",
@@ -374,7 +490,7 @@ const studies = [
         "Light passes through a single layer of this pale cloth more readily than through the collar or cuff. Bring the pieces you plan to wear underneath. Look at the combination near a window, then take a few steps away from the light to judge the coverage for yourself.",
         "Ánh sáng xuyên qua lớp vải mỏng ở thân áo rõ hơn ở cổ và măng sét. Khi đến thử, bạn hãy mang theo trang phục dự định mặc bên trong. Đứng gần cửa sổ rồi lùi vài bước vào trong, bạn sẽ dễ chọn độ kín đáo vừa ý."]
     ],
-    related: ["/san-pham/", "/du-an/thu-ao-so-mi-dang-dai/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/", "/lien-he/"],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/", "/san-pham/", "/du-an/thu-ao-so-mi-dang-dai/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/", "/lien-he/"],
     photoCollectionHeading: ["The long shirt in profile", "Dáng áo khi nhìn nghiêng"],
     photos: [
       ["/media/2026/12/st-tailor-long-ivory-shirt-in-profile.webp",

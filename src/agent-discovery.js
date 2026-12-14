@@ -1,4 +1,4 @@
-import { publicSkills, skillFiles } from "./agent-skills.js";
+import { publicSkills, skillFiles, skillMediaType } from "./agent-skills.js";
 
 export const contentSignal = "search=yes, ai-input=yes";
 export const discoveryGuideLink = '</llms.txt>; rel="describedby"; type="text/plain"';
@@ -15,7 +15,7 @@ export const agentPhotoIndexPath = "/photo-index.json";
 export const ardPath = "/.well-known/ard.json";
 export const poppyPath = "/.well-known/poppy.json";
 
-// ARD 0.91 uses ard.json. Older clients discover the same entries at ai-catalog.json.
+// Publish the same entries at ard.json and the earlier ai-catalog.json URL.
 const guideTopics = {
   "st-tailor-cloth": {
     displayName: "S.T Tailor fabrics and swatch references",
@@ -52,7 +52,7 @@ const resourceCatalog = {
   entries: [
     ...publicSkills.map(({ name, url, description }) => ({
       identifier: `urn:air:sttailor.com:guide:${name}`,
-      ...guideTopics[name], description, type: "text/markdown", url: siteOrigin + url
+      ...guideTopics[name], description, type: skillMediaType, url: siteOrigin + url
     })),
     {
       identifier: "urn:air:sttailor.com:api:public-search",

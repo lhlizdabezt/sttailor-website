@@ -97,6 +97,9 @@ function pageSearch(onIndex = () => {}) {
     ["/vai/", "Grey cloth", "Vải xám"],
     ["/vai-ao/", "Shirt shoulders", "Vai áo sơ mi"],
     ["/lien-he/", "Contact", "Liên hệ"],
+    ["/cam-nang-may-do/phu-kien-cho-suit/", "Accessories for a suit", "Phụ kiện cho suit"],
+    ["/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/", "Marked delivered but missing", "Báo đã giao nhưng chưa nhận được hàng"],
+    ["/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/", "Shine after pressing", "Vết bóng sau khi ủi"],
     ["/cham-soc-khach-hang/bao-van-de-khi-nhan-do/doi-chieu-mau-vai/", "Checking colour", "Đối chiếu màu vải"]
   ];
   const anchors = records.map(([pathname, en, vi]) => ({
@@ -132,6 +135,9 @@ test("pasted links resolve before keyword indexing and repeated searches reuse t
   assert.equal(scans, 0);
   assert.equal(find("/missing/").total, 0);
   assert.equal(find('/missing"]app/').total, 0);
+  assert.equal(find("https://sttailor.com/pressing/index.md").total, 0);
+  assert.equal(scans, 0);
+  assert.equal(find("missing").total, 1);
   assert.equal(find("dress").total, 1);
   assert.equal(scans, 1);
 });
@@ -161,4 +167,15 @@ test("directory respects exact paths and bilingual directions and order question
   assert.equal(find("https://sttailor.com/dam-navy/index.md#detail").total, 1);
   assert.equal(find("/dam/").total, 1);
   assert.ok(find(" ").error);
+});
+
+test("the public directory finds accessories, parcel help and pressing advice in either language", () => {
+  const find = pageSearch();
+  for (const [title, ...queries] of [
+    ["Accessories for a suit", "tie bar", "khăn túi ngực", "khuy mang set"],
+    ["Marked delivered but missing", "missing parcel", "vận đơn thất lạc", "da giao chua nhan"],
+    ["Shine after pressing", "shiny trousers", "bàn là", "vết bóng".normalize("NFD")]
+  ]) {
+    for (const query of queries) assert.equal(find(query).pages[0]?.en, title, query);
+  }
 });

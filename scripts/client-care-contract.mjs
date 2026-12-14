@@ -15,6 +15,17 @@ export function clientCareFailures(html, payment = false) {
     for (const expected of ['<h1 id="st-methods-title">Payment methods', "Phương thức thanh toán", "Vietnamese dong (VND) only", "chỉ nhận tiền mặt bằng đồng Việt Nam (VND)", 'id="st-payment-wallets"', "Contactless payments with NFC", "Thanh toán chạm qua NFC", "Apple Pay", "Google Pay", "Samsung Pay"]) {
       if (!main.includes(expected)) failures.push(`Payment channel or bilingual cash information missing: ${expected}`);
     }
+    const topics = main.match(/<nav\b[^>]*\bst-payment-topics\b[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    const links = [...topics.matchAll(/<a\b[^>]*href="#st-payment-([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    if (links.map(([, slug]) => slug).join("|") !== "showroom|cards|networks|wallets|guides|help") {
+      failures.push("Payment navigation must follow the six sections in reading order.");
+    }
+    for (const [, slug, label] of links) {
+      const target = main.match(new RegExp('<[^>]* id="st-payment-' + slug + '"[^>]*>'))?.[0] ?? "";
+      if (!target.includes('tabindex="-1"') || !/<span lang="en">[^<]+<\/span>\s*<span lang="vi">[^<]+<\/span>/.test(label)) {
+        failures.push("Payment section needs separate bilingual labels and a focusable target: " + slug);
+      }
+    }
     const cards = main.match(/<article\b[^>]* id="st-payment-cards"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
     if (!/<h2>Payment cards[\s\S]*?<\/h2>[\s\S]*?<h3 id="st-payment-networks-title">[^<]+<span lang="vi">[^<]+<\/span><\/h3>/.test(cards)) {
       failures.push("Payment networks must have a bilingual third-level heading inside the card section.");

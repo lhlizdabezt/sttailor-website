@@ -12,6 +12,20 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
 
+## Fittings in motion · Thử đồ khi cử động
+
+A jacket may sit neatly while you stand still. What happens across the back when you turn? See how the cloth moves at the shoulder, the elbow and the waist in these fittings at S.T Tailor in Ho Chi Minh City.
+
+Khi đứng yên, bạn thấy áo khoác vừa vặn. Lúc xoay người, phần lưng áo thay đổi thế nào? Những hình ảnh thử đồ tại S.T Tailor ở Thành phố Hồ Chí Minh cho thấy cách vải chuyển động ở vai, khuỷu tay và eo.
+
+- [How a dark suit jacket moves in a turn · Thân sau áo suit tối màu khi xoay người](https://sttailor.com/du-an/buoi-thu-suit-lot-vang/than-sau-khi-xoay-nguoi/)
+- [How the ivory shirt moves at the elbow · Tay áo sơ mi màu ngà khi co khuỷu tay](https://sttailor.com/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/)
+- [The armhole seam on a white shirt · Đường tra tay trên áo sơ mi trắng](https://sttailor.com/du-an/chi-tiet-so-mi-may-do/duong-vong-nach-tren-so-mi-trang/)
+- [Ties and shoes for a dark suit · Cà vạt và giày cho suit tối màu](https://sttailor.com/du-an/chi-tiet-khong-gian-nha-may/ca-vat-va-giay-cho-suit-toi-mau/)
+- [Suit accessories · Phụ kiện cho suit](https://sttailor.com/cam-nang-may-do/phu-kien-cho-suit/)
+- [A parcel marked delivered but missing · Báo đã giao nhưng chưa nhận được hàng](https://sttailor.com/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/)
+- [Shine after pressing · Vết bóng sau khi ủi](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/)
+
 ## Visit S.T Tailor
 
 How much of a shirt’s pattern shows with the collar open? Where does the lining meet the pocket inside a jacket? These six pairs of photographs show the details as a garment moves.

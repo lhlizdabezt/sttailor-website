@@ -672,6 +672,10 @@ if (!home.includes("logo-sttailor-1000x1024.png")) failures.push("Footer crest l
 if (/<footer[\s\S]*?<img\b(?![^>]*\bwidth="\d+")(?![^>]*\bheight="\d+")[^>]*>/i.test(home)) failures.push("Footer contains an image without explicit dimensions.");
 const homeCards = [...home.matchAll(/<article class="st-home-editorial__frame">([\s\S]*?)<\/article>/g)];
 if (homeCards.length !== 5) failures.push("Home visual destinations must contain exactly five image-led cards.");
+const gridSources = homeCards.flatMap(([, content]) => [...content.matchAll(/<source type="image\/avif" media="\(min-width: 441px\)[^"]*" srcset="([^"]+)" sizes="auto, [^"]+">/g)]);
+if (!gridSources.length || gridSources.some(([, sources]) => !sources.includes(" 768w"))) {
+  failures.push("Home grid cards need an efficient AVIF option covering their full 2x width.");
+}
 for (const [, content] of homeCards) {
   const descriptionId = content.match(/<a class="st-home-editorial__link"[^>]*aria-describedby="([^"]+)"/)?.[1];
   const phoneCandidates = content.match(/<source media="\(max-width: 440px\)" srcset="([^"]+)"/)?.[1];

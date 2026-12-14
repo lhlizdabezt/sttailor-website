@@ -29,7 +29,17 @@ if (copyAddress) {
   const directions = text + "\n" + pin.href;
   let manualCopy;
   copyAddress.hidden = false;
-  if (navigator.share && (!navigator.canShare || navigator.canShare(place))) {
+  // Some embedded browsers expose Web Share but reject capability checks.
+  // Keep independent actions and the rest of the page working in that case.
+  let canSharePin = typeof navigator.share === "function";
+  if (canSharePin && typeof navigator.canShare === "function") {
+    try {
+      canSharePin = navigator.canShare(place);
+    } catch {
+      canSharePin = false;
+    }
+  }
+  if (canSharePin) {
     shareAddress.hidden = false;
     shareAddress.addEventListener("click", async () => {
       manualCopy?.remove();
@@ -88,6 +98,8 @@ if (directoryFinder) {
   const searchable = (text) => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
     .replaceAll("đ", "d").replace(/[^\p{L}\p{N}]+/gu, " ").trim()
     .replace(/\bgray\b/g, "grey").replace(/\bcolor(s?)\b/g, "colour$1")
+    .replace(/\bcuff ?links?\b/g, "cufflink").replace(/\bcavat\b/g, "ca vat")
+    .replace(/\b(?:mangset|manchette|mang sec)\b/g, "mang set")
     .replace(/\b(?:pants|slacks)\b/g, "trouser").replace(/\bdresses\b/g, "dress")
     .replace(/\b(suit|jacket|blazer|trouser|shirt|button|lapel|collar|cuff|pocket|sleeve|waistcoat)s\b/g, "$1");
   // A keyboard without tone marks can find both “đầm” and “đậm”. Keep
@@ -98,6 +110,9 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cam-nang-may-do/phu-kien-cho-suit/": "suit accessories cufflinks tie clip bar pocket square kẹp cà vạt khăn túi ngực khuy măng sét",
+    "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/bao-da-giao-nhung-chua-nhan/": "parcel marked delivered missing tracking reception courier lost package vận đơn thất lạc lễ tân nhận hộ",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/vet-bong-sau-khi-ui/": "shiny suit pressing iron lapel trousers vết bóng bàn là ủi quần tây ve áo",
     "/du-an/mat-tien-nha-may-le-thanh-ton/tu-loi-di-den-cua-phong-thu/": "showroom entrance stairs glass door first floor wooden staircase 258 cầu thang gỗ cửa kính lối lên lầu 1",
     "/du-an/thu-vien-vai/so-mau-lanh-va-am-tren-cuon/": "warm cool colours swatches fabric rolls tông nóng lạnh sổ mẫu cuộn vải",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lua-bi-rut-soi/": "silk snag pulled thread silk satin loop repair móc sợi xước vải lụa satin bị rút sợi",
@@ -176,11 +191,12 @@ if (directoryFinder) {
     const path = directoryPath(value);
     // A pasted canonical link (including index.md) needs only one title.
     // Only site slugs are safe to interpolate in the attribute selector.
-    if (path && /^\/(?:[a-z0-9-]+\/)*$/.test(path)) {
+    if (path) {
+      if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path)) return [];
       const target = groups.querySelector(`.st-paths > a[href="${path}"]`);
-      if (target) return [readEntry(target)];
+      return target ? [readEntry(target)] : [];
     }
-    const query = searchable(path ?? value);
+    const query = searchable(value);
     if (!query) return [];
 
     pages ??= [...groups.querySelectorAll(".st-paths > a")].map((link) => {
@@ -198,7 +214,7 @@ if (directoryFinder) {
       return 3;
     };
     const terms = [...new Set(query.split(" "))];
-    const exactWords = path ? [] : spellings(value);
+    const exactWords = spellings(value);
     // Each hit is ranked once. Within each rank keep the directory order.
     const ranks = [[], [], [], []];
     for (const page of pages) {
