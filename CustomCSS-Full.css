@@ -12271,7 +12271,7 @@ html body .st-lux-text-link:focus-visible {
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(min(2.4rem, 10.6vw), 2rem + 1.1vw, 3.0625rem);
+  --st-eyebrow-size: clamp(min(2.45rem, 10.8vw), 2.0625rem + 1.1vw, 3.125rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -13923,7 +13923,7 @@ html body .st-guide-hero__grid:not(:has(> .st-guide-hero__media)) {
 }
 html body .st-guide-hero__copy { grid-area: title; min-width: 0; }
 html body .st-guide-page .st-guide-kicker { margin: 0 0 18px !important; color: #78462b !important; font: 500 var(--st-eyebrow-size)/1.35 var(--st-vietnamese) !important; letter-spacing: .035em !important; text-transform: uppercase !important; text-wrap: balance; }
-html body .st-guide-kicker > [lang="vi"] { display: block; margin-block-start: 3px; letter-spacing: .015em; text-transform: none; }
+html body .st-guide-kicker > [lang="vi"] { display: block; margin-block-start: .2em; letter-spacing: .015em; text-transform: none; }
 html body .st-guide-hero h1 { margin: 0 !important; color: var(--guide-ink) !important; font: 500 clamp(min(46px, 12vw), 6vw, 82px)/1.06 var(--st-wordmark) !important; letter-spacing: -.025em !important; text-wrap: balance; overflow-wrap: anywhere; }
 html body .st-guide-hero h1 span[lang="vi"] { display: block !important; color: #73442a !important; letter-spacing: 0 !important; }
 html body .st-guide-hero__media { grid-area: photo; position: relative !important; min-height: clamp(300px, 33vw, 460px) !important; margin: 0 !important; border: 1px solid #6e3c24 !important; box-shadow: 15px 15px 0 rgba(96, 51, 31, .16) !important; overflow: hidden !important; }
@@ -14937,7 +14937,7 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.0625rem, .975rem + .22vw, 1.1875rem);
-  --st-payment-title-size: clamp(2.4375rem, 1.65rem + 3.05vw, 4.375rem);
+  --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
   font-variant-numeric: lining-nums tabular-nums;
@@ -14963,7 +14963,7 @@ html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payme
 }
 @media (max-width: 440px) {
   html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payment-guide-page .st-guide-kicker) {
-    font-size: clamp(1.875rem, 8.5vw, var(--st-eyebrow-size)) !important;
+    font-size: clamp(1.9375rem, 8.6vw, var(--st-eyebrow-size)) !important;
     padding-inline-start: .5em;
   }
 }
@@ -15183,6 +15183,8 @@ html body .st-payment-networks h3 > [lang="vi"] {
   margin-top: 5px;
   color: #70432b !important;
 }
+/* Keep all nine network names on equal tracks. The bilingual NAPAS
+   caption sets the common height, including when the page is zoomed. */
 .st-payment-networks ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -15196,7 +15198,7 @@ html body .st-payment-networks li {
   display: grid;
   align-content: center;
   margin: 0 !important;
-  padding: 14px clamp(10px, 1.2vw, 18px);
+  padding: 10px clamp(10px, 1.2vw, 18px);
   border: 1px solid #d4b698;
   background: #fcf5e9;
   color: #473127 !important;
@@ -15208,10 +15210,10 @@ html body .st-payment-networks li {
 .st-payment-networks li > span,
 html body .st-payment-networks li span[lang="vi"] {
   display: block;
-  margin-block-start: .4em;
+  margin-block-start: .3em;
   text-wrap: balance;
   color: #674c3d !important;
-  font: 400 1em/1.55 var(--st-vietnamese);
+  font: 400 1em/1.45 var(--st-vietnamese);
 }
 /* Only the nested Vietnamese description steps down in size. */
 html body .st-payment-networks li span[lang="vi"] { font-size: .94em; }
@@ -15243,9 +15245,8 @@ html body .st-payment-networks a:any-link::after {
   .st-payment-networks li > span { align-self: start; }
 }
 @media (max-width: 739px) {
-  .st-payment-networks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .st-payment-networks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(3.5rem, auto); }
   .st-payment-networks li:nth-child(3) { grid-column: 1 / -1; }
-  html body .st-payment-networks li { padding-block: 10px; }
 }
 @media (max-width: 429px) {
   .st-payment-networks ul { grid-template-columns: minmax(0, 1fr); }
@@ -15278,26 +15279,22 @@ html body #main-content .st-payment-library {
 }
 html body #main-content .st-payment-library__links {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 10px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
-html body #main-content .st-payment-library__links > li { grid-column: span 2; min-width: 0; margin: 0; }
-/* Centre the two card guides above the three wallets on equal tracks. */
-@media (min-width: 861px) {
-  html body #main-content .st-payment-library__links > .st-payment-library__network:first-child { grid-column: 2 / span 2; }
-}
+html body #main-content .st-payment-library__links > li { min-width: 0; margin: 0; }
 html body #main-content .st-payment-library__links a {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2vw, 18px);
+  gap: clamp(9px, 1vw, 14px);
   height: 100%;
   min-height: 88px;
-  padding: 12px clamp(14px, 2vw, 23px);
-  border: 1px solid #8d6448;
+  padding: 12px clamp(12px, 1.3vw, 18px);
+  border: 1px solid var(--st-control-outline);
   background: #fffaf3;
   color: #492b1b !important;
   font: 600 var(--st-payment-link-size)/1.4 var(--st-vietnamese) !important;
@@ -15306,9 +15303,26 @@ html body #main-content .st-payment-library__links a {
   text-decoration: none !important;
   transition: background-color .18s ease, border-color .18s ease;
 }
+/* The sideways chevron opens a guide. Downward chevrons in the
+   section menu above stay on the current page. */
+html body #main-content .st-payment-library__links a::after {
+  content: "";
+  flex: none;
+  margin-inline-start: auto;
+  margin-inline-end: .15em;
+  inline-size: .38em;
+  block-size: .38em;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+  transform: rotate(45deg);
+}
+html body #main-content .st-payment-library__links a > span:last-child {
+  min-inline-size: 0;
+  text-wrap: balance;
+}
 html body #main-content .st-payment-library__links a [lang="vi"] {
   display: block;
-  margin-block-start: 3px;
+  margin-block-start: .3em;
   text-wrap: balance;
   color: #66432d !important;
   font: 500 .94em/1.45 var(--st-vietnamese) !important;
@@ -15345,15 +15359,17 @@ html body .st-payment-guide-page .st-guide-hero__grid { column-gap: clamp(26px, 
 html body .st-payment-guide-page .st-guide-hero__media { min-height: clamp(240px, 27vw, 390px) !important; box-shadow: 8px 8px 0 #60331f24 !important; }
 html body .st-payment-guide-page .st-guide-hero__copy > .st-payment-mark { margin-block-start: 20px; }
 html body .st-payment-guide-page .st-guide-article__body > section { padding-block: clamp(25px, 4.2vw, 51px) !important; }
+@media (max-width: 1000px) {
+  html body #main-content .st-payment-library__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   html body .st-payment-guide-page .st-guide-hero__media { min-height: clamp(180px, 49vw, 350px) !important; }
-  html body #main-content .st-payment-library__links > li:nth-child(n) { grid-column: auto; }
-  html body #main-content .st-payment-library__links { grid-template-columns: minmax(0, 1fr); }
   html body #main-content .st-payment-library__links a { min-height: 76px; }
 }
-@media (max-width: 400px), (min-width: 861px) and (max-width: 1150px) {
-  .st-payment-library .st-payment-mark { width: 72px; min-height: 48px; }
+@media (max-width: 650px) {
+  html body #main-content .st-payment-library__links { grid-template-columns: minmax(0, 1fr); }
 }
+.st-payment-library .st-payment-mark { width: clamp(70px, 6.2vw, 88px); min-height: 48px; }
 @media (max-width: 400px) {
   html body .st-payment-page--focused .st-payment-card { padding-inline: 14px !important; }
 }

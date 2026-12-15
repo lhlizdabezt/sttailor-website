@@ -6,7 +6,77 @@ const cloth = "/du-an/thu-vien-vai/nhan-roi-va-bien-vai/";
 const shirts = "/du-an/trang-phuc-khi-mac/so-vin-hay-de-ngoai-quan/";
 const appointment = "/du-an/buoi-tu-van-may-do/lan-dau-den-nha-may/";
 
+const seatHeight = "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/ghe-cao-va-ghe-co-tay-vin/";
+const silkSeam = "/san-pham/dam-lua-hong-phan-theu-hoa/chinh-eo-gan-hoa-tiet-theu/";
+const stagePortrait = "/du-an/trang-phuc-san-khau/tu-luc-bieu-dien-den-khi-chup-anh/";
+
 export const archiveStudies = [
+  {
+    route: seatHeight,
+    section: "fittings",
+    labels: ["Jacket length on a stool and in an armchair", "Độ dài áo khoác khi ngồi ghế cao và ghế có tay vịn"],
+    title: "Jacket Length for a Seated Portrait | S.T Tailor",
+    description: "Compare a grey jacket on a high stool with a plum blazer in an armchair. See where the hem rests and how to check a jacket before a seated portrait.",
+    image: "/media/2026/11/st-tailor-thai-grey-jacket-seated.webp",
+    imageAlt: "Thái seated in a textured grey notch-lapel jacket and black roll-neck, with one foot on the stool rung. | Anh Thái ngồi mặc áo khoác xám có vân, ve chữ K và áo cổ lọ đen, một chân đặt trên thanh ngang của ghế.",
+    summary: [
+      "On a high stool, Thái rests one shoe on the foot rail. His raised knee brings the trouser leg closer to the hem of his grey jacket. In a second portrait, the open front of a plum blazer falls over the edge of an armchair.",
+      "Anh Thái ngồi ghế cao, gác một chân lên thanh ngang. Bên đầu gối nâng lên, ống quần gần chạm lai áo khoác xám. Trong ảnh thứ hai, vạt blazer màu mận buông qua mép ghế có tay vịn."
+    ],
+    details: [
+      ["The edge of the seat", "Mép ghế và lai áo",
+        "Before sitting, unfasten the jacket and let the fronts fall to either side. If the hem turns under, stand up and try again a little nearer the edge of the seat. A fold that disappears when you move may simply be where the fabric caught on the cushion.",
+        "Trước khi ngồi, hãy mở khuy áo và để hai vạt buông tự nhiên. Nếu lai áo bị gập vào trong, bạn thử đứng lên rồi ngồi lại gần mép ghế hơn một chút. Nếu nếp gập biến mất khi đổi tư thế, có thể vải chỉ bị kẹt vào đệm ghế."],
+      ["For a portrait at a desk", "Khi chụp ảnh tại bàn làm việc",
+        "Rest your forearms on a table at the height you normally use. Ask for one photograph from the side and another from the front. The side view shows where the back hem meets the chair. The front view shows whether one lapel lifts as you lean forward.",
+        "Hãy đặt cẳng tay lên mặt bàn ở độ cao quen thuộc và nhờ chụp một ảnh nghiêng, một ảnh chính diện. Ảnh nghiêng cho thấy chỗ lai áo sau chạm mặt ghế. Nhìn từ phía trước, bạn sẽ thấy ve áo bên nào bị nhấc lên khi mình hơi cúi người."]
+    ],
+    related: ["/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cham-soc-khach-hang/thu-do-khi-ngoi/", "/san-pham/blazer-mau-man/", "/du-an/ao-khoac-xam-cua-anh-thai/"]
+  },
+  {
+    route: silkSeam,
+    section: "womenswear",
+    labels: ["Taking in a silk dress close to embroidery", "Bóp eo đầm lụa gần họa tiết thêu"],
+    title: "Altering an Embroidered Silk Dress at the Waist | S.T Tailor",
+    description: "See how to plan a waist alteration on a silk dress when embroidered leaves run close to a seam. Compare the placement before and after pinning.",
+    image: "/media/2026/09/st-tailor-gallery-blush-silk-floral-dress.jpg",
+    imageAlt: "Blush silk dress with embroidered leaves | Đầm lụa hồng phấn thêu lá",
+    summary: [
+      "On this blush silk dress, two sprays of leaves sit on opposite sides of the waist seam. When we pin the waist, we look at the distance from each stem to the side of the dress as well as the fit.",
+      "Trên chiếc đầm lụa hồng phấn, hai nhành lá nằm lệch nhau, một nhành phía trên và một nhành phía dưới đường ráp eo. Khi ghim thử phần eo, thợ may vừa kiểm tra độ ôm vừa xem khoảng cách từ mỗi cành lá đến sườn đầm."
+    ],
+    details: [
+      ["Follow the tip of a leaf", "Nhìn theo đầu chiếc lá",
+        "The close-ups show a second example on peach cloth. A leaf tip comes very close to a seam. Moving that seam even a little could hide the tip inside the dress. A tailor can check whether a nearby dart leaves more room for the motif.",
+        "Ảnh cận minh họa một mẫu khác trên vải màu đào. Đầu lá nằm sát đường may. Chỉ cần dịch đường may một chút, đầu lá có thể bị cuốn vào mặt trong. Thợ may sẽ xem có thể chỉnh ở đường chiết gần đó để giữ trọn họa tiết hay không."],
+      ["Try the pinned dress sitting down", "Ngồi thử sau khi ghim eo",
+        "Look at both branches in a full-length mirror, then sit and take a comfortable breath. If the embroidered area puckers, show us the first place that feels tight. We can adjust the pins and compare the outline before changing the seam.",
+        "Bạn hãy nhìn cả hai nhành lá trong gương toàn thân, sau đó ngồi xuống và hít thở bình thường. Nếu phần thêu bị nhăn, hãy chỉ chỗ bạn cảm thấy căng đầu tiên. Thợ may có thể ghim lại để bạn so dáng đầm trước khi sửa đường may."]
+    ],
+    related: ["/san-pham/dam-lua-hong-phan-theu-hoa/", "/san-pham/dam-mau-dao-theu-la/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/len-lai-dam-theu/", "/chinh-sua-trang-phuc/"]
+  },
+  {
+    route: stagePortrait,
+    section: "craft-and-style",
+    labels: ["From a live performance to a group portrait", "Từ lúc biểu diễn đến khi chụp ảnh nhóm"],
+    title: "Niña Campos’s Stage Suit in Group Portraits | S.T Tailor",
+    description: "See Niña Campos’s pale stage suit in two concert photographs and a group portrait. Compare the jacket fronts and sleeve line as she changes her pose.",
+    image: "/media/2026/11/st-tailor-nina-campos-stage-group-portrait-in-heels.webp",
+    imageAlt: "Niña Campos stands between two companions in a pale notch-lapel suit and open-toe heels against a blue and magenta stage backdrop. | Niña Campos đứng giữa hai người trong bộ suit sáng ve chữ K và giày cao gót hở mũi, trước phông sân khấu xanh dương và hồng tím.",
+    summary: [
+      "Niña Campos stands between two people for a group photograph on stage. When she folds her arms, her pale sleeves form a line across the dark top. The closer the three stand together, the less we see of the sides of the jacket.",
+      "Trong ảnh nhóm trên sân khấu, Niña Campos đứng giữa hai người. Khi cô khoanh tay, hai tay áo sáng màu tạo thành một đường ngang trên nền áo trong sẫm màu. Khoảng cách giữa ba người cũng làm thay đổi phần áo khoác mà người xem nhìn thấy."
+    ],
+    details: [
+      ["What the audience can see", "Góc nhìn từ phía khán giả",
+        "In the wide photograph, the light jacket and trousers read as one continuous shape against the blue background. In the closer view, the opening between the lapels becomes clearer when the singer brings the microphone towards her face.",
+        "Trong ảnh toàn cảnh, áo khoác và quần sáng màu tạo thành một dáng liền mạch trên nền xanh. Ở góc chụp gần hơn, khoảng mở giữa hai ve áo hiện rõ khi ca sĩ đưa micro lên gần mặt."],
+      ["Rehearse the photograph too", "Thử cả tư thế chụp ảnh",
+        "At the fitting, try holding a microphone, then lower your hand and stand shoulder to shoulder with someone. Check where the sleeves settle when you fold your arms and whether the fronts fall back into place as you let go.",
+        "Khi thử đồ, hãy cầm micro rồi hạ tay và đứng sát bên một người khác. Bạn có thể xem cửa tay áo dừng ở đâu khi khoanh tay và hai vạt có trở lại vị trí ban đầu khi buông tay hay không."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/du-an/nina-campos/", "/du-an/nina-campos/thu-do-voi-micro/", "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/"]
+  },
   {
     route: navy,
     section: "suits-and-jackets",
@@ -129,6 +199,18 @@ export const archiveStudies = [
 
 // Reuse the same bilingual captions on the detail page and in the Gallery.
 export const archiveViews = new Map([
+  [seatHeight, {
+    labels: ["A low seat with armrests", "Ghế thấp có tay vịn"],
+    photos: ["11/st-tailor-plum-blazer-seated.webp"]
+  }],
+  [silkSeam, {
+    labels: ["Leaf tips and seams on peach cloth", "Đầu lá và đường may trên vải màu đào"],
+    photos: ["11/st-tailor-peach-garment-orange-leaf-embroidery.webp", "11/st-tailor-peach-embroidery-leaf-and-seam.webp"]
+  }],
+  [stagePortrait, {
+    labels: ["A performance seen from two distances", "Hai góc nhìn trong buổi diễn"],
+    photos: ["11/st-tailor-nina-campos-performance-audience-view.webp", "11/st-tailor-nina-campos-light-suit-on-stage.webp"]
+  }],
   [navy, {
     labels: ["The open collar and the jacket in sunlight", "Cổ sơ mi mở và áo khoác dưới nắng"],
     photos: ["09/st-tailor-navy-lapel-detail.jpeg", "09/st-tailor-archive-navy-coastal-suit.jpg"]

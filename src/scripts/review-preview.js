@@ -16,6 +16,7 @@ if (reviewFrame) {
   let reachedReviewPreview = false;
   let reviewUnavailable = false;
   let restoreReviewFocus = false;
+  let retryOnReturn = false;
   let pointerOverFallback = false;
   let currentReviewNote;
   const showReviewNote = (note) => {
@@ -58,6 +59,7 @@ if (reviewFrame) {
     reviewDeadline = window.setTimeout(showReviewUnavailable, 10000);
   };
   const loadReviewPreview = () => {
+    retryOnReturn = false;
     if (navigator.onLine === false) {
       showReviewUnavailable();
       return;
@@ -124,6 +126,7 @@ if (reviewFrame) {
     // Allow longer excerpts and enlarged text to reflow without a nested scroll area.
     reviewHeight = reviewsReady ? Math.min(status.height, 3200) : 0;
     if (reviewsReady || status.unavailable === true) {
+      if (reviewsReady) retryOnReturn = false;
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
       if (reviewsReady && !wasReady && reachedReviewPreview) {
@@ -160,7 +163,18 @@ if (reviewFrame) {
   window.addEventListener("offline", () => {
     if (reachedReviewPreview && !reviewsReady) showReviewUnavailable();
   });
-  window.addEventListener("online", retryReviewPreview);
+  // On mobile the connection may recover while the visitor is in Maps.
+  // Defer that one automatic retry until the page is visible again. Page
+  // switches alone must never restart a failed third-party request.
+  const resumeReviewPreview = () => {
+    if (retryOnReturn && !document.hidden) retryReviewPreview();
+  };
+  window.addEventListener("online", () => {
+    retryOnReturn = reachedReviewPreview && reviewUnavailable && !reviewsReady;
+    resumeReviewPreview();
+  });
+  document.addEventListener("visibilitychange", resumeReviewPreview);
+  window.addEventListener("pageshow", resumeReviewPreview);
   const watchReviewPreview = () => {
     if (reachedReviewPreview) return;
     reachedReviewPreview = true;

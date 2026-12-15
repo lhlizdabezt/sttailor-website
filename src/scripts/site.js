@@ -7,7 +7,9 @@ const showroomMap = document.querySelector(".st-contact-map > iframe, .st-footer
 if (showroomMap) {
   let notice;
   let interrupted = false;
+  let reconnect;
   function mapConnection() {
+    clearTimeout(reconnect);
     if (!navigator.onLine) {
       interrupted = true;
       if (!notice) {
@@ -27,8 +29,13 @@ if (showroomMap) {
     if (!interrupted || document.hidden) return;
     // Keep an existing map in place while a phone is in the background.
     // Reconnect once when the visitor returns, even after several changes.
-    interrupted = false;
-    showroomMap.src = showroomMap.src;
+    // A phone may switch between Wi-Fi and mobile data more than once
+    // before a connection settles. Avoid reloading the same map on each event.
+    reconnect = setTimeout(() => {
+      if (document.hidden || !navigator.onLine) return;
+      interrupted = false;
+      showroomMap.src = showroomMap.src;
+    }, 280);
   }
   window.addEventListener("offline", mapConnection);
   window.addEventListener("online", mapConnection);
@@ -165,6 +172,7 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/tui-va-duong-xe-con-khau-luoc/": "pockets stitched closed tacking basting thread remove blazer vents mở túi tháo chỉ lược xẻ tà áo vest",
     "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/lo-lan-giao-hang/": "missed delivery redelivery courier hotel checkout parcel collection pickup giao lại lỡ hẹn phát hàng nhận bưu kiện trả phòng khách sạn",
     "/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/hen-thu-do-khac-mui-gio/": "flight arrival appointment opening hours timezone giờ Việt Nam giờ mở cửa lịch bay",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-sua-o-noi-ban-song/": "alterations overseas local tailor abroad sửa đồ ở nước ngoài thợ may gần nhà",
@@ -296,7 +304,11 @@ if (directoryFinder) {
     appendDirectoryResults();
   };
 
-  input.addEventListener("input", updateDirectory);
+  // Do not announce a different result set for every unfinished IME syllable.
+  input.addEventListener("input", event => {
+    if (!event.isComposing) updateDirectory();
+  });
+  input.addEventListener("compositionend", updateDirectory);
   // Jump to a result without opening it. Keep IME composition and the
   // browser's native search-field shortcuts available for editing the query.
   input.addEventListener("keydown", (event) => {

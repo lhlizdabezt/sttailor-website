@@ -1,5 +1,63 @@
 const studies = [
   {
+    route: "/du-an/suit-ba-manh-xam-bac/cua-tay-ao-va-day-dong-ho/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["A watch and bracelet under a silver-grey sleeve", "Thử tay áo suit xám bạc với đồng hồ và vòng tay"],
+    title: "Suit Fitting with a Watch and Bracelet | S.T Tailor",
+    description: "In this silver-grey suit fitting, a client wears a watch beside a bracelet. See how to check the sleeve opening with both pieces on the same wrist.",
+    summary: ["A thin chain sits beside the watch on this client’s left wrist. When he lifts his hand towards his glasses, the two pieces meet just beyond the row of four sleeve buttons. With his arm down, the sleeve covers them both.", "Khách đeo một chiếc vòng mắt xích mảnh cạnh đồng hồ trên cổ tay trái. Khi khách đưa tay lên gần gọng kính, chiếc vòng và đồng hồ chạm nhau ngay dưới hàng bốn khuy tay áo. Lúc khách buông tay, cả hai nằm gọn trong tay áo."],
+    details: [
+      ["Which piece catches?",
+        "Chi tiết nào dễ vướng?",
+        "If you often wear the pair together, try the shirt with both pieces on. Rest your forearm on a table and turn your palm upwards. If the cuff catches, take off just the bracelet and repeat the movement. The clasp may be the part that needs room.",
+        "Nếu thường đeo cả hai món, bạn hãy đeo cùng lúc khi thử sơ mi. Đặt cẳng tay lên bàn rồi ngửa lòng bàn tay. Nếu thấy vướng ở măng sét, hãy tháo riêng chiếc vòng và thử lại. Đôi khi chỉ phần khóa vòng cần thêm một chút khoảng trống."],
+      ["Before pinning the jacket sleeve",
+        "Trước khi ghim chiều dài tay áo khoác",
+        "Put the bracelet back on and slip into the jacket. While the tailor holds the front in place, let both hands fall naturally. If the sleeve stops at the watch, show where it catches before the tailor marks the length.",
+        "Đeo vòng trở lại rồi mặc áo khoác. Trong lúc thợ may giữ hai vạt áo, hãy thả lỏng cả hai tay. Nếu cửa tay áo mắc ở đồng hồ, bạn hãy chỉ đúng chỗ vướng trước khi thợ lấy dấu chiều dài tay áo."]
+    ],
+    related: ["/du-an/suit-ba-manh-xam-bac/", "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-do-dai-tay-ao-khoac/"],
+    photoCollectionHeading: ["A raised wrist and a relaxed sleeve", "Khi đưa tay lên và khi thả lỏng"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-suit-and-metal-bracelet.webp",
+        "A watch and a chain bracelet show below the four cuff buttons as the client raises his arm in a silver-grey suit.",
+        "Khi khách mặc suit xám bạc đưa tay lên, đồng hồ và vòng mắt xích lộ ra dưới hàng bốn khuy tay áo."],
+      ["/media/2026/12/st-tailor-silver-suit-sleeve-at-rest.webp",
+        "The tailor checks the jacket front while the client lets his silver-grey sleeve fall over his wrist.",
+        "Thợ may chỉnh vạt áo phía trước khi khách buông tay, để tay áo xám bạc phủ qua cổ tay."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-ba-manh-xam-bac/co-so-mi-phu-tren-ve-ao/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["An open white collar and a patterned tie", "Cổ sơ mi trắng để mở và cà vạt họa tiết"],
+    title: "A Silver-Grey Suit with an Open Shirt Collar | S.T Tailor",
+    description: "Compare the wide white collar on a silver-grey jacket with a patterned tie seen in profile against navy. Try both looks when choosing a shirt for a wedding.",
+    summary: ["A white collar spreads over the lapels of the silver-grey jacket. On the navy jacket, a sliver of orange and blue shows beside the collar when seen from the side. If you plan to take off your tie after the ceremony, try the shirt both ways at your fitting.", "Hai lá cổ sơ mi trắng trải trên ve áo khoác xám bạc. Nhìn nghiêng chiếc áo khoác navy, bạn thấy một dải cam và xanh nhỏ của cà vạt bên cạnh cổ áo. Nếu dự định tháo cà vạt sau lễ cưới, bạn hãy thử cả hai cách mặc khi đến nhà may."],
+    details: [
+      ["Where the collar points land",
+        "Vị trí hai đầu lá cổ",
+        "On the silver-grey jacket, each white point ends just above the notch in the lapel. To see whether you like that wider line, unfasten the top shirt button and lay both points over the lapels. Next, tuck them inside and compare the two shapes in the mirror.",
+        "Trên áo khoác xám bạc, mỗi đầu lá cổ trắng nằm ngay phía trên góc chữ K của ve áo. Bạn hãy mở khuy trên cùng của sơ mi rồi đặt hai lá cổ ra ngoài ve áo để xem có thích dáng cổ mở rộng này không. Sau đó, luồn hai lá cổ vào trong và so lại hai dáng cổ trước gương."],
+      ["Keep the knot in view",
+        "Nhìn nút thắt từ bên hông",
+        "With the tie on, turn towards the person standing beside you. The side view shows how far the knot projects beyond the collar. If it tips forward, try a smaller knot in the same tie before deciding how high to cut the collar band.",
+        "Khi đã thắt cà vạt, hãy xoay người về phía người đứng cạnh. Nhìn từ bên hông sẽ thấy nút thắt nhô ra bao xa so với cổ áo. Nếu nút thắt chúi về trước, hãy thử kiểu thắt gọn hơn với chính chiếc cà vạt ấy rồi mới chọn chiều cao chân cổ."]
+    ],
+    related: ["/san-pham/suit-ba-manh-xam-bac/", "/du-an/suit-ba-manh-xam-bac/cua-tay-ao-va-day-dong-ho/", "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-ky-niem-trong-le-cuoi/", "/cam-nang-may-do/chon-co-ao-so-mi/"],
+    photoCollectionHeading: ["A front view in silver-grey and a profile in navy", "Áo xám bạc nhìn thẳng và áo navy nhìn nghiêng"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-jacket-open-white-collar.webp",
+        "White shirt collar points rest above the notches of a silver-grey jacket beside a matching waistcoat.",
+        "Hai đầu lá cổ sơ mi trắng nằm trên ve chữ K của áo khoác xám bạc, bên cạnh chiếc ghi lê cùng màu."],
+      ["/media/2026/12/st-tailor-navy-shoulder-line-in-profile.webp",
+        "A glimpse of a patterned tie beside the curved collar and rounded shoulder of a navy jacket in profile.",
+        "Góc nhìn nghiêng cho thấy một phần cà vạt họa tiết bên đường cong cổ áo và đầu vai tròn của áo khoác navy."]
+    ]
+  },
+  {
     route: "/du-an/thu-suit-xanh-la-dam/nhin-nghieng-khi-bo-tay-vao-tui/",
     section: "fittings",
     album: "fitting",

@@ -2,6 +2,19 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## At the mirror and on stage · Trước gương và trên sân khấu
+
+Watch how a silver-grey sleeve moves over a bracelet, then compare two ways to wear a jacket collar. The fitting notes also cover seated portraits, embroidered silk and the pale suit Niña Campos wore on stage.
+
+Hãy xem tay áo xám bạc trượt qua vòng tay khi khách cử động và so sánh hai cách phối cổ sơ mi với áo khoác. Các bài viết còn giới thiệu cách thử áo khi ngồi chụp ảnh, chỉnh eo đầm lụa thêu và bộ suit sáng màu của Niña Campos trên sân khấu.
+
+- [A watch and bracelet at a suit fitting · Thử tay áo với đồng hồ và vòng tay](https://sttailor.com/du-an/suit-ba-manh-xam-bac/cua-tay-ao-va-day-dong-ho/)
+- [An open white collar over the lapels · Cổ sơ mi trắng phủ trên ve áo](https://sttailor.com/san-pham/suit-ba-manh-xam-bac/co-so-mi-phu-tren-ve-ao/)
+- [Taking in an embroidered silk dress · Chỉnh eo đầm lụa gần họa tiết thêu](https://sttailor.com/san-pham/dam-lua-hong-phan-theu-hoa/chinh-eo-gan-hoa-tiet-theu/)
+- [Jacket length in two seated portraits · Độ dài áo khoác khi ngồi trên hai kiểu ghế](https://sttailor.com/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/ghe-cao-va-ghe-co-tay-vin/)
+- [Niña Campos in concert and in a group portrait · Niña Campos khi biểu diễn và chụp ảnh nhóm](https://sttailor.com/du-an/trang-phuc-san-khau/tu-luc-bieu-dien-den-khi-chup-anh/)
+- [Stitches across a jacket pocket or vent · Đường chỉ lược ở miệng túi hoặc đường xẻ áo khoác](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/tui-va-duong-xe-con-khau-luoc/)
+
 ## Six photographs from the showroom · Sáu ảnh tại nhà may
 
 Compare a green suit from two angles, look inside a blazer sleeve or see how a curve changes the light on dark cloth. In the [Gallery](https://sttailor.com/gallery/), choose **Copy photo link** to save a reference for a fitting.

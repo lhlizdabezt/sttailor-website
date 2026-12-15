@@ -612,6 +612,9 @@ function showcaseDetailsProse(markup) {
 }
 
 function layoutEditorialCopy(html) {
+  // These English and Vietnamese labels occupy separate lines. Keep
+  // slashes inside either label, including numbered section titles.
+  const stackedLabels = (markup) => markup.replace(/<span lang="vi">\s*\/\s*/g, '<span lang="vi">');
   const regions = [
     ["div", "st-home-editorial__intro"],
     ["div", "st-about-hero__details"],
@@ -622,7 +625,8 @@ function layoutEditorialCopy(html) {
     ["header", "st-service-commission-map__head"],
     ["header", "st-bespoke-process__head"],
     ["aside", "st-service-booking"],
-    ["nav", "st-guide-next", (markup) => markup.replace(/<span lang="vi">\s*\/\s*/g, '<span lang="vi">')],
+    ["p", "st-guide-kicker", stackedLabels],
+    ["nav", "st-guide-next", stackedLabels],
     ["aside", "st-guide-cta--visit"],
     ["aside", "st-guide-cta", (markup) => markup.replace(
       /(<a\b[^>]*>[^<]*?)(?:<span class="st-label-separator" aria-hidden="true">\/<\/span>\s*)?<span lang="vi">\s*\/?\s*/,

@@ -247,8 +247,17 @@ function currentReviewList() {
   const available = lists.filter(activeReviewNode);
   const populated = available.filter(list => [...list.querySelectorAll(":scope > li .widSSPQuote")]
     .some(quote => hasReviewText(visibleReviewTitle(quote))));
-  const selected = populated.find(list => list.contains(document.activeElement)) ??
-    populated.at(-1) ?? available[0];
+  // A retired list can retain both focus and its visible text while its
+  // links have been disabled. Prefer a replacement with working titles.
+  // If the provider supplied plain text only, keep it readable.
+  const linked = populated.filter(list => [...list.querySelectorAll(":scope > li .widSSPQuote")]
+    .some(quote => {
+      const link = quote.closest("a[href]") ?? quote.querySelector("a[href]");
+      return link && !disabledReview(link) && activeReviewNode(link) && hasReviewText(visibleReviewTitle(quote));
+    }));
+  const choices = linked.length ? linked : populated;
+  const selected = choices.find(list => list.contains(document.activeElement)) ??
+    choices.at(-1) ?? available[0];
   for (const list of lists) {
     list.toggleAttribute("data-review-inactive", list !== selected);
     if (list !== selected) {

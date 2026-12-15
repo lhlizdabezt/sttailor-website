@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/tui-va-duong-xe-con-khau-luoc/",
+    source: "GuideJacketTacking.html",
+    labels: ["A jacket pocket or vent sewn shut", "Túi hoặc đường xẻ áo khoác còn khâu lược"],
+    title: "Why Is My Jacket Pocket or Vent Sewn Shut? | S.T Tailor",
+    description: "Learn how to tell temporary basting from the stitching that shapes a jacket pocket or vent, and what to show your tailor before removing any thread.",
+    descriptionVi: "Phân biệt chỉ lược tạm với đường may giữ dáng túi hoặc đường xẻ áo khoác. Xem cách chụp chi tiết để nhà may kiểm tra trước khi tháo chỉ.",
+    image: "/media/2026/09/sttailorhcm_3971189422263494295.jpg",
+    imageAlt: "Pale basting stitches and red patterned lining on a black jacket | Chỉ lược màu sáng và lớp lót đỏ có hoa văn trên áo khoác đen"
+  },
+  {
     route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/lo-lan-giao-hang/",
     source: "GuideMissedDelivery.html",
     labels: ["If you missed a garment delivery", "Khi bạn lỡ lần giao hàng"],
