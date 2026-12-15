@@ -23,11 +23,17 @@ if (!/^\/scripts\/tripadvisor-[a-f0-9]{12}\.js$/.test(manifest.tripadvisorScript
   throw new Error("The static recovery release needs a fingerprinted Tripadvisor runtime.");
 }
 await mkdir(recovery);
-await cp(source, assets, { recursive: true, force: false, errorOnExist: true });
+// The normal Worker reads private copies under __markdown. In static mode the
+// zone sends both negotiated and direct requests to the public index.md files.
+const markdownSource = join(source, "__markdown");
+await cp(source, assets, {
+  recursive: true, force: false, errorOnExist: true,
+  filter: path => path !== markdownSource
+});
 
 for (const route of manifest.routes) {
   const markdownRelative = `${route.slice(1)}index.md`;
-  await cp(join(assets, "__markdown", markdownRelative), join(assets, markdownRelative));
+  await cp(join(markdownSource, markdownRelative), join(assets, markdownRelative), { force: false, errorOnExist: true });
 }
 await writeFile(join(assets, "healthz"), JSON.stringify({ ok: true, site: "S.T Tailor", mode: "static-recovery", revision }));
 
@@ -207,6 +213,12 @@ if (headers.split("\n").filter((line) => line.startsWith("/")).length > 100) {
 }
 await writeFile(join(assets, "_headers"), headers, "utf8");
 
+// Wrangler consumes these two control files separately from the uploaded assets.
+const controlFiles = new Set([join(assets, "_headers"), join(assets, "_redirects")]);
+const assetCount = (await readdir(assets, { recursive: true, withFileTypes: true }))
+  .filter(entry => entry.isFile() && !controlFiles.has(join(entry.parentPath, entry.name))).length;
+if (assetCount > 20_000) throw new Error(`Static recovery needs ${assetCount} files. The current plan permits 20,000.`);
+
 const config = JSON.parse(await readFile(join(root, "wrangler.jsonc"), "utf8"));
 delete config.$schema;
 config.main = join(root, config.main);
@@ -221,4 +233,4 @@ if (config.assets.run_worker_first.length > 100) throw new Error("Too many Worke
 config.assets.not_found_handling = "404-page";
 config.assets.html_handling = "auto-trailing-slash";
 await writeFile(join(recovery, "wrangler.json"), JSON.stringify(config, null, 2));
-console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, redirects: redirects.size, assets, revision }));
+console.log(JSON.stringify({ routes: manifest.routes.length, explicitMarkdown: manifest.routes.length, redirects: redirects.size, assetCount, assets, revision }));
