@@ -60,12 +60,18 @@ async function loadCollection() {
   const response = await fetch(index, { credentials: "omit" });
   if (!response.ok) throw new Error("Photo directory unavailable");
   const { photos } = await response.json();
-  return photos.map(({ url, caption, showcase }) => {
+  return photos.map(({ url, caption, showcase, image, width, height }) => {
     const { origin, pathname, hash } = new URL(url);
     if (origin !== "https://sttailor.com" || !/^\/gallery\/(?:[a-z0-9-]+\/)?$/.test(pathname) || !/^#photo-[a-f0-9]{12}$/.test(hash)) {
       throw new Error("Unknown Gallery destination");
     }
     const result = record(pathname + hash, caption.en, caption.vi);
+    // A public master can be opened independently of a thumbnail. Never
+    // turn an unexpected directory entry into a third-party download.
+    if (typeof image === "string" && /^https:\/\/sttailor\.com\/media\/(?:[\w-]+\/)+[\w.-]+\.(?:webp|png|jpe?g|avif)$/i.test(image) &&
+        Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) {
+      result.originalImage = { url: image, width, height };
+    }
     if (typeof showcase === "string" && /^https:\/\/sttailor\.com\/(?:san-pham|du-an)\/(?:[a-z0-9-]+\/)+$/.test(showcase)) {
       result.showcase = showcase;
     }
@@ -93,17 +99,21 @@ async function findMatches(value, scope = "") {
     word.includes(" ") || /^(tie|button|khuy|suit|watch|cuff)$/.test(word) ? ` ${word} ` : ` ${word}`);
   const rank = ({ titles }) => titles.some(title => title.startsWith(query)) ? 0
     : titles.some(title => title.includes(query)) ? 1 : 2;
-  const results = items.filter(item => (!scope || item.href.startsWith(scope + "#")) &&
-    exact.every(word => item.original.has(word)) &&
-    words.every(word => item.text.includes(word)));
-  return results.sort((a, b) => rank(a) - rank(b));
+  // Rank once per photograph and preserve album order among equal hits.
+  const groups = [[], [], []];
+  for (const item of items) {
+    if (scope && !item.href.startsWith(scope + "#")) continue;
+    if (!exact.every(word => item.original.has(word))) continue;
+    if (words.every(word => item.text.includes(word))) groups[rank(item)].push(item);
+  }
+  return groups.flat();
 }
 
 if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "function") {
   try {
     document.modelContext.registerTool({
       name: "search_st_tailor_photos",
-      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions, Gallery links and available garment or project pages.",
+      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions, Gallery links, original image URLs with pixel dimensions and available garment or project pages.",
       inputSchema: {
         type: "object", required: ["query"], additionalProperties: false,
         properties: {
@@ -123,8 +133,8 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
           const found = await findMatches(text, input.album);
           return {
             total: found.length,
-            photos: found.slice(0, 8).map(({ en, vi, href, showcase }) => ({
-              en, vi, url: "https://sttailor.com" + href, ...(showcase && { showcase })
+            photos: found.slice(0, 8).map(({ en, vi, href, showcase, originalImage }) => ({
+              en, vi, url: "https://sttailor.com" + href, ...(showcase && { showcase }), ...(originalImage && { originalImage })
             }))
           };
         } catch {
@@ -135,6 +145,48 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
   } catch {
     // Experimental browser support must never interrupt the visible finder.
   }
+}
+
+// Customers can send a tailor the exact photograph, including its album
+// fragment. Never include the visitor's search text or campaign parameters.
+function copyReference(item, link, href) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-describedby", link.id);
+  button.append(...bilingual("Copy photo link", "Sao chép liên kết ảnh"));
+  item.append(button);
+  const url = new URL(href, "https://sttailor.com").href;
+  let pending = false;
+  button.addEventListener("click", async () => {
+    if (pending) return;
+    pending = true;
+    const current = ++request;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (current !== request || !item.isConnected) return;
+      item.querySelector("input")?.remove();
+      status.replaceChildren(...bilingual("Photo link copied.", "Đã sao chép liên kết ảnh."));
+    } catch {
+      if (current !== request || !item.isConnected) return;
+      // An embedded browser can decline clipboard access. Let the visitor
+      // select the same public URL without opening a new window.
+      status.replaceChildren(...bilingual("Select and copy the photo link below.", "Chọn và sao chép liên kết ảnh bên dưới."));
+      let field = item.querySelector("input");
+      if (!field) {
+        field = document.createElement("input");
+        field.readOnly = true;
+        field.value = url;
+        field.setAttribute("aria-label", "Photo link / Liên kết ảnh");
+        item.append(field);
+      }
+      if (document.activeElement === button) {
+        field.focus();
+        field.select();
+      }
+    } finally {
+      pending = false;
+    }
+  });
 }
 
 function display(focus = false) {
@@ -154,6 +206,7 @@ function display(focus = false) {
         : showcase.includes("/san-pham/") ? bilingual("View garment", "Xem trang phục") : bilingual("View project", "Xem dự án");
       story.append(...action);
       item.append(story);
+      copyReference(item, link, href);
     }
     return item;
   });
@@ -195,6 +248,21 @@ async function update() {
 }
 
 field.addEventListener("input", update);
+// Use the same keyboard flow as the footer. Composition keys belong to
+// the input method when typing Vietnamese with a software keyboard.
+field.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.isComposing || event.repeat || event.altKey ||
+      event.ctrlKey || event.metaKey || event.shiftKey || list.hidden) return;
+  const first = list.querySelector("a");
+  if (!first) return;
+  event.preventDefault();
+  first.focus();
+});
+list.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.isComposing || event.repeat || event.defaultPrevented) return;
+  event.preventDefault();
+  field.focus();
+});
 album?.addEventListener("change", update);
 reset.addEventListener("click", () => {
   field.value = "";

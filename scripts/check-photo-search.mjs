@@ -29,6 +29,20 @@ test("each catalogue preserves its sections and separates matching covers across
   }
 });
 
+test("photo lookup associates an approved local original and dimensions with its caption", async () => {
+  const image = "https://sttailor.com/media/2026/12/navy-sleeve.webp";
+  for (const [src, width, accepted] of [[image, 1200, true], [image, -1, false],
+    [image + "?bad", 1200, false], ["https://example.com/media/navy.webp", 1200, false]]) {
+    const tool = setup(async () => ({ ok: true, json: async () => ({
+      photos: [{ url, caption, image: src, width, height: 1500 }]
+    }) }));
+    const { photos: [hit] } = await tool.execute({ query: "áo khoác" });
+    assert.equal(hit.url, url);
+    if (accepted) assert.deepEqual({ ...hit.originalImage }, { url: image, width, height: 1500 });
+    else assert.equal(hit.originalImage, undefined);
+  }
+});
+
 function setup(fetch, registerTool) {
   let tool;
   const panel = {

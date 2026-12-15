@@ -24,13 +24,16 @@ if (showroomMap) {
     }
     notice?.remove();
     notice = null;
-    if (!interrupted) return;
+    if (!interrupted || document.hidden) return;
+    // Keep an existing map in place while a phone is in the background.
+    // Reconnect once when the visitor returns, even after several changes.
     interrupted = false;
     showroomMap.src = showroomMap.src;
   }
   window.addEventListener("offline", mapConnection);
   window.addEventListener("online", mapConnection);
   window.addEventListener("pageshow", mapConnection);
+  document.addEventListener("visibilitychange", mapConnection);
   mapConnection();
 }
 const showroomClock = document.querySelector("[data-showroom-clock]");
@@ -162,6 +165,7 @@ if (directoryFinder) {
   // People often search for a task, not the heading printed on a page.
   // Keep common visit and order questions in the same offline index as paths.
   const directoryHints = {
+    "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/lo-lan-giao-hang/": "missed delivery redelivery courier hotel checkout parcel collection pickup giao lại lỡ hẹn phát hàng nhận bưu kiện trả phòng khách sạn",
     "/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/hen-thu-do-khac-mui-gio/": "flight arrival appointment opening hours timezone giờ Việt Nam giờ mở cửa lịch bay",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-sua-o-noi-ban-song/": "alterations overseas local tailor abroad sửa đồ ở nước ngoài thợ may gần nhà",
     "/cam-nang-may-do/phu-kien-cho-suit/": "suit accessories cufflinks tie clip bar pocket square kẹp cà vạt khăn túi ngực khuy măng sét",

@@ -56,7 +56,10 @@ reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
 reviewSnippets.addEventListener("keydown", event => {
   if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
       event.metaKey || (event.shiftKey && !/^\p{L}\p{M}*$/u.test(event.key))) return;
-  const links = reviewLinks.filter(link => link.isConnected && !disabledReview(link) && link.getClientRects().length);
+  // A refreshed list can remain on screen while the provider retires a
+  // row. Do not hand focus back to a disabled or hidden review.
+  const links = reviewLinks.filter(link => link.isConnected && !disabledReview(link) &&
+    !link.closest("[data-review-skipped], [data-review-empty]") && activeReviewNode(link) && link.getClientRects().length);
   const index = links.indexOf(event.target);
   if (index < 0) return;
   const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1 }[event.key];
@@ -136,7 +139,7 @@ function keepReviewPosition(heading, titles) {
   }
   const { link, reviewId, href, title } = readingLink;
   const sameReview = reviewId
-    ? titles.find((row) => row.reviewId === reviewId)
+    ? titles.find((row) => row.link && row.reviewId === reviewId)
     : titles.find((row) => row.link === link && row.link.href === href && row.title === title);
   // Reattaching the exact same link can also reset focus to the body.
   if (sameReview?.link === link && active === link) return;
@@ -320,7 +323,9 @@ function updateWidget() {
     return { item, quote, title, anchor, link, id };
   });
   for (const { item, quote, title, anchor, link, id } of candidates) {
-    const reviewId = link ? id : undefined;
+    // A disabled copy can survive a provider refresh without a replacement.
+    // Preserve its readable title once, even if two inactive copies remain.
+    const reviewId = id;
     const empty = !hasReviewText(title) || seenReviewIds.has(reviewId) || (!link && linkedIds.has(id));
     if (anchor && (!link || empty)) {
       anchor.removeAttribute("aria-keyshortcuts");
@@ -339,6 +344,10 @@ function updateWidget() {
     // keep international titles and single-symbol reviews. The provider can
     // mark the list, row, quote or a nested link as hidden during refresh.
     item.toggleAttribute("data-review-empty", empty);
+    if (empty) {
+      item.removeAttribute("aria-posinset");
+      item.removeAttribute("aria-setsize");
+    }
     item.toggleAttribute("data-review-linked", Boolean(link && !empty));
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
@@ -364,6 +373,12 @@ function updateWidget() {
     }
   }
   const visibleReviews = titles.length;
+  // Give assistive technology the visible count when the provider leaves
+  // unpopulated rows between live reviews or reorders the list.
+  titles.forEach(({ item }, index) => {
+    item.setAttribute("aria-posinset", String(index + 1));
+    item.setAttribute("aria-setsize", String(visibleReviews));
+  });
   reviewLinks = titles.map(({ link }) => link).filter(Boolean);
   for (const link of reviewLinks) {
     if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight Home End");
@@ -521,6 +536,11 @@ function armProviderDeadline() {
   providerDeadline = window.setTimeout(showUnavailableNotice, 8000);
 }
 
+// Recompute the list after a phone restores the page from its back cache.
+// The embedded frame may have a different width or a different text size.
+window.addEventListener("pageshow", event => {
+  if (event.persisted) scheduleWidgetUpdate();
+});
 widget.addEventListener("focusout", scheduleWidgetUpdate);
 reviewSnippets.addEventListener("load", scheduleWidgetUpdate, true);
 reviewSnippets.addEventListener("error", scheduleWidgetUpdate, true);

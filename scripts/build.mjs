@@ -114,6 +114,42 @@ function groupInteractionStates(css) {
   return output.join("\n");
 }
 
+// Factor adjacent selectors with identical structure and specificity. Only
+// single type, class or link-state tokens can vary. Skip pseudo-elements,
+// strings, functions, attributes and complex combinators altogether.
+function groupSiblingSelectors(css) {
+  const tokenKind = value => /^\.[\w-]+$/.test(value) ? "class" :
+    /^[a-z][a-z0-9-]*$/.test(value) ? "tag" :
+    /^:(?:hover|active|focus|focus-visible|visited|link)$/.test(value) ? "state" : null;
+  return css.replace(/(?<=[{}])([\w.> #,:*-]+)(?=\{)/g, rule => {
+    if (!rule.includes(",") || rule.includes("::")) return rule;
+    const rows = rule.split(",").map(s => s.split(/([ >]|:[\w-]+)/));
+    const result = [];
+    for (let i = 0; i < rows.length; i++) {
+      const first = rows[i];
+      let column = -1;
+      const values = [];
+      for (let j = i + 1; j < rows.length; j++) {
+        const next = rows[j];
+        if (next.length !== first.length) break;
+        const k = first.findIndex((value, index) => next[index] !== value);
+        if (k < 0 || (column !== -1 && column !== k) || !tokenKind(first[k]) ||
+            tokenKind(first[k]) !== tokenKind(next[k]) ||
+            first.some((value, index) => index !== k && next[index] !== value)) break;
+        column = k;
+        values.push(next[k]);
+      }
+      if (column !== -1) {
+        first[column] = ":is(" + [first[column], ...values].join(",") + ")";
+        i += values.length;
+      }
+      result.push(first.join(""));
+    }
+    const grouped = result.join(",");
+    return grouped.length < rule.length ? grouped : rule;
+  });
+}
+
 function minifyCss(options) {
   // Keep traditional width breakpoints for Safari versions that predate
   // media query range syntax, including after route-specific pruning.
@@ -2322,9 +2358,10 @@ for (const name of [...declarations].sort((a,b) => frequency(b) - frequency(a)))
 }
 productionCss = productionCss.replace(/(var\(|[{;])(--st[\w-]+)(?=[,:)])/g,
   (_, prefix, name) => prefix + (privateVariables.get(name) ?? name));
-const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, productionCss);
-writeFileSync(path.join(dist, fallbackStylesheetHref.slice(1)), productionCss, "utf8");
-writeFileSync(path.join(dist, stylesheetHref.slice(1)), productionCss, "utf8");
+const fallbackCss = groupSiblingSelectors(productionCss);
+const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, fallbackCss);
+writeFileSync(path.join(dist, fallbackStylesheetHref.slice(1)), fallbackCss, "utf8");
+writeFileSync(path.join(dist, stylesheetHref.slice(1)), fallbackCss, "utf8");
 const notFoundDocument = documentFor("/", "Error.html", "Page not found | S.T Tailor", "The requested S.T Tailor page was not found.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom in Ho Chi Minh City").html
   .replace(stylesheetHref, fallbackStylesheetHref)
   .replace(/<meta name="robots" content="[^"]+">/, '<meta name="robots" content="noindex, follow">')
@@ -2354,8 +2391,9 @@ function pageStyles(tokens) {
   const bundle = unusedAnimations.length ? minifyCss({
     filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
   }).code : trimmed;
-  pageBundles.set(cacheKey, bundle);
-  return bundle;
+  const grouped = Buffer.from(groupSiblingSelectors(bundle.toString()));
+  pageBundles.set(cacheKey, grouped);
+  return grouped;
 }
 function buildGuideStyles(pages) {
   const markup = pages.map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");

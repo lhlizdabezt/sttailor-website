@@ -75,7 +75,19 @@ html body #main-content .st-work-search [role="status"]:not(:empty) { margin-top
 .st-work-search li { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; }
 html body #main-content .st-work-search a { padding: 15px 18px; scroll-margin-block-start: 124px; }
 html body #main-content .st-work-search li > a:first-child { flex: 1; }
-html body #main-content .st-work-search li > a + a {
+/* Equal actions below the caption. Keep a single column on narrow phones. */
+.st-work-search[data-photo-index] li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  column-gap: 4px;
+}
+.st-work-search[data-photo-index] li > :is(a:first-child, input) { grid-column: 1 / -1; }
+.st-work-search[data-photo-index] li > input { margin-block-start: 4px; }
+@media (max-width: 420px) {
+  .st-work-search[data-photo-index] li { grid-template-columns: minmax(0, 1fr); }
+}
+html body #main-content .st-work-search li > :is(a + a, button) {
   display: grid;
   place-content: center;
   text-align: center;
@@ -83,8 +95,8 @@ html body #main-content .st-work-search li > a + a {
   margin-top: 4px;
   background: #f6ead8 !important;
 }
-html body #main-content .st-work-search li > a + a:hover { background: #ead7ba !important; }
-html body #main-content .st-work-search li > a + a [lang="vi"] { margin-top: 2px; }
+html body #main-content .st-work-search li > :is(a + a, button):hover { background: #ead7ba !important; }
+html body #main-content .st-work-search li > :is(a + a, button) [lang="vi"] { margin-top: 2px; }
 html body #main-content .st-work-search a [lang="vi"] { margin-top: 7px; }
 html body #main-content .st-work-search [data-more] { width: min(100%, 260px); margin: 16px auto 0; }
 .st-gallery-page [id^="photo-"] { scroll-margin-top: 122px; }

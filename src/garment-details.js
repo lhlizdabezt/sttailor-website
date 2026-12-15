@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/du-an/thu-suit-xanh-la-dam/nhin-nghieng-khi-bo-tay-vao-tui/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["A green suit from the front and side", "Thử suit xanh lá đậm từ phía trước và bên hông"],
+    title: "Green Suit Fitting When Standing for Photos | S.T Tailor",
+    description: "Compare two views of a dark green three-piece suit. See how a hand in a trouser pocket changes the line of the jacket at the hip and elbow.",
+    summary: ["A guest standing for a photograph often slips one hand into a trouser pocket. On this green suit, a fold runs from the wrist towards the waist. A second view shows just how far the elbow stands away from the jacket.", "Khi đứng chụp ảnh, nhiều người có thói quen cho một tay vào túi quần. Trên bộ suit xanh lá đậm này, một nếp vải kéo từ cổ tay về phía eo. Nhìn từ bên hông, bạn sẽ thấy rõ khoảng cách giữa khuỷu tay và thân áo."],
+    details: [
+      ["Look at the pocket opening",
+        "Nhìn theo miệng túi",
+        "In the first view, the open jacket frames the lower point of the waistcoat. Follow the narrow welt above the wrist. At its outer end, the jacket front lifts slightly where the hand enters the trouser pocket.",
+        "Ở góc nhìn đầu tiên, hai vạt áo khoác để mở, lộ phần mũi nhọn của ghi lê. Hãy nhìn theo viền túi nhỏ phía trên cổ tay. Sát đầu ngoài của viền túi, vạt áo nhô nhẹ ở chỗ bàn tay luồn vào túi quần."],
+      ["Turn towards the photographer",
+        "Xoay người về phía máy ảnh",
+        "At the mirror, turn a quarter turn without moving your hand. Check whether the sleeve covers the pocket edge or catches on it. Take your hand out and relax your arm. If you still feel a pull at the hip, show the tailor before smoothing the cloth.",
+        "Đứng trước gương, bạn hãy giữ nguyên tay trong túi và xoay người một góc vuông. Xem tay áo chỉ che miệng túi hay còn vướng vào đó. Sau khi rút tay ra và thả lỏng, nếu vẫn thấy căng ở hông, hãy chỉ cho thợ trước khi vuốt phẳng vải."]
+    ],
+    related: ["/du-an/thu-suit-xanh-la-dam/", "/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/thu-suit-xanh-la-dam/tu-tui-quan-den-dau-goi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["The waistcoat point and the bent elbow", "Mũi ghi lê và khuỷu tay khi co"],
+    photos: [
+      ["/media/2026/12/st-tailor-green-jacket-open-at-hip.webp",
+        "Open dark green jacket over a matching waistcoat, with a fold above the client’s hand in the trouser pocket.",
+        "Áo khoác xanh lá đậm để mở trên ghi lê cùng màu, vạt áo gấp nếp phía trên bàn tay khách đang để trong túi quần."],
+      ["/media/2026/12/st-tailor-green-jacket-profile-at-elbow.webp",
+        "Side view of the green suit, with the elbow bent and the sleeve buttons just above the trouser pocket.",
+        "Nhìn từ bên hông, khách mặc suit xanh lá đậm, khuỷu tay hơi co và hàng khuy tay áo nằm ngay trên miệng túi quần."]
+    ]
+  },
+  {
+    route: "/san-pham/blazer-xanh-hai-hang-khuy/so-mi-soc-hong-o-co-va-co-tay/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Pink stripes at the collar and cuff", "Sọc hồng ở cổ áo và măng sét"],
+    title: "A Navy Blazer with a Pink Striped Shirt | S.T Tailor",
+    description: "See where a pale pink stripe meets a navy peak lapel and how the shirt sits inside the jacket sleeve. Check both details with the shirt you plan to wear.",
+    summary: ["The pink stripe is easiest to see along the edge of the navy lapel. At the wrist, the same fine lines come into view when the sleeve is turned back. These two details are worth checking together when you bring a shirt to a blazer fitting.", "Đường sọc hồng hiện rõ nhất bên mép ve áo xanh navy. Ở cổ tay, khi lật cửa tay áo khoác lên, bạn lại thấy những sọc mảnh ấy. Khi mang sơ mi đến thử blazer, bạn có thể kiểm tra cả hai vị trí trong cùng một lần mặc."],
+    details: [
+      ["The point of the lapel",
+        "Đầu ve nhọn",
+        "The lapel points towards the shoulder. Beside it, the fine stripe follows the slant of the shirt collar. Fasten the shirt as you would wear it, with or without a tie, then look straight ahead to compare the two collar points.",
+        "Đầu ve hướng về vai áo. Ngay bên cạnh, đường sọc mảnh chạy theo độ nghiêng của lá cổ sơ mi. Hãy cài khuy như khi bạn mặc cùng cà vạt hoặc để cổ mở, rồi nhìn thẳng để so hai đầu lá cổ."],
+      ["A separate check at the wrist",
+        "Kiểm tra riêng phần cổ tay",
+        "The second photograph shows the inside of the sleeve. To judge the length, turn it down again and fasten the shirt cuff. Reach for a glass, then let your arm hang. If the cuff catches, try it once more with your watch in place.",
+        "Ảnh thứ hai cho thấy mặt trong cửa tay. Để xem độ dài, hãy lật tay áo khoác về vị trí cũ và cài măng sét. Đưa tay lấy một chiếc ly rồi buông tay tự nhiên. Nếu măng sét bị vướng, hãy đeo đồng hồ và thử lại."]
+    ],
+    related: ["/san-pham/blazer-xanh-hai-hang-khuy/", "/san-pham/so-mi-hong-nhat-soc-min/", "/san-pham/so-mi-hong-nhat-soc-min/co-ao-duoi-ao-khoac-navy/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["Two edges of the navy blazer", "Ve áo và cửa tay blazer xanh navy"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-peak-and-striped-pink-collar.webp",
+        "Navy peak lapel and curved shoulder seam beside the fine stripes of a pale pink shirt collar.",
+        "Ve nhọn và đường tra tay cong trên blazer xanh navy cạnh những sọc mảnh ở cổ sơ mi hồng nhạt."],
+      ["/media/2026/12/st-tailor-navy-sleeve-pink-stripe-inside.webp",
+        "A hand turns back the textured navy sleeve to reveal fine pink stripes and the edge of the shirt cuff.",
+        "Bàn tay lật cửa tay áo khoác xanh navy, để lộ sọc hồng mảnh và mép măng sét sơ mi."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/van-vai-tren-vai-va-tay-ao/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["How dark cloth catches the light", "Ánh sáng trên mặt vải tối màu"],
+    title: "Reading Dark Suit Cloth on a Curved Sleeve | S.T Tailor",
+    description: "Compare the texture at a jacket shoulder with the cloth lower down the sleeve. Try a folded swatch in daylight before choosing a dark suit fabric.",
+    summary: ["A small swatch lies flat on the table. A finished sleeve curves away from the light. On this dark jacket, the fine ridges stand out along the curve near the shoulder, then almost disappear farther down the arm.", "Mẫu vải nhỏ nằm phẳng trên bàn, còn tay áo đã may uốn theo cánh tay và đón sáng ở từng góc khác nhau. Trên chiếc áo khoác tối màu này, gân vải hiện rõ gần đầu vai rồi mờ dần về phía dưới tay áo."],
+    details: [
+      ["Start at the seam",
+        "Bắt đầu từ đường may",
+        "Follow the curve where the sleeve joins the body. The light picks out a narrow band on the sleeve, while the cloth across the chest looks more even. In the second view, the hand gives a sense of the scale of the weave.",
+        "Hãy nhìn theo đường cong nơi tay áo ráp vào thân. Ánh sáng tạo thành một dải hẹp trên tay áo, trong khi phần vải trước ngực trông đều màu hơn. Ở ảnh thứ hai, bạn có thể dựa vào kích thước bàn tay để hình dung độ mịn của mặt vải."],
+      ["Ask to see a larger length",
+        "Xem thử một khổ vải lớn hơn",
+        "When two dark swatches look alike, ask to drape a length of each over your forearm. Face a window, then turn sideways. Compare the raised fold and the shaded side against the shirt you intend to wear.",
+        "Khi hai mẫu vải tối màu trông gần giống nhau, hãy nhờ thợ lần lượt vắt từng tấm vải qua cẳng tay. Đứng đối diện cửa sổ rồi xoay người sang bên. Đặt chiếc sơ mi định mặc cạnh cả phần nếp vải bắt sáng lẫn phần khuất sáng để so màu."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/du-an/duong-cat-va-chi-tiet-may/duong-tra-tay-ao-navy/"],
+    photoCollectionHeading: ["The grain at two distances", "Vân vải ở hai khoảng nhìn"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-sleeve-weave-at-armhole.webp",
+        "A fingertip indicates the raised weave along the curved sleeve of a dark jacket beside the armhole seam.",
+        "Ngón tay chỉ vào gân vải nổi trên tay áo khoác tối màu, sát đường tra tay cong."],
+      ["/media/2026/12/st-tailor-navy-cloth-under-open-hand.webp",
+        "An open hand rests against the dark sleeve, where the fine weave appears more uniform away from the shoulder.",
+        "Bàn tay đặt trên phần tay áo tối màu cách xa đầu vai, nơi mặt vải mịn trông đều màu hơn."]
+    ]
+  },
+  {
     route: "/du-an/thu-ao-so-mi-dang-dai/nang-va-tha-vai-ao/",
     section: "fittings",
     album: "fit-in-motion",

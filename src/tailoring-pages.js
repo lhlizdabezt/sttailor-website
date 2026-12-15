@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sap-xep-giao-trang-phuc/lo-lan-giao-hang/",
+    source: "GuideMissedDelivery.html",
+    labels: ["If you missed a garment delivery", "Khi bạn lỡ lần giao hàng"],
+    title: "Missed a Garment Delivery? | S.T Tailor Client Care",
+    description: "Find out how to collect a missed delivery, request another attempt before hotel checkout or arrange a new shipment if your parcel returns to S.T Tailor.",
+    descriptionVi: "Xem cách nhận kiện tại điểm giữ hàng, hẹn giao lại trước giờ trả phòng hoặc thu xếp gửi lại nếu đơn vị vận chuyển đã chuyển hoàn về S.T Tailor.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "A client and tailor hold a garment bag at S.T Tailor | Khách và thợ may cầm túi đựng trang phục tại S.T Tailor"
+  },
+  {
     route: "/cham-soc-khach-hang/hen-thu-do-qua-tin-nhan/hen-thu-do-khac-mui-gio/",
     source: "GuideFittingTimeZones.html",
     labels: ["Fitting appointments across time zones", "Hẹn thử đồ khi ở khác múi giờ"],

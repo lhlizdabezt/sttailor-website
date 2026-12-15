@@ -2,6 +2,16 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## Six photographs from the showroom · Sáu ảnh tại nhà may
+
+Compare a green suit from two angles, look inside a blazer sleeve or see how a curve changes the light on dark cloth. In the [Gallery](https://sttailor.com/gallery/), choose **Copy photo link** to save a reference for a fitting.
+
+Bạn có thể xem bộ suit xanh lá từ hai góc, nhìn vào trong cửa tay blazer hoặc quan sát ánh sáng trên vân vải tối màu. Trong [thư viện](https://sttailor.com/gallery/), chọn **Sao chép liên kết ảnh** để lưu mẫu bạn muốn trao đổi khi thử đồ.
+
+- [A green suit from the front and side · Thử suit xanh lá đậm từ phía trước và bên hông](https://sttailor.com/du-an/thu-suit-xanh-la-dam/nhin-nghieng-khi-bo-tay-vao-tui/)
+- [Pink stripes at the collar and cuff · Sọc hồng ở cổ áo và măng sét](https://sttailor.com/san-pham/blazer-xanh-hai-hang-khuy/so-mi-soc-hong-o-co-va-co-tay/)
+- [How dark cloth catches the light · Ánh sáng trên mặt vải tối màu](https://sttailor.com/du-an/thu-vien-vai/van-vai-tren-vai-va-tay-ao/)
+
 ## What is migrated
 
 - Public routes include the homepage, service catalogue, fifteen Gallery albums, tailoring guides and Client Care. Each Gallery album has a dedicated page, and the main Gallery index links to the albums and individual photo series. The footer's site directory lists all canonical page paths.
@@ -11,6 +21,19 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - `source/social` holds the collection’s bilingual landscape artwork for link previews. The Gallery displays the separate portrait rendition once.
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
+
+## Planning a fitting and delivery · Chuẩn bị thử đồ và nhận hàng
+
+A family tie can help you choose a shirt collar. A few steps of your first dance can reveal where a jacket pulls. These guides cover what to try at the showroom and how to arrange another delivery if you miss the courier.
+
+Chiếc cà vạt kỷ niệm giúp bạn chọn kiểu cổ sơ mi. Vài bước nhảy trong điệu mở màn tiệc cưới giúp bạn nhận ra chỗ áo khoác bị căng. Các hướng dẫn dưới đây gợi ý cách thử đồ tại nhà may và cách hẹn giao lại nếu bạn vắng nhà khi người giao đến.
+
+- [A necklace with a round or asymmetric neckline · Phối dây chuyền với cổ tròn hoặc cổ lệch vai](https://sttailor.com/san-pham/dam-mau-dao-theu-la/thu-day-chuyen-voi-co-dam/)
+- [A jacket pocket for reading glasses · Túi trong áo khoác để đựng kính đọc sách](https://sttailor.com/du-an/thu-ao-khoac-tu-dung-den-ngoi/thu-ao-voi-hop-kinh/)
+- [Wearing a family tie at your wedding · Đeo cà vạt kỷ niệm của gia đình trong ngày cưới](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/ca-vat-ky-niem-trong-le-cuoi/)
+- [A long ivory shirt worn as a light layer · Khoác sơ mi dáng dài màu ngà bên ngoài](https://sttailor.com/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mac-so-mi-dang-dai-nhu-ao-khoac/)
+- [A wedding suit for the first dance · Thử suit cưới cho điệu nhảy đầu tiên](https://sttailor.com/du-an/khach-hang-quoc-te/thu-suit-cho-dieu-nhay-dau-tien/)
+- [If you missed a garment delivery · Khi bạn lỡ lần giao hàng](https://sttailor.com/cham-soc-khach-hang/sap-xep-giao-trang-phuc/lo-lan-giao-hang/)
 
 ## Details to bring to a fitting · Những thứ nên mang theo khi thử đồ
 

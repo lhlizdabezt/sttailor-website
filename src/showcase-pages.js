@@ -87,6 +87,130 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/thu-day-chuyen-voi-co-dam/",
+    section: "womenswear",
+    labels: ["A necklace with a round or asymmetric neckline", "Phối dây chuyền với cổ tròn hoặc cổ lệch vai"],
+    title: "Fitting a Neckline to a Favourite Necklace | S.T Tailor",
+    description: "Compare an ivory top with a peach embroidered dress. See where to try a pendant, how to judge chain length and where the clasp meets a back zip.",
+    summary: [
+      "On the ivory top, the cloth sweeps up to one shoulder. On the peach dress, a cluster of embroidered leaves reaches the collarbone. Bring your necklace to the fitting so we can mark the neckline around it.",
+      "Ở mẫu áo màu ngà, nếp vải chạy chéo lên một bên vai. Trên đầm màu đào, nhánh lá thêu vươn tới gần xương quai xanh. Bạn hãy mang theo dây chuyền để thợ may lấy dấu đường cổ khi bạn đeo thử."
+    ],
+    views: [
+      ["duong-co-lech-vai", "/media/2026/12/st-tailor-ivory-draped-neckline-and-one-covered-shoulder.webp", "/media/2026/12/st-tailor-off-shoulder-ivory-top-as-the-client-steps.webp"],
+      ["co-tron-va-khoa-keo-sau", "/media/2026/12/st-tailor-peach-dress-embroidered-round-neck.webp", "/media/2026/12/st-tailor-peach-dress-zip-at-back-neckline.webp"]
+    ],
+    details: [
+      ["Where the pendant comes to rest", "Vị trí mặt dây chuyền",
+        "With a diagonal neckline, a pendant can slip behind the higher fold as you turn. Try a shorter length, then look over each shoulder. If you like the chain at its usual length, ask to see the neckline pinned a little lower on the high side.",
+        "Với cổ áo lệch vai, mặt dây có thể khuất sau nếp vải bên vai cao khi bạn xoay người. Hãy thử cài dây ngắn hơn rồi ngoái nhìn qua từng vai. Nếu muốn giữ độ dài thường đeo, bạn có thể nhờ thợ ghim thử mép cổ bên cao xuống một chút."],
+      ["Check the clasp at the nape", "Xem khóa dây chuyền ở sau gáy",
+        "On the peach dress, the zip ends at the centre of the back neckline. Fasten the dress first, then put on the necklace. If the loose end of an adjustable chain catches on the zip pull, try another link and check the pendant against the embroidery again.",
+        "Khóa kéo của đầm màu đào kết thúc ở giữa cổ sau. Hãy kéo khóa đầm rồi đeo dây chuyền. Nếu đoạn dây thừa vướng vào đầu khóa kéo, hãy thử cài sang mắt khác rồi xem lại vị trí mặt dây so với nhánh lá thêu."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/thu-ao-voi-hop-kinh/",
+    section: "fittings",
+    labels: ["A jacket pocket for reading glasses", "Túi trong áo khoác để đựng kính đọc sách"],
+    title: "Fitting a Jacket Pocket for a Glasses Case | S.T Tailor",
+    description: "Bring your glasses case to a jacket fitting. Check the width and depth of the inside pocket, then try reaching for the case while seated at a table.",
+    summary: [
+      "If you switch between reading notes and looking across a conference table, try taking your glasses out with one hand. In these navy jackets, a strip of patterned cloth marks the opening of the inside pocket.",
+      "Trong cuộc họp, có lúc bạn cần đeo kính để đọc tài liệu rồi lại tháo kính khi trao đổi với người ngồi đối diện. Hãy thử lấy kính bằng một tay. Trên các mẫu áo khoác navy này, dải vải hoa văn giúp bạn nhận ra miệng túi trong."
+    ],
+    views: [
+      ["thu-mieng-tui-trong", "/media/2026/12/st-tailor-checking-the-striped-inside-pocket.webp", "/media/2026/12/st-tailor-patterned-welt-below-inner-lapel.webp"],
+      ["tui-trong-va-khuy-tay", "blue-lining-welt-and-inside-tag", "blue-lined-jacket-open-white-shirt"],
+      ["ao-khoac-tu-dung-den-ngoi", "navy-blazer-seated-with-cloth-at-table"]
+    ],
+    details: [
+      ["Can the case clear the opening?", "Hộp kính có lọt qua miệng túi không?",
+        "Slide the closed case into the pocket, hinge and all. If the corners catch at the striped edge, show the tailor where. A wider opening can help here. If the case slips in easily but sticks out at the top, check the depth of the pocket bag instead.",
+        "Hãy đóng hộp kính rồi cho cả phần bản lề vào túi. Nếu góc hộp mắc ở đường viền sọc, hãy chỉ cho thợ xem chỗ vướng để cân nhắc nới miệng túi. Nếu hộp lọt qua dễ dàng nhưng vẫn nhô lên, hãy kiểm tra độ sâu của lòng túi."],
+      ["Which hand holds your notes?", "Bạn cầm tài liệu bằng tay nào?",
+        "Sit at a table with your notes in one hand. Reach across with the other and take out the case. If you have to lift your elbow into the next chair, try the opposite pocket or ask the tailor to pin a sample opening a little farther forward.",
+        "Bạn hãy ngồi vào bàn, một tay cầm tài liệu, tay kia đưa chéo qua ngực để lấy hộp kính. Nếu phải dang khuỷu tay sang chỗ người ngồi cạnh, hãy thử túi bên kia hoặc nhờ thợ ghim thử miệng túi gần mép vạt hơn."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-ky-niem-trong-le-cuoi/",
+    section: "craft-and-style",
+    labels: ["Wearing a family tie at your wedding", "Đeo cà vạt kỷ niệm của gia đình trong ngày cưới"],
+    title: "A Wedding Shirt for a Family Tie | S.T Tailor",
+    description: "Choose a shirt collar around the tie you plan to wear at your wedding. Compare two knots and check where a favourite motif will sit in a close portrait.",
+    summary: [
+      "A tie passed down through the family can be the first piece you choose for a wedding suit. Bring it along before you settle on the shirt collar. In the showroom, we start by tying the knot against a shirt.",
+      "Chiếc cà vạt người thân trao lại có thể là món đầu tiên bạn chọn cho bộ suit cưới. Hãy mang theo trước khi quyết định kiểu cổ sơ mi. Tại nhà may, chúng tôi bắt đầu bằng cách thắt thử cà vạt trên áo."
+    ],
+    views: [
+      ["phoi-ca-vat-hoa-tiet", "geometric-tie-setting-the-knot", "geometric-tie-side-of-lapel"],
+      ["cham-bi-xanh-va-hoa-tiet-hinh-hoc", "/media/2026/12/st-tailor-pale-blue-dotted-tie-and-lilac-button-down-collar.webp", "/media/2026/12/st-tailor-geometric-tie-points-between-navy-jacket-fronts.webp"],
+      ["mat-sau-ca-vat-hinh-hoc", "/media/2026/12/st-tailor-geometric-tie-reverse-on-navy-jacket.webp"]
+    ],
+    details: [
+      ["Keep one knot for both collars", "Giữ cùng một kiểu thắt khi thử hai cổ áo",
+        "Notice how the lilac collar points frame the dotted tie. Try your own tie with two collar samples, keeping the knot the same size. If the knot pushes both points up, try a wider spread. If you prefer a close collar, compare a smaller knot before choosing.",
+        "Hai đầu lá cổ áo tím nhạt ôm lấy cà vạt chấm bi. Hãy thử cà vạt của bạn với hai mẫu cổ áo và giữ nguyên kích thước nút thắt. Nếu nút thắt đẩy hai đầu lá cổ lên, hãy thử cổ mở rộng hơn. Nếu thích cổ hẹp, bạn có thể thử lại với nút thắt nhỏ hơn."],
+      ["A portrait from the chest up", "Khi chụp chân dung từ ngực trở lên",
+        "Only a few rows of the geometric pattern show between these navy lapels. If a particular stripe or emblem matters to you, look at it in a close photograph. Try a second knot to shift the pattern, then open the jacket to check where both ends fall.",
+        "Giữa hai ve áo navy chỉ lộ vài hàng họa tiết hình học. Nếu muốn thấy rõ một đường sọc hay biểu tượng có ý nghĩa với gia đình, hãy chụp thử ảnh cận. Đổi kiểu thắt để dịch vị trí họa tiết rồi mở vạt áo khoác xem hai đầu cà vạt dài đến đâu."]
+    ],
+    related: ["/cam-nang-may-do/chon-co-ao-so-mi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/", "/du-an/khach-hang-quoc-te/ve-viet-nam-du-le-cuoi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/mac-so-mi-dang-dai-nhu-ao-khoac/",
+    section: "womenswear",
+    labels: ["A long ivory shirt worn as a light layer", "Khoác sơ mi dáng dài màu ngà bên ngoài"],
+    title: "A Long Ivory Shirt as a Light Overshirt | S.T Tailor",
+    description: "See how the back pleat and long front edges of an ivory shirt move. Try it open over a sleeveless top or a dress and check how the two hems fall together.",
+    summary: [
+      "The back of this ivory shirt falls to mid-calf from a pleat between the shoulders. If you plan to wear it open over a dress, bring the dress to your fitting. The two layers need room to move past each other.",
+      "Từ nếp ly giữa hai vai, thân sau sơ mi màu ngà buông dài đến bắp chân. Nếu muốn khoác sơ mi bên ngoài đầm và để mở vạt, hãy mang đầm đến thử để xem hai lớp vải có trượt nhẹ qua nhau khi bạn bước đi không."
+    ],
+    views: [
+      ["ao-so-mi-nu-dang-dai-mau-nga", "/media/2026/12/st-tailor-long-ivory-shirt-full-length-in-the-fitting-room.webp"],
+      ["cau-vai-va-ly-lung", "/media/2026/12/st-tailor-centre-pleat-at-the-ivory-shirt-yoke.webp", "/media/2026/12/st-tailor-ivory-shirt-back-pleat-as-the-wearer-turns.webp"],
+      ["vat-ao-khi-xoay-nguoi", "/media/2026/12/st-tailor-front-edges-of-the-long-ivory-shirt-at-rest.webp", "/media/2026/12/st-tailor-ivory-shirt-hem-during-a-short-step.webp"]
+    ],
+    details: [
+      ["Look behind the shoulders", "Quan sát phần lưng dưới vai",
+        "The two edges of the pleat meet just below the seam across the back. Over a sleeveless top, look at how the fold hangs. Change into the dress and check again. A bow or a raised zip at the back can hold the pleat open even when your arms are at rest.",
+        "Hai mép ly gặp nhau ngay dưới đường may ngang lưng. Hãy xem nếp ly buông thế nào khi bạn khoác sơ mi ngoài áo không tay, rồi thay đầm và nhìn lại. Nơ hoặc khóa kéo nổi ở lưng đầm có thể làm ly xòe ra ngay cả khi bạn buông tay."],
+      ["Compare the hems as you walk", "So hai đường lai khi bước đi",
+        "From the side, watch the edge of the dress as the shirt swings away from your legs. If the two hems catch, pin the shirt a little shorter and walk again. A small gap between the hems can leave a border of the dress in view all the way round.",
+        "Đứng nghiêng trước gương để nhìn lai đầm khi vạt áo đung đưa theo bước chân. Nếu hai lai vướng nhau, hãy nhờ thợ ghim lai sơ mi ngắn lại một chút rồi bước thử. Khi lai áo cao hơn lai đầm một chút, một dải vải đầm sẽ lộ ra bên dưới vạt áo."]
+    ],
+    related: ["/cham-soc-khach-hang/tu-van-may-do-tu-xa/chon-trang-phuc-mau/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/cam-nang-may-do/thu-dam-va-chan-vay/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/khach-hang-quoc-te/thu-suit-cho-dieu-nhay-dau-tien/",
+    section: "client-work",
+    labels: ["A wedding suit for the first dance", "Thử suit cưới cho điệu nhảy đầu tiên"],
+    title: "Fitting a Wedding Suit for the First Dance | S.T Tailor",
+    description: "Planning your first dance in a suit? See how to check the jacket at two fittings in Ho Chi Minh City, from an open armhole to the finished sleeve.",
+    summary: [
+      "If you are coming to Vietnam for your wedding, rehearse a few steps of your first dance at the fitting. Raising one arm for a turn can reveal a tight spot you never feel when standing for a portrait.",
+      "Nếu về Việt Nam làm lễ cưới, bạn có thể tập vài bước của điệu nhảy đầu tiên ngay tại buổi thử đồ. Giơ một tay lên để xoay người sẽ giúp bạn nhận ra chỗ áo bị căng mà lúc đứng chụp ảnh bạn khó cảm thấy."
+    ],
+    views: [
+      ["ao-khoac-tu-dung-den-ngoi", "navy-blazer-fitting-shoulder-in-profile", "navy-blazer-fitting-forward-reach"],
+      ["than-ao-khi-dua-tay-ngang-nguc", "/media/2026/12/st-tailor-pinned-front-of-pale-grey-fitting-jacket.webp", "/media/2026/12/st-tailor-pale-grey-armhole-with-arm-across-chest.webp"],
+      ["tay-ao-khi-co-khuyu", "/media/2026/12/st-tailor-navy-jacket-sleeve-at-rest-in-profile.webp", "/media/2026/12/st-tailor-navy-jacket-sleeve-with-elbow-bent.webp"]
+    ],
+    details: [
+      ["Show the tailor your starting position", "Cho thợ may xem tư thế bắt đầu",
+        "In the pale grey fitting, the peach shirt sleeve marks the edge of the unfinished armhole. At this stage, show the tailor how high you hold your partner’s hand and how far your other arm reaches around their back. Notice if the collar presses against one side of your neck.",
+        "Ở buổi thử áo xám nhạt, tay áo màu đào bên trong giúp bạn thấy rõ mép vòng nách trước khi tra tay. Lúc này, hãy cho thợ xem bạn nâng tay người bạn đời lên cao đến đâu và vòng tay kia qua lưng người ấy thế nào. Để ý xem cổ áo có tì vào một bên cổ không."],
+      ["Repeat the turn with the sleeves in", "Thử lại động tác xoay sau khi tra tay áo",
+        "The navy blazer shows how the sleeve folds as the elbow bends. Once your own sleeves are in, try the turn slowly in your wedding shoes. Lower your arms and pause. If the front stays higher on one side, let the tailor see it before you straighten the jacket.",
+        "Trên chiếc blazer navy, tay áo xếp nếp khi khách gập khuỷu tay. Khi áo của bạn đã tra tay, hãy mang giày cưới rồi xoay chậm một vòng. Hạ hai tay và dừng lại. Nếu một bên vạt trước vẫn bị kéo lên, hãy để thợ xem trước khi bạn chỉnh áo."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/ve-viet-nam-du-le-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/mot-bo-suit-hai-cach-phoi/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/so-mi-do-tham-hoa-tiet/thay-ao-sau-khi-lam-toc/",
     section: "shirts-and-trousers",
     labels: ["Changing shirts after hair and make-up", "Thay sơ mi sau khi làm tóc và trang điểm"],

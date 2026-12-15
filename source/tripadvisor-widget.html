@@ -153,9 +153,15 @@
     /* Keep shortcut guidance next to the titles only when navigation
        between real review links is possible. Never imply plain text is a link. */
     #st-tripadvisor-navigation, .st-tripadvisor__widget:not([data-embedded]) .st-review-exit { display: none; }
+    /* Show hints on touch devices too when an external keyboard is in use. */
+    @media (any-pointer: coarse) {
+      [data-ready][data-review-shortcuts]:has(.widSSPBullet a:focus-visible) #st-tripadvisor-navigation { display: block; }
+    }
     @media (any-pointer: fine) {
+      [data-ready][data-review-shortcuts] #st-tripadvisor-navigation { display: block; }
+    }
+    @media screen {
       [data-ready][data-review-shortcuts] #st-tripadvisor-navigation {
-        display: block;
         grid-column: 1 / -1;
         margin: 14px 0 0;
         padding-block-start: 12px;
