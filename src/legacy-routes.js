@@ -10,6 +10,8 @@ export const legacyRoutes = new Map([
   ["/en/the/may-do-vest-cao-cap/", "/dich-vu/suit-may-do/"],
   ["/dich-vu-may-do-cao-cap/", "/dich-vu/"],
   ["/product-category/blazer/blazer-men/", "/dich-vu/ao-khoac-may-do/"],
+  ["/product-category/vest/vest-men/", "/dich-vu/suit-may-do/"],
+  ["/tag-san-pham/peak-lapel-blazer/", "/san-pham/blazer-xanh-hai-hang-khuy/"],
   ["/shop-listing/", "/san-pham/"],
   ["/danh-muc-san-pham/phu-kien/", "/cam-nang-may-do/phu-kien-cho-suit/"],
   ["/san-pham/ao-khoac-mau-nga/vai-sau-va-khuy-tay/", "/du-an/chi-tiet-khong-gian-nha-may/anh-sang-tren-vai-va-tay-ao/"],

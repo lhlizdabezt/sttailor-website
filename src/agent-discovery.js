@@ -1,4 +1,4 @@
-import { publicSkills, skillFiles, skillMediaType } from "./agent-skills.js";
+import { publicSkills, skillFiles, skillIndexPath, skillMediaType } from "./agent-skills.js";
 
 export const contentSignal = "search=yes, ai-input=yes";
 export const discoveryGuideLink = '</llms.txt>; rel="describedby"; type="text/plain"';
@@ -14,6 +14,16 @@ export const agentPageIndexPath = "/search-index.json";
 export const agentPhotoIndexPath = "/photo-index.json";
 export const ardPath = "/.well-known/ard.json";
 export const poppyPath = "/.well-known/poppy.json";
+
+// Readers starting with robots.txt or the sitemap can use these public files
+// even while the hosted search service is rate limited.
+export const crawlerDirectoryLinks = [
+  `<${agentPageIndexPath}>; rel="index"; type="application/json"; title="Bilingual page index"`,
+  `<${agentPhotoIndexPath}>; rel="related"; type="application/json"; title="Gallery captions"`,
+  `<${ardPath}>; rel="ard"; type="application/json"; title="Agent resource directory"`,
+  `<${skillIndexPath}>; rel="related"; type="application/json"; title="Public guides"`,
+  '</updates.xml>; rel="related"; type="application/atom+xml"; title="Fitting journal"'
+];
 
 // Publish the same entries at ard.json and the earlier ai-catalog.json URL.
 const guideTopics = {

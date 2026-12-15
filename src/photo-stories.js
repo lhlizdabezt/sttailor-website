@@ -353,8 +353,8 @@ const stories = [
     route: blazer, section: "suits-and-jackets",
     description: "See how a blue double-breasted blazer with peak lapels pairs with grey trousers and an open white collar at S.T Tailor in Ho Chi Minh City.",
     details: [
-      ["A blazer worn as a separate", "Phối blazer với quần khác màu", "The grey trousers break up the blue and let the two rows of buttons define the jacket front. An open white collar keeps the neckline relaxed and leaves the peaked lapels in view.", "Quần xám tạo khoảng chuyển màu để hai hàng khuy nổi rõ trên thân áo xanh. Cổ sơ mi trắng mở tạo cảm giác nhẹ nhàng và để lộ đường ve nhọn."],
-      ["Checking the fastening", "Kiểm tra vị trí cài khuy", "Try the jacket with the trousers and shirt you plan to wear. Check that the front closes comfortably and that the bottom edge stays level when you move your arms.", "Hãy thử áo cùng quần và sơ mi dự định phối. Kiểm tra hai vạt có cài khuy thoải mái và lai áo có giữ cân bằng khi cử động tay hay không."]
+      ["A blazer worn as a separate", "Phối blazer với quần khác màu", "The grey trousers contrast with the blue of the blazer, drawing the eye to the two rows of buttons. An open white shirt collar softens the neckline and leaves the peak lapels in view.", "Sắc xám của quần tôn lên màu xanh của blazer và hai hàng khuy phía trước. Cổ sơ mi trắng để mở tạo vẻ thư thái mà vẫn làm nổi bật đôi ve nhọn."],
+      ["Checking the fastening", "Kiểm tra vị trí cài khuy", "Try the jacket with the trousers and shirt you plan to wear. Check that the front closes comfortably and that the bottom edge stays level when you move your arms.", "Hãy thử áo khoác cùng chiếc quần và áo sơ mi bạn định mặc. Khi cài khuy, hai vạt áo cần ôm vừa người. Thử cử động tay để xem lai áo có còn ngang đều không."]
     ],
     related: ["/san-pham/suit-navy-hai-hang-khuy/", "/dich-vu/suit-may-do/"]
   },

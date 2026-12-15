@@ -3,7 +3,7 @@ import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
 import { publicPhotoArchives } from "./public-photo-archives.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown, publicAgentFiles } from "./agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, markdownAssetPath, markdownPublicPath, prefersMarkdown, publicAgentFiles } from "./agent-discovery.js";
 import { legacyIndexRedirects, legacyRoutes } from "./legacy-routes.js";
 import { legacyUploadTarget, renamedMedia } from "./legacy-media.js";
 
@@ -70,6 +70,9 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
     }
     headers.set("Content-Signal", contentSignal);
     headers.set("Link", `${discoveryGuideLink}, ${agentApiCatalogLink}`);
+    if (pathname === "/robots.txt" || pathname === "/sitemap.xml") {
+      headers.append("Link", crawlerDirectoryLinks.join(", "));
+    }
   }
   const contentType = headers.get("Content-Type") || "";
   const pageRoute = markdownRoute ?? pathname;

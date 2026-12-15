@@ -14,7 +14,7 @@ import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchMetadata, ardPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchMetadata, ardPath, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const env = {
   ASSETS: {
@@ -283,6 +283,26 @@ test("public discovery files and article Markdown expose links and publisher sig
   }
 });
 
+test("crawler policy and sitemap link once to the independent directories on GET, HEAD and revalidation", async () => {
+  const targets = [agentPageDirectoryPath, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, ardPath, skillIndexPath, "/updates.xml"];
+  for (const method of ["GET", "HEAD"]) {
+    for (const status of [200, 304]) {
+      // An asset binding may already have the static recovery Link header.
+      const assets = { ASSETS: { fetch: async () => new Response(null, {
+        status, headers: { Link: `<${ardPath}>; rel="ard"` }
+      }) } };
+      for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt", agentPageIndexPath, agentPhotoIndexPath]) {
+        const response = await worker.fetch(new Request("https://sttailor.com" + path, { method }), assets);
+        const label = `${method} ${path} (${status})`;
+        assert.equal(response.status, status, label);
+        const links = [...response.headers.get("link").matchAll(/<([^>]+)>/g)].map(([, href]) => href);
+        const expected = path === "/robots.txt" || path === "/sitemap.xml" ? targets : [agentPageDirectoryPath, agentApiCatalogPath];
+        assert.deepEqual(links.sort(), [...expected].sort(), label);
+      }
+    }
+  }
+});
+
 test("failed requests for discovery files do not advertise a public document", async () => {
   const failedAssets = { ASSETS: { fetch: async () => new Response(null, { status: 503 }) } };
   for (const route of ["/sitemap.xml", "/robots.txt", agentPageIndexPath, agentPhotoIndexPath, "/lien-he/index.md"]) {
@@ -517,7 +537,8 @@ test("canonical HTML and public discovery files declare UTF-8 on GET, HEAD and c
     if (!html) {
       assert.equal(cached.headers.get("Access-Control-Allow-Origin"), "*", route);
       assert.equal(cached.headers.get("Access-Control-Expose-Headers"), "Link, Content-Signal", route);
-      assert.equal(cached.headers.get("Link"), `${discoveryGuideLink}, ${agentApiCatalogLink}`, route);
+      const directoryLinks = route === "/robots.txt" || route === "/sitemap.xml" ? crawlerDirectoryLinks : [];
+      assert.equal(cached.headers.get("Link"), [discoveryGuideLink, agentApiCatalogLink, ...directoryLinks].join(", "), route);
     }
     assert.equal(cached.headers.get("Cache-Control"), browserCache);
     assert.equal(cached.headers.get("Cloudflare-CDN-Cache-Control"), html ? revalidate : null);

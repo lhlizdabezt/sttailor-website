@@ -1,5 +1,38 @@
 const toggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-site-nav]");
+// Keep the native map available without scripts. When a phone loses service
+// en route, retain the address and directions. Retry a failed navigation
+// when service returns. Native lazy loading still applies offscreen.
+const showroomMap = document.querySelector(".st-contact-map > iframe, .st-footer-v7__map-preview > iframe");
+if (showroomMap) {
+  let notice;
+  let interrupted = false;
+  function mapConnection() {
+    if (!navigator.onLine) {
+      interrupted = true;
+      if (!notice) {
+        notice = document.createElement("div");
+        notice.className = "st-map-connection";
+        notice.setAttribute("role", "status");
+        const vi = document.createElement("span");
+        vi.lang = "vi";
+        vi.textContent = "Bạn đang ngoại tuyến. Nhà may ở lầu 1, số 258 Lê Thánh Tôn.";
+        notice.append("Offline. Find us upstairs at 258 Le Thanh Ton, 1st Floor.", vi);
+        showroomMap.after(notice);
+      }
+      return;
+    }
+    notice?.remove();
+    notice = null;
+    if (!interrupted) return;
+    interrupted = false;
+    showroomMap.src = showroomMap.src;
+  }
+  window.addEventListener("offline", mapConnection);
+  window.addEventListener("online", mapConnection);
+  window.addEventListener("pageshow", mapConnection);
+  mapConnection();
+}
 const showroomClock = document.querySelector("[data-showroom-clock]");
 if (showroomClock) {
   // A visitor planning a call from abroad needs the time at the pin.

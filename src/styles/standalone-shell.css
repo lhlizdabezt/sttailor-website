@@ -116,7 +116,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(min(2.25rem, 10.4vw), 1.875rem + 1vw, 2.875rem);
+  --st-eyebrow-size: clamp(min(2.3rem, 10.5vw), 1.9rem + 1.05vw, 2.95rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -1689,7 +1689,7 @@ html body #st-home-v6.st-home-v6--mission .st-home-v6__hero--mission .st-home-v6
   height: 100% !important;
   max-width: none !important;
   object-fit: cover !important;
-  object-position: center !important;
+  object-position: 49% 18% !important;
   pointer-events: none !important;
 }
 html body #st-home-v6.st-home-v6--mission .st-home-v6__hero-grid { position: relative !important; z-index: 2 !important; }
@@ -2927,6 +2927,7 @@ html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,
 html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,.st-prose-pair) > [lang] {
   text-wrap: pretty;
   font-kerning: normal;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] {
   letter-spacing: normal !important;
@@ -2977,17 +2978,18 @@ html body .st-payment-networks h3 > [lang="vi"] {
 .st-payment-networks ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(14px, 2.6vw, 32px);
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 html body .st-payment-networks li {
   display: grid;
-  align-content: start;
+  align-content: center;
   margin: 0 !important;
-  padding-block: 16px;
-  border-block-start: 1px solid #ddc4a9;
+  padding: 14px clamp(10px, 1.2vw, 18px);
+  border: 1px solid #d4b698;
+  background: #fcf5e9;
   color: #473127 !important;
   font: 600 var(--st-payment-link-size)/1.5 var(--st-vietnamese) !important;
   text-wrap: balance;
@@ -3028,15 +3030,15 @@ html body .st-payment-networks a:any-link::after {
   transform: rotate(45deg);
 }
 @media (min-width: 740px) {
-  .st-payment-networks li:nth-child(-n+3) { grid-template-rows: minmax(44px, auto) auto; align-items: center; }
+  .st-payment-networks li:nth-child(-n+3) { grid-template-rows: minmax(44px, auto) auto; align-items: center; align-content: start; }
   .st-payment-networks li > span { align-self: start; }
 }
 @media (max-width: 739px) {
-  .st-payment-networks ul { grid-template-columns: 1fr 1fr; }
+  .st-payment-networks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .st-payment-networks li:nth-child(3) { grid-column: 1 / -1; }
   html body .st-payment-networks li { padding-block: 10px; }
 }
-@media (max-width: 359px) {
+@media (max-width: 429px) {
   .st-payment-networks ul { grid-template-columns: minmax(0, 1fr); }
 }
 html body #main-content :is(.st-payment-card, .st-payment-library, .st-payment-networks, .st-payment-help, .st-client-care .st-info-section):focus-visible {
@@ -3231,6 +3233,11 @@ html body .st-fitting-film .st-lux-eyebrow {
   font-size: var(--st-eyebrow-size) !important;
   line-height: 1.35 !important;
   text-wrap: balance;
+}
+.st-site-frame :is(.st-showcase__section,.st-guide-bilingual,.st-info-section__copy,.st-payment-card) p {
+  text-wrap: pretty;
+  font-kerning: normal;
+  overflow-wrap: anywhere;
 }
 html body #main-content .st-service-page .st-service-commission-map__head .st-page-kicker > [lang="vi"] {
   display: block;
@@ -4723,6 +4730,15 @@ html body #main-content .st-contact-page :is(#st-showroom-map-directions, #st-co
 html body .st-footer-v7.st-footer-v8 #st-footer-showroom-map-link { scroll-margin-block-start: 110px; }
 
 /* Mark entry into Google's keyboard controls without obscuring the native map. */
+.st-map-connection {
+  grid-column: 1/-1;
+  padding: 12px;
+  background: #fff6e9;
+  color: #4e3020;
+  border: 1px solid #966b47;
+  font: 500 17px/1.5 var(--st-vietnamese);
+}
+.st-map-connection span { display: block; margin-block-start: 6px; font-size: 16px; }
 html body #main-content #st-showroom-map:focus-visible,
 html body #main-content #st-showroom-map > iframe:focus,
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe:focus {

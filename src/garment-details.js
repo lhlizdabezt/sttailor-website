@@ -1,5 +1,66 @@
 const studies = [
   {
+    route: "/du-an/thu-ao-ghi-le-xam-bac/duong-chiet-va-mieng-tui/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["The darts on a silver-grey waistcoat", "Đường chiết trên ghi-lê xám bạc"],
+    title: "Waistcoat Darts and Welt Pockets in Silver Grey | S.T Tailor",
+    description: "See where each dart meets a pocket on a silver-grey waistcoat. Compare the two sides, then try the waistcoat seated to check the fit at the waist.",
+    summary: ["Four dark buttons run down the edge of the first photograph. Look across from the lowest one to the end of the pocket. A fine diagonal line leads up from the pocket towards the chest.", "Ở mép phải ảnh đầu tiên là bốn chiếc khuy sẫm màu. Từ chiếc khuy dưới cùng, nhìn ngang sang đầu túi, bạn sẽ thấy một đường chiết mảnh chạy chéo lên phía ngực."],
+    details: [
+      ["Where the dart ends",
+        "Điểm cuối của đường chiết",
+        "The dart takes in a little cloth at the waist. On the other front, the close view shows how the fine horizontal ribs change direction across the dart. At its foot, two narrow strips of cloth frame the pocket opening.",
+        "Đường chiết thu bớt một phần vải ở eo. Trong ảnh cận vạt áo bên kia, các gân vải nhỏ chạy ngang đổi hướng nhẹ qua đường chiết. Ngay chân đường chiết là hai dải vải hẹp viền miệng túi."],
+      ["Try the waistcoat at the table",
+        "Thử ghi-lê khi ngồi vào bàn",
+        "Wear the shirt and trousers you will pair with the waistcoat. Fasten it as you usually would, sit down and rest your forearms on the table. If a pocket opens or a crease runs from the pocket to a button, stay seated so the tailor can see where the cloth pulls.",
+        "Hãy mặc cùng chiếc sơ mi và quần bạn định phối với ghi-lê. Cài khuy như thường lệ, ngồi xuống rồi đặt hai cẳng tay lên bàn. Nếu miệng túi há ra hoặc có nếp kéo từ túi đến khuy, bạn cứ ngồi như vậy để thợ xem chỗ vải bị căng."]
+    ],
+    related: ["/du-an/thu-ao-ghi-le-xam-bac/", "/du-an/chi-tiet-ve-va-lop-lot/hoa-van-re-quat-tren-bo-xam-bac/", "/san-pham/suit-ba-manh-xam-bac/", "/cam-nang-may-do/thu-ao-ghi-le/"],
+    photoCollectionHeading: ["A pocket on each front", "Hai miệng túi trên hai vạt áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-waistcoat-pocket-beside-button-row.webp",
+        "A dart slopes down towards the narrow welt pocket beside four dark buttons on a silver-grey waistcoat.",
+        "Đường chiết chạy chéo xuống miệng túi viền hẹp bên cạnh bốn chiếc khuy sẫm màu trên ghi-lê xám bạc."],
+      ["/media/2026/12/st-tailor-silver-grey-waistcoat-dart-at-pocket.webp",
+        "Close view of the opposite waistcoat pocket, with fine horizontal ribs meeting at the dart above the opening.",
+        "Cận cảnh túi ở vạt ghi-lê bên kia, nơi các gân vải ngang nhỏ gặp nhau ở đường chiết phía trên miệng túi."]
+    ]
+  },
+  {
+    route: "/du-an/phom-ao-khoac/tu-vai-den-lai-ao-navy/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A navy jacket from shoulder to hem", "Từ vai đến lai áo khoác navy"],
+    title: "How a Navy Jacket Hangs from Shoulder to Hem | S.T Tailor",
+    description: "Follow a navy jacket from the shoulder to the front hem and back vent. See how to check its length over your shirt at a fitting in Ho Chi Minh City.",
+    summary: ["As the tailor lifts a navy jacket onto the form, one sleeve swings out. A moment later it hangs beside the hip pocket. A hand at the hem shows just how easily a small tug changes the folds above it.", "Khi thợ khoác áo navy lên ma-nơ-canh, một tay áo vung ra rồi buông xuống bên túi hông. Chỉ cần kéo nhẹ ở lai áo, những nếp vải phía trên đã thay đổi."],
+    details: [
+      ["Start at the shoulder",
+        "Bắt đầu từ vai áo",
+        "The tailor holds the lapel near the collar while the sleeve settles. When you put on your jacket, ease the collar into place and let your arms hang. Take a look at the hem before you reach down to straighten it.",
+        "Thợ giữ ve áo gần cổ để tay áo buông xuống. Khi mặc thử, bạn hãy chỉnh cổ áo vào đúng vị trí rồi thả lỏng hai tay. Nhìn lai áo trong gương trước khi đưa tay xuống vuốt thẳng."],
+      ["Look behind the hip",
+        "Nhìn phía sau hông",
+        "In the rear view, a sliver of pink striped shirt shows below the vent. If you usually tuck in your shirt, do so at the fitting. Walk to the mirror, turn and pause. Ask the tailor to check how the back falls over your trousers before deciding on the length.",
+        "Nhìn từ sau, bạn sẽ thấy một phần vạt sơ mi sọc hồng dưới đường xẻ. Nếu thường sơ vin, bạn hãy mặc như vậy khi thử đồ. Đi vài bước đến trước gương, xoay người rồi dừng lại. Trước khi chọn chiều dài áo, hãy nhờ thợ xem thân sau buông thế nào trên quần."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/phom-ao-khoac/can-hai-vat-tren-ma-no-canh/", "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/lai-ao-khoac-va-vat-so-mi/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["The shoulder, front edge and back vent", "Vai áo, lai trước và đường xẻ sau"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-over-pink-stripes-and-tie.webp",
+        "A tailor lifts a navy jacket over a pink striped shirt and geometric tie, with one sleeve still swinging out.",
+        "Thợ khoác áo navy lên sơ mi sọc hồng phối cà vạt họa tiết hình học, một tay áo còn vung ra ngoài."],
+      ["/media/2026/12/st-tailor-holding-navy-jacket-hem-below-hip-pocket.webp",
+        "A hand holds the navy jacket hem below the hip pocket, beside the sleeve and the tip of a patterned tie.",
+        "Bàn tay giữ lai áo khoác navy dưới túi hông, bên cạnh tay áo và mũi cà vạt họa tiết."],
+      ["/media/2026/12/st-tailor-navy-jacket-back-hem-and-shirt-tail.webp",
+        "A curved edge of pink striped shirt appears below the navy jacket hem and side vent, seen from behind.",
+        "Nhìn từ sau, vạt sơ mi sọc hồng cong nhẹ lộ ra bên dưới lai áo khoác navy và đường xẻ bên."]
+    ]
+  },
+  {
     route: "/san-pham/dam-mau-dao-theu-la/mat-trong-tay-dam/",
     section: "womenswear",
     album: "womenswear",

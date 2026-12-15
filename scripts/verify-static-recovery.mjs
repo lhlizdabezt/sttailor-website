@@ -4,7 +4,7 @@ import { verifyMarkdownLinks } from "./verify-markdown-links.mjs";
 import { readFileSync } from "node:fs";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, publicAgentFiles } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentApiResponse, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, publicAgentFiles } from "../src/agent-discovery.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { indexNowKey, indexNowKeyFile } from "../src/indexnow.js";
 import { renamedMedia } from "../src/legacy-media.js";
@@ -93,7 +93,8 @@ function verifyGuideAccess(headers, path) {
   const exposed = headers.get("access-control-expose-headers")?.toLowerCase().split(/\s*,\s*/);
   for (const name of ["link", "content-signal"]) assert.ok(exposed?.includes(name), path);
   assert.equal(headers.get("content-signal"), contentSignal, path);
-  for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
+  const directoryLinks = path === "/robots.txt" || path === "/sitemap.xml" ? crawlerDirectoryLinks : [];
+  for (const link of [discoveryGuideLink, agentApiCatalogLink, ...directoryLinks]) {
     assert.equal((headers.get("link") ?? "").split(link).length, 2, `Expected one ${link} on ${path}`);
   }
 }

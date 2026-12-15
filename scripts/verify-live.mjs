@@ -13,7 +13,7 @@ import { galleryAlbumRoute, galleryAlbums, galleryRoute } from "../src/gallery-a
 import { fittingFilm } from "../src/fitting-film.js";
 import { publishedGtmFailures } from "./gtm-resource.mjs";
 import { fetchWithRetry } from "./fetch-with-retry.mjs";
-import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, publicAgentFiles } from "../src/agent-discovery.js";
+import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const origin = "https://sttailor.com";
 const expectedBuildRevision = process.env.EXPECTED_BUILD_REVISION;
@@ -369,7 +369,8 @@ function verifyGuideAccess({ headers, url }) {
     `${url} cannot be read anonymously across origins`);
   expect(exposed?.includes("link") && exposed.includes("content-signal") && headers.get("content-signal") === contentSignal,
     `${url} does not expose its discovery links and publisher signal`);
-  for (const link of [discoveryGuideLink, agentApiCatalogLink]) {
+  const directoryLinks = ["/robots.txt", "/sitemap.xml"].includes(new URL(url).pathname) ? crawlerDirectoryLinks : [];
+  for (const link of [discoveryGuideLink, agentApiCatalogLink, ...directoryLinks]) {
     expect((headers.get("link") ?? "").split(link).length === 2, `Expected one ${link} on ${url}`);
   }
 }

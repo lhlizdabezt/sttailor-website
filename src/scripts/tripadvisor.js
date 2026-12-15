@@ -23,9 +23,22 @@ let reviewLinks = [];
 let typedPrefix = "";
 let lastTypedAt = 0;
 
+function foldReviewWord(word) {
+  return word.normalize("NFD").replaceAll("đ", "d").replace(/\p{M}/gu, "");
+}
+
 function reviewWords(text) {
-  return text.normalize("NFD").toLowerCase().replaceAll("đ", "d").replace(/\p{M}/gu, "")
-    .match(/[\p{L}\p{N}]+/gu) ?? [];
+  const exact = text.normalize("NFC").toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ?? [];
+  return { exact, folded: exact.map(foldReviewWord) };
+}
+
+// A typed tone or stroke is meaningful. Unaccented keyboards still find
+// every spelling, and an exact search never needs a second provider call.
+function findReview(choices, term) {
+  const field = term === foldReviewWord(term) ? "folded" : "exact";
+  const terms = link => reviewTerms.get(link)?.[field];
+  return choices.find(link => terms(link)?.[0]?.startsWith(term))
+    ?? choices.find(link => terms(link)?.some(word => word.startsWith(term)));
 }
 
 // The provider can disable a link or its entire row while refreshing.
@@ -61,19 +74,21 @@ reviewSnippets.addEventListener("keydown", event => {
   // Prefer the beginning of a title, then a word inside it. For example,
   // “tay” can find “Đường viền tay áo”. Reuse the visible, normalized text
   // until Tripadvisor replaces it, including during a keyboard search.
-  if (/^[\p{L}\p{N}]$/u.test(event.key)) {
-    const [letter] = reviewWords(event.key);
+  const letter = event.key.normalize("NFC").toLowerCase();
+  if (/^[\p{L}\p{N}]\p{M}*$/u.test(letter)) {
     if (!letter) return;
     const now = performance.now();
     const prefix = now - lastTypedAt < 800 && typedPrefix !== letter ? typedPrefix + letter : letter;
     const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
-    const find = (choices, term) => choices.find(other => reviewTerms.get(other)?.[0]?.startsWith(term))
-      ?? choices.find(other => reviewTerms.get(other)?.some(word => word.startsWith(term)));
-    const continuing = prefix !== letter && find([event.target, ...ordered], prefix);
-    link = continuing || find(ordered, letter);
+    const continuing = prefix !== letter && findReview([event.target, ...ordered], prefix);
+    link = continuing || findReview(ordered, letter);
     typedPrefix = continuing ? prefix : letter;
     lastTypedAt = now;
   } else typedPrefix = "";
+  if ((!link || link === event.target) && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+    // A boundary keystroke should not scroll the page behind the frame.
+    event.preventDefault();
+  }
   if (link && link !== event.target && link.isConnected) {
     event.preventDefault();
     link.focus();

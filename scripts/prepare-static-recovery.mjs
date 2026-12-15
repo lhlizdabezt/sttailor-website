@@ -5,7 +5,7 @@ import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs"
 import { recoveryRedirects } from "./recovery-redirects.mjs";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
-import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, discoveryGuideLink, agentApiCatalogLink, publicAgentFiles } from "../src/agent-discovery.js";
+import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, agentApiCatalogLink, publicAgentFiles } from "../src/agent-discovery.js";
 
 const [destination, revision] = process.argv.slice(2);
 if (!destination) throw new Error("Choose a new output directory for the static recovery build.");
@@ -91,11 +91,13 @@ ${tripadvisorEmbedPath}
 
 /robots.txt
   ${guideAccess}
+  Link: ${crawlerDirectoryLinks.join(", ")}
   Content-Type: text/plain; charset=utf-8
   Cache-Control: ${revalidate}
 
 /sitemap.xml
   ${guideAccess}
+  Link: ${crawlerDirectoryLinks.join(", ")}
   Content-Type: application/xml; charset=utf-8
   Cache-Control: ${revalidate}
 

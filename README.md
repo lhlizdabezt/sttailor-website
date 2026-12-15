@@ -12,6 +12,23 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
 
+## At a fitting · Khi thử đồ
+
+The welt of a pocket shows where a waistcoat dart ends. A jacket hem looks different from the back. These fittings show how to follow a seam, check the fit with another layer and judge proportions in a photograph.
+
+Nhìn theo miệng túi, bạn sẽ thấy đường chiết ghi lê kết thúc ở đâu. Nhìn từ phía sau, bạn thấy rõ độ dài của áo khoác. Các buổi thử dưới đây minh họa cách kiểm tra đường may, độ vừa khi mặc thêm một lớp áo và tỉ lệ trang phục khi lên ảnh.
+
+- [The darts on a silver-grey waistcoat · Đường chiết trên ghi-lê xám bạc](https://sttailor.com/du-an/thu-ao-ghi-le-xam-bac/duong-chiet-va-mieng-tui/)
+- [A navy jacket from shoulder to hem · Từ vai đến lai áo khoác navy](https://sttailor.com/du-an/phom-ao-khoac/tu-vai-den-lai-ao-navy/)
+- [A silver-grey jacket with and without a waistcoat · Thử áo khoác xám bạc khi có và không có ghi lê](https://sttailor.com/du-an/suit-ba-manh-xam-bac/thu-ao-khoac-voi-va-khong-co-ghi-le/)
+- [Bringing the fronts of a long ivory shirt together · Độ chồng của hai vạt sơ mi dài màu ngà](https://sttailor.com/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-chong-hai-vat-o-eo/)
+- [Grey or cream trousers for a seated portrait · Quần xám hay màu kem khi chụp ảnh ngồi](https://sttailor.com/du-an/phoi-blazer-xanh-navy/chon-mau-quan-khi-chup-anh-ngoi/)
+- [Dark buttons on a serpent-print silk shirt · Khuy sẫm màu trên sơ mi lụa họa tiết rắn](https://sttailor.com/san-pham/trang-phuc-lua-satin-hoa-tiet/chon-khuy-cho-so-mi-hoa-tiet-lon/)
+- [Choosing grey trouser cloth for a blue blazer · Chọn vải quần xám để phối với blazer xanh](https://sttailor.com/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/chon-vai-quan-cho-blazer-xanh/)
+- [Floral lining across the back of a silver-grey jacket · Lớp lót hoa sau lưng áo khoác xám bạc](https://sttailor.com/san-pham/ao-khoac-xam-lot-hoa/hoa-van-tu-lung-den-vong-nach/)
+- [Holding a bouquet in evening portraits · Thử trang phục khi cầm hoa chụp ảnh buổi tối](https://sttailor.com/du-an/ao-ghi-le-do/anh-buoi-toi-ben-bo-nuoc/thu-ao-khi-cam-hoa/)
+- [A shirt cuff for a pair of cufflinks you own · May măng sét theo đôi khuy rời bạn có sẵn](https://sttailor.com/du-an/chi-tiet-so-mi-may-do/thu-mang-set-voi-khuy-roi/)
+
 ## Inside the garment · Bên trong trang phục
 
 Turn back a collar, hold a sleeve to the light or watch a trouser knee as it bends. The photographs below show what to look for when trying on a garment.
