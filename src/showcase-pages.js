@@ -87,6 +87,129 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/so-mi-do-tham-hoa-tiet/thay-ao-sau-khi-lam-toc/",
+    section: "shirts-and-trousers",
+    labels: ["Changing shirts after hair and make-up", "Thay sơ mi sau khi làm tóc và trang điểm"],
+    title: "A Button-Front Shirt for Getting Ready | S.T Tailor",
+    description: "Getting ready for a wedding or performance? Compare a crimson button-front shirt with a sage pullover and see where an ivory collar sits below a hair clip.",
+    summary: [
+      "If your hair appointment comes before you change for the evening, choose a shirt you can slip off your shoulders. The small red buttons on this shirt run all the way down the front.",
+      "Nếu làm tóc trước khi thay đồ đi tiệc, bạn hãy chọn sơ mi có thể cởi từng bên vai. Ở mẫu áo đỏ thẫm này, hàng khuy nhỏ chạy dọc thân trước."
+    ],
+    views: [
+      ["so-mi-do-tham-hoa-tiet", "/media/2026/12/st-tailor-crimson-shirt-three-quarter.webp"],
+      ["than-ao-duoi-nep-so-mi", "/media/2026/12/st-tailor-crimson-shirt-cuff-at-patterned-hem.webp", "/media/2026/12/st-tailor-sage-shirt-front-below-short-placket.webp"],
+      ["nang-va-tha-vai-ao", "/media/2026/12/st-tailor-ivory-shirt-lifted-at-both-shoulders.webp", "/media/2026/12/st-tailor-ivory-shirt-shoulder-after-release.webp"]
+    ],
+    details: [
+      ["Before a wedding or a performance", "Trước lễ cưới hoặc buổi diễn",
+        "Undo the cuffs and all the front buttons of the crimson shirt. You can slip it off one shoulder at a time without passing the collar over your face. If the sage pullover is part of the final outfit, put it on before styling your hair.",
+        "Với sơ mi đỏ thẫm, hãy mở hết khuy măng sét và hàng khuy trước. Như vậy, bạn có thể cởi áo từng bên vai mà không cần kéo cổ áo qua mặt. Nếu chọn sơ mi xanh xám chui đầu để dự tiệc hoặc biểu diễn, hãy mặc áo trước khi làm tóc."],
+      ["Leave room below the hair clip", "Khoảng trống dưới kẹp tóc",
+        "In the fitting room, a client wears her hair up above a wide ivory collar. Watch the edge of the collar as she lifts the shoulders of the shirt and lets them fall. Bring your clip to the fitting. Turn your head and look down to see if it catches the collar.",
+        "Trong phòng thử, khách kẹp tóc cao phía trên cổ sơ mi màu ngà bản rộng. Hãy nhìn mép cổ áo sau gáy khi khách nhấc rồi thả hai vai áo. Bạn có thể mang kẹp tóc đến buổi thử, quay đầu rồi cúi xuống xem kẹp có vướng cổ áo không."]
+    ],
+    related: ["/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-ngan/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/", "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/phoi-giay-voi-suit/chon-tat-khi-thu-quan-tay/",
+    section: "client-work",
+    labels: ["Socks with loafers and lace-ups", "Chọn tất cho giày lười và giày buộc dây"],
+    title: "Choosing Socks for a Trouser Fitting | S.T Tailor",
+    description: "Compare two seated portraits in pale trousers. See how much ankle shows above loafers and where the top of a dark sock falls when one leg crosses the other.",
+    summary: [
+      "In the ivory suit, the client leans forward with one foot drawn back towards the bench. We see a bare ankle above the loafer. In a second portrait, a strip of dark sock shows between cream trousers and brown lace-ups.",
+      "Khách mặc suit màu ngà nghiêng người về trước, co một chân sát ghế. Phía trên giày lười là một khoảng cổ chân để trần. Trong bức ảnh khác, một đoạn tất sẫm màu lộ ra giữa ống quần màu kem và giày nâu buộc dây."
+    ],
+    views: [
+      ["lai-quan-va-giay-luoi", "/media/2026/12/st-tailor-seated-ivory-jacket-and-trousers-in-profile.webp"],
+      ["blazer-mau-man", "plum-blazer-seated-crossed-legs"],
+      ["mu-giay-va-lai-quan", "/media/2026/12/st-tailor-brown-loafers-strap-and-heel.webp", "/media/2026/12/st-tailor-black-lace-ups-seen-from-above.webp"]
+    ],
+    details: [
+      ["A no-show sock inside a loafer", "Tất ẩn trong giày lười",
+        "In the showroom photographs, the brown loafer dips at the sides. The black shoe laces across the instep. For a bare ankle, try a no-show sock with your own loafers. Take a few steps and check whether its edge peeps out near the heel or along the sides.",
+        "Trong ảnh chụp tại nhà may, miệng giày lười màu nâu cong xuống ở hai bên, còn dây giày đen vắt ngang mu bàn chân. Nếu muốn để lộ cổ chân, hãy thử tất ẩn với đôi giày lười của bạn. Đi vài bước rồi xem mép tất có lộ ở gót hoặc hai bên giày không."],
+      ["When you cross your legs", "Khi ngồi bắt chéo chân",
+        "In the green chair, the top of the sock comes into view below the raised trouser leg. If you prefer to keep the calf covered, try a longer sock while seated in the same position. You can compare the two lengths before changing the trouser hem.",
+        "Khi khách ngồi bắt chéo chân trên ghế xanh, ống quần nâng lên để lộ mép trên của tất. Nếu muốn che kín bắp chân, bạn hãy ngồi cùng tư thế rồi thử đôi tất cao cổ hơn. So sánh hai độ dài của tất trước khi quyết định sửa lai quần."]
+    ],
+    related: ["/du-an/phoi-giay-voi-suit/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/gau-quan-khi-ngoi/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/chon-ben-theu-khi-cam-tui-xach/",
+    section: "womenswear",
+    labels: ["Which side of a dress should carry the embroidery?", "Nên thêu họa tiết bên nào của đầm?"],
+    title: "Choosing Where to Embroider a Peach Dress | S.T Tailor",
+    description: "See the embroidered leaves on a peach dress and the swing of a handbag beside an ivory suit. Use the length of your bag strap to plan a motif on the skirt.",
+    summary: [
+      "On the peach dress, a spray of golden leaves runs down one side of the skirt. To choose a side for your own dress, bring the bag you expect to carry.",
+      "Trên đầm màu đào, một cành lá vàng trải dọc một bên chân váy. Khi chọn bên thêu cho chiếc đầm của mình, bạn hãy mang theo chiếc túi định dùng."
+    ],
+    views: [
+      ["dam-mau-dao-theu-la", "peach-dress-skirt-embroidery", "peach-dress-embroidered-leaves"],
+      ["tui-xach-va-chieu-dai-tay-ao", "/media/2026/12/st-tailor-dark-handbag-beside-ivory-trousers-and-white-shoes.webp"]
+    ],
+    details: [
+      ["Where the bag swings", "Túi đung đưa ngang đâu?",
+        "In the outdoor portrait, a client carries a dark bag by its long handles. As she walks, it swings beside her knee. A clutch held against the hip would cover a different part of the same outfit.",
+        "Trong ảnh chụp ngoài trời, vị khách mặc suit màu ngà xách một chiếc túi sẫm màu có quai dài. Mỗi bước đi, túi đung đưa ngang đầu gối. Cũng với bộ đồ ấy, một chiếc ví cầm tay đặt sát hông sẽ che một khoảng khác."],
+      ["Try the branch on both sides", "Ướm cành lá ở cả hai bên",
+        "Before we embroider the skirt, ask us to hold a paper outline of the branch against each side. Carry your bag in your usual hand and take a few steps. If you like the leaves on the same side as the bag, try moving the cluster a little towards the centre.",
+        "Trước khi thêu, bạn có thể nhờ thợ ướm mẫu cành lá bằng giấy lần lượt lên hai bên chân váy. Hãy xách túi như thường ngày rồi đi vài bước. Nếu thích thêu cùng bên xách túi, bạn thử dịch chùm lá vào gần giữa thân váy một chút."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/so-mi-xanh-o-liu-khi-mac/thu-dia-quan-voi-that-lung/",
+    section: "client-work",
+    labels: ["Fitting trousers to a favourite belt", "May đỉa quần vừa với thắt lưng thường dùng"],
+    title: "Fitting Belt Loops on Tailored Trousers | S.T Tailor",
+    description: "Compare the loops on charcoal trousers with a dark belt worn over ivory. Bring your belt to a fitting to check its width, the buckle and where the tip rests.",
+    summary: [
+      "A client wears a slim dark belt with an olive shirt and ivory trousers. On the charcoal pair, look at the three belt loops across the back. Would the tip of your belt slip through them easily?",
+      "Khách phối thắt lưng sẫm màu bản nhỏ với sơ mi ô liu và quần màu ngà. Nhìn ba đỉa ở cạp sau của chiếc quần xám than, bạn thử hình dung đầu thắt lưng mình thường dùng có dễ luồn qua không."
+    ],
+    views: [
+      ["tui-sau-va-cap-quan", "/media/2026/12/st-tailor-charcoal-trousers-rear-pocket-and-belt-loops.webp"],
+      ["so-mi-xanh-o-liu-khi-mac", "olive-shirt-ivory-trousers-front", "olive-shirt-yoke-and-back-drape"]
+    ],
+    details: [
+      ["Allow for the thickness of the tip", "Tính cả độ dày của đầu dây",
+        "Bring the belt itself, especially if it has a metal tip or a raised stitched edge. We can wrap a strip of the trouser cloth around it and let you try sliding the tip through before deciding how much room to leave.",
+        "Bạn hãy mang theo thắt lưng, nhất là loại có đầu dây bọc kim loại hoặc viền may nổi. Thợ có thể vòng một dải vải quần quanh dây để bạn thử luồn đầu dây qua rồi cùng chọn độ rộng của đỉa."],
+      ["The first loop beside the buckle", "Đỉa đầu tiên bên cạnh khóa",
+        "Tuck in your shirt and fasten the belt at the hole you normally use. Centre the buckle over the fly. If the free end barely reaches the first loop, show the tailor where you would like that loop to sit.",
+        "Sơ vin rồi cài thắt lưng ở lỗ bạn thường dùng. Chỉnh mặt khóa ngay giữa cửa quần. Nếu đầu dây chỉ vừa chạm tới đỉa đầu tiên, hãy chỉ cho thợ vị trí bạn muốn đặt đỉa để giữ gọn phần dây thừa."]
+    ],
+    related: ["/san-pham/quan-tay-toi-mau/dai-chinh-cap/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/thu-vai-soc-khi-hop-truc-tuyen/",
+    section: "craft-and-style",
+    labels: ["Pinstripes on a video call", "Sọc nhỏ trên màn hình họp trực tuyến"],
+    title: "Choosing Suit and Shirt Stripes for Video Calls | S.T Tailor",
+    description: "Compare navy pinstripes in the Vitale Barberis Canonico Perennial book with fine pink shirting. Try both patterns on camera before ordering a work suit.",
+    summary: [
+      "The pale lines on the navy sample are easy to count. On the pink shirt, several stripes fit across the width of a single button. If you often meet clients by video, see how both patterns look on your screen.",
+      "Từng đường sọc sáng trên mẫu vải navy hiện lên rất rõ. Trên sơ mi hồng, chỉ trong bề ngang một chiếc khuy đã có vài đường sọc. Nếu thường gặp khách hàng qua video, bạn hãy xem thử cả hai kiểu sọc này trên màn hình."
+    ],
+    views: [
+      ["vitale-barberis-canonico-perennial", "/media/2026/12/st-tailor-navy-and-grey-cloth-lifted-in-book.webp", "/media/2026/12/st-tailor-vitale-barberis-canonico-perennial-book.webp"],
+      ["nep-khuy-va-soc-doc", "/media/2026/12/st-tailor-pale-button-on-fine-pink-stripes.webp"],
+      ["ca-vat-hinh-hoc-tren-nen-soc-hong", "/media/2026/12/st-tailor-pink-shirt-sleeve-on-dress-form.webp"]
+    ],
+    details: [
+      ["Start with the shirt you wear to meetings", "Bắt đầu với chiếc sơ mi bạn thường mặc khi họp",
+        "In the wider photograph, the shirt looks almost plain beside the geometric tie. At a consultation, wear your own striped shirt and hold the navy sample from the Vitale Barberis Canonico Perennial book beside your collar. Fold one edge back to suggest a lapel.",
+        "Trong ảnh chụp từ xa hơn, nền sơ mi trông gần như trơn bên cạnh cà vạt họa tiết hình học. Khi đến chọn vải, bạn hãy mặc sơ mi sọc của mình rồi đặt mẫu navy trong sổ Perennial của Vitale Barberis Canonico cạnh cổ áo. Gập chéo một mép vải để ướm thử dáng ve."],
+      ["Check the view in a small window", "Xem thử trong khung hình nhỏ",
+        "Open the camera preview on the device you use for calls. Try a small meeting window, then a full screen. If the lines seem to ripple as you move, keep the shirt in place and replace the pinstripe with a plain navy sample. Compare the two at your usual distance from the camera.",
+        "Mở chế độ xem trước trên thiết bị bạn dùng để họp. Thử thu nhỏ cửa sổ rồi mở toàn màn hình. Nếu các đường sọc trông như gợn sóng khi bạn cử động, hãy giữ nguyên sơ mi và thay mẫu sọc bằng một mẫu navy trơn. So sánh hai cách phối ở khoảng cách bạn thường ngồi trước máy."]
+    ],
+    related: ["/du-an/thu-vien-vai/khoang-cach-giua-cac-soc-tren-ve-ao/", "/chon-vai-may-do/vai-len-y/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"]
+  }),
+  illustratedStudy({
     route: "/du-an/suit-ba-manh-xam-bac/thu-ao-khoac-voi-va-khong-co-ghi-le/",
     section: "client-work",
     labels: ["A silver-grey jacket with and without a waistcoat", "Thử áo khoác xám bạc khi có và không có ghi lê"],
@@ -2977,9 +3100,13 @@ function separateNearbyThumbnails(entries, previousThumbnails) {
   const canPlace = (thumbnail) => !recentThumbnails.includes(thumbnail);
   const ordered = [];
   while (remaining.length) {
-    const requiredThumbnail = [...counts].find(([thumbnail, count]) =>
-      canPlace(thumbnail) && (count - 1) * (thumbnailSpacing + 1) >= remaining.length - 1
-    )?.[0];
+    // Reserve one finishing slot for each equally frequent cover. If three
+    // covers occur twice, all three need room to repeat after six other cards.
+    const maxCount = Math.max(...counts.values());
+    const tied = maxCount > 1 ? [...counts].filter(([, count]) => count === maxCount) : [];
+    const slotsNeeded = (maxCount - 1) * (thumbnailSpacing + 1) + tied.length;
+    const requiredThumbnail = slotsNeeded >= remaining.length
+      ? tied.find(([thumbnail]) => canPlace(thumbnail))?.[0] : undefined;
     let nextIndex = remaining.findIndex(({ thumbnail }) => requiredThumbnail === undefined ? canPlace(thumbnail) : thumbnail === requiredThumbnail);
     if (nextIndex === -1) {
       const leastRecentThumbnail = recentThumbnails.find((thumbnail, index) => recentThumbnails.lastIndexOf(thumbnail) === index && counts.get(thumbnail) > 0);

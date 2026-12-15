@@ -12,6 +12,16 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 - Full-resolution HEIC source photos with camera metadata removed are stored in `source/media-sources` and deployed under `/media/sources/`. Gallery and product pages use responsive images generated from `source/media`.
 - A Worker health check at `/healthz`, legacy URL mappings, true 404 responses and security response headers.
 
+## Details to bring to a fitting · Những thứ nên mang theo khi thử đồ
+
+Bring the shoes, belt or bag you plan to wear. A hem can settle differently over a loafer, and the strap of a bag can hide the embroidery on a dress. The following examples pair the garment with the accessory you will use.
+
+Hãy mang theo đôi giày, thắt lưng hoặc túi xách bạn định dùng. Lai quần có thể rủ khác đi khi đổi sang giày lười. Quai túi cũng có thể che mất phần thêu trên đầm. Những hình ảnh dưới đây giúp bạn hình dung cách thử từng món cùng trang phục.
+
+- [Trouser hems over two shoe shapes · Lai quần trên hai kiểu giày](https://sttailor.com/du-an/phoi-giay-voi-suit/mu-giay-va-lai-quan/)
+- [Checking belt loops · Thử đỉa quần với thắt lưng](https://sttailor.com/du-an/so-mi-xanh-o-liu-khi-mac/thu-dia-quan-voi-that-lung/)
+- [Placing embroidery on a peach dress · Chọn vị trí thêu trên đầm màu đào](https://sttailor.com/san-pham/dam-mau-dao-theu-la/chon-ben-theu-khi-cam-tui-xach/)
+
 ## At a fitting · Khi thử đồ
 
 The welt of a pocket shows where a waistcoat dart ends. A jacket hem looks different from the back. These fittings show how to follow a seam, check the fit with another layer and judge proportions in a photograph.

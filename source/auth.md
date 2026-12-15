@@ -1,8 +1,10 @@
 # Auth.md for S.T Tailor
 
-## How to register an agent
+## Agent registration
 
-Registration is not required. Use anonymous, read-only access. An agent can start a new session by reading the [public directory](https://sttailor.com/search-index.json) directly. There is no account to create, registration form to submit or client ID to retain.
+Registration is not required. Use anonymous, read-only access. Start with the [page directory](https://sttailor.com/search-index.json) or the [photograph directory](https://sttailor.com/photo-index.json). Both accept anonymous GET requests. There is no registration form or client ID.
+
+For a garment photograph, match the caption in either language. Open `url` for its album and `showcase` for the related fitting or garment, when available. Use the canonical page URL when linking to a service.
 
 ## Authentication
 
@@ -25,6 +27,8 @@ For an appointment or a question about an existing order, choose a [direct conta
 ## Truy cập trang S.T Tailor
 
 Trợ lý không cần đăng ký. Hãy mở [danh mục trang công khai](https://sttailor.com/search-index.json) để bắt đầu phiên tra cứu ở chế độ chỉ đọc. Trợ lý không cần điền biểu mẫu hay lưu mã định danh.
+
+Khi tìm ảnh trang phục, hãy đối chiếu chú thích bằng tiếng Việt hoặc tiếng Anh. Mở trường `url` để xem ảnh trong bộ sưu tập. Nếu có trường `showcase`, bạn có thể mở bài viết về trang phục hoặc buổi thử đồ. Khi chia sẻ dịch vụ, hãy dùng đường dẫn chính thức của trang.
 
 Trợ lý AI có thể xem [danh mục tài nguyên](https://sttailor.com/.well-known/ard.json) để tìm các hướng dẫn và công cụ tra cứu. Dùng GET để đọc nội dung hoặc HEAD để kiểm tra đường dẫn. Trang web không cấp mã truy cập cho trợ lý.
 

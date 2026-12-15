@@ -394,12 +394,19 @@
     /* Clip neither diacritics nor an exceptionally long, unbroken title
        when a guest zooms in. The review text always stays in full. */
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet .widSSPQuote {
+      text-wrap: pretty;
+      unicode-bidi: isolate;
+      font-kerning: normal;
       min-inline-size: 0;
       max-inline-size: 100%;
       block-size: auto !important;
       text-overflow: clip !important;
       -webkit-line-clamp: unset !important;
       word-break: normal !important;
+    }
+    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked]:focus-within {
+      outline: 2px solid var(--review-ink);
+      outline-offset: -3px;
     }
     @media (prefers-reduced-motion: no-preference) {
       #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]::after {

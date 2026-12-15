@@ -16,8 +16,8 @@ if (showroomMap) {
         notice.setAttribute("role", "status");
         const vi = document.createElement("span");
         vi.lang = "vi";
-        vi.textContent = "Bạn đang ngoại tuyến. Nhà may ở lầu 1, số 258 Lê Thánh Tôn.";
-        notice.append("Offline. Find us upstairs at 258 Le Thanh Ton, 1st Floor.", vi);
+        vi.textContent = "Bạn đang ngoại tuyến. Nhà may ở lầu 1, số 258 Lê Thánh Tôn. Tìm biển hiệu hình áo ghi lê rồi đi theo cầu thang gỗ phía trong.";
+        notice.append("Offline. Find us upstairs at 258 Le Thanh Ton, 1st Floor. Look for the waistcoat sign and take the wooden stairs inside.", vi);
         showroomMap.after(notice);
       }
       return;
@@ -65,10 +65,17 @@ if (copyAddress) {
   const pin = document.querySelector("#st-showroom-pin");
   const notice = document.querySelector(".st-address-status");
   const shareAddress = document.querySelector(".st-address-share");
-  const text = ["S.T Tailor", ...[...address.querySelectorAll("[lang]")].map(line => line.textContent.trim())].join("\n");
+  // The map pin identifies the building. Include the street landmark so a
+  // driver can recognise it even if their map uses a different ward name.
+  const text = [
+    "S.T Tailor",
+    ...[...address.querySelectorAll("[lang]")].map(line => line.textContent.trim()),
+    "Look for the waistcoat sign at No. 258.",
+    "Xin dừng ở số 258, trước biển hiệu hình áo ghi lê."
+  ].join("\n");
   const place = { title: "S.T Tailor", text, url: pin.href };
   const directions = text + "\n" + pin.href;
-  let manualCopy;
+  let manualCopy, addressAction = 0;
   copyAddress.hidden = false;
   // Some embedded browsers expose Web Share but reject capability checks.
   // Keep independent actions and the rest of the page working in that case.
@@ -83,12 +90,13 @@ if (copyAddress) {
   if (canSharePin) {
     shareAddress.hidden = false;
     shareAddress.addEventListener("click", async () => {
+      const action = ++addressAction;
       manualCopy?.remove();
       notice.replaceChildren();
       try {
         await navigator.share(place);
       } catch (error) {
-        if (error.name === "AbortError") return;
+        if (action !== addressAction || error.name === "AbortError") return;
         const vi = document.createElement("span");
         vi.lang = "vi";
         vi.textContent = "Bạn có thể sao chép địa chỉ hoặc mở ghim trong Google Maps.";
@@ -97,22 +105,25 @@ if (copyAddress) {
     });
   }
   copyAddress.addEventListener("click", async () => {
+    const action = ++addressAction;
     const vi = document.createElement("span");
     vi.lang = "vi";
     try {
       await navigator.clipboard.writeText(directions);
+      if (action !== addressAction) return;
       manualCopy?.remove();
       vi.textContent = "Đã sao chép địa chỉ và ghim bản đồ.";
       notice.replaceChildren("Address and map pin copied. ", vi);
     } catch {
       // Keep the pin with both addresses when automatic copying is unavailable.
       // A native read-only field also supports the phone's selection menu.
+      if (action !== addressAction) return;
       vi.textContent = "Bạn có thể sao chép địa chỉ và liên kết bản đồ trong ô bên dưới.";
       notice.replaceChildren("Copy the address and map link from the field below. ", vi);
       if (!manualCopy) {
         manualCopy = document.createElement("textarea");
         manualCopy.readOnly = true;
-        manualCopy.rows = 6;
+        manualCopy.rows = 8;
         manualCopy.setAttribute("aria-label", "Address and map link / Địa chỉ và liên kết bản đồ");
         manualCopy.value = directions;
       }

@@ -456,6 +456,8 @@ test("campaign parameters remain on published pages and legacy redirects", async
     ["/contact/index.html", "/lien-he/"],
     ["/services/index.html/", "/dich-vu/"],
     ["/shop/index.html", "/san-pham/"],
+    ["/en/thuong-hieu/s-t-tailor/index.html", "/gioi-thieu/"],
+    ["/en/thuong-hieu/s-t-tailor/index.md", "/gioi-thieu/index.md"],
     ["/en/bang-gia/index.html", "/bang-gia/"]
   ]) {
     const index = await worker.fetch(new Request(`https://sttailor.com${alias}?utm_source=legacy`, { method: "HEAD" }), env);
@@ -893,6 +895,7 @@ test("retired tailoring pages redirect to related content and preserve campaign 
     ["/danh-muc-san-pham/jacket/", "/dich-vu/ao-khoac-may-do/"],
     ["/san-pham/double-breasted-blazer-peak-lapels-six-button/", "/san-pham/blazer-xanh-hai-hang-khuy/"],
     ["/thuong-hieu/s-t-tailor/", "/gioi-thieu/"],
+    ["/en/thuong-hieu/s-t-tailor/", "/gioi-thieu/"],
     ["/product-category/trouser/trouser-women/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
     ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
     ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tinh-te-theo-phong-cach-y/", "/san-pham/blazer-mau-be/"],

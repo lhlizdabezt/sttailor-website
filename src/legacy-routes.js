@@ -3,6 +3,7 @@ export const legacyRoutes = new Map([
   ["/favicon.ico/", "/icons/sttailor-favicon-48.png"],
   ["/en/", "/"],
   ["/en/gioi-thieu/", "/gioi-thieu/"],
+  ["/en/thuong-hieu/s-t-tailor/", "/gioi-thieu/"],
   ["/en/bang-gia/", "/bang-gia/"],
   ["/en/chinh-sach-bao-mat/", "/chinh-sach-bao-mat/"],
   ["/en/phuong-thuc-thanh-toan/", "/phuong-thuc-thanh-toan/"],

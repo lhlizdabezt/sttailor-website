@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/du-an/thu-ao-so-mi-dang-dai/nang-va-tha-vai-ao/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["Letting the shoulders of an ivory shirt settle", "Khi buông tay khỏi vai áo sơ mi màu ngà"],
+    title: "Checking the Shoulders of a Long Ivory Shirt | S.T Tailor",
+    description: "See how a long ivory shirt falls when the client lets go of the shoulders. Compare the top of the sleeve and the back of the collar in two fitting photographs.",
+    summary: ["At the mirror, the client takes a little cloth in each hand and lifts it away from her shoulders. A moment later, her right arm swings down. Look at the line from the collar to the sleeve in the second photograph.", "Trước gương, khách dùng hai tay nhấc nhẹ phần vải ở hai bên vai áo. Ngay sau đó, cánh tay phải buông xuống. Trong ảnh thứ hai, bạn có thể nhìn theo đường vai từ chân cổ đến đầu tay áo."],
+    details: [
+      ["From the shoulder to the elbow",
+        "Từ vai đến khuỷu tay",
+        "With her elbows raised, the shirt gathers above each cuff and the top of the right sleeve lifts. Once she lets go, the cloth lies closer to the shoulder. A softer fold runs towards her elbow.",
+        "Khi khách nâng khuỷu tay, vải dồn thành nếp phía trên hai măng sét và đầu tay áo bên phải nhô lên. Lúc khách buông tay, vải nằm sát vai hơn. Một nếp mềm chạy dọc tay áo về phía khuỷu tay."],
+      ["Try it with your usual layers",
+        "Thử cùng áo mặc bên trong",
+        "If you plan to wear the shirt over a camisole, bring it to the fitting. Lift your arms to put up your hair, then lower them. Before you straighten the shirt, check whether one side has caught on a strap. Show the tailor where you feel the pull.",
+        "Nếu định khoác sơ mi ngoài áo hai dây, bạn hãy mang theo chiếc áo đó khi thử đồ. Giơ hai tay lên như lúc buộc tóc rồi hạ xuống. Trước khi vuốt lại sơ mi, hãy xem bên vai nào có bị vướng vào dây áo trong không. Nếu thấy căng, hãy chỉ cho thợ đúng vị trí đó."]
+    ],
+    related: ["/du-an/thu-ao-so-mi-dang-dai/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/cau-vai-va-ly-lung/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["Before and after the client lowers her arms", "Trước và sau khi khách hạ tay"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-shirt-lifted-at-both-shoulders.webp",
+        "Back view of a client lifting her long ivory shirt at both shoulders, with the right cuff open beside her watch.",
+        "Nhìn từ sau, khách nhấc hai bên vai áo sơ mi dài màu ngà, măng sét bên phải mở rộng cạnh đồng hồ."],
+      ["/media/2026/12/st-tailor-ivory-shirt-shoulder-after-release.webp",
+        "The ivory sleeve falls from the right shoulder as the client lowers her arm, with the broad collar resting above the back yoke.",
+        "Tay áo màu ngà buông từ vai phải khi khách hạ tay, lá cổ bản rộng nằm trên cầu vai sau."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-so-mi-may-do/than-ao-duoi-nep-so-mi/",
+    section: "craft-and-style",
+    album: "shirts-trousers",
+    labels: ["Below the placket on two shirts", "Phần thân áo dưới nẹp sơ mi"],
+    title: "How Shirt Placket Length Changes the Front | S.T Tailor",
+    description: "Compare the unbroken front of a sage shirt below its short placket with the overlapping edges of a crimson shirt. See how each hem sits over a waistband.",
+    summary: ["The short placket on the sage shirt stops high on the chest. From there, a single expanse of cloth falls to the hem. On the crimson shirt, the edge of one front crosses the dark swirls and continues past the last button.", "Nẹp ngắn của sơ mi xanh xám dừng ở ngực. Từ đó xuống lai là một mảng vải liền. Trên sơ mi đỏ thẫm, mép vạt trước cắt ngang những đường vân xoáy sẫm màu rồi chạy qua chiếc khuy cuối."],
+    details: [
+      ["A continuous front",
+        "Thân trước liền mảnh",
+        "Follow the pale line of stitching along the sage hem from one cuff to the other. Without an opening at the centre, the whole front moves as you sit. Try it over your usual trousers and check whether the cloth catches on the belt buckle.",
+        "Hãy nhìn theo đường chỉ nhạt dọc lai áo xanh xám, từ măng sét bên này sang bên kia. Vì không có đường mở ở giữa, cả thân trước chuyển động cùng lúc khi bạn ngồi xuống. Hãy thử áo với chiếc quần thường mặc để xem vải có vướng vào mặt thắt lưng không."],
+      ["Where the two fronts overlap",
+        "Chỗ hai vạt áo chồng lên nhau",
+        "On the crimson shirt, look just below the small red button. The two edges overlap, and one hangs a little lower on the form. When you try on a button-front shirt, sit down and lean forward to see how far the edges part. The position of the last button is worth checking before the hem is marked.",
+        "Ngay dưới chiếc khuy nhỏ màu đỏ, một mép vạt buông thấp hơn mép kia khi áo ở trên ma-nơ-canh. Khi thử sơ mi có hàng khuy chạy suốt thân, bạn hãy ngồi xuống rồi nghiêng người về trước để xem hai vạt tách ra bao nhiêu. Nên kiểm tra vị trí khuy cuối trước khi thợ đánh dấu lai áo."]
+    ],
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-xanh-xam-nep-mo/", "/san-pham/so-mi-do-tham-hoa-tiet/nep-khuy-va-van-xoay/", "/cam-nang-may-do/chon-lai-ao-so-mi/"],
+    photoCollectionHeading: ["Sage cloth and crimson swirls", "Vải xanh xám và vân xoáy đỏ thẫm"],
+    photos: [
+      ["/media/2026/12/st-tailor-sage-shirt-front-below-short-placket.webp",
+        "The short placket ends above a smooth sage-green shirt front with a gently curved hem between two pale cuffs.",
+        "Nẹp ngắn kết thúc phía trên mảng thân trước liền của sơ mi xanh xám, lai áo cong nhẹ giữa hai măng sét sáng màu."],
+      ["/media/2026/12/st-tailor-crimson-shirt-cuff-at-patterned-hem.webp",
+        "A small red button sits above the overlapping front edges of a crimson shirt, with dark swirls continuing onto the cuff.",
+        "Khuy đỏ nhỏ nằm phía trên hai mép vạt chồng nhau của sơ mi đỏ thẫm, họa tiết vân xoáy sẫm màu hiện cả trên măng sét."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-giay-voi-suit/mu-giay-va-lai-quan/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Where trouser hems catch on shoes", "Khi lai quần vướng ở mu giày"],
+    title: "Trouser Hems over Laces and Loafer Straps | S.T Tailor",
+    description: "Look down at the laces on black shoes and the strap across brown loafers. Learn how to tell if a trouser hem catches as you stand up at a fitting.",
+    summary: ["From above, the black laces form a small ridge over the instep. The brown loafers have a broad strap in the same area. If one trouser leg sits higher after you stand up, look first at the point where its front edge meets the shoe.", "Nhìn từ trên xuống, dây giày đen nhô lên ở mu bàn chân. Trên đôi loafer nâu, vị trí ấy có một đai da bản rộng. Nếu vừa đứng lên mà một bên ống quần cao hơn bên kia, hãy nhìn chỗ lai trước chạm vào mu giày."],
+    details: [
+      ["The first step after sitting",
+        "Bước đầu tiên khi đứng dậy",
+        "Tie your shoes as you usually do. Sit in a chair with both feet flat, then stand without tugging at your trousers. A hem may come to rest on a loop of lace. Take one step and see if the cloth drops back into place.",
+        "Buộc dây giày như thường ngày. Bạn hãy ngồi trên ghế, đặt cả hai bàn chân sát sàn rồi đứng lên, để ống quần buông tự nhiên. Đôi khi lai quần mắc vào một vòng dây giày. Hãy bước một bước để xem vải có tự rơi xuống không."],
+      ["Check the width at the ankle",
+        "Kiểm tra độ rộng cửa ống",
+        "With loafers, watch the edge of the strap as the trouser leg comes down. If the hem stays caught, ask the tailor to check the width of the opening as well as the length. A side view in the mirror will also show how much of the heel is covered.",
+        "Khi đi loafer, bạn hãy nhìn mép đai da lúc ống quần buông xuống. Nếu lai vẫn vướng, hãy nhờ thợ kiểm tra cả độ rộng cửa ống lẫn chiều dài quần. Đứng nghiêng trước gương, bạn cũng sẽ thấy lai sau che đến đâu trên gót giày."]
+    ],
+    related: ["/du-an/phoi-giay-voi-suit/", "/du-an/phoi-giay-voi-suit/giay-den-va-giay-nau/", "/du-an/hai-nguoi-ban-hai-bo-suit/lai-quan-va-giay-luoi/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/"],
+    photoCollectionHeading: ["The laces and the strap seen from above", "Dây buộc và đai ngang nhìn từ trên xuống"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-lace-ups-seen-from-above.webp",
+        "Overhead view of black lace-up shoes with glossy toes and loose loops crossing the instep on a pale display stand.",
+        "Đôi giày đen trên bục sáng màu nhìn từ trên xuống, mũi giày bóng và các vòng dây vắt ngang mu giày."],
+      ["/media/2026/12/st-tailor-brown-loafers-strap-and-heel.webp",
+        "Brown loafers seen from the heel, showing the leather straps across the instep and the tan lining inside each shoe.",
+        "Đôi loafer nâu nhìn từ phía gót, thấy rõ đai da ngang mu giày và lớp lót màu da bò bên trong."]
+    ]
+  },
+  {
     route: "/du-an/thu-ao-ghi-le-xam-bac/duong-chiet-va-mieng-tui/",
     section: "fittings",
     album: "fitting",

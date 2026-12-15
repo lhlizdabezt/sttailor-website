@@ -55,7 +55,7 @@ reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
 // the live titles without leaving the frame or opening a review.
 reviewSnippets.addEventListener("keydown", event => {
   if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
-      event.metaKey || event.shiftKey) return;
+      event.metaKey || (event.shiftKey && !/^\p{L}\p{M}*$/u.test(event.key))) return;
   const links = reviewLinks.filter(link => link.isConnected && !disabledReview(link) && link.getClientRects().length);
   const index = links.indexOf(event.target);
   if (index < 0) return;
@@ -78,7 +78,7 @@ reviewSnippets.addEventListener("keydown", event => {
   if (/^[\p{L}\p{N}]\p{M}*$/u.test(letter)) {
     if (!letter) return;
     const now = performance.now();
-    const prefix = now - lastTypedAt < 800 && typedPrefix !== letter ? typedPrefix + letter : letter;
+    const prefix = now - lastTypedAt < 800 && typedPrefix !== letter ? (typedPrefix + letter).normalize("NFC") : letter;
     const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
     const continuing = prefix !== letter && findReview([event.target, ...ordered], prefix);
     link = continuing || findReview(ordered, letter);
@@ -142,6 +142,7 @@ function keepReviewPosition(heading, titles) {
   if (sameReview?.link === link && active === link) return;
   readingLink = null;
   // Never give a different client's review the focus of the removed link.
+  if (!sameReview?.link) typedPrefix = "";
   (sameReview?.link ?? heading).focus({ preventScroll: true });
 }
 
@@ -304,15 +305,23 @@ function updateWidget() {
   }
   const reviewItems = [...(reviewList?.querySelectorAll(":scope > li") ?? [])];
   const titles = [];
+  // A refresh can insert the replacement before removing a disabled
+  // copy. Show the usable row even when the old link comes first.
   const seenReviewIds = new Set();
-  for (const item of reviewItems) {
+  const linkedIds = new Set();
+  const candidates = reviewItems.map(item => {
     const quote = item.querySelector(".widSSPQuote");
     const title = visibleReviewTitle(quote);
     const anchor = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
     const link = activeReviewNode(anchor) && !disabledReview(anchor) ? anchor : null;
-    if (link) checkListing(link);
-    const reviewId = link?.pathname.match(/-r(\d+)\b/)?.[1];
-    const empty = !hasReviewText(title) || seenReviewIds.has(reviewId);
+    if (anchor) checkListing(anchor);
+    const id = anchor?.pathname.match(/-r(\d+)\b/)?.[1];
+    if (link && id && hasReviewText(title)) linkedIds.add(id);
+    return { item, quote, title, anchor, link, id };
+  });
+  for (const { item, quote, title, anchor, link, id } of candidates) {
+    const reviewId = link ? id : undefined;
+    const empty = !hasReviewText(title) || seenReviewIds.has(reviewId) || (!link && linkedIds.has(id));
     if (anchor && (!link || empty)) {
       anchor.removeAttribute("aria-keyshortcuts");
       if (!anchor.hasAttribute("data-review-skipped")) {

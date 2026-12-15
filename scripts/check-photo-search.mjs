@@ -4,10 +4,30 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { collectionFinder, indexShowcasePhotos } from "./collection-finder.mjs";
 import { galleryAlbums } from "../src/gallery-albums.js";
+import { showcaseEntries, showcaseHubs, showcaseItemsFor, showcaseThumbnailKey } from "../src/showcase-pages.js";
 
 const source = readFileSync(new URL("../src/scripts/collection-finder.js", import.meta.url), "utf8");
 const caption = { en: "Navy jacket at the fitting", vi: "Áo khoác xanh đậm khi thử" };
 const url = "https://sttailor.com/gallery/le-phuc/#photo-123456abcdef";
+
+test("each catalogue preserves its sections and separates matching covers across row and section boundaries", () => {
+  for (const { route, sections } of showcaseHubs) {
+    const items = showcaseItemsFor(route);
+    const expected = showcaseEntries.filter(page => page.route.startsWith(route));
+    assert.deepEqual(items.map(item => item.route).sort(), expected.map(item => item.route).sort());
+    assert.deepEqual(items.map(item => item.section),
+      sections.flatMap(({ id }) => expected.filter(item => item.section === id).map(() => id)));
+    const lastSeen = new Map();
+    for (const [index, item] of items.entries()) {
+      const key = showcaseThumbnailKey(item.thumbnail ?? item.image);
+      const previous = lastSeen.get(key);
+      if (previous !== undefined) {
+        assert.ok(index - previous > 6, `Closely repeated covers for ${items[previous].route} and ${item.route}`);
+      }
+      lastSeen.set(key, index);
+    }
+  }
+});
 
 function setup(fetch, registerTool) {
   let tool;
