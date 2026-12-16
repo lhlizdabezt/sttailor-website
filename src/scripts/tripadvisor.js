@@ -43,6 +43,23 @@ function findReview(choices, term) {
     ?? choices.find(link => terms(link)?.some(word => word.startsWith(term)));
 }
 
+// An IME can commit several words together. Match consecutive words in the
+// order the guest wrote them, allowing an unfinished final word. A keyboard
+// without tone marks may mix plain and accented words in one phrase.
+function findPhrase(choices, text) {
+  const words = reviewWords(text).exact;
+  if (!words.length) return;
+  if (words.length === 1) return findReview(choices, words[0]);
+  const fields = words.map(word => word === foldReviewWord(word) ? "folded" : "exact");
+  const matches = (terms, start) => words.every((word, i) => {
+    const value = terms[fields[i]][start + i];
+    return i === words.length - 1 ? value?.startsWith(word) : value === word;
+  });
+  return choices.find(link => matches(reviewTerms.get(link), 0)) ??
+    choices.find(link => reviewTerms.get(link).exact.some((_, i, list) =>
+      i > 0 && i + words.length <= list.length && matches(reviewTerms.get(link), i)));
+}
+
 // The provider can disable a link or its entire row while refreshing.
 // ARIA alone leaves native anchors active, including middle-clicks.
 const disabledReview = link => Boolean(link.closest("[aria-disabled='true' i]"));
@@ -63,12 +80,10 @@ function availableReviewLinks() {
 // mid-composition or if a provider refresh has removed the original link.
 reviewSnippets.addEventListener("compositionend", event => {
   if (!event.data || document.activeElement !== event.target) return;
-  const term = event.data.trim().normalize("NFC").toLowerCase();
-  if (!/^[\p{L}\p{N}][\p{L}\p{N}\p{M}]*$/u.test(term)) return;
   const links = availableReviewLinks();
   const index = links.indexOf(event.target);
   if (index < 0) return;
-  const next = findReview([...links.slice(index + 1), ...links.slice(0, index)], term);
+  const next = findPhrase([...links.slice(index + 1), ...links.slice(0, index)], event.data);
   typedPrefix = "";
   next?.focus();
 });
@@ -254,11 +269,15 @@ function visibleReviewTitle(quote) {
   const content = document.createTreeWalker(quote, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
-      return isSuppressed(node) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+      if (isSuppressed(node)) return NodeFilter.FILTER_REJECT;
+      return node.nodeName === "BR" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
     }
   });
   let title = "";
-  while (content.nextNode()) title += content.currentNode.data;
+  while (content.nextNode()) {
+    const node = content.currentNode;
+    title += node.nodeName === "BR" ? " " : node.data;
+  }
   // Use only the text a visitor can read for layout and language detection.
   // Leave the original quotation, punctuation and spelling intact in the DOM.
   return title.normalize("NFC").replace(/[\u200B\u2060\uFEFF]/gu, "").replace(/\s+/gu, " ").trim();

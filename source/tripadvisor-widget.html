@@ -190,6 +190,21 @@
       padding: 0 !important;
       border: 1px solid #815c40 !important;
     }
+    /* Preserve a guest's words, even where the feed omitted a space in
+       a long title. Reserve the same space for the resting and active rule. */
+    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] .widSSPQuote {
+      overflow-wrap: anywhere;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .23em;
+    }
+    #TA_selfserveprop383 .widSSPBullet > li[data-review-linked]:focus-within .widSSPQuote {
+      text-decoration-line: underline;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #TA_selfserveprop383 .widSSPBullet > li[data-review-linked] {
+        transition: background-color .18s ease, border-color .18s ease;
+      }
+    }
     #TA_selfserveprop383 .widSSPBullet > li:focus-within {
       border-color: var(--review-ink) !important;
       background: var(--review-paper) !important;

@@ -117,7 +117,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(min(2.5rem, 11vw), 2.125rem + 1.15vw, 3.25rem);
+  --st-eyebrow-size: clamp(min(2.5rem, 11vw), 2.2rem + 1.15vw, 3.375rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -228,7 +228,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  background: linear-gradient(108deg, #f0deac, #fff2cd 35%, #f9edc9 68%, #efdfb1) #f6e8bf;
+  background: linear-gradient(112deg, #f0deac, #fff3ce 28%, #f8e8bb 60%, #fff1c8 86%, #f3e2b4) #f6e8bf;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 -3px #f6e8bf, inset 0 -4px #b5935c80, 0 3px 14px #35102112;
 }
@@ -280,9 +280,10 @@ main { display: block; width: 100%; overflow: hidden; }
     content: "";
     position: absolute;
     inset-inline-start: calc(clamp(8px, 1.2vw, 16px) / -2);
-    width: 1px;
-    height: 62%;
-    background: linear-gradient(transparent, #ad834a 36% 64%, transparent);
+    width: 5px;
+    height: 5px;
+    background: #a17c49;
+    transform: translateX(-50%) rotate(45deg);
     pointer-events: none;
   }
   .st-site-nav a:is(:hover, :focus-visible, [aria-current="page"], [data-section-current]) {
@@ -1581,6 +1582,19 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     transition-delay: 0s;
   }
   .st-site-nav a { flex-shrink: 0; }
+  .st-site-nav.is-open a {
+    position: relative;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .st-site-nav.is-open a + a::before {
+    content: "";
+    position: absolute;
+    inset: -5px 14px auto;
+    height: 1px;
+    background: linear-gradient(90deg,#a17c4980,transparent);
+  }
   .st-site-nav a, .st-site-nav a:visited { width: calc(100% - 32px); min-height: 54px; margin: 4px 16px; padding: 10px 14px; align-items: flex-start; color: #411e21; text-align: left; }
   .st-site-frame .st-site-header nav.st-site-nav a:focus-visible { outline-offset: -4px !important; }
   html body .st-service-gallery-suite__frame,
@@ -3031,9 +3045,9 @@ html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,
 }
 html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,.st-prose-pair) > [lang] {
   text-wrap: pretty;
-  font-kerning: inherit;
-  font-variant-numeric: inherit;
   word-break: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.72 !important;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] {
   letter-spacing: normal !important;
@@ -3066,7 +3080,7 @@ html body #main-content .st-payment-card > .st-prose-pair {
   padding-block-start: 17px !important;
   border-block-start: 1px solid #ddc4a9 !important;
 }
-html body #main-content .st-payment-card > .st-prose-pair + .st-prose-pair {
+html body #main-content :is(.st-payment-card, .st-payment-help) > .st-prose-pair + .st-prose-pair {
   margin-block-start: clamp(18px, 2vw, 26px) !important;
 }
 /* Network names are shared by both languages. Keep each card family together. */
@@ -4896,7 +4910,7 @@ html body #main-content :is(.st-contact-map__skip, .st-tripadvisor__skip):focus-
   outline-offset: 2px !important;
 }
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > .st-skip-link > br { display: none; }
-html body #main-content .st-contact-page :is(#st-showroom-map-directions, #st-contact-channel-title),
+html body #main-content .st-contact-page :is(#st-showroom-map-directions, #st-contact-channel-title, #st-visit-address),
 #main-content .st-tripadvisor #st-tripadvisor-full-reviews,
 html body .st-footer-v7.st-footer-v8 #st-footer-showroom-map-link { scroll-margin-block-start: 110px; }
 
@@ -4999,18 +5013,18 @@ html body #main-content .st-contact-map__note > h2 > [lang="vi"] {
   display: block;
   color: #70432b !important;
 }
-html body #main-content #st-showroom-map-note {
-  margin: 0 !important;
+html body #main-content .st-contact-map__note > p {
+  margin: 16px 0 0 !important;
   max-inline-size: none;
   color: #4e3020 !important;
   -webkit-text-fill-color: #4e3020 !important;
   font: 400 var(--st-reading-size)/1.68 var(--st-vietnamese) !important;
 }
-html body #main-content #st-showroom-map-note > [lang] {
+html body #main-content .st-contact-map__note > p > [lang] {
   display: block;
   text-wrap: pretty;
 }
-html body #main-content #st-showroom-map-note > [lang="vi"] { margin-block-start: 12px; }
+html body #main-content .st-contact-map__note > p { row-gap: 12px; }
 html body #main-content .st-contact-map__arrival {
   margin-block-start: clamp(16px, 2vw, 24px);
 }

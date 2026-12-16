@@ -40,8 +40,9 @@ function navigation(mobile) {
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
     shortcut: () => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", preventDefault() {} })),
-    resize(matches) {
+    resize(matches, beforeChange) {
       viewport.matches = matches;
+      beforeChange?.();
       listeners["viewport:change"]();
     }
   };
@@ -76,6 +77,13 @@ test("focus movement does not close desktop navigation", () => {
   menu.open();
   menu.focus({});
   assert.equal(menu.classes.has("is-open"), true);
+});
+
+test("a delayed breakpoint event preserves a menu opened at the new width", () => {
+  const menu = navigation(false);
+  menu.resize(true, menu.open);
+  assert.equal(menu.classes.has("is-open"), true);
+  assert.equal(menu.nav.inert, false);
 });
 
 test("crossing the layout breakpoint resets the menu and keeps desktop links available", () => {

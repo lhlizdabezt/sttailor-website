@@ -115,15 +115,19 @@ function groupInteractionStates(css) {
 }
 
 // Factor adjacent selectors with identical structure and specificity. Only
-// single type, class or link-state tokens can vary. Skip pseudo-elements,
-// strings, functions, attributes and complex combinators altogether.
+// single type, class or link-state tokens can vary. A common terminal
+// pseudo-element stays outside :is(). Attribute values and functions
+// are deliberately excluded from this pass.
 function groupSiblingSelectors(css) {
   const tokenKind = value => /^\.[\w-]+$/.test(value) ? "class" :
     /^[a-z][a-z0-9-]*$/.test(value) ? "tag" :
     /^:(?:hover|active|focus|focus-visible|visited|link)$/.test(value) ? "state" : null;
   return css.replace(/(?<=[{}])([\w.> #,:*-]+)(?=\{)/g, rule => {
-    if (!rule.includes(",") || rule.includes("::")) return rule;
-    const rows = rule.split(",").map(s => s.split(/([ >]|:[\w-]+)/));
+    if (!rule.includes(",")) return rule;
+    const selectors = rule.split(",");
+    const suffix = rule.match(/::(?:before|after)$/)?.[0] ?? "";
+    if (rule.includes("::") && (!suffix || selectors.some(s => !s.endsWith(suffix)))) return rule;
+    const rows = selectors.map(s => s.slice(0, s.length - suffix.length).split(/([ >]|:[\w-]+)/));
     const result = [];
     for (let i = 0; i < rows.length; i++) {
       const first = rows[i];
@@ -143,7 +147,7 @@ function groupSiblingSelectors(css) {
         first[column] = ":is(" + [first[column], ...values].join(",") + ")";
         i += values.length;
       }
-      result.push(first.join(""));
+      result.push(first.join("") + suffix);
     }
     const grouped = result.join(",");
     return grouped.length < rule.length ? grouped : rule;
@@ -833,7 +837,7 @@ function transformPricing(html) {
 
 function transformContact(html) {
   html = removeElementByClass(html, "section", "st-contact-hero")
-    .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note"))
+    .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note st-showroom-stairs"))
     .replaceAll("{{SHOWROOM_WALKING_URL}}", xmlEscape(showroomWalkingUrl))
     .replaceAll("{{SHOWROOM_TRANSIT_URL}}", xmlEscape(showroomTransitUrl))
     .replaceAll("{{SHOWROOM_DRIVING_URL}}", xmlEscape(showroomDrivingUrl))

@@ -81,7 +81,9 @@ if (copyAddress) {
     "S.T Tailor",
     ...[...address.querySelectorAll("[lang]")].map(line => line.textContent.trim()),
     "Look for the waistcoat sign at No. 258.",
-    "Xin dừng ở số 258, trước biển hiệu hình áo ghi lê."
+    "Xin dừng ở số 258, trước biển hiệu hình áo ghi lê.",
+    "Inside, take the wooden stairs up one floor to the glass door.",
+    "Vào trong, theo cầu thang gỗ lên lầu 1 đến cửa kính."
   ].join("\n");
   const place = { title: "S.T Tailor", text, url: pin.href };
   const directions = text + "\n" + pin.href;
@@ -375,8 +377,10 @@ if (toggle && nav) {
   const mobile = window.matchMedia("(max-width: 980px)");
   const editable = (target) => target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
   const isOpen = () => nav.classList.contains("is-open");
+  let lastLayout;
 
   const setOpen = (open, returnFocus = false) => {
+    lastLayout = mobile.matches;
     nav.classList.toggle("is-open", open);
     nav.inert = mobile.matches && !open;
     toggle.setAttribute("aria-expanded", String(open));
@@ -421,7 +425,11 @@ if (toggle && nav) {
     links[next]?.focus();
   });
 
-  mobile.addEventListener("change", () => setOpen(false));
+  // A tap after a resize can precede delivery of the media query event.
+  // Keep a menu that was already opened in the new layout.
+  mobile.addEventListener("change", () => {
+    if (lastLayout !== mobile.matches) setOpen(false);
+  });
   setOpen(false);
 }
 

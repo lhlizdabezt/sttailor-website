@@ -99,7 +99,11 @@ export function showroomMapFailures(html, footer, route) {
     }
   }
   if (contact && (!/<section\b[^>]*id="st-showroom-map"[^>]*aria-label="[^"]+"/.test(html) ||
-      !frame.includes('aria-describedby="st-showroom-map-note"') || !html.includes('id="st-showroom-map-note"') ||
+      !frame.includes('aria-describedby="st-showroom-map-note st-showroom-stairs"') ||
+      !["st-showroom-map-note", "st-showroom-stairs"].every(id => {
+        const note = html.split(`id="${id}"`)[1]?.split("</p>")[0];
+        return note?.includes('lang="en"') && note.includes('lang="vi"');
+      }) ||
       !html.includes(`id="st-showroom-pin" href="${showroomPlaceHref}"`) || !html.includes(`href="${showroomDirectionsHref}"`))) {
     failures.push("Contact must provide a named map region, a map description and a direct Google Maps directions link");
   }

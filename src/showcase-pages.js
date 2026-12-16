@@ -87,6 +87,102 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/so-mi-trang-co-dung/chon-khuy-de-cai/",
+    section: "shirts-and-trousers",
+    labels: ["Shirt buttons that are easier to fasten", "Chọn khuy sơ mi dễ cài"],
+    title: "Choosing Easy-to-Fasten Shirt Buttons | S.T Tailor",
+    description: "See the pale buttons on a white stand-collar shirt. Compare the rim and thickness of two buttons, then try the collar and cuffs at your fitting.",
+    summary: [
+      "On this white shirt, a raised rim catches the light around each button. Run a fingertip round the edge of a shirt button you like. That small ridge can make it easier to grip.",
+      "Trên chiếc sơ mi trắng này, ánh sáng hắt lên vành khuy hơi nhô cao. Hãy thử lướt đầu ngón tay quanh chiếc khuy bạn thấy dễ cài. Có thể chính phần gờ nhỏ ấy giúp bạn cầm khuy chắc hơn."
+    ],
+    views: [
+      ["so-mi-trang-co-nep-khuy-va-lai", "white-stand-collar-shirt-placket-buttons", "white-stand-collar-shirt-curved-hem-cuff"],
+      ["khuy-co-va-duong-vai-so-mi-trang", "/media/2026/12/st-tailor-white-stand-collar-button-and-opening.webp"]
+    ],
+    details: [
+      ["Compare two buttons of the same width", "So hai chiếc khuy cùng đường kính",
+        "Bring a favourite shirt to the consultation. Compare its button with one of the same diameter but a thicker edge. Ask to try each with a matching buttonhole in folded shirting. A button that feels comfortable between two fingers still has to turn easily through the opening.",
+        "Bạn có thể mang theo chiếc sơ mi thường mặc để so khuy áo với một mẫu cùng đường kính nhưng có vành dày hơn. Hãy nhờ thợ may cho thử từng mẫu với khuyết vừa cỡ trên vải sơ mi gấp đôi. Khi đã cầm chắc khuy, bạn thử nghiêng khuy xem có luồn qua khuyết dễ dàng không."],
+      ["Try the collar and each cuff", "Thử khuy cổ áo và hai bên cổ tay",
+        "The top button sits on a short, rounded tab under the chin. Try it by touch, then do up each cuff with one hand. If only one cuff gives you trouble, show the tailor how you hold it before choosing the buttons for both sleeves.",
+        "Khuy trên cùng nằm ở đầu cổ áo bo tròn, ngay dưới cằm. Hãy thử cài khuy này mà không nhìn gương, rồi dùng một tay cài từng bên cổ tay áo. Nếu chỉ thấy khó cài ở một bên, hãy cho thợ may xem cách bạn giữ vải trước khi chọn khuy cho cả hai tay áo."]
+    ],
+    related: ["/san-pham/so-mi-trang-co-dung/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/cham-soc-khach-hang/chuan-bi-khi-can-ho-tro-di-lai/thu-do-khi-tam-voi-han-che/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/chon-vi-tri-khoa-keo/",
+    section: "womenswear",
+    labels: ["A back or side zip for an embroidered dress", "Chọn khóa kéo sau lưng hay bên sườn cho đầm thêu"],
+    title: "Back or Side Zip for an Embroidered Dress | S.T Tailor",
+    description: "See the back zip and curved side seam of a peach dress. Try both positions at a fitting to find a fastening you can reach without disturbing the embroidery.",
+    summary: [
+      "The zip on this peach dress closes at the centre of the back neckline. The embroidered leaves curve around the front. If you prefer to reach to the side, we can look at where the seam runs below the sleeve.",
+      "Khóa kéo trên chiếc đầm màu đào kết thúc ở giữa cổ sau. Những nhánh lá thêu ôm theo vòng cổ trước. Nếu bạn thấy đưa tay sang bên dễ hơn, hãy cùng thợ may xem đường ráp bên sườn ngay dưới tay áo."
+    ],
+    views: [
+      ["co-tron-va-khoa-keo-sau", "/media/2026/12/st-tailor-peach-dress-zip-at-back-neckline.webp", "/media/2026/12/st-tailor-peach-dress-embroidered-round-neck.webp"],
+      ["duong-rap-eo-va-than-tren", "/media/2026/12/st-tailor-peach-dress-underarm-shaping.webp"]
+    ],
+    details: [
+      ["Where your hands meet", "Điểm hai tay có thể chạm tới",
+        "If you usually dress on your own, try closing a back zip at the fitting. Notice where you let go with one hand and reach down with the other. If the pull is hard to find at that point, try a longer tab before deciding to move the zip.",
+        "Nếu thường tự mặc đầm, bạn hãy thử kéo khóa sau lưng ngay trong buổi thử. Để ý đoạn bạn buông một tay rồi vòng tay kia qua vai để kéo tiếp. Nếu khó nắm được đầu khóa ở đoạn này, hãy thử loại có tay kéo dài hơn trước khi quyết định chuyển vị trí khóa."],
+      ["Can the neckline pass over your head?", "Vòng cổ có đủ rộng để mặc chui đầu không?",
+        "A side zip opens the waist but leaves the neckline closed. Before choosing it, try a sample of the finished neck opening over your head. Then ask the tailor to mark the top of the zip on each side so you can compare the reach and check where the nearest embroidered leaf will fall.",
+        "Khóa bên sườn giúp mở rộng phần eo, còn vòng cổ vẫn khép kín. Trước khi chọn, hãy thử chui đầu qua mẫu vòng cổ có kích thước như khi may xong. Sau đó, nhờ thợ may đánh dấu vị trí đầu khóa ở cả hai bên sườn để thử tầm với và xem chiếc lá thêu gần nhất sẽ nằm ở đâu."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-khoa-keo-bi-ket/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-suit-xanh-la-dam/thu-tay-ao-khi-trao-nhan/",
+    section: "fittings",
+    labels: ["A groom’s jacket sleeves during the ring exchange", "Tay áo chú rể khi trao nhẫn"],
+    title: "Fitting a Groom’s Suit for the Ring Exchange | S.T Tailor",
+    description: "See where the sleeves of a deep green jacket fall when a client clasps his hands. Try the ring exchange with your wedding shirt and watch at a fitting.",
+    summary: [
+      "At this fitting the client clasps his hands just below the lower button of a deep green jacket. In a close wedding photograph, the same pose brings both cuffs into the frame.",
+      "Trong buổi thử bộ suit xanh lá đậm, vị khách đặt hai tay lên nhau ngay dưới khuy áo khoác cuối cùng. Nếu chú rể đặt tay như vậy, cả hai cổ tay áo sẽ cùng lọt vào khung hình khi chụp cận cảnh."
+    ],
+    views: [
+      ["tu-the-tay-va-vat-ao", "/media/2026/12/st-tailor-green-suit-with-hands-clasped.webp", "/media/2026/12/st-tailor-green-suit-sleeve-at-rest.webp"],
+      ["nhin-nghieng-khi-bo-tay-vao-tui", "/media/2026/12/st-tailor-green-jacket-profile-at-elbow.webp"]
+    ],
+    details: [
+      ["The hand that takes the ring", "Bàn tay cầm nhẫn",
+        "Wear your wedding shirt and any watch or cufflinks you plan to wear. Hold your partner’s hand and practise slipping on a ring. Notice whether one shirt cuff slides over your knuckles or catches on the watch as you turn your wrist.",
+        "Hãy mặc sơ mi cưới và đeo đồng hồ hoặc khuy măng sét nếu bạn định dùng trong ngày cưới. Nắm tay bạn đời rồi thử động tác đeo nhẫn. Khi xoay cổ tay, hãy xem măng sét có trượt xuống che các khớp ngón tay hay mắc vào đồng hồ không."],
+      ["Before shortening the jacket sleeve", "Trước khi rút ngắn tay áo khoác",
+        "Take one close photograph with your hands together and a second with your arms relaxed. If one cuff disappears only when you lift your hand, try adjusting the shirt cuff around the wrist first. Bring both photographs to the mirror so the tailor can compare the two positions with you.",
+        "Hãy chụp cận cảnh một tấm khi hai tay đặt lên nhau và một tấm khi thả lỏng tay. Nếu măng sét một bên chỉ khuất đi lúc nâng tay, hãy thử chỉnh độ ôm của cổ tay sơ mi trước. Đứng trước gương xem lại cả hai ảnh cùng thợ may để so độ dài tay áo ở từng tư thế."]
+    ],
+    related: ["/du-an/thu-suit-xanh-la-dam/", "/dich-vu/le-phuc-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/mot-bo-suit-hai-cach-phoi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-piano/",
+    section: "fittings",
+    labels: ["Fitting a jacket for a pianist", "Thử áo khoác khi chơi piano"],
+    title: "Fitting a Concert Jacket for a Pianist | S.T Tailor",
+    description: "Use a seated blazer fitting to plan a concert jacket. Check the cuffs as your hands cross the keyboard and the jacket hem when you sit at the piano.",
+    summary: [
+      "The chair arms support the sleeves of this plum blazer. At the piano your arms move freely above the keys. For a concert fitting, bring the shirt you play in and tell us how high you set the bench.",
+      "Trong ảnh, tay áo blazer màu mận tựa trên hai thành ghế. Khi chơi piano, hai tay bạn di chuyển trên phím đàn. Lúc thử áo biểu diễn, hãy mang theo chiếc sơ mi thường mặc khi chơi đàn và cho nhà may biết bạn thường chỉnh ghế cao bao nhiêu."
+    ],
+    views: [
+      ["blazer-mau-man", "plum-blazer-seated", "plum-blazer-cuff"],
+      ["tui-dap-khi-dung-va-ngoi", "/media/2026/12/st-tailor-plum-blazer-on-chair-arm.webp"]
+    ],
+    details: [
+      ["Across the keyboard", "Khi hai tay di chuyển trên bàn phím",
+        "Sit on a chair without arms and hold your hands at keyboard height. Trace a passage you know that takes both hands towards the bass, then the treble. If the cloth pulls across one shoulder, repeat just those bars so the tailor can follow the sleeve as your elbow comes forward.",
+        "Hãy ngồi trên ghế không có tay vịn và đặt hai tay ngang tầm phím đàn. Thử mô phỏng một đoạn nhạc quen thuộc khi cả hai tay cùng chuyển sang âm vực trầm rồi sang âm vực cao. Nếu thấy căng một bên vai, hãy lặp lại vài ô nhịp đó để thợ may quan sát tay áo khi khuỷu tay đưa về trước."],
+      ["From the bench to a bow", "Từ lúc ngồi đàn đến khi cúi chào",
+        "Check that the shirt cuff clears the base of your thumb when you lift your wrist. Then stand and bow as you would after the piece. If you had to sit on the jacket tails or free one side by hand, show the tailor where the hem caught on the seat.",
+        "Khi nâng cổ tay, hãy xem mép măng sét có chạm vào gốc ngón cái không. Sau đó đứng lên cúi chào như khi vừa chơi xong bản nhạc. Nếu bạn ngồi đè lên vạt sau hoặc phải dùng tay gỡ một bên vạt, hãy chỉ cho thợ may chỗ lai áo mắc vào ghế."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cham-soc-khach-hang/thu-do-khi-ngoi/"]
+  }),
+  illustratedStudy({
     route: "/du-an/hai-nguoi-ban-hai-bo-suit/phoi-suit-cho-chu-re-va-phu-re/",
     section: "client-work",
     labels: ["Suit colours for a groom and his groomsmen", "Phối màu suit cho chú rể và phù rể"],

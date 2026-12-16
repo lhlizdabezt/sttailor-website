@@ -1,5 +1,63 @@
 const studies = [
   {
+    route: "/du-an/phoi-khan-tui-nguc/hai-dau-mieng-tui-nguc/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Where the breast pocket meets the lapel", "Từ mép ve áo đến đầu túi ngực"],
+    title: "Breast Pocket Placement and Lapel Width | S.T Tailor",
+    description: "See how a jacket lapel frames the breast pocket and a gold pocket square. Compare the inner corner with the outer end near the armhole at a fitting.",
+    summary: ["On the navy jacket, the lapel partly covers the inner end of the breast pocket. On the dark jacket, the other end stops just short of the armhole. Together they show how little space a pocket square has to sit in.", "Trên áo khoác navy, ve áo che một phần đầu trong của túi ngực. Trên chiếc áo sẫm màu, đầu ngoài của túi chỉ cách đường vòng nách một đoạn ngắn. Khoảng giữa hai điểm ấy là phần dành cho khăn túi ngực."],
+    details: [
+      ["Start with an empty pocket",
+        "Quan sát khi túi còn trống",
+        "Button the jacket and let your arms rest at your sides. Follow the top of the welt towards the sleeve. A small corner of cloth separates the end of the welt from the armhole seam. Check that it lies flat in your usual stance.",
+        "Cài khuy áo rồi buông tay tự nhiên. Nhìn dọc mép trên của cơi túi về phía tay áo. Giữa đầu cơi túi và đường tra tay có một khoảng vải nhỏ. Hãy xem khoảng vải này có nằm phẳng khi bạn đứng như thường ngày không."],
+      ["Make room for the fold",
+        "Chừa chỗ cho nếp khăn",
+        "Slip the folded square into the pocket and turn towards the mirror. If the point slips behind the lapel, move the fold a little towards the sleeve. Compare it with a straight fold at the same height.",
+        "Cài khăn đã gấp vào túi rồi xoay người về phía gương. Nếu đầu khăn khuất sau ve áo, hãy dịch nếp gấp về phía tay áo một chút. Thử gấp ngang ở cùng độ cao để so sánh."]
+    ],
+    related: ["/du-an/phoi-khan-tui-nguc/", "/du-an/phoi-khan-tui-nguc/nep-khan-vang-va-mieng-tui/", "/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-tui-vien/", "/du-an/duong-cat-va-chi-tiet-may/duong-tra-tay-ao-navy/"],
+    photoCollectionHeading: ["The inner and outer ends of the welt", "Đầu trong và đầu ngoài của cơi túi"],
+    photos: [
+      ["/media/2026/12/st-tailor-gold-fold-beside-navy-lapel.webp",
+        "A gold pocket square rises beside a navy lapel, with a multicoloured geometric tie on the left.",
+        "Khăn túi ngực màu vàng nhô lên bên ve áo navy, phía trái là cà vạt họa tiết hình học nhiều màu."],
+      ["/media/2026/12/st-tailor-dark-chest-welt-beside-armhole.webp",
+        "The outer end of a dark breast pocket welt stops just before the curved armhole seam.",
+        "Đầu ngoài của cơi túi ngực trên áo sẫm màu nằm sát đường cong vòng nách."]
+    ]
+  },
+  {
+    route: "/du-an/duong-cat-va-chi-tiet-may/duong-chiet-va-tui-vien-doi/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A front dart above a double-jetted pocket", "Đường chiết thân trước trên túi hai viền"],
+    title: "Jacket Darts and Double-Jetted Pockets | S.T Tailor",
+    description: "Follow the front dart to the pocket on grey and navy suit jackets. Use these close-ups to check the two narrow edges while standing and sitting at a fitting.",
+    summary: ["On pale grey cloth, the dart ends just inside the corner of the pocket. On navy, the light catches the two narrow edges as they curve around the waist.", "Trên nền vải xám nhạt, đường chiết kết thúc ở điểm hơi lùi vào so với góc túi. Trên nền navy, ánh sáng làm nổi hai mép viền nhỏ uốn theo vòng eo."],
+    details: [
+      ["Read the line from the waist down",
+        "Nhìn từ eo xuống miệng túi",
+        "The dart takes up a little cloth to shape the front. Follow it down to the top edge of the pocket. Seen from the front, both strips should lie close together without one rolling over the other.",
+        "Đường chiết thu bớt một phần vải để tạo dáng cho thân trước. Nhìn dọc đường chiết xuống mép trên miệng túi. Khi nhìn thẳng, hai dải viền nên nằm sát nhau, không cuộn đè lên nhau."],
+      ["Check the pocket after sitting",
+        "Xem lại miệng túi sau khi ngồi",
+        "Unbutton the jacket to sit. Stand, fasten it again and let the cloth settle without smoothing it by hand. If the corner stays open, show the tailor how it sits before adjusting the waist.",
+        "Mở khuy áo khi ngồi. Đứng lên, cài lại khuy rồi để vạt áo rủ tự nhiên, chưa cần vuốt phẳng. Nếu góc túi vẫn hở, hãy để thợ may xem vị trí đó trước khi chỉnh eo."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/duong-cat-va-chi-tiet-may/nep-ve-ao-va-duong-rap-eo/", "/du-an/duong-cat-va-chi-tiet-may/nap-tui-va-duong-vien/", "/du-an/phom-ao-khoac/duong-may-o-eo-lung-ao/"],
+    photoCollectionHeading: ["Two pocket openings in different light", "Hai miệng túi dưới ánh sáng khác nhau"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-jacket-dart-beside-pocket-end.webp",
+        "A vertical dart meets the upper strip of a double-jetted pocket near the left corner on pale grey cloth.",
+        "Đường chiết dọc chạm viền trên của túi hai viền gần góc trái trên nền vải xám nhạt."],
+      ["/media/2026/12/st-tailor-fine-edge-below-navy-dart.webp",
+        "Two slim navy pocket edges curve below the front dart of a suit jacket.",
+        "Hai dải viền túi mảnh màu navy uốn nhẹ bên dưới đường chiết thân trước áo khoác."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-ve-va-lop-lot/nap-tui-do-va-vien-soc-xanh/",
     section: "craft-and-style",
     album: "jacket-linings",
