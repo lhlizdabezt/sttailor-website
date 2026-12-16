@@ -111,6 +111,8 @@ else {
   }
 }
 
+const secondaryAvifPattern = /<picture><source type="image\/avif" srcset="([^"]+)" sizes="(auto, [^"]+)">(<img\b[^>]+>)<\/picture>/g;
+const avifStoryPhotos = [];
 for (const route of expectedRoutes) {
   const page = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   if (!existsSync(page)) {
@@ -352,6 +354,7 @@ for (const route of expectedRoutes) {
         failures.push(`Showcase index has missing or closely repeated thumbnails at a responsive grid width: ${route}`);
       }
     }
+    if (showcasePage?.summary) avifStoryPhotos.push(...mainContent.matchAll(secondaryAvifPattern));
     if (showcasePage && (!mainContent.includes(`src="${showcasePage.image}"`) || !mainContent.includes(showcasePage.labels[1]) ||
         /<!-- SHOWCASE_/.test(mainContent) || mainContent !== mainContent.normalize("NFC"))) {
       failures.push(`Showcase is missing its archive photograph, normalized Vietnamese copy or completed markup: ${route}`);
@@ -1172,11 +1175,12 @@ for (const image of galleryContentImages) {
     }
   }
 }
-const avifGalleryTiles = [...galleryArchive.matchAll(/<picture><source type="image\/avif" srcset="([^"]+)" sizes="(auto, [^"]+)">(<img\b[^>]+>)<\/picture>/g)];
+const avifGalleryTiles = [...galleryArchive.matchAll(secondaryAvifPattern)];
 if (!avifGalleryTiles.some(([, , , image]) => image.includes("st-tailor-ivory-jacket-fitting-adjusting-lapel.webp"))) {
   failures.push("The ivory lapel Gallery tile must offer the measured smaller AVIF and a WebP fallback.");
 }
-for (const [, avifSrcset, sizes, image] of avifGalleryTiles) {
+if (!avifStoryPhotos.length) failures.push("No secondary story photograph uses a smaller AVIF source.");
+for (const [, avifSrcset, sizes, image] of [...avifGalleryTiles, ...avifStoryPhotos]) {
   const webpSrcset = image.match(/\bsrcset="([^"]+)"/)?.[1] ?? "";
   const assets = (srcset) => [...srcset.matchAll(/(\/media\/[^,\s]+) (\d+)w/g)]
     .map(([, asset, width]) => ({ width: Number(width), bytes: statSync(path.join(dist, asset.slice(1))).size }));
@@ -1185,7 +1189,7 @@ for (const [, avifSrcset, sizes, image] of avifGalleryTiles) {
   if (!image.includes(`sizes="${sizes}"`) || !image.includes('loading="lazy"') ||
       avifs.length !== webps.length || avifs.some(({ width, bytes }, index) => width !== webps[index].width || bytes > webps[index].bytes * 0.9) ||
       !avifs.some(({ width, bytes }, index) => width <= 768 && webps[index].bytes - bytes >= 8 * 1024)) {
-    failures.push(`Gallery AVIF source must preserve responsive WebP sizes and save transfer bytes: ${image.match(/\bsrc="([^"]+)"/)?.[1]}`);
+    failures.push(`Secondary AVIF source must preserve responsive WebP sizes and save transfer bytes: ${image.match(/\bsrc="([^"]+)"/)?.[1]}`);
   }
 }
 const galleryStoryHeaders = [...galleryArchive.matchAll(/<header class="st-gallery-series__head">([\s\S]*?)<\/header>/g)];

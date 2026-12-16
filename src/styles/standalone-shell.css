@@ -117,7 +117,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(min(2.5rem, 11vw), 2.25rem + 1.2vw, 3.5rem);
+  --st-eyebrow-size: clamp(min(2.5rem, 11.25vw), 2.3rem + 1.25vw, 3.55rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -228,18 +228,18 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  background: linear-gradient(105deg, #f4e5b8, #fff4d4 40%, #f7e9c4) #f8ebc7;
+  background: linear-gradient(110deg, #f4e5b8, #fff6dd 31%, #faf0d0 72%, #f6e7bf) #f8ebc7;
   border-block-end: 1px solid #a17c49;
-  box-shadow: inset 0 -4px #f8ebc7, inset 0 -5px #b5935c80, 0 4px 14px #3510210d;
+  box-shadow: inset 0 -3px #f8ebc7, inset 0 -4px #b5935c80, 0 3px 12px #3510210d;
 }
 .st-site-header__bar { display: flex; width: min(1280px, calc(100% - 56px)); min-height: 78px; margin: 0 auto; align-items: center; justify-content: space-between; gap: 16px; }
 .st-site-brand {
-  --crest: 88px;
+  --crest: 80px;
   position: relative;
   display: inline-flex;
   flex: 0 1 auto;
   align-items: center;
-  gap: clamp(26px, 3.2vw, 48px);
+  gap: clamp(26px, 2.8vw, 44px);
   padding: 4px 4px 8px;
   text-decoration: none;
   border: 0;
@@ -248,13 +248,13 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-brand::before {
   content: "";
   position: absolute;
-  inset: 22% auto 26% calc(4px + var(--crest) + clamp(13px, 1.6vw, 24px));
+  inset: 22% auto 26% calc(4px + var(--crest) + clamp(13px, 1.4vw, 22px));
   border-inline-start: 1px solid #a17c49;
   pointer-events: none;
 }
 .st-site-brand span {
   color: #481826;
-  font: 500 clamp(1.55rem, 2.65vw, 2.4rem)/1.12 var(--st-wordmark);
+  font: 500 clamp(1.55rem, 2.55vw, 2.32rem)/1.12 var(--st-wordmark);
   font-variant-caps: small-caps;
   letter-spacing: .05em;
   white-space: nowrap;
@@ -275,13 +275,15 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-nav a[aria-current="page"] > span:first-child::after { border-width: 2px; }
 @media (min-width: 981px) {
   .st-site-nav { width: max(638px, 60%); padding-bottom: 4px; }
-  .st-site-nav a { position: relative; }
+  .st-site-nav a { position: relative; transition: color var(--st-control-duration) ease; }
   .st-site-nav a + a::before {
     content: "";
     position: absolute;
     inset-inline-start: calc(clamp(8px, 1.2vw, 16px) / -2);
-    height: 1.65em;
-    border-inline-start: 1px solid #a17c4980;
+    width: 4px;
+    height: 4px;
+    border: 1px solid #a17c49;
+    transform: translateX(-50%) rotate(45deg);
     pointer-events: none;
   }
   .st-site-nav a:is(:hover, :focus-visible, [aria-current="page"], [data-section-current]) {
@@ -1561,7 +1563,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     overscroll-behavior: contain;
     gap: 0 !important;
     padding: 10px 0 !important;
-    background: #fbefce;
+    background: linear-gradient(#fff6dd, #f8ebc7) #fbefce;
     border-bottom: 1px solid #a17c49;
     box-shadow: 0 20px 38px rgba(31, 15, 9, .24);
     opacity: 0;
@@ -2674,7 +2676,7 @@ html body #st-home-v6 .st-home-v6__hero-copy .st-home-v6__kicker > [lang="vi"] {
 }
 /* Keep the city and consultation labels intact on narrow screens. */
 @media (max-width: 400px) {
-  .st-home-v6__hero-copy { --st-eyebrow-size: min(2.1rem, 8.5vw); }
+  .st-home-v6__hero-copy { --st-eyebrow-size: min(2.2rem, 8.75vw); }
   html body #main-content .st-lux-people .st-lux-eyebrow {
     font-size: min(var(--st-eyebrow-size), 9.4vw) !important;
     letter-spacing: .015em !important;
@@ -3027,6 +3029,9 @@ html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,
   font-variant-numeric: lining-nums tabular-nums;
   font-kerning: normal;
 }
+html body #main-content .st-payment-page--focused .st-prose-pair > [lang="vi"] {
+  margin-block-start: .8em !important;
+}
 html body #main-content .st-payment-page--focused :is(.st-payment-methods__note,.st-prose-pair) > [lang] {
   text-wrap: pretty;
   word-break: normal;
@@ -3074,7 +3079,7 @@ html body #main-content :is(.st-payment-card, .st-payment-help) > .st-prose-pair
 html body .st-payment-networks h3 {
   margin: 0 0 16px !important;
   min-height: 0;
-  font: 500 clamp(24px, 2.1vw, 30px)/1.25 var(--st-wordmark) !important;
+  font: 500 clamp(1.5rem, 2.1vw, 1.875rem)/1.32 var(--st-wordmark) !important;
   color: #352116 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
@@ -3106,6 +3111,8 @@ html body .st-payment-networks li {
   font: 600 var(--st-payment-link-size)/1.5 var(--st-vietnamese) !important;
   text-wrap: balance;
   text-align: start;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 .st-payment-networks li > span,

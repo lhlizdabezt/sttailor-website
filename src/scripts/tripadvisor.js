@@ -65,7 +65,8 @@ function findPhrase(choices, text) {
 const disabledReview = link => Boolean(link.closest("[aria-disabled='true' i]"));
 function preventDisabledReview(event) {
   const link = event.target.closest(".widSSPBullet a[href]");
-  if (link && (disabledReview(link) || link.closest("[data-review-empty], [data-review-skipped]"))) event.preventDefault();
+  if (link && (disabledReview(link) || !activeReviewNode(link) ||
+      link.closest("[data-review-empty], [data-review-skipped], [data-review-inactive]"))) event.preventDefault();
 }
 reviewSnippets.addEventListener("click", preventDisabledReview, true);
 reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
@@ -114,6 +115,15 @@ reviewSnippets.addEventListener("keydown", event => {
   // phrase is being typed, so the same search works with a keyboard or IME.
   const now = performance.now();
   const typing = typedPrefix && now - lastTypedAt < 800;
+  // Edit a multiword search without leaving the focused title. Removing
+  // a complete grapheme keeps combining Vietnamese marks with their base.
+  if (event.key === "Backspace" && typing) {
+    const parts = graphemes ? [...graphemes.segment(typedPrefix)].map(p => p.segment) : [...typedPrefix];
+    typedPrefix = parts.slice(0, -1).join("");
+    lastTypedAt = now;
+    event.preventDefault();
+    return;
+  }
   if (event.key === " " && typing && !typedPrefix.endsWith(" ") &&
       findPhrase(links, typedPrefix)) {
     typedPrefix += " ";
@@ -129,6 +139,13 @@ reviewSnippets.addEventListener("keydown", event => {
     const prefix = typing && typedPrefix !== letter ? (typedPrefix + letter).normalize("NFC") : letter;
     const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
     const continuing = prefix !== letter && findPhrase([event.target, ...ordered], prefix);
+    // Retain the last valid phrase on a typo so Backspace can correct it.
+    if (typing && !continuing && !findReview(ordered, letter) && findPhrase(links, typedPrefix)) {
+      typedPrefix = prefix;
+      lastTypedAt = now;
+      event.preventDefault();
+      return;
+    }
     link = continuing || findReview(ordered, letter);
     typedPrefix = continuing ? prefix : letter;
     lastTypedAt = now;
@@ -294,21 +311,23 @@ function visibleReviewTitle(quote) {
 
 const hasReviewText = title => /[\p{L}\p{N}\p{S}]/u.test(title);
 
-function currentReviewList() {
+// Read each candidate only once per provider update. Keep the cache local so
+// reused anchors, language changes and text replacements are seen immediately.
+function currentReviewList(readTitle) {
   // The provider can leave an empty list or a complete older edition
   // alongside the next one. Prefer the list a guest is reading, and
   // replace it only after the provider removes its titles or hides it.
   const lists = [...reviewSnippets.querySelectorAll(".widSSPReviews .widSSPBullet")];
   const available = lists.filter(activeReviewNode);
   const populated = available.filter(list => [...list.querySelectorAll(":scope > li .widSSPQuote")]
-    .some(quote => hasReviewText(visibleReviewTitle(quote))));
+    .some(quote => hasReviewText(readTitle(quote))));
   // A retired list can retain both focus and its visible text while its
   // links have been disabled. Prefer a replacement with working titles.
   // If the provider supplied plain text only, keep it readable.
   const linked = populated.filter(list => [...list.querySelectorAll(":scope > li .widSSPQuote")]
     .some(quote => {
       const link = quote.closest("a[href]") ?? quote.querySelector("a[href]");
-      return link && !disabledReview(link) && activeReviewNode(link) && hasReviewText(visibleReviewTitle(quote));
+      return link && !disabledReview(link) && activeReviewNode(link) && hasReviewText(readTitle(quote));
     }));
   const choices = linked.length ? linked : populated;
   const selected = choices.find(list => list.contains(document.activeElement)) ??
@@ -363,7 +382,12 @@ function updateWidget() {
   for (const wrapper of reviewSnippets.querySelectorAll(":is(.widSSPBranding, .widSSPSummary) dl")) {
     if (wrapper.getAttribute("role") !== "presentation") wrapper.setAttribute("role", "presentation");
   }
-  const reviewList = currentReviewList();
+  const captured = new Map();
+  const readTitle = quote => {
+    if (!captured.has(quote)) captured.set(quote, visibleReviewTitle(quote));
+    return captured.get(quote);
+  };
+  const reviewList = currentReviewList(readTitle);
   const reviews = reviewList?.closest(".widSSPReviews");
   // Only the active group owns the accessible heading. A provider refresh
   // may retain an inert copy of the previous group with the same ID.
@@ -378,7 +402,7 @@ function updateWidget() {
   const linkedIds = new Set();
   const candidates = reviewItems.map(item => {
     const quote = item.querySelector(".widSSPQuote");
-    const title = visibleReviewTitle(quote);
+    const title = readTitle(quote);
     const anchor = quote?.closest("a[href]") ?? quote?.querySelector("a[href]");
     const link = activeReviewNode(anchor) && !disabledReview(anchor) ? anchor : null;
     if (anchor) checkListing(anchor);

@@ -87,6 +87,151 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/phoi-blazer-xanh-navy/thu-ao-voi-tui-deo-vai/",
+    section: "client-work",
+    labels: ["A navy blazer with a shoulder bag", "Thử blazer xanh navy với túi đeo vai"],
+    title: "Fitting a Navy Blazer with a Shoulder Bag | S.T Tailor",
+    description: "Use a client’s side view in a navy blazer as a starting point. Try your work bag over the jacket and check the collar, shoulder and pocket flap.",
+    summary: [
+      "Seen in profile, the client’s navy blazer falls from the shoulder past his bent elbow. If you carry a laptop to work, look at that same line in the mirror before you put your bag on.",
+      "Ở góc nghiêng, thân blazer xanh navy của khách rủ từ vai xuống quá khuỷu tay đang gập. Nếu thường mang máy tính đi làm, bạn hãy nhìn đường rủ ấy trong gương trước khi đeo túi lên vai."
+    ],
+    views: [
+      ["phoi-blazer-xanh-navy", "navy-blazer-client-profile", "navy-blazer-client-standing", "navy-blazer-client-at-table"]
+    ],
+    photoCollectionHeading: ["Standing straight and leaning forward", "Dáng áo khi khách đứng thẳng và nghiêng người về trước"],
+    details: [
+      ["Bring the bag you use for work", "Mang chiếc túi bạn thường dùng đi làm",
+        "Pack it as you would on a working day. Slip the strap over your usual shoulder and reach for the handles with the opposite hand. Watch the edge of the collar against the white shirt. Tell the tailor if it presses on one side of your neck.",
+        "Cho vào túi những món bạn vẫn mang đi làm. Đeo túi bên vai quen thuộc rồi dùng tay bên kia với lấy quai xách. Nhìn mép cổ blazer sát sơ mi trắng. Nếu cổ áo tì vào một bên gáy, hãy chỉ cho thợ may chỗ bị cấn."],
+      ["Check where the bag lands", "Xem đáy túi chạm vào đâu",
+        "Walk a few steps, then lift the bag away from your hip. If it catches the pocket flap each time, shorten or lengthen the strap and try again. Take the bag off before checking whether the jacket still pulls at the shoulder.",
+        "Đi vài bước rồi nhấc túi ra khỏi hông. Nếu lần nào túi cũng vướng vào nắp túi áo, hãy thử chỉnh dây đeo ngắn hoặc dài hơn rồi đi lại. Bỏ túi xuống và kiểm tra xem vai áo còn căng không."]
+    ],
+    related: ["/cam-nang-may-do/chon-tui-ao-khoac/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-vai-va-vong-nach/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-ao-so-mi-dang-dai/chon-do-cao-duong-xe-suon/",
+    section: "fittings",
+    labels: ["Side slits for a long ivory shirt", "Chọn độ cao đường xẻ sườn cho sơ mi dáng dài"],
+    title: "Choosing Side Slits for a Long Ivory Shirt | S.T Tailor",
+    description: "See the hem of an ivory shirt move during a fitting. Compare two possible side slit heights over your trousers as you walk, turn and sit.",
+    summary: [
+      "One short step lifts the back of the ivory shirt away from the calf. For a shirt of this length, a side slit can give a longer stride more room. Its height also changes how much of the trousers you see from the side.",
+      "Chỉ một bước ngắn cũng đủ làm vạt sau của chiếc sơ mi màu ngà nhấc khỏi bắp chân. Với áo dài đến đây, xẻ sườn giúp bạn dễ sải bước hơn. Độ cao đường xẻ cũng quyết định phần quần lộ ra khi nhìn nghiêng."
+    ],
+    views: [
+      ["vat-ao-khi-xoay-nguoi", "/media/2026/12/st-tailor-ivory-shirt-hem-during-a-short-step.webp", "/media/2026/12/st-tailor-front-edges-of-the-long-ivory-shirt-at-rest.webp", "/media/2026/12/st-tailor-ivory-shirt-hem-swinging-to-one-side.webp"]
+    ],
+    photoCollectionHeading: ["The same hem at rest and in a turn", "Cùng một vạt áo khi đứng yên và khi xoay người"],
+    details: [
+      ["Walk in the trousers you plan to wear", "Đi thử với chiếc quần định mặc cùng",
+        "At a fitting before the side seams are finished, ask the tailor to baste them to the lower of two proposed openings. Walk at your usual pace and turn back. If the front catches on your knee, try the higher opening and repeat the same steps.",
+        "Khi đường sườn áo còn chưa may cố định, bạn có thể nhờ thợ lược thử đến vị trí xẻ thấp hơn trong hai mức đang cân nhắc. Đi vài bước như thường ngày rồi quay lại. Nếu vạt trước vướng đầu gối, hãy thử mức xẻ cao hơn và đi lại cùng quãng đường."],
+      ["Check the opening when seated", "Quan sát đường xẻ khi ngồi",
+        "Sit with the shirt buttoned as you intend to wear it. Let the panels fall on either side of your thigh. Check where the top of the slit meets the trouser pocket and whether your hand can reach it without lifting the whole panel.",
+        "Cài khuy như lúc bạn định mặc rồi ngồi xuống. Để hai vạt áo buông tự nhiên hai bên đùi. Xem đầu đường xẻ nằm ở đâu so với miệng túi quần và bạn có thể cho tay vào túi mà không phải vén cả vạt áo lên hay không."]
+    ],
+    related: ["/du-an/thu-ao-so-mi-dang-dai/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/cam-nang-may-do/chon-lai-ao-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/buoi-tu-van-may-do/hai-ao-khoac-cho-le-cuoi-va-tiec-toi/",
+    section: "craft-and-style",
+    labels: ["Two wedding jackets with one pair of trousers", "Hai áo khoác cưới phối cùng một chiếc quần"],
+    title: "Ivory and Black Jackets for a Wedding in Vietnam | S.T Tailor",
+    description: "Planning a jacket change between your ceremony and dinner? Try ivory and black with the same trousers and shirt at S.T Tailor in Ho Chi Minh City.",
+    summary: [
+      "An ivory jacket and a black one stand side by side at S.T Tailor. For a wedding with little time between the ceremony and dinner, bring one pair of trousers to the consultation and see how each jacket looks with it.",
+      "Một áo khoác màu ngà và một áo đen đặt cạnh nhau tại S.T Tailor. Nếu thời gian giữa lễ cưới và tiệc tối khá ngắn, bạn có thể mang một chiếc quần đến buổi tư vấn để thử phối lần lượt với hai màu áo."
+    ],
+    views: [
+      ["trung-bay-trong-nha-may", "showroom-ivory-and-black-jackets-on-forms"],
+      ["ao-khoac-mau-nga", "ivory-notched-jacket-three-quarter"],
+      ["tuxedo-den-ve-sam-va-co-tay", "black-shawl-tuxedo-front-on-form"]
+    ],
+    details: [
+      ["Choose the evening combination first", "Chọn bộ dự tiệc tối trước",
+        "If you plan to wear a black tuxedo for dinner, start with its matching trousers. Stand near a window and hold the ivory cloth against the waistband. Compare the ivory with your white shirt as well. The warm light on the showroom display can make the two shades look closer than they do outdoors.",
+        "Nếu định mặc tuxedo đen dự tiệc tối, bạn hãy bắt đầu với chiếc quần cùng bộ. Đứng gần cửa sổ, ướm vải màu ngà sát cạp quần rồi so với sơ mi trắng. Dưới ánh đèn vàng trong nhà may, hai sắc trắng có thể trông gần nhau hơn khi ra ngoài trời."],
+      ["Practise the change at the final fitting", "Thử đổi áo trong buổi thử cuối",
+        "Keep the same shirt, trousers and shoes on. Change jackets and check how much cuff shows on each wrist. If the ceremony jacket carries a flower, decide whether it stays on that jacket. Set aside a hanger and a garment bag for whoever will look after it during dinner.",
+        "Giữ nguyên sơ mi, quần và giày. Đổi áo khoác rồi xem phần măng sét lộ ra ở mỗi cổ tay. Nếu áo mặc khi làm lễ có cài hoa, hãy tính trước xem có cần chuyển hoa sang áo dự tiệc không. Chuẩn bị sẵn móc và túi đựng áo cho người giữ giúp trong bữa tiệc."]
+    ],
+    related: ["/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/mot-bo-suit-hai-cach-phoi/", "/san-pham/tuxedo-den-ve-sam/hoa-cai-tren-ve-satin/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/chon-tui-nguc-cho-so-mi-hoa-tiet/",
+    section: "shirts-and-trousers",
+    labels: ["A chest pocket on a patterned shirt", "Chọn túi ngực cho sơ mi họa tiết"],
+    title: "Placing a Chest Pocket on a Floral Shirt | S.T Tailor",
+    description: "Use the plum flowers on a petrol-blue shirt to compare a plain pocket, a pocket cut to match the pattern and a shirt front without a pocket.",
+    summary: [
+      "A column of plum flowers runs down one side of this petrol-blue shirt. For a similar commission, the position of a chest pocket can determine where the tailor cuts the front from the cloth.",
+      "Một dải hoa màu mận chạy dọc một bên thân sơ mi xanh cổ vịt. Nếu bạn muốn may một chiếc tương tự có thêm túi ngực, thợ may cần tính vị trí túi ngay từ lúc đặt rập thân trước lên vải."
+    ],
+    views: [
+      ["so-mi-xanh-co-vit-phoi-sac-man", "/media/2026/12/st-tailor-petrol-plum-shirt-three-quarter.webp"],
+      ["co-ao-lai-va-hoa-tiet-xanh-co-vit", "/media/2026/12/st-tailor-petrol-plum-pattern-detail.webp"]
+    ],
+    details: [
+      ["Mark the size first", "Ướm kích thước túi",
+        "Bring the glasses or pen you want to carry. A paper pocket held against a shirt you already wear gives a good idea of the depth you need. Sit down with your arm at your side to see whether you can reach the opening comfortably.",
+        "Bạn hãy mang theo chiếc kính hoặc cây bút thường cài vào túi. Ướm một mẫu túi bằng giấy lên sơ mi đang mặc để xem túi cần sâu bao nhiêu. Ngồi xuống, buông tay dọc thân rồi thử lấy kính hoặc bút xem miệng túi có vừa tầm không."],
+      ["Follow one flower across the edge", "So cánh hoa ở mép túi",
+        "On the cutting table, look for a second stretch of cloth with the same flowers in the same order. If there is enough, the tailor can line up a flower across the pocket edge. With a single decorative panel, compare a plain blue pocket on the other side with the uninterrupted front shown here.",
+        "Trên bàn cắt, hãy tìm đoạn vải có dải hoa lặp lại theo đúng thứ tự. Nếu đủ vải, thợ may có thể canh cho cánh hoa trên túi khớp với cánh hoa ở thân áo. Nếu chỉ có một dải hoa, bạn có thể ướm túi xanh trơn ở bên đối diện rồi so với thân áo liền mạch như trong ảnh."]
+    ],
+    related: ["/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/thu-that-lung-tren-duong-rap-eo/",
+    section: "womenswear",
+    labels: ["A belt with an embroidered peach dress", "Thử thắt lưng với đầm màu đào thêu lá"],
+    title: "Choosing a Belt for an Embroidered Dress | S.T Tailor",
+    description: "On a peach dress with embroidered leaves, compare two belt widths at the waist seam and check the position of the buckle when seated.",
+    summary: [
+      "A fine line of pale stitching crosses a vertical seam at the waist of this peach dress. In the wider view, embroidered leaves lie above and below it. The space between the leaves gives you an idea of how wide a belt can be.",
+      "Ở eo đầm màu đào, một đường chỉ nhạt màu cắt ngang đường ráp dọc thân. Nhìn rộng ra, bạn sẽ thấy những chiếc lá thêu ở cả phía trên và phía dưới đường eo. Có thể dựa vào khoảng trống giữa các lá để ướm bề rộng thắt lưng."
+    ],
+    views: [
+      ["duong-rap-eo-va-than-tren", "/media/2026/12/st-tailor-peach-dress-dart-and-waist-seam.webp", "/media/2026/12/st-tailor-peach-dress-waist-and-embroidered-bodice.webp"]
+    ],
+    photoCollectionHeading: ["The leaves on either side of the waist", "Những chiếc lá hai bên đường eo"],
+    details: [
+      ["Try two widths of ribbon", "Thử hai dải ruy băng rộng hẹp khác nhau",
+        "Lay a narrow ribbon along the seam, then try a wider one in the same colour. Look at the tips of the leaves as you turn sideways. A ribbon that clears the embroidery at the centre may cover part of a leaf nearer the hip.",
+        "Ướm một dải ruy băng hẹp theo đường eo rồi đổi sang dải rộng hơn cùng màu. Xoay nghiêng để nhìn đầu lá. Dải ruy băng nằm lọt giữa các lá ở chính giữa thân trước vẫn có thể che một phần lá gần hông."],
+      ["Sit down with the buckle fastened", "Ngồi thử khi đã cài khóa",
+        "If you have a belt in mind, bring it to the fitting. Check whether the buckle presses against the seam when you sit and whether the belt rises as you stand. Let it settle before asking the tailor to mark the positions of any belt loops.",
+        "Nếu đã chọn được thắt lưng, bạn hãy mang theo khi thử đầm. Lúc ngồi, để ý xem khóa có cấn vào đường ráp không. Khi đứng lên, xem thắt lưng có trượt lên cao không. Chờ thắt lưng nằm ổn định rồi mới nhờ thợ đánh dấu vị trí các quai giữ thắt lưng nếu bạn muốn may thêm."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/san-pham/dam-mau-dao-theu-la/mau-chi-tren-tung-chiec-la/", "/cam-nang-may-do/thu-dam-va-chan-vay/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/tuxedo-den-ve-sam/hoa-cai-tren-ve-satin/",
+    section: "suits-and-jackets",
+    labels: ["A wedding flower on a satin shawl lapel", "Hoa cưới cài trên ve sam bằng satin"],
+    title: "A Wedding Boutonnière on a Black Tuxedo | S.T Tailor",
+    description: "Compare a tuxedo’s curved satin lapel with a navy peak lapel. Plan the size, angle and fastening of a wedding flower with your tailor and florist.",
+    summary: [
+      "The black satin sweeps in one curve from the collar to the button. A flower sits against that curve quite differently from one tucked beneath the point of a peaked lapel.",
+      "Ve sam bằng satin đen uốn một đường liền từ cổ áo đến khuy cài. Trên đường cong ấy, vị trí của một bông hoa sẽ khác với khi cài ngay dưới đỉnh ve nhọn."
+    ],
+    views: [
+      ["tuxedo-den-ve-sam-va-co-tay", "black-shawl-tuxedo-three-quarter"],
+      ["khuy-tay-va-khuyet-ve-nhon", "/media/2026/12/st-tailor-navy-peak-lapel-buttonhole-and-weave.webp"]
+    ],
+    details: [
+      ["Size the flower against the lapel", "Ướm hoa theo bề rộng ve áo",
+        "Ask your florist for the width of the open bloom. Hold a paper circle of that size against the left lapel with the tuxedo buttoned. Try it a little higher and lower until you can see the satin curve and the edge of the white shirt beside the flower.",
+        "Hãy hỏi người kết hoa về đường kính của bông khi nở. Cắt một hình tròn bằng giấy vừa cỡ ấy rồi ướm lên ve trái khi đã cài khuy áo. Dịch lên hoặc xuống một chút để cạnh bông hoa vẫn còn lộ đường cong của ve satin và mép sơ mi trắng."],
+      ["Allow for the wrapped stem", "Tính cả phần cuống đã quấn",
+        "The navy example shows a stitched buttonhole. On your own jacket, ask the tailor to check the lapel before deciding how the stem will sit. Let the florist know how much room there is behind the lapel and whether the stem needs a shorter wrap. Try the flower on the jacket before the wedding.",
+        "Trên mẫu áo xanh navy có một khuyết viền chỉ. Với áo của mình, bạn hãy nhờ thợ xem kỹ ve áo rồi mới chọn cách giữ cuống hoa. Báo cho người kết hoa biết khoảng trống phía sau ve và có cần quấn gọn phần cuống hơn không. Thử cài hoa lên áo trước ngày cưới."]
+    ],
+    related: ["/san-pham/tuxedo-den-ve-sam/", "/san-pham/suit-nau-nhat-lai-lat/ghim-cai-ve-ao/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
     route: "/du-an/hai-nguoi-ban-hai-bo-suit/chup-chung-suit-sang-va-toi-mau/",
     section: "client-work",
     labels: ["Photographing ivory and charcoal suits together", "Chụp chung với suit màu ngà và xám than"],

@@ -4,6 +4,10 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## What to try at a fitting · Những điều nên thử khi đến nhà may
 
+If you carry a bag to work, bring it to your fitting. [Try the shoulder strap over a blazer](https://sttailor.com/du-an/phoi-blazer-xanh-navy/thu-ao-voi-tui-deo-vai/) and check how the lapel settles when you take it off. For a wedding, [check the position of the flower on the satin lapel](https://sttailor.com/san-pham/tuxedo-den-ve-sam/hoa-cai-tren-ve-satin/) with the jacket fastened.
+
+Nếu thường đeo túi đi làm, bạn hãy mang theo khi thử áo. [Đeo túi lên vai áo blazer](https://sttailor.com/du-an/phoi-blazer-xanh-navy/thu-ao-voi-tui-deo-vai/), rồi bỏ túi xuống để xem ve áo có nằm phẳng như trước không. Khi thử lễ phục, hãy cài khuy áo rồi [chọn vị trí cài hoa trên ve satin](https://sttailor.com/san-pham/tuxedo-den-ve-sam/hoa-cai-tren-ve-satin/).
+
 Wear your usual tie and check [where the knot sits against the collar](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/). Then [button the jacket with one hand](https://sttailor.com/san-pham/ao-khoac-den-lot-do/tam-tay-khi-cai-khuy-eo/) and let your arms rest at your sides. Tell the tailor if you feel a pull across the waist.
 
 Hãy thắt chiếc cà vạt bạn thường dùng rồi xem [nút thắt có nằm gọn giữa hai lá cổ sơ mi không](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/). Tiếp theo, hãy [cài khuy eo bằng một tay](https://sttailor.com/san-pham/ao-khoac-den-lot-do/tam-tay-khi-cai-khuy-eo/) rồi thả lỏng hai tay. Nếu thấy ngang eo bị căng, bạn hãy chỉ cho thợ may vị trí đó.

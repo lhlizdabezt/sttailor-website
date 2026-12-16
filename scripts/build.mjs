@@ -23,7 +23,7 @@ import { showroomEntrance } from "../src/portfolio-stories.js";
 import { fittingFilm as galleryFilm, fittingFilmRoute } from "../src/fitting-film.js";
 import { publicPhotoArchiveDownloads, publicPhotoArchives } from "../src/public-photo-archives.js";
 import { agentApiCatalogPath, agentManifests, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchEndpoint, agentSearchFrontMatter, agentSearchMetadata, ardPath, contentSignal, markdownAssetPath, markdownPublicPath, poppyPath } from "../src/agent-discovery.js";
-import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomDrivingUrl, showroomMapEmbed, showroomMapTitle, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
+import { showroomContactCard, showroomCoordinates, showroomDirectionsUrl, showroomDrivingUrl, showroomMapEmbed, showroomMapTitle, showroomMotorbikeUrl, showroomPlaceUrl, showroomTransitUrl, showroomWalkingUrl } from "../src/showroom-map.js";
 import { formatDirectoryLinks, pageMarkdown } from "./page-markdown.mjs";
 import { anchorPhotographs, collectionFinder, indexShowcasePhotos, photoEntries } from "./collection-finder.mjs";
 import { loadPublishedPages, pageModificationDate } from "./published-page-dates.mjs";
@@ -841,6 +841,7 @@ function transformContact(html) {
     .replace("<!-- SHOWROOM_MAP -->", showroomMapFrame(600, 450, "st-showroom-map-note st-showroom-stairs"))
     .replaceAll("{{SHOWROOM_WALKING_URL}}", xmlEscape(showroomWalkingUrl))
     .replaceAll("{{SHOWROOM_TRANSIT_URL}}", xmlEscape(showroomTransitUrl))
+    .replaceAll("{{SHOWROOM_MOTORBIKE_URL}}", xmlEscape(showroomMotorbikeUrl))
     .replaceAll("{{SHOWROOM_DRIVING_URL}}", xmlEscape(showroomDrivingUrl))
     .replaceAll("{{SHOWROOM_PLACE_URL}}", xmlEscape(showroomPlaceUrl))
     .replace("{{SHOWROOM_DIRECTIONS_URL}}", xmlEscape(showroomDirectionsUrl))
@@ -1624,7 +1625,7 @@ function efficientTileAvifs(webpCandidates, avifCandidates) {
   return paired.map(([, avif]) => avif);
 }
 
-function enrichImageAttributes(html, { responsiveSizes, isGallery = false } = {}) {
+function enrichImageAttributes(html, { responsiveSizes, isGallery = false, isStory = false } = {}) {
   const localImages = html.replace(/<img\b[^>]*\bsrc="(\/media\/[^\"]+)"[^>]*>/gi, (tag, src) => {
     const asset = decodeURIComponent(src.replace(/^\/media\//, ""));
     const metadata = imageManifest[asset];
@@ -1664,7 +1665,10 @@ function enrichImageAttributes(html, { responsiveSizes, isGallery = false } = {}
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
       let avifCandidates = [];
-      if (galleryTile || (isShowcaseCard && !isLeadImage)) {
+      // A story may show the same detail larger than its Gallery tile. Keep
+      // the full WebP range, offering AVIF only when every width is smaller.
+      const storyPhoto = isStory && !isLeadImage && Boolean(lazyAuto);
+      if (galleryTile || storyPhoto || (isShowcaseCard && !isLeadImage)) {
         avifCandidates = efficientTileAvifs(candidates, metadata.responsive_avif);
       } else if (isLeadImage && !isHomeHero) {
         avifCandidates = metadata.responsive_avif ?? [];
@@ -1861,7 +1865,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(anchorPhotographs(markup)) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
-    isGallery
+    isGallery, isStory: Boolean(showcasePage?.summary)
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
@@ -2099,7 +2103,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     const section = trail[1];
     openGraphDetails = `<meta property="article:modified_time" content="${lastModified}"><meta property="article:section" content="${xmlEscape(section.english)}">`;
   }
-  const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 88px" });
+  const siteHeader = enrichImageAttributes(header(route, trail), { responsiveSizes: "(max-width: 560px) 64px, (max-width: 980px) 72px, 80px" });
   const siteFooter = enrichImageAttributes(footer(sourceFile === "Error.html" ? null : route), { responsiveSizes: "160px" });
   const pageContent = separateVietnameseText(`${siteHeader}<main id="main-content" tabindex="-1">${breadcrumbNavigation(trail)}${body}</main>${siteFooter}`);
   const extraScript = sourceFile === "About.html" ? reviewPreviewHref

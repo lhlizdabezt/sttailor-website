@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/du-an/ke-mau-vai-va-co-so-mi/co-nhon-co-mo-rong-va-co-dung/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Three shirt collars, with and without a tie", "Ba kiểu cổ sơ mi khi đeo và không đeo cà vạt"],
+    title: "Point, Spread and Band Collars for Shirts | S.T Tailor",
+    description: "Compare point and spread collar samples with a white band collar. See how a tie knot fills the space under the chin and what changes without a tie.",
+    summary: ["The two samples on the shelf show how far the collar tips can sit apart. On the white shirt, a narrow band ends at the top button. Which would you wear under your favourite jacket?", "Hai mẫu cổ trên kệ cho thấy khoảng cách giữa hai đầu lá cổ thay đổi theo từng kiểu. Trên chiếc sơ mi trắng, cổ đứng ôm quanh gáy và dừng ở khuy trên cùng. Bạn thích kiểu nào khi mặc cùng chiếc áo khoác quen thuộc?"],
+    details: [
+      ["Make room for the knot",
+        "Chừa chỗ cho nút thắt",
+        "The longer points on the left leave a narrow opening. The spread collar on the right leaves more of the knot in view. Tie your usual knot at the fitting and check whether it pushes either point away from the shirt.",
+        "Mẫu bên trái có hai đầu lá cổ dài, chụm gần nhau. Mẫu cổ mở rộng bên phải để lộ phần nút thắt nhiều hơn. Khi thử áo, hãy thắt cà vạt như thường ngày rồi xem nút thắt có làm đầu lá cổ nào vểnh lên không."],
+      ["Try the jacket without a tie",
+        "Thử áo khoác khi không đeo cà vạt",
+        "A band collar has no folded points. Button it, put on the jacket and turn your head. If the top edge brushes your jaw, show the tailor exactly where it touches.",
+        "Cổ đứng không có lá cổ gập xuống. Hãy cài khuy cổ, khoác áo rồi quay đầu sang hai bên. Nếu mép cổ chạm vào hàm, hãy chỉ cho thợ may vị trí cần hạ thấp."]
+    ],
+    related: ["/du-an/ke-mau-vai-va-co-so-mi/", "/san-pham/so-mi-trang-co-mo-rong/", "/san-pham/so-mi-trang-co-dung/", "/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/"],
+    photoCollectionHeading: ["Two collar samples and a finished shirt", "Hai mẫu cổ và một chiếc sơ mi đã may xong"],
+    photos: [
+      ["/media/2026/12/st-tailor-point-and-spread-collar-samples.webp",
+        "A white point collar sits beside a spread collar on a textured showroom shelf.",
+        "Mẫu cổ nhọn màu trắng đặt cạnh mẫu cổ mở rộng trên kệ có bề mặt nhám tại phòng trưng bày."],
+      ["/media/2026/12/st-tailor-white-band-collar-above-the-shirt-placket.webp",
+        "A narrow white band collar with rounded ends above the first button on the shirt placket.",
+        "Hai đầu bo tròn của cổ đứng màu trắng nằm ngay trên chiếc khuy đầu tiên ở nẹp sơ mi."]
+    ]
+  },
+  {
+    route: "/du-an/buoi-thu-suit-navy/nep-xe-ben-khi-xoay-nguoi/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["The side vent as a client turns", "Đường xẻ bên khi khách xoay người"],
+    title: "How a Navy Jacket Vent Moves at the Hip | S.T Tailor",
+    description: "Follow the side vent of a navy suit jacket as a client turns. Check how the two edges overlap at the hip after a step and a change of direction.",
+    summary: ["A narrow triangle opens at the side of the navy jacket as the client turns. From behind, the edges overlap again. The best moment to check the vent is just after you stop moving.", "Khi khách xoay người, đường xẻ bên của áo khoác navy mở thành một khoảng tam giác nhỏ. Nhìn từ sau, hai mép vải đã chồng lên nhau. Bạn dễ quan sát nếp xẻ nhất khi vừa dừng bước."],
+    details: [
+      ["Follow the lower corners",
+        "Nhìn hai góc dưới của đường xẻ",
+        "Take a short step and turn as if greeting someone beside you. A side mirror lets you see the front edge of the vent slide over the back panel while your hips turn.",
+        "Bước một bước ngắn rồi xoay người như khi chào người đứng bên cạnh. Qua gương bên hông, bạn có thể thấy mép trước của đường xẻ trượt trên thân sau khi hông xoay."],
+      ["Let the jacket settle",
+        "Để áo tự buông xuống",
+        "Stand with your weight on both feet and leave the hem alone. If one corner catches on a trouser pocket, repeat the turn with the pocket empty so the tailor can see what changed.",
+        "Đứng đều trên hai chân và để vạt áo buông tự nhiên. Nếu một góc vạt mắc ở túi quần, hãy lấy đồ trong túi ra rồi xoay người lần nữa để thợ may xem sự khác biệt."]
+    ],
+    related: ["/du-an/buoi-thu-suit-navy/", "/du-an/buoi-thu-suit-navy/kiem-tra-eo-ao-nhin-nghieng/", "/du-an/buoi-thu-suit-navy/thu-tui-quan-khi-mac-suit/", "/du-an/duong-cat-va-chi-tiet-may/duong-xe-va-hang-khuy-tay/"],
+    photoCollectionHeading: ["The opening and the overlap", "Khi đường xẻ mở ra và khi hai mép vải chồng lên nhau"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-vent-open-on-the-turn.webp",
+        "The side vent of a navy jacket opens beside four sleeve buttons as the client turns.",
+        "Đường xẻ bên của áo khoác navy mở ra cạnh hàng bốn khuy tay áo khi khách xoay người."],
+      ["/media/2026/12/st-tailor-navy-vent-seen-from-behind.webp",
+        "Rear view of the overlapping navy vent edges and the curved hem above matching trousers.",
+        "Nhìn từ phía sau, hai mép đường xẻ chồng lên nhau ở gấu áo khoác navy, phía dưới là quần cùng màu."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/so-van-vai-tu-gan-va-xa/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["Jacket textures up close and at a distance", "Nhìn vân vải áo khoác từ gần và xa"],
+    title: "Comparing Navy and Grey Jacket Textures | S.T Tailor",
+    description: "Look closely at a navy sleeve and the fine rows in a pale grey jacket. Compare two cloth samples from across a table before choosing a jacket for meetings.",
+    summary: ["The navy sleeve has a tiny repeating pattern, clearest just below the seam. On the pale grey jacket the eye follows fine horizontal rows. Step back and see which texture you can still pick out.", "Tay áo navy có vân nhỏ lặp lại, rõ nhất ngay dưới đường tra tay. Trên áo khoác xám nhạt, những đường gân mảnh chạy ngang mặt vải. Khi lùi lại, bạn còn thấy rõ vân của mẫu nào?"],
+    details: [
+      ["Compare a similar area of each cloth",
+        "So hai mẫu vải trên cùng một diện tích",
+        "Lay the samples side by side and cover the labels. Leave the same amount of each cloth visible. Look first at the size of the repeating pattern, then at the spaces between the rows.",
+        "Đặt hai mẫu vải cạnh nhau và che phần nhãn, sao cho diện tích vải nhìn thấy ở hai bên bằng nhau. Hãy xem kích thước của từng họa tiết nhỏ rồi nhìn khoảng cách giữa các hàng."],
+      ["Look across the table",
+        "Nhìn từ bên kia bàn",
+        "For a jacket you plan to wear to meetings, ask someone to hold each sample against a shirt across the table. Notice which weave still reads as a pattern and which blends into a single colour.",
+        "Nếu định mặc áo khoác khi đi họp, hãy nhờ người ngồi đối diện áp lần lượt từng mẫu vải lên sơ mi. Từ khoảng cách này, bạn sẽ thấy mẫu nào còn rõ vân và mẫu nào trông như một mảng màu trơn."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/thu-vien-vai/van-vai-tren-vai-va-tay-ao/", "/san-pham/ao-khoac-xam-dang-dai/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/"],
+    photoCollectionHeading: ["A curved seam and rows of fine ribs", "Đường tra tay cong và những hàng gân nhỏ"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-weave-along-the-sleeve-seam.webp",
+        "A close view of the small repeating weave on either side of the curved seam of a navy sleeve.",
+        "Cận cảnh vân dệt nhỏ lặp lại hai bên đường tra tay cong trên áo khoác navy."],
+      ["/media/2026/12/st-tailor-pale-grey-jacket-fine-horizontal-ribs.webp",
+        "Fine horizontal ribs curve gently across a fold in the pale grey cloth of a long jacket.",
+        "Những đường gân ngang mảnh uốn nhẹ theo nếp vải trên chiếc áo khoác dài màu xám nhạt."]
+    ]
+  },
+  {
     route: "/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/",
     section: "craft-and-style",
     album: "showroom",
