@@ -87,6 +87,149 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/chup-chung-suit-sang-va-toi-mau/",
+    section: "client-work",
+    labels: ["Photographing ivory and charcoal suits together", "Chụp chung với suit màu ngà và xám than"],
+    title: "Ivory and Charcoal Suits in One Portrait | S.T Tailor",
+    description: "Two friends at S.T Tailor wear ivory and charcoal suits. See how to keep the pale lapels, dark sleeves and small details visible in a shared portrait.",
+    summary: [
+      "One friend sits in a charcoal suit while the other stands in ivory. Against the pale seat, the dark jacket has a clean outline. Higher up, the shoulder of the ivory jacket almost blends into the wall.",
+      "Một người bạn mặc suit xám than ngồi trên ghế, người kia đứng bên cạnh trong bộ suit màu ngà. Dáng áo xám than nổi rõ trên nền ghế sáng. Ở phía trên, đường vai áo màu ngà gần như hòa vào màu tường."
+    ],
+    views: [
+      ["suit-xam-than-ca-vat-navy", "/media/2026/12/st-tailor-charcoal-suit-seated-beside-ivory-suit.webp", "/media/2026/12/st-tailor-charcoal-lapels-and-dark-tie-on-white-shirt.webp"],
+      ["suit-mau-nga-so-mi-xanh-nhat", "/media/2026/12/st-tailor-ivory-suit-with-open-pale-blue-shirt.webp"]
+    ],
+    details: [
+      ["Swap places in front of the camera", "Đổi chỗ cho nhau trước ống kính",
+        "For a portrait together, try standing where both faces receive the same window light. Take one picture, then swap places without changing the light. Look for a clear edge around both jackets, especially above the arms.",
+        "Khi chụp chung, hai bạn hãy đứng ở nơi ánh sáng từ cửa sổ chiếu đều lên cả hai gương mặt. Chụp một tấm rồi đổi chỗ cho nhau, giữ nguyên nguồn sáng. Bạn hãy nhìn đường viền của cả hai áo, nhất là phần đầu tay ngay dưới vai."],
+      ["Two details to keep in the frame", "Hai chi tiết đáng nhìn lại trong ảnh",
+        "In the separate portraits, a pale blue collar rests against ivory and two pins catch the light on charcoal. Enlarge your shared photograph to the same scale. If the blue disappears or the dark lapel merges with the chest, try turning a little towards the window.",
+        "Ở từng ảnh riêng, cổ sơ mi xanh nhạt nằm sát ve áo màu ngà, còn hai chiếc ghim bắt sáng trên nền xám than. Hãy phóng ảnh chụp chung lên cùng cỡ để so. Nếu không còn rõ màu xanh hoặc ve áo sẫm lẫn vào thân trước, bạn thử xoay người một chút về phía cửa sổ."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/trang-phuc-may-do-len-anh/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-suit-xanh-la-dam/hinh-in-duoi-co-chu-v/",
+    section: "fittings",
+    labels: ["A printed T-shirt under a green waistcoat", "Áo thun in hình dưới ghi-lê xanh lá đậm"],
+    title: "A Printed T-Shirt Under a Green Waistcoat | S.T Tailor",
+    description: "A flash of red shows above a deep green waistcoat at a suit fitting. See how the V frames a T-shirt print and compare positions before choosing the cut.",
+    summary: [
+      "A small area of red shows just above the first waistcoat button. In this fitting, the white T-shirt makes the cut of the green waistcoat easy to read, right down to the point of the V.",
+      "Một mảng đỏ nhỏ lộ ngay trên chiếc khuy đầu tiên của ghi-lê. Trong buổi thử này, nền áo thun trắng làm nổi rõ đường cắt của ghi-lê xanh lá đậm đến tận đáy cổ chữ V."
+    ],
+    views: [
+      ["ghi-le-xanh-khi-mo-va-cai-khuy", "/media/2026/12/st-tailor-deep-green-jacket-buttoned-over-waistcoat.webp", "/media/2026/12/st-tailor-green-waistcoat-between-open-lapels.webp"],
+      ["nhin-nghieng-khi-bo-tay-vao-tui", "/media/2026/12/st-tailor-green-jacket-open-at-hip.webp"]
+    ],
+    details: [
+      ["Where does the print begin?", "Hình in bắt đầu từ đâu?",
+        "If you want a particular drawing or word to show, bring that T-shirt. Let the fabric settle on your shoulders and check which part of the print sits above the waistcoat. Even two shirts with the same neckline can carry a design at quite different heights.",
+        "Nếu muốn để lộ một hình vẽ hay một dòng chữ cụ thể, bạn hãy mang đúng chiếc áo thun đó. Để áo nằm tự nhiên trên vai rồi nhìn xem phần nào của hình in nhô lên khỏi ghi-lê. Hai chiếc áo cùng kiểu cổ vẫn có thể có hình in ở hai độ cao rất khác nhau."],
+      ["Try a plain T-shirt as well", "Thử thêm áo thun trơn",
+        "Change into a plain T-shirt of the same colour, then fasten the jacket and waistcoat again. If the V looks right with a plain shirt, try a higher print on the next T-shirt. If you want a deeper opening, ask to see where the top button would sit before cutting.",
+        "Thử thay áo thun trơn cùng màu rồi cài lại khuy ghi-lê và áo khoác để so. Nếu đã ưng độ sâu của cổ chữ V khi mặc áo trơn, bạn thử chọn áo thun có hình in cao hơn một chút. Nếu muốn khoét sâu hơn, hãy nhờ thợ ướm vị trí khuy trên cùng trước khi cắt."]
+    ],
+    related: ["/du-an/thu-suit-xanh-la-dam/", "/du-an/thu-suit-xanh-la-dam/thu-voi-ao-co-tron/", "/cam-nang-may-do/thu-ao-ghi-le/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-vien-vai/chon-soc-cho-quan-xep-ly/",
+    section: "craft-and-style",
+    labels: ["Pinstripes on pleated trousers", "Chọn vải sọc mảnh cho quần xếp ly"],
+    title: "Choosing Pinstripes for Pleated Suit Trousers | S.T Tailor",
+    description: "Compare a grey pinstripe from the Vitale Barberis Canonico Perennial book with a fine check. See how a trouser pleat changes the spacing of the stripes.",
+    summary: [
+      "The fine white lines in this grey swatch run at regular intervals. Fold a small pleat into the cloth and two stripes may sit close together at the waistband, then part as the fold opens.",
+      "Các đường sọc trắng mảnh cách đều nhau trên mẫu vải xám. Khi gấp thử một ly quần, hai đường sọc có thể nằm sát nhau ở cạp rồi tách dần khi nếp ly mở ra."
+    ],
+    views: [
+      ["khoang-cach-giua-cac-soc-tren-ve-ao", "/media/2026/12/st-tailor-hand-against-spacing-of-grey-pinstripe.webp"],
+      ["vitale-barberis-canonico-perennial", "/media/2026/12/st-tailor-vitale-barberis-canonico-perennial-book.webp", "/media/2026/12/st-tailor-lifting-grey-checks-over-charcoal.webp"]
+    ],
+    details: [
+      ["Follow one stripe through the fold", "Dõi theo một đường sọc qua nếp ly",
+        "The Vitale Barberis Canonico Perennial book at S.T Tailor lets you compare a narrow stripe and a small check. If a larger cutting is available, ask the tailor to hold a pleat at the proposed depth. Look down the front crease and see which stripe meets it as the cloth opens over the thigh.",
+        "Trong cuốn mẫu Perennial của Vitale Barberis Canonico tại S.T Tailor, bạn có thể so vải sọc mảnh với vải ô nhỏ. Nếu có mảnh mẫu lớn hơn, hãy nhờ thợ giữ nếp ly ở độ sâu dự kiến. Nhìn dọc đường ly ép trước ống quần để xem đường sọc nào gặp nếp ép khi vải mở ra trên đùi."],
+      ["Compare with a flat front", "So với quần không xếp ly",
+        "Release the fold and hold the same cloth against the front of your trousers. Step back from the mirror to see how much of the stripe you notice. If you order two pairs with a suit, tell the tailor which pair should have pleats and how many on each side.",
+        "Thả nếp gấp rồi ướm chính mảnh vải đó lên thân trước quần đang mặc. Lùi xa gương vài bước để xem các đường sọc còn rõ đến đâu. Nếu đặt hai quần cho cùng một bộ suit, hãy nói rõ chiếc nào cần xếp ly và mỗi bên có bao nhiêu ly."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/cam-nang-may-do/dat-may-them-quan-cho-suit/", "/chon-vai-may-do/vai-len-y/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-le-phuc-do-ruou-co-dung/thu-tay-ao-khi-dang-tra/",
+    section: "suits-and-jackets",
+    labels: ["A ceremonial jacket for serving tea", "Thử tay áo lễ phục khi dâng trà"],
+    title: "Burgundy Jacket Sleeves for a Wedding Tea Ceremony | S.T Tailor",
+    description: "See the gold cuffs of a burgundy ceremonial jacket and try the gesture of offering tea with both hands before choosing your wedding sleeve length.",
+    summary: [
+      "A band of gold at each wrist echoes the dragon panels down the front of this burgundy jacket. At a wedding tea ceremony, your parents see the pattern up close as you lift the cup in both hands.",
+      "Hai dải vàng ở cửa tay cùng tông với họa tiết rồng trên nẹp trước của áo lễ phục đỏ rượu vang. Trong lễ gia tiên, cha mẹ sẽ nhìn rõ nhất họa tiết ở tay áo khi bạn nâng chén trà bằng hai tay."
+    ],
+    views: [
+      ["than-sau-va-cua-tay", "/media/2026/12/st-tailor-burgundy-sleeve-by-patterned-front.webp"],
+      ["hoa-tiet-rong-tren-nep-truoc", "/media/2026/12/st-tailor-red-dragon-and-clouds-on-gold-ceremonial-jacket-panel.webp"]
+    ],
+    details: [
+      ["Offer an empty cup at the fitting", "Ướm thử với chén chưa rót trà",
+        "Use a cup and saucer about the size of those your family will use. Bring both hands forward and pause as someone accepts the cup. If the lower edge of a cuff brushes the saucer, show the tailor where it touches before deciding how much to shorten the sleeve.",
+        "Bạn hãy thử với bộ chén và đĩa lót cỡ gần bằng bộ gia đình sẽ dùng. Đưa hai tay ra trước và giữ yên một lát để người đối diện nhận chén. Nếu mép tay áo chạm đĩa, hãy chỉ cho thợ may chỗ vướng trước khi quyết định rút ngắn tay áo bao nhiêu."],
+      ["Keep the border intact", "Giữ trọn đường viền họa tiết",
+        "On this jacket, a row of waves runs close to the cuff edge. For a new commission, ask to see the border folded to the proposed depth before cutting. Lower your hands again to see where the gold meets the burgundy beside the longer front panels.",
+        "Trên mẫu áo này, một hàng sóng chạy sát mép cửa tay. Khi đặt may, bạn có thể nhờ thợ gấp thử dải họa tiết theo bề rộng dự kiến trước khi cắt. Buông hai tay dọc thân để so vị trí tiếp giáp giữa màu vàng và màu đỏ rượu vang với hai dải dài ở thân trước."]
+    ],
+    related: ["/san-pham/ao-le-phuc-do-ruou-co-dung/", "/dich-vu/le-phuc-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/chon-do-rong-hai-ben-mang-set/",
+    section: "womenswear",
+    labels: ["Fitting each cuff of a long ivory shirt", "Chọn độ rộng cho từng bên măng sét áo sơ mi dáng dài"],
+    title: "A Wider Shirt Cuff on the Watch Side | S.T Tailor",
+    description: "Compare the open cuff and two small buttons on a long ivory shirt. Try different cuff widths at each wrist with your watch in its usual position.",
+    summary: [
+      "Two small buttons sit near the edge of this broad ivory cuff. On the wrist where you wear a watch, a little extra room at the fastening can let the cuff glide over the case.",
+      "Hai chiếc khuy nhỏ nằm gần mép măng sét bản rộng trên sơ mi màu ngà. Bên tay thường đeo đồng hồ, bạn có thể chừa rộng hơn một chút ở chỗ cài khuy để măng sét trượt qua mặt đồng hồ."
+    ],
+    views: [
+      ["mang-set-ban-rong", "/media/2026/12/st-tailor-two-buttons-at-the-ivory-shirt-cuff.webp", "/media/2026/12/st-tailor-open-ivory-cuff-beside-a-wristwatch.webp"],
+      ["do-rong-tay-ao-khi-cu-dong", "/media/2026/12/st-tailor-ivory-shirt-back-when-reaching-forward.webp"]
+    ],
+    details: [
+      ["Check the width with the cuff closed", "Thử độ rộng khi đã cài khuy",
+        "In the mirror photograph, the corners fall open on either side of the watch. Fasten the cuff at your fitting and let your hand hang. If the cloth stops at the watch case, try a looser fastening before adding length to the sleeve.",
+        "Trong ảnh chụp trước gương, hai góc măng sét mở sang hai bên đồng hồ. Khi thử áo, hãy cài khuy rồi thả lỏng tay. Nếu mép vải mắc ở mặt đồng hồ, hãy thử nới vòng măng sét trước khi tăng chiều dài tay áo."],
+      ["What happens without the watch?", "Khi tháo đồng hồ thì sao?",
+        "Take the watch off and reach for a door handle. Notice how far the wide cuff slips over the hand. If you often go without a watch, ask to try a second button position on that wrist and compare how the corners overlap.",
+        "Tháo đồng hồ rồi thử đưa tay mở cửa. Xem măng sét bản rộng trượt xuống mu bàn tay đến đâu. Nếu thường không đeo đồng hồ, bạn có thể nhờ thợ thử thêm một vị trí cài khuy bên tay ấy rồi so phần vải chồng lên nhau ở hai góc."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/cam-nang-may-do/chon-mang-set-so-mi/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/ghi-chu-chinh-tay-trai-va-tay-phai/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/suit-ba-manh-xam-bac/theu-ngay-cuoi-ben-trong-ao/",
+    section: "suits-and-jackets",
+    labels: ["A wedding date inside a three-piece suit", "Chọn chỗ thêu ngày cưới bên trong bộ suit ba mảnh"],
+    title: "Where to Embroider a Wedding Date Inside a Suit | S.T Tailor",
+    description: "Look inside a silver-grey jacket and waistcoat to choose a place for a wedding date. Compare thread on the ivory lining and the plain grey facing.",
+    summary: [
+      "The silver-grey facing and ivory lining of this suit offer two different backgrounds for a wedding date. Before choosing a thread, consider when you would like to see the embroidery.",
+      "Nẹp trong màu xám bạc và lớp lót màu ngà của bộ suit gợi ý hai vị trí thêu ngày cưới. Trước khi chọn màu chỉ, bạn hãy hình dung mình muốn nhìn thấy hàng chữ số ấy vào lúc nào."
+    ],
+    views: [
+      ["hoa-van-re-quat-tren-bo-xam-bac", "/media/2026/12/st-tailor-ivory-fans-against-silver-grey-waistcoat-facing.webp", "/media/2026/12/st-tailor-small-ivory-welt-in-fan-patterned-jacket-lining.webp"]
+    ],
+    details: [
+      ["Which piece will you keep on?", "Bạn sẽ mặc món nào suốt buổi tiệc?",
+        "A date inside the jacket can appear in a photograph as you open the front. If you plan to leave the jacket on a chair for most of the evening, consider a spot inside the waistcoat. Lay a paper strip the size of the date along the sloping grey edge to check the space.",
+        "Ngày cưới thêu bên trong áo khoác có thể hiện rõ trong ảnh khi bạn mở vạt. Nếu định cởi áo khoác trong phần lớn buổi tiệc, bạn có thể chọn mặt trong ghi-lê. Hãy đặt dải giấy vừa bằng hàng số dự kiến dọc theo mép nẹp xám chạy chéo để ướm thử."],
+      ["Try the thread against a single fan", "Ướm chỉ trên một họa tiết rẻ quạt",
+        "The ivory fans catch the light in different directions. Set a few strands across the pattern and tilt the cloth. Ask the tailor to check the reverse for visible stitches and the pocket for clearance. Spell out the month if your families read numeric dates in different orders.",
+        "Các họa tiết rẻ quạt màu ngà bắt sáng theo nhiều hướng. Hãy đặt vài sợi chỉ lên họa tiết rồi nghiêng tấm vải. Nhờ thợ xem mũi thêu có lộ ra mặt ngoài hay vướng túi không. Nếu hai gia đình quen ghi ngày tháng theo thứ tự khác nhau, bạn có thể viết tên tháng bằng chữ."]
+    ],
+    related: ["/san-pham/suit-ba-manh-xam-bac/", "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/kiem-tra-chu-theu/", "/cam-nang-may-do/chon-lot-ao-khoac/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/so-mi-trang-co-dung/chon-khuy-de-cai/",
     section: "shirts-and-trousers",
     labels: ["Shirt buttons that are easier to fasten", "Chọn khuy sơ mi dễ cài"],

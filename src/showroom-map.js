@@ -29,7 +29,7 @@ export function showroomContactCard() {
     "URL:https://sttailor.com/lien-he/",
     "ADR;TYPE=WORK:;;Lầu 1\\, 258 Lê Thánh Tôn\\, Phường Tân Định;Thành phố Hồ Chí Minh;;;Việt Nam",
     `GEO:${showroomCoordinates.latitude};${showroomCoordinates.longitude}`,
-    `NOTE:Open daily / Mở cửa mỗi ngày 09:00–20:00\\n1st Floor\\, 258 Le Thanh Ton\\, Tan Dinh Ward\\, Ho Chi Minh City\\, Vietnam\\nLook for the waistcoat sign and take the wooden stairs up one floor.\\nTìm biển hiệu hình áo ghi lê rồi đi theo cầu thang gỗ lên lầu 1.\\n${showroomPlaceUrl}`,
+    `NOTE:Open daily / Mở cửa mỗi ngày 09:00–20:00\\n1st Floor\\, 258 Le Thanh Ton\\, Tan Dinh Ward\\, Ho Chi Minh City\\, Vietnam\\nLook for the waistcoat sign and take the wooden stairs up one floor.\\nTìm biển hiệu hình áo ghi lê rồi đi theo cầu thang gỗ lên lầu 1.\\nEntrance photos / Ảnh lối vào https://sttailor.com/lien-he/loi-vao-nha-may/\\n${showroomPlaceUrl}`,
     "END:VCARD"
   ];
   return lines.map((line) => {

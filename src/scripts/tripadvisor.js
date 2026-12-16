@@ -110,16 +110,25 @@ reviewSnippets.addEventListener("keydown", event => {
         (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
     });
   }
+  // Space normally scrolls. Only take it as a separator while a matching
+  // phrase is being typed, so the same search works with a keyboard or IME.
+  const now = performance.now();
+  const typing = typedPrefix && now - lastTypedAt < 800;
+  if (event.key === " " && typing && !typedPrefix.endsWith(" ") &&
+      findPhrase(links, typedPrefix)) {
+    typedPrefix += " ";
+    lastTypedAt = now;
+    event.preventDefault();
+    return;
+  }
   // Prefer the beginning of a title, then a word inside it. For example,
   // “tay” can find “Đường viền tay áo”. Reuse the visible, normalized text
   // until Tripadvisor replaces it, including during a keyboard search.
   const letter = event.key.normalize("NFC").toLowerCase();
   if (/^[\p{L}\p{N}]\p{M}*$/u.test(letter)) {
-    if (!letter) return;
-    const now = performance.now();
-    const prefix = now - lastTypedAt < 800 && typedPrefix !== letter ? (typedPrefix + letter).normalize("NFC") : letter;
+    const prefix = typing && typedPrefix !== letter ? (typedPrefix + letter).normalize("NFC") : letter;
     const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
-    const continuing = prefix !== letter && findReview([event.target, ...ordered], prefix);
+    const continuing = prefix !== letter && findPhrase([event.target, ...ordered], prefix);
     link = continuing || findReview(ordered, letter);
     typedPrefix = continuing ? prefix : letter;
     lastTypedAt = now;

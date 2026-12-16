@@ -57,6 +57,7 @@ const buildRevision = /^[0-9a-f]{40}$/i.test(process.env.STTAILOR_BUILD_REVISION
   : "local";
 let scriptHref = "/scripts/site.js";
 let imageManifest = {};
+const themeColor = "#f8ebc7";
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
 const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
@@ -2060,6 +2061,15 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     webPage.breadcrumb = { "@id": `${canonical}#breadcrumb` };
     graph.push({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement });
   }
+  // Use the actual cover and the same bilingual section a reader sees in
+  // the breadcrumbs. A deep fitting guide can sit several levels below it.
+  if (primaryImageOfPage.thumbnailUrl) webPage.thumbnailUrl = primaryImageOfPage.thumbnailUrl;
+  const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
+  if (mainEntity?.["@type"] === "Article") {
+    mainEntity.url = canonical;
+    mainEntity.articleSection = [trail[1].english, trail[1].vietnamese];
+    if (webPage.thumbnailUrl) mainEntity.thumbnailUrl = webPage.thumbnailUrl;
+  }
   const jsonLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
   const safeTitle = xmlEscape(title);
   const safeDescription = xmlEscape(description);
@@ -2081,7 +2091,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   const noScriptNavigation = `<noscript><link rel="stylesheet" href="${noScriptNavHref}" media="(max-width: 980px)"></noscript>`;
   const tagManager = googleTagManagerHead;
   // Use the same primary entity for social previews and search markup.
-  const mainEntity = graph.find((entity) => entity["@id"] === webPage.mainEntity?.["@id"]);
   const openGraphType = isWatchPage ? "video.other" : mainEntity?.["@type"] === "Article" ? "article" : "website";
   let openGraphDetails = "";
   if (isWatchPage) {
@@ -2099,7 +2108,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   // The directory can contain hundreds of links. Start this small shared
   // module while the HTML streams, behind the stylesheet and cover photo.
   const navigationPreload = `<link rel="modulepreload" href="${scriptHref}" fetchpriority="low">`;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${navigationPreload}${tagManager}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#f6e8bf"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${reviewPreviewTag}${jsonLd}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${navigationPreload}${tagManager}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="${themeColor}"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${reviewPreviewTag}${jsonLd}</body></html>`;
   return { html, lastModified };
 }
 
@@ -2526,7 +2535,7 @@ const sitemapEntries = routes.map(([route, , title, description, shareImage, sha
   return `\n  <url><loc>https://sttailor.com${route}</loc><lastmod>${lastModified}</lastmod>${imageEntries}${videoEntry}</url>`;
 }).join("");
 writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">${sitemapEntries}\n</urlset>\n`, "utf8");
-writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T Tailor", short_name: "S.T Tailor", description: "Bespoke tailoring and clothing alterations in Ho Chi Minh City.", start_url: "/", scope: "/", display: "standalone", background_color: "#f3e1c5", theme_color: "#ead1ad", icons: [{ src: "/icons/sttailor-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/icons/sttailor-app-large-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] }, null, 2), "utf8");
+writeFileSync(path.join(dist, "site.webmanifest"), JSON.stringify({ name: "S.T Tailor", short_name: "S.T Tailor", description: "Bespoke tailoring and clothing alterations in Ho Chi Minh City.", start_url: "/", scope: "/", display: "standalone", background_color: "#f3e1c5", theme_color: themeColor, icons: [{ src: "/icons/sttailor-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/icons/sttailor-app-large-512.png", sizes: "512x512", type: "image/png", purpose: "any" }] }, null, 2), "utf8");
 mkdirSync(path.join(dist, ".well-known"), { recursive: true });
 copyFileSync(path.join(root, "source", "security.txt"), path.join(dist, ".well-known", "security.txt"));
 copyFileSync(path.join(root, "source", "auth.md"), path.join(dist, "auth.md"));

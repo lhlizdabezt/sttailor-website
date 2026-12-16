@@ -1,5 +1,63 @@
 const studies = [
   {
+    route: "/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Where the tie knot sits at the collar", "Vị trí nút thắt cà vạt ở cổ sơ mi"],
+    title: "Tie Knot Placement at the Shirt Collar | S.T Tailor",
+    description: "See a geometric tie knot against a pale striped shirt, then look for the collar button above the knot when the navy jacket goes on.",
+    summary: ["A pale button peeks out above the knot in the photograph with the navy jacket. On the striped shirt alone, the tailor has drawn the knot up between the collar points. The difference is easiest to see just below the chin.", "Trong ảnh có áo khoác navy, một chiếc khuy sáng màu lộ ra ngay phía trên nút thắt. Ở ảnh chỉ có sơ mi sọc, thợ may đã đưa nút thắt lên sát giữa hai lá cổ. Nhìn ngay dưới cằm, bạn sẽ thấy rõ sự khác biệt."],
+    details: [
+      ["Find the top button",
+        "Tìm vị trí khuy cổ",
+        "Fasten the collar and tie the knot as you normally would. Hold the narrow end still and slide the knot up until it just covers the button. If the collar feels tight before the tie goes on, mention that at the fitting.",
+        "Cài khuy cổ rồi thắt cà vạt như thường ngày. Giữ cố định bản nhỏ và đẩy nút thắt lên vừa đủ che khuy. Nếu cổ áo đã chật ngay cả khi chưa đeo cà vạt, hãy nói với thợ khi thử sơ mi."],
+      ["Look again with the jacket on",
+        "Khoác áo rồi xem lại",
+        "Turn your head to each side, then face the mirror. If the button shows again, check whether the knot has slipped or a collar point has caught under a lapel. Bring the tie you plan to wear so the tailor can see how thick the knot is.",
+        "Quay đầu sang từng bên rồi nhìn thẳng vào gương. Nếu khuy cổ lại lộ ra, hãy xem nút thắt có trượt xuống hay một đầu lá cổ bị vướng dưới ve áo. Mang theo chiếc cà vạt định đeo để thợ xem độ dày của nút thắt."]
+    ],
+    related: ["/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-ca-vat-hoa-tiet/khoang-so-mi-giua-ca-vat-va-ve-ao/", "/du-an/phoi-co-so-mi-voi-ve-ao/", "/du-an/phoi-ca-vat-hoa-tiet/can-than-ca-vat-voi-nep-so-mi/"],
+    photoCollectionHeading: ["The same tie at two heights", "Cùng một chiếc cà vạt ở hai độ cao"],
+    photos: [
+      ["/media/2026/12/st-tailor-hands-shaping-geometric-tie-knot.webp",
+        "A tailor shapes a multicoloured geometric tie knot between the collar points of a pale pink striped shirt.",
+        "Thợ may chỉnh nút thắt cà vạt họa tiết hình học nhiều màu giữa hai lá cổ sơ mi sọc hồng nhạt."],
+      ["/media/2026/12/st-tailor-collar-button-above-geometric-knot.webp",
+        "A white collar button shows just above the patterned knot, framed by navy lapels and a yellow pocket square.",
+        "Khuy cổ màu trắng lộ ngay trên nút thắt cà vạt họa tiết, giữa hai ve áo navy, bên cạnh khăn túi ngực màu vàng."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-den-lot-do/tam-tay-khi-cai-khuy-eo/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Reaching the waist button on a black jacket", "Thử cài khuy eo trên áo khoác đen"],
+    title: "Black Jacket Fitting and Waist Button Reach | S.T Tailor",
+    description: "Follow the red lining to the front edge of a black jacket. Try closing the waist button by feel and show the tailor where your fingers need more room.",
+    summary: ["With the jacket open, a curve of red lining runs beside the white shirt. Once the fronts meet, the black button nearly disappears into the cloth. At a fitting, try finding it by touch.", "Khi mở áo, một đường cong của lớp lót đỏ hiện ra bên sơ mi trắng. Lúc hai vạt khép lại, chiếc khuy đen gần như chìm vào nền vải. Khi thử áo, bạn hãy thử tìm khuy bằng tay mà không cần nhìn xuống."],
+    details: [
+      ["Start with the jacket open",
+        "Bắt đầu khi áo còn mở",
+        "Let your elbows rest close to your sides. Take one front in each hand and bring the edges together. Notice whether you have to lift a shoulder or bend one wrist sharply to reach the button.",
+        "Để khuỷu tay sát hai bên mình. Mỗi tay giữ một vạt rồi đưa hai mép áo lại gần nhau. Để ý xem bạn có phải nhấc vai hoặc gập cổ tay nhiều mới chạm được khuy không."],
+      ["Keep one hand steady",
+        "Giữ một vạt khi cài khuy",
+        "Hold the button steady and slip the buttonhole over its edge. If you can reach the button easily but find it hard to turn, ask the tailor to check the space under it. Try opening it again before sitting down.",
+        "Giữ yên chiếc khuy rồi luồn mép khuy qua khuyết. Nếu chạm tới khuy dễ dàng nhưng khó nghiêng khuy để cài, hãy nhờ thợ kiểm tra khoảng hở dưới chân khuy. Thử mở khuy trước khi ngồi xuống."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/cam-nang-may-do/chon-khuy-ao-khoac/", "/du-an/phom-ao-khoac/can-hai-vat-tren-ma-no-canh/", "/du-an/phom-ao-khoac/duong-cong-o-vat-truoc/"],
+    photoCollectionHeading: ["From the red lining to the black button", "Từ mép lót đỏ đến chiếc khuy đen"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-jacket-front-opening.webp",
+        "The open front of a black jacket reveals a curved strip of patterned red lining beside a white shirt placket.",
+        "Vạt áo khoác đen mở ra, để lộ dải lót đỏ có hoa văn uốn cong bên nẹp sơ mi trắng."],
+      ["/media/2026/12/st-tailor-black-jacket-waist-button.webp",
+        "A tailor holds the black jacket front just above the fastened waist button, with the other hand below it.",
+        "Thợ may giữ vạt áo khoác đen ngay trên chiếc khuy eo đã cài, tay còn lại đặt phía dưới khuy."]
+    ]
+  },
+  {
     route: "/du-an/phoi-khan-tui-nguc/hai-dau-mieng-tui-nguc/",
     section: "craft-and-style",
     album: "jacket-craft",

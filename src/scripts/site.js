@@ -83,7 +83,8 @@ if (copyAddress) {
     "Look for the waistcoat sign at No. 258.",
     "Xin dừng ở số 258, trước biển hiệu hình áo ghi lê.",
     "Inside, take the wooden stairs up one floor to the glass door.",
-    "Vào trong, theo cầu thang gỗ lên lầu 1 đến cửa kính."
+    "Vào trong, theo cầu thang gỗ lên lầu 1 đến cửa kính.",
+    "Entrance photos / Ảnh lối vào · https://sttailor.com/lien-he/loi-vao-nha-may/"
   ].join("\n");
   const place = { title: "S.T Tailor", text, url: pin.href };
   const directions = text + "\n" + pin.href;
@@ -135,7 +136,7 @@ if (copyAddress) {
       if (!manualCopy) {
         manualCopy = document.createElement("textarea");
         manualCopy.readOnly = true;
-        manualCopy.rows = 8;
+        manualCopy.rows = directions.split("\n").length;
         manualCopy.setAttribute("aria-label", "Address and map link / Địa chỉ và liên kết bản đồ");
         manualCopy.value = directions;
       }

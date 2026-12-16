@@ -4,6 +4,10 @@ This is a static-first rebuild of S.T Tailor from the owner-approved, read-only 
 
 ## What to try at a fitting · Những điều nên thử khi đến nhà may
 
+Wear your usual tie and check [where the knot sits against the collar](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/). Then [button the jacket with one hand](https://sttailor.com/san-pham/ao-khoac-den-lot-do/tam-tay-khi-cai-khuy-eo/) and let your arms rest at your sides. Tell the tailor if you feel a pull across the waist.
+
+Hãy thắt chiếc cà vạt bạn thường dùng rồi xem [nút thắt có nằm gọn giữa hai lá cổ sơ mi không](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/). Tiếp theo, hãy [cài khuy eo bằng một tay](https://sttailor.com/san-pham/ao-khoac-den-lot-do/tam-tay-khi-cai-khuy-eo/) rồi thả lỏng hai tay. Nếu thấy ngang eo bị căng, bạn hãy chỉ cho thợ may vị trí đó.
+
 Bring the belt, braces or watch you plan to wear. Sit down, reach into a pocket and check whether the waistband stays in place. These photographs show where to look.
 
 Hãy mang theo thắt lưng, dây đeo quần hoặc đồng hồ bạn định dùng. Khi thử đồ, hãy ngồi xuống, đưa tay vào túi và xem cạp quần có xê dịch không. Các ảnh cận cảnh dưới đây cho thấy những chi tiết cần lưu ý.

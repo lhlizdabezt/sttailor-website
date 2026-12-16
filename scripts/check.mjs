@@ -244,6 +244,15 @@ for (const route of expectedRoutes) {
     failures.push(`Primary photo, format, preview or dimensions disagree with the media register: ${route}`);
   }
   const mainEntity = schemaGraph.find((entity) => entity["@id"] === pageSchema?.mainEntity?.["@id"]);
+  if (pageSchema?.thumbnailUrl !== primaryPhoto?.thumbnailUrl) failures.push(`Page thumbnail differs from its cover: ${route}`);
+  if (mainEntity?.["@type"] === "Article") {
+    const section = schemaGraph.find(entity => entity["@type"] === "BreadcrumbList")?.itemListElement?.[1];
+    if (!section?.name || !section.alternateName || mainEntity.url !== canonical ||
+        mainEntity.thumbnailUrl !== primaryPhoto?.thumbnailUrl ||
+        JSON.stringify(mainEntity.articleSection) !== JSON.stringify([section.name, section.alternateName])) {
+      failures.push(`Article URL, preview or bilingual breadcrumb section mismatch: ${route}`);
+    }
+  }
   const album = route.startsWith(galleryRoute);
   const showcase = !album && mainEntity?.["@type"] === "Article" && showcasePages.some(page => page.route === route);
   if (album || showcase) {
