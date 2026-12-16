@@ -19,11 +19,19 @@ if (reviewFrame) {
   let retryOnReturn = false;
   let pointerOverFallback = false;
   let currentReviewNote;
-  const showReviewNote = (note) => {
+  let announcedCount;
+  const showReviewNote = (note, count = 0) => {
     // Frame resize and load events can report the same status more than once.
-    if (note === currentReviewNote) return;
+    if (note === currentReviewNote && count === announcedCount) return;
     currentReviewNote = note;
-    if (note) reviewStatus.replaceChildren(note.content.cloneNode(true));
+    announcedCount = count;
+    if (note === loadedNote && count) {
+      const vi = document.createElement("span");
+      vi.lang = "vi";
+      vi.textContent = `Có ${count} tiêu đề đánh giá trong phần xem trước. Nhấn Esc để đến liên kết đọc toàn bộ đánh giá.`;
+      const titles = count === 1 ? "review title" : "review titles";
+      reviewStatus.replaceChildren(`${count} ${titles} in this preview. Press Escape to reach the full reviews link. `, vi);
+    } else if (note) reviewStatus.replaceChildren(note.content.cloneNode(true));
     else reviewStatus.replaceChildren();
   };
   const announceReviewUnavailable = () => {
@@ -129,8 +137,10 @@ if (reviewFrame) {
       if (reviewsReady) retryOnReturn = false;
       window.clearTimeout(reviewDeadline);
       setReviewUnavailable(!reviewsReady);
-      if (reviewsReady && !wasReady && reachedReviewPreview) {
-        showReviewNote(loadedNote);
+      if (reviewsReady && reachedReviewPreview) {
+        // Count only titles in the current preview, never infer a total rating.
+        const count = Number.isSafeInteger(status.count) && status.count > 0 && status.count <= 100 ? status.count : 0;
+        showReviewNote(loadedNote, count);
       }
     } else if (wasReady && reachedReviewPreview) {
       showReviewNote(loadingNote);

@@ -1,4 +1,6 @@
 import buildManifest from "../dist/build-manifest.json" with { type: "json" };
+import avifAliases from "../artifacts/avif-aliases.json" with { type: "json" };
+import { pagePreloads } from "./critical-assets.js";
 import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
 import { fetchFittingFilm, fittingFilm } from "./fitting-film.js";
@@ -92,7 +94,7 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
     } else {
       // Cloudflare uses the per-route preload for Early Hints.
       const stylesheet = buildManifest.routeStyles[pathname];
-      if (stylesheet) headers.set("Link", `<${stylesheet.href}>; rel=preload; as=style`);
+      if (stylesheet) headers.set("Link", pagePreloads(stylesheet.href));
       headers.append("Link", `<https://${canonicalHost}${markdownPublicPath(pageRoute)}>; rel="alternate"; type="text/markdown"`);
     }
     headers.append("Link", `<${agentPageIndexPath}>; rel="index"; type="application/json"`);
@@ -188,6 +190,13 @@ export default {
     }
     const renamedPhoto = renamedMedia.get(pathname);
     if (renamedPhoto) return Response.redirect(new URL(`${renamedPhoto}${url.search}`, url), 301);
+    // Static Assets already served direct, fingerprinted requests. A historical
+    // unversioned URL can reuse the same bytes without a second uploaded file.
+    if (Object.hasOwn(avifAliases, pathname)) {
+      const target = new URL(avifAliases[pathname], url);
+      target.search = url.search;
+      return securityHeaders(await env.ASSETS.fetch(new Request(target, request)), pathname);
+    }
     const legacyUpload = legacyUploadTarget(pathname);
     if (legacyUpload) {
       const destination = new URL(legacyUpload, url);

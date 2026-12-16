@@ -87,6 +87,152 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/phoi-suit-cho-chu-re-va-phu-re/",
+    section: "client-work",
+    labels: ["Suit colours for a groom and his groomsmen", "Phối màu suit cho chú rể và phù rể"],
+    title: "Choosing Suits for a Groom and Groomsmen | S.T Tailor",
+    description: "See ivory and charcoal suits together at an S.T Tailor fitting. Use the contrast to plan shirts, ties and a shared colour for a wedding party.",
+    summary: [
+      "Two friends came for a fitting. One wore an ivory suit over pale blue. The other chose charcoal with a white shirt and navy tie. Their photographs offer a starting point for a groom choosing suits with his groomsmen.",
+      "Hai người bạn đến thử đồ tại nhà may. Một người mặc suit màu ngà với sơ mi xanh nhạt. Người kia phối suit xám than với sơ mi trắng và cà vạt navy. Chú rể và các phù rể có thể tham khảo cách phối của hai vị khách khi chọn lễ phục."
+    ],
+    views: [
+      ["chup-anh-cho-ban", "/media/2026/12/st-tailor-ivory-and-charcoal-suits-a-turn-between-portraits.webp"],
+      ["suit-xam-than-ca-vat-navy", "/media/2026/12/st-tailor-charcoal-suit-seated-beside-ivory-suit.webp", "/media/2026/12/st-tailor-charcoal-lapels-and-dark-tie-on-white-shirt.webp"]
+    ],
+    details: [
+      ["Choose what the group will share", "Chọn một điểm chung cho cả nhóm",
+        "The light jacket stands out even when its wearer is in the background. For a similar effect, try ivory on the groom and charcoal on the groomsmen. Hold a piece of white shirting against both cloths. If you like it with each, the shirts can be the detail everyone shares.",
+        "Áo khoác màu ngà vẫn nổi bật ngay cả khi người mặc đứng phía sau. Để tạo hiệu ứng tương tự, chú rể có thể thử màu ngà, còn các phù rể thử màu xám than. Hãy ướm một mẫu vải sơ mi trắng lên cả hai nền vải. Nếu thấy hợp với cả hai, bạn có thể chọn sơ mi trắng làm điểm chung cho cả nhóm."],
+      ["When everyone sits down", "Khi cả nhóm ngồi vào bàn",
+        "At the wedding table, most of the trousers and jacket fronts will be out of sight. Take a seated photograph from across a table at the fitting. If everyone plans to take off their jackets, try a second photograph in shirtsleeves and see if you still want the same ties.",
+        "Khi ngồi vào bàn tiệc, phần lớn vạt áo khoác và quần sẽ khuất sau bàn. Lúc thử đồ, hãy ngồi cạnh nhau và nhờ người chụp từ phía đối diện. Nếu cả nhóm định cởi áo khoác khi vào tiệc, hãy chụp thêm một tấm khi chỉ mặc sơ mi rồi xem có muốn giữ cách phối cà vạt ban đầu không."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/dich-vu/le-phuc-cuoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/", "/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-ghi-le-mau-da-tui-vien/thu-tui-voi-dong-ho-qua-quyt/",
+    section: "suits-and-jackets",
+    labels: ["A waistcoat pocket for a pocket watch", "Thử túi ghi-lê với đồng hồ quả quýt"],
+    title: "Fitting a Waistcoat for a Pocket Watch | S.T Tailor",
+    description: "Look inside a pale waistcoat pocket at S.T Tailor. See how to check the opening, depth and position of the chain with your own pocket watch.",
+    summary: [
+      "A narrow strip of cloth edges the pocket on this stone waistcoat. The second photograph shows the space behind it. If you wear a pocket watch, bring it with the chain so we can check how both sit before we cut the pocket.",
+      "Một dải vải hẹp viền miệng túi chiếc ghi-lê màu be xám. Ảnh tiếp theo cho thấy lòng túi. Nếu bạn dùng đồng hồ quả quýt, hãy mang theo cả dây để thợ may ướm vị trí trước khi rạch miệng túi."
+    ],
+    views: [
+      ["ao-ghi-le-mau-da-tui-vien", "/media/2026/12/st-tailor-stone-waistcoat-pocket-in-hand.webp", "/media/2026/12/st-tailor-stone-waistcoat-pocket-interior.webp"]
+    ],
+    details: [
+      ["Allow for the winding crown", "Chừa chỗ cho núm lên dây",
+        "Lay the watch on the waistcoat with the winding crown uppermost. Decide how much of the watch you want to reach with your fingertips. A paper outline that includes the crown and the ring above it lets the tailor try different pocket depths while you keep the watch with you.",
+        "Đặt đồng hồ lên áo, hướng núm lên dây cót lên trên. Ướm xem bạn cần để lộ phần nào để dễ cầm đồng hồ bằng đầu ngón tay. Thợ may có thể dùng mẫu giấy vẽ theo dáng đồng hồ, kể cả núm và khoen phía trên, để thử vài độ sâu của túi. Bạn vẫn giữ đồng hồ bên mình."],
+      ["Follow the chain across the front", "Ướm dây đồng hồ trên thân trước",
+        "Button the waistcoat and hold the end of the chain beside the buttonhole you would like to use. Sit down, then lift the watch as if to read the time. If the chain draws the front sideways, try the next buttonhole before settling on the pocket position.",
+        "Cài khuy ghi-lê rồi giữ đầu dây cạnh khuyết áo bạn định dùng. Ngồi xuống và nhấc đồng hồ lên như khi xem giờ. Nếu dây kéo lệch vạt áo, hãy thử khuyết kế bên trước khi chọn vị trí túi."]
+    ],
+    related: ["/cam-nang-may-do/thu-ao-ghi-le/", "/cam-nang-may-do/phu-kien-cho-suit/", "/san-pham/suit-ba-manh-xam-bac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/ben-trong-cap-quan-tay/thu-quan-voi-day-deo-vai/",
+    section: "fittings",
+    labels: ["Fitting trousers with button-on braces", "Thử quần tây với dây đeo vai cài khuy"],
+    title: "Fitting Trousers for Braces or Suspenders | S.T Tailor",
+    description: "Bring your button-on braces or suspenders to a trouser fitting. See where to check the waistband and when to mark the hem with your shoes on.",
+    summary: [
+      "In this fitting, a client smooths his white shirt above the back pockets. If you plan to wear braces, also called suspenders, this is the point to check where the waistband rests before marking the trouser length.",
+      "Trong ảnh thử đồ, khách vuốt lại sơ mi trắng ngay phía trên hai túi sau. Nếu bạn dùng dây đeo vai giữ quần, hãy thử dây ngay lúc này để xác định vị trí cạp trước khi lấy dấu lai quần."
+    ],
+    views: [
+      ["so-mi-so-vin-khi-di-lai", "/media/2026/12/st-tailor-adjusting-a-white-shirt-at-the-back-waistband.webp"],
+      ["quan-tay-toi-mau", "dark-trousers-waistband-open"],
+      ["lai-quan-va-giay-luoi", "/media/2026/12/st-tailor-ivory-trousers-and-black-loafers-standing.webp"]
+    ],
+    details: [
+      ["Bring the ends that fasten to the trousers", "Mang theo cả phần quai cài vào cạp quần",
+        "The open waistband shows the facing where a tailor can check for room to sew buttons. If the ends detach from your braces, bring them too. Spread each pair of loops against the facing to see where the buttons would sit in relation to the fly and pockets.",
+        "Ở ảnh mở cạp quần, bạn có thể thấy phần đáp cạp để thợ kiểm tra chỗ đính khuy. Nếu quai cài tháo rời được, bạn nhớ mang theo. Hãy đặt từng cặp quai lên đáp cạp để xem vị trí khuy so với cửa quần và miệng túi."],
+      ["Set the straps before the hem", "Chỉnh dây trước khi lấy dấu lai",
+        "With the braces attached, sit and stand once. If the back waistband rides up, ask the tailor to check the strap length with you. Now put on your shoes. Even a small lift at the waist can take a fold out of the cloth above the shoe.",
+        "Sau khi cài dây, hãy ngồi xuống rồi đứng lên. Nếu cạp sau bị kéo cao, bạn có thể nhờ thợ kiểm tra chiều dài dây. Tiếp đó hãy mang giày. Chỉ cần nâng cạp một chút, nếp gấp của ống quần trên mu giày có thể đã mất đi."]
+    ],
+    related: ["/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/quan-short-xep-ly-va-cap-nhun/",
+    section: "shirts-and-trousers",
+    labels: ["Pleated shorts and silk shorts with a gathered waist", "Quần short xếp ly và quần short lụa cạp nhún"],
+    title: "Pleated Shorts and Gathered Silk Satin Shorts | S.T Tailor",
+    description: "Compare the waistband, pleats and turn-ups on sand shorts with the gathered waist and floral hem of a mulberry silk satin pair at S.T Tailor.",
+    summary: [
+      "The sand shorts have a button at the waist and a broad turn-up at each hem. On the purple silk satin pair, the cloth gathers around a drawstring and opens out to reveal the floral print.",
+      "Quần short màu cát có khuy ở cạp và gấu lật bản rộng ở hai ống. Trên chiếc quần short lụa satin màu tím, vải nhún quanh dây rút ở cạp rồi xòe dần, để lộ họa tiết hoa."
+    ],
+    views: [
+      ["ao-khoac-cat-quan-ngan-va-quan-dai", "/media/2026/12/st-tailor-sand-jacket-cuffed-shorts.webp"],
+      ["trang-phuc-lua-satin-hoa-tiet", "mulberry-satin-silk-purple-shirt-and-shorts"],
+      ["so-mi-xanh-nhat-tay-ngan", "light-blue-short-sleeve-shirt-right-profile"]
+    ],
+    details: [
+      ["Pleats beneath a jacket", "Ly quần bên dưới áo khoác",
+        "On the sand pair, the first fold starts just below a belt loop. Try the shorts with your shirt tucked in. Sit down and watch the pleat open over the thigh. When you stand, see whether it settles back into place without a tug at the waistband.",
+        "Trên quần màu cát, nếp ly đầu tiên bắt đầu ngay dưới đỉa quần. Hãy thử sơ vin rồi ngồi xuống để xem nếp ly mở ra trên đùi. Khi đứng lên, hãy để ý xem ly có tự khép lại hay bạn phải kéo chỉnh cạp quần."],
+      ["Where the flowers fall", "Vị trí hoa trên ống quần",
+        "Each leg of the silk shorts shows a different part of the print. Before choosing the length, fold the sample up to the proposed hem. Then lay the shirt across the waistband at the height you wear it. The space between the two hems is where the flowers will show.",
+        "Hai ống quần lụa để lộ hai phần khác nhau của hoa văn. Trước khi chọn chiều dài, hãy gấp vải mẫu đến vị trí lai dự kiến. Sau đó đặt sơ mi lên cạp quần sao cho lai áo ngang tầm bạn thường mặc. Phần hoa nằm giữa lai áo và lai quần sẽ hiện ra khi bạn mặc cả bộ."]
+    ],
+    related: ["/san-pham/trang-phuc-lua-satin-hoa-tiet/bo-so-mi-quan-short-hoa-tim/", "/san-pham/so-mi-xanh-nhat-tay-ngan/phoi-quan-short-va-quan-dai/", "/chon-vai-may-do/lua-satin-to-tam/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/phoi-khan-tui-nguc/khan-den-va-khan-trang-tren-ao-toi-mau/",
+    section: "craft-and-style",
+    labels: ["Black and white pocket squares on dark jackets", "Khăn túi ngực đen và trắng trên áo khoác tối màu"],
+    title: "Black or White Pocket Square with a Dark Jacket | S.T Tailor",
+    description: "Compare a black pocket square on a dinner jacket with a white fold on a navy suit. Try each under evening light with your shirt and tie.",
+    summary: [
+      "On the black dinner jacket, light catches the raised edges of the pocket square. On the navy suit, a single white fold stands out from across the room. Each draws the eye to a different detail.",
+      "Trên áo lễ phục đen, ánh sáng bắt vào các nếp khăn nhô lên ở túi ngực. Với bộ suit navy, chỉ một nếp khăn trắng cũng đủ nổi bật khi nhìn từ xa. Mỗi cách gấp làm rõ một chi tiết khác nhau."
+    ],
+    views: [
+      ["mang-set-trang-va-ao-khoac-den", "/media/2026/12/st-tailor-black-evening-jacket-pocket-square-on-rail.webp"],
+      ["so-mi-hoa-va-ca-vat-soc", "/media/2026/12/st-tailor-navy-striped-tie-and-white-pocket-square.webp"],
+      ["khan-tui-nguc-va-lop-lot-den", "/media/2026/12/st-tailor-tonal-pocket-square-and-satin-welt-on-dinner-jacket.webp"]
+    ],
+    details: [
+      ["A dark fold under evening light", "Nếp khăn đen dưới ánh đèn buổi tối",
+        "The satin edge of the pocket makes a pale line below the black folds. At a fitting, turn a little towards the light, then away. If the folds disappear against the lapel, separate the tips slightly so the light can fall between them.",
+        "Viền satin ở miệng túi tạo một vệt sáng dưới các nếp khăn đen. Khi thử áo, hãy xoay nhẹ về phía đèn rồi xoay ngược lại. Nếu các nếp khăn chìm vào màu ve áo, hãy tách hai góc khăn ra một chút để ánh sáng lọt vào giữa."],
+      ["A white edge beside a striped tie", "Mép khăn trắng cạnh cà vạt sọc",
+        "In the portrait, the white fold follows the slope of the breast pocket and picks up the pale stripes in the tie. Try folding the square to the width of your own pocket, then tuck it in until only a slim edge shows. Check it in a photograph taken from the front.",
+        "Trong ảnh chân dung, nếp khăn trắng nghiêng theo miệng túi ngực và cùng tông với các đường sọc sáng trên cà vạt. Hãy gấp khăn vừa với bề ngang miệng túi rồi đặt vào sao cho chỉ lộ một đường trắng mảnh. Bạn có thể chụp chính diện để xem lại cách phối."]
+    ],
+    related: ["/du-an/phoi-khan-tui-nguc/", "/cam-nang-may-do/trang-phuc-black-tie/", "/cam-nang-may-do/phu-kien-cho-suit/", "/san-pham/tuxedo-den-ve-sam/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/thu-khan-voi-co-ao-ban-rong/",
+    section: "womenswear",
+    labels: ["A scarf under a wide shirt collar", "Thử khăn quàng với cổ sơ mi bản rộng"],
+    title: "Wearing a Scarf with a Wide Shirt Collar | S.T Tailor",
+    description: "See the back and side of a long ivory shirt at a fitting. Use the collar fold and shoulder seam to position a scarf and check the knot when seated.",
+    summary: [
+      "In the mirror, a client spreads the collar of her long ivory shirt across the back of her neck. Folded down, the edge sits just above the shoulder yoke. Start with that view when trying a scarf under a broad collar.",
+      "Trước gương, khách dùng hai tay trải cổ chiếc sơ mi dài màu ngà ra sau gáy. Khi bẻ xuống, mép cổ nằm ngay trên đường ráp cầu vai. Bạn có thể soi từ góc này khi thử quàng khăn dưới cổ áo bản rộng."
+    ],
+    views: [
+      ["thu-ao-so-mi-dang-dai", "/media/2026/12/st-tailor-spreading-the-ivory-collar-at-the-mirror.webp", "/media/2026/12/st-tailor-ivory-shirt-collar-folded-down-at-the-mirror.webp"],
+      ["ao-so-mi-nu-dang-dai-mau-nga", "/media/2026/12/st-tailor-ivory-shirt-collar-and-cuffs-in-profile.webp"]
+    ],
+    details: [
+      ["A narrow fold at the nape", "Gấp khăn thành dải hẹp sau gáy",
+        "Lift the collar and lay the middle of your scarf along the fold. Turn the collar down and compare its edge with the seam across the shoulders. If the back of the collar rolls up, try spreading the layers of the scarf flatter at the nape.",
+        "Dựng cổ áo lên và đặt phần giữa khăn dọc theo đường bẻ cổ. Bẻ cổ xuống rồi so vị trí mép cổ với đường may ngang vai. Nếu cổ áo sau gáy bị cuộn lên, hãy thử dàn các lớp khăn cho phẳng hơn."],
+      ["Where the knot sits", "Vị trí nút thắt",
+        "Tie a loose knot between the collar points. Sit down and look towards your lap. If the knot touches your chin, move it a little lower. Check in the mirror whether one point has slipped under the scarf as you moved.",
+        "Thắt hờ một nút giữa hai đầu lá cổ. Ngồi xuống và cúi nhìn về phía đầu gối. Nếu nút thắt chạm cằm, hãy hạ nút xuống một chút. Soi gương để xem khi bạn cử động có đầu lá cổ nào bị luồn vào dưới khăn không."]
+    ],
+    related: ["/cam-nang-may-do/chon-co-ao-so-mi/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
     route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/tui-trong-dung-the-ghi-chu/",
     section: "fittings",
     labels: ["An inside pocket for a speaker’s cue cards", "Túi trong áo khoác để đựng thẻ ghi chú khi phát biểu"],

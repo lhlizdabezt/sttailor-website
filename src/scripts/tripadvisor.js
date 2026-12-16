@@ -12,6 +12,8 @@ const isEmbedded = window.parent !== window;
 widget.toggleAttribute("data-embedded", isEmbedded);
 let previousReady;
 let previousHeight;
+let previousCount;
+let reviewCount = 0;
 let previousUnavailable;
 let providerUnavailable = false;
 let hasReviews = false;
@@ -209,11 +211,13 @@ function shareReviewStatus(force = false) {
       return;
     }
   }
-  if (!force && ready === previousReady && height === previousHeight && unavailable === previousUnavailable) return;
+  const count = ready ? reviewCount : 0;
+  if (!force && ready === previousReady && height === previousHeight && unavailable === previousUnavailable && count === previousCount) return;
   previousReady = ready;
+  previousCount = count;
   previousHeight = height;
   previousUnavailable = unavailable;
-  window.parent.postMessage({ type: "st-tailor-tripadvisor-status", ready, height, unavailable }, location.origin);
+  window.parent.postMessage({ type: "st-tailor-tripadvisor-status", ready, height, unavailable, count }, location.origin);
 }
 
 window.addEventListener("message", (event) => {
@@ -405,6 +409,7 @@ function updateWidget() {
     }
   }
   const visibleReviews = titles.length;
+  reviewCount = visibleReviews;
   // Give assistive technology the visible count when the provider leaves
   // unpopulated rows between live reviews or reorders the list.
   titles.forEach(({ item }, index) => {

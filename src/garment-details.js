@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/du-an/chi-tiet-ve-va-lop-lot/nap-tui-do-va-vien-soc-xanh/",
+    section: "craft-and-style",
+    album: "jacket-linings",
+    labels: ["A pointed red pocket flap and blue striped welts", "Nắp túi đỏ nhọn và viền túi sọc xanh"],
+    title: "Inside Jacket Pockets in Red and Blue | S.T Tailor",
+    description: "Compare a pointed red flap inside a black jacket with blue striped welts on grey. See how much of a lining pattern will show around an inside pocket.",
+    summary: ["A red floral pattern runs from the pocket edge onto a pointed flap inside the black jacket. The grey jacket picks up a fine blue stripe twice, around the pocket and along the curved edge of the lining.", "Bên trong áo khoác đen, hoa văn đỏ xuất hiện cả ở viền túi lẫn nắp túi nhọn. Trên áo khoác xám, sọc xanh mảnh viền quanh miệng túi rồi lặp lại dọc theo mép cong của lớp lót."],
+    details: [
+      ["Where the motif falls",
+        "Cách đặt hoa trên nắp túi",
+        "Fold the lining sample into a point about the size of the red flap. Move the fold a few centimetres. You can centre a flower on the point or leave most of the flap plain, with just a few petals at the edge.",
+        "Gấp mẫu vải lót thành đầu nhọn cỡ nắp túi đỏ trong ảnh. Dịch nếp gấp vài xăng-ti-mét để chọn giữa hai cách đặt hoa. Bạn có thể để bông hoa ngay giữa đầu nhọn hoặc chỉ giữ vài cánh ở mép, chừa phần giữa trơn."],
+      ["A fine stripe beside the buttons",
+        "Sọc mảnh bên hai chiếc khuy",
+        "The two dark buttons make it easy to judge the scale of the stripes. To compare a quieter finish, lay a narrow strip of plain blue cloth over one welt and look at the open jacket from a step away.",
+        "Hai chiếc khuy sẫm màu giúp bạn dễ hình dung bề rộng của từng sọc. Muốn xem kiểu viền kín đáo hơn, hãy đặt một dải vải xanh trơn lên một mép viền túi rồi lùi một bước để nhìn tổng thể khi mở vạt áo."]
+    ],
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/du-an/thu-vien-vai/thu-hoa-tiet-lot-quanh-tui-trong/", "/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-xam-lot-hoa-van/"],
+    photoCollectionHeading: ["A folded point and two striped edges", "Đầu nắp túi gấp nhọn và hai mép viền sọc"],
+    photos: [
+      ["/media/2026/12/st-tailor-pointed-red-pocket-tab-in-black-jacket.webp",
+        "A pointed flap in red floral cloth hangs below the narrow inside pocket of a black jacket.",
+        "Nắp túi nhọn bằng vải hoa đỏ nằm dưới miệng túi trong hẹp của áo khoác đen."],
+      ["/media/2026/12/st-tailor-blue-striped-welts-and-twin-dark-buttons.webp",
+        "Blue and white stripes edge an inside pocket above two dark buttons and grey paisley lining.",
+        "Sọc xanh trắng viền miệng túi trong, phía dưới là hai khuy sẫm màu và lớp lót xám họa tiết paisley."]
+    ]
+  },
+  {
+    route: "/san-pham/quan-tay-xam-bac/dia-quan-va-mieng-tui-xeo/",
+    section: "shirts-and-trousers",
+    album: "trousers",
+    labels: ["Belt loops and slanted trouser pockets", "Đỉa quần và miệng túi xéo"],
+    title: "Belt Loops and Slanted Trouser Pockets | S.T Tailor",
+    description: "See where the side pocket meets the waistband on silver-grey and checked trousers. Try the pocket with your usual belt to check the angle and opening.",
+    summary: ["On the silver-grey trousers, a short belt loop sits just beside the first stitches of the side pocket. On the checked pair, the line of the pocket is easier to follow from the bottom up.", "Trên quần xám bạc, đỉa quần ngắn nằm sát những mũi chỉ đầu tiên của miệng túi bên. Với chiếc quần ca rô, bạn sẽ thấy rõ đường xéo hơn khi nhìn từ đầu dưới của miệng túi lên cạp."],
+    details: [
+      ["Try the belt you wear most",
+        "Thử với chiếc thắt lưng thường dùng",
+        "Thread the belt through the loop nearest the pocket. Fasten it at your usual hole, then slip your hand into the pocket. Your thumb should clear the belt without pushing up the waistband.",
+        "Luồn thắt lưng qua đỉa gần miệng túi nhất rồi cài ở lỗ bạn vẫn dùng. Thử cho tay vào túi xem ngón cái có vướng thắt lưng hoặc đẩy cạp quần lên không."],
+      ["Check the lower end while seated",
+        "Kiểm tra đầu dưới của miệng túi khi ngồi",
+        "Sit down with the pocket empty. If the lower end pulls across the thigh, show the tailor where you feel it. Try the same movement with your keys in place before settling on the opening length.",
+        "Để túi trống rồi ngồi xuống. Nếu đầu dưới của miệng túi kéo căng ngang đùi, hãy chỉ cho thợ may vị trí bạn thấy vướng. Thử lại với chùm chìa khóa trong túi trước khi chọn chiều dài miệng túi."]
+    ],
+    related: ["/san-pham/quan-tay-xam-bac/", "/san-pham/quan-tay-ca-ro-xam/mieng-tui-ben/", "/du-an/ben-trong-cap-quan-tay/", "/cam-nang-may-do/chon-cap-va-ly-quan-tay/"],
+    photoCollectionHeading: ["From the belt loop to the end of the pocket", "Từ đỉa quần đến cuối miệng túi"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-trouser-belt-loop-over-side-pocket.webp",
+        "A stitched pocket edge slopes down from the belt loop across the fine ribs of silver-grey trouser cloth.",
+        "Đường chỉ viền miệng túi chạy xéo từ đỉa quần xuống, cắt ngang những đường gân nhỏ trên vải quần xám bạc."],
+      ["/media/2026/12/st-tailor-belt-loop-and-slant-pocket-on-grey-checks.webp",
+        "The side pocket angles down beside a belt loop and the horizontal back pocket of grey checked trousers.",
+        "Miệng túi bên chạy xéo xuống cạnh đỉa quần và miệng túi sau nằm ngang trên chiếc quần tây ca rô xám."]
+    ]
+  },
+  {
+    route: "/du-an/phom-ao-khoac/duong-may-o-eo-lung-ao/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["How a jacket curves at the back waist", "Đường cong ở eo sau áo khoác"],
+    title: "The Back Waist of Two Suit Jackets | S.T Tailor",
+    description: "Follow the seams through the waist of navy and silver-grey jackets, then see what to check from the side and back at your next suit fitting.",
+    summary: ["Look just above the hips. On the navy jacket the outer edge curves in towards the waist. On the silver-grey jacket, a shadow beside the seam shows where the cloth begins to curve away again.", "Hãy nhìn ngay phía trên hông. Mép áo khoác navy cong vào ở eo. Trên áo xám bạc, phần bóng bên đường may cho thấy chỗ thân áo bắt đầu mở dần ra theo dáng hông."],
+    details: [
+      ["The outline from the side",
+        "Dáng áo khi nhìn nghiêng",
+        "Stand as you normally would, with the jacket fastened. Ask the tailor to pin a little more shape into one side. Compare both sides in the mirror before deciding how closely you want the waist to follow your back.",
+        "Cài khuy áo và đứng như thường ngày. Nhờ thợ may ghim thử cho eo áo ôm hơn một chút ở một bên. So hai bên trong gương để chọn độ ôm ở phần lưng dưới."],
+      ["Watch the cloth settle",
+        "Quan sát khi áo rủ xuống",
+        "Reach forward as if pulling out a chair, then let your arms fall. Ask someone to look at the seam from behind. If the hem stays caught above the hip, try the movement again with the pin removed.",
+        "Đưa tay ra trước như khi kéo ghế rồi buông tay xuống. Nhờ người đi cùng nhìn đường may từ phía sau. Nếu gấu áo vẫn mắc trên hông, hãy nhờ thợ tháo ghim rồi thử lại động tác ấy."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/duong-cat-va-chi-tiet-may/duong-giua-lung-va-nep-xe/", "/san-pham/ao-khoac-navy-ve-chu-k/duong-xe-va-phom-sau/", "/du-an/suit-ba-manh-xam-bac/nep-xe-khi-nang-tay/"],
+    photoCollectionHeading: ["The curve in navy and the seam in silver-grey", "Đường cong trên vải navy và đường may trên vải xám bạc"],
+    photos: [
+      ["/media/2026/12/st-tailor-curved-seam-above-navy-jacket-waist.webp",
+        "A long seam follows the inward curve of the navy jacket at the waist, with soft folds near the sleeve.",
+        "Đường may dài uốn vào ở eo sau áo khoác navy, gần tay áo có vài nếp vải mềm."],
+      ["/media/2026/12/st-tailor-silver-grey-back-seam-above-waist.webp",
+        "Fine horizontal ribs meet a curved seam at the back waist of a silver-grey jacket.",
+        "Những đường gân ngang nhỏ gặp đường may cong ở eo sau áo khoác xám bạc."]
+    ]
+  },
+  {
     route: "/san-pham/ao-ghi-le-den-hoa-tiet-nho/ve-ao-den-va-vien-co-xam-bac/",
     section: "suits-and-jackets",
     album: "tuxedo",

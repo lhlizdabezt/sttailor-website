@@ -1,5 +1,11 @@
 # Cloudflare production settings
 
+## Release capacity and compatibility
+
+The build stores fingerprinted images, originals, WebP fallbacks and social previews as static files. For photographs from November 2026 onward, the Worker can serve an unversioned AVIF address from its matching fingerprinted file. The build compares both files before omitting the duplicate. Keep the generated lookup under `artifacts/` available to Wrangler. All public page references use the static files.
+
+The Worker checks individual legacy upload paths from September 2026 onward against the original image before redirecting them. Check a valid image and a missing one together. Confirm the counts of static files, exact redirects and header rules before deployment. On landing pages, check that HTML advertises the stylesheet and anonymous Vietnamese font preload once each. Neither hint belongs on Markdown.
+
 On 13 December 2026 the zone began exposing the existing `Link` and `Retry-After` headers to anonymous cross-origin GET and HEAD requests at `/.well-known/search` when the service returns a plain-text, non-cacheable 429 or 503. The response rule excludes requests with cookies or authorization. Check with a credential-free browser request, retain the provider status and respect its retry interval. The 429 case was observed in production.
 
 The table records the production settings verified during the 28 November 2026 audit in Ho Chi Minh City.

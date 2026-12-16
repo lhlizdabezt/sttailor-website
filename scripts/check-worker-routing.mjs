@@ -604,6 +604,7 @@ test("canonical pages negotiate separate, cache-safe HTML and Markdown represent
       assert.ok(links.includes(`<${markdownUrl}>; rel="alternate"; type="text/markdown"`), accept);
       assert.ok(links.includes(discoveryGuideLink), accept);
       assert.match(links, /; rel=preload; as=style/, accept);
+      assert.match(links, /<\/fonts\/noto-sans-vi-[\w-]+\.woff2>; rel=preload; as=font; type="font\/woff2"; crossorigin/, accept);
     }
     assert.equal(await varied.text(), type === "text/markdown" ? `# ${heading}` : `<h1>${heading}</h1>`, accept);
   }
@@ -785,6 +786,32 @@ test("retired social preview URLs resolve to the current JPEGs for those photogr
   }
 });
 
+test("unversioned AVIF URLs reuse only their own verified image without an extra upload", async () => {
+  const aliases = Object.entries(JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url))));
+  assert.ok(aliases.length);
+  const images = JSON.parse(readFileSync(new URL("../dist/image-manifest.json", import.meta.url)));
+  const urls = new Set(Object.values(images).flatMap(image => image.responsive_avif?.map(item => item.src) ?? []));
+  for (const [alias, src] of aliases) {
+    assert.ok(urls.has(src));
+    assert.equal(alias, src.replace(/-[a-f0-9]{12}\.avif$/, ".avif"));
+    assert.ok(!existsSync(new URL("../dist" + alias, import.meta.url)));
+  }
+  for (const [alias, src] of [aliases[0], aliases.at(-1)]) {
+    for (const method of ["GET", "HEAD"]) {
+      const request = new Request("https://sttailor.com" + alias + "?ref=gallery", { method, headers: { Range: "bytes=0-1" } });
+      const response = await worker.fetch(request, { ASSETS: { fetch: async asset => {
+        assert.equal(asset.url, "https://sttailor.com" + src + "?ref=gallery");
+        assert.equal(asset.method, method);
+        assert.equal(asset.headers.get("Range"), "bytes=0-1");
+        return new Response(method === "HEAD" ? null : "ab", { status: 206, headers: { "Content-Type": "image/avif" } });
+      } } });
+      assert.equal(response.status, 206);
+      assert.equal(await response.text(), method === "HEAD" ? "" : "ab");
+      assert.doesNotMatch(response.headers.get("Cache-Control"), /immutable/);
+    }
+  }
+});
+
 test("the static release fits the redirect budget without wildcard redirects for missing images", async () => {
   const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
   const paths = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
@@ -792,6 +819,7 @@ test("the static release fits the redirect budget without wildcard redirects for
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
   assert.ok(redirects.size <= 2000);
   assert.ok(uploadRoutes.length + 7 <= 100);
+  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/09/*"));
   assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/11/*"));
   assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/12/*"));
   assert.ok(uploadRoutes.every(pattern => /^\/wp-content\/uploads\/\d{4}\/\d\d\/\*$/.test(pattern)));

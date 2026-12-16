@@ -3,6 +3,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
 import { recoveryRedirects } from "./recovery-redirects.mjs";
+import { pagePreloads } from "../src/critical-assets.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
 import { agentApiResponse, agentApiCatalogPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, agentApiCatalogLink, publicAgentFiles } from "../src/agent-discovery.js";
@@ -65,7 +66,7 @@ const guideAccess = `Access-Control-Allow-Origin: *
 const landingStyles = manifest.routes.filter(receivesRecoveryStylesheetHint);
 const styleHints = landingStyles.map(route => {
   const { href } = manifest.routeStyles[route];
-  return `${route}\n  Link: <${href}>; rel=preload; as=style`;
+  return `${route}\n  Link: ${pagePreloads(href)}`;
 }).join("\n\n");
 const headers = `/*
   X-Content-Type-Options: nosniff
