@@ -29,10 +29,9 @@
   margin: 0;
   padding: 4px 2px !important;
   align-items: center;
-  color: #fff8eb;
+  color: #411e21;
   text-align: center;
 }
-.st-site-header .st-site-nav a:focus-visible { outline-color: #fbe3b9; }
 @media (min-width: 360px) {
   .st-site-nav a, .st-site-nav a:visited { flex-basis: 33.333%; }
 }
