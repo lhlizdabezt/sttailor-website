@@ -819,7 +819,17 @@ test("the static release fits the redirect budget without wildcard redirects for
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
   const aliases = JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url)));
   const patterns = recoveryAvifRoutes(aliases);
-  assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + 7 <= 100);
+  const { retiredFilePatterns } = await import("./recovery-redirects.mjs");
+  assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + retiredFilePatterns.length + 7 <= 100);
+  for (const [from, to] of recoveryRedirects(routes, paths).aliases) {
+    if (!/\/index\.(html|md)\/$/.test(from)) continue;
+    assert.equal(redirects.get(from.slice(0, -1)), to);
+    assert.ok(retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2))));
+    assert.equal(redirects.has(from), false);
+    const res = await worker.fetch(new Request("https://sttailor.com" + from + "?ref=old"), env);
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("Location"), "https://sttailor.com" + to + "?ref=old");
+  }
   const matches = path => patterns.some(pattern => {
     const [start, end] = pattern.split("*");
     return path.startsWith(start) && path.endsWith(end);

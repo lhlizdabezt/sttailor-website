@@ -1448,7 +1448,8 @@ function transformAbout(html) {
           <p class="st-tripadvisor__status" role="status" aria-atomic="true"></p>
           <button class="st-tripadvisor__retry" type="button" hidden>Reload review preview<span lang="vi">Tải lại phần xem trước</span></button>
         </div>
-        <iframe class="st-tripadvisor__frame" data-src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <p id="st-review-keys" hidden>Use the arrow keys or type a few words from a title. Press Escape to move to the full reviews link.<span lang="vi">Dùng phím mũi tên hoặc gõ vài từ trong tiêu đề. Nhấn Esc để chuyển đến liên kết đọc đánh giá đầy đủ.</span></p>
+        <iframe class="st-tripadvisor__frame" data-src="${tripadvisorEmbedPath}" title="Recent Tripadvisor review titles for S.T Tailor / Tiêu đề đánh giá gần đây của S.T Tailor trên Tripadvisor" aria-describedby="st-review-keys" loading="lazy" width="500" height="282" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
         <template data-review-unavailable>The preview couldn’t load. You can still open the reviews on Tripadvisor.<span lang="vi">Chưa tải được phần xem trước. Bạn vẫn có thể mở Tripadvisor để đọc đánh giá.</span></template>
         <template data-review-offline>Preview unavailable while you’re offline. It will reload when you reconnect.<span lang="vi">Chưa xem được đánh giá khi mất kết nối. Phần xem trước sẽ tự tải lại khi có mạng.</span></template>
         <template data-review-loading>Loading the review preview…<span lang="vi">Đang tải phần xem trước…</span></template>
@@ -1633,6 +1634,9 @@ function enrichImageAttributes(html, { responsiveSizes, isGallery = false, isSto
     const gallerySizes = tag.match(/\sdata-gallery-sizes="([^"]+)"/);
     let output = gallerySizes ? tag.replace(gallerySizes[0], "") : tag;
     const isLeadImage = /\bfetchpriority="high"/i.test(output);
+    if (metadata.width * 5 >= metadata.height * 4 && /\bst-showcase__hero-image\b/.test(output)) {
+      output = output.replace(/<img\b/i, "<img data-natural-frame");
+    }
     if (!/\bwidth="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img width="${metadata.width}"`);
     if (!/\bheight="\d+"/i.test(output)) output = output.replace(/<img\b/i, `<img height="${metadata.height}"`);
     if (isLeadImage) output = output.replace(/\sdecoding="async"/i, "");
@@ -2384,11 +2388,11 @@ const privateVariables = new Map();
 // Keep aliases independent of the page so the fallback has the same meaning.
 const aliasLetters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const variableCounts = new Map();
-for (const [, name] of productionCss.matchAll(/var\((--st[\w-]+)/g)) {
+for (const [, name] of productionCss.matchAll(/var\((--(?:st|guide-|album-|showcase-)[\w-]+)/g)) {
   variableCounts.set(name, (variableCounts.get(name) ?? 0) + 1);
 }
 let aliasCounter = 0;
-const declarations = new Set([...productionCss.matchAll(/[{;](--st[\w-]+):/g)].map(match => match[1]));
+const declarations = new Set([...productionCss.matchAll(/[{;](--(?:st|guide-|album-|showcase-)[\w-]+):/g)].map(match => match[1]));
 const frequency = name => variableCounts.get(name) ?? 0;
 for (const name of [...declarations].sort((a,b) => frequency(b) - frequency(a))) {
   if (privateVariables.has(name) || externalVariables.has(name) ||
@@ -2400,7 +2404,7 @@ for (const name of [...declarations].sort((a,b) => frequency(b) - frequency(a)))
   } while (reservedVariables.has(alias) || externalVariables.has(alias));
   privateVariables.set(name, alias);
 }
-productionCss = productionCss.replace(/(var\(|[{;])(--st[\w-]+)(?=[,:)])/g,
+productionCss = productionCss.replace(/(var\(|[{;])(--(?:st|guide-|album-|showcase-)[\w-]+)(?=[,:)])/g,
   (_, prefix, name) => prefix + (privateVariables.get(name) ?? name));
 const fallbackCss = groupSiblingSelectors(productionCss);
 const fallbackStylesheetHref = fingerprintedAsset(stylesheetHref, fallbackCss);
@@ -2625,6 +2629,10 @@ Mỗi mục có đường dẫn đến trang cấp trên, ngày cập nhật và
 Search the English and Vietnamese captions locally. Each result links to the photograph in its album and the original image file. When present, the showcase field links to a garment or project page featuring that photograph.
 
 Tìm trong chú thích tiếng Việt và tiếng Anh. Mỗi kết quả có đường dẫn đến vị trí ảnh trong thư viện và tệp ảnh gốc. Nếu có, trường showcase dẫn đến bài giới thiệu sản phẩm hoặc dự án có ảnh đó.
+
+For a garment detail, match \`photos[].showcase\` to \`pages[].url\` and read the linked Markdown. Use \`photos[].url\` to show the exact photograph in its album. Check that both indexes have the same \`revision\` before combining results.
+
+Để tìm hiểu một chi tiết may, đối chiếu \`photos[].showcase\` với \`pages[].url\` rồi mở bài viết ở định dạng Markdown. Dùng \`photos[].url\` để xem đúng ảnh trong bộ sưu tập. Trước khi ghép kết quả, kiểm tra xem hai danh mục có cùng mã phiên bản \`revision\` hay không.
 
 The OpenAPI description also specifies the \`QUERY\` method. Send the search terms as UTF-8 plain text or in the \`q\` field of a JSON object.
 

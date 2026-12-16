@@ -39,6 +39,7 @@ function navigation(mobile) {
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
+    arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
     shortcut: () => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", preventDefault() {} })),
     resize(matches, beforeChange) {
       viewport.matches = matches;
@@ -47,6 +48,22 @@ function navigation(mobile) {
     }
   };
 }
+
+test("arrow navigation and resizing keep focus on a visible control", () => {
+  for (const key of ["ArrowUp", "ArrowDown"]) {
+    const menu = navigation(true);
+    menu.toggle.focus();
+    menu.arrow(key);
+    assert.equal(menu.activeElement, menu.link);
+    assert.equal(menu.nav.inert, false);
+    menu.resize(false);
+    menu.resize(true);
+    assert.equal(menu.activeElement, menu.toggle);
+    assert.equal(menu.nav.inert, true);
+    menu.resize(false);
+    assert.equal(menu.activeElement, menu.link);
+  }
+});
 
 test("mobile navigation closes only when keyboard focus leaves its controls", () => {
   const menu = navigation(true);

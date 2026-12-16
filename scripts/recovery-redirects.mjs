@@ -6,6 +6,10 @@ import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 // retired /wp-content/ paths take this route. All real photos stay static.
 const firstCheckedMonth = "2026/09";
 
+// Only malformed former file URLs with an extra final slash need the Worker.
+// Ordinary pages and their direct index.html and index.md links stay static.
+export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/"];
+
 // With 404-page handling, a missing static file can be answered before the
 // Worker sees it. Match only the old numeric width suffix, never the current
 // fingerprinted URL. The Worker still checks the complete path in its map.
@@ -34,7 +38,7 @@ export function recoveryRedirects(routes, mediaPaths) {
   }
   for (const [from, to] of aliases) {
     add(from.slice(0, -1), to);
-    add(from, to);
+    if (!retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2)))) add(from, to);
   }
   for (const route of routes) {
     if (route !== "/") add(route.slice(0, -1), route);

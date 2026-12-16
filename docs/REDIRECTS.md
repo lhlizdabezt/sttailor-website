@@ -6,6 +6,21 @@
 | `https://www.sttailor.com/*` | `https://sttailor.com/*` | 301 | Canonical hostname; preserves query string |
 | Published paths without their trailing slash or ending in `index.html` | Corresponding canonical page | 301 | Both serving modes preserve query parameters |
 | `/en/` | `/` | 301 | Retired language directory; the homepage is bilingual |
+| `/en/lien-he/` | `/lien-he/` | 301 | Retired page with a bilingual equivalent |
+| `/en/shop/` | `/san-pham/` | 301 | Retired page with a bilingual equivalent |
+| `/product/` | `/san-pham/` | 301 | Retired page with a bilingual equivalent |
+| `/en/dich-vu/` | `/dich-vu/` | 301 | Retired page with a bilingual equivalent |
+| `/our-services/` | `/dich-vu/` | 301 | Retired page with a bilingual equivalent |
+| `/danh-muc/dich-vu/` | `/dich-vu/` | 301 | Retired page with a bilingual equivalent |
+| `/danh-muc-san-pham/suit/` | `/dich-vu/suit-may-do/` | 301 | Retired page with a bilingual equivalent |
+| `/category/blog/` | `/cam-nang-may-do/` | 301 | Retired page with a bilingual equivalent |
+| `/product-category/somi/` | `/dich-vu/so-mi-may-do/` | 301 | Retired page with a bilingual equivalent |
+| `/product-category/quan-tay/` | `/dich-vu/quan-tay-may-do/` | 301 | Retired page with a bilingual equivalent |
+| `/product/double-breasted-blazer/` | `/san-pham/blazer-xanh-hai-hang-khuy/` | 301 | Retired page with a bilingual equivalent |
+| `/en/product/blazer-xanh-navy-2/` | `/san-pham/blazer-xanh-hai-hang-khuy/` | 301 | Retired page with a bilingual equivalent |
+| `/en/product/so-mi-trang/` | `/san-pham/so-mi-trang-co-mo-rong/` | 301 | Retired page with a bilingual equivalent |
+| `/en/product-category/phu-kien/` | `/cam-nang-may-do/phu-kien-cho-suit/` | 301 | Retired page with a bilingual equivalent |
+| `/en/trai-nghiem-san-pham-cua-khach-hang/` | `/gallery/chan-dung-khach-hang/` | 301 | Retired page with a bilingual equivalent |
 | `/en/gioi-thieu/` | `/gioi-thieu/` | 301 | Retired language directory |
 | `/about/` | `/gioi-thieu/` | 301 | Legacy English slug |
 | `/services/` | `/dich-vu/` | 301 | Legacy English slug |

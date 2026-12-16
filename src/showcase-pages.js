@@ -87,6 +87,106 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/so-mi-trang-co-mo-rong/khuy-cai-o-dau-la-co/",
+    section: "shirts-and-trousers",
+    labels: ["Shirt collars with and without buttoned points", "Cổ sơ mi có và không có khuy ở đầu lá cổ"],
+    title: "Button-Down or Open Shirt Collar with a Jacket? | S.T Tailor",
+    description: "Compare an open white collar under a black lapel with a lilac button-down worn with a tie. Try both open and fastened under your own jacket.",
+    summary: [
+      "On the white shirt, the edge of the black lapel covers the collar point. On the lilac shirt, a small button holds the point in view next to a pale blue tie. Which would you prefer on the days you leave the tie at home?",
+      "Ở sơ mi trắng, ve áo đen che đầu lá cổ. Trên sơ mi tím nhạt, một chiếc khuy nhỏ giữ đầu lá cổ ngay bên cà vạt xanh. Những hôm không đeo cà vạt, bạn thích kiểu nào hơn?"
+    ],
+    views: [
+      ["ve-sam-va-ve-chu-k", "/media/2026/12/st-tailor-black-lapel-checked-inner-shirt-collar.webp"],
+      ["cham-bi-xanh-va-hoa-tiet-hinh-hoc", "/media/2026/12/st-tailor-pale-blue-dotted-tie-and-lilac-button-down-collar.webp"]
+    ],
+    photoCollectionHeading: ["A button just below the tie knot", "Chiếc khuy bên dưới nút thắt cà vạt"],
+    details: [
+      ["Open the top button", "Mở khuy trên cùng",
+        "Wear the jacket you reach for most often. Undo the shirt at the neck, turn your head, then look straight ahead. If one point slips over the lapel, ask to try a slightly longer collar point before changing the width of the opening.",
+        "Hãy mặc chiếc áo khoác bạn hay dùng nhất. Mở khuy chân cổ sơ mi, quay đầu sang một bên rồi nhìn thẳng. Nếu đầu lá cổ trượt ra ngoài ve áo, hãy thử lá cổ dài hơn một chút trước khi đổi độ mở của cổ."],
+      ["Look at the curve beside the knot", "Xem độ cong của lá cổ bên nút thắt",
+        "With a button-down, fasten both points and tie your usual knot. Look from the side at the arc of cloth above each little button. Ask the tailor to pin one point a little higher or lower so you can compare the two curves in the mirror.",
+        "Với kiểu cổ có khuy ở hai đầu lá cổ, hãy cài cả hai khuy rồi thắt cà vạt như thường ngày. Nhìn nghiêng để thấy độ cong của lá cổ phía trên mỗi khuy. Nhờ thợ ghim thử một bên cao hoặc thấp hơn một chút để bạn so hai bên trong gương."]
+    ],
+    related: ["/san-pham/so-mi-trang-co-mo-rong/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/co-so-mi-bi-son/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/chon-ca-vat-du-phong/",
+    section: "client-work",
+    labels: ["A spare tie for a conference", "Chọn cà vạt dự phòng khi dự hội nghị"],
+    title: "Choosing a Spare Tie for a Conference | S.T Tailor",
+    description: "Try one spare tie with two conference shirts. Compare the knot at each collar, the pattern under a jacket and the colours in a group photograph.",
+    summary: [
+      "For a two-day conference, lay both shirts side by side and try the same tie against each one. On our showroom rail, a bold geometric print hangs between a plain blue tie and a pink one with fine stripes.",
+      "Khi chuẩn bị cho hội nghị hai ngày, hãy đặt hai sơ mi cạnh nhau rồi lần lượt ướm cùng một chiếc cà vạt lên mỗi áo. Trên giá tại nhà may, chiếc cà vạt họa tiết hình học nổi bật nằm giữa một chiếc xanh trơn và một chiếc hồng sọc mảnh."
+    ],
+    views: [
+      ["tu-ke-vai-den-gia-treo", "/media/2026/12/st-tailor-navy-geometric-and-pink-striped-ties.webp"],
+      ["ca-vat-va-khan-vang", "/media/2026/12/st-tailor-geometric-tie-on-a-fine-striped-shirt.webp"]
+    ],
+    photoCollectionHeading: ["A geometric tie over fine stripes", "Cà vạt hình học trên nền sơ mi sọc mảnh"],
+    details: [
+      ["Start with the narrower collar", "Thử với cổ áo mở hẹp hơn trước",
+        "Tie the knot you normally wear. If the collar tips lift away from the shirt, try a lighter tie or a smaller knot. Then change shirts. Check that the knot still covers the top button when the collar opens wider.",
+        "Thắt cà vạt theo kiểu bạn thường dùng. Nếu hai đầu lá cổ vểnh lên, hãy thử cà vạt mỏng hơn hoặc thắt nút nhỏ hơn. Sau đó đổi sơ mi. Với chiếc áo có cổ mở rộng hơn, hãy xem nút thắt có còn che được khuy trên cùng không."],
+      ["Compare the colours at a distance", "So màu từ xa",
+        "Button the jacket and step back from the mirror. On the striped shirt in the photograph, the small checks of colour are more visible than the shirt stripes. If your delegation has chosen a shared tie for the official portrait, pack that one separately and keep the spare for other sessions.",
+        "Cài khuy áo khoác rồi lùi xa gương. Trong ảnh, các ô màu nhỏ trên cà vạt nổi bật hơn sọc mảnh của sơ mi. Nếu đoàn đã chọn một mẫu cà vạt chung để chụp ảnh chính thức, hãy để riêng chiếc đó và dành chiếc dự phòng cho các phiên họp khác."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/chon-so-mi-va-quan-du-phong/", "/cam-nang-may-do/phu-kien-cho-suit/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-nu-mau-nga-ru-cheo/chon-cap-quan-duoi-lai-ren/",
+    section: "womenswear",
+    labels: ["A smooth waistband under a lace hem", "Chọn cạp quần phẳng dưới lai áo viền ren"],
+    title: "Trouser Waistbands Under a Draped Ivory Top | S.T Tailor",
+    description: "See where an ivory lace hem crosses dark trousers. Compare a plain waistband and a belt loop at the hip before choosing trousers for a draped top.",
+    summary: [
+      "The ivory top sweeps from the right hip to the left thigh. At the higher hip, look for the outline of a belt loop or a raised fastening under the cloth.",
+      "Lai áo màu ngà buông chéo từ hông phải xuống đùi trái. Ở bên lai cao hơn, hãy xem đỉa quần hoặc khuy cạp có in hằn qua lớp vải không."
+    ],
+    views: [
+      ["phoi-ren-voi-quan-ong-rong", "/media/2026/12/st-tailor-ivory-lace-over-wide-leg-trousers-from-behind.webp"],
+      ["treo-quan-bang-kep-hoac-thanh-ngang", "/media/2026/12/st-tailor-grey-trouser-waistband-over-a-display-bar.webp"]
+    ],
+    photoCollectionHeading: ["The extra layer at a belt loop", "Lớp vải nhô lên ở đỉa quần"],
+    details: [
+      ["Check the fabric above the lace", "Quan sát lớp vải phía trên viền ren",
+        "Turn sideways to a window. Where a shadow interrupts a soft fold, lift the top just enough to see what lies beneath. The grey trousers in the close-up show how the end of a belt loop adds a second layer at the waistband.",
+        "Đứng nghiêng bên cửa sổ. Nếu có bóng gợn giữa nếp rủ, hãy nhấc nhẹ vạt áo để xem chi tiết nào nằm bên dưới. Ảnh cận chiếc quần xám cho thấy phần đầu đỉa tạo thêm một lớp vải ngay mép cạp."],
+      ["Try the trousers without a belt", "Thử quần khi không đeo thắt lưng",
+        "Sit down and stand up again without smoothing the top. If the waistband stays in place and the lace falls freely, a plain band may be enough. If you need a belt, bring it to the fitting so the tailor can position the loops clear of the most delicate part of the hem.",
+        "Ngồi xuống rồi đứng dậy, để vạt áo tự buông. Nếu cạp vẫn vừa vặn và ren không vướng, bạn có thể chọn cạp trơn. Nếu cần đeo thắt lưng, hãy mang theo khi thử để thợ đặt đỉa cách phần ren mảnh nhất ở lai áo."]
+    ],
+    related: ["/san-pham/ao-nu-mau-nga-ru-cheo/", "/du-an/thu-quan-ong-rong-nu/", "/du-an/so-mi-xanh-o-liu-khi-mac/thu-dia-quan-voi-that-lung/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/thu-ao-khi-nang-ly/",
+    section: "fittings",
+    labels: ["A jacket fitting for a wedding toast", "Thử áo khoác khi nâng ly trong tiệc cưới"],
+    title: "A Suit Fitting for a Wedding Toast | S.T Tailor",
+    description: "Practise rising from a chair, turning to the couple and raising a glass at a suit fitting. Check the jacket vents, collar and cuffs as you move.",
+    summary: [
+      "Before you raise a glass, you usually stand up and turn towards the couple. Two fitting photographs show those movements separately, from leaning forward in an ivory jacket to turning in a dark one.",
+      "Trước khi nâng ly chúc mừng đôi uyên ương, bạn thường phải đứng dậy và xoay người về phía cô dâu chú rể. Hai bức ảnh thử đồ ghi lại từng động tác, từ cúi người trong áo màu ngà đến xoay người trong áo sẫm màu."
+    ],
+    views: [
+      ["than-ao-khi-ngoi-cui-nguoi", "/media/2026/12/st-tailor-ivory-jacket-as-seated-client-leans-forward.webp"],
+      ["than-sau-khi-xoay-nguoi", "/media/2026/12/st-tailor-dark-suit-at-a-turn-with-arms-apart.webp"]
+    ],
+    photoCollectionHeading: ["The side vent during a turn", "Đường xẻ bên khi xoay người"],
+    details: [
+      ["Rise from a dining chair", "Đứng dậy từ ghế bàn tiệc",
+        "Sit with the jacket open. Lean forward, stand up and leave the hem alone for a moment. If a vent catches on the chair or folds under at the hip, repeat the movement with the tailor looking from the side.",
+        "Ngồi xuống và mở khuy áo khoác. Hơi cúi về trước rồi đứng dậy, khoan kéo lại gấu áo. Nếu đường xẻ vướng vào ghế hoặc gập vào trong ở hông, hãy làm lại động tác để thợ quan sát từ bên cạnh."],
+      ["Turn towards the couple", "Xoay người về phía cô dâu chú rể",
+        "Hold an empty glass at chest height. Turn and raise it as you would at the table. If you will also hold a microphone, try the gesture with both elbows bent. Check whether the back collar lifts and how far the shirt cuff slides out on each side.",
+        "Cầm một chiếc ly rỗng ngang ngực. Xoay người và nâng ly như khi dự tiệc. Nếu tay kia còn cầm micro, hãy thử co cả hai khuỷu tay. Nhờ thợ xem cổ sau của áo khoác có bị nhấc lên không và măng sét mỗi bên lộ ra bao nhiêu."]
+    ],
+    related: ["/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/", "/du-an/thu-mang-set-voi-tay-ao-khoac/"]
+  }),
+  illustratedStudy({
     route: "/du-an/trang-phuc-may-do-len-anh/thu-suit-chup-anh-ho-so/",
     section: "client-work",
     labels: ["A suit for a professional headshot", "Thử suit để chụp ảnh hồ sơ"],

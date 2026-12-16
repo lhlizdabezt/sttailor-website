@@ -11,7 +11,8 @@ if (showroomMap) {
   // A direct link to the pin signals intent. Promote the existing embed
   // without replacing it or losing a zoom level chosen by the visitor.
   function revealPin() {
-    if (showroomMap.closest("#st-showroom-map") && location.hash === "#st-showroom-map") {
+    if (showroomMap.closest("#st-showroom-map") &&
+        ["#st-showroom-map", "#st-showroom-map-directions", "#st-showroom-pin"].includes(location.hash)) {
       showroomMap.fetchPriority = "auto";
       showroomMap.loading = "eager";
     }
@@ -424,6 +425,13 @@ if (toggle && nav) {
       setOpen(false, true);
       return;
     }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    if (mobile.matches && document.activeElement === toggle && ["ArrowDown", "ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      setOpen(true);
+      links.at(event.key === "ArrowDown" ? 0 : -1)?.focus();
+      return;
+    }
     if (!isOpen() || !links.includes(document.activeElement)) return;
     const current = links.indexOf(document.activeElement);
     let next = current;
@@ -439,7 +447,10 @@ if (toggle && nav) {
   // A tap after a resize can precede delivery of the media query event.
   // Keep a menu that was already opened in the new layout.
   mobile.addEventListener("change", () => {
-    if (lastLayout !== mobile.matches) setOpen(false);
+    if (lastLayout === mobile.matches) return;
+    const focused = document.activeElement;
+    setOpen(false, mobile.matches && links.includes(focused));
+    if (!mobile.matches && focused === toggle) links[0]?.focus();
   });
   setOpen(false);
 }

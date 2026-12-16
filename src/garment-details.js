@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/du-an/chi-tiet-so-mi-may-do/mau-khuy-tren-so-mi-do-va-trang/",
+    section: "craft-and-style",
+    album: "shirts-trousers",
+    labels: ["Choosing buttons for red and white shirts", "Chọn màu khuy cho sơ mi đỏ và trắng"],
+    title: "Shirt Buttons on Patterned and Plain Cloth | S.T Tailor",
+    description: "Compare a glossy button on a crimson patterned shirt with a pale one on a white placket. See how thread colour and reflected light affect the choice.",
+    summary: ["The rim of the red button catches a sliver of light. The thread through its four holes stays almost the same colour as the swirls around it. On the white shirt, a small shadow under the button makes its outline easier to see.", "Viền khuy đỏ ánh lên một vệt sáng mảnh. Sợi chỉ xuyên qua bốn lỗ khuy gần như cùng màu với những đường vân xoáy xung quanh. Trên sơ mi trắng, bóng đổ dưới khuy làm nổi rõ dáng tròn của chiếc khuy."],
+    details: [
+      ["A button against a swirl",
+        "Đặt khuy lên từng mảng hoa văn",
+        "Move a loose button from the centre of a swirl to the dark line at its edge. On this shirt the pattern changes several times along the placket. Try the button against both shades before choosing the thread.",
+        "Thử đặt khuy vào giữa một vòng xoáy rồi dịch ra đường viền sẫm màu. Dọc nẹp áo, sắc vải thay đổi theo từng mảng hoa văn. Hãy xem chiếc khuy trên cả hai nền màu trước khi chọn chỉ đính."],
+      ["The surface of a white button",
+        "Độ bóng của khuy trắng",
+        "Fold the shirting to the thickness of the finished placket. Lay a glossy button and a matt one on the fold and turn towards a window. Compare them again at arm’s length, where the row of buttons will be seen as a whole.",
+        "Gấp vải sơ mi cho dày bằng nẹp áo khi may xong. Đặt một khuy bóng và một khuy mờ lên nếp gấp rồi xoay về phía cửa sổ. Đưa mẫu ra xa một tầm tay để hình dung cả hàng khuy khi mặc."]
+    ],
+    related: ["/du-an/chi-tiet-so-mi-may-do/", "/san-pham/so-mi-do-tham-hoa-tiet/nep-khuy-va-van-xoay/", "/san-pham/so-mi-trang-co-dung/co-nep-khuy-va-lai-ao/", "/san-pham/so-mi-hong-nhat-soc-min/nep-khuy-va-soc-doc/"],
+    photoCollectionHeading: ["Two four-hole buttons in the light", "Hai chiếc khuy bốn lỗ dưới ánh sáng"],
+    photos: [
+      ["/media/2026/12/st-tailor-red-shirt-button-over-dark-swirls.webp",
+        "Light glints off a four-hole button sewn with red thread among dark swirls on a crimson shirt.",
+        "Ánh sáng phản chiếu trên khuy bốn lỗ đính bằng chỉ đỏ giữa những đường vân xoáy sẫm màu của sơ mi đỏ thẫm."],
+      ["/media/2026/12/st-tailor-pale-four-hole-button-on-white-shirt-placket.webp",
+        "A pale button casts a short shadow beside a straight row of white stitches on the shirt placket.",
+        "Chiếc khuy màu nhạt đổ bóng bên hàng mũi chỉ trắng thẳng tắp trên nẹp sơ mi."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-ve-va-lop-lot/goc-ve-tren-ao-xam-va-navy/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Where the collar meets the lapel", "Góc nối giữa cổ và ve áo"],
+    title: "Notch Lapels on a Navy Jacket and a Grey Coat | S.T Tailor",
+    description: "Look at the angle between collar and lapel on a navy jacket and a pale grey coat. Compare the effect of a shirt collar and a glimpse of patterned lining.",
+    summary: ["The navy jacket is turned away just far enough to see the collar curve around the neck. A short seam meets the notch beside the shirt collar. On the pale grey coat, a triangular shadow outlines the same detail.", "Nhìn nghiêng chiếc áo khoác navy, bạn sẽ thấy cổ áo ôm theo gáy. Đường ráp ngắn dừng ở góc ve chữ K, ngay cạnh cổ sơ mi. Trên áo khoác xám nhạt, một khoảng bóng hình tam giác làm nổi rõ góc ve."],
+    details: [
+      ["Look across the shoulder",
+        "Nhìn từ phía vai áo",
+        "Follow the outer edge of the navy collar towards the front. The cloth changes direction twice before the lapel buttonhole comes into view. Turn slightly at the fitting to see how high the notch sits beside your shirt collar.",
+        "Lần theo mép ngoài cổ áo navy về phía trước, bạn sẽ thấy hai chỗ gấp góc trước khi đến khuyết ve. Khi thử áo, hãy xoay nhẹ người để nhìn độ cao của góc ve so với cổ sơ mi."],
+      ["Try the coat open",
+        "Thử áo khoác khi mở khuy",
+        "With the grey coat open, the pale lapel frames a strip of blue patterned lining. Try it over the neckline you wear most often. A round neck leaves a different space inside the lapels from a shirt with a tall collar.",
+        "Khi mở khuy áo khoác xám, bên trong ve áo sáng màu lộ ra một dải lót xanh có hoa văn. Hãy thử cùng kiểu cổ áo bạn thường mặc. Khoảng hở giữa hai ve sẽ thay đổi khi bạn đổi từ áo cổ tròn sang sơ mi có chân cổ cao."]
+    ],
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/san-pham/ao-khoac-xam-dang-dai/", "/du-an/chi-tiet-ve-va-lop-lot/ve-sam-va-ve-chu-k/", "/du-an/phoi-co-so-mi-voi-ve-ao/"],
+    photoCollectionHeading: ["The notch from the side and the front", "Góc ve nhìn nghiêng và nhìn từ trước"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-notch-and-lapel-buttonhole-in-profile.webp",
+        "The notch on a navy jacket sits above a dark lapel buttonhole, between a pale shirt collar and a curved shoulder.",
+        "Góc ve chữ K trên áo khoác navy nằm trên khuyết ve sẫm màu, giữa cổ sơ mi sáng màu và đường cong vai áo."],
+      ["/media/2026/12/st-tailor-notched-grey-coat-lapel-beside-blue-lining.webp",
+        "A triangular shadow marks the notch of a pale grey coat beside a narrow strip of blue patterned lining.",
+        "Bóng hình tam giác ở góc ve áo khoác xám nhạt, bên cạnh dải lót xanh có hoa văn."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-ve-chu-k/duong-cong-tren-lop-lot-paisley/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["Grey paisley at the edge of the jacket", "Họa tiết paisley bên mép áo khoác xám"],
+    title: "Grey Paisley Lining and Striped Jacket Piping | S.T Tailor",
+    description: "See the striped piping and curved hem of a grey notch-lapel jacket. Compare a small section of paisley with the larger pattern inside the open front.",
+    summary: ["A fine striped trim traces the curve between plain grey cloth and a paisley lining. Further down, a second curve follows the rounded front of the jacket. The two views show how much of the motif fits inside each edge.", "Đường viền sọc mảnh uốn theo chỗ tiếp giáp giữa vải xám trơn và lớp lót paisley. Phía dưới, mép lót lượn theo góc vạt áo bo tròn. Qua hai ảnh, bạn có thể thấy phần hoa văn còn lại ở mỗi mép vải."],
+    details: [
+      ["A narrow line of colour",
+        "Một đường viền mảnh",
+        "Look closely at the piping above the largest teardrop. The pale diagonal stripes show against both greys. If you prefer a softer edge, ask to see a plain grey trim beside the striped one.",
+        "Nhìn kỹ đường viền phía trên họa tiết hình giọt nước lớn nhất, bạn sẽ thấy các sọc chéo sáng màu nổi trên cả hai sắc xám. Nếu thích đường viền dịu hơn, bạn có thể nhờ thợ đặt mẫu viền xám trơn cạnh mẫu sọc để so sánh."],
+      ["Make room for the full motif",
+        "Xem trọn một họa tiết",
+        "When choosing paisley, open the sample far enough to see a whole teardrop and the smaller leaves around it. Lay the jacket cloth over one corner. Shifting the sample a little changes which details appear along the curve.",
+        "Khi chọn vải lót paisley, hãy mở rộng mẫu để thấy trọn một hình giọt nước cùng những chiếc lá nhỏ xung quanh. Đặt vải may áo khoác lên một góc mẫu rồi dịch nhẹ để xem những chi tiết nào hiện ra dọc đường cong."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ve-chu-k/", "/san-pham/ao-khoac-xam-ve-chu-k/vien-soc-va-lot-paisley/", "/du-an/chi-tiet-ve-va-lop-lot/nap-tui-do-va-vien-soc-xanh/", "/cam-nang-may-do/chon-lot-ao-khoac/"],
+    photoCollectionHeading: ["From the piping to the hem", "Từ đường viền đến lai áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-striped-piping-over-grey-paisley-lining.webp",
+        "Narrow striped piping curves between the plain grey facing and the dark outlines of a paisley lining.",
+        "Đường viền sọc mảnh uốn giữa nẹp áo xám trơn và những nét sẫm màu của họa tiết paisley trên vải lót."],
+      ["/media/2026/12/st-tailor-paisley-curve-at-the-grey-jacket-hem.webp",
+        "A large paisley teardrop and small leaves fill the rounded lower corner inside a grey jacket.",
+        "Họa tiết giọt nước lớn cùng những chiếc lá nhỏ trải trên góc vạt bo tròn phía trong áo khoác xám."]
+    ]
+  },
+  {
+    route: "/du-an/duong-cat-va-chi-tiet-may/khuy-eo-va-khuyet-duoi-ao-navy/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Two buttonholes on a navy jacket", "Hai khuyết khuy trên thân áo khoác navy"],
+    title: "Navy Suit Waist Button and Lower Buttonhole | S.T Tailor",
+    description: "Compare the fastened waist and the open lower buttonhole of a navy jacket. See the rounded eye, the bar of thread and how the front falls below the waist.",
+    summary: ["The lapels meet below a geometric tie, just above the fastened waist button. A little further down, the second buttonhole is open. Here you can see the stitching that the upper button conceals.", "Hai ve áo gặp nhau dưới cà vạt họa tiết hình học, ngay phía trên chiếc khuy đang cài ở eo. Khuyết thứ hai ngay bên dưới được để mở. Ở đây, bạn có thể nhìn rõ những mũi thùa mà chiếc khuy phía trên đã che đi."],
+    details: [
+      ["The eye and the bar",
+        "Đầu tròn và mũi chặn",
+        "On this jacket the eye of the lower buttonhole faces the edge of the front. At the opposite end, a short bar of thread crosses the opening. Look back at the fastened button to see how little of that stitching shows.",
+        "Trên chiếc áo này, đầu tròn của khuyết dưới hướng ra mép vạt. Ở đầu còn lại, một hàng mũi chặn ngắn nằm ngang đường xẻ khuyết. Nhìn lại chiếc khuy đã cài, bạn sẽ thấy chỉ còn một đoạn thùa nhỏ lộ ra ngoài."],
+      ["Check the front while standing",
+        "Xem hai vạt áo khi đứng",
+        "At the fitting, fasten the waist button and leave the lower one open as shown. Let your arms fall naturally. Look at the space between the fronts below the button and show the tailor where you would like them to part.",
+        "Khi thử áo, bạn hãy cài khuy eo và để mở khuy dưới như trong ảnh. Buông hai tay tự nhiên, nhìn khoảng hở giữa hai vạt bên dưới chiếc khuy đã cài rồi chỉ cho thợ vị trí bạn muốn hai vạt bắt đầu tách ra."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/duong-cat-va-chi-tiet-may/ve-ao-va-khuyet-khuy/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/buoi-thu-suit-navy/cai-khuy-va-dua-tay-ve-truoc/"],
+    photoCollectionHeading: ["The fastened waist and the open buttonhole", "Khuy eo đã cài và khuyết dưới để mở"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-waist-button-below-a-geometric-tie.webp",
+        "A dark four-hole button fastens the navy jacket just below the lapels and a multicoloured geometric tie.",
+        "Khuy bốn lỗ sẫm màu cài hai vạt áo khoác navy ngay dưới ve áo và cà vạt họa tiết hình học nhiều màu."],
+      ["/media/2026/12/st-tailor-lower-keyhole-buttonhole-on-navy-jacket.webp",
+        "The lower buttonhole on the navy jacket has a rounded eye near the front edge and a short bar of thread at the other end.",
+        "Khuyết dưới của áo khoác navy có đầu tròn gần mép vạt và một hàng mũi chặn ngắn ở đầu kia."]
+    ]
+  },
+  {
     route: "/du-an/thu-mang-set-voi-tay-ao-khoac/mau-chi-va-khuy-tay-ao/",
     section: "fittings",
     album: "jacket-craft",

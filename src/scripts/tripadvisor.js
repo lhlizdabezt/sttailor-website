@@ -64,6 +64,16 @@ function findPhrase(choices, text) {
         i > 0 && i + words.length <= list.length && matches(reviewTerms.get(link), i, partial)));
     if (found) return found;
   }
+  // A visitor may remember only “checking fit” or “đường tay áo”.
+  // Try ordered words last, so a contiguous match always wins.
+  return choices.find(link => {
+    const terms = reviewTerms.get(link);
+    let next = 0;
+    for (let i = 0; i < terms.exact.length; i++) {
+      if (terms[fields[next]][i].startsWith(words[next]) && ++next === words.length) return true;
+    }
+    return false;
+  });
 }
 
 // The provider can disable a link or its entire row while refreshing.

@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/co-so-mi-bi-son/",
+    source: "GuideWornShirtCollar.html",
+    labels: ["A worn shirt collar", "Cổ sơ mi bị sờn"],
+    title: "Can a Worn Shirt Collar Be Replaced? | S.T Tailor",
+    description: "Check the fold, collar band and neckline of a favourite shirt. See what to bring to S.T Tailor to discuss a new collar in matching or contrasting cloth.",
+    descriptionVi: "Kiểm tra nếp gập, chân cổ và đường ráp cổ sơ mi khi áo bị sờn. Xem cần mang gì đến S.T Tailor nếu muốn thay cổ cùng màu hoặc khác màu.",
+    image: "/media/2026/11/st-tailor-shirt-collar-and-cuff-samples.webp",
+    imageAlt: "White shirt collar and cuff samples on a stone shelf, showing the button positions | Mẫu cổ áo và măng sét sơ mi trắng trên kệ đá, thấy rõ vị trí các khuy"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/quan-tay-co-hai-duong-ly/",
+    source: "GuideDoubleTrouserCrease.html",
+    labels: ["Two creases on one trouser leg", "Một ống quần có hai đường ly"],
+    title: "Two Creases After Pressing Suit Trousers | S.T Tailor",
+    description: "If two lines run down one trouser leg after pressing, compare them in side light. See what to photograph and when to bring the trousers to a tailor.",
+    descriptionVi: "Nếu một ống quần tây có hai đường ly sau khi ủi, hãy quan sát dưới ánh sáng chiếu nghiêng. Xem cách chụp ảnh và khi nào nên mang quần đến nhà may.",
+    image: "/media/2026/12/st-tailor-green-trouser-crease-at-side.webp",
+    imageAlt: "A single crease down a dark green trouser leg with the wearer’s hand in the side pocket | Một đường ly dọc ống quần xanh lá đậm khi khách đặt tay trong túi bên"
+  },
+  {
     route: "/cham-soc-khach-hang/mang-suit-khi-di-xa/gap-so-mi-le-phuc/",
     source: "GuidePackingDressShirt.html",
     labels: ["Packing a pleated dress shirt", "Xếp sơ mi lễ phục có ly vào vali"],
