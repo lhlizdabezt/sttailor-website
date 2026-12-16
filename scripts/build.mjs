@@ -1665,7 +1665,7 @@ function enrichImageAttributes(html, { responsiveSizes, isGallery = false, isSto
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);
       let avifCandidates = [];
-      // A story may show the same detail larger than its Gallery tile. Keep
+      // Editorial pages may show the same detail larger than its Gallery tile. Keep
       // the full WebP range, offering AVIF only when every width is smaller.
       const storyPhoto = isStory && !isLeadImage && Boolean(lazyAuto);
       if (galleryTile || storyPhoto || (isShowcaseCard && !isLeadImage)) {
@@ -1865,7 +1865,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(anchorPhotographs(markup)) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
-    isGallery, isStory: Boolean(showcasePage?.summary)
+    isGallery, isStory: Boolean(showcasePage?.summary) || route === "/gioi-thieu/" || route === "/bang-gia/"
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;

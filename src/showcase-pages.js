@@ -87,6 +87,102 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/khach-hang-quoc-te/thu-suit-duoi-ao-tot-nghiep/",
+    section: "client-work",
+    labels: ["A suit under a graduation gown", "Thử suit bên trong áo tốt nghiệp"],
+    title: "Fitting a Suit Under a Graduation Gown | S.T Tailor",
+    description: "Ordering a graduation suit in Ho Chi Minh City? Check the shirt collar under your gown and try the dark two-piece suit on its own for family portraits.",
+    summary: [
+      "The white collar and cuffs stand out against this dark two-piece suit. A graduation gown may cover most of the jacket, leaving just the shirt, tie and trouser hems in view. Plan for the family photographs after you take off the gown, too.",
+      "Cổ áo và măng sét trắng nổi bật trên nền bộ suit hai mảnh tối màu. Khi khoác áo tốt nghiệp, có thể bạn chỉ còn thấy một phần sơ mi, cà vạt và lai quần. Hãy tính cả lúc chụp ảnh gia đình sau khi cởi áo tốt nghiệp."
+    ],
+    views: [
+      ["suit-hai-manh-toi-mau", "dark-two-piece-suit-three-quarter", "dark-two-piece-suit-front-brown-shoes", "dark-two-piece-suit-profile"]
+    ],
+    photoCollectionHeading: ["The collar and cuffs with the jacket fastened", "Cổ áo và măng sét khi cài khuy áo khoác"],
+    details: [
+      ["What the gown leaves in view", "Phần trang phục lộ ra dưới áo tốt nghiệp",
+        "If your gown is waiting for you back home, bring a photograph of the front to your fitting in Ho Chi Minh City. Check the university’s dress code before choosing an open collar like the one shown here. If you need a tie, fasten the collar and compare the knot with the opening in the photograph.",
+        "Nếu về nước mới nhận áo tốt nghiệp, bạn hãy mang theo ảnh chụp chính diện mẫu áo của trường khi đến thử đồ tại TP.HCM. Xem quy định trang phục trước khi chọn cách mở khuy cổ như trong ảnh. Nếu trường yêu cầu đeo cà vạt, hãy cài khuy cổ rồi thắt thử để xem nút thắt nằm ở đâu so với khoảng hở trước ngực áo tốt nghiệp."],
+      ["Try a portrait with the diploma", "Thử tư thế chụp ảnh cùng bằng tốt nghiệp",
+        "With the gown off, hold a folder at the height you would hold your diploma. Leave the jacket fastened for one photograph, then open it for another. Compare the lapels and the shirt cuffs in both. If a sleeve catches on your watch, show the tailor while you still have the folder in hand.",
+        "Cởi áo tốt nghiệp rồi cầm một bìa hồ sơ ngang tầm bạn định nâng bằng khi chụp ảnh. Chụp một tấm khi cài khuy áo khoác và một tấm khi mở khuy. So dáng ve áo và phần măng sét lộ ra trong hai ảnh. Nếu tay áo vướng đồng hồ, hãy giữ nguyên tư thế cầm bìa để thợ may xem."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/cam-nang-may-do/thu-do-khi-du-lich/", "/cham-soc-khach-hang/mang-suit-khi-di-xa/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-khi-trao-ky-niem-chuong/",
+    section: "client-work",
+    labels: ["Presenting an award at a conference", "Thử áo khi trao kỷ niệm chương tại hội nghị"],
+    title: "A Jacket Fitting for a Conference Award | S.T Tailor",
+    description: "For a conference award presentation, rehearse the handover with a folder. Check the back of the jacket as you reach and the cuffs as you turn for a photo.",
+    summary: [
+      "The client in the navy jacket bends both elbows and the side vent stays closed. To present an award, you reach farther forward. Try the gesture with a folder about the size of the plaque so the tailor can watch the back of the jacket.",
+      "Trong buổi thử áo khoác xanh navy, khách gập cả hai khuỷu tay và đường xẻ bên vẫn khép. Khi trao kỷ niệm chương, người trao cần đưa tay ra xa hơn. Một bìa hồ sơ rộng bằng kỷ niệm chương sẽ giúp thợ may quan sát thân áo khi bạn vươn tay."
+    ],
+    views: [
+      ["hai-tay-dat-truoc-eo", "/media/2026/12/st-tailor-navy-jacket-vent-at-rest.webp", "/media/2026/12/st-tailor-navy-jacket-arms-at-front.webp"],
+      ["chinh-vai-ao-xam-bac", "silver-grey-three-piece-back-fitting", "silver-grey-jacket-sleeve-finish"]
+    ],
+    details: [
+      ["Rehearse the handover in pairs", "Thử động tác trao và nhận cùng một người khác",
+        "Stand as far apart as you expect to be on stage. Hold the folder by its lower corners and offer it to the other person. If you feel a pull across your back, step closer and try again. Keep your feet where the organiser needs them for the photograph and show the tailor where the cloth feels tight.",
+        "Hai người đứng cách nhau một khoảng như dự kiến trên sân khấu. Cầm hai góc dưới của bìa hồ sơ rồi đưa về phía người nhận. Nếu thấy căng ngang lưng, hãy bước lại gần hơn và thử lần nữa. Sau đó đứng đúng vị trí ban tổ chức dành cho phần chụp ảnh và chỉ cho thợ may chỗ áo còn căng."],
+      ["Turn towards the camera together", "Cùng xoay về phía máy ảnh",
+        "Each person now holds one side of the folder. Turn together, keeping the face of the award towards the camera. One arm may reach farther than the other, exposing more shirt cuff. Lower both hands before comparing sleeve lengths. If the cuffs are level again, you can adjust the pose for the photograph.",
+        "Mỗi người giữ một bên bìa rồi cùng xoay để mặt trước của bìa hướng về máy ảnh. Một tay có thể vươn xa hơn tay kia nên măng sét bên đó lộ nhiều hơn. Hãy buông cả hai tay rồi mới so chiều dài tay áo. Nếu hai măng sét lại ngang nhau, bạn có thể điều chỉnh tư thế khi chụp."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/anh-tap-the-chinh-thuc/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-le-phuc-xep-ly/khuy-roi-tren-nep-so-mi/",
+    section: "shirts-and-trousers",
+    labels: ["Shirt studs on a pleated front", "Khuy rời trên nẹp sơ mi lễ phục xếp ly"],
+    title: "Shirt Studs or Sewn Buttons on a Pleated Shirt | S.T Tailor",
+    description: "Compare sewn buttons and removable studs for a pleated dress shirt. Bring your set to S.T Tailor to check the spacing with your bow tie and dinner jacket.",
+    summary: [
+      "Narrow white pleats frame a plain strip down the centre of this dress shirt. White buttons almost disappear against it. If you prefer a row of dark studs, bring the set before the tailor marks the buttonholes.",
+      "Hai mảng xếp ly trắng ôm lấy dải nẹp trơn giữa thân sơ mi lễ phục. Khuy trắng gần như chìm vào nền vải. Nếu thích một hàng khuy rời màu sẫm, bạn hãy mang cả bộ khuy đến trước khi thợ may lấy dấu khuyết."
+    ],
+    views: [
+      ["mang-set-trang-va-ao-khoac-den", "/media/2026/12/st-tailor-white-dress-shirt-collar-and-pleats.webp"],
+      ["co-ao-va-nep-ly", "/media/2026/12/st-tailor-white-pleated-dress-shirt-on-brass-rail.webp", "/media/2026/12/st-tailor-lower-edge-of-pleated-shirt-bib.webp"]
+    ],
+    details: [
+      ["Try one stud through the layers", "Thử một chiếc khuy qua các lớp nẹp",
+        "A sewn button stays on one side of the shirt. A removable stud needs aligned openings on both sides. Ask the tailor to try one on a folded sample of the shirting. The back should sit flat when fastened, with enough room for the placket to lie smooth between the pleats.",
+        "Khuy đính cố định nằm trên một bên nẹp. Với khuy rời, hai bên nẹp cần có khuyết trùng nhau. Bạn có thể nhờ thợ cài thử một chiếc trên mẫu vải sơ mi đã gấp đủ lớp. Khi cài, mặt sau của khuy cần nằm phẳng và phần nẹp giữa hai mảng xếp ly vẫn phải êm."],
+      ["Count the studs you will see", "Đếm số khuy sẽ lộ ra",
+        "Tie the bow, put on the dinner jacket and fasten it. Mark the first visible position below the bow and the last one above the jacket fastening. Open the jacket as you would at dinner. If an extra button now shows above the waistband, decide whether you want a matching stud there too.",
+        "Thắt nơ, mặc áo tuxedo rồi cài khuy áo. Đánh dấu vị trí khuy đầu tiên nhìn thấy dưới nơ và khuy cuối cùng phía trên điểm cài áo khoác. Mở áo như khi ngồi vào bàn tiệc. Nếu lộ thêm một khuy trên cạp quần, bạn có thể cân nhắc dùng thêm khuy rời cùng bộ ở vị trí ấy."]
+    ],
+    related: ["/san-pham/so-mi-le-phuc-xep-ly/", "/du-an/chi-tiet-so-mi-may-do/thu-mang-set-voi-khuy-roi/", "/cham-soc-khach-hang/mang-suit-khi-di-xa/gap-so-mi-le-phuc/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/suit-nu-trang/khoa-keo-ben-suon-quan-mau-nga/",
+    section: "womenswear",
+    labels: ["A side zip for ivory trousers", "Chọn khóa kéo bên sườn cho quần màu ngà"],
+    title: "Choosing a Side Zip for Ivory Suit Trousers | S.T Tailor",
+    description: "See how a coral top draws the eye to the waist of an ivory suit. Compare a side zip and a front fly with the pockets you want in your tailored trousers.",
+    summary: [
+      "In this outdoor portrait, a coral top meets the ivory waistband between the open jacket fronts. For a similar pair of trousers, a side zip can leave the front uninterrupted. Before choosing a side, think about which pocket you reach for first.",
+      "Trong ảnh chụp ngoài trời, áo hồng san hô chạm cạp quần màu ngà giữa hai vạt áo khoác đang mở. Khi may một chiếc quần tương tự, bạn có thể đặt khóa kéo bên sườn để giữ thân trước liền mạch. Trước tiên, hãy xem bạn thường dùng túi quần bên nào."
+    ],
+    views: [
+      ["tui-xach-va-chieu-dai-tay-ao", "/media/2026/12/st-tailor-dark-handbag-beside-ivory-trousers-and-white-shoes.webp", "/media/2026/12/st-tailor-ivory-jacket-and-coral-top-in-daylight.webp"],
+      ["suit-nga-quan-ong-rong", "ivory-suit-wide-trousers-full-length"]
+    ],
+    details: [
+      ["Choose a side with your bag in hand", "Cầm túi xách để chọn bên đặt khóa",
+        "Carry your bag as usual and reach for a key with your free hand. If you want a pocket in that side seam, ask to try the zip on the opposite side. Hold the waistband closed and mimic pulling up the zip. Check that you can reach the tab easily, even with the jacket on.",
+        "Cầm túi xách như thường ngày rồi dùng tay còn lại thử lấy chìa khóa trong túi quần. Nếu muốn may túi ngay đường sườn bên đó, hãy đề nghị thử đặt khóa kéo ở sườn đối diện. Giữ hai đầu cạp sát nhau và làm thử động tác kéo khóa. Xem bạn có dễ với tới đầu khóa khi mặc áo khoác hay không."],
+      ["If you use both pockets", "Khi cần dùng cả hai túi",
+        "A covered front fly leaves both side seams available for pockets. Ask to see a sample against the ivory cloth and look at it from the side. With your top tucked in, sit down and check where the layers meet at the waist. A flat hook under the waistband is one option if a button presses against you.",
+        "Khóa kéo phía trước có nẹp che sẽ dành cả hai đường sườn cho túi quần. Hãy ướm một mẫu nẹp lên vải màu ngà rồi nhìn nghiêng để xem độ dày. Sơ vin áo, ngồi xuống và kiểm tra chỗ các lớp vải chồng lên nhau ở eo. Nếu khuy cấn vào bụng, bạn có thể thử móc cài dẹt giấu bên trong cạp."]
+    ],
+    related: ["/san-pham/suit-nu-trang/", "/dich-vu/quan-tay-may-do/quan-tay-nu/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/"]
+  }),
+  illustratedStudy({
     route: "/du-an/phoi-blazer-xanh-navy/thu-ao-voi-tui-deo-vai/",
     section: "client-work",
     labels: ["A navy blazer with a shoulder bag", "Thử blazer xanh navy với túi đeo vai"],

@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Choosing cloth at the showroom table", "Chọn vải tại bàn tư vấn"],
+    title: "Comparing Fabric Swatches at S.T Tailor in Ho Chi Minh City",
+    description: "Bring a favourite shirt or jacket to S.T Tailor. Learn how to compare fabric swatches at the showroom table and keep track of your preferred shade.",
+    summary: ["At the round table on Lê Thánh Tôn, a page of small swatches puts several shades within a hand’s breadth. A shirt or jacket you already wear gives you a familiar colour to compare them with.", "Trên bàn tròn ở nhà may đường Lê Thánh Tôn, chỉ một trang sách mẫu đã có nhiều sắc vải để so sánh. Hãy mang theo chiếc sơ mi hay áo khoác bạn thường mặc để dễ chọn màu phối cùng."],
+    details: [
+      ["Use the same edge for each comparison",
+        "Ướm từng mẫu vào cùng một vị trí",
+        "Lay your shirt cuff beside one swatch, then move it to the next. If the shades are close, cover the neighbouring samples with plain paper and look again. Which one picks up the colour in the stripe of your shirt?",
+        "Đặt măng sét sơ mi sát một mẫu vải rồi chuyển sang mẫu kế bên. Nếu hai màu gần giống nhau, hãy lấy giấy trơn che các mẫu xung quanh và nhìn lại. Màu nào hợp với đường sọc trên áo hơn?"],
+      ["Keep the code with the book name",
+        "Ghi mã vải kèm tên bộ mẫu",
+        "Before the next book comes out, note the collection and the code beside the swatch. If you return with another garment, the tailor can find the same reference and check whether the cloth is still available.",
+        "Trước khi xem cuốn khác, bạn hãy ghi lại tên bộ mẫu và mã in cạnh miếng vải. Lần sau, nếu mang thêm trang phục đến phối thử, thợ may có thể tra đúng mẫu và kiểm tra xem vải còn hàng không."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/du-an/thu-vien-vai/tu-bia-sach-den-mau-vai/", "/du-an/thu-vien-vai/so-mau-vai-so-mi-va-suit/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/"],
+    photoCollectionHeading: ["Two sample books at the round table", "Hai cuốn mẫu vải tại bàn tròn"],
+    photos: [
+      ["/media/2026/12/st-tailor-turning-a-page-of-fabric-swatches.webp",
+        "A man in a white shirt turns a page of coloured fabric swatches beside the round showroom table.",
+        "Người mặc sơ mi trắng ngồi bên bàn tròn tại nhà may, lật trang sách có nhiều mẫu vải màu."],
+      ["/media/2026/12/st-tailor-green-swatch-book-over-the-glass-table.webp",
+        "A green sample book with gold lettering rests in one hand above a pale blue book on the glass table.",
+        "Một tay đỡ cuốn mẫu vải bìa xanh lá có chữ vàng phía trên cuốn bìa xanh nhạt đặt trên bàn kính."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-nu-mau-nga-ru-cheo/phoi-ren-voi-quan-ong-rong/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["Pairing lace with wide-leg trousers", "Phối viền ren với quần ống rộng"],
+    title: "An Ivory Lace Hem Over Wide-Leg Trousers | S.T Tailor",
+    description: "See how an ivory top falls over wide-leg trousers from the front and back. Try the two pieces together to check the folds at the waist and hip.",
+    summary: ["The longest point of the ivory lace falls over one trouser leg. From behind, the diagonal rises towards the opposite hip. The fit of the trousers at the waist can change where those folds begin.", "Phần dài nhất của viền ren màu ngà buông trên một bên ống quần. Nhìn từ sau, đường lai chạy chéo lên phía hông bên kia. Độ ôm của cạp quần có thể làm thay đổi vị trí bắt đầu của các nếp rủ trên áo."],
+    details: [
+      ["Start with the trouser waist",
+        "Chỉnh cạp quần trước",
+        "Set the trousers at the height you plan to wear them. Smooth the top once at the sides and release it. If a fold catches on a belt loop or pocket, show the tailor where the fabric stops sliding.",
+        "Đặt cạp quần đúng tầm bạn thường mặc. Vuốt nhẹ hai bên áo rồi buông tay. Nếu có nếp vải mắc vào đỉa quần hay miệng túi, hãy chỉ cho thợ may chỗ áo bị vướng."],
+      ["Look at the back after a few steps",
+        "Xem lại thân sau khi đi vài bước",
+        "Take a few steps in front of a full-length mirror. Watch the longer end of the lace as the trouser legs swing apart and come together. If the edge turns under, try a second pair with a smoother finish before changing the length of the top.",
+        "Đi vài bước trước gương toàn thân. Để ý đầu ren dài khi hai ống quần tách ra rồi khép lại. Nếu viền ren bị cuộn vào trong, bạn có thể thử quần có mặt vải trơn hơn trước khi quyết định sửa chiều dài áo."]
+    ],
+    related: ["/san-pham/ao-nu-mau-nga-ru-cheo/", "/du-an/thu-quan-ong-rong-nu/", "/san-pham/ao-nu-mau-nga-ru-cheo/lai-cheo-vien-ren/", "/san-pham/ao-nu-mau-nga-ru-cheo/duong-co-lech-vai/"],
+    photoCollectionHeading: ["The waist from the front and the drape from behind", "Nếp vải ở eo nhìn từ trước và độ rủ của thân sau"],
+    photos: [
+      ["/media/2026/12/st-tailor-adjusting-ivory-folds-above-wide-leg-trousers.webp",
+        "A client smooths the waist of an ivory top with a diagonal lace hem over dark wide-leg trousers.",
+        "Khách vuốt hai bên eo áo màu ngà có lai chéo viền ren, phối cùng quần ống rộng tối màu."],
+      ["/media/2026/12/st-tailor-ivory-lace-over-wide-leg-trousers-from-behind.webp",
+        "Back view of the ivory top with scalloped lace sloping from one hip across the dark trousers.",
+        "Nhìn từ sau, viền ren lượn sóng của áo màu ngà buông chéo từ một bên hông xuống nền quần tối màu."]
+    ]
+  },
+  {
+    route: "/san-pham/quan-tay-ca-ro-xam/treo-quan-bang-kep-hoac-thanh-ngang/",
+    section: "shirts-and-trousers",
+    album: "trousers",
+    labels: ["Hanging trousers by the waistband or over a bar", "Treo quần bằng kẹp hoặc vắt qua thanh ngang"],
+    title: "How to Hang Tailored Trousers in a Wardrobe | S.T Tailor",
+    description: "Compare clips at the waistband of grey checked trousers with a pair folded over a bar. Choose a hanger to suit the height of your wardrobe.",
+    summary: ["The grey checked trousers hang from two clips, with the hems in full view. The second pair folds over a bar. To choose between the two, measure the clear space below your wardrobe rail.", "Chiếc quần ca rô xám được kẹp ở hai điểm trên cạp, hai ống buông thẳng đến lai. Chiếc thứ hai vắt qua thanh ngang. Để chọn cách treo, hãy đo khoảng trống từ thanh treo trong tủ xuống kệ bên dưới."],
+    details: [
+      ["Leave room below the hems",
+        "Chừa khoảng trống dưới lai quần",
+        "With the pockets empty, line up the legs along their pressed creases. Place two padded clips on flat parts of the waistband, clear of the loops. The hems should hang free of the shelf and shoes below.",
+        "Lấy hết đồ trong túi rồi xếp hai ống quần theo đường ly đã ủi. Đặt hai kẹp có lót đệm ở phần cạp phẳng, tránh đè lên đỉa quần. Chừa đủ chỗ để lai quần không chạm kệ hay giày bên dưới."],
+      ["Use a broad bar in a shorter space",
+        "Dùng thanh ngang bản rộng khi tủ thấp",
+        "Smooth the legs over a rounded bar. Slide the pair a little until the heavier waistband balances the hems. Run a hand along the fold to feel for a pocket bag or seam caught underneath.",
+        "Vuốt phẳng hai ống quần khi vắt qua thanh có mép bo tròn. Dịch quần một chút để phần cạp nặng hơn cân bằng với phần ống. Dùng tay rà dọc nếp gấp để xem lót túi hay đường may có bị dồn bên dưới không."]
+    ],
+    related: ["/san-pham/quan-tay-ca-ro-xam/", "/bao-quan-giat-la/", "/san-pham/quan-tay-ca-ro-xam/mieng-tui-ben/", "/san-pham/quan-tay-xam-bac/duong-may-doc-ong-quan/"],
+    photoCollectionHeading: ["At full length and folded", "Khi treo thẳng và khi vắt ngang"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-checked-trousers-on-a-clip-hanger.webp",
+        "Two blue clips hold the waistband of grey checked trousers with the legs hanging straight to the hem.",
+        "Hai kẹp xanh giữ cạp quần tây ca rô xám, hai ống quần buông thẳng đến lai."],
+      ["/media/2026/12/st-tailor-grey-trouser-waistband-over-a-display-bar.webp",
+        "Close view of a belt loop and the edge of the waistband on grey trousers folded over a display bar.",
+        "Cận cảnh đỉa quần và mép cạp trên chiếc quần tây xám vắt qua thanh treo trưng bày."]
+    ]
+  },
+  {
     route: "/du-an/ke-mau-vai-va-co-so-mi/co-nhon-co-mo-rong-va-co-dung/",
     section: "craft-and-style",
     album: "showroom",

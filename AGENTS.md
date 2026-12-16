@@ -35,3 +35,4 @@
 - Test network recovery in a background tab as well as in the foreground. On returning to the tab, expect one map reload and at most one automatic review retry. When Tripadvisor retires a list, keep the same review focused if it remains available.
 - Check the original crest, wordmark and both navigation languages at 320, 390, 980, 981 and 1440 px, including the no-script menu. For changes to the showroom entrance, compare the downloaded contact card with the bilingual map directions.
 - For secondary photographs in garment stories, compare AVIF and WebP at the same widths. Keep the original file and all fallback sizes. Verify the keyboard search in refreshed review titles after correcting a mistyped word.
+- For review title search, compare a complete Vietnamese phrase with one committed word at a time and with hyphenated keyboard input. Check that changing focus or replacing a review clears the previous search.

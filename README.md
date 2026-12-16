@@ -2,6 +2,12 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## From the swatch book to the fitting · Từ sổ mẫu vải đến buổi thử đồ
+
+[Compare cloth at the showroom table](https://sttailor.com/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/). For a closer look at how two fabrics sit together, [see the lace edge of an ivory top over wide-leg trousers](https://sttailor.com/san-pham/ao-nu-mau-nga-ru-cheo/phoi-ren-voi-quan-ong-rong/) from the front and back.
+
+[Xem cách chọn vải tại bàn tư vấn](https://sttailor.com/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/). Khi [thử áo màu ngà với quần ống rộng](https://sttailor.com/san-pham/ao-nu-mau-nga-ru-cheo/phoi-ren-voi-quan-ong-rong/), hãy nhìn đường viền ren từ phía trước và phía sau để thấy hai lớp vải rủ xuống thế nào.
+
 ## What to try at a fitting · Những điều nên thử khi đến nhà may
 
 If you carry a bag to work, bring it to your fitting. [Try the shoulder strap over a blazer](https://sttailor.com/du-an/phoi-blazer-xanh-navy/thu-ao-voi-tui-deo-vai/) and check how the lapel settles when you take it off. For a wedding, [check the position of the flower on the satin lapel](https://sttailor.com/san-pham/tuxedo-den-ve-sam/hoa-cai-tren-ve-satin/) with the jacket fastened.

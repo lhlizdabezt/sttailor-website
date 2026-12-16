@@ -18,8 +18,8 @@ if (showroomMap) {
         notice.setAttribute("role", "status");
         const vi = document.createElement("span");
         vi.lang = "vi";
-        vi.textContent = "Bạn đang ngoại tuyến. Nhà may ở lầu 1, số 258 Lê Thánh Tôn. Tìm biển hiệu hình áo ghi lê rồi đi theo cầu thang gỗ phía trong.";
-        notice.append("Offline. Find us upstairs at 258 Le Thanh Ton, 1st Floor. Look for the waistcoat sign and take the wooden stairs inside.", vi);
+        vi.textContent = "Bạn đang ngoại tuyến. Nhà may ở lầu 1, số 258 Lê Thánh Tôn, phường Tân Định, TP. Hồ Chí Minh. Tìm biển hiệu hình áo ghi lê rồi đi theo cầu thang gỗ phía trong.";
+        notice.append("Offline. Find us on the 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Look for the waistcoat sign and take the wooden stairs inside.", vi);
         showroomMap.after(notice);
       }
       return;

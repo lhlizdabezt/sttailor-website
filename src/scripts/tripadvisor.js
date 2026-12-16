@@ -24,6 +24,8 @@ let readingLink;
 let reviewLinks = [];
 let typedPrefix = "";
 let lastTypedAt = 0;
+const phraseWindow = 1400;
+const inPhrase = now => typedPrefix && now - lastTypedAt < phraseWindow;
 
 function foldReviewWord(word) {
   return word.normalize("NFD").replaceAll("đ", "d").replace(/\p{M}/gu, "");
@@ -84,8 +86,25 @@ reviewSnippets.addEventListener("compositionend", event => {
   const links = availableReviewLinks();
   const index = links.indexOf(event.target);
   if (index < 0) return;
-  const next = findPhrase([...links.slice(index + 1), ...links.slice(0, index)], event.data);
-  typedPrefix = "";
+  // Some IMEs commit one word at a time, others commit a fragment or
+  // the entire phrase. Keep a matching title selected while it is refined.
+  const now = performance.now();
+  const text = event.data.normalize("NFC").toLowerCase();
+  const others = [...links.slice(index + 1), ...links.slice(0, index)];
+  if (inPhrase(now) && typedPrefix !== text) {
+    const choices = [event.target, ...others];
+    for (const prefix of [typedPrefix + text, typedPrefix.trimEnd() + " " + text]) {
+      const match = findPhrase(choices, prefix);
+      if (!match) continue;
+      typedPrefix = prefix.normalize("NFC");
+      lastTypedAt = now;
+      match.focus();
+      return;
+    }
+  }
+  const next = findPhrase([...others, event.target], text);
+  typedPrefix = next ? text : "";
+  lastTypedAt = now;
   next?.focus();
 });
 
@@ -111,10 +130,11 @@ reviewSnippets.addEventListener("keydown", event => {
         (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
     });
   }
+  // Treat hyphens and apostrophes as word breaks, as in the title index.
   // Space normally scrolls. Only take it as a separator while a matching
   // phrase is being typed, so the same search works with a keyboard or IME.
   const now = performance.now();
-  const typing = typedPrefix && now - lastTypedAt < 800;
+  const typing = inPhrase(now);
   // Edit a multiword search without leaving the focused title. Removing
   // a complete grapheme keeps combining Vietnamese marks with their base.
   if (event.key === "Backspace" && typing) {
@@ -124,7 +144,7 @@ reviewSnippets.addEventListener("keydown", event => {
     event.preventDefault();
     return;
   }
-  if (event.key === " " && typing && !typedPrefix.endsWith(" ") &&
+  if ([" ", "-", "’", "'"].includes(event.key) && typing && !typedPrefix.endsWith(" ") &&
       findPhrase(links, typedPrefix)) {
     typedPrefix += " ";
     lastTypedAt = now;
