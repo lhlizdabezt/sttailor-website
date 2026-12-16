@@ -6,6 +6,21 @@ import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 // retired /wp-content/ paths take this route. All real photos stay static.
 const firstCheckedMonth = "2026/09";
 
+// With 404-page handling, a missing static file can be answered before the
+// Worker sees it. Match only the old numeric width suffix, never the current
+// fingerprinted URL. The Worker still checks the complete path in its map.
+export function recoveryAvifRoutes(aliases) {
+  const widths = new Set();
+  for (const [alias, target] of Object.entries(aliases)) {
+    const width = alias.match(/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-(\d{1,5})\.avif$/)?.[1];
+    if (!width || target === alias || target.replace(/-[a-f0-9]{12}\.avif$/, ".avif") !== alias) {
+      throw new Error("Unexpected responsive image alias: " + alias);
+    }
+    widths.add(width);
+  }
+  return [...widths].sort((a, b) => Number(a) - Number(b)).map(width => "/media/_responsive/*-" + width + ".avif");
+}
+
 export function recoveryRedirects(routes, mediaPaths) {
   const published = new Set(routes);
   const redirects = new Map(renamedMedia);

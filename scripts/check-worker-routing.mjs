@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { recoveryRedirects } from "./recovery-redirects.mjs";
+import { recoveryAvifRoutes, recoveryRedirects } from "./recovery-redirects.mjs";
 import { formatDirectoryLinks, pageMarkdown } from "./page-markdown.mjs";
 import worker from "../src/worker.js";
 import wwwWorker from "../src/www-redirect.js";
@@ -817,6 +817,18 @@ test("the static release fits the redirect budget without wildcard redirects for
   const paths = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
     .map(path => path.replaceAll("\\", "/"));
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
+  const aliases = JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url)));
+  const patterns = recoveryAvifRoutes(aliases);
+  assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + 7 <= 100);
+  const matches = path => patterns.some(pattern => {
+    const [start, end] = pattern.split("*");
+    return path.startsWith(start) && path.endsWith(end);
+  });
+  for (const [alias, target] of Object.entries(aliases)) {
+    assert.ok(matches(alias));
+    assert.ok(!matches(target));
+  }
+  assert.throws(() => recoveryAvifRoutes({ "/other/file-360.avif": "/media/photo.avif" }), /Unexpected/);
   assert.ok(redirects.size <= 2000);
   assert.ok(uploadRoutes.length + 7 <= 100);
   assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/09/*"));

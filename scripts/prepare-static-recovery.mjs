@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises"
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { receivesRecoveryStylesheetHint } from "./recovery-stylesheet-hints.mjs";
-import { recoveryRedirects } from "./recovery-redirects.mjs";
+import { recoveryAvifRoutes, recoveryRedirects } from "./recovery-redirects.mjs";
 import { pagePreloads } from "../src/critical-assets.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "../src/security-policy.js";
@@ -226,9 +226,10 @@ config.main = join(root, config.main);
 config.assets.directory = assets;
 // The original video stays available from Static Assets during Worker quota exhaustion.
 // Direct requests for the error document must retain the same 404 status as missing routes.
+const avifAliases = JSON.parse(await readFile(join(root, "artifacts", "avif-aliases.json"), "utf8"));
 config.assets.run_worker_first = [
   "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html", fittingFilm.playback,
-  ...uploadRoutes
+  ...uploadRoutes, ...recoveryAvifRoutes(avifAliases)
 ];
 if (config.assets.run_worker_first.length > 100) throw new Error("Too many Worker-first paths in static recovery.");
 config.assets.not_found_handling = "404-page";
