@@ -540,6 +540,14 @@ else {
 }
 
 const home = readFileSync(path.join(dist, "index.html"), "utf8");
+// The contact download should keep the last leg of the journey available
+// without network access. Check RFC 2426 folding in octets, not characters.
+const offlineCard = readFileSync(path.join(dist, "st-tailor.vcf"), "utf8");
+if (offlineCard.split("\r\n").some(line => Buffer.byteLength(line) > 75) ||
+    !["waistcoat sign", "cầu thang gỗ", "09:00–20:00", "Lầu 1", "1st Floor"].every(
+      hint => offlineCard.replaceAll("\r\n ", "").includes(hint))) {
+  failures.push("The bilingual contact card lost directions, hours or correct line folding.");
+}
 const robotsText = readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (/^Disallow:\s*\S+/mi.test(robotsText)) failures.push("robots.txt blocks a published public resource.");
 if (!robotsText.includes(`User-agent: *\nAllow: /\nContent-Signal: ${contentSignal}\n`)) failures.push("robots.txt lacks the public search and AI input signals.");

@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/san-pham/ao-ghi-le-den-hoa-tiet-nho/ve-ao-den-va-vien-co-xam-bac/",
+    section: "suits-and-jackets",
+    album: "tuxedo",
+    labels: ["Black waistcoat lapels and a silver-grey neckline", "Ve áo ghi lê đen và viền cổ ghi lê xám bạc"],
+    title: "Two Waistcoat Necklines in Black and Silver | S.T Tailor",
+    description: "Compare the curved lapels of a black waistcoat with the stitched neckline of a silver-grey one. Try each under a jacket to see how much will show.",
+    summary: ["The tiny pale dots on the black waistcoat turn with the curve of its lapels. On the silver-grey waistcoat, a single row of stitches follows the neckline from the shoulder. A jacket changes how much of either detail you see.", "Những chấm sáng li ti trên chiếc ghi lê đen chạy theo đường cong của ve áo. Trên chiếc ghi lê xám bạc, một hàng chỉ men theo viền cổ từ vai xuống. Khi mặc thêm áo khoác, phần ve hoặc viền cổ lộ ra sẽ thay đổi."],
+    details: [
+      ["Two layers of lapels",
+        "Khi hai lớp ve áo nằm cạnh nhau",
+        "Fasten the black waistcoat and put on your evening jacket. Look just below the knot of your tie. If only a sliver of the dotted lapel shows, try a jacket with a wider opening and compare the two outlines.",
+        "Cài khuy ghi lê đen rồi khoác áo dự tiệc bên ngoài. Nhìn vào khoảng ngay dưới nút thắt cà vạt. Nếu chỉ thấy một dải ve chấm nhỏ rất hẹp, bạn hãy thử áo khoác có khoảng mở phía trước rộng hơn để so lại đường nét của hai lớp ve."],
+      ["A fine line at the shoulder",
+        "Đường chỉ mảnh ở vai",
+        "The silver-grey cloth has fine horizontal ribs. A narrow line of stitching crosses them at an angle. If you expect to take off your jacket at dinner, try the waistcoat on its own and check how the edge sits against your shirt as you reach for a glass.",
+        "Vải xám bạc có những đường gân ngang mảnh. Hàng chỉ viền cổ chạy chéo qua các đường gân ấy. Nếu định cởi áo khoác khi vào tiệc, hãy thử mặc riêng ghi lê ngoài sơ mi rồi đưa tay lấy ly để xem viền cổ có còn nằm sát áo sơ mi không."]
+    ],
+    related: ["/san-pham/ao-ghi-le-den-hoa-tiet-nho/", "/san-pham/ao-ghi-le-den-hoa-tiet-nho/mieng-tui-va-nep-trong/", "/san-pham/ao-ghi-le-xam-bac/", "/san-pham/ao-ghi-le-xam-bac/vong-nach-khi-mac-cung-so-mi/"],
+    photoCollectionHeading: ["The curve of the lapel and the stitched edge", "Đường cong của ve áo và hàng chỉ viền cổ"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-waistcoat-dotted-lapels-from-neck.webp",
+        "Tiny pale dots follow the curved black lapels on either side of the waistcoat’s dark lining.",
+        "Những chấm sáng nhỏ chạy theo hai ve cong của áo ghi lê đen, hai bên lớp lót tối màu."],
+      ["/media/2026/12/st-tailor-silver-grey-waistcoat-edge-from-shoulder.webp",
+        "Fine stitching runs from the shoulder of a silver-grey waistcoat beside an ivory lining with a fan pattern.",
+        "Hàng chỉ mảnh chạy từ vai áo ghi lê xám bạc xuống cạnh lớp lót màu ngà có họa tiết rẻ quạt."]
+    ]
+  },
+  {
+    route: "/du-an/phom-ao-khoac/duong-chi-tren-vat-ao-xam/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Edge stitching on a grey jacket", "Đường chỉ viền vạt áo khoác xám"],
+    title: "Pick Stitching on a Grey Jacket Hem | S.T Tailor",
+    description: "Look closely at the stitches around a grey jacket hem and the diagonal weave of the trousers. Compare thread colours for a subtle or more visible edge.",
+    summary: ["At the lower corners of this grey jacket, each small stitch catches a shadow. The cloth on the trousers looks almost plain from a few steps away. Up close, fine diagonal lines run through the fold.", "Ở hai góc vạt áo khoác xám, mỗi mũi chỉ viền tạo một bóng nhỏ. Từ xa, phần vải quần trông gần như trơn. Đến gần, bạn sẽ thấy những đường chéo mảnh chạy qua nếp vải."],
+    details: [
+      ["Follow the turn at the hem",
+        "Nhìn theo góc bo ở gấu áo",
+        "Trace the row of stitches down the front and around the curve. Where the cloth turns towards the light, the little indentations stand out. Hold a sample upright when you choose the thread so you can see that change.",
+        "Hãy nhìn theo hàng chỉ từ mép vạt trước xuống góc bo ở gấu áo. Khi mặt vải hướng về phía có ánh sáng, từng vết lõm nhỏ hiện rõ hơn. Lúc chọn chỉ, bạn có thể dựng mẫu vải lên để quan sát sự thay đổi này."],
+      ["Compare two threads on a fold",
+        "So hai màu chỉ trên nếp vải",
+        "Fold the swatch over your hand as the trousers fold over the display rail. Lay two threads across the fold, one close to the cloth colour and the other a shade darker. Check both in daylight before choosing how clearly the edge should show.",
+        "Vắt mẫu vải lên mu bàn tay như cách vắt quần qua thanh treo. Đặt ngang nếp gấp một sợi chỉ gần màu vải và một sợi sẫm hơn một chút. So cả hai dưới ánh sáng ban ngày để chọn độ nổi của đường chỉ viền."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/phom-ao-khoac/hai-vat-ao-xam-va-xanh-navy/", "/du-an/phom-ao-khoac/duong-cong-o-vat-truoc/", "/du-an/thu-vien-vai/van-vai-tren-vai-va-tay-ao/"],
+    photoCollectionHeading: ["A rounded hem and a fold of grey cloth", "Gấu áo bo tròn và nếp vải quần xám"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-jacket-rounded-stitched-fronts.webp",
+        "A row of small stitches follows the rounded lower corners of a grey jacket above the stand.",
+        "Những mũi chỉ nhỏ men theo hai góc vạt bo tròn của áo khoác xám trên giá trưng bày."],
+      ["/media/2026/12/st-tailor-grey-trouser-fold-under-window-light.webp",
+        "Fine diagonal lines cross a fold in the grey trouser cloth, from a bright ridge into shadow.",
+        "Những đường chéo mảnh trên vải quần xám chạy từ đỉnh nếp gấp bắt sáng sang vùng tối."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-ca-vat-hoa-tiet/khoang-so-mi-giua-ca-vat-va-ve-ao/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["How much shirt shows beside a patterned tie?", "Khoảng sơ mi lộ ra bên cà vạt họa tiết"],
+    title: "Choosing a Tie Width for Navy Lapels | S.T Tailor",
+    description: "Use the strip of pink shirt between a geometric tie and a navy lapel to compare tie widths. See how a yellow pocket square changes the balance.",
+    summary: ["A narrow strip of pink and white separates the geometric tie from the navy lapel. That little strip is a useful guide when two ties look equally good on the hanger.", "Một dải sơ mi sọc hồng trắng nằm giữa cà vạt họa tiết hình học và ve áo navy. Khoảng sơ mi nhỏ ấy giúp bạn chọn bề rộng cà vạt khi cả hai chiếc trông đều đẹp trên giá treo."],
+    details: [
+      ["Compare the blades at chest height",
+        "So bề rộng bản cà vạt ngang ngực",
+        "Fasten the jacket as you would wear it and centre the first tie over the shirt buttons. Swap it for the second without moving the lapels. At chest height, see how much of the shirt stripe remains visible on either side.",
+        "Cài khuy áo khoác như khi mặc ra ngoài rồi đặt chiếc cà vạt thứ nhất ngay giữa hàng khuy sơ mi. Đổi sang chiếc thứ hai và giữ nguyên vị trí hai ve áo. Nhìn ngang ngực để so phần sọc sơ mi còn lộ ra ở mỗi bên."],
+      ["Add the pocket square last",
+        "Cài khăn túi ngực sau cùng",
+        "In the second photograph, a small fold of yellow picks up the gold in the tie. If the wider tie brings more colour to the chest, push the square a little deeper into the pocket and check the combination again from a few steps away.",
+        "Trong ảnh thứ hai, nếp khăn nhỏ trên túi ngực cùng tông với những ô vàng trên cà vạt. Nếu bản cà vạt rộng làm phần ngực áo rực hơn, bạn hãy cài khăn sâu thêm một chút rồi lùi vài bước để nhìn lại tổng thể."]
+    ],
+    related: ["/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-ca-vat-hoa-tiet/can-than-ca-vat-voi-nep-so-mi/", "/du-an/phoi-khan-tui-nguc/chinh-do-cao-cua-khan-vang/", "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-hinh-hoc-voi-ao-ca-ro/"],
+    photoCollectionHeading: ["Pink stripes at the lapel and yellow at the pocket", "Sọc hồng cạnh ve áo và sắc vàng ở túi ngực"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-lapel-beside-pink-stripes-and-geometric-tie.webp",
+        "Fingers hold a navy lapel beside fine pink shirt stripes and a blue, orange and yellow geometric tie.",
+        "Các ngón tay đặt trên ve áo navy, cạnh dải sơ mi sọc hồng và cà vạt họa tiết hình học xanh, cam, vàng."],
+      ["/media/2026/12/st-tailor-geometric-tie-and-yellow-square-separated-by-lapel.webp",
+        "A navy lapel separates the geometric tie from a yellow fold of cloth at the breast pocket.",
+        "Ve áo navy nằm giữa cà vạt họa tiết hình học và nếp khăn vàng nhô lên từ túi ngực."]
+    ]
+  },
+  {
     route: "/du-an/suit-ba-manh-xam-bac/cua-tay-ao-va-day-dong-ho/",
     section: "fittings",
     album: "fit-in-motion",

@@ -3,7 +3,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  padding-block: 6px 10px;
+  padding-block: 0 10px;
 }
 .st-nav-toggle { display: none; }
 .st-site-nav {
@@ -24,15 +24,18 @@
 }
 .st-site-nav a, .st-site-nav a:visited {
   width: auto;
-  flex: 0 0 33.333%;
+  flex: 0 0 50%;
   min-height: 48px !important;
   margin: 0;
   padding: 4px 2px !important;
   align-items: center;
-  color: #4b2b1d;
+  color: #fff8eb;
   text-align: center;
 }
-.st-site-header .st-site-nav a:focus-visible { outline-color: #6c371e; }
-@media (min-width: 520px) {
+.st-site-header .st-site-nav a:focus-visible { outline-color: #fbe3b9; }
+@media (min-width: 360px) {
+  .st-site-nav a, .st-site-nav a:visited { flex-basis: 33.333%; }
+}
+@media (min-width: 560px) {
   .st-site-nav a, .st-site-nav a:visited { flex-basis: 20%; }
 }

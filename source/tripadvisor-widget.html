@@ -17,9 +17,9 @@
       color-scheme: light;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      --review-ink: #352116;
+      --review-ink: #451725;
       --review-ink-soft: #624330;
-      --review-rule: #c7a889;
+      --review-rule: #b99970;
       --review-paper: #fffbf3;
       --review-quote: #f8eddd;
       --review-display: "Palatino Linotype", "Iowan Old Style", Georgia, "S.T Vietnamese", serif;
@@ -108,7 +108,9 @@
       display: grid;
       gap: 4px;
       margin: 0;
-      padding: 0;
+      padding: .12em 0 .12em .6em;
+      border-inline-start: 2px solid var(--review-rule);
+      text-align: start;
       color: inherit;
       font: inherit;
       text-align: center;
@@ -139,8 +141,7 @@
       min-height: clamp(68px, 17vw, 84px);
       margin: 0 !important;
       padding: 11px clamp(10px, 3vw, 16px) !important;
-      border: 0 !important;
-      border-block: 1px solid var(--review-rule) !important;
+      border: 1px solid var(--review-rule) !important;
       background: var(--review-quote) !important;
       list-style: none;
       text-wrap: balance;
@@ -199,7 +200,9 @@
     @media (hover: hover) {
       #TA_selfserveprop383 .widSSPBullet > li[data-review-linked]:hover { background: #f2e2cb !important; }
     }
-    #TA_selfserveprop383 .widSSPBullet > li { scroll-margin-block: 1.5rem; }
+    /* Leave room for the sticky parent header as focus moves up the list. */
+    #TA_selfserveprop383 .widSSPBullet > li,
+    #TA_selfserveprop383 .widSSPBullet a { scroll-margin-block: 7rem 1.5rem; }
     #TA_selfserveprop383 .widSSPBullet > li:has(a:focus-visible) {
       outline: 2px solid var(--review-ink);
       outline-offset: 2px;
@@ -452,7 +455,7 @@
     <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
     <p id="st-tripadvisor-listing-context" hidden>Official S.T Tailor listing on Tripadvisor. <span lang="vi">Trang chính thức của S.T Tailor trên Tripadvisor.</span></p>
     <p id="st-tripadvisor-review-context" hidden>Read this review on Tripadvisor. <span lang="vi">Đọc bài đánh giá này trên Tripadvisor.</span></p>
-    <p id="st-tripadvisor-navigation">Use the arrow keys or type the start of a word to find a title. Home and End jump to the first and last links.<span class="st-review-exit"> Press Esc to leave the preview.</span> <span lang="vi">Dùng phím mũi tên hoặc gõ vài chữ đầu của một từ, có dấu hoặc không dấu. Nhấn Home để đến bài đầu và End để đến bài cuối.<span class="st-review-exit"> Nhấn Esc để ra khỏi phần xem trước.</span></span></p>
+    <p id="st-tripadvisor-navigation">Use the arrow keys or type the start of a word, with or without accents. Home and End jump to the first and last titles.<span class="st-review-exit"> Press Esc to leave the preview.</span> <span lang="vi">Dùng phím mũi tên hoặc gõ vài chữ đầu của một từ, có dấu hoặc không dấu. Nhấn Home để đến bài đầu và End để đến bài cuối.<span class="st-review-exit"> Nhấn Esc để ra khỏi phần xem trước.</span></span></p>
     <p id="st-tripadvisor-boundaries" hidden>Up and down move through the list. Left and right stay in the same row. Home and End move to the first and last titles. <span lang="vi">Phím lên và xuống chuyển bài trong danh sách, phím trái và phải chuyển bài trong cùng một hàng. Nhấn Home để đến bài đầu hoặc End để đến bài cuối.</span></p>
     <p id="st-tripadvisor-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </main>

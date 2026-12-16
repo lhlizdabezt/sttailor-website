@@ -87,6 +87,128 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/tui-trong-dung-the-ghi-chu/",
+    section: "fittings",
+    labels: ["An inside pocket for a speaker’s cue cards", "Túi trong áo khoác để đựng thẻ ghi chú khi phát biểu"],
+    title: "A Jacket Pocket for Conference Cue Cards | S.T Tailor",
+    description: "Bring a set of blank cue cards to your jacket fitting. Check the pocket opening, how far the cards sit inside and whether you can take them out with one hand.",
+    summary: [
+      "Against the gold lining of this navy jacket, the dark edges of the inside pockets are easy to see. If you speak from cards, bring a blank set the size and thickness of the one you use on stage.",
+      "Trên nền lót vàng của chiếc áo khoác xanh navy, hai mép túi trong màu sẫm hiện rõ. Nếu thường phát biểu theo thẻ ghi chú, bạn hãy mang đến buổi thử một xấp thẻ trắng cùng khổ và độ dày với xấp thẻ sẽ dùng."
+    ],
+    views: [
+      ["ao-khoac-navy-lot-vang", "navy-jacket-gold-lining-inner-pockets", "navy-jacket-open-gold-lining"],
+      ["ao-khoac-xam-bac-mat-trong-lot-hoa", "silver-grey-floral-jacket-inside-pocket-and-label"]
+    ],
+    details: [
+      ["Which hand holds the microphone?", "Bạn cầm micro tay nào?",
+        "Hold a microphone or a rolled programme in that hand. Use the other to slip the cards into the jacket. Try both sides before we mark the pocket position. If you have to lift your shoulder to reach the opening, ask us to try it a little lower.",
+        "Hãy cầm micro hoặc tờ chương trình cuộn lại bằng tay đó. Dùng tay còn lại cất thẻ vào túi trong. Thử cả hai bên trước khi thợ may lấy dấu miệng túi. Nếu phải nhấc vai mới đưa được tay vào túi, bạn có thể nhờ thợ hạ vị trí xuống một chút."],
+      ["Take out the whole set", "Lấy cả xấp thẻ ra",
+        "A single card can slide past a fastening that catches a thicker stack. The grey jacket shows a button at the pocket opening. Try taking the full set out while seated, then stand and put it back. Leave enough of the top edge within reach to lift the cards without bending a corner.",
+        "Một tấm thẻ mỏng có thể lọt qua khuy cài nhưng cả xấp lại dễ vướng. Ở chiếc áo khoác xám, bạn có thể thấy khuy ngay miệng túi. Hãy ngồi lấy cả xấp ra rồi đứng lên cất lại. Chọn độ sâu vừa đủ để bạn nắm được mép trên mà không làm gập góc thẻ."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/xan-tay-ao-den-cang-tay/",
+    section: "shirts-and-trousers",
+    labels: ["Rolling a shirt sleeve to the forearm", "Xắn tay sơ mi đến cẳng tay"],
+    title: "Shirt Cuffs and Sleeve Rolls at a Fitting | S.T Tailor",
+    description: "Compare cuffs on sage and crimson shirts. See where the sleeve opening ends, try a loose roll at the forearm and check the fit with your elbow bent.",
+    summary: [
+      "A pointed strip of cloth finishes the sleeve opening above this sage-green cuff. The crimson shirt has a broad band at the wrist. Turn each cuff back once and the depth of that band sets the height of the first fold.",
+      "Trên chiếc sơ mi xanh xám, nẹp xẻ tay có đầu nhọn nằm ngay phía trên măng sét. Măng sét của sơ mi đỏ thẫm có bản rộng. Khi bạn lật măng sét lên một lần, bề rộng ấy quyết định độ cao của nếp xắn đầu tiên."
+    ],
+    views: [
+      ["so-mi-xanh-xam-nep-mo", "/media/2026/12/st-tailor-sage-shirt-cuff-and-curved-hem.webp"],
+      ["xe-tay-va-duong-suon", "/media/2026/12/st-tailor-sage-shirt-pointed-sleeve-placket.webp"],
+      ["co-ao-mang-set-va-hoa-tiet-do-tham", "/media/2026/12/st-tailor-crimson-cuff-and-hem.webp"]
+    ],
+    details: [
+      ["Find the end of the opening", "Tìm điểm cuối đường xẻ",
+        "Undo the cuff and any small button above it. Turn the cuff back and run a finger along the opening to the short line of stitches at the top. If that point pulls when you fold again, stop there and show the tailor where the cloth feels tight.",
+        "Mở khuy măng sét và khuy nhỏ phía trên nếu có. Lật măng sét lên rồi lần theo đường xẻ đến đoạn chỉ ngang ngắn ở đầu nẹp. Nếu chỗ này bị kéo căng khi bạn xắn thêm một nếp, hãy dừng lại và chỉ cho thợ may xem."],
+      ["Try the height you wear at work", "Thử xắn đến vị trí quen thuộc khi làm việc",
+        "Rest your forearms on a desk, then reach for something on the far side. A roll that feels comfortable with your arms down can press against the forearm as you bend it. Tell us where you like the fold to sit so we can check sleeve width at that point.",
+        "Đặt hai cẳng tay lên bàn rồi với lấy một món đồ ở phía bên kia. Nếp xắn có thể vừa khi bạn buông tay nhưng lại bó vào cẳng tay khi gập khuỷu. Hãy cho nhà may biết bạn thường xắn đến đâu để thợ kiểm tra độ rộng tay áo ngay tại đó."]
+    ],
+    related: ["/cam-nang-may-do/chon-mang-set-so-mi/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/thu-co-dung-voi-ao-khoac/",
+    section: "womenswear",
+    labels: ["A sleeveless top under a jacket", "Thử áo không tay cổ đứng bên trong áo khoác"],
+    title: "An Ivory Sleeveless Top Under a Tailored Jacket | S.T Tailor",
+    description: "See the low stand collar and raised motifs on an ivory top. At a fitting, check how the collar sits between the lapels and how the armhole lies under a jacket.",
+    summary: [
+      "A row of small raised motifs catches the light on this ivory top. Under an open jacket, only a narrow panel of the pattern may show. Its width changes with the cut of the lapels.",
+      "Một hàng họa tiết nổi li ti bắt sáng trên nền áo màu ngà. Khi khoác thêm áo và để mở vạt, bạn có thể chỉ thấy một dải hoa văn hẹp. Dải này rộng hay hẹp còn tùy vào cách cắt ve áo khoác."
+    ],
+    views: [
+      ["co-dung-va-hoa-tiet-mau-nga", "/media/2026/12/st-tailor-ivory-sleeveless-tonal-motifs.webp", "/media/2026/12/st-tailor-ivory-sleeveless-stand-collar-in-window.webp"],
+      ["dam-mau-dao-va-ao-khoac-xam", "/media/2026/12/st-tailor-longline-grey-jacket-armhole-and-waist.webp"]
+    ],
+    details: [
+      ["Check the two collars at the nape", "Xem hai lớp cổ áo sau gáy",
+        "Try the top on its own and turn your head to each side. Put on the jacket and repeat the movement. Ask for a second mirror so you can see whether the low ivory band still lies flat or folds under the jacket collar.",
+        "Hãy mặc riêng áo màu ngà rồi quay đầu sang hai bên. Khoác thêm áo ngoài và làm lại động tác đó. Nhờ thợ may đặt thêm một chiếc gương để bạn nhìn rõ phần cổ đứng thấp sau gáy còn nằm phẳng hay bị gập dưới cổ áo khoác."],
+      ["Take the jacket off again", "Thử cởi áo khoác",
+        "The close view of the grey jacket shows the seam below the armhole. At the fitting, reach forward with both layers on, then slip off the jacket. If the edge of the sleeveless top has turned out or lifted, show us where it caught before smoothing it down.",
+        "Ảnh cận chiếc áo khoác xám cho thấy đường may phía dưới vòng nách. Khi mặc cả hai lớp, bạn hãy đưa tay ra trước rồi cởi áo khoác. Nếu mép nách áo trong bị lật ra hoặc kéo lên, hãy chỉ cho thợ may chỗ bị vướng trước khi vuốt phẳng lại."]
+    ],
+    related: ["/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/", "/san-pham/ao-khoac-xam-dang-dai/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-ghi-le-den-hoa-tiet-nho/phoi-voi-so-mi-xep-ly/",
+    section: "suits-and-jackets",
+    labels: ["A patterned waistcoat with a pleated shirt", "Phối ghi-lê họa tiết với sơ mi xếp ly"],
+    title: "Pairing a Black Waistcoat with a Pleated Shirt | S.T Tailor",
+    description: "Compare the curved lapels of a black waistcoat with the fine pleats on a white dress shirt. See how to frame the pleats when fitting both pieces together.",
+    summary: [
+      "The black waistcoat has a tiny repeating pattern right up to its curved lapels. On the white dress shirt, the pleats run in straight lines. Try the two together and see how many pleats remain in view on either side of the buttons.",
+      "Họa tiết nhỏ trên ghi-lê đen chạy đến tận mép ve cong. Trên sơ mi lễ phục trắng, các nếp ly lại chạy thẳng. Khi thử hai món cùng nhau, bạn hãy xem hai bên hàng khuy còn lộ ra bao nhiêu nếp ly."
+    ],
+    views: [
+      ["ao-ghi-le-den-hoa-tiet-nho", "/media/2026/12/st-tailor-black-patterned-waistcoat-opening.webp", "/media/2026/12/st-tailor-black-patterned-waistcoat-lapel-and-welt.webp"],
+      ["mang-set-trang-va-ao-khoac-den", "/media/2026/12/st-tailor-white-dress-shirt-collar-and-pleats.webp"]
+    ],
+    details: [
+      ["Start with the shirt front", "Chỉnh thân trước sơ mi",
+        "Tuck the shirt in and straighten the row of buttons. Fasten the waistcoat and follow the outermost visible pleat on each side down towards the waist. If one side disappears sooner, check whether the shirt has twisted before changing the waistcoat.",
+        "Sơ vin và chỉnh cho hàng khuy nằm thẳng. Cài ghi-lê rồi nhìn dọc nếp ly ngoài cùng còn thấy ở mỗi bên, từ trên xuống eo. Nếu một bên khuất sớm hơn, hãy xem sơ mi có bị xoay lệch không trước khi chỉnh ghi-lê."],
+      ["Look along the curve while seated", "Quan sát đường cong của ve khi ngồi",
+        "Sit as you would at dinner and reach for a glass. Where a lapel crosses the pleats, the edge can lift over the ridges. Let the tailor see the spot from the side. A small change in the opening may leave the pleats lying flatter.",
+        "Hãy ngồi như khi dự tiệc và đưa tay lấy ly nước. Ở chỗ ve ghi-lê chạm các nếp ly, mép ve có thể nhô lên theo gờ vải. Bạn có thể nhờ thợ may nhìn từ bên cạnh và chỉnh nhẹ độ mở của ve để xem các nếp ly có nằm phẳng hơn không."]
+    ],
+    related: ["/san-pham/so-mi-le-phuc-xep-ly/", "/cam-nang-may-do/thu-ao-ghi-le/", "/san-pham/so-mi-le-phuc-xep-ly/mang-xep-ly-va-phu-kien-eo/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-vien-vai/thu-hoa-tiet-lot-quanh-tui-trong/",
+    section: "craft-and-style",
+    labels: ["Placing a lining motif around an inside pocket", "Canh họa tiết vải lót quanh túi trong"],
+    title: "Choosing a Patterned Jacket Lining Around a Pocket | S.T Tailor",
+    description: "See a bird motif above a black pocket welt and compare it with smaller repeats. Use a paper template to preview a patterned jacket lining before cutting.",
+    summary: [
+      "A bird spreads its wings between the S.T Tailor label and the dark pocket edge on this crimson lining. A few centimetres higher or lower and the same bird might disappear behind the label or the pocket.",
+      "Trên nền lót đỏ thẫm, một cánh chim dang rộng giữa nhãn S.T Tailor và mép túi màu đen. Chỉ cần dịch họa tiết lên hoặc xuống vài xăng-ti-mét, nhãn áo hoặc miệng túi có thể che mất cánh chim."
+    ],
+    views: [
+      ["nhan-vai-vitale-barberis-canonico", "/media/2026/12/st-tailor-red-bird-lining-with-lower-pocket.webp"],
+      ["vien-tui-tren-hai-nen-lot", "/media/2026/12/st-tailor-crane-lining-and-red-welt-beside-canonico-label.webp"],
+      ["so-hoa-tiet-tren-cuon-vai", "/media/2026/12/st-tailor-fabric-rolls-repeating-medallions.webp"]
+    ],
+    details: [
+      ["Mark the pocket on paper", "Ướm miệng túi bằng giấy",
+        "The opposite side of the jacket has a red pocket edge near the Vitale Barberis Canonico label. To try a new lining, lay a strip of paper the width of the pocket across the cloth. A second piece of paper can stand in for the label. Slide the cloth beneath both until you find a detail you want to keep in view.",
+        "Ở vạt áo bên kia, miệng túi màu đỏ nằm gần nhãn Vitale Barberis Canonico. Khi chọn vải lót, hãy đặt một dải giấy dài bằng miệng túi lên vải. Dùng thêm một mảnh giấy bằng nhãn áo rồi dịch vải bên dưới đến khi thấy rõ chi tiết bạn muốn giữ lại."],
+      ["Check the next repeat", "Tìm họa tiết lặp lại kế tiếp",
+        "On the rolls with small medallions, another complete motif lies close by. With a large bird, it may be much farther away. If you want a particular motif on both fronts, ask the tailor to check the cloth needed for the pair before ordering the lining.",
+        "Trên các cuộn vải có hoa văn tròn nhỏ, chỉ cách một đoạn ngắn là có thêm một hình trọn vẹn. Với họa tiết chim lớn, khoảng cách ấy có thể dài hơn nhiều. Nếu muốn cả hai vạt đều có một hình cụ thể, hãy nhờ thợ tính lượng vải cho hai bên trước khi đặt vải lót."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/cam-nang-may-do/chon-lot-ao-khoac/", "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/dam-mau-dao-theu-la/thu-day-chuyen-voi-co-dam/",
     section: "womenswear",
     labels: ["A necklace with a round or asymmetric neckline", "Phối dây chuyền với cổ tròn hoặc cổ lệch vai"],

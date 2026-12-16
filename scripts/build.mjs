@@ -1784,7 +1784,7 @@ function header(activePath, trail) {
   }).join("");
   return `<a class="st-skip-link" href="#main-content">Skip to content <span lang="vi">/ Chuyển đến nội dung</span></a>
 <header class="st-site-header"><div class="st-site-header__bar">
-  <a class="st-site-brand" href="/" aria-label="S.T Tailor home"><img src="/media/2026/09/logo-sttailor.png" alt="S.T Tailor" width="1239" height="1269" decoding="async"></a>
+  <a class="st-site-brand" href="/" aria-label="S.T Tailor home"><img src="/media/2026/09/logo-sttailor.png" alt="S.T Tailor" width="1239" height="1269" decoding="async"><span aria-hidden="true">S.T Tailor</span></a>
   <button class="st-nav-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" aria-keyshortcuts="Alt+M" title="Menu · Alt+M" data-nav-toggle><i></i><i></i><i></i></button>
   <nav id="primary-navigation" class="st-site-nav" aria-label="Primary navigation" data-site-nav>${nav}</nav>
 </div></header>`;
@@ -1795,7 +1795,7 @@ function footer(route) {
   const collectionPaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sap-xep-giao-trang-phuc/`) ||
     href === `${clientCareHubRoute}nho-nguoi-nhan-trang-phuc/` || href.startsWith(`${clientCareHubRoute}bao-van-de-khi-nhan-do/`));
   const aftercarePaths = carePaths.filter((href) => href.startsWith(`${clientCareHubRoute}sua-chua-sau-khi-nhan-do/`) ||
-    href === `${clientCareHubRoute}mang-suit-khi-di-xa/`);
+    href.startsWith(`${clientCareHubRoute}mang-suit-khi-di-xa/`));
   const groups = [
     ["Showroom and contact", "Nhà may và liên hệ", ["/", "/gioi-thieu/", "/lien-he/", ...showroomGuides.map(({ route: href }) => href)]],
     ["Gallery and fitting film", "Thư viện ảnh và phim thử đồ", [galleryRoute, ...galleryAlbums.map(({ route: href }) => href), fittingFilmRoute]],
@@ -1894,6 +1894,8 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   };
   // A change to the service directory should only update its landing pages.
   if (["/", "/gioi-thieu/", "/dich-vu/", "/lien-he/"].includes(route)) {
+    Object.assign(business.logo, { width: 1000, height: 1024, caption: "S.T Tailor" });
+    business.description = "S.T Tailor makes suits, shirts and occasionwear for men and women in Ho Chi Minh City. The showroom offers fittings and alterations daily, with Vietnamese silk and European suiting cloth available to view.";
     business.hasOfferCatalog = {
       "@type": "OfferCatalog",
       name: "S.T Tailor services",
@@ -2093,7 +2095,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   // The directory can contain hundreds of links. Start this small shared
   // module while the HTML streams, behind the stylesheet and cover photo.
   const navigationPreload = `<link rel="modulepreload" href="${scriptHref}" fetchpriority="low">`;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${navigationPreload}${tagManager}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#ead1ad"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${reviewPreviewTag}${jsonLd}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${heroPreload}<link rel="stylesheet" href="${stylesheetHref}">${noScriptNavigation}${fontPreload}${navigationPreload}${tagManager}${analyticsTags}<meta name="description" content="${safeDescription}"><meta name="author" content="S.T Tailor"><meta name="application-name" content="S.T Tailor"><meta name="sttailor-build-revision" content="${buildRevision}"><meta name="color-scheme" content="light"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="google-site-verification" content="e1RyHPdDirO6wJIxuZKKSIY6EXYb37XMfktIVl3aJz8"><meta name="p:domain_verify" content="78c108c3384a3aa9201fb90b99f0b225">${discoveryLinks}<link rel="icon" href="/icons/sttailor-favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/sttailor-apple-touch-180.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${safeDescription}"><meta property="og:type" content="${openGraphType}">${openGraphDetails}<meta property="og:url" content="${canonical}"><meta property="og:site_name" content="S.T Tailor"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:image" content="${shareImageUrl}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${safeImageAlt}">${shareDimensions}<meta name="theme-color" content="#481826"><title>${safeTitle}</title></head><body>${googleTagManagerNoScript}${metaPixelNoScript}<div class="st-site-frame">${pageContent}</div><script type="module" src="${scriptHref}"></script>${reviewPreviewTag}${jsonLd}</body></html>`;
   return { html, lastModified };
 }
 
@@ -2316,7 +2318,9 @@ const retiredThemeSymbols = ["header", "header-wrapper", "header-main", "header-
     // Analytics uses closest("header") and closest("footer") for native elements.
     // Neither creates a legacy class or ID with the same name.
     (symbol === "header" || symbol === "footer" || !usedBySiteScript(symbol)));
-const projectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
+// Include the old refund callouts (str-) and home steps (st5-) in the same
+// exact-token pass. A later page can reintroduce either without a CSS change.
+const projectSymbols = [...new Set([...productionCss.matchAll(/[.#]((?:st-|stp-|stpr-|str-|st5-)[A-Za-z0-9_-]+)/g)].map((match) => match[1]))];
 const unusedProjectSymbols = projectSymbols.filter((symbol) => !publishedTokens.has(symbol) && !usedBySiteScript(symbol));
 // Preserve every original keyframe in the fallback. Only prune project
 // variables without a consumer in CSS, page markup or browser scripts.
@@ -2562,9 +2566,9 @@ Search in English or Vietnamese with \`GET ${agentSearchEndpoint}\`. Results inc
 
 Tìm kiếm bằng tiếng Anh hoặc tiếng Việt qua \`GET ${agentSearchEndpoint}\`. Kết quả ở định dạng Markdown, gồm các đoạn nội dung liên quan và đường dẫn đến từng trang.
 
-If the search service is temporarily unavailable, use the bilingual Markdown page links below. Retry after the interval in the \`Retry-After\` header if provided.
+If the search service is temporarily unavailable, match titles locally in \`/search-index.json\` and captions in \`/photo-index.json\`. Use the bilingual Markdown page links below to check each result. Retry after the interval in the \`Retry-After\` header if provided.
 
-Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy dùng các đường dẫn Markdown song ngữ bên dưới. Thử lại sau khoảng thời gian trong tiêu đề phản hồi \`Retry-After\` nếu có.
+Nếu dịch vụ tìm kiếm tạm thời gián đoạn, hãy tra tiêu đề trong \`/search-index.json\` và chú thích ảnh trong \`/photo-index.json\`. Dùng các đường dẫn Markdown song ngữ bên dưới để kiểm tra từng kết quả. Thử lại sau khoảng thời gian trong tiêu đề phản hồi \`Retry-After\` nếu có.
 
 Browsers with WebMCP can use \`search_st_tailor\` with a \`query\` containing English or Vietnamese title keywords or a page path. This read-only tool searches the current page directory locally.
 

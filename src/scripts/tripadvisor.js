@@ -51,6 +51,26 @@ function preventDisabledReview(event) {
 reviewSnippets.addEventListener("click", preventDisabledReview, true);
 reviewSnippets.addEventListener("auxclick", preventDisabledReview, true);
 
+function availableReviewLinks() {
+  return reviewLinks.filter(link => link.isConnected && !disabledReview(link) &&
+    !link.closest("[data-review-skipped], [data-review-empty]") && activeReviewNode(link) && link.getClientRects().length);
+}
+
+// Some Vietnamese keyboards deliver the finished syllable in a single event.
+// Search only the current list, after composition ends. Never change the focus
+// mid-composition or if a provider refresh has removed the original link.
+reviewSnippets.addEventListener("compositionend", event => {
+  if (!event.data || document.activeElement !== event.target) return;
+  const term = event.data.trim().normalize("NFC").toLowerCase();
+  if (!/^[\p{L}\p{N}][\p{L}\p{N}\p{M}]*$/u.test(term)) return;
+  const links = availableReviewLinks();
+  const index = links.indexOf(event.target);
+  if (index < 0) return;
+  const next = findReview([...links.slice(index + 1), ...links.slice(0, index)], term);
+  typedPrefix = "";
+  next?.focus();
+});
+
 // Keep the normal Tab order. A guest using a keyboard can also move through
 // the live titles without leaving the frame or opening a review.
 reviewSnippets.addEventListener("keydown", event => {
@@ -58,8 +78,7 @@ reviewSnippets.addEventListener("keydown", event => {
       event.metaKey || (event.shiftKey && !/^\p{L}\p{M}*$/u.test(event.key))) return;
   // A refreshed list can remain on screen while the provider retires a
   // row. Do not hand focus back to a disabled or hidden review.
-  const links = reviewLinks.filter(link => link.isConnected && !disabledReview(link) &&
-    !link.closest("[data-review-skipped], [data-review-empty]") && activeReviewNode(link) && link.getClientRects().length);
+  const links = availableReviewLinks();
   const index = links.indexOf(event.target);
   if (index < 0) return;
   const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1 }[event.key];
@@ -142,7 +161,11 @@ function keepReviewPosition(heading, titles) {
     ? titles.find((row) => row.link && row.reviewId === reviewId)
     : titles.find((row) => row.link === link && row.link.href === href && row.title === title);
   // Reattaching the exact same link can also reset focus to the body.
-  if (sameReview?.link === link && active === link) return;
+  if (sameReview?.link === link && active === link) {
+    if (sameReview.title !== title) typedPrefix = "";
+    readingLink.title = sameReview.title;
+    return;
+  }
   readingLink = null;
   // Never give a different client's review the focus of the removed link.
   if (!sameReview?.link) typedPrefix = "";

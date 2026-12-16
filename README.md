@@ -2,6 +2,27 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## From a conference fitting to the journey home · Từ buổi thử lễ phục hội nghị đến chuyến về
+
+Bring blank cue cards to try an inside pocket, or see how a pocket edge frames a bird on a patterned lining. The Client Care guides cover packing, storage and checking a refund for one piece of an order.
+
+Bạn có thể mang thẻ trắng đến thử túi trong áo khoác hoặc xem cách canh hình chim cạnh miệng túi trên lớp lót. Phần Chăm sóc khách hàng hướng dẫn cách xếp và treo áo, cùng cách đối chiếu tiền hoàn cho một món trong đơn may.
+
+- [Cue cards for a conference speaker · Thẻ ghi chú khi phát biểu](https://sttailor.com/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/tui-trong-dung-the-ghi-chu/)
+- [A bird motif beside an inside pocket · Họa tiết chim cạnh miệng túi trong](https://sttailor.com/du-an/thu-vien-vai/thu-hoa-tiet-lot-quanh-tui-trong/)
+- [Rolling shirt sleeves to the forearm · Xắn tay sơ mi đến cẳng tay](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/xan-tay-ao-den-cang-tay/)
+- [A sleeveless top under a jacket · Áo không tay cổ đứng bên trong áo khoác](https://sttailor.com/san-pham/ao-khong-tay-sang-mau-hoa-tiet-nho/thu-co-dung-voi-ao-khoac/)
+- [A black waistcoat with a pleated shirt · Ghi-lê đen và sơ mi xếp ly](https://sttailor.com/san-pham/ao-ghi-le-den-hoa-tiet-nho/phoi-voi-so-mi-xep-ly/)
+- [Packing a pleated dress shirt · Xếp sơ mi lễ phục có ly vào vali](https://sttailor.com/cham-soc-khach-hang/mang-suit-khi-di-xa/gap-so-mi-le-phuc/)
+- [Choosing a jacket hanger · Chọn móc treo áo khoác](https://sttailor.com/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chon-moc-treo-ao-khoac/)
+- [Checking a partial refund · Đối chiếu tiền hoàn cho một phần đơn may](https://sttailor.com/cham-soc-khach-hang/doi-chieu-thanh-toan/hoan-tien-mot-phan-don-may/)
+
+### Six new close-ups · Sáu ảnh cận cảnh
+
+- [Black and silver-grey waistcoat necklines · Viền cổ ghi lê đen và xám bạc](https://sttailor.com/san-pham/ao-ghi-le-den-hoa-tiet-nho/ve-ao-den-va-vien-co-xam-bac/)
+- [Stitching around a curved hem · Đường chỉ viền vạt áo xám](https://sttailor.com/du-an/phom-ao-khoac/duong-chi-tren-vat-ao-xam/)
+- [Comparing tie widths with navy lapels · Chọn bản cà vạt theo ve áo xanh navy](https://sttailor.com/du-an/phoi-ca-vat-hoa-tiet/khoang-so-mi-giua-ca-vat-va-ve-ao/)
+
 ## At the mirror and on stage · Trước gương và trên sân khấu
 
 Watch how a silver-grey sleeve moves over a bracelet, then compare two ways to wear a jacket collar. The fitting notes also cover seated portraits, embroidered silk and the pale suit Niña Campos wore on stage.

@@ -93,6 +93,9 @@ function pageSearch(onIndex = () => {}) {
   const element = { addEventListener() {}, replaceChildren() {}, value: "" };
   const records = [
     ["/dam/", "Red dress", "Đầm đỏ"],
+    ["/cham-soc-khach-hang/mang-suit-khi-di-xa/gap-so-mi-le-phuc/", "Packing a pleated dress shirt", "Xếp sơ mi lễ phục có ly vào vali"],
+    ["/cham-soc-khach-hang/doi-chieu-thanh-toan/hoan-tien-mot-phan-don-may/", "Checking a partial refund", "Đối chiếu khoản hoàn tiền một phần đơn may"],
+    ["/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chon-moc-treo-ao-khoac/", "Choosing a jacket hanger", "Chọn móc treo áo khoác"],
     ["/dam-navy/", "Dark navy jacket", "Áo khoác xanh đậm"],
     ["/vai/", "Grey cloth", "Vải xám"],
     ["/vai-ao/", "Shirt shoulders", "Vai áo sơ mi"],
@@ -138,7 +141,7 @@ test("pasted links resolve before keyword indexing and repeated searches reuse t
   assert.equal(find("https://sttailor.com/pressing/index.md").total, 0);
   assert.equal(scans, 0);
   assert.equal(find("missing").total, 1);
-  assert.equal(find("dress").total, 1);
+  assert.deepEqual(Array.from(find("dress").pages, page => page.en), ["Red dress", "Packing a pleated dress shirt"]);
   assert.equal(scans, 1);
 });
 
@@ -175,6 +178,17 @@ test("the public directory finds accessories, parcel help and pressing advice in
     ["Accessories for a suit", "tie bar", "khăn túi ngực", "khuy mang set"],
     ["Marked delivered but missing", "missing parcel", "vận đơn thất lạc", "da giao chua nhan"],
     ["Shine after pressing", "shiny trousers", "bàn là", "vết bóng".normalize("NFD")]
+  ]) {
+    for (const query of queries) assert.equal(find(query).pages[0]?.en, title, query);
+  }
+});
+
+test("the directory finds packing, storage and refund guidance by need", () => {
+  const find = pageSearch();
+  for (const [title, ...queries] of [
+    ["Packing a pleated dress shirt", "tuxedo luggage", "mang áo sơ mi đi xa"],
+    ["Choosing a jacket hanger", "suit storage", "móc treo vest".normalize("NFD")],
+    ["Checking a partial refund", "refund balance", "hoàn tiền một phần", "hoan tien mot phan"]
   ]) {
     for (const query of queries) assert.equal(find(query).pages[0]?.en, title, query);
   }

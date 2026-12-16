@@ -3,6 +3,36 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/mang-suit-khi-di-xa/gap-so-mi-le-phuc/",
+    source: "GuidePackingDressShirt.html",
+    labels: ["Packing a pleated dress shirt", "Xếp sơ mi lễ phục có ly vào vali"],
+    title: "How to Pack a Pleated Dress Shirt | S.T Tailor",
+    description: "Pack a formal shirt for a trip without folding across the pleats. See how to protect the collar, carry cufflinks and check the shirt when you arrive.",
+    descriptionVi: "Xem cách gấp sơ mi lễ phục để tránh tạo nếp ngang ngực áo xếp ly, giữ dáng cổ áo và cất khuy măng sét khi đi xa.",
+    image: "/media/2026/11/st-tailor-folded-pale-shirt-on-navy-surface.webp",
+    imageAlt: "A pale shirt folded on navy cloth with the pointed collar and cuff in view | Sơ mi sáng màu gấp trên nền vải xanh navy, thấy rõ cổ nhọn và măng sét"
+  },
+  {
+    route: "/cham-soc-khach-hang/doi-chieu-thanh-toan/hoan-tien-mot-phan-don-may/",
+    source: "GuidePartialRefund.html",
+    labels: ["Checking a partial refund", "Đối chiếu khoản hoàn tiền một phần đơn may"],
+    title: "Checking a Partial Refund on a Tailoring Order | S.T Tailor",
+    description: "If a refund covers one part of a tailoring order, match the agreed amount to the garment, payments and remaining balance. See what to send if the figures differ.",
+    descriptionVi: "Khi nhà may hoàn tiền cho một phần đơn, hãy đối chiếu từng món, số tiền đã trả và số tiền còn phải trả. Xem thông tin cần gửi nếu có chênh lệch.",
+    image: "/media/2026/11/st-tailor-showroom-rail-of-jackets-and-shirts.webp",
+    imageAlt: "Tailored jackets above a row of shirts in the S.T Tailor showroom | Áo khoác may đo treo phía trên dãy sơ mi tại nhà may S.T Tailor"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chon-moc-treo-ao-khoac/",
+    source: "GuideJacketHanger.html",
+    labels: ["Choosing a jacket hanger", "Chọn móc treo áo khoác"],
+    title: "Choosing a Hanger for a Tailored Jacket | S.T Tailor",
+    description: "Check where the hanger ends under each jacket shoulder. See how to choose the width, support the collar and recognise a dent left by the wrong hanger.",
+    descriptionVi: "Chọn móc treo vừa ngang vai áo khoác, kiểm tra cổ sau và đầu tay áo. Xem cách nhận biết vết hằn do đầu móc khi cất áo trong tủ.",
+    image: "/media/2026/12/st-tailor-centre-seam-below-sand-jacket-collar.webp",
+    imageAlt: "A sand jacket on a dark hanger, showing the centre seam below the back collar | Áo khoác màu cát trên móc sẫm màu, thấy rõ đường ráp giữa lưng dưới cổ sau"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/tui-va-duong-xe-con-khau-luoc/",
     source: "GuideJacketTacking.html",
     labels: ["A jacket pocket or vent sewn shut", "Túi hoặc đường xẻ áo khoác còn khâu lược"],
