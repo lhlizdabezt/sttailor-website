@@ -2,6 +2,22 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## What to try at a fitting · Những điều nên thử khi đến nhà may
+
+Bring the belt, braces or watch you plan to wear. Sit down, reach into a pocket and check whether the waistband stays in place. These photographs show where to look.
+
+Hãy mang theo thắt lưng, dây đeo quần hoặc đồng hồ bạn định dùng. Khi thử đồ, hãy ngồi xuống, đưa tay vào túi và xem cạp quần có xê dịch không. Các ảnh cận cảnh dưới đây cho thấy những chi tiết cần lưu ý.
+
+- [Trouser belt loops and slanted pockets · Đỉa quần và miệng túi xéo](https://sttailor.com/san-pham/quan-tay-xam-bac/dia-quan-va-mieng-tui-xeo/)
+- [A trouser fitting with braces · Thử quần với dây đeo vai](https://sttailor.com/du-an/ben-trong-cap-quan-tay/thu-quan-voi-day-deo-vai/)
+- [A waistcoat pocket for a watch · Túi ghi-lê đựng đồng hồ quả quýt](https://sttailor.com/san-pham/ao-ghi-le-mau-da-tui-vien/thu-tui-voi-dong-ho-qua-quyt/)
+- [Inside pockets with a flap or striped welts · Túi trong có nắp và túi viền sọc](https://sttailor.com/du-an/chi-tiet-ve-va-lop-lot/nap-tui-do-va-vien-soc-xanh/)
+- [Shaping a jacket at the waist · Đường may ôm eo ở lưng áo khoác](https://sttailor.com/du-an/phom-ao-khoac/duong-may-o-eo-lung-ao/)
+- [Suit colours for a wedding party · Phối màu suit cho chú rể và phù rể](https://sttailor.com/du-an/hai-nguoi-ban-hai-bo-suit/phoi-suit-cho-chu-re-va-phu-re/)
+- [Black and white pocket squares · Khăn túi ngực đen và trắng](https://sttailor.com/du-an/phoi-khan-tui-nguc/khan-den-va-khan-trang-tren-ao-toi-mau/)
+- [A scarf and a wide shirt collar · Thử khăn với cổ sơ mi bản rộng](https://sttailor.com/san-pham/ao-so-mi-nu-dang-dai-mau-nga/thu-khan-voi-co-ao-ban-rong/)
+- [Pleated shorts and an elasticated waistband · Quần short xếp ly và cạp nhún](https://sttailor.com/san-pham/ao-khoac-mau-cat-tui-dap/quan-ngan-va-quan-dai/quan-short-xep-ly-va-cap-nhun/)
+
 ## From a conference fitting to the journey home · Từ buổi thử lễ phục hội nghị đến chuyến về
 
 Bring blank cue cards to try an inside pocket, or see how a pocket edge frames a bird on a patterned lining. The Client Care guides cover packing, storage and checking a refund for one piece of an order.
