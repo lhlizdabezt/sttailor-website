@@ -87,6 +87,104 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/du-an/trang-phuc-may-do-len-anh/thu-suit-chup-anh-ho-so/",
+    section: "client-work",
+    labels: ["A suit for a professional headshot", "Thử suit để chụp ảnh hồ sơ"],
+    title: "Choosing a Suit and Shirt for a Headshot | S.T Tailor",
+    description: "Compare a dark shirt and a bright yellow one under dark lapels. Try a head-and-shoulders crop at your suit fitting before a business portrait.",
+    summary: [
+      "In one showroom portrait, the dark shirt almost disappears into the suit. In another, a triangle of yellow draws the eye up to the collar. A close crop makes the difference especially clear.",
+      "Trong một bức ảnh tại nhà may, màu sơ mi gần như hòa vào màu suit. Ở bức kia, khoảng vải vàng hình tam giác giữa hai ve áo thu hút ánh nhìn lên cổ áo. Khi chỉ lấy khung hình từ vai trở lên, bạn sẽ thấy rõ sự khác biệt."
+    ],
+    views: [
+      ["chi-tiet-phong-thu-do", "fitting-dark-suit-portrait", "fitting-dark-suit-gold-pocket-square"]
+    ],
+    photoCollectionHeading: ["A yellow shirt and a matching pocket square", "Sơ mi vàng và khăn túi ngực cùng màu"],
+    details: [
+      ["Try the crop your company uses", "Thử đúng khung ảnh của công ty",
+        "Bring an example from your team’s profile page. At the fitting, ask a friend to take two pictures from the same spot while you change shirts. Crop both to match the example. In a small round portrait, the shirt may be the only colour left in the frame.",
+        "Hãy chọn một ảnh mẫu trên trang giới thiệu nhân sự của công ty. Khi thử đồ, bạn thay hai chiếc sơ mi và nhờ người đi cùng đứng nguyên một chỗ chụp mỗi áo một tấm. Cắt cả hai ảnh theo mẫu. Trong khung tròn nhỏ, có khi chỉ còn màu sơ mi làm điểm nhấn."],
+      ["Turn towards the camera", "Quay mặt về phía máy ảnh",
+        "Keep one shoulder slightly forward and turn your head towards the lens. Check the nearer collar point. If it slips under the lapel on one side, show the tailor the photograph before you straighten the collar.",
+        "Đưa nhẹ một bên vai ra trước rồi quay mặt về phía ống kính. Nhìn đầu lá cổ gần máy ảnh hơn. Nếu chỉ một bên lá cổ lọt xuống dưới ve áo, hãy đưa ảnh cho thợ may xem trước khi chỉnh lại cổ."]
+    ],
+    related: ["/du-an/trang-phuc-may-do-len-anh/", "/du-an/trang-phuc-may-do-len-anh/so-mi-trang-va-ao-khoac-navy/", "/cam-nang-may-do/chon-co-ao-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-xanh-co-vit-hoa-tiet/chon-tay-dai-hay-tay-ngan/",
+    section: "shirts-and-trousers",
+    labels: ["Long or short sleeves on a tailored shirt", "Chọn tay dài hay tay ngắn cho sơ mi may đo"],
+    title: "Long or Short Sleeves for a Bespoke Shirt | S.T Tailor",
+    description: "Compare the sleeve of a teal patterned shirt with a short navy sleeve. See where to mark the hem and how to check the opening with your arm bent.",
+    summary: [
+      "The fine pattern on the teal shirt continues past the elbow. On the navy shirt, the sleeve ends just above the bend of the arm. If you like the fit of a long-sleeved shirt, bring it along when ordering a short-sleeved one.",
+      "Họa tiết nhỏ trên sơ mi xanh cổ vịt chạy dọc tay áo qua khuỷu tay. Ở chiếc sơ mi xanh navy, lai tay áo nằm ngay trên khuỷu. Nếu có một chiếc sơ mi tay dài mặc vừa ý, hãy mang theo khi đặt may áo tay ngắn."
+    ],
+    views: [
+      ["so-mi-xanh-co-vit-hoa-tiet", "/media/2026/12/st-tailor-teal-patterned-shirt-profile.webp"],
+      ["so-mi-navy-tay-ngan", "navy-short-sleeve-shirt-arm-bent", "navy-short-sleeve-shirt-showroom-portrait"]
+    ],
+    details: [
+      ["Mark the length with your arm relaxed", "Lấy dấu chiều dài khi thả lỏng tay",
+        "Let the shoulder seam settle before you choose where the short sleeve should end. Ask the tailor to mark that point on the sample. A folded cuff adds several layers of cloth, so it can make the sleeve look wider than a sewn hem would.",
+        "Để đường ráp vai nằm đúng vị trí rồi nhờ thợ đánh dấu độ dài tay ngắn trên áo mẫu. Nếu xắn măng sét lên để ướm thử, phần vải gấp nhiều lớp có thể khiến cửa tay trông rộng hơn so với khi đã may lai."],
+      ["Check the opening with your elbow bent", "Gập khuỷu tay để thử độ rộng cửa tay",
+        "Look at the navy sleeve as the wearer raises his thumb. Try the same gesture, then rest your forearms on a table. If the hem grips your upper arm, ask to try a little more width at the opening before changing the length.",
+        "Hãy nhìn tay áo xanh navy khi khách giơ ngón cái. Bạn thử làm theo rồi đặt hai cẳng tay lên bàn. Nếu lai tay bó vào bắp tay, hãy nhờ thợ nới thử cửa tay một chút trước khi đổi chiều dài."]
+    ],
+    related: ["/dich-vu/so-mi-may-do/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-tui-trong-ao-khoac/tui-dung-bao-ho-chieu/",
+    section: "fittings",
+    labels: ["An inside pocket for a passport holder", "Thử túi trong áo khoác với bao hộ chiếu"],
+    title: "Fitting a Jacket Pocket for a Passport Holder | S.T Tailor",
+    description: "Bring an empty passport holder to a jacket fitting. Check the pocket opening, depth and fastening, then try reaching for the holder while seated.",
+    summary: [
+      "The pale lining shows the width of a pocket opening. On the blue lining, two buttons sit close to the trim. When you order a travel jacket, bring the holder you use at the airport. An empty case is enough.",
+      "Trên nền lót sáng, bạn dễ thấy chiều rộng miệng túi. Trên nền lót xanh, hai chiếc khuy nằm sát đường viền túi. Khi đặt may áo khoác để đi xa, bạn chỉ cần mang theo bao đựng. Hộ chiếu có thể để ở nhà."
+    ],
+    views: [
+      ["nep-dap-va-vien-tui-trong", "pale-jacket-figured-lining-pocket-welt"],
+      ["tui-trong-va-khuy-tay", "patterned-blue-lining-pocket-and-fastening"]
+    ],
+    photoCollectionHeading: ["Two buttons beside the pocket trim", "Hai khuy cạnh đường viền túi"],
+    details: [
+      ["Allow for the corners and spine", "Chừa chỗ cho góc và gáy bao",
+        "Slip the closed case through the opening with the spine on the side you usually hold. If a corner catches, show the tailor where it stops. A deeper pocket alone will not help a case that catches at the mouth.",
+        "Gập bao lại, cầm phía gáy như thường ngày rồi luồn vào túi. Nếu góc bao bị vướng, hãy chỉ cho thợ may chỗ mắc. Chỉ tăng chiều sâu lòng túi sẽ không giải quyết được chỗ vướng ở miệng túi."],
+      ["Try the fastening from a chair", "Ngồi thử rồi cài khuy túi",
+        "Sit down with the jacket open. Try closing the pocket over the case, then take the case out with one hand. If you have to lift your shoulder to reach the top edge, ask the tailor to pin the pocket a little lower and try again.",
+        "Mở khuy áo khoác rồi ngồi xuống. Thử cài khuy túi khi có bao bên trong, sau đó mở khuy và lấy bao ra bằng một tay. Nếu phải nhấc vai mới với tới mép trên của bao, hãy nhờ thợ ghim thử túi thấp hơn một chút."]
+    ],
+    related: ["/du-an/thu-tui-trong-ao-khoac/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/cham-soc-khach-hang/mang-suit-khi-di-xa/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-ghi-le-den-hoa-tiet-nho/chon-vai-lung-ghi-le/",
+    section: "suits-and-jackets",
+    labels: ["Choosing the back cloth for a waistcoat", "Chọn vải may lưng áo ghi lê"],
+    title: "Black or Patterned Cloth for a Waistcoat Back | S.T Tailor",
+    description: "Compare the backs of two waistcoats in black and patterned red. Check where the centre seam crosses a motif and how the layers move under a jacket.",
+    summary: [
+      "Fine lines run across the black waistcoat, almost vanishing at a distance. In the waterfront portrait, the red pattern is visible even behind a bright bouquet. Both backs come into view the moment the jacket comes off.",
+      "Những vệt ngang mảnh trên lưng áo ghi lê đen gần như biến mất khi nhìn từ xa. Trong ảnh chụp bên bến thuyền, hoa văn đỏ vẫn nổi bật sau bó hoa nhiều màu. Khi cởi áo khoác, phần lưng ghi lê mới hiện rõ."
+    ],
+    views: [
+      ["ao-ghi-le-den-hoa-tiet-nho", "/media/2026/12/st-tailor-black-patterned-waistcoat-back.webp"],
+      ["ghi-le-do-bo-hoa-ben-bo-nuoc", "marina-red-waistcoat-bouquet-rear"]
+    ],
+    photoCollectionHeading: ["Red against white shirt sleeves", "Lưng áo đỏ giữa hai tay sơ mi trắng"],
+    details: [
+      ["Use the centre seam as a guide", "Lấy đường giữa lưng làm mốc",
+        "The black back has a seam running down from the neck. For a larger motif, ask the tailor to fold the sample along the proposed seam. Compare a fold through the motif with one between repeats before deciding where to cut.",
+        "Một đường ráp chạy từ cổ xuống giữa lưng áo đen. Nếu chọn hoa văn lớn, hãy nhờ thợ gấp vải mẫu theo đường ráp dự kiến. So một nếp gấp đi qua giữa họa tiết với một nếp nằm giữa hai họa tiết rồi mới chọn vị trí cắt."],
+      ["Put the jacket back on", "Khoác áo ngoài trở lại",
+        "At the fitting, put your jacket on over the waistcoat and reach forward with both hands. Let your arms drop. If the waistcoat rides up, feel where the two layers catch and ask the tailor to check that area with you.",
+        "Khi thử đồ, hãy khoác áo ngoài lên ghi lê rồi đưa cả hai tay ra trước. Thả tay xuống. Nếu ghi lê bị kéo lên, bạn thử sờ xem hai lớp vải vướng ở đâu rồi nhờ thợ kiểm tra ngay chỗ đó."]
+    ],
+    related: ["/san-pham/ao-ghi-le-do-hoa-tiet/", "/cam-nang-may-do/thu-ao-ghi-le/"]
+  }),
+  illustratedStudy({
     route: "/du-an/khach-hang-quoc-te/thu-suit-duoi-ao-tot-nghiep/",
     section: "client-work",
     labels: ["A suit under a graduation gown", "Thử suit bên trong áo tốt nghiệp"],

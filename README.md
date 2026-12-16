@@ -2,6 +2,12 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## A jacket for work and travel · Áo khoác đi làm và đi xa
+
+For a business portrait, [compare two shirt colours under dark lapels](https://sttailor.com/du-an/trang-phuc-may-do-len-anh/thu-suit-chup-anh-ho-so/). If you travel in the jacket, bring an empty passport holder and [test the inside pocket while seated](https://sttailor.com/du-an/thu-tui-trong-ao-khoac/tui-dung-bao-ho-chieu/).
+
+Khi chuẩn bị chụp ảnh hồ sơ, hãy [thử hai màu sơ mi với ve áo tối màu](https://sttailor.com/du-an/trang-phuc-may-do-len-anh/thu-suit-chup-anh-ho-so/). Nếu thường mặc áo khoác khi đi xa, bạn có thể mang theo bao hộ chiếu rỗng để [thử lấy bao ra khỏi túi trong khi ngồi](https://sttailor.com/du-an/thu-tui-trong-ao-khoac/tui-dung-bao-ho-chieu/).
+
 ## From the swatch book to the fitting · Từ sổ mẫu vải đến buổi thử đồ
 
 [Compare cloth at the showroom table](https://sttailor.com/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/). For a closer look at how two fabrics sit together, [see the lace edge of an ivory top over wide-leg trousers](https://sttailor.com/san-pham/ao-nu-mau-nga-ru-cheo/phoi-ren-voi-quan-ong-rong/) from the front and back.

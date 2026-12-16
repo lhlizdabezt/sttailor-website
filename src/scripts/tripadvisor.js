@@ -46,20 +46,24 @@ function findReview(choices, term) {
 }
 
 // An IME can commit several words together. Match consecutive words in the
-// order the guest wrote them, allowing an unfinished final word. A keyboard
+// order the guest wrote them. Prefer complete words before trying shorter
+// prefixes such as “du vi ta” for “Đường viền tay”. A keyboard
 // without tone marks may mix plain and accented words in one phrase.
 function findPhrase(choices, text) {
   const words = reviewWords(text).exact;
   if (!words.length) return;
   if (words.length === 1) return findReview(choices, words[0]);
   const fields = words.map(word => word === foldReviewWord(word) ? "folded" : "exact");
-  const matches = (terms, start) => words.every((word, i) => {
+  const matches = (terms, start, partial) => words.every((word, i) => {
     const value = terms[fields[i]][start + i];
-    return i === words.length - 1 ? value?.startsWith(word) : value === word;
+    return partial || i === words.length - 1 ? value?.startsWith(word) : value === word;
   });
-  return choices.find(link => matches(reviewTerms.get(link), 0)) ??
-    choices.find(link => reviewTerms.get(link).exact.some((_, i, list) =>
-      i > 0 && i + words.length <= list.length && matches(reviewTerms.get(link), i)));
+  for (const partial of [false, true]) {
+    const found = choices.find(link => matches(reviewTerms.get(link), 0, partial)) ??
+      choices.find(link => reviewTerms.get(link).exact.some((_, i, list) =>
+        i > 0 && i + words.length <= list.length && matches(reviewTerms.get(link), i, partial)));
+    if (found) return found;
+  }
 }
 
 // The provider can disable a link or its entire row while refreshing.

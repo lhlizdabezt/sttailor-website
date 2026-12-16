@@ -36,3 +36,4 @@
 - Check the original crest, wordmark and both navigation languages at 320, 390, 980, 981 and 1440 px, including the no-script menu. For changes to the showroom entrance, compare the downloaded contact card with the bilingual map directions.
 - For secondary photographs in garment stories, compare AVIF and WebP at the same widths. Keep the original file and all fallback sizes. Verify the keyboard search in refreshed review titles after correcting a mistyped word.
 - For review title search, compare a complete Vietnamese phrase with one committed word at a time and with hyphenated keyboard input. Check that changing focus or replacing a review clears the previous search.
+- For the Contact map, open the direct anchor and follow the link from the address. Verify that both use the original iframe and pin. Check the bilingual driver note with scripts disabled. For Tripadvisor, test shortened words, with and without Vietnamese accents, against a competing complete word.

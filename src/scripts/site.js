@@ -8,6 +8,16 @@ if (showroomMap) {
   let notice;
   let interrupted = false;
   let reconnect;
+  // A direct link to the pin signals intent. Promote the existing embed
+  // without replacing it or losing a zoom level chosen by the visitor.
+  function revealPin() {
+    if (showroomMap.closest("#st-showroom-map") && location.hash === "#st-showroom-map") {
+      showroomMap.fetchPriority = "auto";
+      showroomMap.loading = "eager";
+    }
+  }
+  window.addEventListener("hashchange", revealPin);
+  revealPin();
   function mapConnection() {
     clearTimeout(reconnect);
     if (!navigator.onLine) {

@@ -392,6 +392,13 @@ for (const route of expectedRoutes) {
   if (route === "/gioi-thieu/" && !/class="st-tripadvisor__skip" href="#st-tripadvisor-full-reviews"[\s\S]*?<iframe class="st-tripadvisor__frame"[\s\S]*?<a class="st-tripadvisor__link"[^>]+id="st-tripadvisor-full-reviews"/.test(mainContent)) {
     failures.push("The Tripadvisor preview needs a keyboard bypass to the direct review link.");
   }
+  if (route === "/lien-he/") {
+    const driverNote = mainContent.match(/<p[^>]*id="st-driver-note"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+    if (!driverNote.includes("258 Le Thanh Ton") || !driverNote.includes("258 Lê Thánh Tôn") ||
+        !driverNote.includes('lang="vi"') || !driverNote.includes('lang="en"')) {
+      failures.push("The driver note needs the correct street number and both spellings of the street name.");
+    }
+  }
   if (route === "/lien-he/" && (!mainContent.includes('id="st-showroom-map"') || !mainContent.includes('href="/gioi-thieu/#st-tripadvisor"'))) failures.push("Contact needs a map anchor and a link to the Tripadvisor panel.");
   if (route === "/lien-he/" && !/href="#st-showroom-map-directions"[\s\S]*?<iframe src="https:\/\/www\.google\.com\/maps\/embed[\s\S]*?<a id="st-showroom-map-directions"\s/.test(mainContent)) {
     failures.push("Contact needs a native keyboard bypass before its direct Google Maps frame.");

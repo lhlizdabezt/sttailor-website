@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/du-an/thu-mang-set-voi-tay-ao-khoac/mau-chi-va-khuy-tay-ao/",
+    section: "fittings",
+    album: "jacket-craft",
+    labels: ["Buttonhole thread on two jacket sleeves", "Màu chỉ thùa khuyết trên hai tay áo khoác"],
+    title: "Jacket Cuff Buttons and Buttonhole Thread | S.T Tailor",
+    description: "Compare four dark buttons on light and dark sleeves. See how the thread and the edge of a white shirt cuff change the look of a tailored jacket.",
+    summary: ["Four dark buttons sit close together on each sleeve. On the grey jacket, a short line of pale stitching extends from each button. As the camera passes the darker sleeve, the white shirt cuff catches the eye first.", "Mỗi cửa tay có bốn chiếc khuy sẫm màu xếp sát nhau. Trên áo xám, cạnh mỗi chiếc khuy là một đường thùa khuyết ngắn màu nhạt. Khi máy quay lướt qua tay áo sẫm màu, dải măng sét trắng bên dưới lại nổi bật hơn cả."],
+    details: [
+      ["Choosing the thread",
+        "Chọn màu chỉ",
+        "Lay a length of thread across the sleeve cloth, with a button beside it. Move the pair from the table to a window. A pale grey thread can almost disappear into the weave until the light falls across the stitches.",
+        "Đặt một đoạn chỉ lên mảnh vải may tay áo, bên cạnh chiếc khuy bạn thích. Đem cả hai từ bàn ra gần cửa sổ. Sợi chỉ xám nhạt có thể gần như chìm vào vân vải, đến khi ánh sáng chiếu ngang mới thấy rõ từng mũi thùa."],
+      ["Check the whole sleeve in the mirror",
+        "Nhìn cả tay áo trong gương",
+        "Try the jacket over your usual shirt and let your arms hang loosely. Step back from the mirror. If the white cuff draws more attention than you would like, show the tailor how much of it you prefer to see.",
+        "Hãy mặc áo khoác ngoài chiếc sơ mi thường dùng, buông lỏng hai tay rồi lùi một bước trước gương. Nếu phần măng sét trắng lộ ra hơi nhiều, bạn hãy chỉ cho thợ may độ dài mình muốn để lộ."]
+    ],
+    related: ["/du-an/thu-mang-set-voi-tay-ao-khoac/", "/du-an/thu-mang-set-voi-tay-ao-khoac/bon-khuy-tren-tay-ao-navy/", "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/", "/cam-nang-may-do/chon-mang-set-so-mi/"],
+    photoCollectionHeading: ["Four buttons on grey and dark cloth", "Bốn chiếc khuy trên nền vải xám và vải sẫm màu"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-jacket-sleeve-buttons-beside-vent.webp",
+        "Four dark buttons beside pale stitched buttonholes on the sleeve of a grey jacket.",
+        "Bốn chiếc khuy sẫm màu cạnh hàng khuyết thùa chỉ nhạt trên tay áo khoác xám."],
+      ["/media/2026/12/st-tailor-white-shirt-cuff-below-a-dark-jacket-sleeve.webp",
+        "A narrow strip of white shirt cuff shows below a dark jacket sleeve beside the side vent.",
+        "Một dải măng sét sơ mi trắng lộ dưới cửa tay áo khoác sẫm màu, cạnh đường xẻ bên."]
+    ]
+  },
+  {
+    route: "/du-an/thu-ao-ghi-le-xam-bac/tu-khuy-tren-den-vong-nach/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["The top button and armhole of a waistcoat", "Khuy trên cùng và vòng nách áo ghi-lê"],
+    title: "Silver-Grey Waistcoat Fit at the Chest | S.T Tailor",
+    description: "Follow the stitched edge to the top button of a silver-grey waistcoat, then check the armhole as you reach forward at a fitting in Ho Chi Minh City.",
+    summary: ["A row of small stitches turns a corner beside the top button. The fine ribs in the silver-grey cloth run straight across this curve, making it easy to see where the front of the waistcoat begins to overlap.", "Hàng mũi chỉ nhỏ lượn quanh chiếc khuy trên cùng. Những đường gân mảnh trên vải xám bạc vẫn chạy ngang qua đoạn cong này, giúp bạn nhìn rõ chỗ hai vạt ghi-lê bắt đầu chồng lên nhau."],
+    details: [
+      ["How much shirt shows above the button",
+        "Khoảng sơ mi phía trên khuy",
+        "Try the waistcoat with your jacket open. If you plan to wear a tie, knot it as you would for the occasion and look at the triangle of shirt on either side. Tell the tailor where you would like the V to end.",
+        "Hãy thử ghi-lê khi mở khuy áo khoác. Nếu định đeo cà vạt, bạn hãy thắt kiểu nút sẽ dùng hôm đó rồi nhìn hai khoảng sơ mi hình tam giác hai bên. Cho thợ may biết bạn muốn đỉnh chữ V dừng ở đâu."],
+      ["Reach towards the table",
+        "Đưa tay về phía bàn",
+        "The second photograph shows the curve under the arm, above the pocket. Reach for a glass and let your arm fall again. If the edge catches on your shirt or stands away from your chest, repeat the movement for the tailor.",
+        "Ảnh thứ hai cho thấy đường cong dưới cánh tay, phía trên miệng túi. Thử với lấy ly nước rồi buông tay xuống. Nếu viền nách vướng vào sơ mi hoặc hở ra ở ngực, hãy làm lại động tác để thợ may xem."]
+    ],
+    related: ["/du-an/thu-ao-ghi-le-xam-bac/", "/du-an/thu-ao-ghi-le-xam-bac/duong-chiet-va-mieng-tui/", "/san-pham/suit-ba-manh-xam-bac/", "/cam-nang-may-do/thu-ao-ghi-le/"],
+    photoCollectionHeading: ["The curve of the front and the cut under the arm", "Đường cong mép vạt và đường khoét nách"],
+    photos: [
+      ["/media/2026/12/st-tailor-stitched-edge-at-the-waistcoat-top-button.webp",
+        "Pale stitching follows the curve beside a grey waistcoat button on finely ribbed cloth.",
+        "Đường chỉ nhạt lượn theo mép vạt cạnh khuy ghi-lê trên nền vải xám có gân mịn."],
+      ["/media/2026/12/st-tailor-silver-grey-waistcoat-between-armhole-and-pocket.webp",
+        "The curved armhole of a silver-grey waistcoat sits above a sloping dart and a narrow pocket.",
+        "Vòng nách cong của ghi-lê xám bạc nằm phía trên đường chiết chéo và miệng túi hẹp."]
+    ]
+  },
+  {
+    route: "/du-an/duong-cat-va-chi-tiet-may/tui-hong-co-nap-va-tui-hai-vien/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Flap or jetted hip pockets", "Túi hông có nắp hay túi hai viền"],
+    title: "Flap and Jetted Hip Pockets on Suit Jackets | S.T Tailor",
+    description: "Look inside a dark jetted pocket and compare it with a navy flap pocket. See what changes at the hip when you put a card case in a suit jacket.",
+    summary: ["The navy flap casts a slim shadow where its rounded corner lies against the jacket. On the second jacket, fingers draw the lower welt forward to show the dark cloth inside the pocket.", "Góc bo tròn của nắp túi để lại một vệt bóng mảnh trên thân áo navy. Ở chiếc áo thứ hai, khi kéo nhẹ viền túi dưới ra trước, bạn sẽ thấy lớp vải sẫm màu bên trong."],
+    details: [
+      ["Look just below the dart",
+        "Nhìn ngay dưới đường chiết",
+        "Follow the vertical dart down the navy jacket. It meets the top of the pocket, where a flap covers the opening. On the dark jacket, two narrow strips of ribbed cloth frame the opening and leave the front almost flat.",
+        "Nhìn dọc đường chiết thân trước áo navy, bạn sẽ thấy đường chiết kết thúc ở mép trên của túi, ngay chỗ nắp che miệng túi. Trên chiếc áo sẫm màu, hai viền vải gân mảnh ôm lấy miệng túi nên thân trước gần như phẳng."],
+      ["Bring your card case",
+        "Mang theo ví đựng danh thiếp",
+        "If you carry business cards, bring the case to your fitting. Slip it into the sample pocket and sit down. Check whether the flap lifts at the corner or the two welts pull apart. Try the inside pocket as well before choosing where to carry it.",
+        "Nếu thường mang danh thiếp, bạn hãy đem theo ví đựng khi đi thử áo. Đặt ví vào túi áo mẫu rồi ngồi xuống. Xem góc nắp túi có bị đội lên hay hai viền có tách ra không. Thử cả túi trong để chọn chỗ đựng thuận tiện."]
+    ],
+    related: ["/du-an/duong-cat-va-chi-tiet-may/", "/du-an/duong-cat-va-chi-tiet-may/tui-vien-den-lot-do/", "/du-an/duong-cat-va-chi-tiet-may/duong-chiet-va-tui-vien-doi/", "/du-an/thu-tui-trong-ao-khoac/"],
+    photoCollectionHeading: ["A rounded flap and an open pocket", "Góc nắp bo tròn và miệng túi mở"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-pocket-flap-below-the-front-dart.webp",
+        "A fine dart meets the pocket flap beside the hanging sleeve of a navy jacket.",
+        "Đường chiết mảnh gặp nắp túi cạnh tay áo khoác navy đang buông thẳng."],
+      ["/media/2026/12/st-tailor-ribbed-welts-of-an-open-jacket-pocket.webp",
+        "Fingers part the ribbed welts of a dark jacket pocket to reveal the fabric inside.",
+        "Hai ngón tay tách nhẹ hai viền vải gân ở miệng túi áo khoác sẫm màu để lộ lớp vải bên trong."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/",
     section: "craft-and-style",
     album: "showroom",
