@@ -367,7 +367,10 @@ const studies = [
         "Cổ đứng thấp và phần vai áo không tay màu ngà trên ma-nơ-canh bên cửa kính đường Lê Thánh Tôn."],
       ["/media/2026/12/st-tailor-ivory-sleeveless-tonal-motifs.webp",
         "Small raised ivory motifs catch the light beside a vertical seam on the sleeveless design.",
-        "Họa tiết nổi nhỏ màu ngà bắt sáng cạnh đường may dọc trên mẫu áo không tay."]
+        "Họa tiết nổi nhỏ màu ngà bắt sáng cạnh đường may dọc trên mẫu áo không tay."],
+      ["/media/2026/12/st-tailor-ivory-motifs-above-a-curved-hem.webp",
+        "Small ivory motifs catch the light just above the curved, narrow hem of a sleeveless top.",
+        "Họa tiết nhỏ cùng tông bắt sáng ngay trên đường lai cong, bản hẹp của áo không tay màu ngà."]
     ]
   },
   {

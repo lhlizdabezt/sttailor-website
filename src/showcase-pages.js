@@ -87,6 +87,156 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/so-mi-mau-nga-co-nhon/thanh-nep-roi-cho-la-co/",
+    section: "shirts-and-trousers",
+    labels: ["Removable stays for a point collar", "Thanh nẹp rời cho lá cổ sơ mi"],
+    title: "Does a Point Collar Need Collar Stays? | S.T Tailor",
+    description: "Compare the curve of an ivory shirt collar with two collar samples. Try a removable stay under each point and check the result with your jacket on.",
+    summary: [
+      "One tip of this ivory collar curves gently towards the shoulder. If you like that curve with an open neck but prefer a straighter point with a tie, ask about removable collar stays when you order the shirt.",
+      "Đầu lá cổ của chiếc sơ mi màu ngà này cong nhẹ về phía vai. Nếu thích dáng cong khi mở cổ nhưng muốn lá cổ thẳng hơn lúc thắt cà vạt, bạn có thể hỏi về thanh nẹp rời khi đặt may."
+    ],
+    views: [
+      ["mo-co-so-mi-khi-khong-that-ca-vat", "/media/2026/12/st-tailor-ivory-collar-point-over-shoulder-seam.webp"],
+      ["co-nhon-co-mo-rong-va-co-dung", "/media/2026/12/st-tailor-point-and-spread-collar-samples.webp"]
+    ],
+    photoCollectionHeading: ["A long point and a wider spread", "Cổ nhọn dáng dài và cổ mở rộng"],
+    details: [
+      ["Look under the collar", "Xem mặt dưới lá cổ",
+        "A stay is a slim strip that slides into a narrow pocket under the collar point. Turn over a sample at the showroom to see whether it has this pocket. With a stay in place, look at the upper surface in daylight. If you can see the outline through the pale cloth, try a thinner strip.",
+        "Thanh nẹp là một miếng mỏng luồn vào túi nhỏ ở mặt dưới đầu lá cổ. Hãy lật mẫu cổ áo lên xem có túi này không. Sau khi luồn nẹp, nhìn mặt trên dưới ánh sáng ban ngày. Nếu thấy hằn dáng nẹp qua lớp vải sáng màu, bạn có thể thử loại mỏng hơn."],
+      ["Try the shirt both ways", "Thử áo khi có và không có nẹp",
+        "With the tie knotted, turn your head and check where the two points meet the lapels. Then take off the tie, remove both stays and open the top button. If you choose removable stays, ask the tailor to show you how to slip them out before washing or pressing the shirt.",
+        "Thắt cà vạt, quay đầu sang hai bên rồi xem hai đầu lá cổ nằm ở đâu so với ve áo khoác. Sau đó tháo cà vạt, rút cả hai thanh nẹp và mở khuy trên cùng. Nếu chọn nẹp rời, hãy nhờ thợ hướng dẫn cách rút nẹp trước khi giặt hoặc ủi sơ mi."]
+    ],
+    related: ["/san-pham/so-mi-mau-nga-co-nhon/", "/cam-nang-may-do/chon-co-ao-so-mi/", "/cham-soc-khach-hang/mang-suit-khi-di-xa/gap-so-mi-le-phuc/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/thu-hoa-tiet-truoc-ong-kinh/",
+    section: "fittings",
+    labels: ["A camera test for conference clothing", "Thử họa tiết trang phục hội nghị trước ống kính"],
+    title: "Choosing a Shirt and Tie for a Video Conference | S.T Tailor",
+    description: "Test a fine striped shirt and a patterned tie on the screen your audience will see. Learn how to spot moiré and which pieces to compare at a fitting.",
+    summary: [
+      "The fine stripes behind this geometric tie are easy to miss from across a room. On a conference screen they can turn into rippling bands. You can check for this effect, called moiré, during a short rehearsal.",
+      "Đứng ở cuối phòng, bạn có thể khó nhận ra những sọc mảnh trên nền áo sau chiếc cà vạt họa tiết hình học. Thế nhưng trên màn hình hội nghị, chúng có thể hiện thành vệt gợn sóng. Một buổi thử hình ngắn sẽ giúp bạn nhận ra hiện tượng moiré này."
+    ],
+    views: [
+      ["ca-vat-va-khan-vang", "/media/2026/12/st-tailor-geometric-tie-on-a-fine-striped-shirt.webp"],
+      ["so-mi-hoa-va-ca-vat-soc", "/media/2026/12/st-tailor-navy-striped-tie-and-white-pocket-square.webp"]
+    ],
+    photoCollectionHeading: ["Wider stripes against a pale shirt", "Sọc chéo bản rộng hơn trên nền sơ mi sáng màu"],
+    details: [
+      ["Check the picture at the other end", "Xem hình ở đầu cầu bên kia",
+        "Use the camera and framing planned for the session. Ask a colleague on the call to watch the shirt as you lean towards the microphone, then sit back. Their full-screen view can show bands that you miss in the small preview on your laptop.",
+        "Dùng máy quay và khung hình dự kiến cho phiên họp. Nhờ đồng nghiệp ở đầu cầu bên kia nhìn phần sơ mi khi bạn nghiêng người về phía micro rồi ngồi thẳng lại. Khi xem toàn màn hình, họ có thể thấy những vệt sóng mà bạn khó nhận ra trong ô xem trước trên máy tính."],
+      ["Change one piece at a time", "Thay từng món để so sánh",
+        "Keep the tie and try a plain shirt. If you still see a ripple at the knot, compare a solid tie with a broad diagonal stripe like the one below. For a delegation, bring the chosen tie to the first fitting so each speaker can check it with their own shirt and jacket.",
+        "Giữ cà vạt và thay sơ mi trơn. Nếu vẫn thấy vệt sóng ở nút thắt, hãy so cà vạt trơn với loại sọc chéo bản rộng như trong ảnh dưới. Nếu đặt may cho đoàn, bạn nên mang mẫu cà vạt đã chọn đến buổi thử đầu tiên để từng diễn giả phối thử với sơ mi và áo khoác của mình."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/", "/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-xanh-tren-ma-no-canh/ba-hay-bon-khuy-tay-ao/",
+    section: "suits-and-jackets",
+    labels: ["Three or four jacket cuff buttons?", "Chọn ba hay bốn khuy ở cửa tay áo khoác?"],
+    title: "Three or Four Buttons on a Suit Sleeve? | S.T Tailor",
+    description: "Compare four dark buttons on a navy jacket cuff with three on a pale sleeve. See how button size and spacing affect the length of the row before cutting.",
+    summary: [
+      "Four dark buttons sit close together on the raised navy sleeve. On the pale jacket below, three make a shorter, more conspicuous row. At a fitting, try both layouts with the same buttons to see how much of the difference comes from the spacing.",
+      "Bốn khuy sẫm màu nằm sát nhau trên tay áo navy đang được nâng lên. Trên tay áo sáng màu bên dưới, hàng ba khuy ngắn hơn nhưng nổi bật hơn. Khi thử áo, bạn có thể dùng cùng một bộ khuy để so hai cách xếp và xem khoảng cách giữa các khuy ảnh hưởng thế nào."
+    ],
+    views: [
+      ["tu-dau-vai-den-cua-tay", "/media/2026/12/st-tailor-four-dark-cuff-buttons-on-raised-sleeve.webp"],
+      ["tui-trong-va-khuy-tay", "light-jacket-three-button-sleeve"]
+    ],
+    photoCollectionHeading: ["Three dark buttons on a pale cuff", "Ba khuy sẫm trên nền tay áo sáng màu"],
+    details: [
+      ["Keep the first button in place", "Giữ nguyên vị trí khuy sát mép tay",
+        "Lay the sleeve flat. Set the first button near the finished edge and arrange two more towards the elbow. Add a fourth without moving the first three. Look at the space left above the last button, where the sleeve opening ends. A smaller button can leave more cloth in view.",
+        "Trải phẳng tay áo. Đặt khuy đầu gần mép cửa tay đã gấp, rồi xếp thêm hai khuy về phía khuỷu tay. Thêm khuy thứ tư mà vẫn giữ nguyên ba khuy đầu. Nhìn khoảng vải còn lại từ khuy cuối đến đầu đường xẻ tay. Khuy nhỏ hơn sẽ để lộ nhiều vải hơn."],
+      ["Set the sleeve length before cutting buttonholes", "Chốt chiều dài tay áo trước khi rạch khuyết",
+        "A row of buttons alone cannot tell you whether a cuff opens. Ask to see the underside of a sample. If you want working buttonholes, try the jacket with your shirt cuffs fastened and check each wrist before the tailor cuts the openings. A later change in length can bring the first hole very close to the edge.",
+        "Chỉ nhìn hàng khuy thì khó biết cửa tay có mở được hay không. Hãy xem mặt trong tay áo mẫu. Nếu muốn dùng khuyết có thể mở, bạn nên cài măng sét sơ mi, khoác áo và kiểm tra từng bên cổ tay trước khi thợ rạch khuyết. Nếu sau này rút ngắn tay áo, khuyết đầu tiên có thể nằm quá sát mép."]
+    ],
+    related: ["/san-pham/ao-khoac-xanh-tren-ma-no-canh/", "/san-pham/ao-khoac-xanh-tren-ma-no-canh/khuy-tay-va-khuyet-ve-nhon/", "/cam-nang-may-do/chon-khuy-ao-khoac/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/chinh-do-dai-tay-ao-khoac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/phom-ao-khoac/goc-tra-tay-ao-theo-tu-the-dung/",
+    section: "fittings",
+    labels: ["Sleeve pitch at a jacket fitting", "Góc tra tay áo theo tư thế đứng"],
+    title: "Why Does a Suit Sleeve Twist at Rest? | S.T Tailor",
+    description: "See a silver-grey suit in profile. Learn how a tailor checks sleeve pitch, the angle of the sleeve in the armhole, before changing its width or length.",
+    summary: [
+      "After adjusting his hat, our client lets his arm fall back to his side. Look at the slight forward angle of his forearm. The angle at which a tailor sets the sleeve into the armhole is called sleeve pitch.",
+      "Sau khi chỉnh vành mũ, vị khách buông tay xuống bên người. Nhìn nghiêng, bạn có thể thấy cẳng tay anh hơi hướng về trước. Khi ráp tay áo vào vòng nách, thợ may sẽ tính góc tra tay theo tư thế tự nhiên này."
+    ],
+    views: [
+      ["tay-ao-khi-doi-mu", "/media/2026/12/st-tailor-silver-suit-with-hat-after-arm-lowers.webp"],
+      ["chinh-vai-ao-xam-bac", "silver-grey-jacket-shoulder-fitting"]
+    ],
+    photoCollectionHeading: ["Checking the shoulder on the silver-grey jacket", "Kiểm tra vai áo khoác xám bạc"],
+    details: [
+      ["Let your hands find their usual position", "Để tay buông tự nhiên",
+        "Walk a few steps, stop and look ahead. Resist the urge to pull your shoulders back for the mirror. If a diagonal fold winds around the upper arm, move the elbow slightly forward, then back. Show the tailor where the fold eases and where it returns.",
+        "Đi vài bước rồi dừng lại, mắt nhìn thẳng. Bạn cứ đứng như thường ngày, tránh ưỡn ngực hay kéo vai về sau khi soi gương. Nếu có nếp nhăn chéo vòng quanh bắp tay, hãy đưa khuỷu tay nhẹ về trước rồi về sau. Chỉ cho thợ biết lúc nào nếp nhăn giãn ra và lúc nào xuất hiện lại."],
+      ["Check the shoulder first", "Kiểm tra vai áo trước",
+        "The tailor checks where the shoulder ends and how much room you have at the upper arm. If both feel right, a sleeve held by temporary stitches can be turned slightly in the armhole and tried again. Compare the two sides separately before marking the cuffs.",
+        "Thợ may xem điểm cuối vai áo và độ rộng ở bắp tay. Nếu cả hai đã vừa, thợ có thể tháo chỉ lược, xoay nhẹ đầu tay trong vòng nách rồi lược lại để bạn thử. Hãy kiểm tra riêng từng bên trước khi đánh dấu chiều dài tay áo."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/buoi-thu-suit-xam-nhat/dat-vai-ao-truoc-khi-tra-tay/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-vai-va-vong-nach/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/ghi-chu-chinh-tay-trai-va-tay-phai/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-xanh-co-vit-phoi-sac-man/nep-khuy-tron-hay-hoa-tiet/",
+    section: "shirts-and-trousers",
+    labels: ["A plain or patterned shirt placket?", "Chọn nẹp sơ mi trơn hay có họa tiết?"],
+    title: "Choosing a Placket for a Patterned Shirt | S.T Tailor",
+    description: "Compare a plain petrol-blue shirt placket beside a floral pattern with a crimson shirt covered in swirls. Try two folds in the cloth before cutting.",
+    summary: [
+      "A narrow band of blue runs beside the plum flowers on this shirt. On the crimson shirt, the swirls reach the button line. You can preview both effects with a strip of the cloth you are considering.",
+      "Trên chiếc sơ mi xanh cổ vịt, một dải xanh trơn chạy dọc bên những bông hoa màu mận. Ở chiếc sơ mi đỏ thẫm, vân xoáy chạy đến tận hàng khuy. Bạn có thể ướm thử cả hai cách bằng một dải vải định may."
+    ],
+    views: [
+      ["co-ao-lai-va-hoa-tiet-xanh-co-vit", "/media/2026/12/st-tailor-petrol-plum-pattern-detail.webp"],
+      ["than-ao-duoi-nep-so-mi", "/media/2026/12/st-tailor-crimson-shirt-cuff-at-patterned-hem.webp"]
+    ],
+    photoCollectionHeading: ["Crimson swirls at the last button", "Vân xoáy đỏ thẫm quanh khuy cuối"],
+    details: [
+      ["Fold the cloth to the width of the placket", "Gấp vải theo bản nẹp định may",
+        "Lay a strip of plain fabric over the sample, then replace it with a folded piece of the patterned cloth. Set two buttons on top. If a large flower disappears under a button, slide the patterned strip along the front until the smaller part of the motif sits beneath it.",
+        "Đặt một dải vải trơn lên mẫu rồi thay bằng mảnh vải hoa đã gấp theo bản nẹp. Ướm hai khuy lên trên. Nếu khuy che khuất một bông hoa lớn, hãy dịch dải vải dọc thân áo đến khi phần họa tiết nhỏ hơn nằm dưới khuy."],
+      ["Look at the bottom of the shirt", "Xem phần cuối nẹp áo",
+        "The lower edges of the crimson shirt part just below the last button. If you wear your shirt untucked, ask to see where a plain band would end along that curve. If you usually tuck it in, place a belt across the sample to judge the shorter length that will show.",
+        "Hai vạt sơ mi đỏ thẫm tách ra ngay dưới khuy cuối. Nếu thường mặc buông ngoài quần, bạn hãy xem nẹp trơn sẽ kết thúc ở đâu trên đường lai cong. Nếu hay sơ vin, hãy đặt thắt lưng ngang mẫu vải để xem phần nẹp còn lộ ra phía trên."]
+    ],
+    related: ["/san-pham/so-mi-xanh-co-vit-phoi-sac-man/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/vi-tri-mang-hoa-tiet-tren-than-ao/", "/cam-nang-may-do/chon-lai-ao-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-xam-dang-dai/mac-ngoai-so-mi-lung-xep-ly/",
+    section: "womenswear",
+    labels: ["A long jacket over a pleated shirt back", "Áo khoác dáng dài mặc ngoài sơ mi có ly lưng"],
+    title: "Fitting a Long Jacket Over a Pleated Shirt | S.T Tailor",
+    description: "See the waist seam on a grey jacket and the centre pleat on an ivory shirt. Check how the layers move together across the back and at the waist.",
+    summary: [
+      "A narrow band shapes the waist of this long grey jacket. The ivory shirt below opens into a pleat between the shoulders. If you plan to wear the two styles together, bring your shirt to the jacket fitting.",
+      "Một dải vải hẹp tạo dáng eo cho chiếc áo khoác xám dài. Sơ mi màu ngà bên dưới có ly mở từ giữa cầu vai sau. Nếu muốn phối hai kiểu áo này, bạn hãy mang theo sơ mi khi thử áo khoác."
+    ],
+    views: [
+      ["tu-duong-vai-den-duong-eo", "/media/2026/12/st-tailor-grey-jacket-joined-seams.webp"],
+      ["cau-vai-va-ly-lung", "/media/2026/12/st-tailor-centre-pleat-at-the-ivory-shirt-yoke.webp"]
+    ],
+    photoCollectionHeading: ["The pleat below the ivory shirt yoke", "Ly lưng dưới cầu vai sơ mi màu ngà"],
+    details: [
+      ["Reach forward in the shirt alone", "Thử đưa tay về trước khi chỉ mặc sơ mi",
+        "Sit at a table and reach for the far edge with both hands. Ask the tailor to watch how far the pleat opens and whether it closes again when you sit back. Repeat with the jacket fastened. Notice whether you feel the pull between your shoulders or lower down at the waist.",
+        "Ngồi vào bàn và đưa hai tay về phía mép bàn đối diện. Nhờ thợ xem ly lưng mở rộng đến đâu và có khép lại khi bạn ngồi thẳng lên không. Khoác áo ngoài, cài áo và thử lại. Để ý xem bạn thấy căng ở giữa hai vai hay thấp hơn, ngang eo."],
+      ["Follow the fold to the waist seam", "Lần theo nếp vải đến đường ráp eo",
+        "Run a hand over the jacket at the small of your back. If you feel a ridge, open the jacket and smooth the shirt down from the yoke. Fasten the jacket again, then sit and stand. Show the tailor where the shirt gathers before deciding how closely to shape the jacket waist.",
+        "Đưa tay vuốt nhẹ phần áo khoác ở hõm lưng. Nếu thấy vải gồ lên, hãy mở áo khoác rồi vuốt sơ mi từ cầu vai xuống. Cài áo lại, ngồi xuống rồi đứng lên. Chỉ cho thợ chỗ sơ mi bị dồn vải trước khi quyết định độ ôm eo của áo khoác."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-dang-dai/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/cham-soc-khach-hang/thu-do-khi-ngoi/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/ao-khoac-mau-cat-tui-dap/vi-tri-mieng-tui-theo-tam-tay/",
     section: "suits-and-jackets",
     labels: ["Patch pockets within easy reach", "Đặt túi đắp vừa tầm tay"],

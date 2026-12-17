@@ -837,7 +837,10 @@ const studies = [
         "Cận cảnh vân dệt nhỏ lặp lại hai bên đường tra tay cong trên áo khoác navy."],
       ["/media/2026/12/st-tailor-pale-grey-jacket-fine-horizontal-ribs.webp",
         "Fine horizontal ribs curve gently across a fold in the pale grey cloth of a long jacket.",
-        "Những đường gân ngang mảnh uốn nhẹ theo nếp vải trên chiếc áo khoác dài màu xám nhạt."]
+        "Những đường gân ngang mảnh uốn nhẹ theo nếp vải trên chiếc áo khoác dài màu xám nhạt."],
+      ["/media/2026/12/st-tailor-silver-grey-ribs-over-the-curve-of-a-shoulder.webp",
+        "Fine horizontal ribs follow the rounded sleeve head of a silver-grey jacket.",
+        "Những đường gân ngang mảnh chạy theo phần đầu tay bo tròn của áo khoác xám bạc."]
     ]
   },
   {
@@ -1265,14 +1268,17 @@ const studies = [
         "Khi hai mẫu vải tối màu trông gần giống nhau, hãy nhờ thợ lần lượt vắt từng tấm vải qua cẳng tay. Đứng đối diện cửa sổ rồi xoay người sang bên. Đặt chiếc sơ mi định mặc cạnh cả phần nếp vải bắt sáng lẫn phần khuất sáng để so màu."]
     ],
     related: ["/du-an/thu-vien-vai/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/du-an/duong-cat-va-chi-tiet-may/duong-tra-tay-ao-navy/"],
-    photoCollectionHeading: ["The grain at two distances", "Vân vải ở hai khoảng nhìn"],
+    photoCollectionHeading: ["The weave across the folds of a sleeve", "Vân dệt trên nếp gấp tay áo"],
     photos: [
       ["/media/2026/12/st-tailor-navy-sleeve-weave-at-armhole.webp",
         "A fingertip indicates the raised weave along the curved sleeve of a dark jacket beside the armhole seam.",
         "Ngón tay chỉ vào gân vải nổi trên tay áo khoác tối màu, sát đường tra tay cong."],
       ["/media/2026/12/st-tailor-navy-cloth-under-open-hand.webp",
         "An open hand rests against the dark sleeve, where the fine weave appears more uniform away from the shoulder.",
-        "Bàn tay đặt trên phần tay áo tối màu cách xa đầu vai, nơi mặt vải mịn trông đều màu hơn."]
+        "Bàn tay đặt trên phần tay áo tối màu cách xa đầu vai, nơi mặt vải mịn trông đều màu hơn."],
+      ["/media/2026/12/st-tailor-folds-along-the-seam-of-a-navy-sleeve.webp",
+        "A hand gathers a navy sleeve into two folds, revealing the fine weave on either side of the seam.",
+        "Bàn tay gom nhẹ tay áo khoác navy thành hai nếp, để lộ vân dệt mịn ở hai bên đường may."]
     ]
   },
   {
@@ -1381,14 +1387,17 @@ const studies = [
         "Hãy mặc cùng chiếc sơ mi và quần bạn định phối với ghi-lê. Cài khuy như thường lệ, ngồi xuống rồi đặt hai cẳng tay lên bàn. Nếu miệng túi há ra hoặc có nếp kéo từ túi đến khuy, bạn cứ ngồi như vậy để thợ xem chỗ vải bị căng."]
     ],
     related: ["/du-an/thu-ao-ghi-le-xam-bac/", "/du-an/chi-tiet-ve-va-lop-lot/hoa-van-re-quat-tren-bo-xam-bac/", "/san-pham/suit-ba-manh-xam-bac/", "/cam-nang-may-do/thu-ao-ghi-le/"],
-    photoCollectionHeading: ["A pocket on each front", "Hai miệng túi trên hai vạt áo"],
+    photoCollectionHeading: ["The pockets and the pointed hem", "Miệng túi và đầu vạt nhọn"],
     photos: [
       ["/media/2026/12/st-tailor-silver-waistcoat-pocket-beside-button-row.webp",
         "A dart slopes down towards the narrow welt pocket beside four dark buttons on a silver-grey waistcoat.",
         "Đường chiết chạy chéo xuống miệng túi viền hẹp bên cạnh bốn chiếc khuy sẫm màu trên ghi-lê xám bạc."],
       ["/media/2026/12/st-tailor-silver-grey-waistcoat-dart-at-pocket.webp",
         "Close view of the opposite waistcoat pocket, with fine horizontal ribs meeting at the dart above the opening.",
-        "Cận cảnh túi ở vạt ghi-lê bên kia, nơi các gân vải ngang nhỏ gặp nhau ở đường chiết phía trên miệng túi."]
+        "Cận cảnh túi ở vạt ghi-lê bên kia, nơi các gân vải ngang nhỏ gặp nhau ở đường chiết phía trên miệng túi."],
+      ["/media/2026/12/st-tailor-stitched-point-of-a-silver-grey-waistcoat.webp",
+        "The pointed front of a silver-grey waistcoat sits below a narrow pocket with two stitched welts.",
+        "Đầu vạt nhọn của ghi-lê xám bạc nằm dưới miệng túi có hai đường viền may hẹp."]
     ]
   },
   {
@@ -2671,7 +2680,10 @@ const studies = [
         "Cà vạt navy chấm bi, ca rô cam, ca rô xanh và họa tiết hình học nhỏ trên giá gỗ."],
       ["/media/2026/12/st-tailor-rolls-of-purple-gold-and-pink-patterned-cloth.webp",
         "A roll of pink cloth with gold flowers sits between deep purple and darker patterned fabrics.",
-        "Cuộn vải hồng dệt hoa vàng nằm giữa vải tím đậm và vải hoa văn sẫm màu."]
+        "Cuộn vải hồng dệt hoa vàng nằm giữa vải tím đậm và vải hoa văn sẫm màu."],
+      ["/media/2026/12/st-tailor-yellow-and-blue-patterned-cloth-on-the-display-rail.webp",
+        "A roll of yellow patterned cloth sits between blush pink and pale blue above a row of turquoise fabrics.",
+        "Cuộn vải vàng có hoa văn nằm giữa hai cuộn hồng phấn và xanh nhạt, phía trên dãy vải xanh ngọc."]
     ]
   },
   {

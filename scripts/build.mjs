@@ -124,7 +124,7 @@ function groupSiblingSelectors(css) {
   const tokenKind = value => /^\.[\w-]+$/.test(value) ? "class" :
     /^[a-z][a-z0-9-]*$/.test(value) ? "tag" :
     /^:(?:hover|active|focus|focus-visible|visited|link)$/.test(value) ? "state" : null;
-  return css.replace(/(?<=[{}])([\w.> #,:*-]+)(?=\{)/g, rule => {
+  return css.replace(/(?<=[{}])((?:[\w.> #,:*-]|\[lang=(?:en|vi)\])+)(?=\{)/g, rule => {
     if (!rule.includes(",")) return rule;
     const selectors = rule.split(",");
     const suffix = rule.match(/::(?:before|after)$/)?.[0] ?? "";
@@ -2401,6 +2401,7 @@ if (leanCss.length < productionCss.length) productionCss = leanCss;
 // including !important, and leave the editable WordPress export untouched.
 // Route bundles and the error page use the same private variable names.
 for (const [property, name, value] of [
+  ["font-family", "--st-legacy-serif", "Cormorant Garamond,Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,serif"],
   ["font-family", "--st-legacy-copy", "Segoe UI Variable Text,Segoe UI Variable,Segoe UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Noto Sans,Liberation Sans,Arial,sans-serif"],
   ["grid-template-columns", "--st-grid-two", "repeat(2,minmax(0,1fr))"],
   ["grid-template-columns", "--st-grid-three", "repeat(3,minmax(0,1fr))"],

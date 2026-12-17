@@ -89,6 +89,10 @@ const showroomJacketStudies = [
       "/media/2026/12/st-tailor-geometric-tie-reverse-on-navy-jacket.webp",
       "Reverse of a geometric tie with its keeper and Toàn Thịnh label, over a navy jacket and yellow pocket square.",
       "Mặt sau cà vạt hình học có đai giữ và nhãn Toàn Thịnh, đặt trên áo khoác navy và khăn túi ngực vàng."
+    ], [
+      "/media/2026/12/st-tailor-turquoise-and-gold-blocks-across-a-tie.webp",
+      "Turquoise, navy and golden yellow blocks cross the face of a tie beside fine pink shirt stripes.",
+      "Những mảng xanh ngọc, xanh navy và vàng trên mặt trước cà vạt nằm cạnh đường sọc hồng mảnh của sơ mi."
     ]],
     details: [
       [

@@ -94,13 +94,35 @@ function availableReviewLinks() {
 
 // From the instructions, a keyboard or touch user can return to the live
 // titles without tabbing backwards through the provider's actions.
-widget.querySelector("[data-review-start]").addEventListener("click", event => {
-  const first = availableReviewLinks()[0];
-  if (!first) return;
+const titleQuery = widget.querySelector("#st-review-query");
+const titleFeedback = widget.querySelector(".st-review-lookup [role=status]");
+function focusReviewTitle(link) {
+  if (!link) return;
   finishReading();
-  event.currentTarget.closest("details").open = false;
-  first.focus();
-  first.scrollIntoView({ block: "nearest" });
+  titleFeedback.replaceChildren();
+  titleQuery.closest("details").open = false;
+  link.focus({ preventScroll: true });
+  link.scrollIntoView({ block: "nearest" });
+}
+widget.querySelector("[data-review-start]").addEventListener("click", () => {
+  focusReviewTitle(availableReviewLinks()[0]);
+});
+// Touch keyboards need an editable target. Use the same in-memory words
+// and enabled links as the shortcuts, including after a provider refresh.
+function jumpToTitle() {
+  const query = titleQuery.value.trim();
+  if (!query) return titleQuery.focus();
+  const match = findPhrase(availableReviewLinks(), query);
+  if (match) return focusReviewTitle(match);
+  titleFeedback.textContent = "No matching title in this preview. Try a shorter phrase.";
+  addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
+}
+widget.querySelector("[data-review-find]").addEventListener("click", jumpToTitle);
+titleQuery.addEventListener("input", () => titleFeedback.replaceChildren());
+titleQuery.addEventListener("keydown", event => {
+  if (event.isComposing || event.key !== "Enter") return;
+  event.preventDefault();
+  jumpToTitle();
 });
 
 // Some Vietnamese keyboards deliver the finished syllable in a single event.

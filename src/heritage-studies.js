@@ -97,7 +97,10 @@ const studies = [
         "Nẹp mở ngắn kết thúc bằng hai hàng chỉ ngang trên thân trước phẳng của sơ mi xanh xám."),
       photo("sage-yoke-over-soft-back-folds",
         "Long soft folds fall from the curved back yoke of a sage-green shirt on a dress form.",
-        "Những nếp mềm rủ dài từ đường ráp cầu vai cong ở lưng sơ mi xanh xám trên ma-nơ-canh.")
+        "Những nếp mềm rủ dài từ đường ráp cầu vai cong ở lưng sơ mi xanh xám trên ma-nơ-canh."),
+      photo("fold-below-the-back-yoke-of-a-sage-shirt",
+        "Light traces a deep fold just below the curved yoke seam on the back of a sage-green shirt.",
+        "Ánh sáng men theo nếp vải sâu bên dưới đường ráp cầu vai cong trên lưng sơ mi xanh xám.")
     ]
   },
   {

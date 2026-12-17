@@ -120,7 +120,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(1.25rem, 1.08rem + .65vw, 1.75rem);
+  --st-eyebrow-size: clamp(1.3125rem, 1.14rem + .68vw, 1.8125rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  background: linear-gradient(108deg, #f3e2b6, #fff3d3 24%, #faedc9 61%, #f6e7bd) #faedc9;
+  background: linear-gradient(105deg, #f3e2b6, #fdf0cf 26%, #faedc9 65%, #f2dfb3) #faedc9;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 1px #fff8e3, inset 0 -4px #f8eac5, inset 0 -5px #a17c4973, 0 4px 14px #35102110;
 }
@@ -289,7 +289,7 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-nav a:is(:hover, :focus-visible, [aria-current="page"], [data-section-current]) > span:first-child::after { transform: scaleX(1); }
 .st-site-nav a[aria-current="page"] > span:first-child::after { border-width: 2px; }
 @media (min-width: 981px) {
-  .st-site-nav { width: max(638px, 61%); padding-bottom: 5px; }
+  .st-site-nav { width: max(638px, 62%); padding-bottom: 5px; }
   .st-site-nav a:is([aria-current="page"], [data-section-current]) > span[lang="vi"] {
     color: inherit;
     font-weight: 600;
@@ -1593,7 +1593,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     width: 48px;
     height: 48px;
     padding: 0;
-    background: #fff6dbb3;
+    background: #fff4d7;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     transition: background-color var(--st-control-duration) ease, color var(--st-control-duration) ease;
@@ -1617,22 +1617,22 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     overscroll-behavior: contain;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(110deg, #f8ebc7, #fff8e5 50%, #f8ebc7) #f8ebc7;
+    background: linear-gradient(105deg, #f5e6be, #fff5dc 40%, #faedc9) #faedc9;
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate(-50%, -6px);
+    /* Fade on a single stationary layer, including when the X is tapped
+       before the opening animation completes. */
+    transform: translateX(-50%);
     transition: opacity var(--st-control-duration) var(--st-control-easing),
-      transform var(--st-control-duration) var(--st-control-easing),
       visibility 0s linear var(--st-control-duration);
   }
   .st-site-nav.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translate(-50%, 0);
     transition-delay: 0s;
   }
   .st-site-nav a { flex-shrink: 0; min-height: 56px; }
@@ -2936,7 +2936,9 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
 /* Keep the same numerals and bilingual type on the payment overview and
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
-  --st-payment-link-size: clamp(1.0625rem, .975rem + .22vw, 1.1875rem);
+  --st-payment-link-size: clamp(1.0625rem, 1rem + .22vw, 1.1875rem);
+  --st-payment-ink: #581b2c;
+  --st-payment-gold: #93683d;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
@@ -3022,9 +3024,9 @@ html body #main-content .st-payment-topics a.st-showcase__action {
   justify-items: center;
   gap: 4px;
   padding: 13px 14px;
-  border: 1px solid var(--st-control-outline);
-  background: #fffaf3;
-  color: #492b1b !important;
+  border: 1px solid var(--st-payment-gold);
+  background: #fff8e9;
+  color: var(--st-payment-ink) !important;
   font: 600 var(--st-payment-link-size)/1.4 var(--st-vietnamese) !important;
   text-decoration: none;
   text-align: center;
@@ -3041,13 +3043,13 @@ html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .
   margin: 0 !important;
   font-weight: 500 !important;
   line-height: 1.45 !important;
-  color: #68442e !important;
+  color: #614131 !important;
   -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .st-payment-topics) a:is(:hover, :focus-visible) {
-  background: #f2e2ce !important;
-  color: #492b1b !important;
-  border-color: #673d26;
+  background: #f4e2bb !important;
+  color: var(--st-payment-ink) !important;
+  border-color: #622436;
 }
 /* A downward chevron distinguishes a jump within Payment from a link to a guide. */
 html body #main-content .st-payment-topics a.st-showcase__action {
@@ -3163,6 +3165,8 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   font: inherit !important;
   font-weight: 600 !important;
   line-height: 1.45 !important;
+  color: var(--st-payment-ink) !important;
+  border-color: var(--st-payment-gold) !important;
 }
 html body #main-content .st-payment-page--focused .st-payment-card:target {
   border-color: #986041 !important;
@@ -3247,11 +3251,12 @@ html body .st-payment-networks a:any-link {
   padding: 5px 10px;
   font: inherit;
   text-align: start;
-  border-color: var(--st-control-outline);
-  background: #fffaf3;
+  border-color: var(--st-payment-gold);
+  color: var(--st-payment-ink) !important;
+  background: #fff8e9;
   text-decoration: none;
 }
-html body .st-payment-networks a:any-link:is(:hover, :focus-visible) { background: #f2e2ce; }
+html body .st-payment-networks a:any-link:is(:hover, :focus-visible) { background: #f4e2bb; }
 html body .st-payment-networks a:any-link::after {
   content: "";
   inline-size: .36em;
@@ -3314,9 +3319,9 @@ html body #main-content .st-payment-library__links a {
   height: 100%;
   min-height: 88px;
   padding: 12px clamp(12px, 1.3vw, 18px);
-  border: 1px solid var(--st-control-outline);
-  background: #fffaf3;
-  color: #492b1b !important;
+  border: 1px solid var(--st-payment-gold);
+  background: #fff8e9;
+  color: var(--st-payment-ink) !important;
   font: 600 var(--st-payment-link-size)/1.4 var(--st-vietnamese) !important;
   text-wrap: pretty;
   overflow-wrap: anywhere;
@@ -3348,12 +3353,15 @@ html body #main-content .st-payment-library__links a [lang="vi"] {
   font: 500 .94em/1.45 var(--st-vietnamese) !important;
 }
 html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) {
-  background: #f2e2ce;
-  border-color: #673d26;
+  background: #f4e2bb;
+  border-color: #622436;
 }
-html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid #673d26 !important; outline-offset: 3px; }
+html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid #622436 !important; outline-offset: 3px; }
 
 html body #main-content .st-payment-methods__action {
+  background: var(--st-payment-ink) !important;
+  color: #fff7e4 !important;
+  -webkit-text-fill-color: currentColor !important;
   display: grid !important;
   margin-inline: auto !important;
   gap: 4px;
@@ -3366,12 +3374,17 @@ html body #main-content .st-payment-methods__action {
   text-wrap: balance;
 }
 html body #main-content .st-payment-methods__action > [lang="vi"] {
+  color: #f6e5bd !important;
+  -webkit-text-fill-color: currentColor !important;
   margin: 0 !important;
   font-weight: 500 !important;
 }
 html body #main-content .st-payment-methods__action:focus-visible {
   outline: 2px solid var(--st-control-outline) !important;
   outline-offset: 4px !important;
+}
+html body #main-content .st-payment-methods__action:is(:hover,:focus-visible) {
+  --st-payment-ink: #39141d;
 }
 
 html body .st-payment-guide-page .st-payment-guide__hero { padding-block: clamp(30px, 5.6vw, 75px) !important; }

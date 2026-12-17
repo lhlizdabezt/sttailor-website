@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/theo-doi-trang-phuc-da-gui-sua/",
+    source: "GuideRepairReturnTracking.html",
+    labels: ["Tracking a garment sent for repair", "Theo dõi trang phục đã gửi sửa"],
+    title: "Tracking a Garment Sent Back for Repair | S.T Tailor",
+    description: "Check whether your repair parcel has reached S.T Tailor, identify each garment and keep the tracking numbers for the two journeys separate.",
+    descriptionVi: "Cách kiểm tra kiện đồ gửi sửa đã đến S.T Tailor chưa, đối chiếu từng món và phân biệt mã vận đơn gửi đến nhà may với mã gửi trả cho bạn.",
+    image: "/media/2026/11/st-tailor-blue-lined-jacket-open-white-shirt.webp",
+    imageAlt: "An S.T Tailor label above gold and blue trim on a dark patterned jacket lining | Nhãn S.T Tailor trên dải viền xanh và vàng ở lớp lót áo khoác sẫm màu có hoa văn"
+  },
+  {
+    route: "/cham-soc-khach-hang/mang-suit-khi-di-xa/ve-ao-bi-gap-trong-vali/",
+    source: "GuidePackedLapel.html",
+    labels: ["A lapel creased in a suitcase", "Ve áo bị gấp nếp trong vali"],
+    title: "A Creased Suit Lapel After Travelling | S.T Tailor",
+    description: "Tell the natural roll of a suit lapel from a fold left by packing. See how to hang the jacket and show a stubborn crease to a tailor before pressing.",
+    descriptionVi: "Phân biệt độ cuộn tự nhiên của ve áo với nếp gấp do xếp vali. Xem cách treo áo và chỉ cho thợ vị trí nếp gấp khó phẳng trước khi ủi.",
+    image: "/media/2026/12/st-tailor-holding-the-roll-of-a-navy-lapel.webp",
+    imageAlt: "Fingers hold the edge of a navy lapel where it rolls towards the front fastening | Hai ngón tay giữ mép ve áo xanh navy tại chỗ ve cuộn về phía khuy cài trước"
+  },
+  {
     route: "/cham-soc-khach-hang/phieu-thu-va-hoa-don/mat-phieu-thu-tien-coc/",
     source: "GuideLostDepositReceipt.html",
     labels: ["A lost deposit receipt", "Khi mất phiếu thu tiền cọc"],

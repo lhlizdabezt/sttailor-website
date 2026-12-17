@@ -10,19 +10,25 @@ if (showroomMap) {
   let reconnect;
   // A direct link to the pin signals intent. Promote the existing embed
   // without replacing it or losing a zoom level chosen by the visitor.
-  function revealPin() {
-    if (showroomMap.closest("#st-showroom-map") &&
-        ["#st-showroom-map", "#st-showroom-map-directions", "#st-showroom-pin"].includes(location.hash)) {
-      showroomMap.fetchPriority = "auto";
-      showroomMap.loading = "eager";
-    }
+  function loadPin() {
+    if (showroomMap.loading === "eager") return;
+    showroomMap.fetchPriority = "auto";
+    showroomMap.loading = "eager";
   }
-  window.addEventListener("hashchange", revealPin);
-  revealPin();
   // Keep the same pin, zoom and pan when enlarging the map. The contact
   // page and the directions links remain independent of fullscreen support.
   const mapPanel = showroomMap.closest("#st-showroom-map");
   if (mapPanel) {
+    const revealPin = () => {
+      if (["#st-showroom-map", "#st-showroom-map-directions", "#st-showroom-pin"].includes(location.hash)) loadPin();
+    };
+    // Start loading on activation, before a long scroll reaches the map.
+    // Keep native navigation and the original iframe with scripts disabled.
+    for (const jump of document.querySelectorAll('a[href="#st-showroom-map"]')) {
+      jump.addEventListener("click", loadPin, { once: true });
+    }
+    window.addEventListener("hashchange", revealPin);
+    revealPin();
     const button = document.createElement("button");
     button.type = "button";
     button.className = "st-map-size";
@@ -49,6 +55,7 @@ if (showroomMap) {
       // A second tap while the native fullscreen prompt settles must
       // never enlarge the panel again in the fallback layout.
       if (resizing) return;
+      loadPin();
       if (mapPanel.hasAttribute("data-enlarged")) return resizeInPlace(false);
       const closing = document.fullscreenElement === mapPanel;
       if (!closing && (!document.fullscreenEnabled || !mapPanel.requestFullscreen)) return resizeInPlace(true);
@@ -451,17 +458,19 @@ if (toggle && nav) {
   const setOpen = (open, returnFocus = false) => {
     lastLayout = mobile.matches;
     nav.classList.toggle("is-open", open);
-    nav.inert = mobile.matches && !open;
+    // Keep the CSS state on older WebKit even when HTMLElement.inert
+    // isn't implemented. Never revert to desktop labels during fade-out.
+    nav.toggleAttribute("inert", mobile.matches && !open);
     // A short landscape panel may have been scrolled to its last link.
     // Reset only on entry, keeping the outgoing frame still on close.
     if (open && mobile.matches) nav.scrollTop = 0;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     document.body.classList.toggle("nav-is-open", open);
-    if (returnFocus) toggle.focus();
+    if (returnFocus) toggle.focus({ preventScroll: true });
   };
 
-  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  toggle.addEventListener("click", () => setOpen(!isOpen(), nav.contains(document.activeElement)));
   // The back/forward cache may restore a page left via the system back
   // button with its phone menu open. Return to the unobstructed page.
   window.addEventListener("pageshow", event => {

@@ -17,6 +17,10 @@ function navigation(mobile) {
   const link = { addEventListener() {}, focus() { document.activeElement = link; } };
   const other = { ...link, focus() { document.activeElement = other; } };
   const nav = {
+    toggleAttribute(name, enabled) {
+      assert.equal(name, "inert");
+      this.inert = enabled;
+    },
     querySelectorAll: () => [link, other], contains: (target) => target === link || target === other,
     classList: { contains: (name) => classes.has(name), toggle: (name, on) => on ? classes.add(name) : classes.delete(name) }
   };
@@ -53,6 +57,15 @@ function navigation(mobile) {
     }
   };
 }
+
+test("closing from the toggle returns keyboard focus even when a tap did not focus the button", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.link.focus();
+  menu.open();
+  assert.equal(menu.activeElement, menu.toggle);
+  assert.equal(menu.nav.inert, true);
+});
 
 test("closing a scrolled phone menu holds the last frame and reopens at the first link", () => {
   const menu = navigation(true);

@@ -8,6 +8,10 @@ export function legacyUploadTarget(pathname) {
 }
 
 export const renamedMedia = new Map();
+renamedMedia.set(
+  "/media/_responsive/2026/09/st-tailor-gallery-canonico-cloth-books-share-de1c1c217952.jpg",
+  "/media/_responsive/2026/09/st-tailor-gallery-canonico-cloth-books-share-08b624953cd4.jpg"
+);
 // Social platforms still fetch these exact, previously published JPEGs.
 renamedMedia.set(
   "/media/_responsive/2026/09/st-tailor-gallery-jacket-lining-mannequin-share-ea474d472078.jpg",

@@ -71,10 +71,14 @@ export const photoCollections = [
   ...novemberPhotoCollections,
   {
     id: "so-mi-trang-co-dung", route: whiteStandCollarShirt, album: "shirts-trousers",
+    includeReferencedPhotos: true, fitGalleryImageWidth: true,
     labels: ["White stand-collar shirt", "Sơ mi trắng cổ đứng"],
-    summary: ["A white long-sleeved shirt with a low stand collar, tonal buttons and a softly curved hem, shown from the front on a dress form.", "Sơ mi trắng tay dài với cổ đứng thấp, khuy cùng tông và lai cong nhẹ, chụp chính diện trên ma-nơ-canh."],
+    summary: ["A white long-sleeved shirt with a low stand collar, tonal buttons and a softly curved hem, seen from the front and side on a dress form.", "Sơ mi trắng tay dài với cổ đứng thấp, khuy cùng tông và lai cong nhẹ, nhìn từ phía trước và bên hông trên ma-nơ-canh."],
     photos: [
-      ["white-stand-collar-shirt-front", "White shirt on a dress form, with a low stand collar, tonal front buttons and a curved hem.", "Sơ mi trắng trên ma-nơ-canh, có cổ đứng thấp, hàng khuy cùng tông và lai cong nhẹ."]
+      ["white-stand-collar-shirt-front", "White shirt on a dress form, with a low stand collar, tonal front buttons and a curved hem.", "Sơ mi trắng trên ma-nơ-canh, có cổ đứng thấp, hàng khuy cùng tông và lai cong nhẹ."],
+      ["/media/2026/12/st-tailor-white-shirt-hem-and-open-cuff-in-profile.webp",
+        "Side view of a white shirt with a curved hem and an open cuff falling slightly below it.",
+        "Nhìn nghiêng sơ mi trắng, măng sét để mở buông thấp hơn một chút so với đường lai cong."]
     ]
   },
   {
