@@ -12,7 +12,13 @@ export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/"];
 
 // The Worker checks exact historical paths under these retired WordPress
 // directories. Leave unknown products at 404 and keep live pages static.
-export const retiredDirectoryPatterns = ["/product-category/*", "/tag-san-pham/*", "/product/*"];
+// The bilingual site consolidated the old English and category trees.
+// A single Worker route per retired tree covers both page and file aliases
+// without spending a new static rule for each historical spelling.
+export const retiredDirectoryPatterns = [
+  "/product-category/*", "/tag-san-pham/*", "/product/*",
+  "/en/*", "/category/*", "/danh-muc/*", "/danh-muc-san-pham/*", "/thuong-hieu/*"
+];
 const retiredDirectory = path => retiredDirectoryPatterns.some(pattern => path.startsWith(pattern.slice(0, -1)));
 
 // With 404-page handling, a missing static file can be answered before the

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { recoveryAvifRoutes, recoveryRedirects } from "./recovery-redirects.mjs";
+import { recoveryAvifRoutes, recoveryRedirects, retiredDirectoryPatterns, retiredFilePatterns } from "./recovery-redirects.mjs";
 import { formatDirectoryLinks, pageMarkdown } from "./page-markdown.mjs";
 import worker from "../src/worker.js";
 import wwwWorker from "../src/www-redirect.js";
@@ -819,9 +819,13 @@ test("the static release fits the redirect budget without wildcard redirects for
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
   const aliases = JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url)));
   const patterns = recoveryAvifRoutes(aliases);
-  const { retiredFilePatterns, retiredDirectoryPatterns } = await import("./recovery-redirects.mjs");
   assert.equal(redirects.get("/product"), "/san-pham/");
   assert.equal(redirects.has("/product/"), false);
+  assert.equal(redirects.get("/en"), "/");
+  for (const alias of ["/en/", "/en/lien-he/index.md", "/danh-muc/blog/", "/category/blog/feed/"]) {
+    assert.ok(retiredDirectoryPatterns.some(pattern => alias.startsWith(pattern.slice(0, -1))));
+    assert.equal(redirects.has(alias), false);
+  }
   assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + retiredFilePatterns.length + retiredDirectoryPatterns.length + 7 <= 100);
   for (const pattern of retiredDirectoryPatterns) {
     const missing = pattern.slice(0, -1) + "not-a-real-item/";
@@ -1001,7 +1005,9 @@ test("retired site, collection and article feeds lead to the bilingual Atom feed
   ];
   for (const prefix of prefixes) {
     for (const path of [prefix + "feed", prefix + "feed/"]) {
-      assert.equal(redirects.get(path), "/updates.xml");
+      const checkedByWorker = retiredDirectoryPatterns.some(pattern => path.startsWith(pattern.slice(0, -1)));
+      if (checkedByWorker) assert.equal(redirects.has(path), false, path);
+      else assert.equal(redirects.get(path), "/updates.xml", path);
       for (const method of ["GET", "HEAD"]) {
         const res = await worker.fetch(new Request(`https://sttailor.com${path}?ref=reader`, { method }), env);
         assert.equal(res.status, 301);
