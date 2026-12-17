@@ -20,7 +20,8 @@ if (showroomMap) {
   const mapPanel = showroomMap.closest("#st-showroom-map");
   if (mapPanel) {
     const revealPin = () => {
-      if (mapPanel.matches(":target") || mapPanel.querySelector(":target")) loadPin();
+      // During the first parse Edge may not have resolved :target yet.
+      if (location.hash && mapPanel.contains(document.getElementById(location.hash.slice(1)))) loadPin();
     };
     // Start loading on activation, before a long scroll reaches the map.
     // Keep native navigation and the original iframe with scripts disabled.
