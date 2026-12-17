@@ -178,8 +178,8 @@ const studies = [
     title: "Navy and Ivory Jacket Cuffs on Display | S.T Tailor",
     description: "Compare dark sleeve buttons on a navy jacket with pale buttons on ivory. A second view shows navy and grey cloth hanging together in the showroom.",
     summary: [
-      "Four dark buttons sit at the edge of a navy sleeve. Across a small gap, four pale buttons follow the same line on an ivory jacket. Both hang just above the row of shirts.",
-      "Bốn khuy sẫm nằm sát cửa tay áo navy. Cách một khoảng ngắn, bốn khuy sáng xếp thành hàng tương tự trên áo khoác màu ngà. Cả hai đều treo ngay phía trên dãy sơ mi."
+      "Four dark buttons sit at the edge of a navy sleeve. On the rail above the shirts, the pale sleeve to the right has four buttons too. The one to the left has a shorter row of three.",
+      "Bốn khuy sẫm nằm sát cửa tay áo navy. Trên giá treo phía trên dãy sơ mi, tay áo màu ngà bên phải cũng có bốn khuy. Tay áo sáng màu bên trái chỉ có ba khuy xếp thành hàng ngắn hơn."
     ],
     details: [
       ["Buttons against cloth", "Đặt khuy lên nền vải",
@@ -199,7 +199,10 @@ const studies = [
         "Khuy tay sẫm và sáng trên áo khoác navy và màu ngà, bên dưới là dãy sơ mi tối màu, hồng và trắng."),
       photo("trouser-folds-over-hangers",
         "Folds of dark navy, light grey and charcoal cloth hang side by side on black hangers.",
-        "Những nếp vải navy sẫm, xám nhạt và xám than buông cạnh nhau trên móc đen.")
+        "Những nếp vải navy sẫm, xám nhạt và xám than buông cạnh nhau trên móc đen."),
+      photo("button-rows-on-ivory-and-blue-sleeves",
+        "Three pale buttons on an ivory cuff sit beside four dark buttons on the blue jacket sleeve.",
+        "Ba khuy sáng ở cửa tay áo màu ngà nằm cạnh bốn khuy sẫm trên tay áo khoác xanh.")
     ]
   },
   {

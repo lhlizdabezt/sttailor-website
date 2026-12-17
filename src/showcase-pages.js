@@ -87,6 +87,105 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/jumpsuit-mau-nga-tui-dap/chon-kich-thuoc-tui-nguc/",
+    section: "womenswear",
+    labels: ["Chest pockets on an ivory jumpsuit", "Túi ngực trên jumpsuit màu ngà"],
+    title: "Choosing Patch Pockets for an Ivory Jumpsuit | S.T Tailor",
+    description: "Compare the straight edges of two ivory chest pockets with a rounded pocket on a sand jacket. Try the size and shape on your jumpsuit before stitching.",
+    summary: [
+      "Two pockets sit between the shirt collar and the gathered waist of this ivory jumpsuit. The sleeves are tied across them for display. Look just below the knot to see the straight lower edges on either side of the buttons.",
+      "Hai túi ngực nằm giữa cổ sơ mi và đường eo nhún của bộ jumpsuit màu ngà. Trên ma-nơ-canh, hai tay áo được buộc ngang ngực. Ngay dưới nút buộc, bạn có thể thấy hai đáy túi thẳng nằm hai bên hàng khuy."
+    ],
+    views: [
+      ["jumpsuit-mau-nga-tui-dap", "/media/2026/12/st-tailor-white-garment-on-stand.webp"],
+      ["ao-khoac-mau-cat-tui-dap", "/media/2026/11/st-tailor-sand-jacket-rounded-patch-pocket.webp"]
+    ],
+    photoCollectionHeading: ["A rounded pocket on the sand jacket", "Đáy túi bo tròn trên áo khoác màu cát"],
+    details: [
+      ["Try two sizes before sewing", "Thử hai cỡ túi trước khi may",
+        "Ask the tailor to pin a paper pocket on one side and a slightly narrower one on the other. With your arms down, compare the space between each pocket and the button band. Sit down to see whether the gathers at the waist push up a corner. Try the preferred size on both sides before deciding.",
+        "Bạn có thể nhờ thợ ghim một mẫu túi giấy ở một bên và một mẫu hẹp hơn ở bên kia. Buông tay để so khoảng cách từ mép mỗi túi đến nẹp khuy. Khi ngồi xuống, xem phần nhún ở eo có đẩy góc túi lên không. Sau đó, thử cỡ túi ưng ý ở cả hai bên."],
+      ["Check the folded edge in daylight", "Xem mép gấp dưới ánh sáng ban ngày",
+        "The rounded corner on the sand jacket gives you a second shape to try. On pale cloth, the extra layer inside a turned corner can show through. Ask to see a corner folded in your chosen fabric and hold it against the front of the jumpsuit by a window.",
+        "Bạn có thể thử thêm kiểu góc bo tròn như trên áo khoác màu cát. Với vải sáng màu, phần vải gấp vào trong ở góc túi đôi khi hiện rõ ra mặt ngoài. Hãy nhờ thợ gấp thử một góc bằng chính loại vải đã chọn rồi áp lên thân trước của jumpsuit cạnh cửa sổ."]
+    ],
+    related: ["/san-pham/jumpsuit-mau-nga-tui-dap/duong-eo-cua-jumpsuit-va-suit-nu/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-ghi-le-xam-bac/mat-khoa-that-lung-duoi-ghi-le/",
+    section: "suits-and-jackets",
+    labels: ["A belt under a silver-grey waistcoat", "Thắt lưng dưới áo ghi-lê xám bạc"],
+    title: "Can You Wear a Belt Under a Waistcoat? | S.T Tailor",
+    description: "See where a buckle sits beneath the pointed fronts of a silver-grey waistcoat. Compare a slim belt, side adjusters and braces with your suit trousers.",
+    summary: [
+      "A slim buckle can sit neatly beneath a waistcoat. On this silver-grey design, the points separate just below the lower button. The space between them is where a tall buckle can show as you sit down.",
+      "Mặt khóa mỏng có thể nằm gọn dưới áo ghi-lê. Trên mẫu xám bạc này, hai đầu vạt tách ra ngay dưới khuy cuối. Khi bạn ngồi xuống, mặt khóa bản lớn có thể lộ ra ở khoảng hở đó."
+    ],
+    views: [
+      ["cau-tao-ao-ghi-le-xam-bac", "silver-grey-waistcoat-lower-buttons"],
+      ["tui-sau-va-cap-quan", "/media/2026/12/st-tailor-silver-grey-trouser-waistband-and-back-pocket.webp"]
+    ],
+    photoCollectionHeading: ["Belt loops on the silver-grey trousers", "Đỉa thắt lưng trên quần tây xám bạc"],
+    details: [
+      ["Bring the belt you wear most", "Mang chiếc thắt lưng bạn thường dùng",
+        "Settle the trousers at your usual waist height. Fasten the belt and let the waistcoat fall over it. Look from the side as well as the front. If the buckle tips the cloth outwards, try a flatter buckle at the same belt setting before asking the tailor to change the waistcoat.",
+        "Đặt cạp quần ở độ cao bạn vẫn mặc. Cài thắt lưng rồi để hai vạt ghi-lê buông tự nhiên bên ngoài. Nhìn cả chính diện lẫn góc nghiêng. Nếu mặt khóa làm vạt áo nhô ra, hãy thử mặt khóa phẳng hơn với cùng độ ôm trước khi nhờ thợ sửa áo."],
+      ["If you prefer a clear waistline", "Khi muốn phần eo phẳng hơn",
+        "The trousers below have loops for a belt. For a new pair, ask to see side adjusters if you like to tighten the waist a little during the day. If you prefer braces, wear them at the fitting so the tailor can set the trouser height before marking the waistcoat points.",
+        "Mẫu quần trong ảnh dưới có đỉa để luồn thắt lưng. Khi may quần mới, bạn có thể xem mẫu có đai chỉnh hai bên hông nếu thường muốn siết nhẹ cạp quần trong ngày. Nếu thích dây đeo vai, hãy đeo khi thử để thợ xác định độ cao của cạp quần trước khi đánh dấu hai đầu vạt ghi-lê."]
+    ],
+    related: ["/san-pham/ao-ghi-le-xam-bac/", "/du-an/ben-trong-cap-quan-tay/thu-quan-voi-day-deo-vai/", "/cam-nang-may-do/thu-ao-ghi-le/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/thu-ao-cho-nguoi-dieu-phoi-toa-dam/",
+    section: "fittings",
+    labels: ["A jacket for a panel moderator", "Áo khoác cho người điều phối tọa đàm"],
+    title: "Fitting a Jacket for a Panel Moderator | S.T Tailor",
+    description: "Try a conference jacket at a table. Check how the collar and sleeves move when you turn to a panellist, pass a microphone and return to your notes.",
+    summary: [
+      "A moderator often turns to a guest while keeping one hand on the running order. At the showroom, a low table and an open cloth book give you a way to try that movement in your conference jacket.",
+      "Khi quay sang mời khách phát biểu, người điều phối thường vẫn đặt một tay lên tờ chương trình. Tại nhà may, bạn có thể thử động tác ấy với chiếc bàn thấp và cuốn mẫu vải mở sẵn."
+    ],
+    views: [
+      ["ao-khoac-tu-dung-den-ngoi", "navy-blazer-seated-with-cloth-at-table", "navy-blazer-fitting-forward-reach"]
+    ],
+    photoCollectionHeading: ["The navy blazer with one arm extended", "Blazer navy khi đưa một tay về phía trước"],
+    details: [
+      ["Turn to each end of the table", "Quay về hai đầu bàn",
+        "Sit as you would during the discussion. Keep a finger on a line of notes and turn to the farthest seat on your left, then on your right. Ask the tailor to watch the back of your collar. If it stays away from your shirt after you face forward again, repeat the turn slowly so the tailor can see where the jacket catches.",
+        "Ngồi như khi điều phối chương trình. Đặt ngón tay lên một dòng ghi chú rồi quay sang ghế xa nhất bên trái, sau đó đến bên phải. Nhờ thợ quan sát cổ áo phía sau gáy. Nếu cổ áo khoác vẫn tách khỏi cổ sơ mi khi đã nhìn thẳng lại, hãy xoay chậm một lần nữa để thợ tìm chỗ vướng."],
+      ["Pass the microphone", "Chuyền micro",
+        "Try handing a microphone to the next seat, then turn a page. If a cuff catches the paper, compare its position with your forearm resting on the table. For a panel in armchairs, repeat the handover across the armrest. That extra reach can change how the sleeve feels at the elbow.",
+        "Thử chuyền micro cho người ngồi cạnh rồi lật một trang giấy. Nếu măng sét vướng vào giấy, hãy đặt cẳng tay lên bàn để so lại vị trí măng sét. Nếu buổi tọa đàm dùng ghế có tay vịn, hãy thử chuyền qua tay vịn. Chỉ cần vươn xa thêm một chút, bạn đã có thể cảm thấy độ căng khác ở khuỷu tay."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/", "/cham-soc-khach-hang/thu-do-khi-ngoi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-guitar/",
+    section: "fittings",
+    labels: ["Fitting a jacket for a guitarist", "Thử áo khoác khi chơi guitar"],
+    title: "A Stage Jacket for a Guitarist | S.T Tailor",
+    description: "Bring your guitar strap to a stage fitting. Check the shoulder seam, sleeve buttons and shirt cuff with your instrument in playing position.",
+    summary: [
+      "On this navy sleeve, four buttons stand slightly proud of the cloth. When your forearm rests on the guitar, the edge of a button can touch the soundboard. Bring your strap and the shirt you wear on stage to check where the cuff falls.",
+      "Bốn khuy trên tay áo navy này nhô nhẹ khỏi mặt vải. Khi bạn tựa cẳng tay lên đàn guitar, viền khuy có thể chạm vào mặt đàn. Hãy mang dây đeo đàn và chiếc sơ mi thường mặc khi biểu diễn đến buổi thử để xem cửa tay áo nằm ở đâu."
+    ],
+    views: [
+      ["khuy-tay-va-khuyet-ve-nhon", "/media/2026/12/st-tailor-navy-jacket-sleeve-buttons.webp"],
+      ["duong-tra-tay-va-lot-vong-nach", "/media/2026/12/st-tailor-navy-double-breasted-shoulder-and-collar.webp"]
+    ],
+    photoCollectionHeading: ["Where the sleeve meets the shoulder", "Đường tra tay ở đầu vai áo"],
+    details: [
+      ["Set the strap at playing height", "Chỉnh dây đeo ở độ cao quen thuộc",
+        "If you can bring the guitar, put it on over the jacket. Move your fretting hand from the first fret towards the body of the instrument. Ask the tailor to watch the shoulder under the strap as you move back. Point out any spot where the sleeve twists or the collar presses against your neck.",
+        "Nếu tiện mang đàn đến, hãy đeo đàn bên ngoài áo khoác. Di chuyển bàn tay bấm dây từ ngăn đầu tiên về phía thùng đàn. Khi đưa tay trở lại, nhờ thợ quan sát phần vai áo dưới dây đeo. Chỉ cho thợ chỗ tay áo bị xoắn hoặc cổ áo tì vào gáy, nếu có."],
+      ["Check the strumming arm before sewing the buttons", "Thử tay gảy đàn trước khi đính khuy",
+        "Keep the buttons clear of the finish while you show the tailor where your forearm meets the guitar. On an unfinished sleeve, mark that area with chalk. You can then compare a shorter row of buttons with a plain cuff. If you also play seated, check the mark again with the guitar on your knee.",
+        "Giữ khuy áo cách mặt đàn khi chỉ cho thợ vị trí cẳng tay tựa lên đàn. Với tay áo đang may, thợ có thể dùng phấn đánh dấu vùng này. Bạn có thể so sánh hàng khuy ngắn hơn với cửa tay để trơn. Nếu còn biểu diễn khi ngồi, hãy đặt đàn lên đùi và kiểm tra lại dấu phấn."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-violin/", "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/so-mi-mau-nga-co-nhon/thanh-nep-roi-cho-la-co/",
     section: "shirts-and-trousers",
     labels: ["Removable stays for a point collar", "Thanh nẹp rời cho lá cổ sơ mi"],

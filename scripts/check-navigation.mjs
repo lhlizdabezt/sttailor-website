@@ -47,6 +47,7 @@ function navigation(mobile) {
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
+    leave: () => listeners["window:pagehide"](),
     restore: (persisted) => listeners["window:pageshow"]({ persisted }),
     arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
     shortcut: () => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", preventDefault() {} })),
@@ -57,6 +58,19 @@ function navigation(mobile) {
     }
   };
 }
+
+test("a history entry never freezes the expanded phone menu", () => {
+  const menu = navigation(true);
+  menu.shortcut();
+  assert.equal(menu.activeElement, menu.link);
+  menu.leave();
+  assert.equal(menu.activeElement, menu.toggle);
+  assert.equal(menu.nav.inert, true);
+  menu.restore(true);
+  assert.equal(menu.classes.has("is-open"), false);
+  menu.open();
+  assert.equal(menu.nav.inert, false);
+});
 
 test("closing from the toggle returns keyboard focus even when a tap did not focus the button", () => {
   const menu = navigation(true);

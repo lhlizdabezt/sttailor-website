@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-gia-va-dat-may/doc-phieu-dat-may/",
+    source: "GuideReadingOrderForm.html",
+    labels: ["Reading a tailoring order form", "Cách đọc phiếu đặt may"],
+    title: "How to Read Your Tailoring Order Form | S.T Tailor",
+    description: "Use the S.T Tailor order form to check a suit and extra trousers, match each cloth to the right piece and read the deposit, balance and collection date.",
+    descriptionVi: "Cách đọc phiếu đặt may của S.T Tailor khi đặt một bộ suit và may thêm quần. Đối chiếu mã vải từng món, tiền cọc, số tiền còn lại và ngày nhận đồ.",
+    image: "/media/2026/12/st-tailor-turning-a-page-of-fabric-swatches.webp",
+    imageAlt: "A man in a white shirt turns a page of fabric swatches at the showroom table | Khách mặc sơ mi trắng lật trang mẫu vải bên bàn tư vấn tại nhà may"
+  },
+  {
+    route: "/cham-soc-khach-hang/tu-van-may-do-tu-xa/nhan-lai-trang-phuc-mau/",
+    source: "GuideReferenceGarmentReturn.html",
+    labels: ["Getting your reference garment back", "Nhận lại trang phục mẫu"],
+    title: "Getting Your Reference Garment Back | S.T Tailor",
+    description: "Keep track of a favourite garment you lend for a fitting. Distinguish it from a piece for alteration and arrange its return before your next trip.",
+    descriptionVi: "Cách phân biệt trang phục mẫu với món cần chỉnh sửa khi gửi đến S.T Tailor và hẹn nhận lại đồ mẫu trước chuyến đi.",
+    image: "/media/2026/12/st-tailor-grey-checked-trousers-on-a-clip-hanger.webp",
+    imageAlt: "Grey checked trousers hanging from two blue clips at the waistband | Quần tây ca rô xám treo bằng hai kẹp xanh ở cạp quần"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/theo-doi-trang-phuc-da-gui-sua/",
     source: "GuideRepairReturnTracking.html",
     labels: ["Tracking a garment sent for repair", "Theo dõi trang phục đã gửi sửa"],

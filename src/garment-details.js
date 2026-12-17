@@ -1217,7 +1217,10 @@ const studies = [
         "Áo khoác xanh lá đậm để mở trên ghi lê cùng màu, vạt áo gấp nếp phía trên bàn tay khách đang để trong túi quần."],
       ["/media/2026/12/st-tailor-green-jacket-profile-at-elbow.webp",
         "Side view of the green suit, with the elbow bent and the sleeve buttons just above the trouser pocket.",
-        "Nhìn từ bên hông, khách mặc suit xanh lá đậm, khuỷu tay hơi co và hàng khuy tay áo nằm ngay trên miệng túi quần."]
+        "Nhìn từ bên hông, khách mặc suit xanh lá đậm, khuỷu tay hơi co và hàng khuy tay áo nằm ngay trên miệng túi quần."],
+      ["/media/2026/12/st-tailor-green-welt-and-folds-below-the-elbow.webp",
+        "A fold rises towards the outer end of a narrow double-welt pocket on a deep green jacket.",
+        "Một nếp vải xếp chéo lên phía đầu ngoài của miệng túi hai viền hẹp trên áo khoác xanh lá đậm."]
     ]
   },
   {
@@ -3440,7 +3443,10 @@ const studies = [
         "Những đường vân xoáy sẫm màu trải trên lá cổ nhọn và phần ngực của chiếc sơ mi đỏ thẫm."],
       ["/media/2026/12/st-tailor-white-stand-collar-to-shoulder-seam.webp",
         "A fine seam runs from the base of the white stand collar towards the shoulder.",
-        "Đường may mảnh chạy từ chân cổ đứng về phía vai của chiếc sơ mi trắng."]
+        "Đường may mảnh chạy từ chân cổ đứng về phía vai của chiếc sơ mi trắng."],
+      ["/media/2026/12/st-tailor-crimson-button-at-the-neckband.webp",
+        "A red four-hole button faces a horizontal buttonhole between the two collar points of a patterned crimson shirt.",
+        "Khuy đỏ bốn lỗ nằm đối diện khuyết ngang giữa hai lá cổ nhọn của sơ mi đỏ thẫm có hoa văn."]
     ]
   },
   {
@@ -3556,7 +3562,10 @@ const studies = [
         "Thợ may nhấc cà vạt họa tiết hình học xanh và cam khỏi hàng khuy sơ mi sọc hồng nhạt."],
       ["/media/2026/12/st-tailor-geometric-tie-tip-beside-navy-jacket-buttons.webp",
         "The pointed end of the tie falls beside the lower button as the tailor smooths the front of an open navy jacket.",
-        "Mũi cà vạt nằm cạnh khuy dưới khi thợ may vuốt phẳng thân trước áo khoác navy đang mở."]
+        "Mũi cà vạt nằm cạnh khuy dưới khi thợ may vuốt phẳng thân trước áo khoác navy đang mở."],
+      ["/media/2026/12/st-tailor-buttoning-a-pink-striped-shirt-beside-a-geometric-tie.webp",
+        "A tailor fastens a pink striped shirt with the geometric tie drawn to one side of the placket.",
+        "Thợ may cài khuy sơ mi sọc hồng, cà vạt họa tiết hình học được vén sang một bên nẹp áo."]
     ]
   },
   {
@@ -3928,14 +3937,17 @@ const studies = [
         "Ở mẫu này, hai lá cổ sơ mi mở rộng phủ lên ve áo. Nếu thích đường cổ gọn hơn, hãy luồn cả hai đầu lá cổ xuống dưới ve rồi quay đầu nhẹ. Khi thử sơ mi, bạn nên mang theo áo khoác để so sánh hai cách mặc trước gương."]
     ],
     related: ["/du-an/phoi-co-so-mi-voi-ve-ao/", "/san-pham/ao-khoac-xam-ve-chu-k/", "/san-pham/so-mi-trang-co-mo-rong/nep-khuy-ao-so-mi/", "/cam-nang-may-do/chon-co-ao-so-mi/"],
-    photoCollectionHeading: ["Above the shirt buttons", "Phía trên hàng khuy sơ mi"],
+    photoCollectionHeading: ["From the open collar to the jacket buttons", "Từ cổ sơ mi mở đến hàng khuy áo khoác"],
     photos: [
       ["/media/2026/12/st-tailor-shirt-placket-in-open-silver-grey-jacket.webp",
         "The white shirt placket runs between two dark buttons and their buttonholes on an open grey jacket.",
         "Nẹp sơ mi trắng nằm giữa hàng hai khuy sẫm màu và hai khuyết khuy của áo khoác xám để mở."],
       ["/media/2026/12/st-tailor-open-white-collar-on-grey-jacket.webp",
         "An open white shirt collar spreads over the grey lapels on a dress form.",
-        "Cổ sơ mi trắng để mở, hai lá cổ trải trên ve áo khoác xám ở ma-nơ-canh."]
+        "Cổ sơ mi trắng để mở, hai lá cổ trải trên ve áo khoác xám ở ma-nơ-canh."],
+      ["/media/2026/12/st-tailor-light-and-dark-buttons-on-grey-and-white.webp",
+        "Two dark buttons on a silver-grey jacket stand out beside a translucent button on the white shirt underneath.",
+        "Hai khuy sẫm màu trên áo khoác xám bạc nổi bật bên chiếc khuy trong mờ của sơ mi trắng mặc bên dưới."]
     ]
   },
   {

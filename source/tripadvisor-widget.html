@@ -214,6 +214,15 @@
       #st-tripadvisor-navigation .st-review-lookup button:hover { background: #39131d; }
       #st-tripadvisor-navigation .st-review-lookup button:focus-visible { outline-color: var(--review-ink); }
       #st-tripadvisor-navigation .st-review-lookup p:empty { margin: 0; }
+      #st-tripadvisor-navigation [data-review-options] button {
+        text-align: start;
+        margin-top: 8px;
+        background: #fffaf0;
+        color: var(--review-ink);
+      }
+      #st-tripadvisor-navigation [data-review-options] button:is(:hover,:focus-visible) {
+        background: #f5e5bf;
+      }
       #st-tripadvisor-navigation summary::-webkit-details-marker { display: none; }
       #st-tripadvisor-navigation summary::after {
         grid-area: 1 / 2 / 3 / 3;
@@ -549,9 +558,10 @@
       <summary><span>Find a review title</span><span lang="vi">Tìm tiêu đề đánh giá</span></summary>
       <div class="st-review-lookup" role="search">
         <label for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
-        <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto">
+        <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options">
         <button type="button" data-review-find>Show matching title<span lang="vi">Đến tiêu đề phù hợp</span></button>
         <p role="status" aria-atomic="true"></p>
+        <div id="st-review-options" data-review-options></div>
       </div>
       <p id="st-review-search-help">With a title in focus, type “su fi” to find “suit fitting”. Accents are optional. Backspace erases one character and Ctrl + Backspace clears the last word.<span lang="vi">Khi đang chọn một tiêu đề, gõ “thu do” hoặc “th đ” để tìm “thử đồ”. Nhấn Backspace để xóa một ký tự hoặc Ctrl + Backspace để xóa từ cuối.</span></p>
       <p>Use the arrow keys to move between titles. Home or Page Up takes you to the first title. End or Page Down takes you to the last.<span class="st-review-exit"> Press Esc to leave the preview.</span><span lang="vi">Dùng phím mũi tên để chuyển giữa các tiêu đề. Nhấn Home hoặc Page Up để đến bài đầu, End hoặc Page Down để đến bài cuối.<span class="st-review-exit"> Nhấn Esc để ra khỏi phần xem trước.</span></span></p>

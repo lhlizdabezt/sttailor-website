@@ -65,7 +65,7 @@ const studies = [
     section: "craft-and-style",
     labels: ["Notch lapels in sand and ivory", "Ve chữ K màu cát và màu ngà"],
     title: "Sand and Ivory Notch Lapels with White Shirts | S.T Tailor",
-    description: "Compare the outline of a sand jacket with the fine texture of an ivory lapel. Both are shown with an open white shirt collar in the showroom.",
+    description: "Compare the outline of a sand jacket with the fine texture of an ivory lapel. See both with an open white shirt and the ivory jacket on its own.",
     summary: [
       "A fine line of shadow separates the sand lapel from the shirt. On the ivory jacket, the shirt and lapel sit closer in colour, and the texture of the cloth comes forward.",
       "Một đường bóng mảnh tách ve áo màu cát khỏi sơ mi trắng. Trên áo màu ngà, màu sơ mi và ve áo gần nhau hơn nên vân vải hiện rõ."
@@ -79,14 +79,17 @@ const studies = [
         "Hãy mang theo chiếc sơ mi bạn định mặc. Đặt lá cổ lên từng mẫu vải rồi lùi lại để nhìn trọn phần cổ áo. Cùng một nền vải ngà nhưng sơ mi trắng lạnh và trắng ấm có thể cho hai cảm giác rất khác nhau."]
     ],
     related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/san-pham/ao-khoac-mau-cat-ve-chu-k/", "/cam-nang-may-do/chon-ve-ao-khoac/", "/cam-nang-may-do/chon-co-ao-so-mi/"],
-    photoCollectionHeading: ["Two shades beside white", "Hai sắc áo bên nền trắng"],
+    photoCollectionHeading: ["Sand and ivory lapels in the light", "Ve áo màu cát và màu ngà dưới ánh sáng"],
     photos: [
       ["/media/2026/12/st-tailor-sand-jacket-shoulder-stitching.webp",
         "A sand jacket with a notched lapel and a white shirt worn open at the collar.",
         "Áo khoác màu cát với ve chữ K, phối cùng sơ mi trắng mở khuy cổ."],
       ["/media/2026/12/st-tailor-ivory-jacket-lapel-roll.webp",
         "Fine horizontal lines run across the ivory lapel beside a white shirt.",
-        "Những đường vân ngang mảnh trên ve áo màu ngà cạnh sơ mi trắng."]
+        "Những đường vân ngang mảnh trên ve áo màu ngà cạnh sơ mi trắng."],
+      ["/media/2026/12/st-tailor-ivory-jacket-lapels-and-sloping-breast-pocket.webp",
+        "A diagonal band of light crosses the lapels and slanted breast pocket of an ivory jacket on a hanger.",
+        "Vệt sáng xiên qua hai ve áo và miệng túi ngực chếch trên chiếc áo khoác màu ngà đang treo."]
     ]
   },
   {
@@ -116,7 +119,10 @@ const studies = [
         "Viền túi ngực mảnh dưới ve áo khoác đen hơi chếch lên về phía tay áo."],
       ["/media/2026/12/st-tailor-curve-of-black-sleeve-head.webp",
         "The curved seam joining the black sleeve head to the shoulder against a pale wall.",
-        "Đường ráp cong nối đầu tay với vai áo khoác đen trên nền tường sáng."]
+        "Đường ráp cong nối đầu tay với vai áo khoác đen trên nền tường sáng."],
+      ["/media/2026/12/st-tailor-back-of-dark-shoulder-below-the-collar.webp",
+        "Seen from behind, the seam curves over the black jacket sleeve below a narrow band of white shirt collar.",
+        "Nhìn từ phía sau, đường tra tay áo khoác đen uốn cong bên dưới dải cổ sơ mi trắng."]
     ]
   },
   {

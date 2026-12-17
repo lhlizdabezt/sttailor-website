@@ -471,8 +471,11 @@ if (toggle && nav) {
   };
 
   toggle.addEventListener("click", () => setOpen(!isOpen(), nav.contains(document.activeElement)));
-  // The back/forward cache may restore a page left via the system back
-  // button with its phone menu open. Return to the unobstructed page.
+  // Collapse before the browser freezes a history entry. A pageshow-only
+  // reset lets the old expanded panel paint briefly on a swipe back.
+  window.addEventListener("pagehide", () => {
+    if (isOpen()) setOpen(false, nav.contains(document.activeElement));
+  });
   window.addEventListener("pageshow", event => {
     if (event.persisted && isOpen()) setOpen(false, nav.contains(document.activeElement));
   });

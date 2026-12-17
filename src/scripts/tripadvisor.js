@@ -96,10 +96,40 @@ function availableReviewLinks() {
 // titles without tabbing backwards through the provider's actions.
 const titleQuery = widget.querySelector("#st-review-query");
 const titleFeedback = widget.querySelector(".st-review-lookup [role=status]");
+const titleOptions = widget.querySelector("[data-review-options]");
+let choicesShown = [];
+// Show the actual titles when more than one review matches. Never open
+// another site or move focus while a visitor is composing a Vietnamese word.
+function showTitleOptions() {
+  const query = titleQuery.value.trim();
+  const matches = query ? availableReviewLinks().filter(link => findPhrase([link], query)) : [];
+  const choices = matches.length > 1 ? matches : [];
+  if (choices.length === choicesShown.length && choices.every((link, i) =>
+    link === choicesShown[i] && link.textContent.trim() === titleOptions.children[i].textContent)) return;
+  const wasChoosing = titleOptions.contains(document.activeElement);
+  choicesShown = choices;
+  titleOptions.replaceChildren(...choices.map(link => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dir = "auto";
+    button.textContent = link.textContent.trim();
+    button.addEventListener("click", () => {
+      if (availableReviewLinks().includes(link)) focusReviewTitle(link);
+      else showTitleOptions();
+    });
+    return button;
+  }));
+  titleFeedback.replaceChildren();
+  if (choices.length) {
+    titleFeedback.textContent = "Choose one of the matching titles below.";
+    addVietnameseLabel(titleFeedback, "Chọn một trong các tiêu đề phù hợp bên dưới.");
+  }
+  if (wasChoosing) titleQuery.focus({ preventScroll: true });
+}
 function focusReviewTitle(link) {
   if (!link) return;
   finishReading();
-  titleFeedback.replaceChildren();
+  if (!choicesShown.length) titleFeedback.replaceChildren();
   titleQuery.closest("details").open = false;
   link.focus({ preventScroll: true });
   link.scrollIntoView({ block: "nearest" });
@@ -118,7 +148,12 @@ function jumpToTitle() {
   addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
 }
 widget.querySelector("[data-review-find]").addEventListener("click", jumpToTitle);
-titleQuery.addEventListener("input", () => titleFeedback.replaceChildren());
+titleQuery.addEventListener("input", event => {
+  if (event.isComposing) return;
+  if (!choicesShown.length) titleFeedback.replaceChildren();
+  showTitleOptions();
+});
+titleQuery.addEventListener("compositionend", showTitleOptions);
 titleQuery.addEventListener("keydown", event => {
   if (event.isComposing || event.key !== "Enter") return;
   event.preventDefault();
@@ -596,6 +631,7 @@ function updateWidget() {
     else reviewList.removeAttribute("aria-describedby");
   }
   widget.toggleAttribute("data-review-shortcuts", reviewLinks.length > 1);
+  if (titleQuery.value) showTitleOptions();
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
   if (listingSummary) {

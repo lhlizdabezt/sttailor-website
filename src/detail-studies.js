@@ -141,7 +141,10 @@ const studies = [
         "Đường may từ vòng nách cong về eo áo khoác xám bên thanh treo màu đồng."],
       ["/media/2026/12/st-tailor-peach-dress-leaf-trail-towards-hem.webp",
         "Orange and yellow embroidered leaves taper away above the plain hem of the peach dress.",
-        "Những chiếc lá thêu vàng cam thưa dần phía trên gấu đầm màu đào."]
+        "Những chiếc lá thêu vàng cam thưa dần phía trên gấu đầm màu đào."],
+      ["/media/2026/12/st-tailor-long-grey-jacket-sleeve-beside-peach.webp",
+        "The long grey jacket sleeve hangs beside the turned edge of a short peach dress sleeve.",
+        "Tay áo khoác xám dáng dài buông cạnh mép gấp của tay đầm ngắn màu đào."]
     ]
   },
   {
