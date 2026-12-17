@@ -45,8 +45,11 @@ export function recoveryRedirects(routes, mediaPaths) {
     redirects.set(from, to);
   }
   for (const [from, to] of aliases) {
+    // "/product/*" covers "/product/" but cannot match bare "/product".
+    // Classify the two URL forms independently before using a static rule.
+    const bare = from.slice(0, -1);
+    if (!retiredDirectory(bare)) add(bare, to);
     if (retiredDirectory(from)) continue;
-    add(from.slice(0, -1), to);
     if (!retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2)))) add(from, to);
   }
   for (const route of routes) {

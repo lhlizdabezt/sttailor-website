@@ -820,6 +820,8 @@ test("the static release fits the redirect budget without wildcard redirects for
   const aliases = JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url)));
   const patterns = recoveryAvifRoutes(aliases);
   const { retiredFilePatterns, retiredDirectoryPatterns } = await import("./recovery-redirects.mjs");
+  assert.equal(redirects.get("/product"), "/san-pham/");
+  assert.equal(redirects.has("/product/"), false);
   assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + retiredFilePatterns.length + retiredDirectoryPatterns.length + 7 <= 100);
   for (const pattern of retiredDirectoryPatterns) {
     const missing = pattern.slice(0, -1) + "not-a-real-item/";
@@ -830,6 +832,11 @@ test("the static release fits the redirect budget without wildcard redirects for
   for (const [from, to] of recoveryRedirects(routes, paths).aliases) {
     if (retiredDirectoryPatterns.some(pattern => from.startsWith(pattern.slice(0, -1)))) {
       for (const alias of [from, from.slice(0, -1)]) {
+        // Reproduce directory prefix matching at the edge, before worker.fetch.
+        if (!retiredDirectoryPatterns.some(pattern => alias.startsWith(pattern.slice(0, -1)))) {
+          assert.equal(redirects.get(alias), to, alias);
+          continue;
+        }
         assert.equal(redirects.has(alias), false);
         for (const method of ["GET", "HEAD"]) {
           const res = await worker.fetch(new Request("https://sttailor.com" + alias + "?ref=old", { method }), env);
