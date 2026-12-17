@@ -819,9 +819,26 @@ test("the static release fits the redirect budget without wildcard redirects for
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
   const aliases = JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url)));
   const patterns = recoveryAvifRoutes(aliases);
-  const { retiredFilePatterns } = await import("./recovery-redirects.mjs");
-  assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + retiredFilePatterns.length + 7 <= 100);
+  const { retiredFilePatterns, retiredDirectoryPatterns } = await import("./recovery-redirects.mjs");
+  assert.ok(patterns.length > 0 && patterns.length + uploadRoutes.length + retiredFilePatterns.length + retiredDirectoryPatterns.length + 7 <= 100);
+  for (const pattern of retiredDirectoryPatterns) {
+    const missing = pattern.slice(0, -1) + "not-a-real-item/";
+    assert.throws(() => recoveryRedirects([missing], []), /retired directory/);
+    const res = await worker.fetch(new Request("https://sttailor.com" + missing), env);
+    assert.equal(res.status, 404, missing);
+  }
   for (const [from, to] of recoveryRedirects(routes, paths).aliases) {
+    if (retiredDirectoryPatterns.some(pattern => from.startsWith(pattern.slice(0, -1)))) {
+      for (const alias of [from, from.slice(0, -1)]) {
+        assert.equal(redirects.has(alias), false);
+        for (const method of ["GET", "HEAD"]) {
+          const res = await worker.fetch(new Request("https://sttailor.com" + alias + "?ref=old", { method }), env);
+          assert.equal(res.status, 301, alias);
+          assert.equal(res.headers.get("Location"), "https://sttailor.com" + to + "?ref=old", alias);
+        }
+      }
+      continue;
+    }
     if (!/\/index\.(html|md)\/$/.test(from)) continue;
     assert.equal(redirects.get(from.slice(0, -1)), to);
     assert.ok(retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2))));

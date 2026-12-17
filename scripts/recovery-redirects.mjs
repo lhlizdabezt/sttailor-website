@@ -10,6 +10,11 @@ const firstCheckedMonth = "2026/09";
 // Ordinary pages and their direct index.html and index.md links stay static.
 export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/"];
 
+// The Worker checks exact historical paths under these retired WordPress
+// directories. Leave unknown products at 404 and keep live pages static.
+export const retiredDirectoryPatterns = ["/product-category/*", "/tag-san-pham/*", "/product/*"];
+const retiredDirectory = path => retiredDirectoryPatterns.some(pattern => path.startsWith(pattern.slice(0, -1)));
+
 // With 404-page handling, a missing static file can be answered before the
 // Worker sees it. Match only the old numeric width suffix, never the current
 // fingerprinted URL. The Worker still checks the complete path in its map.
@@ -30,6 +35,9 @@ export function recoveryRedirects(routes, mediaPaths) {
   const redirects = new Map(renamedMedia);
   const workerPrefixes = new Set();
   const aliases = [...legacyRoutes, ...legacyIndexRedirects(published)];
+  for (const route of published) {
+    if (retiredDirectory(route)) throw new Error(`Published page in retired directory: ${route}`);
+  }
   function add(from, to) {
     if (published.has(from) || (redirects.has(from) && redirects.get(from) !== to)) {
       throw new Error(`Conflicting legacy alias ${from}`);
@@ -37,6 +45,7 @@ export function recoveryRedirects(routes, mediaPaths) {
     redirects.set(from, to);
   }
   for (const [from, to] of aliases) {
+    if (retiredDirectory(from)) continue;
     add(from.slice(0, -1), to);
     if (!retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2)))) add(from, to);
   }
