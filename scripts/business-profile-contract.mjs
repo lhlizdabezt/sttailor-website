@@ -86,6 +86,18 @@ export function showroomMapFailures(html, footer, route) {
     failures.push("Google Maps must use the approved pin, descriptive title, supported dimensions, lazy loading and fullscreen");
   }
   if (contact) {
+    const info = html.indexOf('<dl class="st-contact-info"');
+    const heading = html.indexOf('id="st-contact-channel-title"');
+    const map = html.indexOf('id="st-showroom-map"');
+    const directions = html.indexOf('id="st-showroom-map-directions"');
+    const arrival = html.indexOf('id="st-showroom-arrival"');
+    const channels = html.slice(heading, map);
+    if (!(info >= 0 && info < heading && heading < map && map < html.indexOf(frame) &&
+          html.indexOf(frame) < directions && directions < arrival) ||
+        !["tel:", "mailto:", "https://m.me/", "https://zalo.me/", "https://www.instagram.com/", "https://wa.me/"]
+          .every(prefix => channels.includes('href="' + prefix))) {
+      failures.push("Place all six communication links between the contact details and the map, before directions");
+    }
     const anchors = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
     for (const [url, en, vi] of [
       [showroomWalkingUrl, "Walking directions", "Chỉ đường đi bộ"],

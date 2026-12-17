@@ -452,6 +452,9 @@ if (toggle && nav) {
     lastLayout = mobile.matches;
     nav.classList.toggle("is-open", open);
     nav.inert = mobile.matches && !open;
+    // A short landscape panel may have been scrolled to its last link.
+    // Reset only on entry, keeping the outgoing frame still on close.
+    if (open && mobile.matches) nav.scrollTop = 0;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     document.body.classList.toggle("nav-is-open", open);

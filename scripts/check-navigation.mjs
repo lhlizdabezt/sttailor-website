@@ -54,6 +54,18 @@ function navigation(mobile) {
   };
 }
 
+test("closing a scrolled phone menu holds the last frame and reopens at the first link", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.nav.scrollTop = 124;
+  menu.open(); // toggle closed
+  assert.equal(menu.nav.inert, true);
+  assert.equal(menu.nav.scrollTop, 124);
+  menu.open();
+  assert.equal(menu.nav.inert, false);
+  assert.equal(menu.nav.scrollTop, 0);
+});
+
 test("a restored phone menu closes and returns focus only from its links", () => {
   const menu = navigation(true);
   menu.open();

@@ -92,6 +92,17 @@ function availableReviewLinks() {
     !link.closest("[data-review-skipped], [data-review-empty]") && activeReviewNode(link) && link.getClientRects().length);
 }
 
+// From the instructions, a keyboard or touch user can return to the live
+// titles without tabbing backwards through the provider's actions.
+widget.querySelector("[data-review-start]").addEventListener("click", event => {
+  const first = availableReviewLinks()[0];
+  if (!first) return;
+  finishReading();
+  event.currentTarget.closest("details").open = false;
+  first.focus();
+  first.scrollIntoView({ block: "nearest" });
+});
+
 // Some Vietnamese keyboards deliver the finished syllable in a single event.
 // Search only the current list, after composition ends. Never change the focus
 // mid-composition or if a provider refresh has removed the original link.
@@ -146,7 +157,7 @@ reviewSnippets.addEventListener("keydown", event => {
         (event.key === "ArrowLeft" ? row.right <= current.left : row.left >= current.right);
     });
   }
-  // Treat hyphens and apostrophes as word breaks, as in the title index.
+  // Match the word breaks in titles such as “S.T Tailor” and “fit/finish”.
   // Space normally scrolls. Only take it as a separator while a matching
   // phrase is being typed, so the same search works with a keyboard or IME.
   const now = performance.now();
@@ -165,7 +176,7 @@ reviewSnippets.addEventListener("keydown", event => {
     event.preventDefault();
     return;
   }
-  if ([" ", "-", "–", "—", "‑", "’", "'"].includes(event.key) && typing && !typedPrefix.endsWith(" ") &&
+  if ([" ", ".", "/", ",", "-", "–", "—", "‑", "’", "'"].includes(event.key) && typing && !typedPrefix.endsWith(" ") &&
       findPhrase(links, typedPrefix)) {
     typedPrefix += " ";
     lastTypedAt = now;

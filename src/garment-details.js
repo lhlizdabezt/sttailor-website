@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/du-an/phoi-giay-voi-suit/chon-do-rong-ong-quan-theo-dang-giay/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Trouser width over loafers and lace-ups", "Chọn độ rộng ống quần theo dáng giày"],
+    title: "Trouser Hem Width for Loafers and Lace-Ups | S.T Tailor",
+    description: "Compare the width of a trouser hem over black lace-ups and brown loafers. Try two widths at the same length before choosing the taper of the leg.",
+    summary: ["How much of your shoe would you like to see below the trouser leg? On the black pair, look for the first row of laces. On the brown loafers, use the narrow strap across the instep as your guide.", "Bạn muốn để lộ bao nhiêu phần giày dưới ống quần? Với đôi giày đen, hãy lấy hàng dây đầu tiên gần mũi giày làm mốc. Với đôi giày lười nâu, mốc dễ nhận ra là chiếc đai mảnh ngang mu bàn chân."],
+    details: [
+      ["Compare two widths on the same leg",
+        "Thử hai độ rộng trên cùng một ống quần",
+        "Wear the black lace-ups and stand a few steps from a full-length mirror. Ask the tailor to mark the hem and baste a little taper into the lower leg. Compare the front view before and after, keeping the hem at the same height. Look at the sweep of the cloth on either side of the tongue.",
+        "Mang đôi giày buộc dây và đứng cách gương toàn thân vài bước. Nhờ thợ đánh dấu lai quần rồi may lược cho phần ống dưới gối thu nhỏ dần một chút. Giữ nguyên chiều dài quần và so dáng ống trước và sau khi may lược. Nhìn từ phía trước, bạn sẽ thấy vải buông xuống hai bên lưỡi giày ra sao."],
+      ["Choose a width for both pairs",
+        "Chọn độ rộng hợp với cả hai đôi giày",
+        "Change into the loafers and look at the curved stitching near the toes. A narrow opening can leave almost the entire curve in view. Try a little more width if you prefer the cloth to cover the ends of that seam. Once you decide, the tailor can record the width of the hem laid flat for a second pair of trousers.",
+        "Đổi sang giày lười và nhìn đường may cong trên mũi giày. Với ống quần hẹp, bạn có thể thấy gần như trọn đường cong ấy. Nếu muốn vải phủ hai đầu đường may, hãy thử nới ống một chút. Khi đã ưng ý, bạn có thể nhờ thợ trải phẳng ống quần và ghi lại số đo ngang lai để dùng cho lần may sau."]
+    ],
+    related: ["/du-an/phoi-giay-voi-suit/", "/du-an/phoi-giay-voi-suit/mu-giay-va-lai-quan/", "/du-an/hai-nguoi-ban-hai-bo-suit/do-rong-ong-quan-khi-gap-goi/", "/dich-vu/quan-tay-may-do/"],
+    photoCollectionHeading: ["The stitching around the brown loafer toes", "Đường may quanh mũi giày lười nâu"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-lace-ups-under-a-dark-jacket.webp",
+        "Polished black lace-ups on a stone plinth below a dark jacket and white shirt",
+        "Đôi giày đen buộc dây được đánh bóng trên bục đá, bên dưới áo khoác sẫm màu và sơ mi trắng"],
+      ["/media/2026/12/st-tailor-brown-loafer-apron-stitching-and-straps.webp",
+        "Brown loafers seen from above, with rounded toes, textured leather and narrow straps across the instep",
+        "Đôi giày lười nâu nhìn từ trên xuống, với mũi tròn, mặt da dập vân và đai mảnh ngang mu bàn chân"]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-phong-thu-do/mac-so-mi-ngan-tay-khi-thu-do/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["A fitting in a short-sleeved shirt", "Mặc sơ mi ngắn tay khi thử đồ"],
+    title: "Can I Wear Short Sleeves to a Suit Fitting? | S.T Tailor",
+    description: "See what a tailor can check over a short-sleeved shirt at an early fitting and when to bring the long-sleeved shirt you will wear with your suit.",
+    summary: ["A short-sleeved shirt can work for an early fitting. Here the tailor can see how the dark cloth follows the waist and where the pink sleeve meets the open armhole. Bring your dress shirt for the sleeve check.", "Bạn có thể mặc sơ mi ngắn tay trong buổi thử đầu. Ở đây, thợ may có thể xem thân áo sẫm màu ôm theo eo ra sao và tay áo hồng nằm ở đâu so với vòng nách còn để mở. Đến buổi thử tay áo khoác, bạn nhớ mang theo sơ mi dài tay định mặc cùng bộ suit."],
+    details: [
+      ["Smooth the shirt across the back",
+        "Vuốt phẳng lưng sơ mi",
+        "Before the tailor marks the waist, tuck the shirt in as you usually would. Reach forward once, then let your arms fall. If you can feel a fold between your shoulder blades, smooth the shirt underneath and look again at the centre seam of the dark fitting garment.",
+        "Trước khi thợ đánh dấu eo, hãy sơ vin như thường lệ. Đưa hai tay ra trước một lần rồi buông lỏng. Nếu thấy vải cộm giữa hai bả vai, hãy vuốt phẳng sơ mi bên trong rồi nhìn lại đường may giữa lưng áo đang thử."],
+      ["Bring a cuff that fits your wrist",
+        "Mang theo sơ mi có măng sét vừa cổ tay",
+        "The chalk curve in the photograph follows the armhole. To decide how much shirt cuff to show below a jacket sleeve, you need the shirt itself. Fasten the cuffs on the buttons you normally use. If one cuff sits higher over a watch, let the tailor check each wrist separately.",
+        "Đường phấn trong ảnh men theo vòng nách. Để chọn phần măng sét lộ ra dưới tay áo khoác, hãy mặc đúng chiếc sơ mi dài tay bạn sẽ dùng. Cài măng sét ở nấc khuy quen thuộc. Nếu bên đeo đồng hồ có măng sét nằm cao hơn, hãy nhờ thợ xem riêng từng bên cổ tay."]
+    ],
+    related: ["/du-an/chi-tiet-phong-thu-do/", "/du-an/chi-tiet-phong-thu-do/dau-phan-tren-vai-ao/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/", "/san-pham/so-mi-mau-nga-co-nhon/mang-set-khi-deo-dong-ho/"],
+    photoCollectionHeading: ["A chalk line above the pink sleeve", "Đường phấn phía trên tay áo hồng"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-back-panel-seam-over-pink.webp",
+        "A dark back panel shaped at the waist over a pink short-sleeved shirt during a fitting",
+        "Thân sau áo sẫm màu ôm nhẹ ở eo khi khách mặc thử bên ngoài sơ mi hồng ngắn tay"],
+      ["/media/2026/12/st-tailor-pale-chalk-mark-above-a-pink-short-sleeve.webp",
+        "A curved chalk line follows the unfinished armhole just above the pink shirt sleeve",
+        "Đường phấn cong men theo vòng nách chưa tra tay, ngay phía trên tay áo sơ mi hồng"]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-mau-nga-co-nhon/mo-co-so-mi-khi-khong-that-ca-vat/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["An ivory shirt collar without a tie", "Cổ sơ mi màu ngà khi không thắt cà vạt"],
+    title: "Where to Fasten an Open-Collar Ivory Shirt | S.T Tailor",
+    description: "Choose the depth of an open shirt collar by moving the first button below the neck. See how a point collar falls on this ivory shirt without a tie.",
+    summary: ["The first button you fasten sets the depth of the V below your collar. On this ivory shirt the two edges meet just above a pale button. A small change in its position can give you the opening you want without a tie.", "Khuy đầu tiên bạn cài quyết định độ sâu của khoảng mở chữ V dưới cổ áo. Trên chiếc sơ mi màu ngà này, hai mép nẹp gặp nhau ngay phía trên chiếc khuy sáng màu. Chỉ cần xê dịch vị trí khuy một chút khi may, bạn có thể chọn độ mở cổ vừa ý khi không thắt cà vạt."],
+    details: [
+      ["Find a point between two buttons",
+        "Tìm vị trí giữa hai khuy",
+        "Bring a shirt that feels too high with one button undone and too low with two. At the fitting, have the tailor hold the placket closed halfway between those positions. Sit down and lean forward slightly. Ask for a chalk mark where the opening feels comfortable.",
+        "Hãy mang theo chiếc sơ mi mà khi mở một khuy bạn thấy cổ còn cao, mở hai khuy lại thấy cổ quá sâu. Khi thử áo, nhờ thợ giữ hai mép nẹp sát nhau ở điểm giữa hai vị trí ấy. Ngồi xuống và hơi nghiêng người về trước. Nhờ thợ đánh dấu phấn ở chỗ bạn thấy vừa ý."],
+      ["Follow the collar point towards the shoulder",
+        "Nhìn theo đầu lá cổ về phía vai",
+        "From the side, the point curves gently towards the shoulder seam. Try the new opening under your usual jacket and turn your head both ways. If a collar point lifts out over the lapel, show the tailor which side moves before settling on the collar shape and marking the buttonholes.",
+        "Nhìn nghiêng, đầu lá cổ cong nhẹ về phía đường may vai. Hãy thử độ mở cổ vừa chọn với chiếc áo khoác thường mặc rồi quay đầu sang hai bên. Nếu một đầu lá cổ bật ra ngoài ve áo, hãy chỉ cho thợ thấy bên đó trước khi chốt dáng cổ và đánh dấu vị trí khuyết."]
+    ],
+    related: ["/san-pham/so-mi-mau-nga-co-nhon/", "/du-an/phoi-co-so-mi-voi-ve-ao/co-mo-va-nep-so-mi-duoi-ao-xam/", "/san-pham/so-mi-trang-co-mo-rong/khoang-cach-khuy-ngang-nguc/", "/dich-vu/so-mi-may-do/"],
+    photoCollectionHeading: ["The point of the ivory collar", "Đầu lá cổ sơ mi màu ngà"],
+    photos: [
+      ["/media/2026/12/st-tailor-open-neckline-of-an-ivory-shirt.webp",
+        "The open collar of an ivory shirt seen from the front, with the first fastened button below the V",
+        "Cổ sơ mi màu ngà để mở nhìn từ phía trước, với khuy đầu tiên được cài ngay dưới khoảng hở chữ V"],
+      ["/media/2026/12/st-tailor-ivory-collar-point-over-shoulder-seam.webp",
+        "One point of the ivory shirt collar curves towards the shoulder seam",
+        "Một đầu lá cổ sơ mi màu ngà uốn nhẹ về phía đường may vai"]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-den-lot-do/tui-ngoai-va-tui-trong-khi-mac-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["What to carry in a lined jacket", "Chọn túi đựng đồ trên áo khoác có lót"],
+    title: "Inside or Outside Jacket Pocket for a Phone? | S.T Tailor",
+    description: "Try your phone in the hip pocket and the inside pocket of a suit jacket. Check the line of the lapel, the waist and how you reach it when seated.",
+    summary: ["A phone in a thick case can tilt a jacket front. On this black jacket, two fine edges mark the hip pocket just below the waist dart. Open the front and a second pocket appears among the red cranes.", "Điện thoại có ốp dày có thể kéo lệch một bên thân áo. Trên chiếc áo khoác đen này, hai đường viền mảnh tạo thành miệng túi hông ngay dưới đường chiết eo. Mở vạt áo ra, bạn sẽ thấy một túi khác giữa những cánh hạc đỏ."],
+    details: [
+      ["Watch the hip pocket as you sit",
+        "Quan sát túi hông khi ngồi",
+        "Take your phone to the fitting with its usual case. Ask which pockets are open for use. Try the hip pocket first, then sit with the jacket unbuttoned. If the phone presses into your thigh or a corner pushes the pocket edge out, show the tailor where it rests.",
+        "Mang điện thoại cùng chiếc ốp thường dùng đến buổi thử. Hỏi thợ xem những túi nào đã mở chỉ lược và có thể dùng thử. Đặt điện thoại vào túi hông, mở khuy áo rồi ngồi xuống. Nếu máy tì vào đùi hoặc một góc đội mép túi lên, hãy chỉ cho thợ thấy vị trí đó."],
+      ["Check the lapel with the phone inside",
+        "Xem dáng ve khi để điện thoại ở túi trong",
+        "Slip the same phone into the inside pocket, stand up and fasten the jacket. Compare the two lapels in the mirror. If one bows out, try a slim card holder there instead. For a new jacket, show the tailor how you reach for the phone while seated before deciding which side to use.",
+        "Chuyển điện thoại sang túi trong, đứng lên và cài khuy áo. So hai bên ve trong gương. Nếu một bên ve bị đẩy cong ra, hãy thử dành túi ấy cho chiếc ví thẻ mỏng. Khi đặt may áo mới, bạn có thể làm thử động tác lấy điện thoại lúc ngồi để cùng thợ chọn bên đặt túi."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-den-lot-do/hai-kieu-vien-tui-trong/", "/du-an/thu-tui-trong-ao-khoac/", "/cam-nang-may-do/chon-tui-ao-khoac/"],
+    photoCollectionHeading: ["The inside pocket among the cranes", "Miệng túi trong giữa họa tiết chim hạc"],
+    photos: [
+      ["/media/2026/12/st-tailor-jetted-pocket-below-the-dart-of-a-black-jacket.webp",
+        "Two narrow welts frame a hip pocket below the front dart of a black jacket",
+        "Hai đường viền mảnh ở miệng túi hông nằm dưới đường chiết eo trên thân trước áo khoác đen"],
+      ["/media/2026/12/st-tailor-opening-the-pocket-in-a-red-crane-lining.webp",
+        "A hand parts the lip of an inside pocket in a red lining patterned with cranes",
+        "Bàn tay khẽ mở miệng túi trong trên lớp lót đỏ dệt họa tiết chim hạc"]
+    ]
+  },
+  {
     route: "/du-an/phoi-ca-vat-hoa-tiet/de-ca-vat-buong-hay-dung-kep/",
     section: "craft-and-style",
     album: "showroom",

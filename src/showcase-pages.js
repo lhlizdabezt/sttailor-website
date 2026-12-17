@@ -87,6 +87,179 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/ao-khoac-mau-cat-tui-dap/vi-tri-mieng-tui-theo-tam-tay/",
+    section: "suits-and-jackets",
+    labels: ["Patch pockets within easy reach", "Đặt túi đắp vừa tầm tay"],
+    title: "Setting the Height of Jacket Patch Pockets | S.T Tailor",
+    description: "See the patch pockets on a sand jacket from two angles. Try a pocket held with temporary stitches to choose its height and depth at your fitting.",
+    summary: [
+      "On this sand jacket the pocket opens just below the dark waist button. At a fitting, we can use the point where your fingertips first touch the cloth to decide where the top edge should sit.",
+      "Miệng túi trên chiếc áo khoác màu cát nằm thấp hơn khuy eo sẫm màu một chút. Khi thử áo, bạn hãy đưa tay lấy đồ như thường lệ. Điểm đầu ngón tay chạm vào vải là mốc để thợ may đặt thử miệng túi."
+    ],
+    views: [
+      ["ao-khoac-mau-cat-tui-dap", "sand-patch-pocket-jacket-07", "sand-patch-pocket-jacket-04"]
+    ],
+    photoCollectionHeading: ["The pocket beside the white cuff", "Túi áo bên cạnh măng sét trắng"],
+    details: [
+      ["Reach for a card without looking down", "Lấy thẻ mà không cần nhìn xuống",
+        "Ask the tailor to baste one pocket in place with a few temporary stitches. Slip a card case inside and take it out with your usual hand. If your elbow has to swing back to clear the opening, try moving the pocket a little towards the front before changing its height.",
+        "Nhờ thợ may lược một bên túi bằng vài mũi chỉ tạm. Đặt ví đựng thẻ vào rồi dùng tay thuận lấy ra. Nếu phải đưa khuỷu tay ra sau mới luồn được tay vào túi, hãy thử dịch túi về phía giữa thân áo một chút trước khi điều chỉnh độ cao."],
+      ["Leave room for the curve", "Chừa khoảng cho đáy túi bo tròn",
+        "In the side view, a narrow strip of cloth separates the rounded pocket base from the jacket hem. Lowering the whole pocket reduces that space. Once the opening feels right, sit down with the card case inside. A shallower pocket may suit you if the bottom folds against your thigh.",
+        "Nhìn nghiêng sẽ thấy một dải vải hẹp giữa đáy túi bo tròn và gấu áo. Nếu hạ cả túi xuống, khoảng này sẽ hẹp lại. Khi miệng túi đã vừa tầm tay, hãy để ví thẻ trong túi rồi ngồi xuống. Nếu đáy túi tì vào đùi và gập lại, bạn có thể thử giảm độ sâu của túi."]
+    ],
+    related: ["/san-pham/ao-khoac-mau-cat-tui-dap/tui-dap-bo-tron/", "/san-pham/blazer-mau-man/tui-dap-khi-dung-va-ngoi/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/dich-vu/ao-khoac-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-vien-vai/canh-soc-o-mieng-tui-ao/",
+    section: "craft-and-style",
+    labels: ["Matching pinstripes across a jacket pocket", "Canh sọc nhỏ qua miệng túi áo khoác"],
+    title: "Matching Suit Pinstripes at a Jetted Pocket | S.T Tailor",
+    description: "Use a grey pinstripe from the Vitale Barberis Canonico Perennial book to plan how the stripes will meet the narrow edges of a suit jacket pocket.",
+    summary: [
+      "Follow a fine white stripe down this grey sample in the Vitale Barberis Canonico Perennial book. For a jacket with a jetted hip pocket, the cutter has to decide how the stripe will meet the two edges of the pocket.",
+      "Hãy nhìn dọc theo một sọc trắng mảnh trên mẫu vải xám trong sổ Perennial của Vitale Barberis Canonico. Khi may áo khoác có túi hông hai viền, thợ cắt sẽ tính cách canh sọc trên cả hai mép túi."
+    ],
+    views: [
+      ["so-mau-vai-khi-gap-va-trai-phang", "/media/2026/12/st-tailor-burgundy-cloth-book-open-to-a-grey-pinstripe.webp"],
+      ["tui-hong-co-nap-va-tui-hai-vien", "/media/2026/12/st-tailor-ribbed-welts-of-an-open-jacket-pocket.webp"]
+    ],
+    photoCollectionHeading: ["Two narrow edges on a separate dark jacket", "Hai đường viền trên một chiếc áo khoác sẫm màu khác"],
+    details: [
+      ["Count the edges at the opening", "Quan sát từng mép vải ở miệng túi",
+        "The dark pocket below opens between two narrow strips called jets. Imagine the grey stripe running from the jacket front across the upper strip, then the lower one, and back onto the front. At the cloth table, place two folded strips of striped fabric together to see how a small sideways shift breaks the line.",
+        "Miệng túi áo sẫm màu bên dưới mở ra giữa hai dải vải hẹp gọi là viền túi. Hình dung đường sọc đi từ thân áo qua viền trên, qua viền dưới rồi trở lại thân áo. Khi chọn vải, thử đặt hai dải vải sọc đã gấp mép sát nhau. Chỉ cần dịch nhẹ một dải sang bên là đường sọc sẽ lệch."],
+      ["Choose where the stripes should meet", "Chọn điểm canh sọc",
+        "A dart shapes the waist by taking in a wedge of cloth. Where it meets a pocket, the spacing of the stripes can change. Ask the cutter to show you that point on the pattern. Together you can choose which stripe to follow across the pocket when the jacket is buttoned.",
+        "Đường chiết thu bớt một phần vải hình nêm để tạo dáng eo. Ở chỗ đường chiết gặp miệng túi, khoảng cách giữa các sọc có thể thay đổi. Hãy nhờ thợ cắt chỉ vị trí ấy trên rập, rồi cùng chọn đường sọc cần canh cho liền mạch qua túi khi cài khuy áo."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/du-an/thu-vien-vai/khoang-cach-giua-cac-soc-tren-ve-ao/", "/chon-vai-may-do/vai-len-y/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-xam-dang-dai/chon-vi-tri-cai-tram/",
+    section: "womenswear",
+    labels: ["Placing a brooch on a long grey jacket", "Chọn vị trí cài trâm trên áo khoác xám dáng dài"],
+    title: "How to Place a Brooch on a Notch Lapel | S.T Tailor",
+    description: "Try the outline of a favourite brooch on a grey notch lapel. Check the fold, the weight of the clasp and where it sits when you open the jacket.",
+    summary: [
+      "The broad lapel on this long grey jacket narrows towards the waist. To find a place for a brooch, start with a paper outline of the piece and follow the fold down from the notch.",
+      "Ve bản rộng của chiếc áo khoác xám dáng dài thu nhỏ dần về phía eo. Để chọn chỗ cài trâm, bạn có thể cắt một miếng giấy theo hình chiếc trâm rồi ướm dọc nếp gấp từ góc ve trở xuống."
+    ],
+    views: [
+      ["ao-khoac-xam-dang-dai", "longline-grey-jacket-notch-lapels"],
+      ["goc-ve-tren-ao-xam-va-navy", "/media/2026/12/st-tailor-notched-grey-coat-lapel-beside-blue-lining.webp"]
+    ],
+    photoCollectionHeading: ["The fold just below the notch", "Nếp gấp ngay dưới góc ve"],
+    details: [
+      ["Try the outline with the jacket open", "Ướm mẫu giấy khi mở khuy áo",
+        "Put the jacket on and have someone hold the outline just below the notch. Look in a full-length mirror. Close the jacket, then open it again. A long stem can disappear into the fold as the lapel turns. Rotate the paper until you can see the whole shape both ways.",
+        "Mặc áo rồi nhờ một người giữ mẫu giấy ngay dưới góc ve. Đứng trước gương toàn thân, cài khuy áo rồi mở ra. Nếu trâm có cuống dài, phần cuống có thể khuất trong nếp gấp khi ve áo lật ra. Hãy xoay mẫu giấy đến khi thấy trọn dáng trâm ở cả hai tư thế."],
+      ["Bring the brooch to the cloth table", "Mang theo chiếc trâm khi chọn vải",
+        "The paper gives you the scale. The real piece tells you how much weight the lapel will carry. Bring the clasp as well. The tailor can try it on a spare piece of the same cloth with backing and check for sagging or a visible pin mark before you pierce the finished lapel.",
+        "Mẫu giấy giúp bạn xem tỷ lệ. Chiếc trâm thật cùng phần khóa cài cho biết ve áo sẽ chịu sức nặng bao nhiêu. Trước khi cài lên ve áo đã may xong, hãy nhờ thợ thử trâm trên mảnh vải dư cùng loại có lớp dựng để xem vải có bị trĩu hoặc lưu dấu kim không."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-dang-dai/", "/cam-nang-may-do/chon-ve-ao-khoac/", "/san-pham/tuxedo-den-ve-sam/hoa-cai-tren-ve-satin/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-san-khau/thu-ao-khi-hat-hop-xuong/",
+    section: "fittings",
+    labels: ["Fitting a jacket for a choir performance", "Thử áo khoác khi hát hợp xướng"],
+    title: "A Choir Jacket Fitting With a Music Folder | S.T Tailor",
+    description: "Bring your music folder to a choir jacket fitting. Rehearse a sung phrase and a page turn to check the shirt collar, jacket front and sleeves.",
+    summary: [
+      "One guest wears a striped tie. The other wears a white shirt with the collar open. If your choir wears a tie for concerts, bring it to the fitting along with the folder you hold through each piece.",
+      "Một vị khách thắt cà vạt sọc, người kia mặc sơ mi trắng mở cổ. Nếu trang phục biểu diễn của dàn hợp xướng có cà vạt, bạn hãy mang theo khi thử áo, cùng với bìa kẹp bản nhạc vẫn cầm khi hát."
+    ],
+    views: [
+      ["suit-navy-mot-hang-khuy", "navy-single-breasted-suit-front"],
+      ["ao-khoac-tu-dung-den-ngoi", "navy-blazer-fitting-waist-and-lower-sleeve"]
+    ],
+    photoCollectionHeading: ["A navy blazer over an open collar", "Blazer navy mặc ngoài sơ mi mở cổ"],
+    details: [
+      ["Sing a familiar phrase", "Hát thử một câu quen thuộc",
+        "Start in the shirt and tie. Look down at the score, then up at the conductor’s usual height. Sing a line you know well. Put on the jacket and repeat it with the front fastened. Tell the tailor if you feel pressure at the collar or across the ribs as you take the next breath.",
+        "Trước tiên, mặc sơ mi và thắt cà vạt. Nhìn xuống bản nhạc rồi ngước lên ngang tầm nhạc trưởng. Hát một câu quen thuộc. Khoác áo ngoài, cài khuy và hát lại câu đó. Khi lấy hơi cho câu tiếp theo, nếu thấy cổ áo siết hoặc thân áo bó ngang sườn, hãy chỉ cho thợ may."],
+      ["Turn a page with one hand", "Lật trang bằng một tay",
+        "Hold the open folder at rehearsal height. Shift its weight to one hand and reach across to turn the page. A cuff can catch the lower corner of a stiff cover. Try the movement with the folder full so the tailor can see where your elbows settle during a long passage.",
+        "Mở bìa kẹp và giữ ở độ cao như khi tập hát. Dồn sức đỡ sang một tay rồi đưa tay kia sang lật trang. Măng sét có thể mắc vào góc dưới của bìa cứng. Hãy kẹp đủ các bản nhạc để thợ may quan sát vị trí khuỷu tay khi bạn hát một đoạn dài."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/du-an/trang-phuc-san-khau/thu-ao-cho-nhac-truong/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/cam-nang-may-do/sap-lich-thu-do-theo-nhom/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-trang-co-mo-rong/khoang-cach-khuy-ngang-nguc/",
+    section: "shirts-and-trousers",
+    labels: ["When a shirt gaps between buttons", "Khi nẹp sơ mi bị hở giữa hai khuy"],
+    title: "Shirt Button Spacing Across the Chest | S.T Tailor",
+    description: "If a shirt gaps at the chest, check the fit and the button spacing separately. Compare a white placket and a pink stripe before marking the buttonholes.",
+    summary: [
+      "A shirt can lie flat at the collar and waist yet open between two buttons at the chest. Bring that shirt to your fitting. It helps the tailor see exactly where the two edges part.",
+      "Có chiếc sơ mi phẳng phiu ở cổ và eo nhưng lại hở giữa hai khuy ngang ngực. Hãy mang chiếc áo đó đến buổi thử để thợ may thấy chính xác đoạn hai mép nẹp tách ra."
+    ],
+    views: [
+      ["co-so-mi-trang-nhin-nghieng", "/media/2026/12/st-tailor-white-shirt-placket-and-sleeve-fall.webp"],
+      ["nep-khuy-va-soc-doc", "/media/2026/12/st-tailor-pale-button-on-fine-pink-stripes.webp"]
+    ],
+    photoCollectionHeading: ["A pale button on a pink striped placket", "Khuy sáng màu trên nẹp sơ mi sọc hồng"],
+    details: [
+      ["Watch the cloth beside each button", "Nhìn phần vải hai bên khuy",
+        "On the white shirt, the light catches small folds beside the placket. At your fitting, sit as you would at a desk. If the fabric pulls sideways from several buttons even with your arms relaxed, ask the tailor to check the room across the chest before adding a fastening.",
+        "Trên sơ mi trắng, ánh sáng làm hiện rõ những nếp nhỏ cạnh nẹp khuy. Khi thử áo, hãy ngồi như lúc làm việc ở bàn. Nếu vải vẫn căng ngang ở nhiều khuy khi đã thả lỏng tay, hãy nhờ thợ kiểm tra độ rộng ngang ngực trước khi đính thêm khuy."],
+      ["Mark the point where the edges part", "Đánh dấu chỗ hai mép nẹp tách ra",
+        "If the rest of the front lies smooth, ask the tailor to hold the two layers together at the gap. Reach for something on the desk, then lean back. On a new shirt, a button can be centred at that point and the neighbouring buttons spaced around it before the buttonholes are cut.",
+        "Nếu phần còn lại của thân trước vẫn phẳng, hãy nhờ thợ giữ hai lớp nẹp sát nhau ngay chỗ hở. Thử với lấy một món đồ trên bàn rồi tựa lưng vào ghế. Khi may áo mới, thợ có thể đặt một khuy ở đúng điểm đó và chia lại khoảng cách các khuy bên cạnh trước khi làm khuyết."]
+    ],
+    related: ["/san-pham/so-mi-trang-co-mo-rong/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/cam-nang-may-do/mang-trang-phuc-mau-den-buoi-tu-van/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-lai-quan-voi-giay/nep-bao-ve-lai-quan/",
+    section: "craft-and-style",
+    labels: ["A heel guard for tailored trousers", "Nẹp chống mòn ở lai sau quần tây"],
+    title: "Protecting Trouser Hems at the Heel | S.T Tailor",
+    description: "Look for wear where the back of your trousers meets the shoe. See when to adjust the length and when to ask about heel tape inside the hem.",
+    summary: [
+      "Our guest looks down to check the fall of his ivory trousers over black loafers. The part he cannot see is the back edge of each hem, where a shoe can rub the same small patch of cloth with every step.",
+      "Vị khách cúi nhìn độ rủ của quần màu ngà trên đôi loafer đen. Từ góc đó, anh khó thấy mép lai phía sau, nơi gót giày có thể cọ vào cùng một điểm trên vải theo từng bước chân."
+    ],
+    views: [
+      ["lai-quan-va-giay-luoi", "/media/2026/12/st-tailor-ivory-trousers-and-black-loafers-standing.webp"],
+      ["mu-giay-va-lai-quan", "/media/2026/12/st-tailor-brown-loafers-strap-and-heel.webp"]
+    ],
+    photoCollectionHeading: ["The heel of a brown loafer", "Phần gót của đôi loafer nâu"],
+    details: [
+      ["Find the point of contact", "Xác định chỗ lai quần chạm giày",
+        "Wear the trousers at your usual waist height and walk past a mirror. Ask someone to watch from behind. If the hem slips under your heel, have the length checked first. If it clears the floor but rubs the back of the shoe, bring an older pair of trousers to show the wear.",
+        "Đặt cạp quần ở vị trí thường mặc rồi đi ngang qua gương. Nhờ một người nhìn từ phía sau. Nếu lai lọt xuống dưới gót giày, hãy kiểm tra chiều dài quần trước. Nếu lai cách mặt đất nhưng vẫn cọ vào sau giày, hãy mang theo chiếc quần cũ để thợ xem vết mòn."],
+      ["Try the tape inside the fold", "Thử nẹp ở mặt trong lai quần",
+        "A heel guard is a narrow tape sewn inside the back of the hem. It takes the friction from the shoe and can be replaced when worn. For pale or lightweight trousers, ask to see the tape under a folded sample. Check in daylight for a dark band or a ridge on the outside.",
+        "Nẹp chống mòn là dải vải hẹp may vào mặt trong lai sau, chịu ma sát với giày và có thể thay khi mòn. Với quần màu sáng hoặc vải mỏng, hãy nhờ thợ đặt nẹp vào mẫu vải gấp đôi. Xem dưới ánh sáng ban ngày để biết mặt ngoài có lộ vệt sẫm hay gờ nổi không."]
+    ],
+    related: ["/du-an/thu-lai-quan-voi-giay/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-lai-quan-bi-bung/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/chi-tiet-satin-xanh-co-vit-va-den/chon-chieu-vai-khi-cat-bo-satin/",
+    section: "womenswear",
+    labels: ["Cutting a matching satin set", "Chọn chiều vải khi cắt bộ satin"],
+    title: "Checking Satin Direction Before Cutting a Set | S.T Tailor",
+    description: "Compare a teal satin sleeve with the trousers beside it. Turn two samples of your chosen satin in the light before cutting a matching top and trousers.",
+    summary: [
+      "In the side view of this teal set, the cuff and trouser leg almost touch. A band of light runs down the sleeve. Before cutting a matching set, we can check how much of that change in shade comes from the direction of the cloth.",
+      "Nhìn nghiêng bộ satin xanh cổ vịt, bạn sẽ thấy cửa tay gần chạm ống quần và một vệt sáng chạy dọc tay áo. Trước khi cắt bộ áo quần đồng màu, hãy cùng thợ xem chiều đặt vải ảnh hưởng thế nào đến sắc độ."
+    ],
+    views: [
+      ["satin-xanh-co-vit-va-den", "teal-satin-sleeve-and-side-hem", "teal-satin-button-front-and-folds"]
+    ],
+    photoCollectionHeading: ["Light across the front of the teal top", "Ánh sáng trên thân trước áo xanh cổ vịt"],
+    details: [
+      ["Turn one sample through half a circle", "Xoay một mẫu vải nửa vòng",
+        "Place two pieces of the same satin side by side, both face up and pointing the same way along the roll. Turn one end for end without flipping it over. If it now looks darker, mark the top of each piece. Ask the cutter how much cloth the set needs with all the main panels facing one way.",
+        "Đặt hai mảnh satin cùng loại cạnh nhau, cùng ngửa mặt phải và cùng chiều dọc theo cây vải. Xoay một mảnh nửa vòng, vẫn giữ mặt phải hướng lên. Nếu mảnh vừa xoay trông sẫm hơn, hãy đánh dấu đầu trên của từng mảnh. Nhờ thợ tính lượng vải cần dùng khi các thân áo và ống quần đều đặt cùng chiều."],
+      ["Check the shade where the pieces meet", "So màu tại chỗ áo và quần gặp nhau",
+        "Drape one sample over your forearm and let the other hang straight beside it. The highlight can move as you bend your elbow, even with the grain running the same way. If you choose Vietnamese mulberry silk satin, keep the sample code with the cutting notes so the showroom can check the fibre and origin records for that cloth.",
+        "Vắt một mảnh qua cẳng tay và để mảnh kia rủ thẳng bên cạnh. Khi bạn gập khuỷu tay, vệt sáng có thể dịch chuyển dù hai mảnh vải vẫn cùng chiều sợi. Nếu chọn satin lụa tơ tằm Việt Nam, hãy lưu mã mẫu cùng ghi chú cắt may để nhà may đối chiếu hồ sơ thành phần sợi và xuất xứ của đúng mẫu vải đó."]
+    ],
+    related: ["/chon-vai-may-do/lua-viet-nam/", "/chon-vai-may-do/lua-satin-to-tam/", "/san-pham/bo-lua-satin-hoa-tim/bo-tri-hoa-tiet-khi-cat/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/suit-mau-nga-so-mi-xanh-nhat/chon-vai-lot-tui-quan/",
     section: "shirts-and-trousers",
     labels: ["Pocket lining for ivory trousers", "Chọn vải lót túi cho quần màu ngà"],
