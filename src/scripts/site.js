@@ -44,17 +44,23 @@ if (showroomMap) {
       // The iframe keeps its pan and zoom. Keep the return button visible.
       button.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
+    let resizing = false;
     button.addEventListener("click", async () => {
+      // A second tap while the native fullscreen prompt settles must
+      // never enlarge the panel again in the fallback layout.
+      if (resizing) return;
       if (mapPanel.hasAttribute("data-enlarged")) return resizeInPlace(false);
-      if (document.fullscreenElement === mapPanel) {
-        await document.exitFullscreen().catch(syncMapSize);
-        return;
-      }
-      if (!document.fullscreenEnabled || !mapPanel.requestFullscreen) return resizeInPlace(true);
+      const closing = document.fullscreenElement === mapPanel;
+      if (!closing && (!document.fullscreenEnabled || !mapPanel.requestFullscreen)) return resizeInPlace(true);
+      resizing = true;
       try {
-        await mapPanel.requestFullscreen();
+        if (closing) await document.exitFullscreen();
+        else await mapPanel.requestFullscreen();
       } catch {
-        if (!document.fullscreenElement) resizeInPlace(true);
+        if (!closing && !document.fullscreenElement) resizeInPlace(true);
+        else syncMapSize();
+      } finally {
+        resizing = false;
       }
     });
     mapPanel.addEventListener("keydown", event => {

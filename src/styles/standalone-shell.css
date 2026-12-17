@@ -120,7 +120,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(min(2.65rem, 11.8vw), 2.45rem + 1.28vw, 3.7rem);
+  --st-eyebrow-size: clamp(min(2.7rem, 12vw), 2.5rem + 1.3vw, 3.75rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  background: linear-gradient(102deg, #f1e0b4, #fff4d2 23%, #fbefd0 52%, #fff3d0 77%, #f3e2b7) #f8eac5;
+  background: linear-gradient(104deg, #f4e4ba, #fff4d5 26%, #f9edcc 53%, #fff5d8 78%, #f3e2b6) #faedc9;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 1px #fff8e3, inset 0 -4px #f8eac5, inset 0 -5px #a17c4973, 0 4px 14px #35102110;
 }
@@ -289,7 +289,11 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-nav a:is(:hover, :focus-visible, [aria-current="page"], [data-section-current]) > span:first-child::after { transform: scaleX(1); }
 .st-site-nav a[aria-current="page"] > span:first-child::after { border-width: 2px; }
 @media (min-width: 981px) {
-  .st-site-nav { width: max(638px, 62%); padding-bottom: 5px; }
+  .st-site-nav { width: max(638px, 61%); padding-bottom: 5px; }
+  .st-site-nav a:is([aria-current="page"], [data-section-current]) > span[lang="vi"] {
+    color: inherit;
+    font-weight: 600;
+  }
   .st-site-nav a { position: relative; transition: color var(--st-control-duration) ease; }
   .st-site-nav a + a::before {
     content: "";
@@ -1565,13 +1569,21 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   .st-site-header__bar { width: min(100% - 32px, 720px); min-height: 72px; }
   /* A tap beyond the menu dismisses it without following a link below.
      Keep the backdrop outside the scrolling list and the original crest. */
-  .nav-is-open .st-site-header::before {
+  .st-site-header::before {
     content: "";
     position: absolute;
     inset: 100% 0 auto;
     height: var(--st-dynamic-viewport-height);
-    background: #21120fe0;
+    background: #21120fc9;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--st-control-duration) ease, visibility 0s linear var(--st-control-duration);
     touch-action: none;
+  }
+  .nav-is-open .st-site-header::before {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
   }
   .st-site-brand { --crest: 72px; }
   .st-nav-toggle {
@@ -1581,6 +1593,8 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     height: 48px;
     padding: 0;
     background: #fff6dbb3;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color var(--st-control-duration) ease, color var(--st-control-duration) ease;
     box-shadow: inset 0 0 0 3px #f8ebc7, inset 0 0 0 4px #97653854;
   }
@@ -1602,7 +1616,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     overscroll-behavior: contain;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(110deg, #f8ebc7, #fff7e0 50%, #f8ebc7) #f8ebc7;
+    background: linear-gradient(110deg, #f8ebc7, #fff8e5 50%, #f8ebc7) #f8ebc7;
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -1621,7 +1635,10 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     transition-delay: 0s;
   }
   .st-site-nav a { flex-shrink: 0; min-height: 56px; }
-  .st-site-nav.is-open a {
+  /* Keep the same geometry until the panel is fully hidden. At close
+     the links are inert immediately. The static no-script menu has
+     neither state and uses its own stacked layout. */
+  .st-site-nav:is(.is-open, [inert]) a {
     position: relative;
     flex-flow: row wrap;
     justify-content: flex-start;
@@ -1629,18 +1646,18 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     column-gap: clamp(10px, 3vw, 22px);
     transition: color var(--st-control-duration) ease;
   }
-  .st-site-nav.is-open a > span:first-child {
+  .st-site-nav:is(.is-open, [inert]) a > span:first-child {
     font-size: clamp(1.125rem, 5.2vw, 1.3125rem);
     letter-spacing: .07em;
   }
-  .st-site-nav.is-open a > span[lang="vi"] {
+  .st-site-nav:is(.is-open, [inert]) a > span[lang="vi"] {
     display: flex;
     align-items: center;
     gap: clamp(12px, 4vw, 24px);
     margin-inline-start: auto;
     font-size: 1rem;
   }
-  .st-site-nav.is-open a > span[lang="vi"]::after {
+  .st-site-nav:is(.is-open, [inert]) a > span[lang="vi"]::after {
     content: "";
     width: 7px;
     height: 7px;
@@ -1648,11 +1665,11 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     border-inline-end: 1px solid #845128;
     transform: rotate(45deg);
   }
-  .st-site-nav.is-open a:is([aria-current="page"], [data-section-current]) {
+  .st-site-nav:is(.is-open, [inert]) a:is([aria-current="page"], [data-section-current]) {
     color: #751933;
     background: linear-gradient(90deg, #b684341c, transparent);
   }
-  .st-site-nav.is-open a:is([aria-current="page"], [data-section-current])::after {
+  .st-site-nav:is(.is-open, [inert]) a:is([aria-current="page"], [data-section-current])::after {
     content: "";
     position: absolute;
     inset: calc(50% - 3px) auto auto 5px;
@@ -1661,7 +1678,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     transform: rotate(45deg);
     background: currentColor;
   }
-  .st-site-nav.is-open a + a::before {
+  .st-site-nav:is(.is-open, [inert]) a + a::before {
     content: "";
     position: absolute;
     inset: -5px 14px auto;
@@ -1669,14 +1686,14 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     background: #a17c4960;
   }
   .st-site-nav a, .st-site-nav a:visited { width: min(calc(100% - 32px), 720px); min-height: 58px; margin: 4px auto; padding: 10px 14px; align-items: flex-start; color: #411e21; text-align: left; }
-  .st-site-nav.is-open a:is(:active,:focus-visible) { color: #751933; background-color: #f2e1b6; }
+  .st-site-nav:is(.is-open, [inert]) a:is(:active,:focus-visible) { color: #751933; background-color: #f2e1b6; }
   @media (min-height: 720px) {
-    .st-site-nav.is-open a { min-height: clamp(60px, 8.6svh, 76px) !important; }
+    .st-site-nav:is(.is-open, [inert]) a { min-height: clamp(60px, 8.6svh, 76px) !important; }
   }
   @media (max-height: 510px) and (min-width: 610px) {
-    .st-site-nav.is-open { display: grid !important; grid-template-columns: 1fr 1fr; }
-    .st-site-nav.is-open a:nth-child(2)::before { display: none; }
-    .st-site-nav.is-open a:last-child { grid-column: 1 / -1; }
+    .st-site-nav:is(.is-open, [inert]) { display: grid !important; grid-template-columns: 1fr 1fr; }
+    .st-site-nav:is(.is-open, [inert]) a:nth-child(2)::before { display: none; }
+    .st-site-nav:is(.is-open, [inert]) a:last-child { grid-column: 1 / -1; }
   }
   .st-site-frame .st-site-header nav.st-site-nav a:focus-visible { outline-offset: -4px !important; }
   html body .st-service-gallery-suite__frame,
@@ -2939,15 +2956,15 @@ html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payme
 }
 html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payment-guide-page .st-guide-kicker) > [lang="vi"] {
   display: block;
-  margin-block-start: .1em !important;
-  line-height: 1.35 !important;
+  margin-block-start: .18em !important;
+  line-height: 1.4 !important;
   font-weight: 500 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
 }
 @media (max-width: 440px) {
   html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payment-guide-page .st-guide-kicker) {
-    font-size: clamp(1.55rem, 7.05vw, 1.9rem) !important;
+    font-size: clamp(1.6rem, 7.3vw, 2rem) !important;
     padding-inline-start: .5em;
   }
 }

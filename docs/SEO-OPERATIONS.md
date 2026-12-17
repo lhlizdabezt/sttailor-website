@@ -20,6 +20,8 @@ During release verification, compare the live photo index with the built file. T
 
 The optional `showcase` URL in each photograph record opens a garment or project with that exact image in its main content. When several articles use the same photograph, the album's own story takes priority. Test both the Gallery destination and the second link. A photograph without a showcase links back to its album. Compare these results with the read-only browser tool and check that the search phrase stays in the browser.
 
+The optional `thumbnailUrl` is the smallest uncropped WebP at least 320 pixels wide. The index and the read-only browser tool expose this URL without downloading the image. The width and height describe the original. Check the preview against the same revision of the image manifest and the album’s structured image data.
+
 Compare the paths in `/sitemap.xml`, `/search-index.json` and the footer directory on the deployed revision. Check a precise URL and a Vietnamese title with and without accents. Open the matching HTML and Markdown pages. The footer can search these links locally even when the hosted search endpoint returns HTTP 429.
 
 In browsers with WebMCP, the read-only `search_st_tailor` tool accepts the same text in `query` and returns up to eight bilingual matches. Record browser support separately from tests that simulate tool registration. Check the existing Cloudflare index and its current allowance before attempting a new crawl.

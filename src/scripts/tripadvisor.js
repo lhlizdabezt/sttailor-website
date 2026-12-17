@@ -133,7 +133,8 @@ reviewSnippets.addEventListener("keydown", event => {
   const links = availableReviewLinks();
   const index = links.indexOf(event.target);
   if (index < 0) return;
-  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1 }[event.key];
+  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1,
+    PageUp: 0, PageDown: links.length - 1 }[event.key];
   let link = links[next];
   // Left and right stay in the current visual row. A long review can
   // occupy both columns, and the layout can change when fonts arrive.
@@ -190,7 +191,7 @@ reviewSnippets.addEventListener("keydown", event => {
     typedPrefix = continuing ? prefix : letter;
     lastTypedAt = now;
   } else typedPrefix = "";
-  if ((!link || link === event.target) && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+  if ((!link || link === event.target) && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"].includes(event.key)) {
     // A boundary keystroke should not scroll the page behind the frame.
     event.preventDefault();
   }
@@ -510,7 +511,7 @@ function updateWidget() {
   });
   reviewLinks = titles.map(({ link }) => link).filter(Boolean);
   for (const link of reviewLinks) {
-    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight Home End");
+    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight Home End PageUp PageDown");
     else link.removeAttribute("aria-keyshortcuts");
   }
   const hadReviews = hasReviews;

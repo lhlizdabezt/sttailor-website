@@ -57,7 +57,7 @@ const buildRevision = /^[0-9a-f]{40}$/i.test(process.env.STTAILOR_BUILD_REVISION
   : "local";
 let scriptHref = "/scripts/site.js";
 let imageManifest = {};
-const themeColor = "#f8ebc7";
+const themeColor = "#faedc9";
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
 const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
@@ -1905,7 +1905,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     contactPoint: { "@type": "ContactPoint", telephone: "+84 909 556 258", email: "contact.sttailor@gmail.com", contactType: "customer service", areaServed: "VN", availableLanguage: ["Vietnamese", "English"] },
     priceRange: "$$$",
     currenciesAccepted: "VND",
-    paymentAccepted: "Cash (VND only), Bank Transfer, QR, Credit Card, Debit Card, Prepaid Card, Charge Card, Visa, Mastercard, Maestro, American Express, JCB, UnionPay, Discover, Diners Club, RuPay, NAPAS, Apple Pay, Google Pay, Samsung Pay (NFC)",
+    paymentAccepted: "Cash (VND only), Bank Transfer, QR, Credit Card, Debit Card, Prepaid Card, Charge Card, Visa, Visa Debit, Visa Electron, Mastercard, Debit Mastercard, Maestro, American Express, JCB, UnionPay, Discover, Diners Club International, RuPay, NAPAS, Apple Pay, Google Pay, Samsung Pay (NFC)",
     hasMap: showroomPlaceUrl,
     knowsAbout: ["Bespoke tailoring", "Clothing alterations", "European suiting cloth", "Vietnamese silk", "Fittings and pattern cutting"],
     sameAs: officialProfiles.map(([, url]) => url)
@@ -2328,10 +2328,32 @@ const albumStories = new Map(photoCollections.flatMap(({ route, photos, includeR
   photos.filter(([file]) => includeReferencedPhotos || !file.startsWith("/") || galleryCloseUps.has(file))
     .map(([file]) => [photoSource(file), route])));
 
+// Keep only selector tokens between pages. Joining the full catalogue,
+// including hundreds of identical footer links per page, retains a second
+// UTF-16 copy of the entire site and all of its regular-expression matches.
+const documentTokens = new Map();
+const publishedTokens = new Set();
+const externalVariables = new Set(["--st-dynamic-viewport-height"]);
+function collectVariables(markup) {
+  for (const match of markup.matchAll(/--[\w-]+/g)) externalVariables.add(match[0]);
+}
+function collectSymbols(markup) {
+  const tokens = new Set();
+  for (const match of markup.matchAll(/\s(?:class|id)=(['"])(.*?)\1/gs)) {
+    for (const token of match[2].split(/\s+/)) {
+      tokens.add(token);
+      publishedTokens.add(token);
+    }
+  }
+  collectVariables(markup);
+  return tokens;
+}
+collectSymbols(readSource("Error.html"));
 const routeLastModified = new Map();
 for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of routes) {
   const output = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   const { html, lastModified } = documentFor(route, sourceFile, title, description, shareImage, shareImageAlt);
+  documentTokens.set(route, collectSymbols(html));
   routeLastModified.set(route, lastModified);
   mkdirSync(path.dirname(output), { recursive: true });
   writeFileSync(output, html, "utf8");
@@ -2340,14 +2362,6 @@ for (const [route, sourceFile, title, description, shareImage, shareImageAlt] of
 // cannot match any published page or class inserted by the site script. This
 // deliberately ignores generic selectors and includes the 404 source so the
 // cleanup cannot remove their styles by guessing from one viewport.
-const publishedMarkup = routes.map(([route]) => readFileSync(route === "/"
-  ? path.join(dist, "index.html")
-  : path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
-function markupSymbols(markup) {
-  return new Set([...markup.matchAll(/\s(?:class|id)=(['"])(.*?)\1/gs)]
-    .flatMap((match) => match[2].split(/\s+/)));
-}
-const publishedTokens = markupSymbols(`${publishedMarkup}\n${readSource("Error.html")}`);
 const usedBySiteScript = (symbol) => siteScript.includes(`"${symbol}"`) || siteScript.includes(`'${symbol}'`);
 // Flatsome's retired WordPress chrome is absent from the standalone site.
 // Compare complete class/ID tokens: substring matching confuses `header`
@@ -2371,8 +2385,9 @@ const unusedProjectSymbols = projectSymbols.filter((symbol) => !publishedTokens.
 // variables without a consumer in CSS, page markup or browser scripts.
 const runtimeSources = [siteScript, reviewPreviewScript, ...["tripadvisor.js", "collection-finder.js"]
   .map(name => readFileSync(path.join(root, "src", "scripts", name), "utf8"))];
+for (const source of runtimeSources) collectVariables(source);
 const unusedProperties = [...new Set([...productionCss.matchAll(/(--st[\w-]+):/g)].map(match => match[1]))]
-  .filter(name => !productionCss.includes("var(" + name) && !publishedMarkup.includes(name) &&
+  .filter(name => !productionCss.includes("var(" + name) && !externalVariables.has(name) &&
     !runtimeSources.some(source => source.includes(name)));
 const leanCss = minifyCss({
   filename: "site.css",
@@ -2388,7 +2403,9 @@ if (leanCss.length < productionCss.length) productionCss = leanCss;
 for (const [property, name, value] of [
   ["font-family", "--st-legacy-copy", "Segoe UI Variable Text,Segoe UI Variable,Segoe UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Noto Sans,Liberation Sans,Arial,sans-serif"],
   ["grid-template-columns", "--st-grid-two", "repeat(2,minmax(0,1fr))"],
-  ["grid-template-columns", "--st-grid-three", "repeat(3,minmax(0,1fr))"]
+  ["grid-template-columns", "--st-grid-three", "repeat(3,minmax(0,1fr))"],
+  ["grid-template-columns", "--st-grid-four", "repeat(4,minmax(0,1fr))"],
+  ["font-variant-numeric", "--st-figures", "lining-nums tabular-nums"]
 ]) {
   if (productionCss.includes(name)) continue;
   const original = property + ":" + value;
@@ -2402,10 +2419,6 @@ for (const [property, name, value] of [
 }
 // Shorten private CSS variables once, before splitting by route. Keep the
 // original names in the editable export and for all runtime consumers.
-const externalVariables = new Set(["--st-dynamic-viewport-height"]);
-for (const source of [publishedMarkup, readSource("Error.html"), ...runtimeSources]) {
-  for (const match of source.matchAll(/--[\w-]+/g)) externalVariables.add(match[0]);
-}
 const reservedVariables = new Set([...productionCss.matchAll(/--[\w-]+/g)].map(m => m[0]));
 const privateVariables = new Map();
 // Give frequently used custom properties the shortest available names.
@@ -2468,9 +2481,11 @@ function pageStyles(tokens) {
   return grouped;
 }
 function buildGuideStyles(pages) {
-  const markup = pages.map(([route]) => readFileSync(path.join(dist, route.slice(1), "index.html"), "utf8")).join("\n");
-  // A path or longer class name can mention a symbol that never matches any guide.
-  return pageStyles(markupSymbols(markup));
+  const tokens = new Set();
+  for (const [route] of pages) {
+    for (const token of documentTokens.get(route)) tokens.add(token);
+  }
+  return pageStyles(tokens);
 }
 const guidePages = routes.filter(([, file]) => usesGuideLayout(file));
 const guideStyles = buildGuideStyles(guidePages.filter(([route]) => !route.startsWith(paymentMethodsRoute)));
@@ -2480,7 +2495,7 @@ for (const [route, sourceFile] of routes) {
   const pageHtml = readFileSync(pagePath, "utf8");
   let pageCss = route.startsWith(paymentMethodsRoute) ? paymentGuideStyles : guideStyles;
   if (!usesGuideLayout(sourceFile)) {
-    pageCss = pageStyles(markupSymbols(pageHtml));
+    pageCss = pageStyles(documentTokens.get(route));
   }
   const href = fingerprintedAsset("/styles/page.css", pageCss);
   writeFileSync(path.join(dist, href.slice(1)), pageCss);
@@ -2641,6 +2656,10 @@ Trình duyệt hỗ trợ WebMCP có thể dùng \`search_st_tailor\` với tham
 On the [Gallery](https://sttailor.com/gallery/), search_st_tailor_photos accepts a query such as "navy lapel" or "ve áo". It returns bilingual captions and direct links to photographs. The [photo index](https://sttailor.com/photo-index.json) also works independently of hosted search.
 
 Trong [thư viện ảnh](https://sttailor.com/gallery/), công cụ search_st_tailor_photos nhận từ khóa về màu sắc, trang phục hoặc chi tiết may. Kết quả gồm chú thích song ngữ và đường dẫn đến từng ảnh. Bạn có thể tra trực tiếp [danh mục ảnh](https://sttailor.com/photo-index.json) khi dịch vụ tìm kiếm tạm gián đoạn.
+
+For a first look, use the optional \`thumbnailUrl\` in the photograph index. The \`image\` field links to the original. Keep the fragment in \`url\` to open the photograph in its album. Follow \`showcase\` when available for the garment details.
+
+Trong danh mục ảnh, dùng \`thumbnailUrl\` để xem nhanh nếu có và \`image\` để xem ảnh gốc. Giữ phần sau dấu # trong \`url\` để mở đúng ảnh trong bộ sưu tập. Nếu có \`showcase\`, hãy theo đường dẫn này để xem chi tiết trang phục.
 
 [Bilingual page index in JSON / Danh mục trang song ngữ dạng JSON](https://sttailor.com${agentPageIndexPath})
 

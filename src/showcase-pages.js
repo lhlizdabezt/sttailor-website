@@ -87,6 +87,206 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/suit-mau-nga-so-mi-xanh-nhat/chon-vai-lot-tui-quan/",
+    section: "shirts-and-trousers",
+    labels: ["Pocket lining for ivory trousers", "Chọn vải lót túi cho quần màu ngà"],
+    title: "Choosing Pocket Lining for Ivory Trousers | S.T Tailor",
+    description: "Compare ivory suit trousers with a slanted pocket on grey checks. Learn how to test for a visible pocket outline before cutting pale cloth.",
+    summary: [
+      "Our guest wears a pale blue shirt loose over ivory trousers. If you plan to tuck yours in, take a moment at the cloth table to see how much of the pocket will show through the fabric at the hip.",
+      "Vị khách trong ảnh mặc sơ mi xanh nhạt buông ngoài quần màu ngà. Nếu bạn thường sơ vin, khi chọn vải hãy thử xem đường viền túi ở hông có hiện qua lớp vải quần hay không."
+    ],
+    views: [
+      ["suit-mau-nga-so-mi-xanh-nhat", "/media/2026/12/st-tailor-ivory-suit-with-open-pale-blue-shirt.webp"],
+      ["dia-quan-va-mieng-tui-xeo", "/media/2026/12/st-tailor-belt-loop-and-slant-pocket-on-grey-checks.webp"]
+    ],
+    photoCollectionHeading: ["Where a side pocket begins", "Vị trí miệng túi bên"],
+    details: [
+      ["Try two shades under the cloth", "Thử hai màu lót dưới lớp vải quần",
+        "Fold a corner of the pocket lining back on itself to suggest the thickness of a seam. Lay one layer of ivory cloth over it. Compare white and a softer neutral near a window, then turn away from the light. Look for a change of colour where the lining ends.",
+        "Gập một góc vải lót túi để có độ dày gần bằng đường may rồi phủ một lớp vải màu ngà lên trên. Đứng gần cửa sổ, lần lượt thử lót trắng và lót màu trung tính dịu hơn, sau đó xoay lưng về phía sáng. Để ý xem sắc vải có đổi ngay chỗ hết lớp lót không."],
+      ["Look below the opening", "Quan sát phần dưới miệng túi",
+        "On the grey trousers below, the slanting line marks the pocket opening. The pocket itself reaches farther down the leg. At your fitting, tuck in your shirt, leave the pockets empty and sit down. If you see a ridge across the thigh, show the tailor where the edge falls before choosing the pocket depth.",
+        "Trên chiếc quần ca rô xám bên dưới, đường xiên là miệng túi. Phần túi bên trong còn kéo dài xuống đùi. Khi thử quần, hãy sơ vin, để túi trống rồi ngồi xuống. Nếu thấy một đường gờ ngang đùi, hãy chỉ cho thợ vị trí mép túi trước khi chọn độ sâu."]
+    ],
+    related: ["/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/san-pham/quan-tay-ca-ro-xam/mieng-tui-ben/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-san-khau/thu-ao-cho-nhac-truong/",
+    section: "fittings",
+    labels: ["Fitting a conductor’s jacket", "Thử áo khoác cho nhạc trưởng"],
+    title: "Fitting a Conductor’s Concert Jacket | S.T Tailor",
+    description: "Plan a concert jacket fitting at S.T Tailor. Rehearse a cue with both arms and check the collar, back and vents from the audience’s point of view.",
+    summary: [
+      "A conductor spends much of the concert facing the orchestra. These two showroom fittings show why it helps to have someone behind you as you lift your arms, give a cue and return to rest.",
+      "Trong phần lớn buổi hòa nhạc, nhạc trưởng đứng quay về phía dàn nhạc. Hai ảnh thử áo tại nhà may cho thấy vì sao nên nhờ một người đứng sau lưng quan sát lúc bạn nâng tay, ra hiệu rồi hạ tay xuống."
+    ],
+    views: [
+      ["kiem-tra-co-va-lai-ao-tu-sau", "/media/2026/12/st-tailor-navy-jacket-hem-as-arms-lift.webp"],
+      ["chinh-vai-ao-xam-bac", "silver-grey-three-piece-back-fitting"]
+    ],
+    photoCollectionHeading: ["The back of a silver-grey jacket", "Thân sau áo khoác xám bạc"],
+    details: [
+      ["Choose a passage with a wide cue", "Chọn đoạn nhạc có động tác mở rộng tay",
+        "Wear your concert shirt. Conduct a few quiet bars, then cue a section to one side while your other hand keeps time. Tell the tailor which movement first brings tension across the shoulder blades. Repeat it slowly so the tailor can follow the sleeve from behind.",
+        "Mặc sơ mi bạn sẽ dùng trong buổi diễn. Chỉ huy một đoạn nhạc nhẹ rồi ra hiệu cho một bè ở bên cạnh, tay kia vẫn giữ nhịp. Hãy nói rõ động tác nào bắt đầu làm căng vùng giữa hai bả vai. Lặp lại chậm để thợ quan sát tay áo từ phía sau."],
+      ["After the final beat", "Sau nhịp cuối",
+        "The tailor in the first photograph holds the navy hem as the client reaches forward. For a second look, leave the hem free. Hold the last beat, lower both arms and wait. Ask a colleague to watch whether the collar settles against the shirt and the vents close again on their own.",
+        "Trong tấm ảnh đầu, thợ giữ lai áo navy khi khách đưa tay ra trước. Ở lần thử tiếp theo, hãy để lai áo buông tự nhiên. Giữ nhịp cuối, hạ cả hai tay rồi dừng một lát. Nhờ đồng nghiệp xem cổ áo khoác có trở về sát cổ sơ mi và các đường xẻ có tự khép lại không."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/cam-nang-may-do/chon-duong-xe-ao-khoac/", "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/", "/dich-vu/ao-khoac-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-trang-vien-ca-ro/vai-ky-niem-trong-co-ao/",
+    section: "shirts-and-trousers",
+    labels: ["A keepsake inside a shirt collar", "Mảnh vải kỷ niệm bên trong cổ sơ mi"],
+    title: "Keepsake Fabric Inside a White Shirt Collar | S.T Tailor",
+    description: "See how a blue check sits inside a white collar. Bring a fabric keepsake to S.T Tailor to discuss pattern placement and care before cutting.",
+    summary: [
+      "Unfold this white shirt and a fine blue check appears inside the collar. The placement is an idea for a wedding shirt if you have a small piece of fabric from a garment that matters to your family.",
+      "Khi mở chiếc sơ mi trắng, bạn sẽ thấy những ô ca rô xanh nhỏ bên trong cổ áo. Nếu còn giữ một mảnh vải từ chiếc áo gắn với kỷ niệm gia đình, bạn có thể tham khảo cách phối này khi may sơ mi cưới."
+    ],
+    views: [
+      ["co-ao-va-mang-set-so-mi-da-gap", "folded-shirt-and-checked-collar-overhead"],
+      ["soc-hong-va-ca-ro-xanh", "/media/2026/12/st-tailor-blue-check-inside-open-white-shirt-collar.webp"]
+    ],
+    photoCollectionHeading: ["A glimpse beside a dark lapel", "Một thoáng ca rô bên ve áo sẫm màu"],
+    details: [
+      ["Find the part you want to keep", "Chọn phần họa tiết bạn muốn giữ",
+        "Bring the piece intact. Ask the tailor to lay a paper pattern for the inner collar band over it. Look at which lines will still show once the edges are folded in. A single flower or a short run of stripes may fit better inside one cuff.",
+        "Hãy mang nguyên mảnh vải đến nhà may. Nhờ thợ đặt rập giấy của mặt trong chân cổ lên vải để xem những đường kẻ nào còn lộ sau khi gấp mép. Nếu muốn giữ trọn một bông hoa hoặc một đoạn sọc ngắn, bạn có thể thử đặt rập măng sét lên đó."],
+      ["Consider the first wash", "Tính đến lần giặt đầu tiên",
+        "A coloured insert will be washed with the white shirt. Bring any care label you still have and discuss whether the fabrics can be cleaned together. If the old cloth is fragile or you want to keep it whole, use it to choose a new check in the same colours.",
+        "Phần vải màu sẽ được giặt cùng thân sơ mi trắng. Nếu còn nhãn hướng dẫn giặt, hãy mang theo để thợ cùng bạn xem hai loại vải có thể giặt chung không. Nếu vải cũ đã yếu hoặc bạn muốn giữ nguyên chiếc áo, có thể dựa vào màu vải cũ để chọn mẫu ca rô mới."]
+    ],
+    related: ["/san-pham/so-mi-trang-vien-ca-ro/", "/san-pham/so-mi-trang-vien-ca-ro/nep-co-tay/", "/chon-vai-may-do/mang-vai-rieng-den-nha-may/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-tui-trong-ao-khoac/thu-tui-voi-hop-nhan-cuoi/",
+    section: "fittings",
+    labels: ["An inside pocket for the wedding ring box", "Thử túi trong áo khoác với hộp nhẫn cưới"],
+    title: "A Jacket Pocket for the Wedding Ring Box | S.T Tailor",
+    description: "Bring an empty ring box to your wedding suit fitting. Compare two jacket pockets and practise taking the box out as you would during the ceremony.",
+    summary: [
+      "A slim black pocket crosses the red crane lining of this jacket. A ring box can slip through that opening and still leave a square outline on the outside. Bring the empty box to the fitting if you will carry the rings.",
+      "Miệng túi đen mảnh nằm ngang lớp lót đỏ dệt hình chim hạc. Hộp nhẫn có thể lọt qua miệng túi nhưng vẫn in rõ góc vuông lên thân áo. Nếu bạn là người giữ nhẫn trong lễ cưới, hãy mang hộp rỗng đến buổi thử."
+    ],
+    views: [
+      ["hoa-tiet-hac-tren-hai-vat-ao", "/media/2026/12/st-tailor-inside-pocket-across-crimson-crane-lining.webp"],
+      ["tui-trong-va-khuy-tay", "patterned-blue-lining-pocket-and-fastening"]
+    ],
+    photoCollectionHeading: ["A button beneath a second pocket opening", "Khuy cài dưới miệng túi của một mẫu áo khác"],
+    details: [
+      ["Try the box with the jacket closed", "Đặt hộp vào túi rồi cài áo",
+        "Slip the box into the sample pocket with its broadest face flat against your chest. Fasten the jacket and turn sideways at the mirror. If a corner lifts the lapel, try a slimmer ring case before asking the tailor to make a deeper pocket.",
+        "Đặt hộp vào túi áo mẫu sao cho mặt rộng nhất áp vào ngực. Cài áo rồi đứng nghiêng trước gương. Nếu góc hộp đẩy ve áo nhô lên, hãy thử hộp mỏng hơn trước khi nhờ thợ may túi sâu hơn."],
+      ["Rehearse the handover", "Thử động tác trao hộp nhẫn",
+        "Stand on the side you will take at the ceremony. Open the jacket, undo the pocket fastening if there is one and take out the box. If your cuff catches as you reach across, try the other pocket. The hand you use to pass the box can decide which side feels easier.",
+        "Đứng đúng bên như trong buổi lễ. Mở vạt áo, tháo khuy túi nếu có rồi lấy hộp ra. Nếu măng sét vướng khi bạn với chéo tay, hãy thử túi bên kia. Tùy tay dùng để trao hộp nhẫn, bạn sẽ thấy bên nào thuận hơn."]
+    ],
+    related: ["/du-an/thu-tui-trong-ao-khoac/", "/du-an/thu-suit-xanh-la-dam/thu-tay-ao-khi-trao-nhan/", "/du-an/hai-nguoi-ban-hai-bo-suit/phoi-suit-cho-chu-re-va-phu-re/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-xam-dang-dai/mac-cung-dam-quan/",
+    section: "womenswear",
+    labels: ["A long grey jacket over a wrap dress", "Phối áo khoác xám dáng dài với đầm quấn"],
+    title: "Fitting a Long Jacket Over a Wrap Dress | S.T Tailor",
+    description: "Use two S.T Tailor garments to plan a layered outfit. Check where a wrap dress ties beneath a shaped jacket and how the two sets of lapels sit together.",
+    summary: [
+      "A curved seam shapes the waist of the long grey jacket. On the champagne dress, a soft knot draws the fabric to one side. If you want to wear the two shapes together, start by tying the dress as you usually would.",
+      "Đường ráp cong tạo eo cho áo khoác xám dáng dài. Trên chiếc đầm vàng kem, nút thắt mềm gom vải lệch sang một bên. Khi thử phối hai kiểu trang phục này, hãy thắt đai đầm như bạn vẫn thường làm."
+    ],
+    views: [
+      ["dam-mau-dao-va-ao-khoac-xam", "/media/2026/12/st-tailor-longline-grey-jacket-armhole-and-waist.webp"],
+      ["dam-quan-mau-vang-kem", "/media/2026/12/st-tailor-champagne-wrap-dress.webp"]
+    ],
+    photoCollectionHeading: ["The knot and collar on the champagne dress", "Nút thắt và cổ đầm vàng kem"],
+    details: [
+      ["Make room for the knot", "Chừa chỗ cho nút thắt",
+        "Put on the jacket and feel where its waist button sits in relation to the knot. If the two meet, try a flatter knot a little farther to the side. Keep the same overlap across the skirt and sit down. Ask the tailor to check the jacket front from the side.",
+        "Khoác áo lên để xem khuy eo nằm ở đâu so với nút thắt. Nếu hai chi tiết chồng lên nhau, hãy thử thắt nút dẹt hơn và dịch sang bên một chút. Giữ nguyên độ chồng của hai vạt đầm rồi ngồi xuống. Nhờ thợ nhìn nghiêng để kiểm tra thân trước áo khoác."],
+      ["Settle both collars", "Chỉnh hai lớp cổ áo",
+        "The dress has a small notch on either side of the neckline. Try the collar beneath the jacket lapels, then let the points rest on top. Turn your head and take off the jacket. For an evening when you will leave it at the door, check how the dress collar falls on its own.",
+        "Cổ đầm có hai góc ve nhỏ. Thử đặt cổ đầm dưới ve áo khoác rồi lật hai đầu lá cổ ra ngoài. Xoay đầu sang hai bên và cởi áo khoác. Nếu bạn định gửi áo ở lối vào sảnh tiệc, hãy xem cổ đầm có tự trở về đúng nếp khi cởi áo không."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-dang-dai/", "/san-pham/dam-quan-mau-vang-kem/vi-tri-that-dai-va-nep-vat/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/buoi-tu-van-may-do/chon-vai-cho-phu-dau/",
+    section: "client-work",
+    labels: ["Choosing cloth for bridesmaids’ dresses", "Chọn vải may đầm phù dâu"],
+    title: "Bridesmaid Dress Fabrics in Ho Chi Minh City | S.T Tailor",
+    description: "Compare fabrics for bridesmaids’ dresses at S.T Tailor in Ho Chi Minh City. See how a colour changes in a fold and plan fittings for different silhouettes.",
+    summary: [
+      "Between burgundy and apricot, the fuchsia on our cloth rack draws the eye. To choose a palette for a group of bridesmaids, take the colours off the shelf and hold them side by side at shoulder height.",
+      "Trên kệ vải, sắc hồng cánh sen nổi bật giữa màu đỏ rượu vang và màu mơ. Khi chọn bảng màu cho nhóm phù dâu, hãy lấy các mẫu vải xuống và đặt cạnh nhau ở ngang vai."
+    ],
+    views: [
+      ["so-mau-lanh-va-am-tren-cuon", "/media/2026/12/st-tailor-fuchsia-and-apricot-beneath-a-burgundy-roll.webp"],
+      ["tui-duong-may-va-lai-ao", "peach-cloth-held-to-show-drape"]
+    ],
+    photoCollectionHeading: ["Light across a fold of peach cloth", "Ánh sáng trên nếp vải màu đào"],
+    details: [
+      ["Compare a flat panel with a gathered one", "So vạt phẳng với vạt nhún",
+        "A smooth skirt gives a colour a broad, even surface. A gathered waist breaks it into bands of light and shade. Ask to see a length of the same cloth held both ways. Have the bridesmaids stand in the order you expect for the photographs, then look at the colours from across the room.",
+        "Chân váy suông tạo một mảng màu rộng và đều. Phần nhún ở eo chia màu vải thành từng dải sáng tối. Nhờ thợ trải thẳng rồi nhún thử cùng một đoạn vải. Các phù dâu có thể đứng theo thứ tự dự kiến khi chụp ảnh để cô dâu xem màu từ phía bên kia phòng."],
+      ["Keep one reference for later fittings", "Giữ một mẫu để đối chiếu ở các buổi thử sau",
+        "If some bridesmaids arrive later, ask the showroom to note the cloth code and keep a cutting with the order. Agree which detail will tie the dresses together, perhaps the colour of the sash. Each person can then try her own neckline and skirt length with the shoes she will wear.",
+        "Nếu có phù dâu đến sau, hãy nhờ nhà may ghi mã vải và giữ một mảnh mẫu cùng đơn may. Cả nhóm có thể chọn một chi tiết chung, chẳng hạn màu đai eo. Khi đến thử, từng người sẽ chọn dáng cổ và chiều dài đầm với đôi giày mình dự định mang."]
+    ],
+    related: ["/du-an/buoi-tu-van-may-do/", "/cam-nang-may-do/sap-lich-thu-do-theo-nhom/", "/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/phoi-quan-ca-ro-hay-quan-tron/",
+    section: "suits-and-jackets",
+    labels: ["Plain or checked trousers with a grey check jacket", "Phối quần trơn hay quần ca rô với áo khoác ca rô xám"],
+    title: "Trousers to Wear With a Grey Check Jacket | S.T Tailor",
+    description: "Compare fine checks on a grey jacket and charcoal trousers. Try a plain trouser swatch and a second check at the jacket hem before choosing separates.",
+    summary: [
+      "Fine lines run over the shoulder of this grey jacket. On a separate pair of charcoal trousers, the checks become clearer as the cloth turns at the leg seam. How much of each pattern can you see from a few steps away?",
+      "Những đường kẻ mảnh chạy qua vai áo khoác xám. Ở một mẫu quần xám than khác, ô ca rô hiện rõ hơn tại chỗ vải đổi hướng dọc đường ráp ống. Khi lùi vài bước, bạn còn thấy rõ họa tiết nào?"
+    ],
+    views: [
+      ["co-ao-va-duong-giua-lung", "/media/2026/12/st-tailor-grey-checks-at-back-armhole.webp"],
+      ["duong-may-doc-ong-quan", "/media/2026/12/st-tailor-seam-on-charcoal-checked-trouser-leg.webp"]
+    ],
+    photoCollectionHeading: ["Checks along the trouser seam", "Ô ca rô dọc đường ráp ống quần"],
+    details: [
+      ["Start with the shade of the jacket", "Chọn sắc độ theo màu áo khoác",
+        "Bring the jacket and hang a length of plain charcoal cloth below the hem. Look at the two greys in daylight. If the jacket edge disappears against the trousers, move one shade darker or try a blue-grey and see where the outline becomes clear.",
+        "Hãy mang áo khoác đến và treo một đoạn vải trơn màu xám than bên dưới lai áo. So hai sắc xám dưới ánh sáng ban ngày. Nếu khó phân biệt đường lai với nền quần, hãy thử màu đậm hơn một tông hoặc chuyển sang xám xanh để xem đường nét áo có rõ hơn không."],
+      ["Change the scale of the check", "Thử thay đổi kích thước ô ca rô",
+        "Keep the same plain shirt on while you switch to checked trousers. Compare the distance between two lines on the jacket and two on the trousers. If both grids look almost alike at the hip, try a finer trouser check that blends into one shade at a distance.",
+        "Giữ nguyên chiếc sơ mi trơn khi đổi sang quần ca rô. So khoảng cách giữa hai đường kẻ trên áo với khoảng cách tương ứng trên quần. Nếu hai họa tiết gần giống nhau ở ngang hông, hãy thử mẫu quần có ô nhỏ hơn để khi nhìn từ xa, các đường kẻ hòa vào màu nền."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/", "/san-pham/quan-tay-ca-ro-xam/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/cam-nang-may-do/xay-dung-tu-do-cong-so/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/thu-ao-o-tu-the-lai-xe/",
+    section: "fittings",
+    labels: ["A blazer fitting in the driving position", "Thử blazer ở tư thế lái xe"],
+    title: "Checking Blazer Fit in the Driving Position | S.T Tailor",
+    description: "Try a seated reach at a blazer fitting. Check your shoulders, hem and pocket position with your arms resting and your hands at steering wheel height.",
+    summary: [
+      "The plum blazer falls over the side of a wooden chair. The wearer’s forearm rests on the armrest. If you often drive in a jacket, try the same seated position, then bring both hands forward together.",
+      "Vạt blazer màu mận buông xuống bên ghế gỗ, cẳng tay người mặc tựa trên tay vịn. Nếu thường lái xe khi mặc áo khoác, bạn có thể thử ngồi như vậy rồi đưa cả hai tay ra phía trước."
+    ],
+    views: [
+      ["tui-dap-khi-dung-va-ngoi", "/media/2026/12/st-tailor-plum-blazer-on-chair-arm.webp"],
+      ["ao-khoac-tu-dung-den-ngoi", "navy-blazer-fitting-forward-reach"]
+    ],
+    photoCollectionHeading: ["A forward reach in a navy blazer", "Động tác đưa tay ra trước khi mặc blazer navy"],
+    details: [
+      ["Recreate your usual reach", "Đưa tay đến tầm vô lăng quen thuộc",
+        "Choose a chair with a back and sit as far into it as you do in the car. With the jacket open, hold your hands at steering wheel height. If you feel a pull across the shoulders, keep your elbows in place while the tailor checks whether the hem is caught beneath you.",
+        "Chọn ghế có tựa lưng và ngồi sâu vào ghế như khi lái xe. Mở khuy áo, đưa hai tay lên ngang tầm vô lăng. Nếu thấy căng ngang vai, hãy giữ nguyên vị trí khuỷu tay để thợ kiểm tra xem bạn có ngồi đè lên lai áo không."],
+      ["Check the lower pocket", "Kiểm tra túi dưới",
+        "The rounded patch pocket on the plum blazer sits close to the bend of the hip. Try a seated reach with your usual cardholder inside, then put it aside and repeat. If only the loaded pocket presses into the crease, ask to try a higher position before the pocket is sewn down.",
+        "Túi đắp bo tròn trên blazer màu mận nằm gần nếp gấp ở hông khi ngồi. Hãy bỏ ví đựng thẻ vào túi rồi đưa tay ra trước. Lấy ví ra và thử lại. Nếu chỉ thấy cấn khi có ví, bạn có thể nhờ thợ ghim thử túi cao hơn một chút trước khi may cố định."]
+    ],
+    related: ["/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/cham-soc-khach-hang/thu-do-khi-ngoi/", "/dich-vu/ao-khoac-may-do/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/so-mi-xanh-xam-nep-mo/chon-ly-lung-so-mi/",
     section: "shirts-and-trousers",
     labels: ["A shirt back with or without a centre pleat", "Chọn sơ mi có ly giữa lưng hay lưng trơn"],

@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/du-an/phoi-ca-vat-hoa-tiet/de-ca-vat-buong-hay-dung-kep/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Should a patterned tie hang free?", "Cà vạt họa tiết nên để buông hay dùng kẹp?"],
+    title: "A Tie Bar or a Free-Hanging Tie for Dinner? | S.T Tailor",
+    description: "See how a slim tie bar sits on a dotted blue tie and how the two ends of a geometric tie fall. Try both ways with your jacket open before a dinner.",
+    summary: ["A tie can sit neatly between the lapels until you lean forward to greet someone across the table. Try the movement with your jacket open. Look at the knot first, then see where the two ends land.", "Khi đứng thẳng, cà vạt có thể nằm rất gọn giữa hai ve áo. Lúc bạn cúi người chào khách bên kia bàn, hai vạt cà vạt dễ xô lệch. Hãy mở khuy áo khoác và thử động tác này, nhìn từ nút thắt xuống hai đầu cà vạt."],
+    details: [
+      ["Where to clip the bar",
+        "Đặt kẹp ở đâu?",
+        "A small oval on this bar echoes the pale dots on the blue tie. Clip both layers of the tie to the shirt placket. Leave a little slack above the bar so the knot stays against the collar when you sit down.",
+        "Chi tiết hình bầu dục trên kẹp có dáng gần giống những chấm sáng trên nền cà vạt xanh. Kẹp cả hai vạt cà vạt vào nẹp sơ mi. Chừa một chút độ chùng phía trên kẹp để khi ngồi xuống, nút thắt vẫn nằm sát cổ áo."],
+      ["Keeping the narrow end in place",
+        "Giữ vạt nhỏ gọn phía sau",
+        "Both points of the geometric tie are visible against the pink stripes. For a single clean point, slip the narrow end through the loop on the back of the wider blade. Lean forward again to check that it stays there.",
+        "Trên nền sơ mi sọc hồng, có thể thấy cả hai đầu nhọn của cà vạt họa tiết hình học. Nếu chỉ muốn lộ một đầu, hãy luồn vạt nhỏ qua đai ở mặt sau vạt lớn. Thử cúi người lần nữa xem vạt nhỏ còn nằm gọn phía sau không."]
+    ],
+    related: ["/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/phoi-ca-vat-hoa-tiet/ca-vat-cham-bi-va-kep/", "/du-an/phoi-ca-vat-hoa-tiet/mat-sau-ca-vat-hinh-hoc/", "/du-an/phoi-ca-vat-hoa-tiet/can-than-ca-vat-voi-nep-so-mi/"],
+    photoCollectionHeading: ["A silver-coloured bar and two patterned points", "Kẹp màu bạc và hai đầu cà vạt họa tiết"],
+    photos: [
+      ["/media/2026/12/st-tailor-silver-coloured-bar-across-a-dotted-blue-tie.webp",
+        "A slim tie bar with an oval centre crosses a blue tie with pale dots between two grey lapels.",
+        "Kẹp cà vạt mảnh có mặt hình bầu dục nằm ngang trên cà vạt xanh chấm bi sáng màu, giữa hai ve áo xám."],
+      ["/media/2026/12/st-tailor-two-points-of-a-geometric-tie-against-fine-pink-stripes.webp",
+        "Two tips of a multicoloured geometric tie hang side by side over a finely striped pink shirt.",
+        "Hai đầu cà vạt họa tiết hình học nhiều màu nằm cạnh nhau trên nền sơ mi hồng kẻ sọc mảnh."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/so-mau-vai-khi-gap-va-trai-phang/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["Reading the colour of a pinstripe", "Xem màu nền của vải sọc nhỏ"],
+    title: "Grey Pinstripes in the VBC Perennial Cloth Book | S.T Tailor",
+    description: "Look inside the Vitale Barberis Canonico Perennial book at S.T Tailor in Ho Chi Minh City. See how to judge a grey pinstripe beside your own shirt.",
+    summary: ["Seen from the side, the samples in this burgundy Vitale Barberis Canonico Perennial book form a dark band. Open it on the table and the fine lines on one grey cloth come into view.", "Nhìn từ cạnh cuốn sổ mẫu Perennial bìa đỏ rượu vang của Vitale Barberis Canonico, các lớp vải xếp sát nhau thành một dải sẫm màu. Khi mở sổ trên bàn, bạn có thể nhìn rõ từng đường sọc mảnh trên mẫu vải xám."],
+    details: [
+      ["Separate the swatch from its neighbours",
+        "Tách riêng mẫu vải muốn xem",
+        "The cut edges sit in the shadow of the cover. Lift the grey sample clear of the stack and lay it on a plain surface. Cover one stripe with a fingertip to see how light or dark the grey looks on its own.",
+        "Các mép vải nằm khuất dưới bóng bìa sổ. Hãy nhấc riêng mẫu xám ra khỏi chồng vải và trải lên một mặt phẳng trơn màu. Dùng đầu ngón tay che một đường sọc để nhìn rõ độ đậm nhạt của màu xám giữa các sọc."],
+      ["Use the cuff of your shirt",
+        "Đặt cổ tay áo sơ mi cạnh mẫu vải",
+        "Lay the edge of a white or pale blue cuff along one stripe. If the line looks much brighter than the shirt, try a softer stripe beside the same cuff. Compare both in the same light before choosing the cloth for your suit.",
+        "Đặt mép măng sét sơ mi trắng hoặc xanh nhạt dọc theo một đường sọc. Nếu sọc sáng hơn hẳn màu sơ mi, hãy thử thêm mẫu có sọc dịu hơn bên cạnh chiếc măng sét ấy. So hai mẫu dưới cùng một nguồn sáng trước khi chọn vải may suit."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/du-an/thu-vien-vai/chon-vai-tu-so-mau-perennial/", "/du-an/thu-vien-vai/khoang-cach-giua-cac-soc-tren-ve-ao/"],
+    photoCollectionHeading: ["The edges of the swatches and the open Perennial book", "Mép các lớp vải và trang mẫu Perennial"],
+    photos: [
+      ["/media/2026/12/st-tailor-close-row-of-cloth-edges-in-a-burgundy-sample-book.webp",
+        "Side view of dark swatches with zigzag edges stacked inside a burgundy cloth book.",
+        "Nhìn từ cạnh sổ mẫu bìa đỏ rượu vang, các lớp vải tối màu có mép cắt răng cưa xếp sát nhau."],
+      ["/media/2026/12/st-tailor-burgundy-cloth-book-open-to-a-grey-pinstripe.webp",
+        "An open Vitale Barberis Canonico Perennial book shows grey suiting with fine pale stripes on a glass table.",
+        "Sổ mẫu Perennial của Vitale Barberis Canonico mở trên bàn kính, để lộ vải may suit màu xám kẻ sọc sáng mảnh."]
+    ]
+  },
+  {
+    route: "/du-an/thu-mang-set-voi-tay-ao-khoac/thu-tay-ao-khi-dung-chup-anh/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["How jacket cuffs sit in a portrait", "Vị trí cửa tay áo khi chụp ảnh"],
+    title: "Suit Sleeves in a Standing Portrait | S.T Tailor",
+    description: "Compare the cuffs of a dark green suit and a silver-grey suit in two standing poses. Try both at your fitting before choosing the sleeve length.",
+    summary: ["In one fitting, a client clasps his hands in front of a green jacket. In the other, a client lets his arm fall beside a silver-grey suit. The row of buttons gives the photographer a useful way to see how each sleeve turns.", "Trong một buổi thử đồ, khách khép hai bàn tay trước thân áo xanh lá đậm. Trong một buổi thử khác, khách mặc suit xám bạc và buông tay dọc thân người. Nhìn vào hàng khuy, người chụp ảnh dễ nhận ra tay áo xoay theo cổ tay như thế nào."],
+    details: [
+      ["Start with the arms relaxed",
+        "Buông tay tự nhiên trước khi tạo dáng",
+        "A fine bracelet shows just below the silver-grey cuff. Wear your usual wristwatch or bracelet to the fitting. Let both arms hang and ask the tailor to check each wrist separately, especially if the watch catches under one sleeve.",
+        "Một chiếc vòng mảnh lộ ra ngay dưới cửa tay áo xám bạc. Khi đi thử đồ, hãy đeo đồng hồ hoặc vòng tay bạn thường dùng. Buông lỏng hai tay để thợ may xem riêng từng bên cổ tay, nhất là khi một bên tay áo vướng vào đồng hồ."],
+      ["Bring the hands together",
+        "Đặt hai tay trước bụng",
+        "On the green jacket, the buttons turn towards the camera as the hands meet. Rehearse the pose you want for the photograph. Then lower your hands and see whether the sleeves settle again without a tug.",
+        "Khi khách khép hai bàn tay lại, hàng khuy trên tay áo xanh xoay về phía ống kính. Hãy thử đứng theo dáng bạn muốn chụp rồi buông tay. Xem tay áo có tự trở về vị trí ban đầu hay bạn phải kéo lại."]
+    ],
+    related: ["/du-an/thu-mang-set-voi-tay-ao-khoac/", "/du-an/thu-suit-xanh-la-dam/tu-the-tay-va-vat-ao/", "/du-an/suit-ba-manh-xam-bac/cua-tay-ao-va-day-dong-ho/", "/du-an/duong-cat-va-chi-tiet-may/ba-hay-bon-khuy-tay-ao/"],
+    photoCollectionHeading: ["Hands clasped and one arm at rest", "Hai tay đặt trước bụng và một tay buông tự nhiên"],
+    photos: [
+      ["/media/2026/12/st-tailor-green-sleeve-buttons-beside-the-jacket-front.webp",
+        "Four dark buttons face the camera as a client clasps his hands in front of a deep green suit jacket.",
+        "Bốn chiếc khuy sẫm màu hướng về phía ống kính khi khách đặt hai tay vào nhau trước thân áo suit xanh lá đậm."],
+      ["/media/2026/12/st-tailor-silver-grey-suit-cuff-at-rest-above-the-wrist.webp",
+        "A client rests his arm beside the vent of a silver-grey jacket, with a slim bracelet visible below the cuff.",
+        "Khách buông tay cạnh đường xẻ áo khoác xám bạc, để lộ chiếc vòng mảnh ngay dưới cửa tay áo."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-dang-dai/chon-mau-lot-ao-khi-mac-dam-theu/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["Choosing a lining to wear with embroidery", "Chọn màu lót áo khoác khi mặc đầm thêu"],
+    title: "Blue Jacket Lining Beside Peach Embroidery | S.T Tailor",
+    description: "Pair deep blue lining with a grey jacket and a peach dress. Compare the silver pattern with embroidered leaves in daylight and under warm evening light.",
+    summary: ["On the rail, the pale grey sleeve lies beside the embroidered neckline of a peach dress. The jacket has a third colour inside. A deep blue lining with a silver motif shows when the front folds back.", "Trên giá treo, tay áo xám nhạt nằm sát cổ đầm màu đào thêu lá. Bên trong áo khoác còn có một màu thứ ba. Khi lật vạt áo, bạn sẽ thấy lớp lót xanh đậm với hoa văn màu bạc."],
+    details: [
+      ["Start with two colours in daylight",
+        "So hai màu dưới ánh sáng ban ngày",
+        "Take the jacket cloth and the dress to a window. Place the grey beside the plain part of the dress first, then slide it up to the embroidered leaves. Notice how much brighter the yellow thread looks against the cool grey.",
+        "Mang vải may áo khoác và chiếc đầm đến cạnh cửa sổ. Đặt vải xám bên phần đầm trơn trước rồi dịch lên sát cành lá thêu. Bạn sẽ thấy sợi chỉ vàng nổi rõ hơn khi đặt cạnh sắc xám lạnh."],
+      ["Turn the lining under a warm lamp",
+        "Nghiêng mẫu lót dưới ánh đèn vàng",
+        "Fold the lining sample into a narrow strip between the grey and the peach. Tilt it until the silver pattern catches the light. If you want the leaves to draw the eye, compare the same shade of blue in a plain weave.",
+        "Gấp mẫu lót thành một dải hẹp, đặt giữa màu xám và màu đào. Nghiêng nhẹ cho đến khi hoa văn bạc bắt sáng. Nếu bạn muốn người đối diện chú ý đến cành lá thêu, hãy thử thêm một mẫu lót trơn cùng sắc xanh."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-dang-dai/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/dam-mau-dao-theu-la/thu-ao-khoac-ngoai-dam-tay-ngan/", "/san-pham/ao-khoac-xam-dang-dai/khuy-sang-va-lot-xanh/"],
+    photoCollectionHeading: ["A pale grey sleeve and a glimpse of patterned blue", "Tay áo xám nhạt và hoa văn trên nền lót xanh"],
+    photos: [
+      ["/media/2026/12/st-tailor-side-view-of-a-pale-grey-coat-and-peach-dress.webp",
+        "Fingertips rest on a pale grey sleeve beside the leaf embroidery at the neck of a peach dress.",
+        "Đầu ngón tay đặt trên tay áo xám nhạt, bên cạnh cành lá thêu ở cổ đầm màu đào."],
+      ["/media/2026/12/st-tailor-blue-lining-between-the-grey-coat-fronts.webp",
+        "Silver motifs show on the deep blue lining between the open fronts of a long grey jacket.",
+        "Hoa văn màu bạc hiện trên lớp lót xanh đậm giữa hai vạt áo khoác xám dáng dài đang mở."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-theu-va-jacquard/khan-vang-hay-hoa-tiet-cung-tong/",
     section: "craft-and-style",
     album: "occasionwear",

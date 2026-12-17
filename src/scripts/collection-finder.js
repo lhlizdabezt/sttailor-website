@@ -60,7 +60,7 @@ async function loadCollection() {
   const response = await fetch(index, { credentials: "omit" });
   if (!response.ok) throw new Error("Photo directory unavailable");
   const { photos } = await response.json();
-  return photos.map(({ url, caption, showcase, image, width, height }) => {
+  return photos.map(({ url, caption, showcase, image, thumbnailUrl, width, height }) => {
     const { origin, pathname, hash } = new URL(url);
     if (origin !== "https://sttailor.com" || !/^\/gallery\/(?:[a-z0-9-]+\/)?$/.test(pathname) || !/^#photo-[a-f0-9]{12}$/.test(hash)) {
       throw new Error("Unknown Gallery destination");
@@ -71,6 +71,11 @@ async function loadCollection() {
     if (typeof image === "string" && /^https:\/\/sttailor\.com\/media\/(?:[\w-]+\/)+[\w.-]+\.(?:webp|png|jpe?g|avif)$/i.test(image) &&
         Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) {
       result.originalImage = { url: image, width, height };
+      // Offer a small preview to readers without fetching any image during lookup.
+      if (typeof thumbnailUrl === "string" &&
+          /^https:\/\/sttailor\.com\/media\/_responsive\/(?:[\w-]+\/)+[\w.-]+-\d+-[a-f0-9]{12}\.webp$/.test(thumbnailUrl)) {
+        result.thumbnailUrl = thumbnailUrl;
+      }
     }
     if (typeof showcase === "string" && /^https:\/\/sttailor\.com\/(?:san-pham|du-an)\/(?:[a-z0-9-]+\/)+$/.test(showcase)) {
       result.showcase = showcase;
@@ -113,7 +118,7 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
   try {
     document.modelContext.registerTool({
       name: "search_st_tailor_photos",
-      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions, Gallery links, original image URLs with pixel dimensions and available garment or project pages.",
+      description: "Find S.T Tailor photographs by colour, garment or detail in English or Vietnamese. Accents are optional. Returns up to eight bilingual captions, Gallery links, optional WebP thumbnails, original image URLs with pixel dimensions and available garment or project pages.",
       inputSchema: {
         type: "object", required: ["query"], additionalProperties: false,
         properties: {
@@ -133,8 +138,9 @@ if (panel.dataset.photoIndex && typeof document.modelContext?.registerTool === "
           const found = await findMatches(text, input.album);
           return {
             total: found.length,
-            photos: found.slice(0, 8).map(({ en, vi, href, showcase, originalImage }) => ({
-              en, vi, url: "https://sttailor.com" + href, ...(showcase && { showcase }), ...(originalImage && { originalImage })
+            photos: found.slice(0, 8).map(({ en, vi, href, showcase, originalImage, thumbnailUrl }) => ({
+              en, vi, url: "https://sttailor.com" + href, ...(showcase && { showcase }),
+              ...(originalImage && { originalImage }), ...(thumbnailUrl && { thumbnailUrl })
             }))
           };
         } catch {

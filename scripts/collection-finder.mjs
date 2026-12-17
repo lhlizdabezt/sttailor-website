@@ -85,6 +85,7 @@ export function photoEntries(route, primary, photos, details) {
     return {
       url: `https://sttailor.com${route}#${id}`,
       image: photo.contentUrl,
+      ...(photo.thumbnailUrl && { thumbnailUrl: photo.thumbnailUrl }),
       caption: { en: photo.name, vi: photo.alternateName },
       width: photo.width.value, height: photo.height.value,
       closeUp: details.includes(entry)

@@ -956,7 +956,7 @@ for (const [series] of galleryArchive.matchAll(/<section class="st-gallery-serie
   for (const [, id] of series.matchAll(/ id="(photo-[a-f0-9]{12})"/g)) albumStoryByPhoto.set(id, link);
 }
 if (!albumStoryByPhoto.size) failures.push("Gallery series are missing their photograph links.");
-for (const { url, image, caption, width, height, closeUp, showcase } of photos) {
+for (const { url, image, thumbnailUrl, caption, width, height, closeUp, showcase } of photos) {
   const { origin, pathname, hash } = new URL(url);
   const html = galleryDestinations.get(pathname);
   const id = hash.slice(1);
@@ -973,6 +973,10 @@ for (const { url, image, caption, width, height, closeUp, showcase } of photos) 
   const attr = closeUp ? "data-preview-alt" : "alt";
   const label = decodeAttributes(target.match(new RegExp(` ${attr}="([^"]+)"`))?.[1] ?? "");
   const dimensions = imageManifest[decodeURIComponent(src.slice("/media/".length))];
+  const preview = dimensions?.responsive.find(file => file.width >= 320 && file.src.endsWith(".webp"));
+  if (thumbnailUrl !== (preview && "https://sttailor.com" + preview.src)) {
+    failures.push(`Photo index thumbnail differs from the published master: ${image}`);
+  }
   if (!expectedPhotos.delete(src) || targets.has(url) || origin !== "https://sttailor.com" ||
       !/^photo-[a-f0-9]{12}$/.test(id) || fragment?.length !== 2 || !target.includes(`${closeUp ? "href" : "src"}="${src}"`) ||
       closeUp !== galleryCloseUpSources.has(src) || !caption.en || !caption.vi || `${caption.en} | ${caption.vi}` !== label ||

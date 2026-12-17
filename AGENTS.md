@@ -40,3 +40,4 @@
 - When changing showcase frames, compare the displayed proportions with the source dimensions before the cover downloads. Keep consistent card sizes in the listings. On the phone menu, test arrow keys from the toggle and check focus when the layout changes.
 - Block analytics during bulk Edge visits and manual review tours. Use a separate, limited measurement check for GA4, Clarity and Meta events.
 - With the phone menu open, tap above a page link outside the menu and check that the tap only dismisses the menu. Test map enlargement with fullscreen available and unavailable. Keep the same map and zoom when returning to directions.
+- Test the phone menu with normal motion as well as reduced motion. Compare the label positions relative to the panel on every visible closing frame, including landscape. Check that an incoming review preview leaves a tap on the direct listing link intact.

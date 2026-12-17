@@ -43,6 +43,19 @@ test("photo lookup associates an approved local original and dimensions with its
   }
 });
 
+test("photo lookups return only local fingerprinted WebP previews with validated originals", async () => {
+  const image = "https://sttailor.com/media/2026/12/navy-sleeve.webp";
+  const preview = "https://sttailor.com/media/_responsive/2026/12/navy-sleeve-360-deadbeefcafe.webp";
+  for (const thumbnailUrl of [preview, undefined, image, preview + "?query", preview.replace("sttailor.com", "example.com")]) {
+    const tool = setup(async () => ({ ok: true, json: async () => ({
+      photos: [{ url, caption, image, thumbnailUrl, width: 960, height: 1500 }]
+    }) }));
+    const { photos: [hit] } = await tool.execute({ query: "áo khoác" });
+    assert.equal(hit.thumbnailUrl, thumbnailUrl === preview ? preview : undefined);
+    assert.equal(hit.originalImage.url, image);
+  }
+});
+
 function setup(fetch, registerTool) {
   let tool;
   const panel = {

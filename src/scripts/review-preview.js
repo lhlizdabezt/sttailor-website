@@ -18,6 +18,7 @@ if (reviewFrame) {
   let restoreReviewFocus = false;
   let retryOnReturn = false;
   let pointerOverFallback = false;
+  const pressedPointers = new Set();
   let currentReviewNote;
   let announcedCount;
   const showReviewNote = (note, count = 0) => {
@@ -97,7 +98,7 @@ if (reviewFrame) {
     // skip link lets the visitor enter the preview with Tab or bypass it.
     if (focusOutgoing && !focusPreview && !focusFallback) return;
     // Loading the preview must not swap out a listing link under the pointer.
-    if (reviewsReady && pointerOverFallback && !focusPreview) return;
+    if (reviewsReady && (pointerOverFallback || pressedPointers.size) && !focusPreview) return;
     if (focusPreview || focusFallback) tripadvisorEmbed.focus({ preventScroll: true });
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
@@ -109,6 +110,19 @@ if (reviewFrame) {
   fallback.addEventListener("blur", refreshReviewVisibility);
   fallback.addEventListener("pointerenter", ({ pointerType }) => {
     pointerOverFallback = pointerType === "mouse" || pointerType === "pen";
+  });
+  // The first finger can land on the direct link while the provider is
+  // finishing. Keep that link under the finger until the tap is complete,
+  // including on devices that never send hover events.
+  fallback.addEventListener("pointerdown", event => pressedPointers.add(event.pointerId));
+  const releasePress = event => {
+    if (pressedPointers.delete(event.pointerId)) refreshReviewVisibility();
+  };
+  window.addEventListener("pointerup", releasePress, true);
+  window.addEventListener("pointercancel", releasePress, true);
+  window.addEventListener("pagehide", () => {
+    pressedPointers.clear();
+    pointerOverFallback = false;
   });
   const releasePointer = () => {
     if (!pointerOverFallback) return;
