@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/phieu-thu-va-hoa-don/mat-phieu-thu-tien-coc/",
+    source: "GuideLostDepositReceipt.html",
+    labels: ["A lost deposit receipt", "Khi mất phiếu thu tiền cọc"],
+    title: "Lost Your Tailoring Deposit Receipt? | S.T Tailor",
+    description: "Find a deposit on your tailoring order if you have lost the receipt. See which details help with cash, card or bank payments before you settle the balance.",
+    descriptionVi: "Khi mất phiếu thu tiền cọc, xem thông tin cần gửi để nhà may tra cứu khoản đã trả bằng tiền mặt, thẻ hoặc chuyển khoản trước khi bạn thanh toán phần còn lại.",
+    image: "/media/2026/11/st-tailor-showroom-consultation-desk.webp",
+    imageAlt: "The consultation desk beneath the S.T Tailor sign in the showroom | Bàn tư vấn dưới biển hiệu S.T Tailor tại nhà may"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lop-lot-lo-ra-o-cua-tay/",
+    source: "GuideSleeveLining.html",
+    labels: ["Lining showing below a jacket cuff", "Lớp lót lộ ra ở cửa tay áo khoác"],
+    title: "Why Does My Jacket Lining Show at the Cuff? | S.T Tailor",
+    description: "Check whether a jacket lining slips past the cuff as you move. Photograph both sleeves and see what to bring to S.T Tailor for a repair assessment.",
+    descriptionVi: "Kiểm tra khi nào lớp lót trượt ra ngoài cửa tay áo khoác. Xem cách chụp cả hai tay áo và những gì cần mang đến S.T Tailor để thợ kiểm tra.",
+    image: "/media/2026/11/st-tailor-dark-jacket-cuff-turned-back-to-show-lining.webp",
+    imageAlt: "A dark jacket cuff turned back to reveal the pale folded lining | Cửa tay áo khoác sẫm màu được lật lên để lộ nếp gấp của lớp lót sáng màu"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/co-so-mi-bi-son/",
     source: "GuideWornShirtCollar.html",
     labels: ["A worn shirt collar", "Cổ sơ mi bị sờn"],

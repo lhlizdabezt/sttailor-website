@@ -15,8 +15,9 @@ function navigation(mobile) {
     focus() { document.activeElement = toggle; }
   };
   const link = { addEventListener() {}, focus() { document.activeElement = link; } };
+  const other = { ...link, focus() { document.activeElement = other; } };
   const nav = {
-    querySelectorAll: () => [link], contains: (target) => target === link,
+    querySelectorAll: () => [link, other], contains: (target) => target === link || target === other,
     classList: { contains: (name) => classes.has(name), toggle: (name, on) => on ? classes.add(name) : classes.delete(name) }
   };
   const document = {
@@ -35,7 +36,7 @@ function navigation(mobile) {
     Element: class Element {}
   });
   return {
-    toggle, link, classes, nav,
+    toggle, link, other, classes, nav,
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
@@ -54,7 +55,7 @@ test("arrow navigation and resizing keep focus on a visible control", () => {
     const menu = navigation(true);
     menu.toggle.focus();
     menu.arrow(key);
-    assert.equal(menu.activeElement, menu.link);
+    assert.equal(menu.activeElement, key === "ArrowUp" ? menu.other : menu.link);
     assert.equal(menu.nav.inert, false);
     menu.resize(false);
     menu.resize(true);
@@ -216,5 +217,25 @@ test("the directory finds packing, storage and refund guidance by need", () => {
     ["Checking a partial refund", "refund balance", "hoàn tiền một phần", "hoan tien mot phan"]
   ]) {
     for (const query of queries) assert.equal(find(query).pages[0]?.en, title, query);
+  }
+});
+
+test("horizontal navigation follows the five-link bar without intercepting vertical scrolling", () => {
+  for (const mobile of [false, true]) {
+    const menu = navigation(mobile);
+    if (mobile) menu.open();
+    menu.link.focus();
+    menu.arrow("ArrowRight");
+    assert.equal(menu.activeElement, menu.other);
+    if (!mobile) {
+      menu.arrow("ArrowDown");
+      assert.equal(menu.activeElement, menu.other);
+    }
+    menu.arrow("ArrowLeft");
+    assert.equal(menu.activeElement, menu.link);
+    menu.arrow("End");
+    assert.equal(menu.activeElement, menu.other);
+    menu.arrow("Home");
+    assert.equal(menu.activeElement, menu.link);
   }
 });

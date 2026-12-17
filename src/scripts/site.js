@@ -19,6 +19,40 @@ if (showroomMap) {
   }
   window.addEventListener("hashchange", revealPin);
   revealPin();
+  // Keep the same pin, zoom and pan when enlarging the map. The contact
+  // page and the directions links remain independent of fullscreen support.
+  const mapPanel = showroomMap.closest("#st-showroom-map");
+  if (mapPanel && document.fullscreenEnabled && mapPanel.requestFullscreen) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "st-map-size";
+    button.setAttribute("aria-controls", mapPanel.id);
+    const vi = document.createElement("span");
+    vi.lang = "vi";
+    let expanded = false;
+    function syncMapSize() {
+      const active = document.fullscreenElement === mapPanel;
+      vi.textContent = active ? "Thu nhỏ bản đồ" : "Phóng to bản đồ";
+      button.replaceChildren(active ? "Return to directions" : "Enlarge map", vi);
+      if (expanded !== active) button.focus({ preventScroll: true });
+      expanded = active;
+    }
+    button.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === mapPanel) await document.exitFullscreen();
+        else await mapPanel.requestFullscreen();
+      } catch {
+        // Embedded browsers can deny the request despite exposing the API.
+        if (!document.fullscreenElement) {
+          button.remove();
+          document.getElementById("st-showroom-pin")?.focus();
+        }
+      }
+    });
+    syncMapSize();
+    showroomMap.after(button);
+    document.addEventListener("fullscreenchange", syncMapSize);
+  }
   function mapConnection() {
     clearTimeout(reconnect);
     if (!navigator.onLine) {
@@ -432,11 +466,11 @@ if (toggle && nav) {
       links.at(event.key === "ArrowDown" ? 0 : -1)?.focus();
       return;
     }
-    if (!isOpen() || !links.includes(document.activeElement)) return;
+    if (!links.includes(document.activeElement) || (mobile.matches && !isOpen())) return;
     const current = links.indexOf(document.activeElement);
     let next = current;
-    if (event.key === "ArrowDown") next = (current + 1) % links.length;
-    else if (event.key === "ArrowUp") next = (current - 1 + links.length) % links.length;
+    if (event.key === "ArrowRight" || (mobile.matches && event.key === "ArrowDown")) next = (current + 1) % links.length;
+    else if (event.key === "ArrowLeft" || (mobile.matches && event.key === "ArrowUp")) next = (current - 1 + links.length) % links.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = links.length - 1;
     else return;

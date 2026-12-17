@@ -78,6 +78,7 @@ const gallerySeriesPhoneSize = "(max-width: 440px) calc(100vw - 66px)";
 const gallerySeriesTabletSize = "min(calc(50vw - 37px), 349px)";
 const gallerySeriesThreeColumnSize = "min(calc(33.33vw - 39px), 359px)";
 const imageTileWidths = new Set([360, 480, 608, 672, 768, 1200]);
+const collectionPreviewSizes = "(max-width: 899px) calc(33.33vw - 18px), min(17vw, 199px)";
 const showcaseCardSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 1080px) calc(50vw - 30px), min(calc(33.33vw - 32px), 371px)";
 const suitFitGuide = tailoringPages.find(({ source }) => source === "GuideSuitFit.html");
 const suitFitHeroSizes = "(max-width: 560px) min(calc(100vw - 28px), 420px), (max-width: 860px) 420px, min(calc(44vw - 40px), 440px)";
@@ -221,8 +222,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>w.requestIdleCallback(load,{timeout:1200})));
     else w.setTimeout(load,1200);
   };
-  // Stagger GTM's vendor bundle after the first-party Google tag.
-  w.setTimeout(idle,1400);
+  // Give phone browsers more time to decode the leading photograph and
+  // paint text before running secondary tags. Input and the hard deadline
+  // still start the same container, even on a slow connection.
+  const touch=w.matchMedia?.('(pointer: coarse)')?.matches;
+  w.setTimeout(idle,touch?2600:1400);
 }
 // A stalled image or embed must not postpone the container indefinitely.
 function startDeadline(){if(!started)deadline=w.setTimeout(load,4200);}
@@ -1665,6 +1669,7 @@ function enrichImageAttributes(html, { responsiveSizes, isGallery = false, isSto
         : /\bst-showcase__hero-image\b/.test(output) ? showcaseHeroSizes(src, metadata)
         : /\bst-tripadvisor__entrance-photo\b/.test(output)
           ? "(max-width: 480px) calc(100vw - 66px), (max-width: 980px) calc(42.5vw - 47px), 210px"
+        : /\bst-collection-plate\b/.test(output) ? collectionPreviewSizes
         : gallerySizes?.[1] ?? responsiveSizes;
       const lazyAuto = /\bloading="lazy"/i.test(output) ? "auto, " : "";
       output = output.replace(/<img\b/i, `<img srcset="${srcset}" sizes="${lazyAuto}${sizes}"`);

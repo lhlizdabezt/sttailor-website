@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/du-an/thu-vien-vai/chon-vai-tu-so-mau-perennial/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["Choosing between two Perennial swatches", "Chọn giữa hai mẫu vải Perennial"],
+    title: "Comparing Vitale Barberis Canonico Swatches | S.T Tailor",
+    description: "Compare two suit cloths from the Vitale Barberis Canonico Perennial collection beside a shirt cuff. Learn how to find the same shade again.",
+    summary: ["Two greys can look almost identical along the edge of a cloth book. At the showroom, we open the Perennial book and compare the full swatches against a shirt you often wear.", "Nhìn từ mép cuốn mẫu, hai sắc xám có thể trông gần như nhau. Tại nhà may, chúng tôi mở cuốn Perennial, trải từng mẫu vải ra và đặt cạnh chiếc sơ mi bạn thường mặc."],
+    details: [
+      ["Keep the shirt in view",
+        "Đặt sơ mi cạnh từng mẫu",
+        "Slip a strip of paper behind each choice. Lay the first swatch flat beside the shirt cuff, covering the other colours in the book. Change the swatch without moving the cuff. Which cloth makes the buttons or stripes on your shirt stand out?",
+        "Kẹp một dải giấy sau mỗi mẫu đã chọn. Trải phẳng mẫu đầu tiên cạnh măng sét, che các màu khác trong cuốn mẫu rồi đổi vải, giữ nguyên vị trí tay áo. Với mẫu nào, khuy hay sọc trên sơ mi trông rõ hơn?"],
+      ["Find the same shade again",
+        "Tìm lại đúng màu vải",
+        "Ask to see the reference for each cloth. If you are deciding between two greys, keep the collection name and both codes with your fitting notes. A phone photograph alone may make the shades hard to tell apart.",
+        "Nhờ thợ chỉ mã của từng mẫu vải. Nếu còn phân vân giữa hai sắc xám, hãy ghi tên bộ sưu tập và cả hai mã vào sổ hẹn thử đồ. Qua ảnh chụp bằng điện thoại, hai màu có thể trông rất giống nhau."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/du-an/thu-vien-vai/khoang-cach-giua-cac-soc-tren-ve-ao/"],
+    photoCollectionHeading: ["From the shelf to the open book", "Từ kệ sách đến từng lớp vải mẫu"],
+    photos: [
+      ["/media/2026/12/st-tailor-selecting-vbc-perennial-book-from-shelf.webp",
+        "A hand draws the burgundy Perennial book forward beside other Vitale Barberis Canonico cloth books.",
+        "Một bàn tay rút cuốn Perennial bìa đỏ rượu vang khỏi hàng sổ mẫu vải Vitale Barberis Canonico."],
+      ["/media/2026/12/st-tailor-layered-blue-and-grey-vbc-swatches.webp",
+        "Fingers lift a stack of dark swatches with zigzag edges over a grey pinstripe in the open Perennial book.",
+        "Những ngón tay nâng xấp mẫu vải tối màu cắt răng cưa trên nền vải xám sọc mảnh trong cuốn Perennial."]
+    ]
+  },
+  {
+    route: "/san-pham/blazer-xanh-hai-hang-khuy/tu-khuy-ao-den-tui-hong/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["The button and hip pocket of a navy blazer", "Khuy áo và túi hông trên blazer navy"],
+    title: "Navy Blazer Button, Front Dart and Hip Pocket | S.T Tailor",
+    description: "See the dark weave beside an olive-brown button on a navy blazer. Follow the dart to the hip pocket and try the reach with the jacket fastened.",
+    summary: ["The raised rim of the button catches the light against the fine blue weave. Beside it, the front dart runs down to the hip pocket. Opening the pocket reveals the same texture just inside the edge.", "Gờ khuy bắt sáng trên nền vải xanh dệt hạt nhỏ. Chếch sang một bên, đường chiết chạy dọc xuống túi hông. Khi hé miệng túi, bạn sẽ thấy cùng một vân vải ở mặt trong sát mép."],
+    details: [
+      ["Compare the rim and the centre",
+        "So màu viền và lòng khuy",
+        "Place a spare button on the cloth near a window. Turn the sample slightly. On this blazer the olive-brown rim looks lighter from one angle, while the thread through the centre stays close to the colour of the jacket.",
+        "Đặt một chiếc khuy mẫu lên vải gần cửa sổ rồi xoay nhẹ. Ở mẫu blazer này, viền khuy nâu ánh ô liu trông sáng hơn khi nhìn nghiêng, còn chỉ đính ở giữa vẫn gần màu thân áo."],
+      ["Reach for the pocket",
+        "Thử đưa tay vào túi",
+        "Fasten the blazer and let your arm hang at your side. Without looking down, find the opening with your fingertips. If you have to lift your shoulder or twist at the waist, show the tailor where your hand naturally falls.",
+        "Cài khuy blazer rồi buông tay dọc thân người. Giữ mắt nhìn thẳng, dùng đầu ngón tay tìm miệng túi. Nếu phải nhấc vai hoặc xoay eo, hãy chỉ cho thợ vị trí bàn tay chạm vào áo khi buông tự nhiên."]
+    ],
+    related: ["/san-pham/blazer-xanh-hai-hang-khuy/", "/san-pham/blazer-xanh-hai-hang-khuy/khuy-cai-va-nap-tui/", "/cam-nang-may-do/chon-khuy-ao-khoac/", "/cam-nang-may-do/chon-tui-ao-khoac/"],
+    photoCollectionHeading: ["The weave beside the button and inside the pocket", "Vân vải cạnh khuy và bên trong miệng túi"],
+    photos: [
+      ["/media/2026/12/st-tailor-olive-brown-button-on-a-navy-blazer.webp",
+        "An olive-brown four-hole button sits beside a fine vertical dart on the textured navy blazer front.",
+        "Khuy bốn lỗ màu nâu ánh ô liu nằm cạnh đường chiết dọc trên thân trước blazer navy dệt hạt nhỏ."],
+      ["/media/2026/12/st-tailor-hand-opening-navy-blazer-hip-pocket.webp",
+        "Fingers draw the edge of the navy hip pocket forward, revealing a narrow fold of matching cloth inside.",
+        "Đầu ngón tay kéo nhẹ mép túi hông áo navy ra trước, để lộ nếp vải hẹp cùng màu bên trong."]
+    ]
+  },
+  {
+    route: "/du-an/thu-mang-set-voi-tay-ao-khoac/nep-vai-o-khuyu-tay/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["Sleeve folds at the elbow", "Nếp vải ở khuỷu tay"],
+    title: "Sleeve Fit at the Elbow in a Shirt and Suit | S.T Tailor",
+    description: "Compare a loose ivory shirt with a fitted silver-grey jacket. See where each sleeve folds at the elbow and what to check as you lower your hands.",
+    summary: ["On the ivory shirt, one deep fold hangs below the elbow and the wide cuff stays close to the wrist. The silver-grey jacket forms several short folds on the inside of the bend as the client lowers a straw hat.", "Ở sơ mi màu ngà, một nếp vải sâu rủ dưới khuỷu tay, còn măng sét bản rộng vẫn ôm gần cổ tay. Khi khách hạ chiếc mũ cói, tay áo khoác xám bạc tạo thành vài nếp ngắn ở mặt trong khuỷu tay."],
+    details: [
+      ["A wide shirt sleeve",
+        "Tay sơ mi rộng",
+        "Bring your hands together in front of your chest. Look at the cloth between the cuff and the elbow. If the cuff slips over the heel of your hand, ask the tailor to check the cuff opening before shortening the sleeve.",
+        "Đưa hai bàn tay lại gần nhau trước ngực. Nhìn phần vải từ măng sét đến khuỷu tay. Nếu măng sét trượt qua gốc bàn tay, hãy nhờ thợ xem lại độ rộng cửa tay trước khi rút ngắn tay áo."],
+      ["A closer jacket sleeve",
+        "Tay áo khoác ôm hơn",
+        "Pick up something light and bring it towards you. Notice whether the cloth presses against the point of your elbow. Lower your hand slowly and watch the cuff. Let the tailor see if it catches on the shirt underneath.",
+        "Cầm một vật nhẹ rồi đưa về phía người. Để ý xem vải có bó ở khuỷu tay không. Từ từ hạ tay và quan sát cửa tay áo khoác. Nếu cửa tay mắc vào sơ mi bên trong, hãy để thợ xem ngay lúc đó."]
+    ],
+    related: ["/du-an/thu-mang-set-voi-tay-ao-khoac/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/do-rong-tay-ao-khi-cu-dong/", "/du-an/suit-ba-manh-xam-bac/tay-ao-khi-doi-mu/", "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-xem-dong-ho/"],
+    photoCollectionHeading: ["One broad fold and several shorter creases", "Một nếp rộng và những nếp ngắn"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-cuff-and-soft-fold-at-the-elbow.webp",
+        "An ivory shirt sleeve falls in a deep fold below the elbow as the client lifts both hands, showing a wide cuff.",
+        "Khi khách nâng hai bàn tay, tay áo sơ mi màu ngà rủ thành nếp sâu dưới khuỷu tay, để lộ măng sét bản rộng."],
+      ["/media/2026/12/st-tailor-silver-grey-suit-sleeve-bent-above-a-pocket.webp",
+        "Short folds gather at the elbow of a silver-grey suit sleeve above a rounded pocket flap and beside the brim of a straw hat.",
+        "Các nếp gấp ngắn ở khuỷu tay áo suit xám bạc, phía trên nắp túi bo tròn và bên cạnh vành mũ cói."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-ve-va-lop-lot/hoa-tiet-ben-ngoai-va-ben-trong/",
+    section: "craft-and-style",
+    album: "jacket-linings",
+    labels: ["Where to put the pattern", "Đặt họa tiết ở thân áo hay lớp lót"],
+    title: "Patterned Waistcoat or Floral Coat Lining | S.T Tailor",
+    description: "See how a small repeat covers a waistcoat button and how a larger floral motif changes in the folds of a grey coat lining. Compare two ways to wear pattern.",
+    summary: ["Tiny points of colour run across the dark waistcoat and over its covered button. The cloth just inside is plain. In the long grey coat, the flowers appear on the lining and change brightness as the fold turns.", "Những chấm màu li ti trải trên thân ghi lê sẫm màu và cả chiếc khuy bọc vải. Ngay bên trong là lớp lót trơn. Ở áo khoác xám dáng dài, hoa văn nằm trên lớp lót, khi đậm khi nhạt theo nếp gấp."],
+    details: [
+      ["Cover a button with the sample",
+        "Thử bọc khuy bằng vải mẫu",
+        "Hold a small piece of patterned cloth over a button and smooth it around the rim. Check how much of the design fits on the curved surface. Here the button blends into the front until the light catches its edge.",
+        "Đặt một mảnh vải họa tiết nhỏ lên khuy rồi vuốt theo viền. Xem phần hoa văn nào nằm gọn trên mặt khuy cong. Ở chiếc ghi lê này, khuy gần như chìm vào thân áo cho đến khi ánh sáng chạm vào mép khuy."],
+      ["Fold the lining once",
+        "Gấp nhẹ vải lót",
+        "Make a loose fold in the lining sample and lay the outer cloth beside it. A leaf that is clear on the flat section may all but disappear in the shadow. Open and close the fold to see which parts of the flower catch the light.",
+        "Tạo một nếp gấp mềm trên vải lót rồi đặt vải thân áo bên cạnh. Chiếc lá hiện rõ trên phần vải phẳng có thể gần như khuất trong bóng nếp gấp. Thử mở ra rồi khép lại để xem phần nào của bông hoa bắt sáng."]
+    ],
+    related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/san-pham/ao-ghi-le-den-hoa-tiet-nho/mieng-tui-va-nep-trong/", "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-trong-lop-lot/", "/cam-nang-may-do/chon-lot-ao-khoac/"],
+    photoCollectionHeading: ["Dots on a button and flowers in a fold", "Chấm nhỏ trên khuy và hoa văn trong nếp lót"],
+    photos: [
+      ["/media/2026/12/st-tailor-covered-waistcoat-button-beside-black-lining.webp",
+        "The dotted fabric of a dark waistcoat covers a round button beside the smooth black lining.",
+        "Vải chấm nhỏ trên thân ghi lê sẫm màu bọc kín chiếc khuy tròn cạnh lớp lót đen trơn."],
+      ["/media/2026/12/st-tailor-pale-floral-motif-in-a-fold-of-coat-lining.webp",
+        "Pale leaves catch the light on one side of a deep fold in the blue-grey lining of a long grey coat.",
+        "Họa tiết lá màu nhạt bắt sáng bên một nếp gấp sâu trên lớp lót xanh xám của áo khoác dài màu xám."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-so-mi-may-do/mau-khuy-tren-so-mi-do-va-trang/",
     section: "craft-and-style",
     album: "shirts-trousers",

@@ -108,9 +108,7 @@
       display: grid;
       gap: 4px;
       margin: 0;
-      padding: .12em 0 .12em .6em;
-      border-inline-start: 2px solid var(--review-rule);
-      text-align: start;
+      padding: .12em 0;
       color: inherit;
       font: inherit;
       text-align: center;
@@ -154,24 +152,43 @@
     /* Keep shortcut guidance next to the titles only when navigation
        between real review links is possible. Never imply plain text is a link. */
     #st-tripadvisor-navigation, .st-tripadvisor__widget:not([data-embedded]) .st-review-exit { display: none; }
-    /* Show hints on touch devices too when an external keyboard is in use. */
-    @media (any-pointer: coarse) {
-      [data-ready][data-review-shortcuts]:has(.widSSPBullet a:focus-visible) #st-tripadvisor-navigation { display: block; }
-    }
-    @media (any-pointer: fine) {
-      [data-ready][data-review-shortcuts] #st-tripadvisor-navigation { display: block; }
-    }
     @media screen {
       [data-ready][data-review-shortcuts] #st-tripadvisor-navigation {
+        display: block;
         grid-column: 1 / -1;
         margin: 14px 0 0;
-        padding-block-start: 12px;
-        border-block-start: 1px solid var(--review-rule);
         color: var(--review-ink-soft);
         font: 400 1rem/1.5 var(--review-copy);
         text-align: center;
         text-wrap: balance;
       }
+      #st-tripadvisor-navigation summary {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        align-items: center;
+        border: 1px solid #815c40;
+        background: #fff6e6;
+        color: var(--review-ink);
+        cursor: pointer;
+        padding: 9px 15px;
+        text-align: start;
+        font-weight: 600;
+      }
+      #st-tripadvisor-navigation summary::-webkit-details-marker { display: none; }
+      #st-tripadvisor-navigation summary::after {
+        grid-area: 1 / 2 / 3 / 3;
+        content: "";
+        inline-size: 9px;
+        block-size: 9px;
+        margin: 0 4px 5px 14px;
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+        transform: rotate(45deg);
+      }
+      #st-tripadvisor-navigation[open] summary::after { transform: rotate(225deg); margin-block: 5px 0; }
+      #st-tripadvisor-navigation summary:is(:focus-visible,:hover) { background: var(--review-quote); }
+      #st-tripadvisor-navigation summary:focus-visible { outline: 2px solid var(--review-ink); outline-offset: 3px; }
+      #st-tripadvisor-navigation p { margin: 12px 0 0; text-align: start; text-wrap: pretty; }
       #st-tripadvisor-navigation [lang="vi"] {
         display: block;
         margin-top: 5px;
@@ -411,7 +428,8 @@
       #TA_selfserveprop383 .widSSPBullet:not(:has([data-review-linked])) > li {
         min-height: 64px;
         background: transparent !important;
-        border-block-end: 0 !important;
+        border: 0 !important;
+        border-block-start: 1px solid var(--review-rule) !important;
       }
     }
     /* Keep adjacent short titles together. A long title can wrap naturally
@@ -487,7 +505,11 @@
     <template data-review-unavailable>The review preview couldn’t load. <span lang="vi">Chưa tải được phần xem trước.</span></template>
     <p id="st-tripadvisor-listing-context" hidden>Official S.T Tailor listing on Tripadvisor. <span lang="vi">Trang chính thức của S.T Tailor trên Tripadvisor.</span></p>
     <p id="st-tripadvisor-review-context" hidden>Read this review on Tripadvisor. <span lang="vi">Đọc bài đánh giá này trên Tripadvisor.</span></p>
-    <p id="st-tripadvisor-navigation">Use the arrow keys, or type words from a title with or without accents. Short beginnings work too. Try “su fi” for “suit fitting”. Use Backspace to correct a word. Home and End jump to the first and last titles.<span class="st-review-exit"> Press Esc to leave the preview.</span> <span lang="vi">Dùng phím mũi tên hoặc gõ các từ trong tiêu đề, có dấu hoặc không dấu. Bạn có thể gõ tắt từng từ, chẳng hạn “thu do” hoặc “th đ” để tìm “thử đồ”. Nhấn Backspace để sửa từ vừa gõ, Home để đến bài đầu và End để đến bài cuối.<span class="st-review-exit"> Nhấn Esc để ra khỏi phần xem trước.</span></span></p>
+    <details id="st-tripadvisor-navigation">
+      <summary><span>Keyboard shortcuts</span><span lang="vi">Phím tắt</span></summary>
+      <p id="st-review-search-help">Type words from a title, with or without accents. Try “su fi” for “suit fitting”. Press Backspace to correct a word.<span lang="vi">Gõ vài chữ đầu của từng từ trong tiêu đề, có dấu hoặc không dấu. Chẳng hạn, gõ “thu do” hoặc “th đ” để tìm “thử đồ”. Nhấn Backspace để sửa từ vừa gõ.</span></p>
+      <p>Use the arrow keys to move between titles. Home and End go to the first and last titles.<span class="st-review-exit"> Press Esc to leave the preview.</span><span lang="vi">Dùng phím mũi tên để chuyển giữa các tiêu đề. Nhấn Home để đến bài đầu hoặc End để đến bài cuối.<span class="st-review-exit"> Nhấn Esc để ra khỏi phần xem trước.</span></span></p>
+    </details>
     <p id="st-tripadvisor-boundaries" hidden>Up and down move through the list. Left and right stay in the same row. Home and End move to the first and last titles. <span lang="vi">Phím lên và xuống chuyển bài trong danh sách, phím trái và phải chuyển bài trong cùng một hàng. Nhấn Home để đến bài đầu hoặc End để đến bài cuối.</span></p>
     <p id="st-tripadvisor-new-tab" hidden>Opens in a new tab. <span lang="vi">Mở trong thẻ mới.</span></p>
   </main>

@@ -1,5 +1,17 @@
 // Permanent destinations for former public page paths.
 export const legacyRoutes = new Map([
+  ["/danh-muc/tin-tuc/", "/cam-nang-may-do/"],
+  ["/tag-san-pham/blazer-may-do-theo-yeu-cau/", "/dich-vu/ao-khoac-may-do/"],
+  ["/en/danh-muc/blog/feed/", "/updates.xml"],
+  ["/product-category/blazer/blazer-women/", "/dich-vu/trang-phuc-nu/"],
+  ["/en/the/may-do-suit-nam/", "/dich-vu/suit-may-do/"],
+  ["/product-category/phu-kien/", "/cam-nang-may-do/phu-kien-cho-suit/"],
+  ["/san-pham/blazer-mau-be-may-do-cao-cap-thanh-lich-tin-te-theo-phong-cach-y/", "/san-pham/blazer-mau-be/"],
+  ["/product-category/trouser/trouser-men/", "/dich-vu/quan-tay-may-do/"],
+  ["/category/blog/feed/", "/updates.xml"],
+  ["/product-category/trouser/feed/", "/updates.xml"],
+  ["/why-bespoke-suits-always-outperform-ready-to-wear-suits/feed/", "/updates.xml"],
+  ["/product-category/shirt/shirt-men/", "/dich-vu/so-mi-may-do/"],
   ["/favicon.ico/", "/icons/sttailor-favicon-48.png"],
   ["/en/", "/"],
   ["/en/lien-he/", "/lien-he/"],

@@ -610,11 +610,12 @@ else for (const useIdle of [true, false]) {
 // The catalogue paint window must still let an early interaction load GTM once.
 const galleryGtm = [...readFileSync(path.join(dist, "gallery", "index.html"), "utf8").matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .find((match) => match[1].includes("'gtm.start'"))?.[1];
-if (galleryGtm) {
+if (galleryGtm) for (const coarse of [false, true]) {
   const handlers = {}, timers = new Map(), inserted = [];
   const addEventListener = (event, callback) => { handlers[event] = callback; };
   const browserWindow = {
     crypto: webcrypto,
+    matchMedia: (query) => ({ matches: query === "(pointer: coarse)" && coarse }),
     addEventListener,
     setTimeout: (callback, delay) => {
       timers.set(delay, callback);
@@ -631,7 +632,7 @@ if (galleryGtm) {
   runInNewContext(galleryGtm, { window: browserWindow, document: browserDocument });
   handlers.DOMContentLoaded();
   handlers.load();
-  if (inserted.length || timers.has("idle") || !timers.has(1400) || !timers.has(4200)) failures.push("Gallery GTM starts before the paint window.");
+  if (inserted.length || timers.has("idle") || !timers.has(coarse ? 2600 : 1400) || !timers.has(4200)) failures.push("Gallery GTM starts before the paint window.");
   handlers.keydown();
   if (inserted.length || !timers.has(0)) failures.push("GTM must wait for input dispatch to finish.");
   timers.get(0)?.();

@@ -552,7 +552,7 @@ function updateWidget() {
     reviewList.setAttribute("role", "list");
     if (hasReviews) reviewList.setAttribute("aria-labelledby", "st-tripadvisor-recent-reviews");
     else reviewList.removeAttribute("aria-labelledby");
-    if (reviewLinks.length > 1) reviewList.setAttribute("aria-describedby", "st-tripadvisor-navigation st-tripadvisor-boundaries");
+    if (reviewLinks.length > 1) reviewList.setAttribute("aria-describedby", "st-review-search-help st-tripadvisor-boundaries");
     else reviewList.removeAttribute("aria-describedby");
   }
   widget.toggleAttribute("data-review-shortcuts", reviewLinks.length > 1);

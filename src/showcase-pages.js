@@ -87,6 +87,156 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/thu-ao-khoac-ngoai-dam-tay-ngan/",
+    section: "womenswear",
+    labels: ["A jacket over a short-sleeved dress", "Thử áo khoác ngoài đầm tay ngắn"],
+    title: "Fitting a Jacket Over an Embroidered Dress | S.T Tailor",
+    description: "See where a jacket can catch the short sleeve of a peach dress. Check the sleeve hem, embroidered leaves and waist seam with both garments on.",
+    summary: [
+      "On the peach dress, a curved seam runs down from the short sleeve. When you put on a jacket, feel for the little fold at the end of that sleeve. If the edge rolls up, it can leave a ridge across the upper arm.",
+      "Trên chiếc đầm màu đào, đường ráp cong chạy từ dưới tay áo xuống eo. Khi khoác thêm áo, bạn hãy sờ dọc lai tay đầm. Nếu lai cuộn lên, bên ngoài tay áo khoác có thể nổi một đường gợn ngang bắp tay."
+    ],
+    views: [
+      ["duong-rap-eo-va-than-tren", "/media/2026/12/st-tailor-peach-dress-underarm-shaping.webp"],
+      ["duong-may-o-lai-tay-ngan", "/media/2026/12/st-tailor-peach-dress-leaf-embroidery-beside-short-sleeve.webp", "/media/2026/12/st-tailor-fine-stitching-across-peach-dress-sleeve-hem.webp"]
+    ],
+    photoCollectionHeading: ["The embroidered branch and the folded sleeve edge", "Nhành lá thêu và nếp gấp ở lai tay đầm"],
+    details: [
+      ["Try one sleeve first", "Thử một bên tay áo trước",
+        "Slip one arm into the jacket and reach across to the opposite shoulder. Compare the two dress sleeves as you lower your arm. If one has ridden up, ask the tailor to check where its hem meets the jacket lining.",
+        "Xỏ một tay vào áo khoác, đưa bàn tay chạm vai bên kia rồi hạ xuống. So sánh hai bên tay đầm. Nếu bên vừa khoác áo bị kéo lên, hãy nhờ thợ xem chỗ lai tay đầm chạm lớp lót áo khoác."],
+      ["Follow the branch towards the lapel", "Nhìn theo nhành lá về phía ve áo",
+        "With both sleeves on, leave the jacket open. Look at which leaves show beside the lapel. Fasten the jacket and sit down. If the waist seam rises or an embroidered leaf catches as you stand, show the tailor the exact spot before smoothing the dress.",
+        "Mặc hẳn áo khoác vào và để mở hai vạt. Xem những chiếc lá nào còn lộ bên ve áo. Cài khuy rồi ngồi xuống. Nếu khi đứng lên, đường ráp eo bị kéo cao hoặc một chiếc lá thêu bị vướng, hãy chỉ cho thợ đúng chỗ đó trước khi vuốt lại đầm."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-violin/",
+    section: "fittings",
+    labels: ["A concert jacket for a violinist", "Thử áo khoác cho nghệ sĩ violin"],
+    title: "A Concert Jacket Fitting for a Violinist | S.T Tailor",
+    description: "Bring your violin and shoulder rest to a concert jacket fitting. Check the collar under the instrument and the sleeve as you draw the bow.",
+    summary: [
+      "As a violinist draws the bow, the other hand moves along the fingerboard. Two showroom fittings show where to look, first at the open armhole and then at the bend of a finished sleeve.",
+      "Khi chơi violin, một tay bấm dây, tay kia kéo vĩ. Ảnh từ hai buổi thử đồ tại nhà may cho thấy những chỗ cần quan sát, từ vòng nách khi chưa tra tay áo đến nếp gấp ở khuỷu tay khi áo đã may xong."
+    ],
+    views: [
+      ["than-ao-khi-dua-tay-ngang-nguc", "/media/2026/12/st-tailor-pale-grey-armhole-with-arm-across-chest.webp"],
+      ["tay-ao-khi-co-khuyu", "/media/2026/12/st-tailor-navy-jacket-sleeve-with-elbow-bent.webp", "/media/2026/12/st-tailor-navy-jacket-sleeve-at-rest-in-profile.webp"]
+    ],
+    photoCollectionHeading: ["The sleeve with the elbow bent and at rest", "Tay áo khi gập và thả lỏng khuỷu tay"],
+    details: [
+      ["Set the violin on your shoulder", "Đặt đàn lên vai",
+        "Wear your concert shirt and bring the shoulder rest you usually play with. Settle the violin into position. Ask the tailor to watch the back collar as you move your left hand along the fingerboard. Point out any seam you feel under the rest.",
+        "Hãy mặc sơ mi biểu diễn và mang theo gối đàn bạn thường dùng. Đặt đàn vào tư thế quen thuộc. Nhờ thợ quan sát cổ sau của áo khoác khi bạn di chuyển tay trái dọc cần đàn. Nếu cảm thấy đường may cộm dưới gối đàn, hãy chỉ cho thợ vị trí đó."],
+      ["Play a long bow stroke", "Kéo một đường vĩ dài",
+        "Once the sleeves are in, play a slow stroke from the frog to the tip, then change strings. Notice when the shirt cuff starts to pull or the jacket shifts across your back. Repeat the passage seated if you play in an orchestra.",
+        "Khi áo đã tra tay, hãy kéo vĩ chậm từ gốc đến ngọn rồi chuyển dây. Để ý xem lúc nào măng sét bắt đầu căng hoặc thân sau áo khoác bị kéo lệch. Nếu chơi trong dàn nhạc, hãy ngồi xuống và thử lại đoạn nhạc ấy."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-piano/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/ghi-chu-chinh-tay-trai-va-tay-phai/", "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/tuxedo-den-ve-sam/chon-nep-satin-cho-quan-le-phuc/",
+    section: "suits-and-jackets",
+    labels: ["A satin stripe for evening trousers", "Chọn nẹp satin cho quần lễ phục"],
+    title: "Matching a Tuxedo Trouser Stripe to Satin Lapels | S.T Tailor",
+    description: "Compare black satin on a shawl lapel and a narrow pocket welt. Use both to choose the width and sheen of a stripe on your evening trousers.",
+    summary: [
+      "A wide satin lapel takes on a soft grey sheen as the dinner jacket turns. The same light picks out a fine line at a black breast pocket. These two widths can help you choose a satin stripe for the outside seam of your trousers.",
+      "Khi xoay áo tuxedo, bản ve sam rộng ánh lên sắc xám dịu. Cũng dưới ánh đèn, viền satin ở túi ngực đen chỉ hiện thành một nét mảnh. Bạn có thể dựa vào hai độ rộng này để chọn nẹp satin dọc đường sườn quần lễ phục."
+    ],
+    views: [
+      ["tuxedo-den-duong-ve-va-tui", "black-shawl-lapel-tuxedo-side-silhouette"],
+      ["khan-tui-nguc-va-lop-lot-den", "/media/2026/12/st-tailor-tonal-pocket-square-and-satin-welt-on-dinner-jacket.webp"]
+    ],
+    photoCollectionHeading: ["Satin at the breast pocket", "Viền satin ở túi ngực"],
+    details: [
+      ["Fold the sample to its finished width", "Gấp mẫu theo bản nẹp khi may xong",
+        "Place the folded satin on the trouser cloth. Hold it upright beside the jacket and turn slightly towards a lamp. Check the black of the trim where it falls into shadow as well as the bright edge that catches the light.",
+        "Đặt mẫu satin đã gấp lên vải quần. Dựng mẫu theo chiều dọc bên áo khoác rồi xoay nhẹ về phía đèn. Hãy so cả sắc đen ở phần nẹp khuất sáng lẫn đường sáng chạy dọc mép nẹp."],
+      ["Check the line at the side pocket", "Xem đường nẹp cạnh túi quần",
+        "Ask the tailor to lay a length of trim down one leg at the fitting. With the jacket open, slip a hand into the side pocket and take it out again. Look in the side mirror to see where the stripe passes the opening and how it falls towards the shoe.",
+        "Khi thử quần, hãy nhờ thợ ướm một dải nẹp dọc một bên ống. Mở khuy áo khoác, đút tay vào túi bên rồi rút ra. Nhìn nghiêng trong gương để xem đường nẹp đi qua miệng túi thế nào và buông xuống giày ra sao."]
+    ],
+    related: ["/san-pham/tuxedo-den-ve-sam/", "/cam-nang-may-do/trang-phuc-black-tie/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-tui-trong-ao-khoac/vi-tri-tui-dung-but/",
+    section: "fittings",
+    labels: ["A pen pocket inside a jacket", "Vị trí túi đựng bút trong áo khoác"],
+    title: "Where to Place a Pen Pocket in a Suit Jacket | S.T Tailor",
+    description: "Use your own pen to choose the side, depth and opening of an inside jacket pocket. Check the clip and try reaching for the pen at a desk.",
+    summary: [
+      "The gold trim on this blue jacket shows exactly where the inside pocket opens. For a pen, the distance from that edge to the bottom of the pocket matters as much as the width of the opening.",
+      "Trên chiếc áo khoác xanh, đường viền ánh vàng cho thấy rõ vị trí miệng túi trong. Với túi đựng bút, khoảng cách từ mép viền đến đáy túi cũng quan trọng như độ rộng miệng túi."
+    ],
+    views: [
+      ["tui-trong-va-khuy-tay", "blue-lining-welt-and-inside-tag"],
+      ["vien-sang-tren-hai-mau-ao", "/media/2026/12/st-tailor-ivory-welts-in-silver-grey-jacket.webp"]
+    ],
+    photoCollectionHeading: ["Two narrow welts on a silver-grey jacket", "Hai đường viền mảnh trên áo khoác xám bạc"],
+    details: [
+      ["Find the pocket with your writing hand", "Dùng tay cầm bút để tìm miệng túi",
+        "Sit at a table with a folder in one hand. Reach inside the opposite front of the jacket with your writing hand. Mark where your fingers naturally land. Try the same movement standing, especially if you often sign documents at a counter.",
+        "Ngồi vào bàn, một tay giữ tập hồ sơ. Dùng tay thường cầm bút với vào mặt trong vạt áo bên kia. Nhờ thợ đánh dấu chỗ đầu ngón tay chạm vào tự nhiên nhất. Nếu bạn hay ký giấy tờ tại quầy, hãy đứng lên thử lại."],
+      ["Allow for the cap and clip", "Chừa chỗ cho nắp và kẹp bút",
+        "Bring the pen capped or retracted. Try sliding the clip over a folded sample of the pocket trim. If it grips too tightly, ask about a thinner edge. Check the depth with the pen in place so the tip rests clear of the bottom seam when clipped.",
+        "Hãy đậy nắp hoặc thu ngòi bút trước khi thử. Cài bút lên mẫu vải viền túi đã gấp. Nếu kẹp bút quá chặt, bạn có thể hỏi về cách làm mép viền mỏng hơn. Khi cài bút, hãy kiểm tra để đầu bút không tì lên đường may đáy túi."]
+    ],
+    related: ["/du-an/thu-tui-trong-ao-khoac/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-le-ky-ket/", "/cham-soc-khach-hang/thay-doi-chi-tiet-don-may/doi-lop-lot-va-tui-trong/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/chon-ca-ro-cho-ghi-le/",
+    section: "craft-and-style",
+    labels: ["A fine check for a waistcoat", "Chọn ca rô nhỏ cho áo ghi-lê"],
+    title: "Choosing a Checked Waistcoat for a Plain Suit | S.T Tailor",
+    description: "Try a fine grey check from the Vitale Barberis Canonico Perennial book between plain lapels. See which part of a waistcoat shows when you button the jacket.",
+    summary: [
+      "The stitched V of a silver-grey waistcoat leaves a narrow space between the shirt and jacket. To see how a check might look there, try framing a swatch with the lapels of your own suit.",
+      "Viền chữ V trên áo ghi-lê xám bạc nằm trong khoảng hẹp giữa sơ mi và áo khoác. Muốn biết họa tiết ca rô sẽ hiện ra thế nào ở vị trí này, hãy thử đặt mẫu vải giữa hai ve của chính bộ suit bạn đang mặc."
+    ],
+    views: [
+      ["mep-ve-ao-va-co-chu-v-ghi-le", "/media/2026/12/st-tailor-waistcoat-v-stitching-and-ivory-fan-lining.webp"],
+      ["vitale-barberis-canonico-perennial", "/media/2026/12/st-tailor-lifting-grey-checks-over-charcoal.webp"]
+    ],
+    photoCollectionHeading: ["A fine grey check in the Perennial book", "Mẫu ca rô xám nhỏ trong sổ Perennial"],
+    details: [
+      ["Start with the jacket fastened", "Cài khuy áo khoác trước",
+        "In the Vitale Barberis Canonico book, the lifted corner shows a fine grey check against charcoal. Fold a similar sample along the slope of the waistcoat neckline. Slip it under one lapel and step back to see whether you can still distinguish the squares.",
+        "Trong sổ mẫu Vitale Barberis Canonico, góc vải vừa lật lên để lộ ô ca rô xám nhỏ trên nền vải than chì bên dưới. Gấp một mẫu tương tự theo độ nghiêng của cổ ghi-lê. Luồn mẫu dưới một bên ve áo rồi lùi lại để xem còn phân biệt được từng ô không."],
+      ["Open the jacket for a second look", "Mở hai vạt áo để xem lại",
+        "A larger area of check comes into view when you sit down and open your jacket. Unfold the swatch beside your tie and shirt. If you like the check at the neckline but find the full pattern busy, try a check with less contrast between its lines and ground.",
+        "Lúc bạn ngồi xuống và mở khuy áo khoác, phần ca rô lộ ra sẽ rộng hơn. Trải mẫu cạnh cà vạt và sơ mi. Nếu bạn thích vài ô nhỏ ở cổ nhưng thấy cả mảng hơi rối mắt, hãy thử mẫu có đường kẻ gần màu nền hơn."]
+    ],
+    related: ["/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/chon-vai-may-do/vai-len-y/", "/cam-nang-may-do/thu-ao-ghi-le/", "/du-an/thu-suit-xanh-la-dam/ao-ghi-le-khi-mo-va-cai-khuy/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/chon-mau-chi-va-vien-tui/",
+    section: "client-work",
+    labels: ["A shared colour in a delegation’s jackets", "Một màu chung trên áo khoác của đoàn"],
+    title: "Matching Jacket Details for a Conference Delegation | S.T Tailor",
+    description: "Compare red buttonhole thread on ivory cloth with a red pocket edge inside a black jacket. Plan a shared detail for a delegation with different suit colours.",
+    summary: [
+      "On an ivory jacket, a few red stitches mark the end of a buttonhole. On a black jacket, red appears inside the front, along a small pocket. These two pieces offer separate ways to carry a delegation’s colour.",
+      "Trên áo khoác màu ngà, vài mũi chỉ đỏ nằm ở đầu khuyết. Trên áo khoác đen, sắc đỏ lại viền quanh một chiếc túi nhỏ bên trong vạt. Hai mẫu áo gợi ý hai cách đưa màu chung của đoàn vào trang phục."
+    ],
+    views: [
+      ["khuyet-do-va-co-chu-v", "/media/2026/12/st-tailor-red-buttonhole-stitching-beside-ivory-flap-pocket.webp"],
+      ["hai-kieu-vien-tui-trong", "/media/2026/12/st-tailor-red-pocket-welts-on-black-jacket-facing.webp"]
+    ],
+    photoCollectionHeading: ["Colour inside the jacket front", "Sắc đỏ bên trong vạt áo"],
+    details: [
+      ["Decide when the colour should show", "Chọn lúc để lộ màu chung",
+        "Ask the organiser which details may appear in the official portrait. If the group wants a discreet reminder of the occasion, an inside pocket edge stays out of sight when the jacket is buttoned. A short line of contrasting thread can be seen at close quarters.",
+        "Hãy hỏi ban tổ chức những chi tiết nào có thể xuất hiện trong ảnh chính thức. Nếu đoàn muốn giữ một dấu ấn riêng của dịp này, viền túi trong sẽ nằm khuất khi cài áo. Một đoạn chỉ khác màu ở đầu khuyết có thể nhìn thấy khi đứng gần."],
+      ["Check one sample on each cloth", "Thử trên từng màu vải áo",
+        "Lay the same thread across the palest and darkest jacket cloths in the order. Ask to see a few stitches on offcuts before choosing. Keep a sample beside the cloth reference for each group so a later fitting can use the same combination.",
+        "Đặt cùng một sợi chỉ lên hai mẫu vải áo sáng nhất và sẫm nhất của đơn. Hãy xem vài mũi thùa thử trên vải dư trước khi chọn. Lưu mẫu chỉ cùng mã vải của từng nhóm để lần thử sau có thể đối chiếu đúng cách phối."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/phoi-phu-kien-cua-doan/", "/cham-soc-khach-hang/dat-may-theo-nhom/kiem-tra-mau-dau-tien/", "/cham-soc-khach-hang/dat-may-theo-nhom/dong-bo-mau-vai-qua-cac-dot/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/so-mi-trang-co-mo-rong/khuy-cai-o-dau-la-co/",
     section: "shirts-and-trousers",
     labels: ["Shirt collars with and without buttoned points", "Cổ sơ mi có và không có khuy ở đầu lá cổ"],
