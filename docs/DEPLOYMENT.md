@@ -23,11 +23,11 @@ Each push to `main` runs [the deployment workflow](../.github/workflows/deploy.y
 
 The cache refresh uses the existing Actions token. If the token lacks Cache Purge permission, the workflow records a warning and verifies the exact production discovery files. If a discovery file is still stale when preparing a hosted agent search sync, refresh its URL through the Cloudflare zone dashboard and verify the live files before starting the sync.
 
-The dependency lock overrides `sharp` to 0.35.5 because Wrangler's Miniflare dependency still pins vulnerable 0.35.4 (GHSA-wq5f-xc86-pv6w). This patches the local/CI toolchain; the public static Worker does not process images with Sharp. Keep the override until the upstream dependency accepts a patched version. Verify with `npm ci`, `npm ls sharp`, `npm audit --audit-level=high` and a Wrangler dry-run before changing it. Do not use `npm audit fix --force`, which currently proposes an unrelated Wrangler downgrade.
+Wrangler 4.175.0 uses Miniflare 5.20261210.1. The lock overrides `sharp` to 0.35.6 for the local and CI build tools. Public requests do not run Sharp. Keep the override until the upstream dependency accepts a patched version.
 
-Miniflare's HTTP client is also pinned to `undici` 7.30.1, the patched release in its existing major version. The 2026-10-26 audit found vulnerable 7.29.1 in the locked toolchain. Keep this override until upstream resolves a patched version; verify `npm ls undici`, the security audit, build checks and a local Worker smoke test when updating it.
+Miniflare now resolves `undici` 8.13.1 through its own dependency range. The previous 7.x override has been removed. The lock also resolves `semver` 7.8.6.
 
-Miniflare also uses `ws` 8.23.0 through the dependency override. It replaces the affected 8.21.0 pin with the patched release for CVE-2026-140009. Keep the override until Wrangler's locked Miniflare dependency resolves a patched version. Verify with `npm ls ws`, `npm audit --audit-level=high` and a local Worker smoke test.
+The `ws` override selects 8.23.3. Before changing an override, run `npm ci`, `npm ls sharp ws undici semver`, `npm audit`, `npm run build`, `npm run check`, a Wrangler dry run and a local Worker smoke test. Compare the generated files against the previous toolchain at the same source revision.
 
 The Cloudflare audit uses GET requests with the existing Actions secret. Its report lists endpoint coverage, public DNS, security settings and Worker binding names/types; it never prints binding values or raw API error text. Restricted endpoints remain explicitly unverified. An unavailable audit produces a warning without invalidating a verified deployment. Do not broaden token permissions automatically.
 

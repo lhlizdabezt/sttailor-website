@@ -13,14 +13,13 @@
     "deploy": "gh workflow run deploy.yml --ref main"
   },
   "devDependencies": {
-    "esbuild": "0.28.1",
+    "esbuild": "0.28.2",
     "lightningcss": "1.33.0",
-    "turndown": "7.2.4",
-    "wrangler": "4.147.0"
+    "turndown": "7.2.5",
+    "wrangler": "4.175.0"
   },
   "overrides": {
-    "sharp": "0.35.5",
-    "undici": "7.30.1",
-    "ws": "8.23.0"
+    "sharp": "0.35.6",
+    "ws": "8.23.3"
   }
 }
