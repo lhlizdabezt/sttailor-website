@@ -2,6 +2,12 @@
 
 This is a static-first rebuild of S.T Tailor from the owner-approved, read-only WordPress fragments and the latest supplied hosting backup. It keeps the approved Vietnamese URL slugs, bilingual navigation, original logo, shared footer and gallery media without duplicate image use.
 
+## A conference fitting · Thử áo đi hội nghị
+
+Bring a shirt you wear to work. A [centre pleat at the back](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/chon-ly-lung-so-mi/) can give you room to reach forward. If you interpret in sign language, [try a short passage in your jacket](https://sttailor.com/du-an/trang-phuc-hoi-nghi/thu-ao-cho-phien-dich-vien-ngon-ngu-ky-hieu/) and see whether the cuffs catch as you raise your hands.
+
+Khi đến thử áo, bạn hãy mang theo một chiếc sơ mi thường mặc đi làm. [Ly giữa lưng áo](https://sttailor.com/san-pham/so-mi-xanh-xam-nep-mo/chon-ly-lung-so-mi/) có thể giúp bạn đưa tay về trước dễ hơn. Nếu làm phiên dịch viên ngôn ngữ ký hiệu, bạn hãy [mặc áo khoác và thử dịch một đoạn ngắn](https://sttailor.com/du-an/trang-phuc-hoi-nghi/thu-ao-cho-phien-dich-vien-ngon-ngu-ky-hieu/) để xem cổ tay áo có vướng khi giơ tay không.
+
 ## A jacket for work and travel · Áo khoác đi làm và đi xa
 
 For a business portrait, [compare two shirt colours under dark lapels](https://sttailor.com/du-an/trang-phuc-may-do-len-anh/thu-suit-chup-anh-ho-so/). If you travel in the jacket, bring an empty passport holder and [test the inside pocket while seated](https://sttailor.com/du-an/thu-tui-trong-ao-khoac/tui-dung-bao-ho-chieu/).

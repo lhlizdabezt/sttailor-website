@@ -125,7 +125,8 @@ reviewSnippets.addEventListener("compositionend", event => {
 // Keep the normal Tab order. A guest using a keyboard can also move through
 // the live titles without leaving the frame or opening a review.
 reviewSnippets.addEventListener("keydown", event => {
-  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+  const eraseWord = event.ctrlKey && event.key === "Backspace";
+  if (event.defaultPrevented || event.isComposing || event.altKey || (event.ctrlKey && !eraseWord) ||
       event.metaKey || (event.shiftKey && !/^\p{L}\p{M}*$/u.test(event.key))) return;
   // A refreshed list can remain on screen while the provider retires a
   // row. Do not hand focus back to a disabled or hidden review.
@@ -152,13 +153,18 @@ reviewSnippets.addEventListener("keydown", event => {
   // Edit a multiword search without leaving the focused title. Removing
   // a complete grapheme keeps combining Vietnamese marks with their base.
   if (event.key === "Backspace" && typing) {
-    const parts = graphemes ? [...graphemes.segment(typedPrefix)].map(p => p.segment) : [...typedPrefix];
-    typedPrefix = parts.slice(0, -1).join("");
+    if (eraseWord) {
+      // Keep the separator so typing the next word still refines the title.
+      typedPrefix = typedPrefix.trimEnd().replace(/\S+$/u, "");
+    } else {
+      const parts = graphemes ? [...graphemes.segment(typedPrefix)].map(p => p.segment) : [...typedPrefix];
+      typedPrefix = parts.slice(0, -1).join("");
+    }
     lastTypedAt = now;
     event.preventDefault();
     return;
   }
-  if ([" ", "-", "’", "'"].includes(event.key) && typing && !typedPrefix.endsWith(" ") &&
+  if ([" ", "-", "–", "—", "‑", "’", "'"].includes(event.key) && typing && !typedPrefix.endsWith(" ") &&
       findPhrase(links, typedPrefix)) {
     typedPrefix += " ";
     lastTypedAt = now;
@@ -245,7 +251,7 @@ function keepReviewPosition(heading, titles) {
   }
   readingLink = null;
   // Never give a different client's review the focus of the removed link.
-  if (!sameReview?.link) typedPrefix = "";
+  if (!sameReview?.link || sameReview.title !== title) typedPrefix = "";
   (sameReview?.link ?? heading).focus({ preventScroll: true });
 }
 

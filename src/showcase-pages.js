@@ -87,6 +87,156 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/chon-ly-lung-so-mi/",
+    section: "shirts-and-trousers",
+    labels: ["A shirt back with or without a centre pleat", "Chọn sơ mi có ly giữa lưng hay lưng trơn"],
+    title: "Shirt Backs With and Without a Centre Pleat | S.T Tailor",
+    description: "Compare the soft folds of a sage shirt with a centre pleat on a long ivory shirt. See how to check room across the back at a fitting.",
+    summary: [
+      "A few soft folds fall from the curved yoke of the sage shirt. On the long ivory shirt, two crisp edges meet just below the collar. The difference is easiest to see when the wearer turns.",
+      "Vài nếp vải mềm rủ xuống từ cầu vai cong của sơ mi xanh xám. Trên chiếc sơ mi dáng dài màu ngà, hai mép ly gặp nhau ngay dưới cổ áo. Sự khác biệt hiện rõ khi người mặc xoay mình."
+    ],
+    views: [
+      ["do-ru-tu-cau-vai-sau", "/media/2026/12/st-tailor-sage-yoke-over-soft-back-folds.webp"],
+      ["cau-vai-va-ly-lung", "/media/2026/12/st-tailor-centre-pleat-at-the-ivory-shirt-yoke.webp", "/media/2026/12/st-tailor-ivory-shirt-back-pleat-as-the-wearer-turns.webp"]
+    ],
+    photoCollectionHeading: ["The ivory pleat at rest and in a turn", "Ly lưng áo màu ngà khi đứng yên và lúc xoay người"],
+    details: [
+      ["The cut below the yoke", "Cách cắt thân sau dưới cầu vai",
+        "On the sage shirt the cloth falls straight from the seam. On the ivory shirt the tailor has folded extra width into one centre pleat. Ask to see a pleat pinned in your chosen cloth. A heavier fabric may stand away from your back.",
+        "Ở sơ mi xanh xám, vải rủ thẳng từ đường ráp cầu vai. Với chiếc áo màu ngà, thợ may xếp phần vải dư thành một ly ở giữa lưng. Hãy nhờ thợ ghim thử ly trên chính loại vải đã chọn. Vải dày có thể làm nếp ly nhô ra khỏi lưng."],
+      ["Try the shirt at a desk", "Thử áo khi ngồi làm việc",
+        "Sit down and reach forward as if typing. If the cloth pulls between your shoulder blades, show the tailor where you feel it. Ask whether a little more width across the back would give you the movement you need without a pleat. If you usually tuck it in, check where the extra fabric gathers above the waistband.",
+        "Ngồi xuống và đưa hai tay ra trước như khi gõ bàn phím. Nếu thấy căng giữa hai bả vai, hãy chỉ cho thợ đúng chỗ đó. Nếu thích lưng trơn, hãy hỏi thợ xem nới thêm một chút ở ngang lưng có đủ để bạn cử động thoải mái không. Nếu thường sơ vin, hãy xem phần vải dư dồn vào đâu phía trên cạp quần."]
+    ],
+    related: ["/san-pham/so-mi-xanh-xam-nep-mo/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/chon-vai-may-do/chon-vai-may-so-mi/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/thu-ao-cho-phien-dich-vien-ngon-ngu-ky-hieu/",
+    section: "fittings",
+    labels: ["A jacket for a sign language interpreter", "Thử áo khoác cho phiên dịch viên ngôn ngữ ký hiệu"],
+    title: "Jacket Fit for Sign Language Interpreters | S.T Tailor",
+    description: "Prepare for a conference jacket fitting by signing a short passage. Check sleeve movement, cuff length and the contrast between hands and clothing.",
+    summary: [
+      "For a sign language interpreter, a useful jacket fitting starts with a short passage signed at a natural pace. These showroom photographs show the folds at the elbow in navy and silver-grey sleeves.",
+      "Khi thử áo khoác dự hội nghị, phiên dịch viên ngôn ngữ ký hiệu có thể bắt đầu bằng cách dịch một đoạn ngắn với tốc độ quen thuộc. Hai ảnh tại nhà may cho thấy nếp vải ở khuỷu tay trên áo màu navy và xám bạc."
+    ],
+    views: [
+      ["tay-ao-khi-co-khuyu", "/media/2026/12/st-tailor-navy-jacket-sleeve-with-elbow-bent.webp"],
+      ["nep-vai-o-khuyu-tay", "/media/2026/12/st-tailor-silver-grey-suit-sleeve-bent-above-a-pocket.webp"]
+    ],
+    photoCollectionHeading: ["A second view in silver grey", "Góc nhìn khác trên tay áo xám bạc"],
+    details: [
+      ["Follow the cuff through a whole phrase", "Quan sát cổ tay áo khi dịch trọn câu",
+        "Wear the shirt or top you will use at the conference. Sign a familiar passage while the tailor watches from the side. If the cuff brushes your palm or you feel the jacket pull across your back, repeat that phrase slowly. Let the tailor see both wrists before deciding on sleeve length.",
+        "Mặc chiếc sơ mi hoặc áo trong bạn sẽ dùng tại hội nghị. Hãy dịch một đoạn quen thuộc bằng ngôn ngữ ký hiệu để thợ quan sát từ bên cạnh. Nếu cổ tay áo chạm lòng bàn tay hoặc thân sau bị kéo căng, hãy dịch chậm lại đúng câu đó. Để thợ quan sát cả hai cổ tay trước khi chốt chiều dài tay áo."],
+      ["Check the view from the audience", "Nhìn từ phía khán giả",
+        "Have the tailor hold a plain cloth sample against your chest while you sign. Repeat with a second colour. Ask a colleague which makes your hands easier to follow. For a broadcast, ask the production team to check the full outfit in the frame they will use, including any badge or lanyard.",
+        "Khi bạn làm ký hiệu, hãy nhờ thợ giữ một mẫu vải trơn trước ngực. Thử lại với một màu khác rồi hỏi đồng nghiệp xem màu nào giúp họ theo dõi cử động tay dễ hơn. Nếu chương trình có ghi hình, hãy nhờ nhóm quay phim kiểm tra cả bộ trang phục trong khung hình dự kiến, kể cả thẻ tên và dây đeo."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/cham-soc-khach-hang/thu-do-khi-ngoi/thu-ao-voi-the-hoi-nghi/", "/du-an/thu-mang-set-voi-tay-ao-khoac/", "/dich-vu/suit-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/tui-an-trong-duong-suon/",
+    section: "womenswear",
+    labels: ["Planning a hidden pocket in an embroidered dress", "Chọn chỗ may túi ẩn ở sườn đầm thêu"],
+    title: "A Concealed Side Pocket for an Embroidered Dress | S.T Tailor",
+    description: "Use the embroidered peach dress to plan a hidden side pocket. Choose the opening by hand position and test how the skirt hangs with a phone inside.",
+    summary: [
+      "On this peach dress, the embroidered branch falls to one side of the skirt. If you would like a hidden pocket in a similar dress, bring your phone or cardholder to the first fitting.",
+      "Trên chiếc đầm màu đào, nhành lá thêu buông lệch về một bên chân váy. Nếu muốn may túi ẩn cho một chiếc đầm tương tự, hãy mang điện thoại hoặc ví đựng thẻ đến buổi thử đầu tiên."
+    ],
+    views: [
+      ["dam-mau-dao-va-ao-khoac-xam", "/media/2026/12/st-tailor-peach-dress-leaf-trail-towards-hem.webp"],
+      ["dam-mau-dao-theu-la", "peach-dress-embroidered-leaves", "peach-dress-skirt-embroidery"]
+    ],
+    photoCollectionHeading: ["The space beside the embroidered leaves", "Khoảng vải trơn bên nhành lá thêu"],
+    details: [
+      ["Mark the opening at a natural height", "Chọn độ cao miệng túi vừa tầm tay",
+        "Relax your arms, then bend one elbow as if to slip a hand into a pocket. The tailor can mark the opening there and check the distance to the nearest leaf. If the design calls for a side zip, decide which side you use more often before placing either opening.",
+        "Thả lỏng hai tay rồi gập một bên khuỷu tay như khi cho tay vào túi. Thợ có thể đánh dấu miệng túi tại đó và xem còn cách chiếc lá gần nhất bao xa. Nếu đầm có khóa kéo bên sườn, hãy chọn bên thuận tay lấy đồ trước khi định vị cả túi lẫn khóa."],
+      ["Compare a card and a phone", "Thử lần lượt với thẻ và điện thoại",
+        "Ask whether the tailor can baste a sample pocket into the seam. Try a card first, then your phone in its case. Walk a few steps and watch the hem. If the weight draws the leaves to one side or lowers the hem, a shallow card pocket may suit the dress better.",
+        "Hãy hỏi thợ có thể may lược một chiếc túi vào đường sườn để thử không. Đặt thẻ vào trước, sau đó thử với điện thoại còn nguyên ốp. Đi vài bước và nhìn lai đầm. Nếu sức nặng kéo nhành lá lệch sang một bên hoặc làm lai trễ xuống, một chiếc túi nông vừa đủ đựng thẻ có thể hợp với đầm hơn."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/chon-vai-suit-di-phong-van/",
+    section: "craft-and-style",
+    labels: ["Choosing suit cloth for a job interview", "Chọn vải may suit đi phỏng vấn"],
+    title: "Choosing Suit Cloth for a Job Interview | S.T Tailor",
+    description: "Compare grey pinstripes and dark swatches in the Vitale Barberis Canonico Perennial book with a shirt and tie you could wear to a job interview.",
+    summary: [
+      "Bring your interview shirt when you choose a suit at S.T Tailor in Ho Chi Minh City. In the Perennial book from Vitale Barberis Canonico, a grey pinstripe sits beneath a stack of darker swatches. Try both against your collar.",
+      "Khi đến S.T Tailor tại TP. Hồ Chí Minh chọn vải may suit, hãy mang theo chiếc sơ mi bạn định mặc đi phỏng vấn. Trong sổ Perennial của Vitale Barberis Canonico, dưới xấp mẫu vải sẫm màu là một mẫu xám sọc mảnh. Thử đặt từng mẫu cạnh cổ sơ mi."
+    ],
+    views: [
+      ["chon-vai-tu-so-mau-perennial", "/media/2026/12/st-tailor-layered-blue-and-grey-vbc-swatches.webp"],
+      ["ao-khoac-than-chi-so-mi-hong-ca-vat", "charcoal-jacket-pink-shirt-patterned-tie-angle"]
+    ],
+    photoCollectionHeading: ["A charcoal jacket with a pale pink shirt", "Áo khoác xám than phối sơ mi hồng nhạt"],
+    details: [
+      ["How the stripes look across a desk", "Sọc vải nhìn từ bên kia bàn phỏng vấn",
+        "Lay the swatch over one side of your shirt collar to show roughly the width of a lapel. Ask the tailor to hold the two together across the table. The fine stripes may all but disappear at that distance. If you want them to show, compare a second stripe with more space between the lines.",
+        "Đặt mẫu vải cạnh một bên cổ sơ mi, để lộ một dải rộng bằng ve áo. Nhờ thợ cầm cả áo lẫn mẫu vải ở phía bên kia bàn. Từ khoảng cách ấy, những sọc mảnh có thể gần như chìm hẳn vào nền vải. Nếu thích sọc rõ hơn, hãy thử một mẫu có khoảng cách giữa các đường kẻ rộng hơn."],
+      ["Try the tie you already own", "Phối thử với cà vạt có sẵn",
+        "In a separate showroom example, a geometric tie stands out against a pale pink shirt and a charcoal jacket. If your tie has a strong pattern, lay it over the shirt and slide the grey stripe alongside. Exchange the stripe for a dark plain swatch and see which combination you would wear again to work.",
+        "Ở một mẫu phối khác tại nhà may, cà vạt họa tiết hình học nổi bật trên nền sơ mi hồng nhạt và áo khoác xám than. Nếu cà vạt của bạn có họa tiết đậm, hãy đặt lên sơ mi rồi đưa mẫu xám sọc vào bên cạnh. Thay bằng mẫu trơn sẫm màu và xem cách phối nào bạn muốn mặc đi làm sau này."]
+    ],
+    related: ["/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/", "/chon-vai-may-do/vai-len-y/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/thu-vai-soc-khi-hop-truc-tuyen/", "/cam-nang-may-do/buoi-tu-van-dau-tien/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/suit-ba-manh-xam-bac/mac-lai-suit-cuoi-khi-di-lam/",
+    section: "suits-and-jackets",
+    labels: ["Wearing a wedding suit to work", "Phối lại suit cưới để đi làm"],
+    title: "How to Wear a Silver-Grey Wedding Suit to Work | S.T Tailor",
+    description: "Plan a second use for a wedding suit. Compare a silver-grey three-piece with a navy blazer and grey trousers, then check the waist and hem with work shoes.",
+    summary: [
+      "If you are choosing a three-piece wedding suit, bring your work blazer to the fitting. The fine ridges on this silver-grey cloth catch the light. A few steps back from the mirror will tell you how those trousers look against navy.",
+      "Nếu định may suit cưới ba mảnh, bạn hãy mang chiếc blazer thường mặc đi làm đến buổi thử. Những đường gân nhỏ trên nền vải xám bạc này bắt sáng. Lùi vài bước trước gương để xem quần xám lên màu thế nào khi phối với áo navy."
+    ],
+    views: [
+      ["hai-kieu-det-tren-ao-xam", "/media/2026/12/st-tailor-silver-jacket-chest-pocket.webp"],
+      ["ao-khoac-tu-dung-den-ngoi", "blue-double-breasted-blazer-side-fitting", "navy-blazer-fitting-hand-in-trouser-pocket"]
+    ],
+    photoCollectionHeading: ["Grey trousers with two blue blazers", "Quần xám phối với hai chiếc blazer xanh"],
+    details: [
+      ["Take off the waistcoat", "Thử bỏ áo ghi-lê",
+        "The pointed fronts of a waistcoat cover the trouser fastening. For work, tuck in your usual shirt and look at the waistband on its own. If you wear a belt, decide before cutting whether to include loops. Try the buckle under the waistcoat as well, so the wedding outfit still lies flat.",
+        "Hai vạt nhọn của ghi-lê che phần cài cạp quần. Để thử cách mặc đi làm, hãy sơ vin chiếc sơ mi quen thuộc và xem riêng phần cạp. Nếu thường đeo thắt lưng, bạn nên quyết định có may đỉa quần hay không trước khi cắt vải. Thử cả mặt khóa dưới ghi-lê để xem hai vạt có còn nằm phẳng không."],
+      ["Walk in both pairs of shoes", "Đi thử với cả hai đôi giày",
+        "The two showroom fittings below show blue blazers with grey trousers. Try the same pairing with your work shoes. If you change from wedding lace-ups to lower loafers, turn sideways and compare the fold over the instep. Ask the tailor to pin one leg at a second length before finishing the hems.",
+        "Ở hai buổi thử trong ảnh dưới đây, khách phối blazer xanh với quần xám. Hãy thử cách phối này cùng đôi giày đi làm của bạn. Khi đổi từ giày buộc dây ngày cưới sang giày lười thấp hơn, hãy đứng nghiêng để so nếp gấp trên mu giày. Trước khi lên lai, bạn có thể nhờ thợ ghim một bên ống ở độ dài khác để dễ so sánh."]
+    ],
+    related: ["/san-pham/suit-ba-manh-xam-bac/", "/san-pham/quan-tay-xam-bac/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/thu-ao-cho-nhiep-anh-gia/",
+    section: "client-work",
+    labels: ["Fitting a jacket for a wedding photographer", "Thử áo khoác cho nhiếp ảnh gia chụp cưới"],
+    title: "A Suit Jacket for a Wedding Photographer | S.T Tailor",
+    description: "Bring a camera and strap to your jacket fitting. Check the shoulder as you turn the camera upright and the pocket opening when you reach for a spare card.",
+    summary: [
+      "At S.T Tailor, a client in charcoal went down on one knee to photograph his friend on a phone. With a camera at eye level, a wedding photographer also needs room to lift one elbow and turn the camera upright.",
+      "Tại S.T Tailor, một vị khách mặc suit xám than quỳ một gối để chụp ảnh bạn bằng điện thoại. Khi đưa máy ảnh lên ngang mắt, người chụp ảnh cưới còn cần đủ khoảng rộng ở vai áo để nâng khuỷu tay và xoay máy theo chiều dọc."
+    ],
+    views: [
+      ["kiem-tra-do-ru-cua-tay-ao", "/media/2026/12/st-tailor-rounded-navy-shoulder-seam-in-close-view.webp"],
+      ["suit-xam-than-ca-vat-navy", "/media/2026/12/st-tailor-charcoal-suit-and-tie-behind-the-camera.webp"]
+    ],
+    photoCollectionHeading: ["A low angle in the showroom", "Góc máy thấp tại nhà may"],
+    details: [
+      ["Turn from landscape to portrait", "Xoay máy từ khung ngang sang khung dọc",
+        "Bring the camera and strap you use on the wedding day. Put the strap in its usual position, focus on a point in the room and turn the camera upright. Ask the tailor to watch the seam at the top of the raised sleeve. If the jacket pulls, try again without the strap to see whether the strain eases.",
+        "Mang theo máy ảnh và dây đeo bạn thường dùng suốt buổi chụp cưới. Đeo dây như mọi khi, lấy nét vào một điểm trong phòng rồi xoay máy theo chiều dọc. Nhờ thợ quan sát đường tra tay ở bên vai vừa nâng lên. Nếu thấy áo bị kéo căng, hãy tháo dây rồi thử lại xem có dễ cử động hơn không."],
+      ["Reach for a spare memory card", "Thử lấy thẻ nhớ dự phòng",
+        "Keep the camera in one hand and take a small card case from your pocket with the other. If the strap crosses the opening, try the opposite side. Check that you can close the pocket again with one hand before deciding where the tailor should put it.",
+        "Một tay giữ máy, tay kia lấy hộp đựng thẻ nhớ ra khỏi túi áo. Nếu dây đeo chắn ngang miệng túi, hãy thử bên còn lại. Trước khi chọn chỗ may túi, hãy xem bạn có thể đóng túi lại bằng một tay không."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/hai-nguoi-ban-hai-bo-suit/do-rong-ong-quan-khi-gap-goi/", "/du-an/thu-tui-trong-ao-khoac/", "/cam-nang-may-do/kiem-tra-phom-suit/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/dam-mau-dao-theu-la/thu-ao-khoac-ngoai-dam-tay-ngan/",
     section: "womenswear",
     labels: ["A jacket over a short-sleeved dress", "Thử áo khoác ngoài đầm tay ngắn"],

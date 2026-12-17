@@ -22,7 +22,7 @@ if (showroomMap) {
   // Keep the same pin, zoom and pan when enlarging the map. The contact
   // page and the directions links remain independent of fullscreen support.
   const mapPanel = showroomMap.closest("#st-showroom-map");
-  if (mapPanel && document.fullscreenEnabled && mapPanel.requestFullscreen) {
+  if (mapPanel) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "st-map-size";
@@ -31,23 +31,36 @@ if (showroomMap) {
     vi.lang = "vi";
     let expanded = false;
     function syncMapSize() {
-      const active = document.fullscreenElement === mapPanel;
+      const active = document.fullscreenElement === mapPanel || mapPanel.hasAttribute("data-enlarged");
+      button.setAttribute("aria-expanded", String(active));
       vi.textContent = active ? "Thu nhỏ bản đồ" : "Phóng to bản đồ";
       button.replaceChildren(active ? "Return to directions" : "Enlarge map", vi);
       if (expanded !== active) button.focus({ preventScroll: true });
       expanded = active;
     }
+    function resizeInPlace(large) {
+      mapPanel.toggleAttribute("data-enlarged", large);
+      syncMapSize();
+      // The iframe keeps its pan and zoom. Keep the return button visible.
+      button.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
     button.addEventListener("click", async () => {
-      try {
-        if (document.fullscreenElement === mapPanel) await document.exitFullscreen();
-        else await mapPanel.requestFullscreen();
-      } catch {
-        // Embedded browsers can deny the request despite exposing the API.
-        if (!document.fullscreenElement) {
-          button.remove();
-          document.getElementById("st-showroom-pin")?.focus();
-        }
+      if (mapPanel.hasAttribute("data-enlarged")) return resizeInPlace(false);
+      if (document.fullscreenElement === mapPanel) {
+        await document.exitFullscreen().catch(syncMapSize);
+        return;
       }
+      if (!document.fullscreenEnabled || !mapPanel.requestFullscreen) return resizeInPlace(true);
+      try {
+        await mapPanel.requestFullscreen();
+      } catch {
+        if (!document.fullscreenElement) resizeInPlace(true);
+      }
+    });
+    mapPanel.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.isComposing || !mapPanel.hasAttribute("data-enlarged")) return;
+      event.preventDefault();
+      resizeInPlace(false);
     });
     syncMapSize();
     showroomMap.after(button);
@@ -245,6 +258,10 @@ if (directoryFinder) {
     "/dich-vu/trang-phuc-nam/": "menswear men mens suits mens tailoring đồ nam vest nam may đo nam quần áo nam",
     "/dich-vu/trang-phuc-nu/": "womenswear women womens suits ladies tailoring đồ nữ vest nữ may đo nữ quần áo nữ",
     "/du-an/trang-phuc-hoi-nghi/": "asean conference government national meetings hoi nghi dong phuc dai bieu",
+    "/du-an/trang-phuc-hoi-nghi/thu-ao-cho-phien-dich-vien-ngon-ngu-ky-hieu/": "sign language interpreter jacket sleeve movement áo phiên dịch viên ngôn ngữ ký hiệu cử động tay",
+    "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/chon-vai-suit-di-phong-van/": "job interview suit cloth first job wool vải len mặc đi phỏng vấn xin việc",
+    "/san-pham/dam-mau-dao-theu-la/tui-an-trong-duong-suon/": "side seam pocket dress hidden pockets túi sườn đầm túi giấu trong váy",
+    "/san-pham/suit-ba-manh-xam-bac/mac-lai-suit-cuoi-khi-di-lam/": "wedding suit office work mặc lại vest cưới đi làm",
     "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/": "vbc perennial italian suiting wool len Ý vải Ý",
     "/lien-he/": "opening hours open today showroom address phone walking directions bus transit public transport map appointment whatsapp zalo email giờ mở cửa địa chỉ số điện thoại đặt lịch bản đồ xe buýt 258 Lê Thánh Tôn Tân Định",
     "/lien-he/loi-vao-nha-may/": "entrance street front door stairs loi vao cau thang",
@@ -436,6 +453,11 @@ if (toggle && nav) {
   };
 
   toggle.addEventListener("click", () => setOpen(!isOpen()));
+  // The back/forward cache may restore a page left via the system back
+  // button with its phone menu open. Return to the unobstructed page.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted && isOpen()) setOpen(false, nav.contains(document.activeElement));
+  });
   links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
 
   document.addEventListener("click", (event) => {

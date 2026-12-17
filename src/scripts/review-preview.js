@@ -154,6 +154,11 @@ if (reviewFrame) {
   };
   const bindReviewFrame = () => {
     reviewFrame.addEventListener("load", requestReviewStatus);
+    // If the embedded document itself fails, keep the permanent listing
+    // usable immediately. A superseded frame must never clear a later retry.
+    reviewFrame.addEventListener("error", event => {
+      if (event.currentTarget === reviewFrame && !reviewsReady && reachedReviewPreview) showReviewUnavailable();
+    });
     reviewFrame.addEventListener("blur", refreshReviewVisibility);
   };
   bindReviewFrame();

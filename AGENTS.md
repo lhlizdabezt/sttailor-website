@@ -39,3 +39,4 @@
 - For the Contact map, open the direct anchor and follow the link from the address. Verify that both use the original iframe and pin. Check the bilingual driver note with scripts disabled. For Tripadvisor, test shortened words, with and without Vietnamese accents, against a competing complete word.
 - When changing showcase frames, compare the displayed proportions with the source dimensions before the cover downloads. Keep consistent card sizes in the listings. On the phone menu, test arrow keys from the toggle and check focus when the layout changes.
 - Block analytics during bulk Edge visits and manual review tours. Use a separate, limited measurement check for GA4, Clarity and Meta events.
+- With the phone menu open, tap above a page link outside the menu and check that the tap only dismisses the menu. Test map enlargement with fullscreen available and unavailable. Keep the same map and zoom when returning to directions.

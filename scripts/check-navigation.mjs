@@ -32,7 +32,10 @@ function navigation(mobile) {
   };
   runInNewContext(source, {
     document,
-    window: { matchMedia: () => viewport, location: { pathname: "/" } },
+    window: {
+      matchMedia: () => viewport, location: { pathname: "/" },
+      addEventListener(type, handler) { listeners[`window:${type}`] = handler; }
+    },
     Element: class Element {}
   });
   return {
@@ -40,6 +43,7 @@ function navigation(mobile) {
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
+    restore: (persisted) => listeners["window:pageshow"]({ persisted }),
     arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
     shortcut: () => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", preventDefault() {} })),
     resize(matches, beforeChange) {
@@ -49,6 +53,21 @@ function navigation(mobile) {
     }
   };
 }
+
+test("a restored phone menu closes and returns focus only from its links", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.other.focus();
+  menu.restore(false);
+  assert.equal(menu.nav.inert, false);
+  menu.restore(true);
+  assert.equal(menu.nav.inert, true);
+  assert.equal(menu.activeElement, menu.toggle);
+  const desktop = navigation(false);
+  desktop.link.focus();
+  desktop.restore(true);
+  assert.equal(desktop.activeElement, desktop.link);
+});
 
 test("arrow navigation and resizing keep focus on a visible control", () => {
   for (const key of ["ArrowUp", "ArrowDown"]) {

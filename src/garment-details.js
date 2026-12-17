@@ -1,5 +1,121 @@
 const studies = [
   {
+    route: "/du-an/chi-tiet-theu-va-jacquard/khan-vang-hay-hoa-tiet-cung-tong/",
+    section: "craft-and-style",
+    album: "occasionwear",
+    labels: ["A gold pocket square or a tonal weave?", "Khăn túi ngực vàng hay hoa văn cùng tông?"],
+    title: "Gold Pocket Square or Tonal Jacquard for Dinner? | S.T Tailor",
+    description: "Compare a gold pocket square on a navy blazer with the quiet pattern of charcoal jacquard. See which detail catches the eye across a dinner table.",
+    summary: ["At dinner, most of the jacket below the chest disappears behind the table. A pocket square stays in view. On a jacquard jacket, the pattern across the shoulders and chest can catch the eye just as easily.", "Khi ngồi vào bàn tiệc, phần lớn thân áo từ ngực trở xuống khuất sau mép bàn. Khăn túi ngực vẫn hiện rõ. Với áo có hoa văn, người đối diện cũng dễ thấy nhất phần vải ở vai và ngực."],
+    details: [
+      ["A small area of gold",
+        "Một khoảng vàng nhỏ",
+        "Here the lapel hides part of the square when viewed from the side. Sit opposite a mirror and turn as if speaking to the person next to you. Adjust the folds until a little gold remains visible from both seats.",
+        "Nhìn nghiêng, ve áo che một phần khăn. Hãy ngồi trước gương rồi quay sang như khi trò chuyện với người bên cạnh. Chỉnh các nếp khăn để từ hai góc nhìn đều thấy một chút màu vàng."],
+      ["The pattern in the cloth",
+        "Hoa văn ngay trên mặt vải",
+        "On the charcoal jacquard, the motif is easiest to follow just above the horizontal seam. Hold a generous swatch across your chest in warm light. A plain shirt beside it will help you judge how much of the design you want to see.",
+        "Trên vải jacquard xám than, hoa văn hiện rõ nhất ngay phía trên đường may ngang. Thử đặt một mẫu vải lớn ngang ngực dưới ánh đèn ấm. Đặt thêm sơ mi trơn bên cạnh để xem bạn muốn hoa văn nổi bật đến mức nào."]
+    ],
+    related: ["/du-an/chi-tiet-theu-va-jacquard/", "/du-an/phoi-khan-tui-nguc/nep-khan-vang-va-mieng-tui/", "/du-an/chi-tiet-theu-va-jacquard/hoa-tiet-cung-tong-tren-nen-than/", "/san-pham/blazer-xanh-hai-hang-khuy/"],
+    photoCollectionHeading: ["Gold above a pocket and a motif above a seam", "Khăn vàng trên miệng túi và hoa văn sát đường may"],
+    photos: [
+      ["/media/2026/12/st-tailor-golden-folds-over-a-navy-breast-pocket-in-profile.webp",
+        "Side view of a navy blazer with folded gold cloth rising above the breast pocket beside the lapel.",
+        "Nhìn nghiêng, các nếp khăn vàng nhô lên khỏi túi ngực, sát bên ve áo blazer xanh navy."],
+      ["/media/2026/12/st-tailor-dark-woven-pattern-above-a-horizontal-seam.webp",
+        "Fine diagonal lines and a darker woven motif meet a horizontal seam on charcoal jacquard.",
+        "Những đường chéo mảnh và hoa văn dệt sẫm màu chạy đến đường may ngang trên nền jacquard xám than."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-den-lot-do/do-rong-ve-ao-va-do-ru-tay-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["The width of a black lapel and the fall of the sleeve", "Bản ve và độ rủ của tay áo khoác đen"],
+    title: "Black Jacket Lapel Width and Sleeve Drape | S.T Tailor",
+    description: "Use a white shirt to judge the width of a black jacket lapel. At your fitting, see where the sleeve settles when you lower your arm after a handshake.",
+    summary: ["A white shirt makes the inner edge of a black lapel easy to see. Along the sleeve, a narrow band of reflected light shows where the cloth turns. Both details are easier to judge with your arms relaxed.", "Sơ mi trắng làm nổi rõ mép trong của ve áo khoác đen. Trên tay áo, một dải sáng mảnh cho thấy chỗ vải uốn cong. Khi buông tay tự nhiên, bạn sẽ dễ quan sát cả hai chi tiết này."],
+    details: [
+      ["How much shirt is visible?",
+        "Phần sơ mi lộ ra",
+        "Fasten the jacket over the shirt you plan to wear. If you usually wear a tie, put it on. Tell the tailor whether you prefer a sliver of white on each side of the tie or a wider opening. The lapel roll and the fastening point both affect that space.",
+        "Cài khuy áo khoác bên ngoài chiếc sơ mi bạn định mặc. Nếu thường đeo cà vạt, hãy thắt thử. Cho thợ biết bạn thích khoảng trắng hẹp hay rộng hai bên cà vạt. Độ cuộn của ve và vị trí khuy cài đều ảnh hưởng đến khoảng này."],
+      ["After a handshake",
+        "Sau khi bắt tay",
+        "Reach out to shake hands, then lower your arm without smoothing the sleeve. The two fingertips in the photograph show how little pressure it takes to make a fold. If a crease stays in place, let the tailor see it before you straighten the cloth.",
+        "Đưa tay ra bắt tay rồi buông xuống, giữ nguyên tay áo. Trong ảnh, chỉ cần hai đầu ngón tay chạm nhẹ là vải đã tạo nếp. Nếu nếp gấp vẫn còn khi bạn hạ tay, hãy để thợ xem trước khi vuốt phẳng."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-den-lot-do/tam-tay-khi-cai-khuy-eo/", "/du-an/duong-cat-va-chi-tiet-may/kiem-tra-do-ru-cua-tay-ao/", "/du-an/phoi-ca-vat-hoa-tiet/khoang-so-mi-giua-ca-vat-va-ve-ao/"],
+    photoCollectionHeading: ["A lapel against white and a fold in black cloth", "Ve áo trên nền trắng và nếp gấp trên vải đen"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-lapel-held-against-white-shirt-buttons.webp",
+        "A hand spans the black lapel beside two buttons on the white shirt beneath the jacket.",
+        "Bàn tay ướm ngang bản ve áo khoác đen, bên cạnh hai chiếc khuy trên sơ mi trắng mặc bên trong."],
+      ["/media/2026/12/st-tailor-fingertips-lifting-a-fold-of-black-sleeve.webp",
+        "Two fingertips draw a narrow fold in the black sleeve, with the jacket front beyond it.",
+        "Hai đầu ngón tay tạo một nếp gấp nhỏ trên tay áo đen, phía sau là thân trước áo khoác."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/van-vai-tai-mep-ve-va-duong-chiet/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["How the weave changes at a lapel and a dart", "Vân vải ở mép ve và đường chiết"],
+    title: "Suit Cloth at the Lapel Edge and Front Dart | S.T Tailor",
+    description: "Follow the diagonal grain at a dark lapel and the small raised weave beside a navy pocket. Compare the two textures on a fold and on a flat swatch.",
+    summary: ["The first photograph shows fine lines crossing the chest at a different angle from those on the lapel. In the second, a small repeating texture makes the dart above the pocket almost disappear.", "Trong ảnh đầu, những đường vân mảnh trên ngực áo chạy khác hướng với vân trên ve. Ở ảnh sau, các mắt dệt nhỏ lặp đều khiến đường chiết phía trên túi gần như chìm vào mặt vải."],
+    details: [
+      ["Fold the sample on a slant",
+        "Gấp chéo mẫu vải",
+        "Fold one corner of a dark swatch back towards the middle. Run a finger along the ridge and watch how the narrow lines on either side meet. On this jacket a row of tiny stitches follows the angle below the notch.",
+        "Gấp một góc mẫu vải sẫm màu vào giữa. Đưa đầu ngón tay dọc nếp gấp và nhìn cách các đường vân ở hai bên gặp nhau. Trên chiếc áo này, hàng chỉ nhỏ chạy theo mép ve ngay dưới góc chữ K."],
+      ["Find the dart from the pocket",
+        "Tìm đường chiết từ miệng túi",
+        "Start at the upper edge of the navy hip pocket and look straight up. The seam is easiest to spot just above the pocket, where a slight shadow follows the line of the stitching. If you like this effect, ask to see a finished jacket in a similar weave alongside the flat sample.",
+        "Từ mép trên túi hông áo navy, hãy nhìn dọc lên trên. Đường chiết dễ thấy nhất ngay trên miệng túi, nơi có một vệt bóng nhẹ chạy dọc đường may. Nếu thích cách đường chiết hòa vào nền vải, bạn có thể nhờ thợ đặt một chiếc áo có vân dệt tương tự bên cạnh mẫu vải phẳng."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/duong-cat-va-chi-tiet-may/duong-chiet-va-tui-vien-doi/", "/san-pham/blazer-xanh-hai-hang-khuy/tu-khuy-ao-den-tui-hong/", "/du-an/thu-vien-vai/van-vai-tren-vai-va-tay-ao/"],
+    photoCollectionHeading: ["Stitches at the notch and a dart above the pocket", "Mũi chỉ ở góc ve và đường chiết phía trên túi"],
+    photos: [
+      ["/media/2026/12/st-tailor-stitches-below-the-notch-of-a-dark-lapel.webp",
+        "Small stitches trace the notch of a dark lapel where the fine diagonal weave turns across the fold.",
+        "Mũi chỉ nhỏ men theo góc ve chữ K trên áo sẫm màu, nơi vân chéo mảnh đổi hướng qua nếp gấp."],
+      ["/media/2026/12/st-tailor-navy-blazer-weave-where-dart-meets-pocket.webp",
+        "The vertical dart on a navy blazer meets the sloping edge of the hip pocket in a field of small woven loops.",
+        "Đường chiết dọc trên blazer xanh navy gặp mép túi hông hơi nghiêng giữa những mắt dệt nhỏ."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-mau-cat-ve-chu-k/chon-so-mi-trang-hay-hong-nhat/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["White or pale pink with a sand jacket?", "Chọn sơ mi trắng hay hồng nhạt cho áo khoác màu cát?"],
+    title: "White or Pale Pink Shirt with a Sand Jacket | S.T Tailor",
+    description: "Compare a sand jacket with white and pale pink shirts. Use the collar, front pleats and visible cuff to decide which combination to wear to a daytime event.",
+    summary: ["On the rail, a white collar separates a pale pink shirt from the warm sand of the jacket. The darker flecks in the lapel stand out beside the white. The pink makes the change in colour gentler.", "Trên thanh treo, cổ sơ mi trắng nằm giữa sơ mi hồng nhạt và áo khoác màu cát ấm. Cạnh màu trắng, những sợi sẫm trên ve áo nổi rõ hơn. Khi đặt cạnh màu hồng nhạt, sắc độ chuyển nhẹ hơn."],
+    details: [
+      ["Begin at the collar",
+        "So màu ở cổ áo",
+        "For a daytime reception, bring both shirts close to a window. Slip each collar under the lapel in turn. With the jacket on, look at how each shade looks next to your face before deciding which shirt to wear.",
+        "Nếu dự tiệc ban ngày, hãy mang cả hai sơ mi đến gần cửa sổ. Lần lượt đặt từng cổ sơ mi dưới ve áo. Khi mặc thử, hãy nhìn màu vải ngay dưới khuôn mặt để chọn chiếc sơ mi hợp với bạn."],
+      ["Separate colour from texture",
+        "Xem riêng màu và vân vải",
+        "The narrow pleats on the white dress shirt cast fine shadows. To compare the colours alone, lay a plain section of each sleeve across the sand cloth. Then check the smaller strip of colour that shows at the cuff.",
+        "Hàng ly nhỏ trên sơ mi lễ phục trắng tạo những vệt bóng mảnh. Muốn so riêng màu sắc, bạn hãy đặt phần tay áo trơn của từng chiếc lên vải màu cát. Sau đó mặc thử để xem khoảng màu nhỏ ở măng sét."]
+    ],
+    related: ["/san-pham/ao-khoac-mau-cat-ve-chu-k/", "/san-pham/ao-khoac-mau-cat-ve-chu-k/van-vai-va-khuy-dong-mau/", "/san-pham/so-mi-le-phuc-xep-ly/so-co-ao-voi-so-mi-soc-hong/", "/san-pham/so-mi-hong-nhat-soc-min/"],
+    photoCollectionHeading: ["Three colours on the rail and a closer look at the pleats", "Ba màu áo trên thanh treo và cận cảnh hàng ly"],
+    photos: [
+      ["/media/2026/12/st-tailor-drawing-a-sand-lapel-beside-two-shirt-collars.webp",
+        "A hand draws a sand jacket forward beside a white collar and a glimpse of pale pink shirt fabric.",
+        "Bàn tay kéo áo khoác màu cát ra trước, bên cạnh cổ sơ mi trắng và một phần thân sơ mi hồng nhạt."],
+      ["/media/2026/12/st-tailor-hand-at-the-shoulder-of-a-white-pleated-shirt.webp",
+        "Fingertips rest on the shoulder of a white shirt beside the narrow pleats that run down the front.",
+        "Những ngón tay đặt lên vai sơ mi trắng, cạnh hàng ly nhỏ chạy dọc thân trước."]
+    ]
+  },
+  {
     route: "/du-an/thu-vien-vai/chon-vai-tu-so-mau-perennial/",
     section: "craft-and-style",
     album: "cloth",

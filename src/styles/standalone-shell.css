@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  background: linear-gradient(106deg, #f1e0b4, #fff6db 24%, #faefcf 52%, #fff5d8 77%, #f4e5bd) #f8eac5;
+  background: linear-gradient(102deg, #f1e0b4, #fff4d2 23%, #fbefd0 52%, #fff3d0 77%, #f3e2b7) #f8eac5;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 1px #fff8e3, inset 0 -4px #f8eac5, inset 0 -5px #a17c4973, 0 4px 14px #35102110;
 }
@@ -295,8 +295,8 @@ main { display: block; width: 100%; overflow: hidden; }
     content: "";
     position: absolute;
     inset-inline-start: calc(clamp(8px, 1.2vw, 16px) / -2);
-    height: 7px;
-    width: 7px;
+    height: 6px;
+    width: 6px;
     top: calc(50% - 4px);
     transform: translateX(-50%) rotate(45deg);
     background: linear-gradient(135deg, #ba945a, #90602f);
@@ -1563,6 +1563,16 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
 
 @media (max-width: 980px) {
   .st-site-header__bar { width: min(100% - 32px, 720px); min-height: 72px; }
+  /* A tap beyond the menu dismisses it without following a link below.
+     Keep the backdrop outside the scrolling list and the original crest. */
+  .nav-is-open .st-site-header::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--st-dynamic-viewport-height);
+    background: #21120fe0;
+    touch-action: none;
+  }
   .st-site-brand { --crest: 72px; }
   .st-nav-toggle {
     display: block;
@@ -1591,10 +1601,10 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     overflow-y: auto;
     overscroll-behavior: contain;
     gap: 0 !important;
-    padding: 10px 0 !important;
-    background: linear-gradient(110deg, #f9edcc, #fff7e0 50%, #f8ebc7) #f8ebc7;
+    padding: 12px 0 16px !important;
+    background: linear-gradient(110deg, #f8ebc7, #fff7e0 50%, #f8ebc7) #f8ebc7;
     border-bottom: 1px solid #a17c49;
-    box-shadow: 0 20px 38px rgba(31, 15, 9, .24);
+    box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1615,18 +1625,18 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     position: relative;
     flex-flow: row wrap;
     justify-content: flex-start;
-    align-items: baseline;
+    align-items: center;
     column-gap: clamp(10px, 3vw, 22px);
     transition: color var(--st-control-duration) ease;
   }
   .st-site-nav.is-open a > span:first-child {
-    font-size: clamp(1.125rem, 4.9vw, 1.25rem);
-    letter-spacing: .08em;
+    font-size: clamp(1.125rem, 5.2vw, 1.3125rem);
+    letter-spacing: .07em;
   }
   .st-site-nav.is-open a > span[lang="vi"] {
     display: flex;
     align-items: center;
-    gap: clamp(10px, 3vw, 22px);
+    gap: clamp(12px, 4vw, 24px);
     margin-inline-start: auto;
     font-size: 1rem;
   }
@@ -1660,6 +1670,9 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   }
   .st-site-nav a, .st-site-nav a:visited { width: min(calc(100% - 32px), 720px); min-height: 58px; margin: 4px auto; padding: 10px 14px; align-items: flex-start; color: #411e21; text-align: left; }
   .st-site-nav.is-open a:is(:active,:focus-visible) { color: #751933; background-color: #f2e1b6; }
+  @media (min-height: 720px) {
+    .st-site-nav.is-open a { min-height: clamp(60px, 8.6svh, 76px) !important; }
+  }
   @media (max-height: 510px) and (min-width: 610px) {
     .st-site-nav.is-open { display: grid !important; grid-template-columns: 1fr 1fr; }
     .st-site-nav.is-open a:nth-child(2)::before { display: none; }
@@ -2934,7 +2947,7 @@ html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payme
 }
 @media (max-width: 440px) {
   html body #main-content :is(.st-payment-page--focused .st-page-kicker, .st-payment-guide-page .st-guide-kicker) {
-    font-size: clamp(1.45rem, 6.65vw, 1.8rem) !important;
+    font-size: clamp(1.55rem, 7.05vw, 1.9rem) !important;
     padding-inline-start: .5em;
   }
 }
@@ -2964,6 +2977,12 @@ html body #main-content .st-payment-methods__note strong {
   font-weight: 600;
   color: #5a1d2a;
   text-wrap: pretty;
+}
+html body #main-content .st-payment-page--focused .st-payment-methods__note > [lang] > strong {
+  display: block;
+  margin-block-end: .28em;
+  font-size: 1.07em;
+  line-height: 1.48;
 }
 html body #main-content .st-payment-help__links {
   display: grid;
@@ -5081,6 +5100,10 @@ html body #main-content #st-showroom-map:fullscreen > iframe {
 html body #main-content #st-showroom-map:fullscreen > :is(nav, .st-contact-map__skip) { display: none !important; }
 html body #main-content #st-showroom-map:fullscreen > .st-map-size { margin: 0; outline-offset: -5px; }
 html body #main-content #st-showroom-map:fullscreen > .st-map-connection { max-height: 35vh; overflow-y: auto; }
+/* Keep the original interactive map in place on phones without fullscreen. */
+html body #main-content #st-showroom-map[data-enlarged] > iframe {
+  min-height: max(460px, calc(var(--st-small-viewport-height) - 200px)) !important;
+}
 html body #main-content #st-showroom-map:focus-visible,
 html body #main-content #st-showroom-map > iframe:focus,
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview > iframe:focus {
