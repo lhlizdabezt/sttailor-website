@@ -20,7 +20,7 @@ if (showroomMap) {
   const mapPanel = showroomMap.closest("#st-showroom-map");
   if (mapPanel) {
     const revealPin = () => {
-      if (["#st-showroom-map", "#st-showroom-map-directions", "#st-showroom-pin"].includes(location.hash)) loadPin();
+      if (mapPanel.matches(":target") || mapPanel.querySelector(":target")) loadPin();
     };
     // Start loading on activation, before a long scroll reaches the map.
     // Keep native navigation and the original iframe with scripts disabled.
@@ -448,7 +448,24 @@ if (directoryFinder) {
   }
 }
 
+// Match the native fragment target even after Back and Forward. Leave
+// the menu unselected when a visitor arrives without a section link.
+const paymentTopics = document.querySelector(".st-payment-topics");
+if (paymentTopics) {
+  const jumps = paymentTopics.querySelectorAll('a[href^="#"]');
+  function syncPaymentTopic() {
+    for (const jump of jumps) {
+      if (jump.hash === location.hash) jump.setAttribute("aria-current", "location");
+      else jump.removeAttribute("aria-current");
+    }
+  }
+  syncPaymentTopic();
+  window.addEventListener("hashchange", syncPaymentTopic);
+  window.addEventListener("pageshow", syncPaymentTopic);
+}
+
 if (toggle && nav) {
+  const header = toggle.closest(".st-site-header");
   const links = [...nav.querySelectorAll("a")];
   const mobile = window.matchMedia("(max-width: 980px)");
   const editable = (target) => target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
@@ -474,10 +491,14 @@ if (toggle && nav) {
   // Collapse before the browser freezes a history entry. A pageshow-only
   // reset lets the old expanded panel paint briefly on a swipe back.
   window.addEventListener("pagehide", () => {
+    // Cancel a fade already running on a closed panel, too. Its last
+    // visible frame must not survive a swipe back from the next page.
+    if (mobile.matches) header.setAttribute("data-restoring", "");
     if (isOpen()) setOpen(false, nav.contains(document.activeElement));
   });
   window.addEventListener("pageshow", event => {
     if (event.persisted && isOpen()) setOpen(false, nav.contains(document.activeElement));
+    if (event.persisted) header.removeAttribute("data-restoring");
   });
   links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
 

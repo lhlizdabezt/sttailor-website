@@ -87,6 +87,106 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/quan-tay-ca-ro-xam/chon-lai-lat-cho-vai-ca-ro/",
+    section: "shirts-and-trousers",
+    labels: ["Turn-ups on checked trousers", "Lai lật cho quần tây ca rô"],
+    title: "Do Turn-Ups Suit Grey Checked Trousers? | S.T Tailor",
+    description: "Compare a plain hem with a turn-up on grey checked trousers. See how the horizontal stripes fall across the fold and where to set the finished length.",
+    summary: [
+      "A turn-up brings two parts of a check together. On these grey trousers the lines look faint from a distance, yet two dark stripes close together at the top of a fold can look like a band around the ankle.",
+      "Khi lật lai, hai phần của ô ca rô nằm sát nhau. Nhìn từ xa, các đường kẻ trên quần tây xám khá mờ. Nhưng nếu hai sọc sẫm nằm gần nhau ngay mép trên của nếp lật, chúng có thể tạo thành một dải ngang mắt cá chân."
+    ],
+    views: [
+      ["treo-quan-bang-kep-hoac-thanh-ngang", "/media/2026/12/st-tailor-grey-checked-trousers-on-a-clip-hanger.webp"],
+      ["duong-may-doc-ong-quan", "/media/2026/12/st-tailor-seam-on-charcoal-checked-trouser-leg.webp"]
+    ],
+    photoCollectionHeading: ["The check beside a charcoal trouser seam", "Ô ca rô cạnh đường may trên ống quần xám than"],
+    details: [
+      ["Try the fold on a swatch", "Gấp thử trên mẫu vải",
+        "Before cutting, fold the cloth back on itself with the right side visible. Slide the top edge of the turn-up a little higher. Watch the gap between the last stripe on the fold and the first stripe above it. A small change in depth may be enough to keep the spacing even.",
+        "Trước khi cắt, hãy nhờ thợ gấp thử phần lai sao cho mặt phải của vải quay ra ngoài. Nâng mép trên của nếp lật lên một chút rồi nhìn khoảng cách giữa sọc cuối trên nếp lật và sọc ngay phía trên. Đôi khi chỉ cần đổi nhẹ độ cao của nếp lật là các sọc đã cách đều nhau."],
+      ["Compare both hems over the same shoes", "Thử hai kiểu lai với cùng một đôi giày",
+        "At the fitting, ask for a plain hem on one leg and a temporary turn-up on the other. Keep the bottom edges at the same height so you can judge the pattern. If you choose turn-ups, check both folds from the front before the tailor trims the spare cloth.",
+        "Khi thử quần, hãy nhờ thợ ghim lai thẳng ở một ống và lai lật ở ống còn lại. Để hai mép dưới ngang nhau cho dễ so họa tiết. Nếu chọn lai lật, hãy nhìn chính diện cả hai ống trước khi thợ cắt bớt phần vải dư."]
+    ],
+    related: ["/san-pham/quan-tay-ca-ro-xam/", "/san-pham/suit-nau-nhat-lai-lat/nep-lat-tren-giay-buoc-day/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-quan-mau-vang-kem/thu-vong-nach-dam-khong-tay/",
+    section: "womenswear",
+    labels: ["The armhole of a sleeveless wrap dress", "Vòng nách đầm quấn không tay"],
+    title: "Fitting the Armholes of a Sleeveless Dress | S.T Tailor",
+    description: "Tie the champagne wrap dress at your usual waist, then test the front and back of each armhole. See how a small shoulder adjustment affects the neckline.",
+    summary: [
+      "The cloth tie on this champagne dress draws the front diagonally across the body. Start by tying it as you would for dinner. Pulling it tighter to close a gap at the armhole can shift both the collar and the waist.",
+      "Đai vải kéo vạt trước của chiếc đầm màu vàng kem này chéo qua thân người. Khi thử, bạn hãy thắt đai như lúc đi tiệc. Nếu siết đai để mép vòng nách ôm hơn, cả cổ đầm lẫn đường eo có thể xê dịch."
+    ],
+    views: [
+      ["dam-quan-mau-vang-kem", "/media/2026/12/st-tailor-champagne-wrap-dress.webp"],
+      ["chi-tiet-theu-va-jacquard", "pale-sleeveless-top-embroidered-detail"]
+    ],
+    photoCollectionHeading: ["Embroidery near the armhole of a sleeveless top", "Họa tiết thêu gần vòng nách áo không tay"],
+    details: [
+      ["Where does the edge lift?", "Mép vải hở ở đâu?",
+        "Rest your arms at your sides. Look for a gap near the front of the shoulder, then reach across the table for a glass. Ask the tailor to watch whether the back edge presses into your arm or the whole side of the dress rises. Point to the spot where you feel it first.",
+        "Thả lỏng hai tay dọc thân người. Xem mép vải phía trước vai có hở không rồi vươn tay lấy ly trên bàn. Nhờ thợ quan sát xem mép sau vòng nách có cấn vào tay hay cả bên sườn đầm bị kéo lên. Hãy chỉ chỗ bạn cảm thấy vướng đầu tiên."],
+      ["Check the collar after pinning", "Xem lại cổ đầm sau khi ghim vai",
+        "If the tailor pins up the shoulder, check where the collar now turns and where the tie meets your waist. Sit down and reach again. On an embroidered design, mark the final curve before placing a motif as close to the edge as the one on the pale top below.",
+        "Nếu thợ ghim thu vai, hãy xem lại điểm gập của cổ đầm và vị trí đai so với eo. Ngồi xuống rồi với tay lần nữa. Với mẫu có thêu, nên xác định đường cong vòng nách trước khi bố trí họa tiết sát mép như trên chiếc áo sáng màu bên dưới."]
+    ],
+    related: ["/san-pham/dam-quan-mau-vang-kem/vi-tri-that-dai-va-nep-vat/", "/cam-nang-may-do/thu-dam-va-chan-vay/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/thu-ao-cho-phien-dich-vien-trong-cabin/",
+    section: "fittings",
+    labels: ["A jacket for a conference interpreter", "Áo khoác cho phiên dịch viên trong cabin"],
+    title: "A Jacket Fitting for Conference Interpreters | S.T Tailor",
+    description: "Try your jacket at a desk with a headset and notes. Check how the sleeves meet the console and whether the collar settles after you adjust an earpiece.",
+    summary: [
+      "In a conference booth, an interpreter may keep one hand on the console and raise the other to a headset. The watch and cuff in this photograph show where to look when the wrist bends towards the ear.",
+      "Trong cabin hội nghị, phiên dịch viên thường đặt một tay trên bàn điều khiển và đưa tay kia lên chỉnh tai nghe. Vị trí đồng hồ và măng sét trong ảnh giúp bạn hình dung chỗ cần kiểm tra khi gập cổ tay về phía tai."
+    ],
+    views: [
+      ["tay-ao-khi-xem-dong-ho", "/media/2026/12/st-tailor-navy-cuff-and-watch-below-striped-tie.webp"],
+      ["khuy-tay-ao-va-sac-vai", "/media/2026/12/st-tailor-button-rows-on-ivory-and-blue-sleeves.webp"]
+    ],
+    photoCollectionHeading: ["The position of the lowest sleeve button", "Vị trí khuy gần cửa tay nhất"],
+    details: [
+      ["Listen for a tap on the desk", "Nghe tiếng khuy chạm mặt bàn",
+        "Sit at a table with your notes in front of you. Rest your forearms as you would during a session and slide one hand over to turn a page. If a sleeve button taps the surface near the microphone, show the tailor which one. Try a flatter button before settling on the cuff detail.",
+        "Ngồi vào bàn và đặt tài liệu trước mặt. Tựa cẳng tay như khi đang dịch rồi đưa một tay sang lật trang. Nếu khuy tay áo gõ xuống mặt bàn gần micro, hãy chỉ cho thợ chiếc khuy đó. Bạn có thể thử loại khuy dẹt hơn trước khi chọn kiểu cửa tay."],
+      ["Adjust the headset with one hand", "Chỉnh tai nghe bằng một tay",
+        "Keep a finger on a line of text while you lift one earpiece. Let your elbow drop and see whether the shirt cuff catches on your watch. Repeat with the other hand. If the jacket collar stays raised on one side, the tailor can follow the pull from that shoulder across your back.",
+        "Giữ ngón tay ở dòng đang đọc trong khi nhấc một bên tai nghe. Hạ khuỷu tay và xem măng sét sơ mi có mắc vào đồng hồ không. Thử lại với tay kia. Nếu một bên cổ áo khoác vẫn nhô lên, thợ có thể lần theo nếp căng từ vai bên đó sang lưng."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-voi-may-thu-phien-dich/", "/cham-soc-khach-hang/thu-do-khi-ngoi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-cello/",
+    section: "fittings",
+    labels: ["A stage jacket for a cellist", "Áo khoác biểu diễn cho nghệ sĩ cello"],
+    title: "Fitting a Stage Jacket for a Cellist | S.T Tailor",
+    description: "Fit a concert jacket seated with the cello. Check the hem on the chair, the jacket fronts beside the instrument and the right sleeve through a full bow stroke.",
+    summary: [
+      "The side view shows how a plum blazer falls over the seat of a chair. For a cellist, that same view from the side helps the tailor see whether the jacket hem is trapped under the player or free to move with the bow arm.",
+      "Góc nghiêng cho thấy lai chiếc blazer màu mận buông trên mặt ghế. Khi thử áo cho người chơi cello, nhìn từ bên hông giúp thợ thấy phần lai sau có bị đè dưới người hay vẫn chuyển động theo cánh tay kéo vĩ."
+    ],
+    views: [
+      ["ao-khoac-tu-dung-den-ngoi", "plum-blazer-side-view-in-showroom-chair"],
+      ["duong-xe-va-hang-khuy-tay", "/media/2026/12/st-tailor-tuxedo-button-row-and-white-cuff.webp"]
+    ],
+    photoCollectionHeading: ["The side vent and covered buttons of a dinner jacket", "Đường xẻ bên và khuy bọc vải trên áo lễ phục"],
+    details: [
+      ["Set the chair and endpin first", "Chỉnh ghế và chân chống đàn trước",
+        "Measure the seat height of your concert chair and bring your cello if convenient. Set the endpin to your usual length. Before playing, check whether either jacket front folds between your knee and the instrument. Have the tailor mark the point of contact with the cello set aside.",
+        "Hãy cho thợ biết chiều cao mặt ghế bạn dùng khi diễn và mang theo đàn nếu thuận tiện. Chỉnh chân chống đàn theo độ dài quen thuộc. Trước khi chơi, xem vạt áo có bị kẹp giữa đầu gối và thân đàn không. Đặt đàn sang bên để thợ đánh dấu chỗ vướng."],
+      ["Follow one long bow stroke", "Thử một đường vĩ dài",
+        "Move from the heel of the bow to the tip on an outer string, then try the other outer string. Notice when the jacket starts to pull at the right shoulder. Keep your left hand in playing position while the tailor checks the back. Stand for a bow at the end to see how the vents fall.",
+        "Kéo từ gốc đến ngọn vĩ trên một dây ngoài cùng rồi thử dây ngoài cùng phía bên kia. Để ý lúc vai áo bên phải bắt đầu căng. Giữ tay trái ở tư thế chơi đàn để thợ xem thân sau. Cuối cùng, hãy đứng lên cúi chào và xem hai đường xẻ có khép lại tự nhiên không."]
+    ],
+    related: ["/du-an/trang-phuc-san-khau/", "/du-an/trang-phuc-san-khau/thu-ao-khi-choi-violin/", "/bao-quan-giat-la/bao-quan-trang-phuc-san-khau/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/jumpsuit-mau-nga-tui-dap/chon-kich-thuoc-tui-nguc/",
     section: "womenswear",
     labels: ["Chest pockets on an ivory jumpsuit", "Túi ngực trên jumpsuit màu ngà"],

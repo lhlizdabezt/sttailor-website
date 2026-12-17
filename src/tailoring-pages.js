@@ -3,6 +3,26 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-ghi-ten-nguoi-khac/",
+    source: "GuideUnexpectedParcel.html",
+    labels: ["A parcel addressed to someone else", "Kiện hàng ghi tên người khác"],
+    title: "A Tailoring Parcel Addressed to Someone Else | S.T Tailor",
+    description: "If a garment parcel bears another name, leave it sealed. Check your own tracking number and arrange collection without sharing another client’s details.",
+    descriptionVi: "Nếu kiện trang phục ghi tên người khác, hãy giữ nguyên niêm phong, kiểm tra mã vận đơn của bạn và hẹn bàn giao mà vẫn bảo mật thông tin người nhận.",
+    image: "/media/2026/11/st-tailor-showroom-tailoring-garment-bag.webp",
+    imageAlt: "Two people holding a brown garment bag in the showroom after a fitting | Hai người cầm túi đựng trang phục màu nâu tại nhà may sau buổi thử"
+  },
+  {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/dia-quan-bi-bung/",
+    source: "GuideTrouserBeltLoop.html",
+    labels: ["A loose or torn belt loop", "Đỉa quần bị bung hoặc rách"],
+    title: "Repairing a Torn Trouser Belt Loop | S.T Tailor",
+    description: "Look at the stitching and cloth beneath a loose trouser belt loop. Find out when the tailor may need a matching offcut and what to bring for the repair.",
+    descriptionVi: "Kiểm tra đường chỉ và nền vải dưới đỉa quần bị bung. Tìm hiểu khi nào thợ cần thêm vải cùng loại và nên mang theo gì khi đến sửa quần.",
+    image: "/media/2026/12/st-tailor-belt-loop-and-slant-pocket-on-grey-checks.webp",
+    imageAlt: "Belt loop beside the sloping side pocket of grey checked trousers | Đỉa quần cạnh miệng túi xéo trên quần tây ca rô xám"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-gia-va-dat-may/doc-phieu-dat-may/",
     source: "GuideReadingOrderForm.html",
     labels: ["Reading a tailoring order form", "Cách đọc phiếu đặt may"],

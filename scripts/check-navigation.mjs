@@ -8,7 +8,12 @@ const source = readFileSync(new URL("../src/scripts/site.js", import.meta.url), 
 function navigation(mobile) {
   const listeners = {};
   const classes = new Set();
+  const header = new Map();
   const toggle = {
+    closest: () => ({
+      setAttribute: (name, value) => header.set(name, value),
+      removeAttribute: name => header.delete(name)
+    }),
     addEventListener: (type, handler) => { listeners[`toggle:${type}`] = handler; },
     setAttribute() {},
     contains: (target) => target === toggle,
@@ -43,7 +48,7 @@ function navigation(mobile) {
     Element: class Element {}
   });
   return {
-    toggle, link, other, classes, nav,
+    toggle, link, other, classes, nav, header,
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: () => listeners["toggle:click"](),
@@ -58,6 +63,20 @@ function navigation(mobile) {
     }
   };
 }
+
+test("leaving during a phone menu fade suppresses transitions until restoration", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.open();
+  menu.leave();
+  assert.ok(menu.header.has("data-restoring"));
+  menu.restore(true);
+  assert.equal(menu.header.has("data-restoring"), false);
+  assert.equal(menu.nav.inert, true);
+  const desktop = navigation(false);
+  desktop.leave();
+  assert.equal(desktop.header.has("data-restoring"), false);
+});
 
 test("a history entry never freezes the expanded phone menu", () => {
   const menu = navigation(true);

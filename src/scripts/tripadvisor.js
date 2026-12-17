@@ -97,11 +97,13 @@ function availableReviewLinks() {
 const titleQuery = widget.querySelector("#st-review-query");
 const titleFeedback = widget.querySelector(".st-review-lookup [role=status]");
 const titleOptions = widget.querySelector("[data-review-options]");
+const resetTitle = widget.querySelector("[data-review-reset]");
 let choicesShown = [];
 // Show the actual titles when more than one review matches. Never open
 // another site or move focus while a visitor is composing a Vietnamese word.
 function showTitleOptions() {
   const query = titleQuery.value.trim();
+  resetTitle.hidden = !titleQuery.value;
   const matches = query ? availableReviewLinks().filter(link => findPhrase([link], query)) : [];
   const choices = matches.length > 1 ? matches : [];
   if (choices.length === choicesShown.length && choices.every((link, i) =>
@@ -121,8 +123,8 @@ function showTitleOptions() {
   }));
   titleFeedback.replaceChildren();
   if (choices.length) {
-    titleFeedback.textContent = "Choose one of the matching titles below.";
-    addVietnameseLabel(titleFeedback, "Chọn một trong các tiêu đề phù hợp bên dưới.");
+    titleFeedback.textContent = `Choose one of the ${choices.length} matching titles below.`;
+    addVietnameseLabel(titleFeedback, `Chọn một trong ${choices.length} tiêu đề phù hợp bên dưới.`);
   }
   if (wasChoosing) titleQuery.focus({ preventScroll: true });
 }
@@ -148,6 +150,12 @@ function jumpToTitle() {
   addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
 }
 widget.querySelector("[data-review-find]").addEventListener("click", jumpToTitle);
+resetTitle.addEventListener("click", () => {
+  titleQuery.value = "";
+  titleFeedback.replaceChildren();
+  showTitleOptions();
+  titleQuery.focus();
+});
 titleQuery.addEventListener("input", event => {
   if (event.isComposing) return;
   if (!choicesShown.length) titleFeedback.replaceChildren();
@@ -155,9 +163,23 @@ titleQuery.addEventListener("input", event => {
 });
 titleQuery.addEventListener("compositionend", showTitleOptions);
 titleQuery.addEventListener("keydown", event => {
-  if (event.isComposing || event.key !== "Enter") return;
+  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (choicesShown.length && ["ArrowDown", "ArrowUp"].includes(event.key)) {
+    event.preventDefault();
+    const option = event.key === "ArrowDown" ? titleOptions.firstElementChild : titleOptions.lastElementChild;
+    option.focus();
+    return;
+  }
+  if (event.key !== "Enter") return;
   event.preventDefault();
   jumpToTitle();
+});
+titleOptions.addEventListener("keydown", event => {
+  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  const next = event.key === "ArrowDown" ? event.target.nextElementSibling : event.target.previousElementSibling;
+  (next ?? titleQuery).focus();
 });
 
 // Some Vietnamese keyboards deliver the finished syllable in a single event.

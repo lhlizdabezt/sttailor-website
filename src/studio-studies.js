@@ -88,7 +88,10 @@ const studies = [
         "Hai mép vải chồng nhau ở đường xẻ bên trên lai sau áo khoác xám bạc."),
       photo("silver-waistcoat-edge-over-fan-patterned-lining",
         "Edge stitching on the silver-grey waistcoat beside a pale lining with a repeating fan motif.",
-        "Đường chỉ dọc mép ghi-lê xám bạc cạnh lớp lót sáng màu có họa tiết hình quạt lặp lại.")
+        "Đường chỉ dọc mép ghi-lê xám bạc cạnh lớp lót sáng màu có họa tiết hình quạt lặp lại."),
+      photo("silver-grey-cuff-buttons-above-the-jacket-hem",
+        "Four dark buttons form a vertical row across the fine horizontal ribs of a silver-grey jacket cuff.",
+        "Bốn khuy sẫm xếp dọc cửa tay áo xám bạc, ngay phía trên lai áo. Các đường gân vải chạy ngang tay áo.")
     ]
   },
   {
@@ -299,7 +302,10 @@ const studies = [
         "Cửa tay họa tiết trên nền đỏ rượu treo cạnh tay áo navy và ca rô xám với khuy khác màu."),
       photo("dark-trousers-and-grey-jacket-sleeve",
         "Side by side on a rail, folds of charcoal, grey and navy cloth reveal different weaves and seams.",
-        "Những nếp vải xám than, xám và navy treo cạnh nhau để lộ các kiểu dệt và đường may khác nhau.")
+        "Những nếp vải xám than, xám và navy treo cạnh nhau để lộ các kiểu dệt và đường may khác nhau."),
+      photo("plum-and-ivory-sleeves-along-the-navy-jacket-rail",
+        "Four dark buttons on a plum cuff stand out beside ivory and navy sleeves on the upper rail.",
+        "Bốn khuy sẫm trên cửa tay áo màu mận nổi bật cạnh tay áo màu ngà và xanh navy ở giá treo phía trên.")
     ]
   }
 ];

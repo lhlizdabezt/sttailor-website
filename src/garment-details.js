@@ -2737,14 +2737,17 @@ const studies = [
         "Bạn hãy đưa tay như khi bắt tay chào khách hoặc nhận tài liệu qua bàn. Buông tay và để áo rơi tự nhiên. Nếu một mép xẻ vẫn mắc trên hông, hãy lặp lại động tác cho thợ xem trước khi quyết định chỉnh đường xẻ."]
     ],
     related: ["/du-an/suit-ba-manh-xam-bac/", "/san-pham/suit-ba-manh-xam-bac/nep-xe-va-nap-tui/", "/du-an/suit-ba-manh-xam-bac/tay-ao-khi-doi-mu/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
-    photoCollectionHeading: ["Two positions of the same side vent", "Cùng một đường xẻ ở hai tư thế"],
+    photoCollectionHeading: ["How the side vent opens at the hem", "Đường xẻ bên mở ra ở lai áo"],
     photos: [
       ["/media/2026/12/st-tailor-side-vent-and-lifted-arm-in-silver-suit.webp",
         "A slight opening at the side vent of a silver-grey suit jacket as the client lifts his arm.",
         "Đường xẻ bên áo khoác xám bạc hé nhẹ ở lai áo khi khách nâng tay."],
       ["/media/2026/12/st-tailor-side-vent-behind-silver-sleeve-at-rest.webp",
         "The silver-grey sleeve hangs beside the overlapping vent, with four cuff buttons in view.",
-        "Tay áo xám bạc với bốn khuy ở cửa tay buông cạnh hai mép xẻ đang phủ lên nhau."]
+        "Tay áo xám bạc với bốn khuy ở cửa tay buông cạnh hai mép xẻ đang phủ lên nhau."],
+      ["/media/2026/12/st-tailor-checking-the-back-hem-below-the-silver-jacket-vent.webp",
+        "A hand lifts the hem of a silver-grey jacket to show where the side vent opens over the trousers.",
+        "Bàn tay nâng lai áo khoác xám bạc, để lộ đường xẻ bên ngay trên ống quần."]
     ]
   },
   {
@@ -2979,7 +2982,10 @@ const studies = [
         "Thợ may kéo hai vạt áo khoác xanh navy lại gần nhau bên dưới chiếc cà vạt họa tiết hình học nhiều màu."],
       ["/media/2026/12/st-tailor-smoothing-black-jacket-beside-fastened-waist-button.webp",
         "The tailor smooths the black jacket beside the fastened waist button, below the white shirt opening.",
-        "Thợ may vuốt phẳng thân áo khoác đen cạnh khuy eo đã cài, ngay dưới phần sơ mi trắng lộ giữa hai ve áo."]
+        "Thợ may vuốt phẳng thân áo khoác đen cạnh khuy eo đã cài, ngay dưới phần sơ mi trắng lộ giữa hai ve áo."],
+      ["/media/2026/12/st-tailor-setting-the-fronts-of-a-navy-jacket-over-pink-stripes.webp",
+        "The tailor lines up the navy lapels beside a geometric tie with a gold pocket square already in place.",
+        "Thợ may cân hai ve áo xanh navy theo cà vạt họa tiết hình học sau khi đã cài khăn vàng vào túi ngực."]
     ]
   },
   {

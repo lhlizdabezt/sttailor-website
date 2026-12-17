@@ -191,7 +191,10 @@ const studies = [
         "Một bàn tay nâng tay áo khoác navy để lộ sọc hồng mảnh trên măng sét sơ mi."],
       ["/media/2026/12/st-tailor-pale-welt-on-navy-jacket.webp",
         "Pale piping frames an inside pocket opening against the dark blue weave.",
-        "Đường viền sáng màu quanh miệng túi trong trên nền vải dệt xanh đậm."]
+        "Đường viền sáng màu quanh miệng túi trong trên nền vải dệt xanh đậm."],
+      ["/media/2026/12/st-tailor-navy-lapel-at-the-pink-striped-shirt-placket.webp",
+        "A translucent button catches the light on a pink striped shirt beside a textured navy lapel.",
+        "Khuy sơ mi trong mờ nằm giữa những sọc hồng mảnh, cạnh mép ve áo xanh navy nổi rõ vân dệt."]
     ]
   },
   {

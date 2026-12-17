@@ -202,7 +202,7 @@ const newStudies = [
     labels: ["Grey checked jacket with a notch lapel", "Áo khoác xám ca rô ve chữ K"],
     title: "Grey Checked Notch-Lapel Jacket | S.T Tailor",
     description: "See the shoulder, notch lapel and rear vent of a fine-checked grey jacket from S.T Tailor in Ho Chi Minh City.",
-    summary: ["Fine checks are visible across the shoulder and down the back. Two photographs show how this grey jacket is finished at the sleeve, lapel and rear vent.", "Họa tiết ca rô nhỏ hiện rõ ngang vai và dọc thân sau. Hai ảnh cho thấy cách áo khoác xám được hoàn thiện tại tay áo, ve và đường xẻ sau."],
+    summary: ["Fine checks are visible across the shoulder and down the back. Look closely at the curve of the sleeve seam, the notch in the lapel and the vent at the hem.", "Họa tiết ca rô nhỏ hiện rõ ngang vai và dọc thân sau. Nhìn gần, bạn sẽ thấy đường cong khi tra tay, góc chữ K trên ve và đường xẻ ở lai sau."],
     details: [
       [
         "Follow the check across the jacket",
@@ -228,6 +228,11 @@ const newStudies = [
         "/media/2026/12/st-tailor-grey-checked-jacket-back-and-vent.webp",
         "Back of a grey checked jacket on a form, with sleeve buttons and a rear vent visible.",
         "Mặt sau áo khoác ca rô xám trên ma-nơ-canh, thấy hàng khuy tay và đường xẻ sau."
+      ],
+      [
+        "/media/2026/12/st-tailor-fine-grey-checks-on-the-curve-of-a-jacket-sleeve.webp",
+        "Fine grey checks change direction along the curved seam where the sleeve meets the jacket shoulder.",
+        "Những đường kẻ ca rô xám mảnh đổi hướng theo đường may cong nơi đầu tay ráp vào vai áo."
       ]
     ]
   },

@@ -213,6 +213,18 @@
       }
       #st-tripadvisor-navigation .st-review-lookup button:hover { background: #39131d; }
       #st-tripadvisor-navigation .st-review-lookup button:focus-visible { outline-color: var(--review-ink); }
+      .st-review-lookup__actions {
+        display: grid;
+        grid-auto-rows: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        column-gap: 10px;
+      }
+      #st-tripadvisor-navigation .st-review-lookup [data-review-reset] {
+        background: var(--review-paper);
+        color: var(--review-ink);
+      }
+      #st-tripadvisor-navigation .st-review-lookup [data-review-reset]:is(:hover,:focus-visible) { background: #f5e5bf; }
+      #st-tripadvisor-navigation .st-review-lookup button { text-wrap: balance; }
       #st-tripadvisor-navigation .st-review-lookup p:empty { margin: 0; }
       #st-tripadvisor-navigation [data-review-options] button {
         text-align: start;
@@ -559,7 +571,10 @@
       <div class="st-review-lookup" role="search">
         <label for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
         <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options">
-        <button type="button" data-review-find>Show matching title<span lang="vi">Đến tiêu đề phù hợp</span></button>
+        <div class="st-review-lookup__actions">
+          <button type="button" data-review-find>Show matching title<span lang="vi">Đến tiêu đề phù hợp</span></button>
+          <button type="button" data-review-reset hidden>Clear search<span lang="vi">Xóa từ khóa</span></button>
+        </div>
         <p role="status" aria-atomic="true"></p>
         <div id="st-review-options" data-review-options></div>
       </div>
