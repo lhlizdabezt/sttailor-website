@@ -2381,6 +2381,25 @@ const leanCss = minifyCss({
   unusedSymbols: ["st-home-v4", "st-home-v5", "st-refund-v1", "st-privacy-v5", ...unusedProjectSymbols, ...retiredThemeSymbols, ...unusedProperties]
 }).code.toString();
 if (leanCss.length < productionCss.length) productionCss = leanCss;
+
+// Share only complete, static declaration values. Keep the original cascade,
+// including !important, and leave the editable WordPress export untouched.
+// Route bundles and the error page use the same private variable names.
+for (const [property, name, value] of [
+  ["font-family", "--st-legacy-copy", "Segoe UI Variable Text,Segoe UI Variable,Segoe UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Noto Sans,Liberation Sans,Arial,sans-serif"],
+  ["grid-template-columns", "--st-grid-two", "repeat(2,minmax(0,1fr))"],
+  ["grid-template-columns", "--st-grid-three", "repeat(3,minmax(0,1fr))"]
+]) {
+  if (productionCss.includes(name)) continue;
+  const original = property + ":" + value;
+  const factored = productionCss.replaceAll(original, (match, offset, css) => {
+    const end = offset + match.length;
+    return "{;".includes(css[offset - 1]) && (";}".includes(css[end]) || css.startsWith("!important", end))
+      ? property + ":var(" + name + ")" : match;
+  });
+  const shared = factored + ":root{" + name + ":" + value + "}";
+  if (shared.length < productionCss.length) productionCss = shared;
+}
 // Shorten private CSS variables once, before splitting by route. Keep the
 // original names in the editable export and for all runtime consumers.
 const externalVariables = new Set(["--st-dynamic-viewport-height"]);

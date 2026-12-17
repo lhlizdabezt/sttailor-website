@@ -44,6 +44,10 @@ GALLERY_COMPACT_THUMBNAILS = {
 # Keep AVIF alternatives for densely textured Gallery tiles when the measured
 # encodes are smaller and preserve the weave. All widths still have WebP.
 GALLERY_TILE_AVIF_QUALITY = {
+    "2026/12/st-tailor-layered-blue-and-grey-vbc-swatches.webp": 58,
+    "2026/12/st-tailor-hand-opening-navy-blazer-hip-pocket.webp": 58,
+    "2026/12/st-tailor-silver-grey-suit-sleeve-bent-above-a-pocket.webp": 58,
+    "2026/12/st-tailor-pale-floral-motif-in-a-fold-of-coat-lining.webp": 58,
     "2026/11/st-tailor-slate-jacket-rounded-pocket-flap.webp": 64,
     "2026/11/st-tailor-ivory-waistcoat-front-dart-pocket-welt.webp": 66,
 }
