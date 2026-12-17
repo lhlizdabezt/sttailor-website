@@ -19,6 +19,8 @@ if (reviewFrame) {
   let retryOnReturn = false;
   let pointerOverFallback = false;
   const pressedPointers = new Set();
+  let pendingTap;
+  let pendingStatus;
   let currentReviewNote;
   let announcedCount;
   const showReviewNote = (note, count = 0) => {
@@ -98,7 +100,7 @@ if (reviewFrame) {
     // skip link lets the visitor enter the preview with Tab or bypass it.
     if (focusOutgoing && !focusPreview && !focusFallback) return;
     // Loading the preview must not swap out a listing link under the pointer.
-    if (reviewsReady && (pointerOverFallback || pressedPointers.size) && !focusPreview) return;
+    if (reviewsReady && (pointerOverFallback || pressedPointers.size || pendingTap) && !focusPreview) return;
     if (focusPreview || focusFallback) tripadvisorEmbed.focus({ preventScroll: true });
     reviewFrame.style.minHeight = reviewsReady ? `${reviewHeight}px` : "";
     tripadvisorEmbed.toggleAttribute("data-reviews-ready", reviewsReady);
@@ -106,7 +108,14 @@ if (reviewFrame) {
     if (focusFallback) fallback.focus({ preventScroll: true });
   };
   fallback.addEventListener("blur", () => { restoreReviewFocus = false; });
-  const refreshReviewVisibility = () => requestAnimationFrame(updateReviewVisibility);
+  const refreshReviewVisibility = () => requestAnimationFrame(() => {
+    if (!pressedPointers.size && !pendingTap && pendingStatus) {
+      const { frame, status } = pendingStatus;
+      pendingStatus = undefined;
+      if (frame === reviewFrame) return applyReviewStatus(status);
+    }
+    updateReviewVisibility();
+  });
   fallback.addEventListener("blur", refreshReviewVisibility);
   fallback.addEventListener("pointerenter", ({ pointerType }) => {
     pointerOverFallback = pointerType === "mouse" || pointerType === "pen";
@@ -115,14 +124,29 @@ if (reviewFrame) {
   // finishing. Keep that link under the finger until the tap is complete,
   // including on devices that never send hover events.
   fallback.addEventListener("pointerdown", event => pressedPointers.add(event.pointerId));
-  const releasePress = event => {
-    if (pressedPointers.delete(event.pointerId)) refreshReviewVisibility();
+  const finishTap = () => {
+    window.clearTimeout(pendingTap);
+    pendingTap = undefined;
+    refreshReviewVisibility();
   };
+  const releasePress = event => {
+    if (!pressedPointers.delete(event.pointerId)) return;
+    // Edge can synthesize the activation after the next animation frame.
+    // Wait for the click. A long press may end without one.
+    if (event.type === "pointerup" && event.pointerType === "touch") {
+      window.clearTimeout(pendingTap);
+      pendingTap = window.setTimeout(finishTap, 650);
+    } else refreshReviewVisibility();
+  };
+  fallback.addEventListener("click", finishTap);
   window.addEventListener("pointerup", releasePress, true);
   window.addEventListener("pointercancel", releasePress, true);
   window.addEventListener("pagehide", () => {
     pressedPointers.clear();
+    window.clearTimeout(pendingTap);
+    pendingTap = undefined;
     pointerOverFallback = false;
+    pendingStatus = undefined;
   });
   const releasePointer = () => {
     if (!pointerOverFallback) return;
@@ -143,6 +167,17 @@ if (reviewFrame) {
     }
     if (status?.type !== "st-tailor-tripadvisor-status" || typeof status.ready !== "boolean") return;
     if (status.ready && (!Number.isSafeInteger(status.height) || status.height < 1)) return;
+    // Even the status text above the link can move it before touch activation.
+    // Keep only the most recent validated response from the current frame.
+    if (pressedPointers.size || pendingTap) {
+      pendingStatus = { frame: reviewFrame, status };
+      if (status.ready || status.unavailable === true) window.clearTimeout(reviewDeadline);
+      return;
+    }
+    pendingStatus = undefined;
+    applyReviewStatus(status);
+  });
+  function applyReviewStatus(status) {
     const wasReady = reviewsReady;
     reviewsReady = status.ready;
     // Allow longer excerpts and enlarged text to reflow without a nested scroll area.
@@ -161,7 +196,7 @@ if (reviewFrame) {
       armReviewDeadline();
     }
     updateReviewVisibility();
-  });
+  }
   // The query carries no data and targets the frame's opaque sandbox origin.
   const requestReviewStatus = () => {
     if (reachedReviewPreview) reviewFrame.contentWindow?.postMessage("st-tailor-tripadvisor-status", "*");
