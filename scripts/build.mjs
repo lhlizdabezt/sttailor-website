@@ -1753,7 +1753,7 @@ const photoStorySources = [
   "src/december-garment-studies.js", "src/jacket-photo-studies.js", "src/december-still-studies.js",
   "src/showroom-pairings.js", "src/studio-studies.js", "src/collection-studies.js",
   "src/heritage-studies.js", "src/archive-studies.js", "src/detail-studies.js", "src/craft-studies.js",
-  "src/tailoring-studies.js", "src/showroom-collection.js", "src/garment-details.js"
+  "src/tailoring-studies.js", "src/showroom-collection.js", "src/garment-details.js", "src/cloth-books.js"
 ];
 const derivedContentInputs = {
   "Home.html": ["src/garment-collections.js"],
@@ -2403,7 +2403,10 @@ if (leanCss.length < productionCss.length) productionCss = leanCss;
 for (const [property, name, value] of [
   ["font-family", "--st-legacy-serif", "Cormorant Garamond,Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,serif"],
   ["font-family", "--st-legacy-copy", "Segoe UI Variable Text,Segoe UI Variable,Segoe UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Noto Sans,Liberation Sans,Arial,sans-serif"],
+  ["font-family", "--st-book-face", "Georgia,Times New Roman,serif"],
+  ["grid-template-columns", "--st-track-action", "minmax(0,1fr) auto"],
   ["grid-template-columns", "--st-g1", "minmax(0,1fr)"],
+  ["width", "--st-inner-width", "min(1180px,100% - 48px)"],
   ["grid-template-columns", "--st-grid-two", "repeat(2,minmax(0,1fr))"],
   ["grid-template-columns", "--st-grid-three", "repeat(3,minmax(0,1fr))"],
   ["grid-template-columns", "--st-grid-four", "repeat(4,minmax(0,1fr))"],

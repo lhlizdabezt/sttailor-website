@@ -2,7 +2,15 @@
 
 ## Agent registration
 
-Registration is not required. Use anonymous, read-only access. Start with the [page directory](https://sttailor.com/search-index.json) or the [photograph directory](https://sttailor.com/photo-index.json). Both accept anonymous GET requests. There is no registration form or client ID.
+Registration is not required. Use anonymous, read-only access.
+
+### How to register an agent
+
+An agent can start immediately with a public GET request. S.T Tailor has no user accounts, client registration endpoint, OAuth flow or access tokens. No software installation or identity exchange is necessary. A successful request returns HTTP 200 and a public JSON document. Use its revision to check that you have the current catalogue.
+
+### Choose a resource
+
+Start with the [page directory](https://sttailor.com/search-index.json) or the [photograph directory](https://sttailor.com/photo-index.json). Both accept anonymous GET requests. There is no registration form or client ID.
 
 For a garment photograph, match the caption in either language. Open `url` for its album and `showcase` for the related fitting or garment, when available. Use the canonical page URL when linking to a service.
 
@@ -26,7 +34,9 @@ For an appointment or a question about an existing order, choose a [direct conta
 
 ## Truy cập trang S.T Tailor
 
-Trợ lý không cần đăng ký. Hãy mở [danh mục trang công khai](https://sttailor.com/search-index.json) để bắt đầu phiên tra cứu ở chế độ chỉ đọc. Trợ lý không cần điền biểu mẫu hay lưu mã định danh.
+Trợ lý không cần đăng ký, cài đặt phần mềm hay xin mã truy cập. Gửi yêu cầu GET công khai. Khi máy chủ trả về mã HTTP 200, hãy đối chiếu trường `revision` trong tài liệu JSON để biết danh mục đang dùng thuộc phiên bản nào.
+
+Hãy mở [danh mục trang công khai](https://sttailor.com/search-index.json) để bắt đầu phiên tra cứu ở chế độ chỉ đọc. Trợ lý không cần điền biểu mẫu hay lưu mã định danh.
 
 Khi tìm ảnh trang phục, hãy đối chiếu chú thích bằng tiếng Việt hoặc tiếng Anh. Mở trường `url` để xem ảnh trong bộ sưu tập. Nếu có trường `showcase`, bạn có thể mở bài viết về trang phục hoặc buổi thử đồ. Khi chia sẻ dịch vụ, hãy dùng đường dẫn chính thức của trang.
 

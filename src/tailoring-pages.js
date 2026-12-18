@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/vet-la-tren-trang-phuc/",
+    source: "GuideMarkOnArrival.html",
+    labels: ["A mark on a newly delivered garment", "Vết lạ trên trang phục vừa nhận"],
+    title: "A Mark on Your Garment When It Arrives | S.T Tailor",
+    description: "Spotted a mark while unpacking a tailored garment? See how to photograph it, what to keep and how to arrange an inspection before a fitting or event.",
+    descriptionVi: "Khi mở kiện thấy vết lạ trên trang phục, hãy xem cách chụp ảnh, những gì cần giữ và cách hẹn nhà may kiểm tra trước buổi thử hoặc sự kiện.",
+    image: "/media/2026/12/st-tailor-navy-cloth-under-open-hand.webp",
+    imageAlt: "A hand rests on the finely woven dark sleeve of a tailored jacket | Bàn tay đặt trên tay áo khoác bằng vải sẫm màu dệt mịn"
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/thay-khuy-boc-vai/",
     source: "GuideCoveredButton.html",
     labels: ["Replacing a fabric-covered button", "Thay khuy bọc vải"],

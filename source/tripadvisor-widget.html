@@ -226,20 +226,25 @@
       #st-tripadvisor-navigation .st-review-lookup [data-review-reset]:is(:hover,:focus-visible) { background: #f5e5bf; }
       #st-tripadvisor-navigation .st-review-lookup button { text-wrap: balance; }
       #st-tripadvisor-navigation .st-review-lookup p:empty { margin: 0; }
-      .st-review-lookup [role="status"] bdi {
-        display: block;
-        margin-block-start: .5em;
-        padding-inline-start: .75em;
-        border-inline-start: 2px solid #996a39;
-        color: var(--review-ink);
-        font-weight: 600;
-        overflow-wrap: anywhere;
-      }
       #st-tripadvisor-navigation [data-review-options] button {
         text-align: start;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .8em;
+        overflow-wrap: anywhere;
         margin-top: 8px;
         background: #fffaf0;
         color: var(--review-ink);
+      }
+      #st-tripadvisor-navigation [data-review-options] button::after {
+        content: "";
+        flex: none;
+        width: .42em;
+        height: .42em;
+        border-top: 1px solid;
+        border-left: 1px solid;
+        transform: rotate(45deg);
       }
       #st-tripadvisor-navigation [data-review-options] button:is(:hover,:focus-visible) {
         background: #f5e5bf;
@@ -579,7 +584,8 @@
       <summary><span>Find a review title</span><span lang="vi">Tìm tiêu đề đánh giá</span></summary>
       <div class="st-review-lookup" role="search" aria-labelledby="st-review-label">
         <label id="st-review-label" for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
-        <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options">
+        <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options" aria-describedby="st-review-local">
+        <p id="st-review-local">Search these titles on this device. <span lang="vi">Tìm trong các tiêu đề trên ngay trên thiết bị của bạn.</span></p>
         <div class="st-review-lookup__actions">
           <button type="button" data-review-find>Show matching title<span lang="vi">Đến tiêu đề phù hợp</span></button>
           <button type="button" data-review-reset hidden>Clear search<span lang="vi">Xóa từ khóa</span></button>

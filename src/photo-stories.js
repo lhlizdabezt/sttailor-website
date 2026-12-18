@@ -18,6 +18,7 @@ import { craftPhotos, craftStories } from "./craft-studies.js";
 import { tailoringPhotos, tailoringStories } from "./tailoring-studies.js";
 import { showroomPhotos, showroomStories } from "./showroom-collection.js";
 import { garmentDetailPhotos, garmentDetailStories } from "./garment-details.js";
+import { clothBookPhotos, clothBookStories } from "./cloth-books.js";
 import { studioCollections, studioStories } from "./studio-studies.js";
 import { gallerySeriesMoves } from "./gallery-albums.js";
 
@@ -275,7 +276,8 @@ export const photoCollections = [
   ...craftPhotos,
   ...tailoringPhotos,
   ...showroomPhotos,
-  ...garmentDetailPhotos
+  ...garmentDetailPhotos,
+  ...clothBookPhotos
 ].map((collection) => {
   const album = gallerySeriesMoves.get(collection.id);
   return album ? { ...collection, album, previousAlbum: collection.album } : collection;
@@ -476,7 +478,8 @@ const stories = [
   ...craftStories,
   ...tailoringStories,
   ...showroomStories,
-  ...garmentDetailStories
+  ...garmentDetailStories,
+  ...clothBookStories
 ];
 
 export function photoSource(file) {

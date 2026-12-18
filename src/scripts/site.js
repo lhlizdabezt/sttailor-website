@@ -79,6 +79,18 @@ if (showroomMap) {
         resizing = false;
       }
     });
+    // A visitor may use Back or follow an anchor while the in-page
+    // map is enlarged. Preserve the selected zoom and let the destination
+    // receive focus and scroll into view without the panel covering it.
+    window.addEventListener("hashchange", () => {
+      if (!mapPanel.hasAttribute("data-enlarged")) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && mapPanel.contains(target)) return;
+      mapPanel.removeAttribute("data-enlarged");
+      expanded = false;
+      syncMapSize();
+      target?.scrollIntoView({ block: "start" });
+    });
     mapPanel.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.isComposing || !mapPanel.hasAttribute("data-enlarged")) return;
       event.preventDefault();
@@ -483,6 +495,7 @@ if (toggle && nav) {
 
   const setOpen = (open, returnFocus = false) => {
     lastLayout = mobile.matches;
+    nav.classList.toggle("is-phone", mobile.matches);
     nav.classList.toggle("is-open", open);
     // Keep the CSS state on older WebKit even when HTMLElement.inert
     // isn't implemented. Never revert to desktop labels during fade-out.
@@ -496,12 +509,25 @@ if (toggle && nav) {
     if (returnFocus) toggle.focus({ preventScroll: true });
   };
 
-  toggle.addEventListener("click", () => setOpen(!isOpen(), nav.contains(document.activeElement)));
+  // Pressing the X expresses a close action. If a focus or viewport
+  // change dismisses the panel before pointerup, don't reopen it on click.
+  let closingPointer;
+  toggle.addEventListener("pointerdown", event => {
+    if (event.isPrimary) closingPointer = isOpen() ? event.pointerId : undefined;
+  });
+  toggle.addEventListener("pointercancel", () => { closingPointer = undefined; });
+  toggle.addEventListener("click", event => {
+    const close = closingPointer !== undefined && event?.detail > 0 &&
+      (event.pointerId == null || event.pointerId === closingPointer);
+    closingPointer = undefined;
+    setOpen(!close && !isOpen(), nav.contains(document.activeElement));
+  });
   // Collapse before the browser freezes a history entry. A pageshow-only
   // reset lets the old expanded panel paint briefly on a swipe back.
   window.addEventListener("pagehide", () => {
     // Cancel a fade already running on a closed panel, too. Its last
     // visible frame must not survive a swipe back from the next page.
+    closingPointer = undefined;
     if (mobile.matches) header.setAttribute("data-restoring", "");
     if (isOpen()) setOpen(false, nav.contains(document.activeElement));
   });

@@ -257,7 +257,10 @@ const studies = [
         "Áo khoác đỏ rượu, navy, xám, màu mận và màu ngà treo cạnh nhau trên thanh kim loại màu đồng."],
       ["/media/2026/12/st-tailor-ivory-jacket-over-shirt-rail.webp",
         "Pale sleeve buttons above pink and white shirts on the lower rail.",
-        "Hàng khuy tay áo sáng màu phía trên những chiếc sơ mi hồng và trắng ở tầng dưới."]
+        "Hàng khuy tay áo sáng màu phía trên những chiếc sơ mi hồng và trắng ở tầng dưới."],
+      ["/media/2026/12/st-tailor-navy-and-ivory-jacket-sleeves-on-the-upper-rail.webp",
+        "Dark cuff buttons on a navy jacket face pale buttons on an ivory sleeve above a brass rail.",
+        "Hàng khuy sẫm màu trên tay áo khoác navy đối diện hàng khuy sáng của tay áo màu ngà phía trên thanh treo màu đồng."]
     ]
   },
   {

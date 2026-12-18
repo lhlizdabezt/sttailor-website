@@ -87,6 +87,105 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/blazer-xanh-hai-hang-khuy/phoi-quan-lanh-mau-sang/",
+    section: "suits-and-jackets",
+    labels: ["Light linen trousers with a blue blazer", "Quần lanh sáng màu phối với blazer xanh"],
+    title: "Light Linen Trousers with a Blue Blazer | S.T Tailor",
+    description: "See our blue double-breasted blazer with grey trousers, then compare pale linen swatches for a summer pair. Check the shirt, pockets and waistband together.",
+    summary: [
+      "Our client wears this blue double-breasted blazer with grey trousers and black shoes. If you want a lighter pair for summer, keep the white shirt as a reference when you compare linen colours.",
+      "Trong ảnh, khách mặc blazer xanh hai hàng khuy với quần xám và giày đen. Nếu muốn may thêm một chiếc quần sáng màu cho mùa hè, bạn hãy lấy chiếc sơ mi trắng làm mốc khi so màu vải lanh."
+    ],
+    views: [
+      ["ao-khoac-tu-dung-den-ngoi", "blue-double-breasted-blazer-side-fitting"],
+      ["blazer-xanh-hai-hang-khuy", "double-breasted-blue-blazer-grey-trousers"],
+      ["so-sanh-lanh-va-cotton", "/media/2026/12/st-tailor-monte-carlo-cloth-book.webp"]
+    ],
+    details: [
+      ["Compare white with natural linen", "So màu trắng với màu lanh tự nhiên",
+        "The white shirt shows in a small triangle between the lapels. Fold one cuff over the large linen square in the Monte Carlo book. Now put it beside the white swatch at the top of the left column. With the blazer between them, decide whether you prefer two whites or a warmer shade below the waist.",
+        "Sơ mi trắng lộ ra thành một khoảng tam giác nhỏ giữa hai ve áo. Hãy đặt măng sét lên mẫu lanh vuông lớn trong sổ Monte Carlo, rồi chuyển sang mẫu trắng ở đầu cột bên trái. Đặt blazer vào giữa sơ mi và mẫu vải để xem bạn thích phối hai sắc trắng hay chọn tông ấm hơn cho quần."],
+      ["Try the trousers with the blazer open", "Mở khuy blazer khi thử quần",
+        "An overlapping jacket front can hide much of the waistband. Open it, tuck the shirt in and check in daylight where the shirttail ends. If its edge shows through the linen, compare a denser weave and try a sample of the pocket lining underneath before choosing the cloth.",
+        "Hai vạt áo chồng lên nhau có thể che gần hết cạp quần. Bạn hãy mở khuy, sơ vin rồi đứng dưới ánh sáng tự nhiên để xem có thấy mép đuôi áo qua lớp lanh không. Nếu thấy rõ, hãy thử mẫu dệt dày hơn và đặt một mảnh lót túi bên dưới trước khi chọn vải."]
+    ],
+    related: ["/san-pham/blazer-xanh-hai-hang-khuy/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-mau-dao-theu-la/phoi-khan-choang-vai/",
+    section: "womenswear",
+    labels: ["A shawl with an embroidered dress", "Khăn choàng vai phối với đầm thêu"],
+    title: "Choosing a Shawl for an Embroidered Dress | S.T Tailor",
+    description: "Use the amber leaves on a peach dress to choose a shawl for an evening reception. Try the drape over both shoulders and check where the trim meets the stitches.",
+    summary: [
+      "A slender branch curves just below the neckline of this peach dress. Bring your shawl to the fitting if you plan to cover your shoulders for the ceremony and take it off for the reception.",
+      "Một nhánh lá mảnh uốn theo đường cổ chiếc đầm màu đào. Nếu bạn định choàng khăn khi làm lễ rồi bỏ khăn để dự tiệc, hãy mang khăn theo khi thử đầm."
+    ],
+    views: [
+      ["mau-chi-tren-tung-chiec-la", "/media/2026/12/st-tailor-sparse-leaf-sprig-below-peach-neckline.webp", "/media/2026/12/st-tailor-gold-and-russet-leaves-on-peach-dress.webp"],
+      ["dam-mau-dao-theu-la", "peach-dress-embroidered-leaves"]
+    ],
+    details: [
+      ["Pick a colour from a single leaf", "Chọn màu khăn từ một chiếc lá",
+        "In the close view, ivory thread runs beside gold and russet. Hold a plain shawl against each of those colours in turn. A narrow fold is enough for the first comparison. Then open the shawl across both shoulders to see how much colour it brings to your face.",
+        "Trong ảnh cận, màu chỉ ngà nằm cạnh vàng và nâu đỏ. Hãy ướm khăn trơn cạnh từng màu chỉ. Ban đầu, bạn chỉ cần gấp khăn thành một dải hẹp để so màu. Sau đó, mở khăn phủ cả hai vai để xem sắc khăn khi ở gần khuôn mặt."],
+      ["Check the edge against the stitching", "Xem mép khăn tiếp xúc với đường thêu ra sao",
+        "Let the two ends hang as you would wear them, then reach forward to greet a guest. If a fringe or clasp falls across the raised stitching, try moving that end over one shoulder. Before the embroidery begins, we can also mark where you want the first leaves to appear below the fold.",
+        "Thả hai đầu khăn theo cách bạn định choàng rồi đưa tay ra trước như lúc chào khách. Nếu tua rua hoặc khuy cài chạm vào phần thêu nổi, bạn hãy thử vắt đầu khăn đó qua vai. Trước khi thêu, nhà may cũng có thể đánh dấu vị trí những chiếc lá đầu tiên mà bạn muốn để lộ dưới nếp khăn."]
+    ],
+    related: ["/san-pham/dam-mau-dao-theu-la/bo-cuc-hoa-tiet-theu/", "/cam-nang-may-do/chuan-bi-trang-phuc-cuoi/trang-phuc-cha-me-hai-ben/", "/bao-quan-giat-la/bao-quan-lop-lot-va-phu-lieu/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-trang-co-dung/chon-mau-chi-khuyet-mang-set/",
+    section: "shirts-and-trousers",
+    labels: ["Choosing thread for a white cuff", "Chọn màu chỉ thùa khuyết trên măng sét trắng"],
+    title: "Choosing Buttonhole Thread for a White Shirt | S.T Tailor",
+    description: "Use the blue check inside a white cuff to choose buttonhole thread. Compare it with matching white stitching on a band collar and test a sample with your jacket.",
+    summary: [
+      "Blue checks show inside a folded white cuff. On another shirt, white stitching follows the curve of a stand collar. If you like both, try using one shade of blue from the check to outline a buttonhole on an otherwise plain shirt.",
+      "Bên trong măng sét trắng gấp lại là một lớp vải ca rô xanh. Ở chiếc sơ mi khác, chỉ trắng chạy theo đường cong của cổ đứng. Nếu thích cả hai, bạn có thể chọn một sắc xanh trong ô ca rô để thùa khuyết trên nền sơ mi trắng trơn."
+    ],
+    views: [
+      ["co-ao-va-mang-set-so-mi-da-gap", "shirt-cuff-buttonhole-and-tonal-buttons"],
+      ["khuy-co-va-duong-vai-so-mi-trang", "/media/2026/12/st-tailor-white-stand-collar-button-and-opening.webp"],
+      ["phoi-so-mi-va-ao-le-phuc", "black-evening-sleeve-and-white-cuff"]
+    ],
+    details: [
+      ["Look at a stitched sample", "Xem mẫu đã thùa khuyết",
+        "A single strand of navy thread can look faint against white cotton. Close stitches make a much darker line. Ask to see the thread worked into a sample of your shirting and put a button on top. Check the colour that remains visible at either end.",
+        "Một sợi chỉ navy đặt trên vải cotton trắng có thể trông khá nhạt. Khi thùa khuyết, các mũi chỉ sít nhau tạo thành đường viền đậm hơn hẳn. Hãy xem mẫu khuyết đã thùa trên vải sơ mi bạn chọn rồi đặt khuy lên trên để nhìn phần màu còn lộ ở hai đầu."],
+      ["Decide when the colour should show", "Bạn muốn thấy đường chỉ lúc nào?",
+        "With the jacket on, rest your hands at your sides and then fold your arms. A cuff detail may come into view only as the sleeve moves back. For a shirt you often wear on its own, compare that small accent at the wrist with a matching buttonhole at the neck.",
+        "Khi mặc áo khoác, hãy buông tay rồi khoanh tay trước ngực. Có khi đường chỉ ở măng sét chỉ lộ ra lúc tay áo khoác kéo lên. Nếu thường mặc sơ mi riêng, bạn có thể thử thêm một khuyết cùng màu ở cổ áo rồi so với cách chỉ nhấn màu ở cổ tay."]
+    ],
+    related: ["/san-pham/so-mi-trang-co-dung/", "/san-pham/so-mi-trang-vien-ca-ro/", "/du-an/thu-mang-set-voi-tay-ao-khoac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/khach-hang-quoc-te/phoi-mau-anh-gia-dinh-tu-xa/",
+    section: "client-work",
+    labels: ["Planning colours for a family portrait from abroad", "Chọn màu trang phục chụp ảnh gia đình từ xa"],
+    title: "Family Portrait Outfits for a Visit to Vietnam | S.T Tailor",
+    description: "Planning a family portrait when you return to Vietnam? Compare a rose jacket with grey checks and choose a cloth reference relatives can use before you arrive.",
+    summary: [
+      "If your family will meet in Ho Chi Minh City just before a portrait sitting, start with the outfit one person already owns. A grey checked sleeve beside a rose lapel shows how two colours look where they touch in a photograph.",
+      "Nếu cả nhà chỉ gặp nhau tại TP. Hồ Chí Minh ngay trước buổi chụp ảnh, hãy bắt đầu từ bộ đồ một người đã có sẵn. Tay áo ca rô xám nằm cạnh ve áo hồng trong ảnh cho thấy hai màu trông thế nào khi mọi người đứng sát nhau."
+    ],
+    views: [
+      ["ao-ca-ro-xam-giua-xanh-va-hong", "/media/2026/12/st-tailor-grey-checked-sleeve-against-rose-lapel.webp"],
+      ["hai-nguoi-ban-hai-bo-suit", "/media/2026/12/st-tailor-two-friends-smile-for-a-seated-suit-portrait.webp"],
+      ["mau-vai-meltham-mills", "/media/2026/12/st-tailor-meltham-mills-cream-cards-with-swatch-cuttings.webp"]
+    ],
+    details: [
+      ["Agree on the lightest and darkest pieces", "Chọn trước hai bộ sáng nhất và sẫm nhất",
+        "In the showroom portrait, one friend wears ivory and the other wears charcoal. They frame the photograph in light and dark. For a family group, ask who plans to wear a pale colour. If several people would like blue, try a brighter blue between two navy jackets before asking everyone to match.",
+        "Trong bức ảnh ở nhà may, hai người bạn mặc suit màu ngà và xám than, tạo hai mảng sáng và tối ở hai bên khung hình. Với ảnh gia đình, hãy hỏi trước ai định mặc màu sáng. Nếu nhiều người cùng thích màu xanh, bạn hãy thử xếp một chiếc áo xanh sáng hơn giữa hai áo navy trước khi chọn cùng một màu cho cả nhà."],
+      ["Bring one piece to the final comparison", "Mang theo một món để so màu lần cuối",
+        "Ask a relative to photograph the garment in daylight beside a white shirt. A picture can help narrow the choice to two or three cards before your flight. Bring the garment or a cutting to the showroom to compare the actual colours. Let us know when each person arrives and when the photographer expects the group.",
+        "Nhờ người thân đặt trang phục cạnh sơ mi trắng và chụp dưới ánh sáng ban ngày. Trước chuyến bay, bạn có thể dựa vào ảnh để chọn trước hai hoặc ba mẫu. Hãy mang trang phục hoặc một mảnh vải đến nhà may để so màu thực tế. Cho chúng tôi biết ngày từng người đến và giờ hẹn chụp ảnh của cả nhà."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/du-an/khach-hang-quoc-te/chon-mau-vai-truoc-chuyen-di/", "/cham-soc-khach-hang/dat-may-theo-nhom/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/ao-khoac-jacquard-hoa/chon-hoa-tiet-boc-khuy/",
     section: "suits-and-jackets",
     labels: ["A covered button in floral jacquard", "Khuy bọc vải jacquard hoa"],

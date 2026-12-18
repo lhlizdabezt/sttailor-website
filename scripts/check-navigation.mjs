@@ -51,7 +51,9 @@ function navigation(mobile) {
     toggle, link, other, classes, nav, header,
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
-    open: () => listeners["toggle:click"](),
+    open: event => listeners["toggle:click"](event),
+    press: () => listeners["toggle:pointerdown"]({ isPrimary: true, pointerId: 4 }),
+    cancel: () => listeners["toggle:pointercancel"](),
     leave: () => listeners["window:pagehide"](),
     restore: (persisted) => listeners["window:pageshow"]({ persisted }),
     arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
@@ -68,6 +70,25 @@ function navigation(mobile) {
     }
   };
 }
+
+test("a close tap finishing after focus leaves the menu cannot reopen it", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press();
+  menu.focus({});
+  assert.equal(menu.nav.inert, true);
+  menu.open({ detail: 1, pointerId: 4 });
+  assert.equal(menu.nav.inert, true);
+  assert.equal(menu.classes.has("is-phone"), true);
+  menu.open();
+  menu.press();
+  menu.cancel();
+  menu.focus({});
+  menu.open({ detail: 1, pointerId: 4 });
+  assert.equal(menu.nav.inert, false);
+  menu.resize(false);
+  assert.equal(menu.classes.has("is-phone"), false);
+});
 
 test("holding a navigation key cannot reverse a phone menu dismissal", () => {
   const menu = navigation(true);

@@ -327,15 +327,15 @@ const collections = [
   {
     id: "co-ao-va-mang-set-so-mi-da-gap", route: foldedShirtsAndTrousersRoute, album: "shirts-trousers", section: "craft-and-style",
     labels: ["Collars and cuffs on folded shirts", "Cổ áo và măng sét sơ mi gấp gọn"],
-    summary: ["A pointed collar, checked inner trim and a contrasting cuff buttonhole are easier to see when the shirts lie flat on the worktable.", "Khi sơ mi trải phẳng trên bàn, có thể quan sát rõ cổ nhọn, vải ca rô lót bên trong cổ và đường chỉ tương phản quanh khuyết măng sét."],
+    summary: ["With the shirts folded on the worktable, you can see the points of the collar and the checks inside the collar and cuff.", "Khi sơ mi được gấp gọn trên bàn, bạn có thể nhìn rõ hai chóp lá cổ và lớp vải ca rô bên trong cổ áo và măng sét."],
     storyLabels: ["Shirt cuffs and trouser creases", "Măng sét sơ mi và ly quần tây"],
-    storySummary: ["Folded shirts and trousers reveal details that can be easy to miss when the garments are worn, from a contrasting buttonhole to the pressed trouser crease.", "Khi gấp sơ mi và quần tây, có thể thấy những chi tiết ít để ý lúc mặc, từ khuyết viền tương phản đến đường ly được là phẳng."],
-    description: "Look closely at folded S.T Tailor shirts and trousers, including a checked inner collar, dark-trimmed cuff buttonhole and trouser crease.",
+    storySummary: ["Folded shirts and trousers reveal details that can be easy to miss in wear, from a blue check inside a white cuff to a pressed trouser crease.", "Khi gấp sơ mi và quần tây, bạn dễ thấy những chi tiết ít để ý lúc mặc, từ lớp vải ca rô xanh trong măng sét trắng đến đường ly trên ống quần."],
+    description: "Look closely at folded S.T Tailor shirts and trousers, including a checked inner collar, blue checks inside a white cuff and a pressed trouser crease.",
     photos: [
       ["white-shirt-dark-trousers-on-worktable", "Folded white shirt and dark trousers laid side by side on a worktable.", "Sơ mi trắng và quần tối đã gấp, đặt cạnh nhau trên bàn làm việc."],
       ["folded-pale-shirt-on-navy-surface", "Pale folded shirt with a pointed collar and cuff against a navy surface.", "Sơ mi sáng gấp gọn với cổ nhọn và măng sét trên nền navy."],
       ["folded-shirt-and-checked-collar-overhead", "Overhead view of a folded pale shirt with a checked inner collar and cuff laid across the front.", "Góc từ trên xuống của sơ mi sáng gấp gọn, cổ trong ca rô và măng sét đặt ngang thân."],
-      ["shirt-cuff-buttonhole-and-tonal-buttons", "Close-up of a dark-trimmed buttonhole and pale buttons on a white shirt cuff.", "Cận khuyết viền tối và các khuy sáng trên măng sét sơ mi trắng."]
+      ["shirt-cuff-buttonhole-and-tonal-buttons", "A fine blue check shows inside the folded white cuff beside two pale shirt buttons.", "Mặt trong măng sét trắng gấp lại để lộ vải ca rô xanh nhỏ cạnh hai khuy sơ mi sáng màu."]
     ],
     details: [
       ["Decide where contrast belongs", "Chọn vị trí dùng chi tiết tương phản", "A contrast detail can sit discreetly inside the collar or appear on the cuff at the wrist. If you like a restrained effect, try the shirt with the jacket and check which details show when you wear them together.", "Chi tiết tương phản có thể nằm kín trong cổ hoặc hiện ở măng sét nơi cổ tay. Nếu thích cách phối tiết chế, hãy mặc thử sơ mi cùng áo khoác để xem chi tiết nào lộ ra khi phối cả hai."]

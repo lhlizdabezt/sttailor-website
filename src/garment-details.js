@@ -585,7 +585,10 @@ const studies = [
         "Khuy bốn lỗ sẫm màu cài hai vạt áo khoác navy ngay dưới ve áo và cà vạt họa tiết hình học nhiều màu."],
       ["/media/2026/12/st-tailor-lower-keyhole-buttonhole-on-navy-jacket.webp",
         "The lower buttonhole on the navy jacket has a rounded eye near the front edge and a short bar of thread at the other end.",
-        "Khuyết dưới của áo khoác navy có đầu tròn gần mép vạt và một hàng mũi chặn ngắn ở đầu kia."]
+        "Khuyết dưới của áo khoác navy có đầu tròn gần mép vạt và một hàng mũi chặn ngắn ở đầu kia."],
+      ["/media/2026/12/st-tailor-navy-jacket-waist-and-lower-buttonhole-in-profile.webp",
+        "From the side, the open lower buttonhole sits between the fastened waist and the narrow hip pocket on a navy jacket.",
+        "Nhìn nghiêng, khuyết dưới để mở nằm giữa khuy eo đã cài và miệng túi hông viền mảnh trên áo khoác navy."]
     ]
   },
   {
@@ -1026,7 +1029,10 @@ const studies = [
         "Đường chỉ viền miệng túi chạy xéo từ đỉa quần xuống, cắt ngang những đường gân nhỏ trên vải quần xám bạc."],
       ["/media/2026/12/st-tailor-belt-loop-and-slant-pocket-on-grey-checks.webp",
         "The side pocket angles down beside a belt loop and the horizontal back pocket of grey checked trousers.",
-        "Miệng túi bên chạy xéo xuống cạnh đỉa quần và miệng túi sau nằm ngang trên chiếc quần tây ca rô xám."]
+        "Miệng túi bên chạy xéo xuống cạnh đỉa quần và miệng túi sau nằm ngang trên chiếc quần tây ca rô xám."],
+      ["/media/2026/12/st-tailor-side-pocket-and-back-welt-on-silver-grey-trousers.webp",
+        "A belt loop marks the start of the slanted side pocket beside the buttoned back pocket of silver-grey trousers.",
+        "Đỉa quần nằm ở đầu miệng túi xéo, cạnh túi sau cài khuy trên quần tây xám bạc."]
     ]
   },
   {
@@ -1171,7 +1177,10 @@ const studies = [
         "Khi khách mặc suit xám bạc đưa tay lên, đồng hồ và vòng mắt xích lộ ra dưới hàng bốn khuy tay áo."],
       ["/media/2026/12/st-tailor-silver-suit-sleeve-at-rest.webp",
         "The tailor checks the jacket front while the client lets his silver-grey sleeve fall over his wrist.",
-        "Thợ may chỉnh vạt áo phía trước khi khách buông tay, để tay áo xám bạc phủ qua cổ tay."]
+        "Thợ may chỉnh vạt áo phía trước khi khách buông tay, để tay áo xám bạc phủ qua cổ tay."],
+      ["/media/2026/12/st-tailor-four-cuff-buttons-beside-the-silver-grey-jacket-vent.webp",
+        "Four dark cuff buttons face the camera as the client lowers his wrist beside the vent of a silver-grey jacket.",
+        "Khi khách hạ cổ tay bên đường xẻ áo khoác xám bạc, hàng bốn khuy sẫm màu ở cửa tay hướng về phía ống kính."]
     ]
   },
   {
@@ -1524,14 +1533,17 @@ const studies = [
         "Nếu thường sơ vin, bạn hãy mang theo chiếc quần định mặc, sơ vin rồi xem lại dáng áo từ sau. Nếu thích để sơ mi ngoài quần, hãy chọn phần vạt muốn để lộ trước khi quyết định chiều dài áo khoác."]
     ],
     related: ["/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/", "/du-an/trang-phuc-khi-mac/so-vin-hay-de-ngoai-quan/", "/du-an/thu-so-mi-trang-va-quan-toi-mau/so-mi-so-vin-khi-di-lai/", "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/co-ao-va-duong-giua-lung/"],
-    photoCollectionHeading: ["The shirt tail from behind and at the side", "Vạt sơ mi nhìn từ sau và từ bên hông"],
+    photoCollectionHeading: ["The shirttail from the back, side and front", "Vạt sơ mi nhìn từ sau, bên hông và phía trước"],
     photos: [
       ["/media/2026/12/st-tailor-pink-shirt-hem-below-checked-jacket.webp",
         "Seen from the back, the curved pink shirttail extends below the hem of the grey checked jacket.",
         "Nhìn từ phía sau, vạt sơ mi hồng cắt cong dài hơn lai áo khoác xám ca rô."],
       ["/media/2026/12/st-tailor-pink-stripes-beside-grey-jacket-vent.webp",
         "Four dark sleeve buttons sit beside the jacket vent, with fine pink shirt stripes visible below the hem.",
-        "Bốn khuy sẫm màu trên tay áo nằm cạnh đường xẻ tà, bên dưới lai áo là những sọc hồng mảnh của sơ mi."]
+        "Bốn khuy sẫm màu trên tay áo nằm cạnh đường xẻ tà, bên dưới lai áo là những sọc hồng mảnh của sơ mi."],
+      ["/media/2026/12/st-tailor-shirt-stripes-and-grey-check-at-the-lower-jacket-front.webp",
+        "A curved pink striped shirttail shows below the open fronts of a grey checked jacket with a flap pocket.",
+        "Vạt sơ mi sọc hồng cắt cong lộ dưới hai vạt mở của áo khoác xám ca rô có túi nắp."]
     ]
   },
   {

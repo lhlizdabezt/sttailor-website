@@ -332,7 +332,10 @@ const studies = [
         "Đầu ngón tay chỉ đường may ở vai bên những vệt sợi không đều trên áo khoác màu cát."],
       ["/media/2026/12/st-tailor-sand-jacket-tone-on-tone-button.webp",
         "A brown four-hole button beside a stitched buttonhole and the darker threads of the sand-coloured cloth.",
-        "Khuy nâu bốn lỗ bên khuyết áo và các sợi sẫm màu trên nền vải màu cát."]
+        "Khuy nâu bốn lỗ bên khuyết áo và các sợi sẫm màu trên nền vải màu cát."],
+      ["/media/2026/12/st-tailor-irregular-threads-in-sand-jacket-cloth.webp",
+        "Short, thicker threads cross the fine weave beside a fold in the sand-coloured jacket cloth.",
+        "Những đoạn sợi dày chạy ngang nền vải dệt mịn bên nếp gấp của áo khoác màu cát."]
     ]
   },
   {

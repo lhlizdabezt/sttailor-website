@@ -103,21 +103,19 @@ function noReviewMatch() {
   titleFeedback.textContent = "No matching title in this preview. Try a shorter phrase.";
   addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
 }
-// Use a single result as a preview, without an extra button or changing focus.
-// The provider may update a title in place while its link remains the same.
-let previewText = "";
+// Keep the same action for one or several matches. The visitor can tap
+// the title directly, even when a phone keyboard obscures the review list.
+let lastTitleQuery = "";
 let composingTitle = false;
 function showTitleOptions() {
   if (composingTitle) return;
   const query = titleQuery.value.trim();
   resetTitle.hidden = !titleQuery.value;
-  const matches = query ? availableReviewLinks().filter(link => findPhrase([link], query)) : [];
-  const choices = matches.length > 1 ? matches : [];
-  const preview = matches.length === 1 ? matches[0].textContent.trim() : "";
-  const state = preview || (query ? null : "");
-  if (state === previewText && choices.length === choicesShown.length && choices.every((link, i) =>
-    link === choicesShown[i] && link.textContent.trim() === titleOptions.children[i].textContent)) return;
-  previewText = state;
+  const choices = query ? availableReviewLinks().filter(link => findPhrase([link], query)) : [];
+  if (Boolean(query) === Boolean(lastTitleQuery) && choices.length === choicesShown.length &&
+      choices.every((link, i) => link === choicesShown[i] &&
+        link.textContent.trim() === titleOptions.children[i].textContent)) return;
+  lastTitleQuery = query;
   const wasChoosing = titleOptions.contains(document.activeElement);
   choicesShown = choices;
   titleOptions.replaceChildren(...choices.map(link => {
@@ -132,15 +130,12 @@ function showTitleOptions() {
     return button;
   }));
   titleFeedback.replaceChildren();
-  if (choices.length) {
+  if (choices.length === 1) {
+    titleFeedback.textContent = "Select the matching title to see it above.";
+    addVietnameseLabel(titleFeedback, "Chọn tiêu đề bên dưới để xem bài tương ứng ở phía trên.");
+  } else if (choices.length) {
     titleFeedback.textContent = `Choose one of the ${choices.length} matching titles below.`;
     addVietnameseLabel(titleFeedback, `Chọn một trong ${choices.length} tiêu đề phù hợp bên dưới.`);
-  } else if (preview) {
-    titleFeedback.textContent = "One matching title";
-    addVietnameseLabel(titleFeedback, "Một tiêu đề phù hợp");
-    const result = document.createElement("bdi");
-    result.textContent = preview;
-    titleFeedback.append(result);
   } else if (query) {
     noReviewMatch();
   }
@@ -182,7 +177,7 @@ titleQuery.addEventListener("compositionend", () => {
   showTitleOptions();
 });
 titleQuery.addEventListener("keydown", event => {
-  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (composingTitle || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (choicesShown.length && ["ArrowDown", "ArrowUp"].includes(event.key)) {
     event.preventDefault();
     const option = event.key === "ArrowDown" ? titleOptions.firstElementChild : titleOptions.lastElementChild;
