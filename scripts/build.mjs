@@ -2205,14 +2205,22 @@ function buildImageManifest() {
   if (result.error) throw new Error("Could not run the image manifest generator", { cause: result.error });
   if (result.status !== 0) throw new Error(`Image manifest generation failed:\n${result.stderr || result.stdout}`);
   imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
-  // The HTML, image manifest and preload links always use fingerprinted AVIF.
-  // Keep the optional, unversioned URL for recent photos via the asset binding.
-  // Only collapse pairs created in this build, after checking the actual bytes.
+  // HTML always uses fingerprinted files. Each distinct width needs one
+  // Worker route for its historical alias. Share the most common widths
+  // across all collections and serve rare sizes directly from static assets.
+  const frequencies = new Map();
+  for (const image of Object.values(imageManifest)) {
+    for (const { width } of image.responsive_avif ?? []) {
+      frequencies.set(width, (frequencies.get(width) ?? 0) + 1);
+    }
+  }
+  const sharedWidths = new Set([...frequencies]
+    .sort(([a, countA], [b, countB]) => countB - countA || a - b)
+    .slice(0, 64).map(([width]) => width));
   const aliases = new Map();
   for (const image of Object.values(imageManifest)) {
-    for (const { src } of image.responsive_avif ?? []) {
-      const month = src.match(/^\/media\/_responsive\/(\d{4}\/\d{2})\/[\w.-]+-\d+-[a-f0-9]{12}\.avif$/)?.[1];
-      if (!month || month < "2026/11") continue;
+    for (const { src, width } of image.responsive_avif ?? []) {
+      if (!sharedWidths.has(width) || !/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-\d+-[a-f0-9]{12}\.avif$/.test(src)) continue;
       const alias = src.replace(/-[a-f0-9]{12}\.avif$/, ".avif");
       const file = path.join(dist, alias.slice(1));
       if (aliases.has(alias) || !readFileSync(file).equals(readFileSync(path.join(dist, src.slice(1))))) {

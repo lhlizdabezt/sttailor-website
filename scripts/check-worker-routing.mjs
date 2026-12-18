@@ -812,6 +812,16 @@ test("unversioned AVIF URLs reuse only their own verified image without an extra
   }
 });
 
+test("the static release fits the file budget with every page, original and public Markdown guide", () => {
+  const files = readdirSync(new URL("../dist/", import.meta.url), { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile());
+  // Markdown is relocated one for one. Allow room for health and both API
+  // descriptors even if one is already present. Include control files here
+  // for a conservative bound before the release job starts.
+  const upperBound = files.length + 3;
+  assert.ok(upperBound <= 20_000, "Static recovery could need " + upperBound + " assets");
+});
+
 test("the static release fits the redirect budget without wildcard redirects for missing images", async () => {
   const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
   const paths = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
