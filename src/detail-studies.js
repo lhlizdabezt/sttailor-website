@@ -268,8 +268,8 @@ const studies = [
         "Before putting on the jacket, look at the tie beside the shirt buttons. The narrow stripes run the length of the shirt, while the blocks of colour turn diagonally across the tie.",
         "Trước khi mặc áo khoác, bạn hãy nhìn chiếc cà vạt cạnh hàng khuy sơ mi. Các sọc mảnh chạy dọc thân áo, còn những mảng màu trên cà vạt xếp theo đường chéo."],
       ["What the lapels frame", "Khoảng giữa hai ve áo",
-        "With the jacket on, only a slim triangle of shirt remains visible. Step away from the mirror until the small checks blend into the grey. This is a useful distance at which to judge the colour of a tie for a group portrait.",
-        "Khi khoác áo ngoài, chỉ một khoảng sơ mi hình tam giác hẹp còn lộ ra. Hãy lùi khỏi gương đến khi các ô kẻ nhỏ hòa vào nền xám. Ở khoảng cách này, bạn dễ hình dung sắc cà vạt sẽ lên hình thế nào khi chụp ảnh nhóm."]
+        "With the jacket on, only a slim triangle of shirt remains visible. Step away from the mirror until the small checks blend into the grey. This is a useful distance at which to judge the colour of a tie for a group portrait. The close view beside the button shows why the colours stand out. One orange block spans several of the shirt’s pink stripes.",
+        "Khi khoác áo ngoài, chỉ một khoảng sơ mi hình tam giác hẹp còn lộ ra. Hãy lùi khỏi gương đến khi các ô kẻ nhỏ hòa vào nền xám. Ở khoảng cách này, bạn dễ hình dung sắc cà vạt sẽ lên hình thế nào khi chụp ảnh nhóm. Nhìn sát chiếc khuy áo khoác, bạn sẽ thấy vì sao màu cà vạt nổi bật. Chỉ một ô cam đã rộng bằng vài sọc hồng trên sơ mi."]
     ],
     related: [
       "/du-an/phoi-ca-vat-hoa-tiet/",
@@ -286,7 +286,10 @@ const studies = [
         "Cà vạt hình học nhiều màu trên nền sơ mi sọc hồng nhạt khi cài khuy áo."],
       ["/media/2026/12/st-tailor-checked-lapel-and-geometric-tie.webp",
         "Grey checked lapel beside the striped shirt collar and the knot of the geometric tie.",
-        "Ve áo xám kẻ ô bên cổ sơ mi sọc và nút thắt cà vạt họa tiết hình học."]
+        "Ve áo xám kẻ ô bên cổ sơ mi sọc và nút thắt cà vạt họa tiết hình học."],
+      ["/media/2026/12/st-tailor-grey-checked-jacket-button-beside-a-geometric-tie.webp",
+        "Orange and blue blocks on a tie stand out beside the dark button and fine checks of a grey jacket.",
+        "Các mảng cam và xanh trên cà vạt nổi bật cạnh khuy sẫm màu và ô kẻ mảnh của áo khoác xám."]
     ]
   }
 ];

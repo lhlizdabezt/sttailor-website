@@ -25,9 +25,14 @@ if (showroomMap) {
     };
     // Start loading on activation, before a long scroll reaches the map.
     // Keep native navigation and the original iframe with scripts disabled.
-    for (const jump of document.querySelectorAll('a[href="#st-showroom-map"]')) {
+    for (const jump of document.querySelectorAll('a[href^="#st-showroom-"]')) {
+      if (!mapPanel.contains(document.getElementById(jump.hash.slice(1)))) continue;
       jump.addEventListener("click", loadPin, { once: true });
     }
+    // Keyboard traversal and restored history entries can arrive at the
+    // pin without a click or a change to the fragment.
+    mapPanel.addEventListener("focusin", loadPin, { once: true });
+    window.addEventListener("pageshow", revealPin);
     window.addEventListener("hashchange", revealPin);
     revealPin();
     const button = document.createElement("button");
@@ -280,6 +285,7 @@ if (directoryFinder) {
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/xa-lai-quan-tay/": "lengthen suit pants let down trouser hems turn-ups fold kéo dài xả gấu quần tây lai lật chừa vải",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/len-lai-dam-theu/": "shorten formal dress embroidered hem alteration lên lai váy dạ hội sửa đầm thêu gấu váy",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/sua-khuyet-ao-khoac/": "repair loose buttonhole frayed button thread khuyết nút áo khoác bị rộng bung chỉ tuột khuy",
+    "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/nap-tui-ao-bi-venh/": "pocket flap lifts up corner curling suit jacket nắp túi vest bị cong vênh mép",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/mang-set-so-mi-bi-son/": "repair worn shirt cuffs replacement folded edge buttonhole thay sửa cổ tay áo sơ mi bị sờn mép khuyết nút",
     "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/quan-tay-bi-mon-mat-trong-dui/": "repair trouser rubbing thinning cloth reinforcement patch hole vá quần rách vải mỏng cọ xát gia cố đùi trong",
     "/cham-soc-khach-hang/thu-do-khi-ngoi/thu-ao-voi-the-hoi-nghi/": "badge holder clip lanyard delegation day deo the cai dai bieu",
@@ -513,7 +519,14 @@ if (toggle && nav) {
   // change dismisses the panel before pointerup, don't reopen it on click.
   let closingPointer;
   toggle.addEventListener("pointerdown", event => {
-    if (event.isPrimary) closingPointer = isOpen() ? event.pointerId : undefined;
+    if (!event.isPrimary) return;
+    // A quick second tap can land on the X while it is still fading.
+    // Only treat a visible exit transition as part of that dismissal.
+    // A new tap after the panel disappears works without a timer.
+    const fading = mobile.matches && nav.getAnimations?.().some(
+      animation => animation.transitionProperty === "opacity" && animation.playState === "running"
+    );
+    closingPointer = isOpen() || fading ? event.pointerId : undefined;
   });
   toggle.addEventListener("pointercancel", () => { closingPointer = undefined; });
   toggle.addEventListener("click", event => {

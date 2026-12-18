@@ -87,6 +87,104 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/ly-lung-khi-deo-tui-cheo/",
+    section: "womenswear",
+    labels: ["A long ivory shirt with a crossbody bag", "Sơ mi dài màu ngà khi đeo túi chéo"],
+    title: "A Long Ivory Shirt with a Crossbody Bag | S.T Tailor",
+    description: "See how the back pleat falls on our long ivory shirt. Try your own bag at a fitting to check the strap, shoulder seam and hem as you walk.",
+    summary: [
+      "Two folds fall from the centre of the back on this ivory shirt. A narrow bag strap crosses them at an angle. If you usually carry a bag on one shoulder, bring it along so we can see where the strap catches the cloth.",
+      "Từ giữa lưng chiếc sơ mi màu ngà, hai nếp vải buông xuống. Dây túi đeo chéo vắt ngang cả hai nếp. Nếu bạn thường đeo túi về một bên vai, hãy mang theo khi thử áo để thợ xem dây túi giữ vải ở chỗ nào."
+    ],
+    views: [
+      ["cau-vai-va-ly-lung", "/media/2026/12/st-tailor-back-pleat-as-the-long-ivory-shirt-settles.webp"],
+      ["so-mi-trang-co-dung", "/media/2026/12/st-tailor-white-shirt-hem-and-open-cuff-in-profile.webp"]
+    ],
+    details: [
+      ["Start with the bag at your hip", "Đặt túi ở bên hông như thường ngày",
+        "Put your usual things in the bag. Walk a few steps, then reach into it. Ask someone to look at the back before you smooth the shirt down. If one fold is caught, lift the strap a little and see whether the fabric falls back on its own.",
+        "Cho vào túi những món bạn thường mang. Đi vài bước rồi mở túi lấy đồ. Trước khi vuốt lại áo, nhờ người đứng sau xem có nếp vải nào bị giữ lại không. Nhấc nhẹ dây túi để xem vải có tự buông xuống như cũ không."],
+      ["Check the hem from the side", "Nhìn đường lai từ bên hông",
+        "The side view of the white shirt shows the curve of a shorter hem. On the longer ivory shirt, check where the bag rests against that curve when you sit. Try one adjustment to the strap before deciding whether to alter the shirt length.",
+        "Ảnh nhìn nghiêng của chiếc sơ mi trắng cho thấy đường cong của lai áo ngắn hơn. Với sơ mi dài màu ngà, hãy ngồi xuống xem đáy túi tì vào đâu trên đường lai. Thử chỉnh dây túi một nấc trước khi quyết định có cần sửa chiều dài áo không."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/du-an/thu-ao-so-mi-dang-dai/chon-do-cao-duong-xe-suon/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/tui-dung-danh-thiep/",
+    section: "suits-and-jackets",
+    labels: ["An inside pocket for business cards", "Túi trong để danh thiếp"],
+    title: "A Business Card Pocket in a Navy Jacket | S.T Tailor",
+    description: "Compare the gold piping on a navy jacket with a buttoned inside pocket. Check the reach and depth for a business card case at a fitting in Ho Chi Minh City.",
+    summary: [
+      "A fine gold line follows the opening of the striped pocket inside this navy jacket. When a client uses a card case, we start with the case itself. A slim metal case has a firm corner that can catch on the end of a pocket.",
+      "Bên trong chiếc áo khoác navy, một đường viền vàng mảnh chạy theo miệng túi kẻ sọc. Nếu khách dùng hộp danh thiếp, chúng tôi thử ngay với chiếc hộp đó. Góc cứng của hộp kim loại mỏng có thể vướng vào đầu miệng túi."
+    ],
+    views: [
+      ["duong-vien-va-van-xoay", "/media/2026/12/st-tailor-gold-piping-above-the-striped-inside-pocket-on-navy.webp"],
+      ["ao-khoac-xam-bac-mat-trong-lot-hoa", "silver-grey-floral-jacket-inside-pocket-and-label"]
+    ],
+    details: [
+      ["Leave room for your fingertips", "Chừa chỗ để cầm hộp",
+        "With the jacket open, slip the case into the pocket using the hand you would offer a card with. Take it out again. If you have to lift the whole jacket front to reach it, ask the tailor to pin a shallower pocket bag and try again.",
+        "Mở khuy áo, dùng tay bạn thường đưa danh thiếp để đặt hộp vào túi rồi lấy ra. Nếu phải nhấc cả vạt áo lên mới chạm được hộp, hãy nhờ thợ ghim thử cho lòng túi nông hơn rồi thử lại."],
+      ["Decide which pocket to fasten", "Chọn túi cần cài khuy",
+        "The silver-grey jacket has a button at the pocket opening. Try that fastening with one hand while holding a folder in the other. You may prefer an open pocket for cards during a reception and a separate buttoned pocket for the things you will put away for the evening.",
+        "Chiếc áo xám bạc có khuy ngay miệng túi trong. Hãy thử mở khuy bằng một tay khi tay kia cầm bìa tài liệu. Trong buổi tiếp khách, có thể bạn sẽ thích để danh thiếp ở túi không cài khuy và cất những món ít dùng trong một túi riêng có khuy."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/", "/du-an/thu-tui-trong-ao-khoac/", "/cam-nang-may-do/chon-tui-ao-khoac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/thu-ao-khi-cam-bia-tai-lieu/",
+    section: "client-work",
+    labels: ["Carrying a folder between conference sessions", "Cầm bìa tài liệu khi chuyển phòng họp"],
+    title: "Fitting a Conference Jacket with a Folder | S.T Tailor",
+    description: "Bring your conference folder to a jacket fitting. Check the sleeve at the elbow, the lapel and the back of the shoulder as you change hands.",
+    summary: [
+      "In the navy fitting, the client bends his arm while the tailor brings the jacket fronts together. Try that position with the folder you will carry between sessions. The thickness of a conference programme can change how far the elbow rests from the body.",
+      "Trong buổi thử áo navy, khách co tay khi thợ khép hai vạt áo. Hãy thử tư thế đó với bìa tài liệu bạn sẽ cầm khi chuyển phòng họp. Một tập tài liệu dày có thể khiến khuỷu tay cách thân người xa hơn thường lệ."
+    ],
+    views: [
+      ["cai-khuy-va-dua-tay-ve-truoc", "/media/2026/12/st-tailor-bent-sleeve-beside-the-navy-jacket-waist.webp"],
+      ["tu-the-tay-va-vat-ao", "/media/2026/12/st-tailor-fine-checks-at-the-shoulder-of-a-deep-green-jacket.webp"],
+      ["chinh-vai-ao-xam-bac", "silver-grey-three-piece-back-fitting"]
+    ],
+    details: [
+      ["Change hands before the greeting", "Đổi tay trước khi bắt tay",
+        "Hold the folder against your side, transfer it to the other hand and reach forward to greet someone. Tell the tailor if the sleeve catches at the elbow or if the collar presses against your neck. Repeat the movement once with the jacket open.",
+        "Áp bìa tài liệu sát bên người, chuyển sang tay kia rồi đưa tay ra bắt tay. Hãy cho thợ biết nếu tay áo bị vướng ở khuỷu hoặc cổ áo tì vào gáy. Mở khuy áo và lặp lại động tác một lần nữa."],
+      ["Give the jacket a moment to settle", "Đợi thân áo buông trở lại",
+        "Set the folder on the table and lower your arms. On the dark green jacket, the small checks make the direction of the sleeve easy to follow. From behind, as in the silver-grey fitting, the tailor can see whether a fold stays across one shoulder after the other side has settled.",
+        "Đặt bìa tài liệu xuống bàn rồi hạ tay. Trên chiếc áo xanh lá đậm, ô ca rô nhỏ giúp bạn nhìn rõ hướng buông của tay áo. Nhìn từ phía sau như trong buổi thử áo xám bạc, thợ có thể thấy một bên vai còn nếp kéo hay không khi bên kia đã phẳng."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/", "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/", "/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/tui-dung-danh-thiep/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/khach-hang-quoc-te/mang-so-mi-mau-ve-viet-nam/",
+    section: "client-work",
+    labels: ["Bringing a favourite shirt to Vietnam", "Mang sơ mi mặc vừa về Việt Nam"],
+    title: "Bringing a Favourite Shirt to Your Fitting | S.T Tailor",
+    description: "Visiting Ho Chi Minh City with one shirt to use as a reference? Compare its collar, upper sleeve and cuff with a tailor before ordering another.",
+    summary: [
+      "A shirt can be comfortable at the neck yet pull across the upper arm when you drive. If there is room in your suitcase for one sample, pack the shirt you wear most often and tell us which part you would like to keep.",
+      "Một chiếc sơ mi có thể vừa cổ nhưng lại căng ở bắp tay khi lái xe. Nếu trong vali chỉ còn chỗ cho một chiếc áo mẫu, hãy mang chiếc bạn mặc thường xuyên nhất và cho nhà may biết phần nào bạn muốn giữ nguyên."
+    ],
+    views: [
+      ["co-ao-va-mang-set-so-mi-da-gap", "folded-pale-shirt-on-navy-surface"],
+      ["duong-vong-nach-tren-so-mi-trang", "/media/2026/12/st-tailor-checking-a-white-shirt-at-the-upper-sleeve.webp"],
+      ["co-ao-va-nep-ly", "/media/2026/12/st-tailor-long-white-shirt-cuff-below-dark-jacket-sleeves.webp"]
+    ],
+    details: [
+      ["Bring it after its usual wash", "Mang áo đã giặt như thường lệ",
+        "At the first appointment, button the collar as you normally wear it. Point out any button you have moved or a cuff you have had altered. This tells us which details of the shirt as it is today you want in the new one.",
+        "Trong buổi hẹn đầu, hãy cài cổ áo như khi bạn mặc hằng ngày. Chỉ cho thợ khuy nào đã dời vị trí hoặc bên măng sét nào từng sửa. Nhờ vậy, thợ biết những chi tiết nào trên chiếc áo hiện tại cần giữ lại cho áo mới."],
+      ["Save time for one comparison", "Dành thời gian thử đối chiếu",
+        "Bring the sample back to the fitting. Try each shirt with the same jacket, reach forward, then rest your hands in your lap. Compare the space around the upper arm and how much cuff shows. Tell us when you need the original shirt back if you plan to wear it during the trip.",
+        "Khi đến thử, hãy mang theo áo mẫu. Lần lượt mặc từng chiếc với cùng một áo khoác, đưa hai tay ra trước rồi đặt tay lên đùi. So độ rộng ở bắp tay và phần măng sét lộ ra. Nếu định mặc áo mẫu trong chuyến đi, hãy cho nhà may biết lúc nào bạn cần lấy lại áo."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/cam-nang-may-do/mang-trang-phuc-mau-den-buoi-tu-van/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/blazer-xanh-hai-hang-khuy/phoi-quan-lanh-mau-sang/",
     section: "suits-and-jackets",
     labels: ["Light linen trousers with a blue blazer", "Quần lanh sáng màu phối với blazer xanh"],

@@ -36,44 +36,63 @@ function reviewWords(text) {
   return { exact, folded: exact.map(foldReviewWord) };
 }
 
-// A typed tone or stroke is meaningful. Unaccented keyboards still find
-// every spelling, and an exact search never needs a second provider call.
-function findReview(choices, term) {
-  const field = term === foldReviewWord(term) ? "folded" : "exact";
-  const terms = link => reviewTerms.get(link)?.[field];
-  return choices.find(link => terms(link)?.[0]?.startsWith(term))
-    ?? choices.find(link => terms(link)?.some(word => word.startsWith(term)));
+// Keep provider order for ties. Show the same best match for Enter, the
+// first touch result and keyboard type-ahead. A committed Vietnamese word
+// with tone marks takes precedence over its unaccented spelling.
+function rankReviewTitles(choices, text) {
+  const words = reviewWords(text).exact;
+  if (!words.length) return [];
+  const fields = words.map(word => word === foldReviewWord(word) ? "folded" : "exact");
+  const results = [];
+  for (const link of choices) {
+    const terms = reviewTerms.get(link);
+    if (!terms) continue;
+    const at = (index, word) => terms[fields[word]][index];
+    let match;
+    // Prefer a phrase at the start of a title, then the same phrase
+    // elsewhere. Only use shortened words when complete words fail.
+    for (const partial of [false, true]) {
+      const start = terms.exact.findIndex((_, offset) => words.every((word, i) =>
+        partial || i === words.length - 1 ? at(offset + i, i)?.startsWith(word) : at(offset + i, i) === word
+      ));
+      if (start < 0) continue;
+      match = { link, rank: (partial ? 2 : 0) + (start ? 1 : 0), positions: words.map((_, i) => start + i) };
+      break;
+    }
+    if (!match) {
+      // For “checking fit” in “Checking the fit”, mark the two words
+      // without colouring any intervening text.
+      const positions = [];
+      for (let i = 0; i < terms.exact.length && positions.length < words.length; i++) {
+        if (at(i, positions.length).startsWith(words[positions.length])) positions.push(i);
+      }
+      if (positions.length === words.length) match = { link, rank: 4, positions };
+    }
+    if (match) results.push(match);
+  }
+  return results.sort((a, b) => a.rank - b.rank);
 }
 
-// An IME can commit several words together. Match consecutive words in the
-// order the guest wrote them. Prefer complete words before trying shorter
-// prefixes such as “du vi ta” for “Đường viền tay”. A keyboard
-// without tone marks may mix plain and accented words in one phrase.
 function findPhrase(choices, text) {
-  const words = reviewWords(text).exact;
-  if (!words.length) return;
-  if (words.length === 1) return findReview(choices, words[0]);
-  const fields = words.map(word => word === foldReviewWord(word) ? "folded" : "exact");
-  const matches = (terms, start, partial) => words.every((word, i) => {
-    const value = terms[fields[i]][start + i];
-    return partial || i === words.length - 1 ? value?.startsWith(word) : value === word;
-  });
-  for (const partial of [false, true]) {
-    const found = choices.find(link => matches(reviewTerms.get(link), 0, partial)) ??
-      choices.find(link => reviewTerms.get(link).exact.some((_, i, list) =>
-        i > 0 && i + words.length <= list.length && matches(reviewTerms.get(link), i, partial)));
-    if (found) return found;
+  return rankReviewTitles(choices, text)[0]?.link;
+}
+
+// The preview search is entirely local. Preserve punctuation, writing
+// direction and combining marks. Never put provider HTML into a result.
+function resultLabel(link, positions) {
+  const label = document.createElement("span");
+  const title = link.textContent.trim();
+  let cursor = 0;
+  let index = 0;
+  for (const token of title.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)) {
+    if (!positions.includes(index++)) continue;
+    const mark = document.createElement("mark");
+    mark.textContent = token[0];
+    label.append(title.slice(cursor, token.index), mark);
+    cursor = token.index + token[0].length;
   }
-  // A visitor may remember only “checking fit” or “đường tay áo”.
-  // Try ordered words last, so a contiguous match always wins.
-  return choices.find(link => {
-    const terms = reviewTerms.get(link);
-    let next = 0;
-    for (let i = 0; i < terms.exact.length; i++) {
-      if (terms[fields[next]][i].startsWith(words[next]) && ++next === words.length) return true;
-    }
-    return false;
-  });
+  label.append(title.slice(cursor));
+  return label;
 }
 
 // The provider can disable a link or its entire row while refreshing.
@@ -111,18 +130,19 @@ function showTitleOptions() {
   if (composingTitle) return;
   const query = titleQuery.value.trim();
   resetTitle.hidden = !titleQuery.value;
-  const choices = query ? availableReviewLinks().filter(link => findPhrase([link], query)) : [];
-  if (Boolean(query) === Boolean(lastTitleQuery) && choices.length === choicesShown.length &&
+  const matches = query ? rankReviewTitles(availableReviewLinks(), query) : [];
+  const choices = matches.map(match => match.link);
+  if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
         link.textContent.trim() === titleOptions.children[i].textContent)) return;
   lastTitleQuery = query;
   const wasChoosing = titleOptions.contains(document.activeElement);
   choicesShown = choices;
-  titleOptions.replaceChildren(...choices.map(link => {
+  titleOptions.replaceChildren(...matches.map(({ link, positions }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.dir = "auto";
-    button.textContent = link.textContent.trim();
+    button.append(resultLabel(link, positions));
     button.addEventListener("click", () => {
       if (availableReviewLinks().includes(link)) focusReviewTitle(link);
       else showTitleOptions();
@@ -290,13 +310,13 @@ reviewSnippets.addEventListener("keydown", event => {
     const ordered = [...links.slice(index + 1), ...links.slice(0, index)];
     const continuing = prefix !== letter && findPhrase([event.target, ...ordered], prefix);
     // Retain the last valid phrase on a typo so Backspace can correct it.
-    if (typing && !continuing && !findReview(ordered, letter) && findPhrase(links, typedPrefix)) {
+    if (typing && !continuing && !findPhrase(ordered, letter) && findPhrase(links, typedPrefix)) {
       typedPrefix = prefix;
       lastTypedAt = now;
       event.preventDefault();
       return;
     }
-    link = continuing || findReview(ordered, letter);
+    link = continuing || findPhrase(ordered, letter);
     typedPrefix = continuing ? prefix : letter;
     lastTypedAt = now;
   } else typedPrefix = "";

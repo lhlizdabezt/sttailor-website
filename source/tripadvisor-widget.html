@@ -237,6 +237,15 @@
         background: #fffaf0;
         color: var(--review-ink);
       }
+      #st-tripadvisor-navigation [data-review-options] mark {
+        background: #f4daa0;
+        color: #401322;
+        text-decoration: underline;
+        text-underline-offset: .16em;
+      }
+      @media (forced-colors: active) {
+        #st-tripadvisor-navigation [data-review-options] mark { background: Highlight; color: HighlightText; }
+      }
       #st-tripadvisor-navigation [data-review-options] button::after {
         content: "";
         flex: none;
@@ -587,7 +596,7 @@
         <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options" aria-describedby="st-review-local">
         <p id="st-review-local">Search these titles on this device. <span lang="vi">Tìm trong các tiêu đề trên ngay trên thiết bị của bạn.</span></p>
         <div class="st-review-lookup__actions">
-          <button type="button" data-review-find>Show matching title<span lang="vi">Đến tiêu đề phù hợp</span></button>
+          <button type="button" data-review-find>Show first match<span lang="vi">Đến kết quả đầu tiên</span></button>
           <button type="button" data-review-reset hidden>Clear search<span lang="vi">Xóa từ khóa</span></button>
         </div>
         <p role="status" aria-atomic="true"></p>

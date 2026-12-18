@@ -7,15 +7,15 @@ const studies = [
     section: "fittings",
     labels: ["Reaching forward in a buttoned navy jacket", "Đưa tay về trước khi cài khuy áo khoác navy"],
     title: "Navy Suit Fitting with the Jacket Buttoned | S.T Tailor",
-    description: "At a navy suit fitting, the tailor fastens the jacket before the client reaches forward. Compare the waist, sleeve and front edge in two close views.",
+    description: "At a navy suit fitting, the tailor fastens the jacket before the client reaches forward. Compare the waist, sleeve and front edge in three close views.",
     summary: [
       "The tailor fastens the navy jacket over a dark crew neck. When the client reaches forward, folds appear above the elbow and the cuff draws back. Watch the front button as well as the sleeve.",
       "Thợ may cài khuy áo khoác navy bên ngoài áo cổ tròn tối màu. Khi khách đưa tay về trước, vải xếp nếp phía trên khuỷu tay và cửa tay áo dịch lên. Hãy nhìn cả vị trí khuy cài ở eo lẫn tay áo."
     ],
     details: [
       ["A starting point at the waist", "Lấy khuy ở eo làm mốc",
-        "With your arms at your sides, look at the cloth between the button and the pocket flap. Note where the two fronts meet. This gives you a point of comparison when you move.",
-        "Thả lỏng hai tay dọc thân người, nhìn phần vải từ khuy cài đến nắp túi và ghi nhớ chỗ hai vạt gặp nhau. Khi cử động, bạn có thể dựa vào đó để xem vạt áo dịch chuyển ra sao."],
+        "With your arms at your sides, look at the cloth between the button and the pocket flap. Note where the two fronts meet. This gives you a point of comparison when you move. The close view catches the elbow halfway through a bend. The four cuff buttons have swung in front of the pocket flap.",
+        "Thả lỏng hai tay dọc thân người, nhìn phần vải từ khuy cài đến nắp túi và ghi nhớ chỗ hai vạt gặp nhau. Khi cử động, bạn có thể dựa vào đó để xem vạt áo dịch chuyển ra sao. Trong ảnh cận, khi khách vừa co khuỷu tay, hàng bốn khuy ở cửa tay áo đã dịch tới trước nắp túi."],
       ["The reach across a table", "Khi với tay qua bàn",
         "Try the movement you make to pass a document across a table. Lower your arms again. If you have to tug the jacket back into place, show the tailor where you feel the pull before adjusting it yourself.",
         "Thử đưa tay như lúc chuyển tài liệu cho người ngồi đối diện rồi hạ tay xuống. Nếu phải kéo áo về vị trí cũ, hãy chỉ cho thợ may chỗ bị căng trước khi tự chỉnh lại vạt áo."]
@@ -30,7 +30,10 @@ const studies = [
         "Thợ may cài khuy áo khoác navy ngang eo, phía trên túi có nắp. Giữa hai ve áo là áo cổ tròn tối màu."),
       photo("navy-suit-fitting-reaching-forward",
         "The client extends both arms as the tailor checks the navy jacket. Four cuff buttons follow the raised forearm.",
-        "Khách đưa hai tay về trước khi thử áo navy. Bốn khuy ở cửa tay áo nằm dọc theo cẳng tay đang nâng lên.")
+        "Khách đưa hai tay về trước khi thử áo navy. Bốn khuy ở cửa tay áo nằm dọc theo cẳng tay đang nâng lên."),
+      photo("bent-sleeve-beside-the-navy-jacket-waist",
+        "The client bends his elbow as the tailor brings the fronts of a navy jacket together at the waist.",
+        "Khách co khuỷu tay trong lúc thợ may khép hai vạt áo khoác navy ở eo.")
     ]
   },
   {

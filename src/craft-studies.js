@@ -24,8 +24,8 @@ const studies = [
     ],
     details: [
       ["A narrow line around the facing", "Đường viền mảnh men theo nẹp áo",
-        "The navy cloth turns inside the jacket to form the facing. A fine cord of colour traces the curve where it meets the lining. On the other side of that line, the swirls catch the light along their outer edges.",
-        "Vải navy từ mặt ngoài gập vào trong thành nẹp áo. Một đường viền màu vàng mảnh chạy theo mép cong nơi nẹp gặp lớp lót. Phía bên kia đường viền, từng vòng xoáy bắt sáng ở rìa ngoài."],
+        "The navy cloth turns inside the jacket to form the facing. A fine cord of colour traces the curve where it meets the lining. On the other side of that line, the swirls catch the light along their outer edges. Look at the turn just above the inside pocket. The thin gold line follows the curve, while the broader stripes below it run almost vertically.",
+        "Vải navy từ mặt ngoài gập vào trong thành nẹp áo. Một đường viền màu vàng mảnh chạy theo mép cong nơi nẹp gặp lớp lót. Phía bên kia đường viền, từng vòng xoáy bắt sáng ở rìa ngoài. Ngay trên túi trong, đường viền vàng mảnh uốn theo nẹp áo. Bên dưới, những sọc bản rộng chạy gần như thẳng đứng."],
       ["How much gold will show?", "Nên để lộ bao nhiêu màu vàng?",
         "At the showroom, ask to see a narrow fold of the trim against your chosen lining. Open the fold to the width of the pocket welt. A stripe that looks almost plain along a seam can form a distinct row of bars across the pocket.",
         "Khi chọn vải tại nhà may, bạn có thể nhờ gấp một mép vải viền thật hẹp rồi đặt cạnh mẫu lót. Thử mở rộng nếp gấp bằng bề ngang viền túi. Vải sọc trông gần như trơn khi dùng để viền nẹp áo, nhưng lại hiện rõ từng vạch màu khi may ở miệng túi."]
@@ -43,7 +43,10 @@ const studies = [
         "Viền túi sọc vàng nâu dưới nhãn S.T Tailor trên nền lót sẫm màu dệt vân xoáy."],
       ["/media/2026/12/st-tailor-navy-jacket-spiral-pattern-and-piping.webp",
         "Fine gold piping separates the navy facing from a dark lining patterned with concentric rings.",
-        "Đường viền vàng mảnh ngăn phần nẹp navy với lớp lót sẫm màu có họa tiết vòng tròn đồng tâm."]
+        "Đường viền vàng mảnh ngăn phần nẹp navy với lớp lót sẫm màu có họa tiết vòng tròn đồng tâm."],
+      ["/media/2026/12/st-tailor-gold-piping-above-the-striped-inside-pocket-on-navy.webp",
+        "A fine gold edge curves above the broad gold and brown stripes on the inside pocket of a navy jacket.",
+        "Đường viền vàng mảnh uốn cong bên trên dải sọc vàng nâu bản rộng ở túi trong áo khoác navy."]
     ]
   },
   {

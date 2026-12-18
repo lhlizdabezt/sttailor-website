@@ -130,8 +130,8 @@ const studies = [
       [
         "The lower edge of the bib",
         "Mép dưới của mảng xếp ly",
-        "The close view shows where the stitched pleats meet the plain shirt front. Try the shirt with your evening trousers at their usual height. Sit down, then stand again to see whether the lower corners of the bib catch on the waistband.",
-        "Ảnh cận cho thấy chỗ các nếp ly được may cố định vào thân áo trơn. Hãy mặc quần lễ phục với cạp ở độ cao quen thuộc. Ngồi xuống rồi đứng dậy để xem hai góc dưới của mảng xếp ly có mắc vào cạp quần hay không."
+        "The close view shows where the stitched pleats meet the plain shirt front. Try the shirt with your evening trousers at their usual height. Sit down, then stand again to see whether the lower corners of the bib catch on the waistband. On the rail, the long white cuff hangs below the jacket sleeves. To judge how much cuff to show, try both garments together with your arms relaxed.",
+        "Ảnh cận cho thấy chỗ các nếp ly được may cố định vào thân áo trơn. Hãy mặc quần lễ phục với cạp ở độ cao quen thuộc. Ngồi xuống rồi đứng dậy để xem hai góc dưới của mảng xếp ly có mắc vào cạp quần hay không. Trên giá treo, măng sét trắng dài buông thấp hơn tay áo khoác. Muốn biết măng sét sẽ lộ bao nhiêu, bạn hãy mặc cả hai áo rồi thả lỏng tay."
       ]
     ],
     related: [
@@ -150,6 +150,11 @@ const studies = [
         "/media/2026/12/st-tailor-lower-edge-of-pleated-shirt-bib.webp",
         "Close view of the stitching where the two pleated panels end above the plain white shirt front.",
         "Cận đường may ở chân hai mảng xếp ly, nơi tiếp giáp phần thân sơ mi trắng trơn."
+      ],
+      [
+        "/media/2026/12/st-tailor-long-white-shirt-cuff-below-dark-jacket-sleeves.webp",
+        "The long white cuff of a pleated dress shirt hangs below the dark jacket sleeves on the showroom rail.",
+        "Măng sét dài của sơ mi lễ phục xếp ly màu trắng buông thấp hơn các tay áo khoác sẫm màu trên giá treo."
       ]
     ]
   },

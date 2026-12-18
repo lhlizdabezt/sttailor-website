@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/nap-tui-ao-bi-venh/",
+    source: "GuidePocketFlap.html",
+    labels: ["When a jacket pocket flap curls", "Khi nắp túi áo khoác bị vểnh"],
+    title: "When a Jacket Pocket Flap Curls | S.T Tailor",
+    description: "See what to check when a suit pocket flap lifts at one corner. Compare the jacket on and off the body and show your tailor where the edge turns up.",
+    descriptionVi: "Khi một góc nắp túi áo vest bị vểnh, hãy so sánh lúc mặc và lúc treo áo. Xem cách chụp mép túi để thợ may kiểm tra trước khi chỉnh sửa.",
+    image: "/media/2026/12/st-tailor-navy-flap-pocket-at-corner.webp",
+    imageAlt: "Close view of the fine navy weave and curved corner of a jacket pocket flap. | Cận cảnh vân vải xanh navy và góc lượn của nắp túi áo khoác."
+  },
+  {
     route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/vet-la-tren-trang-phuc/",
     source: "GuideMarkOnArrival.html",
     labels: ["A mark on a newly delivered garment", "Vết lạ trên trang phục vừa nhận"],

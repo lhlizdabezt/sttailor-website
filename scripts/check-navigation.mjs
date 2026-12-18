@@ -90,6 +90,23 @@ test("a close tap finishing after focus leaves the menu cannot reopen it", () =>
   assert.equal(menu.classes.has("is-phone"), false);
 });
 
+test("a second tap on the departing X cannot reopen the panel, even when it finishes after the fade", () => {
+  const menu = navigation(true);
+  const tap = { detail: 1, pointerId: 4 };
+  menu.open();
+  menu.press();
+  menu.open(tap);
+  const transition = { transitionProperty: "opacity", playState: "running" };
+  menu.nav.getAnimations = () => [transition];
+  menu.press();
+  transition.playState = "finished";
+  menu.open(tap);
+  assert.equal(menu.nav.inert, true);
+  menu.press();
+  menu.open(tap);
+  assert.equal(menu.nav.inert, false);
+});
+
 test("holding a navigation key cannot reverse a phone menu dismissal", () => {
   const menu = navigation(true);
   menu.shortcut();

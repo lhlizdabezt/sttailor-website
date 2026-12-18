@@ -120,7 +120,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(1.5625rem, 1.37rem + .8vw, 2.0625rem);
+  --st-eyebrow-size: clamp(1.625rem, 1.42rem + .85vw, 2.125rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #f0deb0, #fff6de 23%, #f9ecc6 57%, #fff4d5 87%, #f2e1b7);
+  --st-silk: linear-gradient(108deg, #f2e2b9, #fff6df 26%, #f9ecc6 58%, #fff6dc 84%, #efe0bb);
   background: var(--st-silk) #f9ecc6;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 1px #fff8e3, inset 0 -3px #fff3d4, inset 0 -4px #a17c4987, 0 3px 12px #35102112;
@@ -1671,8 +1671,8 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     transition: color var(--st-control-duration) ease;
   }
   .st-site-nav.is-phone a > span:first-child {
-    font-size: clamp(1.125rem, 5.2vw, 1.3125rem);
-    letter-spacing: .07em;
+    font-size: clamp(1.1875rem, 5.2vw, 1.3125rem);
+    letter-spacing: .06em;
   }
   .st-site-nav.is-phone a > span[lang="vi"] {
     display: flex;
@@ -2960,10 +2960,10 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .22vw, 1.25rem);
-  --st-payment-ink: #59142b;
-  --st-payment-gold: #80542c;
-  --st-payment-paper: #fffcf5;
-  --st-payment-highlight: #f6e5bc;
+  --st-payment-ink: #601b32;
+  --st-payment-gold: #835528;
+  --st-payment-paper: #fffaf0;
+  --st-payment-highlight: #f6e2b6;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
@@ -3206,6 +3206,11 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   line-height: 1.45 !important;
   color: var(--st-payment-ink) !important;
   border-color: var(--st-payment-gold) !important;
+  background: var(--st-payment-paper);
+  text-decoration: underline solid var(--st-payment-gold) 1px !important;
+  text-underline-offset: .18em;
+  text-decoration-skip-ink: auto;
+  box-decoration-break: clone;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:is(:hover,:focus-visible,:active) {
   background: var(--st-payment-highlight) !important;
@@ -3406,6 +3411,12 @@ html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) 
   background: var(--st-payment-highlight);
   border-color: var(--st-payment-ink);
 }
+html body #main-content .st-payment-library__links a:active {
+  transition: none;
+  background: var(--st-payment-ink);
+  color: #fffaf0 !important;
+}
+html body #main-content .st-payment-library__links a:active [lang="vi"] { color: inherit !important; }
 html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid #622436 !important; outline-offset: 3px; }
 
 html body #main-content .st-payment-methods__action {

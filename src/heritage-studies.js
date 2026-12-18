@@ -17,8 +17,8 @@ const studies = [
         "With the hands together, both jacket fronts remain visible below the lower button. If you often stand this way for photographs, try the pose in front of a mirror and notice where the cuffs meet your wrists.",
         "Khi hai tay đặt trước bụng, bạn vẫn thấy cả hai vạt áo dưới chiếc khuy cuối. Nếu thường tạo dáng như vậy khi chụp ảnh, bạn hãy thử đứng trước gương và xem cửa tay áo nằm ở đâu trên cổ tay."],
       ["From the trouser pocket back to rest", "Khi rút tay khỏi túi quần",
-        "In the side view, the wrist lifts the cloth below the slim jacket pocket. Take your hand out and let your arm drop. If the hem catches on the hip, leave it in place for the tailor to see.",
-        "Nhìn nghiêng, có thể thấy cổ tay nâng phần vải bên dưới miệng túi áo hẹp. Hãy rút tay khỏi túi quần rồi thả lỏng cánh tay. Nếu lai áo còn vướng ở hông, bạn cứ để nguyên cho thợ may xem."]
+        "In the side view, the wrist lifts the cloth below the slim jacket pocket. Take your hand out and let your arm drop. If the hem catches on the hip, leave it in place for the tailor to see. At the shoulder, the faint green checks curve with the sleeve. Follow one line as you lower your elbow.",
+        "Nhìn nghiêng, có thể thấy cổ tay nâng phần vải bên dưới miệng túi áo hẹp. Hãy rút tay khỏi túi quần rồi thả lỏng cánh tay. Nếu lai áo còn vướng ở hông, bạn cứ để nguyên cho thợ may xem. Ở đầu vai, các ô kẻ xanh mờ lượn theo đường cong tay áo. Bạn có thể nhìn theo một đường kẻ khi hạ khuỷu tay."]
     ],
     related: [
       "/du-an/thu-suit-xanh-la-dam/", "/du-an/thu-suit-xanh-la-dam/ao-ghi-le-khi-mo-va-cai-khuy/",
@@ -33,7 +33,10 @@ const studies = [
         "Khách nắm hai tay phía dưới khuy cuối của áo khoác xanh lá, bên dưới là quần cùng màu."),
       photo("green-jacket-hip-and-bent-sleeve",
         "A bent sleeve and a fold below the jetted jacket pocket as the client slips a hand into the green trouser pocket.",
-        "Tay áo gập ở khuỷu, vạt áo xếp nếp dưới túi viền không nắp khi khách cho tay vào túi quần xanh lá.")
+        "Tay áo gập ở khuỷu, vạt áo xếp nếp dưới túi viền không nắp khi khách cho tay vào túi quần xanh lá."),
+      photo("fine-checks-at-the-shoulder-of-a-deep-green-jacket",
+        "Fine checks run across the shoulder and down the sleeve beside the notched lapel of a deep green jacket.",
+        "Những ô kẻ mảnh trải từ vai xuống tay áo, bên cạnh ve chữ K của áo khoác xanh lá đậm.")
     ]
   },
   {

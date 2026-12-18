@@ -2220,8 +2220,8 @@ const studies = [
         "Đường viền gần gáy nhất là mép cổ áo. Đường kế tiếp là chân cầu vai, phần vải nối hai bên vai ở lưng trên. Ngay bên dưới, vải được gấp lại thành một ly dọc, vuông góc với đường may ngang phía trên."],
       ["How the pleat opens",
         "Khi ly lưng mở ra",
-        "Look at the shadow inside the fold. It widens as the wearer moves her arms. During a fitting, bring both hands forward and then relax them. Notice whether the shirt settles back into place without a pull at the shoulders.",
-        "Hãy nhìn phần bóng đổ bên trong nếp gấp. Khi người mặc đưa tay, khoảng tối ấy rộng ra. Lúc thử áo, bạn có thể đưa cả hai tay ra trước rồi buông xuống. Để ý xem thân áo có tự trở về vị trí cũ mà không kéo căng hai vai hay không."]
+        "Look at the shadow inside the fold. It widens as the wearer moves her arms. During a fitting, bring both hands forward and then relax them. Notice whether the shirt settles back into place without a pull at the shoulders. Farther down the back, the two crisp edges soften. A narrow strip of light between them widens as the cloth falls.",
+        "Hãy nhìn phần bóng đổ bên trong nếp gấp. Khi người mặc đưa tay, khoảng tối ấy rộng ra. Lúc thử áo, bạn có thể đưa cả hai tay ra trước rồi buông xuống. Để ý xem thân áo có tự trở về vị trí cũ mà không kéo căng hai vai hay không. Xuống thấp hơn ở lưng áo, hai mép ly mềm dần. Vệt sáng hẹp ở giữa cũng rộng ra theo chiều vải rủ."]
     ],
     related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/san-pham/so-mi-xanh-xam-nep-mo/do-ru-tu-cau-vai-sau/", "/du-an/so-mi-xanh-o-liu-khi-mac/cau-vai-va-do-rong-than-sau/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
     photoCollectionHeading: ["Where the pleat begins", "Điểm bắt đầu của ly lưng"],
@@ -2234,7 +2234,10 @@ const studies = [
         "Cận cảnh đường may ngang lưng áo và hai mép ly giữa lưng ngay bên dưới."],
       ["/media/2026/12/st-tailor-ivory-shirt-back-pleat-as-the-wearer-turns.webp",
         "As the client turns, light crosses the shoulder and the centre pleat runs at an angle down the back.",
-        "Khi khách xoay người, ánh sáng lướt qua vai áo và đường ly chạy chéo xuống thân sau."]
+        "Khi khách xoay người, ánh sáng lướt qua vai áo và đường ly chạy chéo xuống thân sau."],
+      ["/media/2026/12/st-tailor-back-pleat-as-the-long-ivory-shirt-settles.webp",
+        "The centre pleat opens into two soft folds down the back of a long ivory shirt during a fitting.",
+        "Trong buổi thử áo, nếp ly giữa lưng mở ra thành hai nếp rủ mềm dọc thân sau sơ mi dài màu ngà."]
     ]
   },
   {
