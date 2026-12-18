@@ -2403,6 +2403,7 @@ if (leanCss.length < productionCss.length) productionCss = leanCss;
 for (const [property, name, value] of [
   ["font-family", "--st-legacy-serif", "Cormorant Garamond,Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,serif"],
   ["font-family", "--st-legacy-copy", "Segoe UI Variable Text,Segoe UI Variable,Segoe UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Noto Sans,Liberation Sans,Arial,sans-serif"],
+  ["grid-template-columns", "--st-g1", "minmax(0,1fr)"],
   ["grid-template-columns", "--st-grid-two", "repeat(2,minmax(0,1fr))"],
   ["grid-template-columns", "--st-grid-three", "repeat(3,minmax(0,1fr))"],
   ["grid-template-columns", "--st-grid-four", "repeat(4,minmax(0,1fr))"],
@@ -2416,7 +2417,10 @@ for (const [property, name, value] of [
       ? property + ":var(" + name + ")" : match;
   });
   const shared = factored + ":root{" + name + ":" + value + "}";
-  if (shared.length < productionCss.length) productionCss = shared;
+  // The next pass assigns compact names to private tokens. Account for
+  // that saving when comparing short values such as a single grid track.
+  const references = factored.split(name).length - 1;
+  if (shared.length - (references + 1) * Math.max(0, name.length - 5) < productionCss.length) productionCss = shared;
 }
 // Shorten private CSS variables once, before splitting by route. Keep the
 // original names in the editable export and for all runtime consumers.

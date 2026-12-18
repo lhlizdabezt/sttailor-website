@@ -12479,14 +12479,6 @@ main { display: block; width: 100%; overflow: hidden; }
   .st-site-nav a:is([aria-current="page"], [data-section-current]) > span:first-child::after {
     display: none;
   }
-  .st-site-header__bar::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 3px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #916134 25%, #c69b59 50%, #916134 75%, transparent);
-    pointer-events: none;
-  }
 }
 .st-site-nav a span[lang="vi"] { color: #624023; font: 500 var(--st-control-translation-size)/1.35 var(--st-vietnamese); text-transform: none; letter-spacing: 0; }
 .st-site-frame .st-site-header :is(.st-site-brand, .st-nav-toggle, .st-site-nav a):focus-visible { outline: 2px solid #731b32 !important; outline-offset: 2px !important; }
