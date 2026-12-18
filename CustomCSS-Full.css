@@ -16041,7 +16041,7 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   flex: 0 0 calc((100% + var(--st-catalogue-gap)) / var(--st-catalogue-columns) - var(--st-catalogue-gap));
   box-sizing: border-box;
 }
-.st-showcase-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--showcase-rule); }
+.st-showcase-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--showcase-rule); background-color: #fffaf3; }
 /* The photograph and the action open the same story. Keep a single link
    and Tab stop, leaving the full description selectable and readable. */
 .st-showcase:is(.st-showcase--garments, .st-showcase--projects) .st-showcase-card {
@@ -16118,7 +16118,7 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   .st-showcase__group,
   .st-showcase__group > .st-showcase__index {
     --st-catalogue-row-count: var(--st-catalogue-rows-1);
-    --st-catalogue-row-height: calc(125vw + 165px);
+    --st-catalogue-row-height: calc(113vw + 455px);
   }
 }
 .st-showcase__group > h2 { margin-bottom: clamp(14px, 2vw, 24px); padding-top: 16px; border-top: 1px solid var(--showcase-rule); scroll-margin-block-start: 128px; }

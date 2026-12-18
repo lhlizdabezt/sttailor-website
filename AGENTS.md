@@ -41,3 +41,4 @@
 - Block analytics during bulk Edge visits and manual review tours. Use a separate, limited measurement check for GA4, Clarity and Meta events.
 - With the phone menu open, tap above a page link outside the menu and check that the tap only dismisses the menu. Test map enlargement with fullscreen available and unavailable. Keep the same map and zoom when returning to directions.
 - Test the phone menu with normal motion as well as reduced motion. Compare the label positions relative to the panel on every visible closing frame, including landscape. After scrolling the menu, check that opening it again starts at the first link. Check that an incoming review preview leaves a tap on the direct listing link intact.
+- Check the mobile catalogue before and after scrolling to the final rows. Verify the reserved row height, the actual text background and the browser theme colour against the header.
