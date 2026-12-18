@@ -18,14 +18,17 @@ const studies = [
         "Đổi sang giày lười và nhìn đường may cong trên mũi giày. Với ống quần hẹp, bạn có thể thấy gần như trọn đường cong ấy. Nếu muốn vải phủ hai đầu đường may, hãy thử nới ống một chút. Khi đã ưng ý, bạn có thể nhờ thợ trải phẳng ống quần và ghi lại số đo ngang lai để dùng cho lần may sau."]
     ],
     related: ["/du-an/phoi-giay-voi-suit/", "/du-an/phoi-giay-voi-suit/mu-giay-va-lai-quan/", "/du-an/hai-nguoi-ban-hai-bo-suit/do-rong-ong-quan-khi-gap-goi/", "/dich-vu/quan-tay-may-do/"],
-    photoCollectionHeading: ["The stitching around the brown loafer toes", "Đường may quanh mũi giày lười nâu"],
+    photoCollectionHeading: ["From the curved toe seam to the heel", "Từ đường may cong ở mũi đến gót giày"],
     photos: [
       ["/media/2026/12/st-tailor-black-lace-ups-under-a-dark-jacket.webp",
         "Polished black lace-ups on a stone plinth below a dark jacket and white shirt",
         "Đôi giày đen buộc dây được đánh bóng trên bục đá, bên dưới áo khoác sẫm màu và sơ mi trắng"],
       ["/media/2026/12/st-tailor-brown-loafer-apron-stitching-and-straps.webp",
         "Brown loafers seen from above, with rounded toes, textured leather and narrow straps across the instep",
-        "Đôi giày lười nâu nhìn từ trên xuống, với mũi tròn, mặt da dập vân và đai mảnh ngang mu bàn chân"]
+        "Đôi giày lười nâu nhìn từ trên xuống, với mũi tròn, mặt da dập vân và đai mảnh ngang mu bàn chân"],
+      ["/media/2026/12/st-tailor-side-profile-of-brown-loafers-on-the-showroom-plinth.webp",
+        "A side view of two brown loafers on a pale plinth shows the straps over the instep and the low black heels.",
+        "Nhìn ngang đôi giày lười nâu trên bục sáng màu, có thể thấy đai ngang mu bàn chân và gót thấp màu đen."]
     ]
   },
   {
@@ -47,14 +50,17 @@ const studies = [
         "Đường phấn trong ảnh men theo vòng nách. Để chọn phần măng sét lộ ra dưới tay áo khoác, hãy mặc đúng chiếc sơ mi dài tay bạn sẽ dùng. Cài măng sét ở nấc khuy quen thuộc. Nếu bên đeo đồng hồ có măng sét nằm cao hơn, hãy nhờ thợ xem riêng từng bên cổ tay."]
     ],
     related: ["/du-an/chi-tiet-phong-thu-do/", "/du-an/chi-tiet-phong-thu-do/dau-phan-tren-vai-ao/", "/du-an/buoi-thu-suit-xam-nhat/kiem-tra-vong-nach-truoc-khi-tra-tay/", "/san-pham/so-mi-mau-nga-co-nhon/mang-set-khi-deo-dong-ho/"],
-    photoCollectionHeading: ["A chalk line above the pink sleeve", "Đường phấn phía trên tay áo hồng"],
+    photoCollectionHeading: ["The armhole above a short sleeve", "Vòng nách khi thử áo với sơ mi ngắn tay"],
     photos: [
       ["/media/2026/12/st-tailor-navy-back-panel-seam-over-pink.webp",
         "A dark back panel shaped at the waist over a pink short-sleeved shirt during a fitting",
         "Thân sau áo sẫm màu ôm nhẹ ở eo khi khách mặc thử bên ngoài sơ mi hồng ngắn tay"],
       ["/media/2026/12/st-tailor-pale-chalk-mark-above-a-pink-short-sleeve.webp",
         "A curved chalk line follows the unfinished armhole just above the pink shirt sleeve",
-        "Đường phấn cong men theo vòng nách chưa tra tay, ngay phía trên tay áo sơ mi hồng"]
+        "Đường phấn cong men theo vòng nách chưa tra tay, ngay phía trên tay áo sơ mi hồng"],
+      ["/media/2026/12/st-tailor-pale-grey-armhole-over-a-short-peach-sleeve.webp",
+        "The open armhole of a pale grey fitting jacket frames the short peach sleeve of a polo shirt.",
+        "Ở lần thử trước khi tra tay, vòng nách áo khoác xám nhạt ôm quanh tay áo polo ngắn màu đào."]
     ]
   },
   {
@@ -431,7 +437,10 @@ const studies = [
         "Khi khách nâng hai bàn tay, tay áo sơ mi màu ngà rủ thành nếp sâu dưới khuỷu tay, để lộ măng sét bản rộng."],
       ["/media/2026/12/st-tailor-silver-grey-suit-sleeve-bent-above-a-pocket.webp",
         "Short folds gather at the elbow of a silver-grey suit sleeve above a rounded pocket flap and beside the brim of a straw hat.",
-        "Các nếp gấp ngắn ở khuỷu tay áo suit xám bạc, phía trên nắp túi bo tròn và bên cạnh vành mũ cói."]
+        "Các nếp gấp ngắn ở khuỷu tay áo suit xám bạc, phía trên nắp túi bo tròn và bên cạnh vành mũ cói."],
+      ["/media/2026/12/st-tailor-folds-from-shoulder-to-elbow-at-a-navy-suit-fitting.webp",
+        "The navy sleeve bends at the elbow, drawing a broad fold across the upper arm above several smaller creases.",
+        "Khi khách co khuỷu tay, tay áo khoác xanh navy tạo một nếp rộng ở bắp tay và vài nếp ngắn hơn bên dưới."]
     ]
   },
   {
@@ -869,7 +878,10 @@ const studies = [
         "Thợ may chỉnh nút thắt cà vạt họa tiết hình học nhiều màu giữa hai lá cổ sơ mi sọc hồng nhạt."],
       ["/media/2026/12/st-tailor-collar-button-above-geometric-knot.webp",
         "A white collar button shows just above the patterned knot, framed by navy lapels and a yellow pocket square.",
-        "Khuy cổ màu trắng lộ ngay trên nút thắt cà vạt họa tiết, giữa hai ve áo navy, bên cạnh khăn túi ngực màu vàng."]
+        "Khuy cổ màu trắng lộ ngay trên nút thắt cà vạt họa tiết, giữa hai ve áo navy, bên cạnh khăn túi ngực màu vàng."],
+      ["/media/2026/12/st-tailor-white-collar-button-above-a-blue-and-gold-tie-knot.webp",
+        "A white collar button sits just above a blue, gold and orange tie knot on a finely striped pink shirt.",
+        "Chiếc khuy trắng ở cổ sơ mi nằm ngay trên nút thắt cà vạt phối xanh, vàng và cam, giữa những đường sọc hồng mảnh."]
     ]
   },
   {
@@ -1834,7 +1846,7 @@ const studies = [
         "Trên kệ, màu đỏ và xanh ngọc trải rộng trên cả cuộn vải. Nếu định dùng màu tươi làm khăn choàng hoặc khăn túi ngực, hãy gấp vải sao cho chỉ một dải nhỏ lộ ra trên nền màu chính. Lùi lại vài bước để xem nên để lộ bao nhiêu là vừa mắt."]
     ],
     related: ["/du-an/thu-vien-vai/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/du-an/chon-vai-cung-khach/xem-mau-vai-tren-mang-lon/", "/chon-vai-may-do/lua-viet-nam/"],
-    photoCollectionHeading: ["Three colour pairings on the shelf", "Ba cách phối màu trên kệ vải"],
+    photoCollectionHeading: ["Colour pairings in plain and patterned cloth", "Phối màu trên vải trơn và vải hoa"],
     photos: [
       ["/media/2026/12/st-tailor-pale-blue-patterned-cloth-below-ivory-rolls.webp",
         "Pale blue fabrics with small patterns lie beneath rolls of ivory and olive cloth.",
@@ -1844,7 +1856,10 @@ const studies = [
         "Cuộn vải hồng cánh sen nằm giữa vải đỏ rượu vang và vải màu cam mơ."],
       ["/media/2026/12/st-tailor-red-navy-and-turquoise-on-the-cloth-rack.webp",
         "A roll of navy fabric separates bright red from turquoise, with ivory cloth just below.",
-        "Cuộn vải xanh navy nằm giữa hai cuộn đỏ tươi và xanh ngọc, ngay dưới là vải màu ngà."]
+        "Cuộn vải xanh navy nằm giữa hai cuộn đỏ tươi và xanh ngọc, ngay dưới là vải màu ngà."],
+      ["/media/2026/12/st-tailor-pink-and-blue-floral-cloth-on-the-rack.webp",
+        "Rolls of cloth with large pink flowers sit above rows of smaller blue and cream floral prints.",
+        "Vải có hoa lớn màu hồng nằm trên những cuộn vải hoa nhí màu xanh và màu kem."]
     ]
   },
   {
@@ -1873,7 +1888,10 @@ const studies = [
         "Bàn tay nâng ve chữ K sẫm màu, để lộ đường chỉ quanh khuyết ve bên cạnh lớp lót đỏ."],
       ["/media/2026/12/st-tailor-fine-grain-of-charcoal-jacket-cloth.webp",
         "Fine raised lines run across the charcoal cloth and curve at the folded edge.",
-        "Những đường gân mảnh chạy ngang mặt vải xám than rồi uốn theo mép gấp."]
+        "Những đường gân mảnh chạy ngang mặt vải xám than rồi uốn theo mép gấp."],
+      ["/media/2026/12/st-tailor-black-lapel-buttonhole-below-the-notch.webp",
+        "Black stitches outline a slanted buttonhole just below the lapel notch beside a white shirt collar.",
+        "Chỉ đen viền quanh khuyết may xéo ngay dưới góc ve chữ K, cạnh cổ sơ mi trắng."]
     ]
   },
   {
@@ -3036,14 +3054,17 @@ const studies = [
         "Măng sét áo xanh xám buông thấp hơn lai áo ở sườn. Khi thử, hãy lấy cạp quần làm mốc. Đưa tay ra trước để xem đoạn lai cao nhất còn che được phần eo như bạn muốn hay không."]
     ],
     related: ["/du-an/chi-tiet-so-mi-may-do/", "/cam-nang-may-do/chon-lai-ao-so-mi/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/san-pham/so-mi-trang-co-dung/co-nep-khuy-va-lai-ao/"],
-    photoCollectionHeading: ["White from the front, sage from the side", "Áo trắng nhìn thẳng, áo xanh xám nhìn nghiêng"],
+    photoCollectionHeading: ["The curve at the front, side and back", "Đường cong ở vạt trước, bên sườn và vạt sau"],
     photos: [
       ["/media/2026/12/st-tailor-white-shirt-hem-and-button-placket-between-cuffs.webp",
         "The white shirt placket ends between two rounded fronts, flanked by straight cuffs.",
         "Nẹp khuy sơ mi trắng kết thúc giữa hai vạt trước bo cong, hai bên là măng sét thẳng."],
       ["/media/2026/12/st-tailor-sage-shirt-cuff-below-curved-side-hem.webp",
         "Viewed from the side, the pointed sleeve placket on a sage shirt leads down to a cuff below the gently curved hem.",
-        "Nhìn nghiêng, đường xẻ tay đầu nhọn của sơ mi xanh xám dẫn xuống măng sét nằm thấp hơn đường lai cong nhẹ."]
+        "Nhìn nghiêng, đường xẻ tay đầu nhọn của sơ mi xanh xám dẫn xuống măng sét nằm thấp hơn đường lai cong nhẹ."],
+      ["/media/2026/12/st-tailor-stitched-curve-of-the-sage-shirt-back-hem.webp",
+        "A narrow row of pale stitches follows the rounded back hem of a sage-green shirt on a dress form.",
+        "Đường chỉ mảnh màu sáng men theo lai cong của vạt sau sơ mi xanh xám trên ma-nơ-canh."]
     ]
   },
   {

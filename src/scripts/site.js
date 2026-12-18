@@ -51,6 +51,14 @@ if (showroomMap) {
       // The iframe keeps its pan and zoom. Keep the return button visible.
       button.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
+    // On devices without fullscreen, skip the expanded map in a single
+    // action. Let the browser take focus directly to the directions.
+    mapPanel.querySelector(".st-contact-map__skip")?.addEventListener("click", () => {
+      if (!mapPanel.hasAttribute("data-enlarged")) return;
+      mapPanel.removeAttribute("data-enlarged");
+      expanded = false;
+      syncMapSize();
+    });
     let resizing = false;
     button.addEventListener("click", async () => {
       // A second tap while the native fullscreen prompt settles must
@@ -512,8 +520,16 @@ if (toggle && nav) {
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    // Holding Enter on the close button can fire another native click.
+    // Suppress only auto-repeat, never the next intentional activation.
+    if (event.repeat && mobile.matches && event.target === toggle && event.key === "Enter") {
+      event.preventDefault();
+      return;
+    }
     if (event.altKey && event.key.toLowerCase() === "m" && mobile.matches && !editable(event.target)) {
       event.preventDefault();
+      if (event.repeat) return;
       const opening = !isOpen();
       setOpen(opening, !opening);
       if (opening) links[0]?.focus();

@@ -99,15 +99,25 @@ const titleFeedback = widget.querySelector(".st-review-lookup [role=status]");
 const titleOptions = widget.querySelector("[data-review-options]");
 const resetTitle = widget.querySelector("[data-review-reset]");
 let choicesShown = [];
-// Show the actual titles when more than one review matches. Never open
-// another site or move focus while a visitor is composing a Vietnamese word.
+function noReviewMatch() {
+  titleFeedback.textContent = "No matching title in this preview. Try a shorter phrase.";
+  addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
+}
+// Use a single result as a preview, without an extra button or changing focus.
+// The provider may update a title in place while its link remains the same.
+let previewText = "";
+let composingTitle = false;
 function showTitleOptions() {
+  if (composingTitle) return;
   const query = titleQuery.value.trim();
   resetTitle.hidden = !titleQuery.value;
   const matches = query ? availableReviewLinks().filter(link => findPhrase([link], query)) : [];
   const choices = matches.length > 1 ? matches : [];
-  if (choices.length === choicesShown.length && choices.every((link, i) =>
+  const preview = matches.length === 1 ? matches[0].textContent.trim() : "";
+  const state = preview || (query ? null : "");
+  if (state === previewText && choices.length === choicesShown.length && choices.every((link, i) =>
     link === choicesShown[i] && link.textContent.trim() === titleOptions.children[i].textContent)) return;
+  previewText = state;
   const wasChoosing = titleOptions.contains(document.activeElement);
   choicesShown = choices;
   titleOptions.replaceChildren(...choices.map(link => {
@@ -125,13 +135,20 @@ function showTitleOptions() {
   if (choices.length) {
     titleFeedback.textContent = `Choose one of the ${choices.length} matching titles below.`;
     addVietnameseLabel(titleFeedback, `Chọn một trong ${choices.length} tiêu đề phù hợp bên dưới.`);
+  } else if (preview) {
+    titleFeedback.textContent = "One matching title";
+    addVietnameseLabel(titleFeedback, "Một tiêu đề phù hợp");
+    const result = document.createElement("bdi");
+    result.textContent = preview;
+    titleFeedback.append(result);
+  } else if (query) {
+    noReviewMatch();
   }
   if (wasChoosing) titleQuery.focus({ preventScroll: true });
 }
 function focusReviewTitle(link) {
   if (!link) return;
   finishReading();
-  if (!choicesShown.length) titleFeedback.replaceChildren();
   titleQuery.closest("details").open = false;
   link.focus({ preventScroll: true });
   link.scrollIntoView({ block: "nearest" });
@@ -146,8 +163,7 @@ function jumpToTitle() {
   if (!query) return titleQuery.focus();
   const match = findPhrase(availableReviewLinks(), query);
   if (match) return focusReviewTitle(match);
-  titleFeedback.textContent = "No matching title in this preview. Try a shorter phrase.";
-  addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
+  noReviewMatch();
 }
 widget.querySelector("[data-review-find]").addEventListener("click", jumpToTitle);
 resetTitle.addEventListener("click", () => {
@@ -158,10 +174,13 @@ resetTitle.addEventListener("click", () => {
 });
 titleQuery.addEventListener("input", event => {
   if (event.isComposing) return;
-  if (!choicesShown.length) titleFeedback.replaceChildren();
   showTitleOptions();
 });
-titleQuery.addEventListener("compositionend", showTitleOptions);
+titleQuery.addEventListener("compositionstart", () => { composingTitle = true; });
+titleQuery.addEventListener("compositionend", () => {
+  composingTitle = false;
+  showTitleOptions();
+});
 titleQuery.addEventListener("keydown", event => {
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (choicesShown.length && ["ArrowDown", "ArrowUp"].includes(event.key)) {
@@ -176,6 +195,11 @@ titleQuery.addEventListener("keydown", event => {
 });
 titleOptions.addEventListener("keydown", event => {
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "Home" || event.key === "End") {
+    event.preventDefault();
+    (event.key === "Home" ? titleOptions.firstElementChild : titleOptions.lastElementChild)?.focus();
+    return;
+  }
   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
   event.preventDefault();
   const next = event.key === "ArrowDown" ? event.target.nextElementSibling : event.target.previousElementSibling;

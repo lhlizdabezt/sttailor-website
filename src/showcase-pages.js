@@ -87,6 +87,153 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/ao-khoac-jacquard-hoa/chon-hoa-tiet-boc-khuy/",
+    section: "suits-and-jackets",
+    labels: ["A covered button in floral jacquard", "Khuy bọc vải jacquard hoa"],
+    title: "Choosing a Floral Jacquard Jacket Button | S.T Tailor",
+    description: "See how a covered button sits among magenta flowers on a violet evening jacket. Choose which part of the weave to show and set cloth aside for a spare.",
+    summary: [
+      "Follow the curved lapel down to the single fastening on this evening jacket. A small round button almost disappears into the magenta and violet flowers. The light on its raised edge gives it away.",
+      "Nhìn dọc theo ve áo cong xuống chỗ cài khuy duy nhất trên chiếc áo khoác dự tiệc. Khuy tròn nhỏ gần như hòa vào những bông hoa hồng tím. Khi ánh sáng chạm vào mép khuy hơi nổi, bạn mới thấy rõ đường viền."
+    ],
+    views: [
+      ["duong-ve-va-nap-tui-ao-jacquard", "/media/2026/09/st-tailor-floral-dinner-jacket-front.png", "/media/2026/09/st-tailor-floral-dinner-jacket-texture.jpg"]
+    ],
+    photoCollectionHeading: ["The button at the left edge of the pocket detail", "Khuy áo ở mép trái ảnh chụp cận túi"],
+    details: [
+      ["Choose the colour with the jacket closed", "Chọn màu khi hai vạt đã khép",
+        "Where the fronts overlap, the button comes through onto a different part of the floral pattern. Hold the two fronts together at the fitting. If a violet flower falls next to the buttonhole, a violet centre will blend in. A small patch of bright pink will draw the eye to the waist.",
+        "Khi hai vạt chồng lên nhau, khuy xuyên qua khuyết và nằm trên một phần hoa văn khác. Lúc thử, hãy khép hai vạt đúng vị trí cài. Nếu cạnh khuyết có bông hoa tím, mặt khuy màu tím sẽ tiệp với hoa. Một mảng hồng tươi nhỏ sẽ tạo điểm nhấn ở eo."],
+      ["Allow for the rounded edge", "Tính cả phần vải ôm mép khuy",
+        "A sliver of colour near the edge of a flat sample can disappear when the cloth wraps around the button. Ask to see a sample from the side as well as from the front. If you like a particular curl of a leaf, look for the next repeat in the cloth while there is still enough to cover a spare.",
+        "Một vệt màu sát mép mẫu vải phẳng có thể khuất đi khi bọc vải quanh khuy. Hãy xem khuy mẫu cả từ phía trước lẫn bên hông. Nếu thích nét cong của một chiếc lá, bạn có thể nhờ thợ tìm chiếc lá tương tự ở đoạn hoa văn kế tiếp khi vẫn còn đủ vải để bọc thêm khuy dự phòng."]
+    ],
+    related: ["/san-pham/ao-khoac-jacquard-hoa/", "/san-pham/ao-khoac-mau-nga/khuy-dong-mau-va-khuy-boc-vai/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/thay-khuy-boc-vai/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-hong-nhat-soc-min/mang-set-trang-hay-ke-soc/",
+    section: "shirts-and-trousers",
+    labels: ["White or striped cuffs on a pink shirt?", "Sơ mi hồng nên phối măng sét trắng hay sọc?"],
+    title: "White or Striped Cuffs on a Pink Shirt? | S.T Tailor",
+    description: "Compare a striped pink cuff under navy cloth with a plain white cuff under a dinner jacket. Decide whether the cuff should echo the shirt or a contrast collar.",
+    summary: [
+      "With the navy sleeve lifted, you can count the pink stripes on the shirt cuff. Lower the sleeve until only a narrow edge shows and those stripes soften into a fine line of colour.",
+      "Khi nâng tay áo khoác xanh navy lên, bạn có thể đếm từng sọc hồng trên măng sét sơ mi. Khi tay áo khoác hạ xuống và chỉ còn lộ một mép nhỏ, các sọc hồng hòa thành một đường màu nhạt."
+    ],
+    views: [
+      ["so-mi-soc-hong-va-vien-sang", "/media/2026/12/st-tailor-navy-sleeve-over-striped-pink-cuff.webp"],
+      ["duong-xe-va-hang-khuy-tay", "/media/2026/12/st-tailor-tuxedo-button-row-and-white-cuff.webp"]
+    ],
+    photoCollectionHeading: ["A plain white cuff below black cloth", "Măng sét trắng trơn dưới tay áo đen"],
+    details: [
+      ["Choose the collar and cuffs together", "Chọn vải cho cả cổ áo và măng sét",
+        "For a shirt with pink stripes right up to the collar points, we can carry the stripe through to the cuffs. If you prefer a plain white collar, put a piece of that same white beside the navy sleeve. Across a table, the white at your wrist will pick up the colour near your face.",
+        "Nếu sơ mi có sọc hồng chạy đến tận chóp lá cổ, nhà may có thể dùng cùng vải sọc cho măng sét. Nếu bạn thích cổ áo trắng trơn, hãy đặt một mảnh vải trắng cùng loại cạnh tay áo navy. Người ngồi đối diện sẽ thấy sắc trắng ở cổ tay ăn ý với màu cổ áo."],
+      ["Compare equal widths", "Để lộ hai mép vải rộng bằng nhau",
+        "The white cuff beneath the black dinner jacket gives a clear edge to the sleeve. To judge that effect with your own jacket, fold a white swatch over one wrist and the pink stripe over the other. Leave the same width visible on each side, then rest your forearms on the table.",
+        "Măng sét trắng dưới áo lễ phục đen làm nổi đường viền cửa tay. Để xem hiệu ứng này trên áo khoác của bạn, hãy gấp mẫu trắng quanh một cổ tay và mẫu sọc hồng quanh tay kia. Để hai mép vải lộ ra bằng nhau rồi đặt hai cẳng tay lên bàn."]
+    ],
+    related: ["/san-pham/so-mi-hong-nhat-soc-min/", "/san-pham/so-mi-soc-nho-co-trang/", "/du-an/thu-mang-set-voi-tay-ao-khoac/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/thu-ao-voi-ao-khoac-ngan/",
+    section: "womenswear",
+    labels: ["A short jacket over a long ivory shirt", "Áo khoác ngắn mặc ngoài sơ mi dài màu ngà"],
+    title: "A Short Jacket over a Long Ivory Shirt | S.T Tailor",
+    description: "Fit a short jacket over a long ivory shirt. Follow the centre pleat below the back yoke and check where the jacket hem meets the loose folds as you walk.",
+    summary: [
+      "A single pleat opens below the back yoke of this long ivory shirt. If you wear a short jacket over it, the hem of the jacket will cross that pleat. Where the two meet can change the way the shirt falls almost to the ankle.",
+      "Một đường ly mở ra dưới cầu vai sau của chiếc sơ mi dài màu ngà. Khi bạn khoác thêm áo ngắn bên ngoài, lai áo khoác sẽ vắt ngang đường ly. Vị trí hai lớp áo gặp nhau có thể làm thay đổi độ rủ của vạt sơ mi dài gần đến mắt cá chân."
+    ],
+    views: [
+      ["do-rong-tay-ao-khi-cu-dong", "/media/2026/12/st-tailor-ivory-shirt-back-when-reaching-forward.webp"],
+      ["vat-ao-khi-xoay-nguoi", "/media/2026/12/st-tailor-front-edges-of-the-long-ivory-shirt-at-rest.webp"]
+    ],
+    photoCollectionHeading: ["The long shirt fronts at rest", "Hai vạt sơ mi dài khi đứng yên"],
+    details: [
+      ["Watch the pleat below the jacket", "Quan sát đường ly dưới lai áo khoác",
+        "Try on the shirt alone and reach forward as the client does in the photograph. Repeat the movement with your jacket fastened. If a ridge of ivory cloth gathers just above the jacket hem, open the jacket and see whether the fold drops. That gives the tailor a place to check the width across the back.",
+        "Hãy mặc riêng sơ mi rồi đưa tay ra trước như vị khách trong ảnh. Lặp lại động tác sau khi mặc thêm áo khoác và cài khuy. Nếu vải màu ngà dồn thành nếp ngay trên lai áo khoác, hãy mở khuy xem nếp vải có buông xuống không. Thợ may sẽ biết cần kiểm tra độ rộng thân sau ở đâu."],
+      ["Walk a few steps before choosing the length", "Bước vài bước trước khi chọn chiều dài",
+        "Look down the two front edges of the shirt in a full-length mirror. Take a few steps, turn and stop. If one front keeps catching at the hip, try a slightly shorter jacket length with the hem pinned up. Compare the two lengths in your usual shoes.",
+        "Hãy nhìn dọc hai mép vạt sơ mi trong gương toàn thân. Bước vài bước, xoay người rồi dừng lại. Nếu một vạt cứ mắc ở hông, hãy nhờ thợ ghim lai áo khoác lên một chút để thử dáng ngắn hơn. So hai chiều dài khi mang đôi giày bạn thường đi."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/du-an/thu-ao-so-mi-dang-dai/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/khach-hang-quoc-te/thu-suit-cho-le-dang-tra/",
+    section: "client-work",
+    labels: ["A suit for a wedding tea ceremony", "Thử suit cho lễ dâng trà ngày cưới"],
+    title: "Fitting a Wedding Suit for a Tea Ceremony | S.T Tailor",
+    description: "Returning to Vietnam for your wedding? Try offering a cup with both hands in your wedding suit. Test your shirt cuffs, jacket back and trouser fit together.",
+    summary: [
+      "If your family plans to serve tea during the wedding, tell us where the elders will sit and how you will offer the cup. The reach across a low table is quite different from the movement you make standing beside a chair.",
+      "Nếu gia đình có nghi thức dâng trà trong ngày cưới, hãy cho nhà may biết ông bà, cha mẹ sẽ ngồi ở đâu và bạn sẽ dâng trà thế nào. Khi cúi trao tách trà qua bàn thấp, bạn cần đưa tay xa hơn so với lúc đứng cạnh ghế."
+    ],
+    views: [
+      ["ao-khoac-tu-dung-den-ngoi", "navy-blazer-fitting-waist-and-lower-sleeve", "navy-blazer-fitting-forward-reach"]
+    ],
+    photoCollectionHeading: ["A forward reach in a navy blazer fitting", "Động tác đưa tay ra trước khi thử blazer xanh navy"],
+    details: [
+      ["Rehearse with an empty cup", "Thử với tách trà rỗng",
+        "These showroom photographs show the sleeve at rest and with the forearm raised. At your own fitting, hold an empty cup and saucer in both hands. Offer them to someone seated opposite you. Notice whether the jacket draws tight across your back or a shirt cuff brushes the saucer as you lower it.",
+        "Hai ảnh tại nhà may cho thấy tay áo lúc buông xuôi và khi nâng cẳng tay. Đến lượt bạn thử đồ, hãy dùng hai tay nâng tách trà rỗng cùng đĩa lót rồi trao cho người ngồi đối diện. Để ý xem lưng áo khoác có căng hoặc măng sét sơ mi có chạm đĩa khi bạn hạ tay không."],
+      ["Try the trousers in the same position", "Thử quần trong tư thế dâng trà",
+        "If you will kneel, practise getting down and standing up again in the trousers, with both hands free first. Tell us if the waistband presses or the cloth catches at the knee. For a short visit to Ho Chi Minh City, leave time to repeat the movement after any adjustments and before the family gathering.",
+        "Nếu gia đình có tục quỳ dâng trà, trước tiên hãy để hai tay trống rồi thử quỳ xuống và đứng lên khi mặc quần tây. Báo cho thợ nếu cạp quần cấn hoặc vải vướng ở đầu gối. Nếu chỉ ở TP. Hồ Chí Minh vài ngày, hãy chừa thời gian thử lại sau khi chỉnh sửa và trước buổi lễ."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/ve-viet-nam-du-le-cuoi/", "/du-an/khach-hang-quoc-te/thu-suit-cho-dieu-nhay-dau-tien/", "/dich-vu/le-phuc-cuoi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/ve-ao-mau-man-khi-tua-lung/",
+    section: "fittings",
+    labels: ["How a plum blazer sits in an armchair", "Ve blazer màu mận khi ngồi tựa lưng"],
+    title: "How a Plum Blazer Sits in an Armchair | S.T Tailor",
+    description: "Follow the lapels of a plum blazer from a standing portrait to a seated fitting. Check the collar against the shirt when leaning back and turning to speak.",
+    summary: [
+      "The open collar of a printed shirt sits between the plum lapels in the standing portrait. In the armchair the blazer is open, and a wider stretch of the print shows down to the pale trousers.",
+      "Trong ảnh chụp đứng, cổ sơ mi họa tiết để mở giữa hai ve blazer màu mận. Khi khách ngồi ghế bành và mở khuy áo khoác, mảng hoa văn lộ ra rộng hơn, kéo dài xuống tận cạp quần sáng màu."
+    ],
+    views: [
+      ["blazer-mau-man", "plum-blazer-profile", "plum-blazer-seated"]
+    ],
+    photoCollectionHeading: ["The open blazer and printed shirt by the window", "Blazer mở khuy và sơ mi họa tiết bên cửa sổ"],
+    details: [
+      ["Let the jacket settle against the chair", "Để lưng áo tựa vào ghế",
+        "The client rests his forearms on the chair with his shoulders relaxed. Try this in a chair like the one you use for meetings. Sit forward first, then lean back. If the collar rises at the nape, lift your back clear of the chair for a moment to see whether the cloth was caught underneath you.",
+        "Khách đặt hai cẳng tay lên thành ghế và thả lỏng vai. Bạn hãy thử trên chiếc ghế giống loại thường dùng khi họp. Ban đầu ngồi nhích ra trước, sau đó tựa lưng. Nếu cổ áo nhô lên ở gáy, hãy nhấc lưng khỏi tựa ghế một chút để xem có phải vải bị kẹt sau lưng không."],
+      ["Turn to the person beside you", "Quay sang người ngồi bên cạnh",
+        "Watch the two shirt points as you turn. If one slips beneath the lapel while the other stays on top, show us how you like to wear the collar. We can check the length of each point against the opening of the blazer before you order another shirt to go with it.",
+        "Quan sát hai chóp lá cổ sơ mi khi bạn quay người. Nếu một bên lọt xuống dưới ve áo còn bên kia vẫn nằm trên, hãy cho nhà may xem cách bạn muốn để cổ áo. Trước khi may thêm sơ mi để phối với blazer, chúng tôi có thể đối chiếu chiều dài lá cổ với khoảng mở giữa hai ve."]
+    ],
+    related: ["/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/san-pham/blazer-mau-man/phoi-so-mi-hoa-tiet/", "/du-an/phoi-co-so-mi-voi-ve-ao/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/buoi-thu-suit-navy/phan-biet-nep-gap-tay-ao/",
+    section: "fittings",
+    labels: ["Sleeve folds over a T-shirt or dress shirt", "Nếp tay áo khi mặc áo thun hoặc sơ mi"],
+    title: "Fitting Navy Suit Sleeves over Two Shirts | S.T Tailor",
+    description: "Will you wear your navy suit over a T-shirt and a dress shirt? Use both layers at the fitting to tell a bunched shirt sleeve from a fold in the jacket.",
+    summary: [
+      "In this navy suit fitting, the client wears a dark crew neck. The side view shows folds at the upper arm as he draws his elbow back. A long shirt sleeve underneath can leave a different mark in the same place.",
+      "Trong buổi thử suit xanh navy này, khách mặc áo thun cổ tròn tối màu. Ảnh chụp nghiêng cho thấy nếp gấp ở bắp tay khi khách đưa khuỷu tay ra sau. Nếu mặc sơ mi dài tay bên trong, tay sơ mi có thể tạo một nếp khác ngay tại vị trí ấy."
+    ],
+    views: [
+      ["buoi-thu-suit-navy", "navy-suit-fitting-profile"],
+      ["dua-khuyu-tay-ra-sau", "/media/2026/12/st-tailor-navy-suit-shoulder-after-the-arm-drops.webp"]
+    ],
+    photoCollectionHeading: ["The navy sleeve with the arm lowered", "Tay áo navy khi khách buông tay"],
+    details: [
+      ["Keep the shirt cuff in place", "Giữ măng sét đúng vị trí",
+        "If you wear a dress shirt for work, button its cuffs and hold each one lightly as you put the jacket on. Release the cuffs and let your hands hang. If a ridge appears halfway up one sleeve, take that arm out, smooth the shirt to the elbow and try it again.",
+        "Nếu bạn thường mặc sơ mi đi làm, hãy cài hai măng sét rồi giữ nhẹ từng bên khi xỏ tay vào áo khoác. Buông măng sét và thả lỏng hai tay. Nếu thấy gợn vải ở giữa một tay áo, hãy rút tay đó ra, vuốt phẳng tay sơ mi đến khuỷu rồi mặc lại."],
+      ["Make the same comparison in a T-shirt", "Thử lại với áo thun",
+        "Change into the T-shirt and repeat the movement with your elbow. A fold that disappears when you change shirts gives us a reason to check the room between the two sleeves. If it stays in the same place with your arm relaxed in both outfits, the tailor can check how the jacket sleeve is set into the shoulder.",
+        "Đổi sang áo thun rồi lặp lại động tác đưa khuỷu tay ra sau. Nếu nếp gấp biến mất sau khi đổi áo, nhà may sẽ xem lại khoảng rộng giữa hai lớp tay áo. Nếu bạn đã buông tay mà nếp gấp vẫn ở cùng một chỗ với cả hai cách mặc, thợ có thể kiểm tra cách tra tay áo khoác vào vai."]
+    ],
+    related: ["/du-an/thu-mang-set-voi-tay-ao-khoac/", "/cam-nang-may-do/kiem-tra-phom-suit/", "/dich-vu/suit-may-do/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/quan-tay-ca-ro-xam/chon-lai-lat-cho-vai-ca-ro/",
     section: "shirts-and-trousers",
     labels: ["Turn-ups on checked trousers", "Lai lật cho quần tây ca rô"],

@@ -93,6 +93,10 @@ const showroomJacketStudies = [
       "/media/2026/12/st-tailor-turquoise-and-gold-blocks-across-a-tie.webp",
       "Turquoise, navy and golden yellow blocks cross the face of a tie beside fine pink shirt stripes.",
       "Những mảng xanh ngọc, xanh navy và vàng trên mặt trước cà vạt nằm cạnh đường sọc hồng mảnh của sơ mi."
+    ], [
+      "/media/2026/12/st-tailor-keeper-loop-on-the-back-of-a-patterned-tie.webp",
+      "A short fabric loop crosses the blue, gold and orange pattern on the reverse of a tie.",
+      "Đai giữ bản nhỏ may bằng vải cùng họa tiết xanh, vàng và cam ở mặt sau cà vạt."
     ]],
     details: [
       [

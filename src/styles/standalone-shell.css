@@ -120,7 +120,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(1.4375rem, 1.275rem + .74vw, 1.9375rem);
+  --st-eyebrow-size: clamp(1.5rem, 1.33rem + .76vw, 2rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #f3e2b6, #fff5da 21%, #faedc9 54%, #fff2d2 82%, #f3e2b6);
+  --st-silk: linear-gradient(104deg, #f3e2b6, #fff5db 18%, #faedc9 44%, #f7e7bd 63%, #fff3d2 85%, #f3e2b6);
   background: var(--st-silk) #faedc9;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 1px #fff8e3, inset 0 -3px #fff3d4, inset 0 -4px #a17c4987, 0 3px 12px #35102112;
@@ -319,6 +319,18 @@ main { display: block; width: 100%; overflow: hidden; }
   }
   .st-site-nav a:is(:hover, :focus-visible, [aria-current="page"], [data-section-current]) {
     color: #751933;
+  }
+  /* Keep the lower rule continuous across the two labels on the current page. */
+  .st-site-nav a:is([aria-current="page"], [data-section-current]) > span:first-child::after {
+    display: none;
+  }
+  .st-site-header__bar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 3px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #916134 25%, #c69b59 50%, #916134 75%, transparent);
+    pointer-events: none;
   }
 }
 .st-site-nav a span[lang="vi"] { color: #624023; font: 500 var(--st-control-translation-size)/1.35 var(--st-vietnamese); text-transform: none; letter-spacing: 0; }
@@ -1576,6 +1588,9 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
 }
 
 @media (max-width: 980px) {
+  /* The shade, panel and icon finish together, including a quick reversal. */
+  .st-site-header { --st-menu-duration: 125ms; }
+  .nav-is-open .st-site-header { --st-menu-duration: var(--st-control-duration); }
   .st-site-header__bar { width: min(100% - 32px, 720px); min-height: 72px; }
   /* A tap beyond the menu dismisses it without following a link below.
      Keep the backdrop outside the scrolling list and the original crest. */
@@ -1587,7 +1602,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     background: #21120fc9;
     opacity: 0;
     visibility: hidden;
-    transition: opacity var(--st-control-duration) ease, visibility 0s linear var(--st-control-duration);
+    transition: opacity var(--st-menu-duration) var(--st-control-easing), visibility 0s linear var(--st-menu-duration);
     touch-action: none;
   }
   .nav-is-open .st-site-header::before {
@@ -1606,9 +1621,10 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     /* Keep the strokes dark through every frame of the morph. */
-    transition: background-color var(--st-control-duration) ease;
+    transition: background-color var(--st-menu-duration) ease, box-shadow var(--st-menu-duration) ease;
     box-shadow: inset 0 0 0 3px #f8ebc7, inset 0 0 0 4px #97653854;
   }
+  .st-nav-toggle i { transition-duration: var(--st-menu-duration); pointer-events: none; }
   .st-nav-toggle i:nth-child(2) { transform: scaleX(.72); transform-origin: right; }
   .st-nav-toggle[aria-expanded="true"] { box-shadow: inset 0 0 0 3px #f1dfb7, inset 0 0 0 4px #895734; }
   .st-site-nav {
@@ -1636,8 +1652,8 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     /* Fade on a single stationary layer, including when the X is tapped
        before the opening animation completes. */
     transform: translateX(-50%);
-    transition: opacity var(--st-control-duration) var(--st-control-easing),
-      visibility 0s linear var(--st-control-duration);
+    transition: opacity var(--st-menu-duration) var(--st-control-easing),
+      visibility 0s linear var(--st-menu-duration);
   }
   .st-site-nav.is-open {
     opacity: 1;
@@ -2953,10 +2969,10 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.0625rem, 1rem + .22vw, 1.1875rem);
-  --st-payment-ink: #60152e;
-  --st-payment-gold: #866036;
-  --st-payment-paper: #fffbf1;
-  --st-payment-highlight: #f8e6bc;
+  --st-payment-ink: #57162c;
+  --st-payment-gold: #84562f;
+  --st-payment-paper: #fffaf0;
+  --st-payment-highlight: #f6e3b8;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
@@ -3062,7 +3078,7 @@ html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .
   margin: 0 !important;
   font-weight: 500 !important;
   line-height: 1.45 !important;
-  color: #614131 !important;
+  color: #5d3826 !important;
   -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .st-payment-topics) a:is(:hover, :focus-visible) {
@@ -3075,6 +3091,9 @@ html body #main-content .st-payment-page--focused .st-payment-topics a[aria-curr
   border-color: var(--st-payment-ink);
   box-shadow: inset 0 0 0 3px var(--st-payment-ink), inset 0 0 0 4px #d8b87d;
   color: #fff9eb !important;
+}
+html body #main-content .st-payment-page--focused :is(.st-payment-library__links, .st-payment-topics, .st-payment-help__links) a:not([aria-current]):is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 3px var(--st-payment-highlight), inset 0 0 0 4px #a07644;
 }
 html body #main-content .st-payment-page--focused .st-payment-topics a[aria-current="location"] > [lang] {
   color: inherit !important;
@@ -3291,7 +3310,12 @@ html body .st-payment-networks a:any-link {
   background: #fff8e9;
   text-decoration: none;
 }
-html body .st-payment-networks a:any-link:is(:hover, :focus-visible) { background: #f4e2bb; }
+html body .st-payment-networks a:any-link:is(:hover, :focus-visible) {
+  background: var(--st-payment-highlight);
+  border-color: var(--st-payment-ink);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
 html body .st-payment-networks a:any-link::after {
   content: "";
   inline-size: .36em;

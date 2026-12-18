@@ -217,7 +217,10 @@ const studies = [
         "Áo khoác xanh mở vạt, để lộ ghi-lê đồng màu có hàng khuy và hai đầu vạt nhọn trên nền áo cổ tròn trắng."),
       photo("deep-green-jacket-buttoned-over-waistcoat",
         "The fastened green jacket frames the top two waistcoat buttons between its notch lapels.",
-        "Khi áo khoác xanh cài khuy, hai khuy trên của ghi-lê lộ giữa hai ve chữ K.")
+        "Khi áo khoác xanh cài khuy, hai khuy trên của ghi-lê lộ giữa hai ve chữ K."),
+      photo("green-waistcoat-buttons-and-jacket-buttonholes",
+        "Five dark waistcoat buttons line up between the open fronts of a deep green jacket with matching buttonholes.",
+        "Năm khuy sẫm màu của áo ghi lê xếp thành hàng giữa hai vạt áo khoác xanh lá đậm có khuyết cùng tông.")
     ]
   },
   {

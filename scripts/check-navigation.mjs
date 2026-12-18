@@ -55,7 +55,12 @@ function navigation(mobile) {
     leave: () => listeners["window:pagehide"](),
     restore: (persisted) => listeners["window:pageshow"]({ persisted }),
     arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
-    shortcut: () => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", preventDefault() {} })),
+    shortcut: (repeat = false) => listeners.keydown.forEach((handler) => handler({ altKey: true, key: "m", repeat, preventDefault() {} })),
+    holdEnter() {
+      let prevented = false;
+      listeners.keydown.forEach(handler => handler({ key: "Enter", target: toggle, repeat: true, preventDefault() { prevented = true; } }));
+      return prevented;
+    },
     resize(matches, beforeChange) {
       viewport.matches = matches;
       beforeChange?.();
@@ -63,6 +68,18 @@ function navigation(mobile) {
     }
   };
 }
+
+test("holding a navigation key cannot reverse a phone menu dismissal", () => {
+  const menu = navigation(true);
+  menu.shortcut();
+  menu.shortcut(true);
+  assert.equal(menu.nav.inert, false);
+  menu.shortcut();
+  menu.shortcut(true);
+  assert.equal(menu.nav.inert, true);
+  assert.equal(menu.holdEnter(), true);
+  assert.equal(navigation(false).holdEnter(), false);
+});
 
 test("leaving during a phone menu fade suppresses transitions until restoration", () => {
   const menu = navigation(true);

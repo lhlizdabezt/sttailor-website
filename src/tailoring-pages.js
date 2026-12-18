@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/thay-khuy-boc-vai/",
+    source: "GuideCoveredButton.html",
+    labels: ["Replacing a fabric-covered button", "Thay khuy bọc vải"],
+    title: "Replacing a Fabric-Covered Jacket Button | S.T Tailor",
+    description: "A fabric-covered button has come loose or gone missing. See what to keep, how to compare the cloth and when to ask about replacing the full row.",
+    descriptionVi: "Khi khuy bọc vải bị lỏng hoặc thất lạc, hãy xem nên giữ lại những gì, cách so màu vải và khi nào cần cân nhắc thay cả hàng khuy.",
+    image: "/media/2026/12/st-tailor-tuxedo-button-row-and-white-cuff.webp",
+    imageAlt: "Four black fabric-covered buttons on a dinner jacket sleeve next to a white shirt cuff | Bốn khuy bọc vải đen trên tay áo lễ phục cạnh măng sét sơ mi trắng"
+  },
+  {
     route: "/cham-soc-khach-hang/bao-van-de-khi-nhan-do/kien-hang-ghi-ten-nguoi-khac/",
     source: "GuideUnexpectedParcel.html",
     labels: ["A parcel addressed to someone else", "Kiện hàng ghi tên người khác"],

@@ -226,6 +226,15 @@
       #st-tripadvisor-navigation .st-review-lookup [data-review-reset]:is(:hover,:focus-visible) { background: #f5e5bf; }
       #st-tripadvisor-navigation .st-review-lookup button { text-wrap: balance; }
       #st-tripadvisor-navigation .st-review-lookup p:empty { margin: 0; }
+      .st-review-lookup [role="status"] bdi {
+        display: block;
+        margin-block-start: .5em;
+        padding-inline-start: .75em;
+        border-inline-start: 2px solid #996a39;
+        color: var(--review-ink);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
       #st-tripadvisor-navigation [data-review-options] button {
         text-align: start;
         margin-top: 8px;
@@ -568,8 +577,8 @@
     <p id="st-tripadvisor-review-context" hidden>Read this review on Tripadvisor. <span lang="vi">Đọc bài đánh giá này trên Tripadvisor.</span></p>
     <details id="st-tripadvisor-navigation">
       <summary><span>Find a review title</span><span lang="vi">Tìm tiêu đề đánh giá</span></summary>
-      <div class="st-review-lookup" role="search">
-        <label for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
+      <div class="st-review-lookup" role="search" aria-labelledby="st-review-label">
+        <label id="st-review-label" for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
         <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options">
         <div class="st-review-lookup__actions">
           <button type="button" data-review-find>Show matching title<span lang="vi">Đến tiêu đề phù hợp</span></button>
