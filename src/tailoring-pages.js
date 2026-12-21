@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/dai-lung-ghi-le-bi-tuot/",
+    source: "GuideWaistcoatStrap.html",
+    labels: ["When a waistcoat strap slips", "Khi đai lưng áo ghi lê bị tuột"],
+    title: "When a Waistcoat Strap Slips | S.T Tailor",
+    description: "See how to check the back strap and slide on a tailored waistcoat. Learn which views help a tailor distinguish a slipping buckle from a fit issue.",
+    descriptionVi: "Cách kiểm tra đai và khóa trượt ở lưng áo ghi lê. Xem nên chụp góc nào để thợ phân biệt khóa bị tuột với tình trạng áo chưa vừa.",
+    image: "/media/2026/12/st-tailor-small-back-buckle-on-black-waistcoat.webp",
+    imageAlt: "A small silver-coloured slide joins the two ends of the back strap on a black waistcoat. | Khóa trượt nhỏ màu bạc nối hai đầu đai chỉnh ở thân sau áo ghi lê đen."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/nap-tui-ao-bi-venh/",
     source: "GuidePocketFlap.html",
     labels: ["When a jacket pocket flap curls", "Khi nắp túi áo khoác bị vểnh"],

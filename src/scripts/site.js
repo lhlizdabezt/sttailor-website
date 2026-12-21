@@ -530,8 +530,12 @@ if (toggle && nav) {
   });
   toggle.addEventListener("pointercancel", () => { closingPointer = undefined; });
   toggle.addEventListener("click", event => {
-    const close = closingPointer !== undefined && event?.detail > 0 &&
-      (event.pointerId == null || event.pointerId === closingPointer);
+    // A compatibility click may omit the original touch ID. Some
+    // devices also report zero clicks, but supply the matching touch.
+    const close = closingPointer !== undefined && (
+      event?.pointerId === closingPointer ||
+      (event?.detail > 0 && (event.pointerId == null || event.pointerId < 0))
+    );
     closingPointer = undefined;
     setOpen(!close && !isOpen(), nav.contains(document.activeElement));
   });

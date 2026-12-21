@@ -26,7 +26,10 @@ const studies = [
         "Tấm vải xanh cô ban gấp dài trên kệ gỗ bóng, để lộ mép cắt."],
       ["/media/2026/12/st-tailor-charcoal-bolt-and-selvedge.webp",
         "Yellow threads mark the edge of dark grey cloth folded in layers on the wooden shelf.",
-        "Vài sợi chỉ vàng nổi ở mép vải xám than gấp thành nhiều lớp trên kệ gỗ."]
+        "Vài sợi chỉ vàng nổi ở mép vải xám than gấp thành nhiều lớp trên kệ gỗ."],
+      ["/media/2026/12/st-tailor-cobalt-cloth-and-shadows-under-the-brass-rail.webp",
+        "A brass rail casts a long shadow above a folded length of cobalt blue cloth on a polished wooden shelf.",
+        "Bóng thanh treo màu đồng trải dài trên tường phía trên xấp vải xanh cô ban gấp gọn trên kệ gỗ bóng."]
     ]
   },
   {

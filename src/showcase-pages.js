@@ -87,6 +87,77 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/suit-navy-hai-hang-khuy/so-mi-soc-hong-va-khan-vang/",
+    section: "suits-and-jackets",
+    labels: ["Pink stripes and a yellow square with a navy suit", "Suit navy phối sơ mi sọc hồng và khăn vàng"],
+    title: "Navy Double-Breasted Suit with a Pink Shirt | S.T Tailor",
+    description: "See how a pink striped shirt and a yellow pocket square sit between broad navy lapels. Compare the same colours with a patterned tie at a fitting.",
+    summary: [
+      "Seen at an angle, the two rows of buttons trace the overlap of the navy jacket. Only a narrow strip of pink shows below the collar. A small fold of yellow catches the eye on the other side of the lapel.",
+      "Nhìn nghiêng, hai hàng khuy cho thấy phần thân trước chồng lên nhau của áo khoác navy. Dưới cổ áo chỉ lộ một khoảng sơ mi hồng hẹp. Bên kia ve áo, một nếp khăn vàng nhỏ tạo điểm nhấn."
+    ],
+    views: [
+      ["hai-vat-ao-xam-va-xanh-navy", "/media/2026/12/st-tailor-side-view-of-navy-overlap-and-yellow-square.webp"],
+      ["chinh-do-cao-cua-khan-vang", "/media/2026/12/st-tailor-raising-the-yellow-square-beside-a-patterned-tie.webp"]
+    ],
+    details: [
+      ["Where the stripe disappears", "Chỗ sọc áo khuất dưới ve",
+        "Fasten the jacket and look in a full-length mirror. Follow one pink stripe from the collar down to the edge of the lapel. Then turn slightly. On this jacket the broad lapel hides most of the pattern, leaving a sliver of pink near the top button.",
+        "Cài khuy áo khoác rồi đứng trước gương toàn thân. Nhìn theo một sọc hồng từ cổ sơ mi xuống mép ve, sau đó xoay nhẹ người. Bản ve rộng của chiếc áo này che gần hết phần sọc, chỉ để lộ một vệt hồng gần khuy trên cùng."],
+      ["Adding a tie for the evening", "Thêm cà vạt cho buổi tối",
+        "The second photograph shows a patterned tie beside the yellow pocket square. If you plan to add a tie after work, bring it to the fitting. Start with just the edge of the square showing, then lift one corner until you can see the fold from across the room.",
+        "Trong ảnh thứ hai, cà vạt họa tiết nằm cạnh chiếc khăn vàng. Nếu bạn định thắt cà vạt sau giờ làm, hãy mang theo khi thử áo. Lúc đầu chỉ để lộ mép khăn, sau đó nhấc dần một góc cho tới khi đứng bên kia phòng vẫn thấy rõ nếp gấp."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/san-pham/so-mi-hong-nhat-soc-min/", "/du-an/phoi-khan-tui-nguc/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/chon-vai-cung-khach/ghi-lai-ma-hai-mau-vai/",
+    section: "client-work",
+    labels: ["Keeping track of two cloth samples", "Ghi lại mã của hai mẫu vải"],
+    title: "Comparing Two Suit Cloths at the Showroom | S.T Tailor",
+    description: "Compare two suit fabrics at the showroom table. Keep the book name, colour code and intended garment together for your next visit to Ho Chi Minh City.",
+    summary: [
+      "Two books can each contain a page of almost identical navy blues. At the round table in our showroom, we open both books and place the cloths side by side. If you want time to decide, here is what to take away from the comparison.",
+      "Hai cuốn sổ có thể cùng có một trang gồm nhiều sắc xanh navy gần giống nhau. Tại bàn tròn ở nhà may, chúng tôi mở cả hai cuốn và đặt hai mẫu cạnh nhau. Nếu muốn cân nhắc thêm, bạn có thể ghi lại vài chi tiết để lần tới tìm đúng mẫu."
+    ],
+    views: [
+      ["chon-vai-tai-ban-tu-van", "/media/2026/12/st-tailor-cloth-library-beside-the-round-glass-table.webp", "/media/2026/12/st-tailor-turning-a-page-of-fabric-swatches.webp"]
+    ],
+    details: [
+      ["One reference for each garment", "Ghi mã theo từng món",
+        "Ask us to point out the book name and the reference beside each cutting. If one cloth is for the jacket and the other for a second pair of trousers, write that beside each code. Include the colour suffix, even when the first digits match.",
+        "Bạn hãy nhờ thợ chỉ tên sổ và mã bên cạnh từng miếng vải. Nếu một mẫu để may áo khoác, mẫu kia để may thêm quần, hãy ghi tên món đồ cạnh từng mã. Nhớ ghi cả phần mã màu ở cuối, kể cả khi những số đầu giống nhau."],
+      ["A note for your next visit", "Điều cần nhớ khi quay lại",
+        "A note such as “the finer stripe beside my white shirt” can be more useful than a phone photograph under warm light. Bring the shirt back with the codes. We can find the cuttings, check availability and compare the actual colours again before you order.",
+        "Một dòng như “mẫu sọc mảnh hơn khi đặt cạnh sơ mi trắng của mình” có thể hữu ích hơn ảnh chụp dưới đèn vàng. Khi quay lại, bạn mang theo áo và các mã đã ghi. Nhà may sẽ tìm mẫu, kiểm tra lượng vải còn và cùng bạn xem lại màu thật trước khi đặt may."]
+    ],
+    related: ["/du-an/chon-vai-cung-khach/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/du-an/thu-vien-vai/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-mang-set-voi-tay-ao-khoac/tay-ao-khi-lay-do-trong-tui/",
+    section: "fittings",
+    labels: ["When a jacket cuff catches on a pocket", "Khi cửa tay áo vướng miệng túi"],
+    title: "Jacket Sleeve and Pocket Clearance at a Fitting | S.T Tailor",
+    description: "Try reaching into a jacket pocket with your shirt cuffs fastened. See how a tailor checks the sleeve buttons, pocket edge and lining as your hand comes out.",
+    summary: [
+      "Four dark buttons line the edge of the grey sleeve. A white shirt cuff curves just below it. A short movement with your own keys can tell us exactly where a button or cuff catches.",
+      "Bốn chiếc khuy sẫm màu nằm dọc mép tay áo xám. Ngay bên dưới là một đường cong trắng của măng sét sơ mi. Chỉ cần thử lấy chùm chìa khóa vẫn dùng, bạn có thể chỉ cho thợ đúng chỗ khuy hoặc cửa tay áo bị vướng."
+    ],
+    views: [
+      ["mau-chi-va-khuy-tay-ao", "/media/2026/12/st-tailor-white-shirt-cuff-below-four-dark-buttons-on-grey.webp"],
+      ["mat-duoi-nap-tui", "/media/2026/12/st-tailor-navy-jacket-pocket-flap-reverse.webp"]
+    ],
+    details: [
+      ["Pause where you feel the catch", "Dừng tay ngay chỗ vướng",
+        "Button the shirt cuff as usual. Use an open pocket and leave any temporary stitching alone. Reach in slowly, then take your hand out. Pause if you feel resistance so the tailor can see which layer meets the pocket first.",
+        "Cài khuy măng sét như thường ngày. Hãy thử với túi đã mở, giữ nguyên chỉ lược nếu miệng túi còn khâu kín. Từ từ đưa tay vào rồi rút ra. Nếu thấy vướng, dừng tay để thợ nhìn rõ lớp nào chạm miệng túi trước."],
+      ["Check the pocket as well as the sleeve", "Xem cả túi áo lẫn cửa tay",
+        "The navy flap in the close view shows the underside of a pocket. A corner can turn in as you reach past it. We check the flap, pocket lining and position of the sleeve buttons before deciding whether the sleeve itself needs work.",
+        "Ảnh cận cảnh áo navy cho thấy mặt dưới nắp túi. Một góc nắp có thể gập vào trong khi tay lướt qua. Thợ sẽ xem nắp túi, lớp lót túi và vị trí khuy tay áo trước khi cân nhắc có cần sửa tay áo hay không."]
+    ],
+    related: ["/du-an/thu-mang-set-voi-tay-ao-khoac/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/nap-tui-ao-bi-venh/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/ly-lung-khi-deo-tui-cheo/",
     section: "womenswear",
     labels: ["A long ivory shirt with a crossbody bag", "Sơ mi dài màu ngà khi đeo túi chéo"],

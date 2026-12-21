@@ -520,14 +520,17 @@ const studies = [
         "Khi mở khuy áo khoác xám, bên trong ve áo sáng màu lộ ra một dải lót xanh có hoa văn. Hãy thử cùng kiểu cổ áo bạn thường mặc. Khoảng hở giữa hai ve sẽ thay đổi khi bạn đổi từ áo cổ tròn sang sơ mi có chân cổ cao."]
     ],
     related: ["/du-an/chi-tiet-ve-va-lop-lot/", "/san-pham/ao-khoac-xam-dang-dai/", "/du-an/chi-tiet-ve-va-lop-lot/ve-sam-va-ve-chu-k/", "/du-an/phoi-co-so-mi-voi-ve-ao/"],
-    photoCollectionHeading: ["The notch from the side and the front", "Góc ve nhìn nghiêng và nhìn từ trước"],
+    photoCollectionHeading: ["The notch and the lapel buttonhole", "Góc ve và khuyết trên ve áo"],
     photos: [
       ["/media/2026/12/st-tailor-navy-notch-and-lapel-buttonhole-in-profile.webp",
         "The notch on a navy jacket sits above a dark lapel buttonhole, between a pale shirt collar and a curved shoulder.",
         "Góc ve chữ K trên áo khoác navy nằm trên khuyết ve sẫm màu, giữa cổ sơ mi sáng màu và đường cong vai áo."],
       ["/media/2026/12/st-tailor-notched-grey-coat-lapel-beside-blue-lining.webp",
         "A triangular shadow marks the notch of a pale grey coat beside a narrow strip of blue patterned lining.",
-        "Bóng hình tam giác ở góc ve áo khoác xám nhạt, bên cạnh dải lót xanh có hoa văn."]
+        "Bóng hình tam giác ở góc ve áo khoác xám nhạt, bên cạnh dải lót xanh có hoa văn."],
+      ["/media/2026/12/st-tailor-stitched-lapel-buttonhole-below-a-white-shirt-collar.webp",
+        "Dark stitches outline the lapel buttonhole just below the notch and a white shirt collar.",
+        "Mũi thùa cùng màu vải viền quanh khuyết trên ve áo sẫm màu, ngay dưới góc ve và cổ sơ mi trắng."]
     ]
   },
   {
@@ -617,7 +620,10 @@ const studies = [
         "Bốn chiếc khuy sẫm màu cạnh hàng khuyết thùa chỉ nhạt trên tay áo khoác xám."],
       ["/media/2026/12/st-tailor-white-shirt-cuff-below-a-dark-jacket-sleeve.webp",
         "A narrow strip of white shirt cuff shows below a dark jacket sleeve beside the side vent.",
-        "Một dải măng sét sơ mi trắng lộ dưới cửa tay áo khoác sẫm màu, cạnh đường xẻ bên."]
+        "Một dải măng sét sơ mi trắng lộ dưới cửa tay áo khoác sẫm màu, cạnh đường xẻ bên."],
+      ["/media/2026/12/st-tailor-white-shirt-cuff-below-four-dark-buttons-on-grey.webp",
+        "A white shirt cuff peeks below a light grey sleeve with four dark buttons along its outer edge.",
+        "Măng sét sơ mi trắng lộ dưới cửa tay áo khoác xám nhạt có bốn khuy sẫm màu dọc mép ngoài."]
     ]
   },
   {
@@ -697,14 +703,17 @@ const studies = [
         "Trước khi xem cuốn khác, bạn hãy ghi lại tên bộ mẫu và mã in cạnh miếng vải. Lần sau, nếu mang thêm trang phục đến phối thử, thợ may có thể tra đúng mẫu và kiểm tra xem vải còn hàng không."]
     ],
     related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/du-an/thu-vien-vai/tu-bia-sach-den-mau-vai/", "/du-an/thu-vien-vai/so-mau-vai-so-mi-va-suit/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/"],
-    photoCollectionHeading: ["Two sample books at the round table", "Hai cuốn mẫu vải tại bàn tròn"],
+    photoCollectionHeading: ["From the cloth library to the round table", "Từ kệ sách mẫu vải đến bàn tròn"],
     photos: [
       ["/media/2026/12/st-tailor-turning-a-page-of-fabric-swatches.webp",
         "A man in a white shirt turns a page of coloured fabric swatches beside the round showroom table.",
         "Người mặc sơ mi trắng ngồi bên bàn tròn tại nhà may, lật trang sách có nhiều mẫu vải màu."],
       ["/media/2026/12/st-tailor-green-swatch-book-over-the-glass-table.webp",
         "A green sample book with gold lettering rests in one hand above a pale blue book on the glass table.",
-        "Một tay đỡ cuốn mẫu vải bìa xanh lá có chữ vàng phía trên cuốn bìa xanh nhạt đặt trên bàn kính."]
+        "Một tay đỡ cuốn mẫu vải bìa xanh lá có chữ vàng phía trên cuốn bìa xanh nhạt đặt trên bàn kính."],
+      ["/media/2026/12/st-tailor-cloth-library-beside-the-round-glass-table.webp",
+        "Cloth sample books fill the curved shelves beside a round glass table and a green chair at S.T Tailor.",
+        "Những cuốn mẫu vải xếp trên kệ bo cong cạnh bàn kính tròn và ghế xanh lá tại nhà may S.T Tailor."]
     ]
   },
   {
@@ -3311,7 +3320,10 @@ const studies = [
         "Những mũi chỉ nhỏ chạy dọc mép hai vạt áo xám hai khuy, để lộ chiếc cà vạt xanh chấm bi."],
       ["/media/2026/12/st-tailor-overlapping-navy-jacket-fronts-at-waist-button.webp",
         "The sloping navy lapel meets the waist button where the double-breasted jacket fronts overlap.",
-        "Ve áo xanh navy chạy chéo xuống khuy cài ở eo, nơi hai vạt áo hai hàng khuy chồng lên nhau."]
+        "Ve áo xanh navy chạy chéo xuống khuy cài ở eo, nơi hai vạt áo hai hàng khuy chồng lên nhau."],
+      ["/media/2026/12/st-tailor-side-view-of-navy-overlap-and-yellow-square.webp",
+        "Two rows of buttons follow the overlap of a navy jacket beneath a pink shirt collar and a yellow pocket square.",
+        "Hai hàng khuy trên hai vạt áo khoác navy cài chéo, bên dưới cổ sơ mi hồng và chiếc khăn túi ngực màu vàng."]
     ]
   },
   {
@@ -3362,14 +3374,17 @@ const studies = [
         "Hãy thắt chiếc cà vạt định dùng rồi lùi lại trước gương. Nếu chỉ muốn để lộ một chút sắc vàng cạnh ve áo, bạn hãy hạ nếp rộng xuống trước. Giữ nguyên góc nhỏ và xem lại sau khi ngồi xuống."]
     ],
     related: ["/du-an/phoi-khan-tui-nguc/", "/du-an/phoi-khan-tui-nguc/nep-khan-vang-va-mieng-tui/", "/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/chi-tiet-ve-va-lop-lot/vai-ao-va-tui-nguc/"],
-    photoCollectionHeading: ["The same square at two heights", "Một chiếc khăn ở hai độ cao"],
+    photoCollectionHeading: ["Two folds and a geometric tie", "Hai nếp khăn và cà vạt họa tiết hình học"],
     photos: [
       ["/media/2026/12/st-tailor-gold-square-pattern-above-breast-pocket.webp",
         "A raised fold reveals the scrolling pattern on a gold pocket square above the dark jacket pocket.",
         "Nếp khăn được kéo cao khỏi túi ngực áo khoác sẫm màu, để lộ họa tiết uốn lượn trên nền vàng."],
       ["/media/2026/12/st-tailor-settling-a-fold-of-the-gold-pocket-square.webp",
         "Two fingers press a gold fold down beside the smaller upturned corner at the edge of the breast pocket.",
-        "Hai ngón tay ấn nhẹ nếp khăn vàng xuống bên cạnh góc nhỏ vểnh lên ở mép túi ngực."]
+        "Hai ngón tay ấn nhẹ nếp khăn vàng xuống bên cạnh góc nhỏ vểnh lên ở mép túi ngực."],
+      ["/media/2026/12/st-tailor-raising-the-yellow-square-beside-a-patterned-tie.webp",
+        "The tailor lifts a yellow pocket square beside the blue and orange shapes on a tie worn with a navy jacket.",
+        "Thợ may nâng nếp khăn túi ngực màu vàng cạnh những mảng xanh và cam trên cà vạt phối cùng áo khoác navy."]
     ]
   },
   {

@@ -2397,7 +2397,20 @@ for (const source of runtimeSources) collectVariables(source);
 const unusedProperties = [...new Set([...productionCss.matchAll(/(--st[\w-]+):/g)].map(match => match[1]))]
   .filter(name => !productionCss.includes("var(" + name) && !externalVariables.has(name) &&
     !runtimeSources.some(source => source.includes(name)));
+// The HTML pass replaces third-party icons with local files. Omit a
+// legacy rule only when every selector requires one of the old hosts.
+// Keep mixed selectors, including their specificity, unchanged.
+const remoteIconSource = token => token.type === "attribute" && token.name === "src" &&
+  token.operation?.operator === "substring" &&
+  ["api.iconify.design", "cdn.simpleicons.org"].includes(token.operation.value);
 const leanCss = minifyCss({
+  visitor: {
+    Rule: {
+      style(rule) {
+        if (rule.value.selectors.every(selector => selector.some(remoteIconSource))) return [];
+      }
+    }
+  },
   filename: "site.css",
   code: Buffer.from(compactCss),
   minify: true,

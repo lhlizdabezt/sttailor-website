@@ -120,7 +120,7 @@
   --st-wordmark: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Georgia, serif;
   --st-heritage: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --st-editorial-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --st-eyebrow-size: clamp(1.625rem, 1.42rem + .85vw, 2.125rem);
+  --st-eyebrow-size: clamp(1.6875rem, 1.49rem + .88vw, 2.1875rem);
   --st-reading-size: clamp(1.0625rem, .9375rem + .35vw, 1.25rem);
   --st-language-gap: clamp(16px, 1.55vw, 22px);
   --st-control-label-size: 1rem;
@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(108deg, #f2e2b9, #fff6df 26%, #f9ecc6 58%, #fff6dc 84%, #efe0bb);
+  --st-silk: linear-gradient(111deg, #efe0bb, #fff3d2 24%, #f9ecc6 48%, #fff5d8 74%, #efe0bb);
   background: var(--st-silk) #f9ecc6;
   border-block-end: 1px solid #a17c49;
   box-shadow: inset 0 1px #fff8e3, inset 0 -3px #fff3d4, inset 0 -4px #a17c4987, 0 3px 12px #35102112;
@@ -1618,6 +1618,9 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   }
   .st-nav-toggle i { transition-duration: var(--st-menu-duration); pointer-events: none; }
   .st-nav-toggle i:nth-child(2) { transform: scaleX(.72); transform-origin: right; }
+  /* Keep the middle stroke clear of the two diagonals as the X closes. */
+  .st-nav-toggle[aria-expanded="true"] i:nth-child(2) { transform: scaleX(0); }
+  .st-nav-toggle:active { background-color: #f1dfb7; }
   .st-nav-toggle[aria-expanded="true"] { box-shadow: inset 0 0 0 3px #f1dfb7, inset 0 0 0 4px #895734; }
   .st-site-nav {
     position: absolute !important;
@@ -1707,7 +1710,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     position: absolute;
     inset: -5px 14px auto;
     height: 1px;
-    background: #a17c4960;
+    background: linear-gradient(90deg, #a17c4999, #a17c4936 70%, transparent);
   }
   .st-site-nav a, .st-site-nav a:visited { width: min(calc(100% - 32px), 720px); min-height: 58px; margin: 4px auto; padding: 10px 14px; align-items: flex-start; color: #411e21; text-align: left; }
   .st-site-nav.is-phone a:is(:active,:focus-visible) { color: #751933; background-color: #f2e1b6; }
@@ -2960,10 +2963,10 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .22vw, 1.25rem);
-  --st-payment-ink: #601b32;
+  --st-payment-ink: #56172c;
   --st-payment-gold: #835528;
-  --st-payment-paper: #fffaf0;
-  --st-payment-highlight: #f6e2b6;
+  --st-payment-paper: #fff9ea;
+  --st-payment-highlight: #f7e6c1;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
@@ -3207,8 +3210,10 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   color: var(--st-payment-ink) !important;
   border-color: var(--st-payment-gold) !important;
   background: var(--st-payment-paper);
-  text-decoration: underline solid var(--st-payment-gold) 1px !important;
-  text-underline-offset: .18em;
+  text-decoration: underline solid var(--st-payment-gold) .075em !important;
+  text-underline-offset: .21em;
+  padding-inline: .12em;
+  -webkit-box-decoration-break: clone;
   text-decoration-skip-ink: auto;
   box-decoration-break: clone;
 }
@@ -3217,6 +3222,10 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:is(:
   border-color: var(--st-payment-ink) !important;
   color: #401424 !important;
   -webkit-text-fill-color: currentColor !important;
+}
+html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:focus-visible {
+  outline: 2px solid var(--st-payment-ink);
+  outline-offset: 2px;
 }
 html body #main-content .st-payment-page--focused .st-payment-card:target {
   border-color: #986041 !important;
@@ -3411,6 +3420,10 @@ html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) 
   background: var(--st-payment-highlight);
   border-color: var(--st-payment-ink);
 }
+html body #main-content .st-payment-library__links a:is(:hover, :focus-visible)::after {
+  border-width: 2px 2px 0 0;
+  color: var(--st-payment-ink);
+}
 html body #main-content .st-payment-library__links a:active {
   transition: none;
   background: var(--st-payment-ink);
@@ -3446,6 +3459,8 @@ html body #main-content .st-payment-methods__action:focus-visible {
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible) {
   --st-payment-ink: #37101b;
+  outline: 1px solid var(--st-payment-gold);
+  outline-offset: 3px;
 }
 
 html body .st-payment-guide-page .st-payment-guide__hero { padding-block: clamp(30px, 5.6vw, 75px) !important; }

@@ -134,14 +134,19 @@ function showTitleOptions() {
   const choices = matches.map(match => match.link);
   if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
+        link.href === titleOptions.children[i].dataset.reviewDestination &&
         link.textContent.trim() === titleOptions.children[i].textContent)) return;
   lastTitleQuery = query;
-  const wasChoosing = titleOptions.contains(document.activeElement);
+  // A refresh can reorder the suggestions while a visitor is reading
+  // one. Match the review itself, never the old position or title alone.
+  const previous = choicesShown[Array.prototype.indexOf.call(titleOptions.children, document.activeElement)];
+  const priorHref = document.activeElement?.dataset?.reviewDestination;
   choicesShown = choices;
   titleOptions.replaceChildren(...matches.map(({ link, positions }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.dir = "auto";
+    button.dataset.reviewDestination = link.href;
     button.append(resultLabel(link, positions));
     button.addEventListener("click", () => {
       if (availableReviewLinks().includes(link)) focusReviewTitle(link);
@@ -159,7 +164,10 @@ function showTitleOptions() {
   } else if (query) {
     noReviewMatch();
   }
-  if (wasChoosing) titleQuery.focus({ preventScroll: true });
+  if (previous) {
+    const index = choices.findIndex(link => link.href === priorHref);
+    (titleOptions.children[index] ?? titleQuery).focus({ preventScroll: true });
+  }
 }
 function focusReviewTitle(link) {
   if (!link) return;

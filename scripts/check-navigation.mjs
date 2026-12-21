@@ -90,6 +90,19 @@ test("a close tap finishing after focus leaves the menu cannot reopen it", () =>
   assert.equal(menu.classes.has("is-phone"), false);
 });
 
+test("touch dismissal survives a compatibility click without a usable pointer ID or count", () => {
+  for (const click of [{ detail: 1, pointerId: -1 }, { detail: 0, pointerId: 4 }]) {
+    const menu = navigation(true);
+    menu.open();
+    menu.press();
+    menu.focus({});
+    menu.open(click);
+    assert.equal(menu.nav.inert, true);
+    menu.open({ detail: 0, pointerId: -1 });
+    assert.equal(menu.nav.inert, false);
+  }
+});
+
 test("a second tap on the departing X cannot reopen the panel, even when it finishes after the fade", () => {
   const menu = navigation(true);
   const tap = { detail: 1, pointerId: 4 };
