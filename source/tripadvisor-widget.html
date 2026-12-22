@@ -175,6 +175,7 @@
         font-weight: 600;
       }
       #st-tripadvisor-navigation button {
+        box-sizing: border-box;
         width: 100%;
         margin-top: 14px;
         padding: 10px 16px;
@@ -237,6 +238,7 @@
         background: #fffaf0;
         color: var(--review-ink);
       }
+      #st-tripadvisor-navigation [data-review-options] button > span { min-inline-size: 0; }
       #st-tripadvisor-navigation [data-review-options] mark {
         background: #f4daa0;
         color: #401322;
@@ -273,7 +275,7 @@
       #st-tripadvisor-navigation summary:is(:focus-visible,:hover) { background: var(--review-quote); }
       #st-tripadvisor-navigation summary:focus-visible { outline: 2px solid var(--review-ink); outline-offset: 3px; }
       #st-tripadvisor-navigation p { margin: 12px 0 0; text-align: start; text-wrap: pretty; }
-      #st-tripadvisor-navigation [lang="vi"] {
+      #st-tripadvisor-navigation span[lang="vi"] {
         display: block;
         margin-top: 5px;
         font-size: .94em;
@@ -335,7 +337,8 @@
     }
     /* Leave room for the sticky parent header as focus moves up the list. */
     #TA_selfserveprop383 .widSSPBullet > li,
-    #TA_selfserveprop383 .widSSPBullet a { scroll-margin-block: 7rem 1.5rem; }
+    #TA_selfserveprop383 .widSSPBullet a,
+    #st-tripadvisor-navigation :is(summary, input, button) { scroll-margin-block: 7rem 1.5rem; }
     #TA_selfserveprop383 .widSSPBullet > li:has(a:focus-visible) {
       outline: 2px solid var(--review-ink);
       outline-offset: 2px;
@@ -412,7 +415,6 @@
       display: none !important;
     }
     #TA_selfserveprop383 #CDSWIDSSP .widSSPBullet a[href]:focus-visible {
-      scroll-margin-block: 1rem;
       outline-offset: -4px !important;
       text-decoration-color: currentColor;
       text-decoration-thickness: .09em;
@@ -594,7 +596,7 @@
       <div class="st-review-lookup" role="search" aria-labelledby="st-review-label">
         <label id="st-review-label" for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
         <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options" aria-describedby="st-review-local">
-        <p id="st-review-local">Search these titles on this device. <span lang="vi">Tìm trong các tiêu đề trên ngay trên thiết bị của bạn.</span></p>
+        <p id="st-review-local">Search runs on your device. Type a few words, with or without accents. <span lang="vi">Bạn có thể gõ vài từ có dấu hoặc không dấu. Việc tìm kiếm diễn ra trên thiết bị của bạn.</span></p>
         <div class="st-review-lookup__actions">
           <button type="button" data-review-find>Show first match<span lang="vi">Đến kết quả đầu tiên</span></button>
           <button type="button" data-review-reset hidden>Clear search<span lang="vi">Xóa từ khóa</span></button>

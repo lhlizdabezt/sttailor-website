@@ -519,22 +519,26 @@ if (toggle && nav) {
   // change dismisses the panel before pointerup, don't reopen it on click.
   let closingPointer;
   toggle.addEventListener("pointerdown", event => {
-    if (!event.isPrimary) return;
+    if (!event.isPrimary || (event.button != null && event.button !== 0)) return;
     // A quick second tap can land on the X while it is still fading.
     // Only treat a visible exit transition as part of that dismissal.
     // A new tap after the panel disappears works without a timer.
     const fading = mobile.matches && nav.getAnimations?.().some(
-      animation => animation.transitionProperty === "opacity" && animation.playState === "running"
+      animation => animation.transitionProperty === "opacity" &&
+        (animation.pending || animation.playState === "running")
     );
     closingPointer = isOpen() || fading ? event.pointerId : undefined;
   });
-  toggle.addEventListener("pointercancel", () => { closingPointer = undefined; });
+  // Cancelling a second touch must not change the first finger's intent.
+  toggle.addEventListener("pointercancel", event => {
+    if (event.pointerId === closingPointer) closingPointer = undefined;
+  });
   toggle.addEventListener("click", event => {
     // A compatibility click may omit the original touch ID. Some
     // devices also report zero clicks, but supply the matching touch.
     const close = closingPointer !== undefined && (
       event?.pointerId === closingPointer ||
-      (event?.detail > 0 && (event.pointerId == null || event.pointerId < 0))
+      (event?.detail > 0 && (event.pointerId == null || event.pointerId <= 0))
     );
     closingPointer = undefined;
     setOpen(!close && !isOpen(), nav.contains(document.activeElement));

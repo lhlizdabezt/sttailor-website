@@ -1,5 +1,92 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-toi-mau-hai-khuy/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["A dark two-button jacket with notched lapels", "Áo khoác tối màu hai khuy, ve chữ K"],
+    title: "Dark Two-Button Jacket with Notched Lapels | S.T Tailor",
+    description: "See the notch, front dart and flap pocket of a dark two-button jacket from S.T Tailor in Ho Chi Minh City, with a second view of the shoulder.",
+    summary: ["A narrow seam runs down the front of this dark jacket and meets the pocket flap. From the opposite side, the light picks out the rounded shoulder and the small notch where the collar meets the lapel.", "Trên thân trước áo khoác tối màu, một đường chiết mảnh chạy xuống sát nắp túi. Nhìn từ phía bên kia, ánh sáng làm nổi đường cong đầu vai và góc chữ K nơi cổ áo tiếp giáp với ve."],
+    details: [
+      ["The dart above the pocket",
+        "Đường chiết trên nắp túi",
+        "The front dart takes in a little cloth at the waist. Follow it down to the flap, then look across to the lower of the two buttons. The pocket and button sit close in height, giving you a useful reference if you want to change the jacket length.",
+        "Đường chiết thân trước giúp áo ôm nhẹ ở eo. Bạn có thể nhìn dọc đường chiết xuống nắp túi rồi nhìn ngang sang chiếc khuy dưới. Nắp túi và khuy gần như ngang nhau. Khi muốn thay đổi chiều dài áo, bạn có thể lấy hai chi tiết này làm mốc để trao đổi với thợ."],
+      ["The line of the shoulder",
+        "Đường cong đầu vai",
+        "The second photograph shows the top of the sleeve in profile. At a fitting, turn a little towards the mirror and let your arm hang naturally. You can then decide with the tailor how much shape you like at the shoulder and how softly the sleeve should fall.",
+        "Ảnh nghiêng cho thấy đường cong ở đầu tay áo. Khi thử, hãy đứng hơi nghiêng trước gương và buông tay tự nhiên. Từ góc này, bạn và thợ may dễ nhìn rõ độ đứng của vai và độ rủ của tay áo để cùng chọn phom ưng ý."]
+    ],
+    related: ["/du-an/thu-suit-toi-mau-voi-so-mi-trang/", "/san-pham/chi-tiet-ao-khoac-toi-mau/", "/du-an/phom-ao-khoac/", "/san-pham/suit-hai-manh-toi-mau/"],
+    photoCollectionHeading: ["The breast pocket and sleeve head in profile", "Túi ngực và đầu tay áo nhìn nghiêng"],
+    photos: [
+      ["/media/2026/12/st-tailor-notched-lapel-over-a-two-button-dark-jacket.webp",
+        "A dark jacket on a dress form shows the notched lapel, two front buttons and the dart ending above a flap pocket.",
+        "Áo khoác tối màu trên ma-nơ-canh có ve chữ K, hai khuy trước và đường chiết kết thúc ngay trên nắp túi."],
+      ["/media/2026/12/st-tailor-shoulder-and-breast-pocket-of-a-dark-jacket.webp",
+        "Side view of the rounded shoulder, breast pocket and two buttonholes on the opposite front of the jacket.",
+        "Nhìn nghiêng từ phía vạt áo có hai khuyết, thấy rõ đường cong ở đầu vai và miệng túi ngực."]
+    ]
+  },
+  {
+    route: "/du-an/thu-suit-toi-mau-voi-so-mi-trang/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["A dark suit fitting with a white shirt", "Thử suit tối màu cùng sơ mi trắng"],
+    title: "Dark Suit Fitting with a White Shirt | S.T Tailor",
+    description: "Compare a dark suit sleeve at rest and with the elbow bent. See how a white shirt cuff and wristwatch guide a fitting at S.T Tailor in Ho Chi Minh City.",
+    summary: ["The white shirt is fastened at the neck and worn without a tie. In the front view, the jacket sleeve comes down to the watch. When the client bends his arm, a slim band of white appears at the wrist.", "Khách mặc sơ mi trắng cài kín cổ, không thắt cà vạt. Nhìn từ trước, tay áo khoác dài đến sát đồng hồ. Khi khách co tay, một dải măng sét trắng lộ ra ở cổ tay."],
+    details: [
+      ["The watch side",
+        "Bên tay đeo đồng hồ",
+        "Start with the watch on the wrist where you usually wear it. Fasten the shirt cuff and lower both arms. If the cuff rests on the watch case, slide it over the case and let it settle again. Check where it comes to rest before the tailor marks the jacket sleeve.",
+        "Hãy đeo đồng hồ ở bên tay quen thuộc, cài khuy măng sét rồi buông lỏng cả hai tay. Nếu măng sét mắc trên mặt đồng hồ, hãy kéo nhẹ cho vải trượt qua rồi thả tay lần nữa. Quan sát vị trí măng sét trước khi thợ đánh dấu chiều dài tay áo khoác."],
+      ["What happens when the elbow bends",
+        "Khi khuỷu tay co lại",
+        "In the side view, small folds form above the elbow as the sleeve moves up. Try reaching for a pocket, then relax your arm. Tell the tailor if the cuff stays caught or you find yourself tugging the sleeve back into place.",
+        "Nhìn nghiêng, có thể thấy những nếp gấp nhỏ phía trên khuỷu tay khi tay áo nhích lên. Hãy thử đưa tay về phía túi quần rồi buông xuống. Nếu măng sét vẫn mắc hoặc bạn phải kéo tay áo về chỗ cũ, hãy chỉ cho thợ xem ngay lúc đó."]
+    ],
+    related: ["/san-pham/ao-khoac-toi-mau-hai-khuy/", "/du-an/thu-mang-set-voi-tay-ao-khoac/", "/du-an/phoi-co-so-mi-voi-ve-ao/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["The white cuff with the arm bent", "Măng sét trắng khi co tay"],
+    photos: [
+      ["/media/2026/12/st-tailor-white-shirt-between-dark-lapels-at-a-fitting.webp",
+        "A client stands with arms relaxed in a dark two-button suit and a white shirt buttoned to the neck, without a tie.",
+        "Khách buông lỏng hai tay khi thử suit tối màu hai khuy cùng sơ mi trắng cài kín cổ, không thắt cà vạt."],
+      ["/media/2026/12/st-tailor-side-view-of-a-dark-sleeve-and-white-cuff.webp",
+        "A side view shows folds at the bent elbow and a narrow strip of white shirt cuff below the dark sleeve.",
+        "Góc nghiêng cho thấy các nếp gấp khi co khuỷu tay và dải măng sét trắng lộ dưới tay áo khoác tối màu."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-den-lot-do/khi-mo-va-cai-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["The black jacket, open and buttoned", "Áo khoác đen khi mở vạt và cài khuy"],
+    title: "Black Jacket with Red Lining, Open and Buttoned | S.T Tailor",
+    description: "Compare the open and buttoned views of a black jacket at S.T Tailor. See where the red lining meets the black facing and how it sits behind the lapel.",
+    summary: ["The tailor opens the jacket to show a curved strip of black cloth between the front edge and the red lining. With the upper button fastened, the red disappears behind the front and the white shirt fills the space between the lapels.", "Khi thợ may mở vạt áo, bạn thấy dải vải đen uốn cong giữa mép vạt và lớp lót đỏ. Cài khuy trên lại, lớp lót khuất sau thân trước, chỉ còn nền sơ mi trắng giữa hai ve áo."],
+    details: [
+      ["Where the red begins",
+        "Nơi bắt đầu mảng lót đỏ",
+        "The facing is the strip of jacket cloth that turns to the inside. Here it curves around the inner pocket. Look just above the patterned lining and you can see a fine line of red at the pocket opening.",
+        "Nẹp đáp là phần vải áo nằm dọc mặt trong của vạt. Trên chiếc áo này, đường nẹp lượn quanh túi trong. Ngay phía trên lớp lót hoa văn là một đường viền đỏ mảnh ở miệng túi."],
+      ["A choice to make at the fitting",
+        "Điều nên thử khi chọn lót",
+        "If you are considering a bold lining, hold the sample behind one lapel. Open the jacket as far as you would to reach the inside pocket. That small movement shows how much colour someone facing you will see.",
+        "Nếu thích lót màu nổi, bạn có thể đặt mẫu vải phía sau ve áo. Hãy mở vạt vừa đủ để đưa tay vào túi trong. Động tác nhỏ này cho thấy người đối diện sẽ nhìn thấy bao nhiêu màu lót."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-den-lot-do/hai-kieu-vien-tui-trong/", "/du-an/chi-tiet-ve-va-lop-lot/", "/cam-nang-may-do/chon-lot-ao-khoac/"],
+    photoCollectionHeading: ["The jacket with the upper button fastened", "Dáng áo khi cài khuy trên"],
+    photos: [
+      ["/media/2026/12/st-tailor-showing-the-red-lining-of-a-dark-jacket.webp",
+        "The tailor holds a black jacket open to show the curved facing and red patterned lining beside a white shirt.",
+        "Thợ may mở vạt áo khoác đen để lộ nẹp đáp cong và lớp lót đỏ có hoa văn bên cạnh sơ mi trắng."],
+      ["/media/2026/12/st-tailor-steadying-the-jacket-front-at-the-waist.webp",
+        "With the upper button fastened, the tailor steadies the black jacket front beside the lower buttonhole.",
+        "Khi khuy trên đã cài, thợ may giữ vạt áo khoác đen cạnh khuyết dưới."]
+    ]
+  },
+  {
     route: "/du-an/phoi-giay-voi-suit/chon-do-rong-ong-quan-theo-dang-giay/",
     section: "craft-and-style",
     album: "showroom",

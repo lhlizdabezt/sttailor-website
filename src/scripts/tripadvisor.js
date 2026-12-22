@@ -49,14 +49,15 @@ function rankReviewTitles(choices, text) {
     if (!terms) continue;
     const at = (index, word) => terms[fields[word]][index];
     let match;
-    // Prefer a phrase at the start of a title, then the same phrase
-    // elsewhere. Only use shortened words when complete words fail.
-    for (const partial of [false, true]) {
+    // Prefer a complete phrase, then allow unfinished words. For example,
+    // "fit" in "Checking the fit" should precede "Fitting a jacket".
+    for (const partialFrom of [words.length, words.length - 1, 0]) {
       const start = terms.exact.findIndex((_, offset) => words.every((word, i) =>
-        partial || i === words.length - 1 ? at(offset + i, i)?.startsWith(word) : at(offset + i, i) === word
+        i >= partialFrom ? at(offset + i, i)?.startsWith(word) : at(offset + i, i) === word
       ));
       if (start < 0) continue;
-      match = { link, rank: (partial ? 2 : 0) + (start ? 1 : 0), positions: words.map((_, i) => start + i) };
+      const rank = partialFrom === words.length ? 0 : partialFrom === words.length - 1 ? 2 : 4;
+      match = { link, rank: rank + (start ? 1 : 0), positions: words.map((_, i) => start + i) };
       break;
     }
     if (!match) {
@@ -66,7 +67,7 @@ function rankReviewTitles(choices, text) {
       for (let i = 0; i < terms.exact.length && positions.length < words.length; i++) {
         if (at(i, positions.length).startsWith(words[positions.length])) positions.push(i);
       }
-      if (positions.length === words.length) match = { link, rank: 4, positions };
+      if (positions.length === words.length) match = { link, rank: 6, positions };
     }
     if (match) results.push(match);
   }
@@ -79,9 +80,8 @@ function findPhrase(choices, text) {
 
 // The preview search is entirely local. Preserve punctuation, writing
 // direction and combining marks. Never put provider HTML into a result.
-function resultLabel(link, positions) {
+function resultLabel(title, positions) {
   const label = document.createElement("span");
-  const title = link.textContent.trim();
   let cursor = 0;
   let index = 0;
   for (const token of title.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)) {
@@ -135,7 +135,8 @@ function showTitleOptions() {
   if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
         link.href === titleOptions.children[i].dataset.reviewDestination &&
-        link.textContent.trim() === titleOptions.children[i].textContent)) return;
+        reviewTerms.get(link).title === titleOptions.children[i].textContent &&
+        reviewTerms.get(link).lang === titleOptions.children[i].lang)) return;
   lastTitleQuery = query;
   // A refresh can reorder the suggestions while a visitor is reading
   // one. Match the review itself, never the old position or title alone.
@@ -147,7 +148,11 @@ function showTitleOptions() {
     button.type = "button";
     button.dir = "auto";
     button.dataset.reviewDestination = link.href;
-    button.append(resultLabel(link, positions));
+    // Use precisely the visible quote used to rank the result. Provider
+    // links may contain hidden fragments, line breaks or other controls.
+    const { title, lang } = reviewTerms.get(link);
+    if (lang) button.lang = lang;
+    button.append(resultLabel(title, positions));
     button.addEventListener("click", () => {
       if (availableReviewLinks().includes(link)) focusReviewTitle(link);
       else showTitleOptions();
@@ -618,7 +623,6 @@ function updateWidget() {
     if (!empty) {
       // Keep long titles readable in a half-page frame, including after a
       // provider refresh. Do not shorten or translate guests' own words.
-      if (link) reviewTerms.set(link, reviewWords(title));
       titles.push({ item, link, reviewId, title, length: titleMeasure(title) });
       if (reviewId) seenReviewIds.add(reviewId);
     }
@@ -636,6 +640,10 @@ function updateWidget() {
         if (quote.lang === "vi") quote.removeAttribute("lang");
         quote.removeAttribute("data-guessed-vi");
       }
+    }
+    if (link && !empty) {
+      const lang = quote.lang || quote.querySelector("[lang]")?.lang || quote.closest("[lang]")?.lang || "";
+      reviewTerms.set(link, { ...reviewWords(title), title, lang });
     }
   }
   const visibleReviews = titles.length;

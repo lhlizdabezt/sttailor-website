@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/khuy-tay-ao-khoac-bi-long/",
+    source: "GuideSleeveButton.html",
+    labels: ["A loose jacket sleeve button", "Khuy tay áo khoác bị lỏng"],
+    title: "Loose Jacket Sleeve Button | S.T Tailor Client Care",
+    description: "Compare the buttons on both jacket cuffs, protect loose stitches and see what to bring to S.T Tailor in Ho Chi Minh City for a matching repair.",
+    descriptionVi: "Cách đối chiếu hai hàng khuy tay áo khoác, giữ phần chỉ bị lỏng và chuẩn bị khuy mẫu khi mang áo đến S.T Tailor tại TP. Hồ Chí Minh.",
+    image: "/media/2026/12/st-tailor-white-shirt-cuff-below-four-dark-buttons-on-grey.webp",
+    imageAlt: "A white shirt cuff peeks below a light grey sleeve with four dark buttons along its outer edge. | Măng sét sơ mi trắng lộ dưới cửa tay áo khoác xám nhạt có bốn khuy sẫm màu dọc mép ngoài."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/dai-lung-ghi-le-bi-tuot/",
     source: "GuideWaistcoatStrap.html",
     labels: ["When a waistcoat strap slips", "Khi đai lưng áo ghi lê bị tuột"],

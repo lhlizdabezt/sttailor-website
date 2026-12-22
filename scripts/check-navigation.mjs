@@ -52,8 +52,8 @@ function navigation(mobile) {
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: event => listeners["toggle:click"](event),
-    press: () => listeners["toggle:pointerdown"]({ isPrimary: true, pointerId: 4 }),
-    cancel: () => listeners["toggle:pointercancel"](),
+    press: (button = 0) => listeners["toggle:pointerdown"]({ isPrimary: true, pointerId: 4, button }),
+    cancel: (pointerId = 4) => listeners["toggle:pointercancel"]({ pointerId }),
     leave: () => listeners["window:pagehide"](),
     restore: (persisted) => listeners["window:pageshow"]({ persisted }),
     arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
@@ -91,7 +91,7 @@ test("a close tap finishing after focus leaves the menu cannot reopen it", () =>
 });
 
 test("touch dismissal survives a compatibility click without a usable pointer ID or count", () => {
-  for (const click of [{ detail: 1, pointerId: -1 }, { detail: 0, pointerId: 4 }]) {
+  for (const click of [{ detail: 1, pointerId: -1 }, { detail: 1, pointerId: 0 }, { detail: 0, pointerId: 4 }]) {
     const menu = navigation(true);
     menu.open();
     menu.press();
@@ -101,6 +101,32 @@ test("touch dismissal survives a compatibility click without a usable pointer ID
     menu.open({ detail: 0, pointerId: -1 });
     assert.equal(menu.nav.inert, false);
   }
+});
+
+test("an interrupted second touch cannot reverse the primary close tap", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press();
+  menu.cancel(5);
+  menu.focus({});
+  menu.open({ detail: 1, pointerId: 4 });
+  assert.equal(menu.nav.inert, true);
+  menu.press();
+  menu.open({ detail: 1, pointerId: 4 });
+  assert.equal(menu.nav.inert, false);
+});
+
+test("a pending close frame guards only the primary activation, never a context click", () => {
+  const menu = navigation(true);
+  const tap = { detail: 1, pointerId: 4 };
+  menu.nav.getAnimations = () => [{ transitionProperty: "opacity", pending: true }];
+  menu.press();
+  menu.open(tap);
+  assert.equal(menu.nav.inert, true);
+  menu.press(2);
+  menu.nav.getAnimations = () => [];
+  menu.open({ detail: 1 });
+  assert.equal(menu.nav.inert, false);
 });
 
 test("a second tap on the departing X cannot reopen the panel, even when it finishes after the fade", () => {
