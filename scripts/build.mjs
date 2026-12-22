@@ -118,15 +118,17 @@ function groupInteractionStates(css) {
 
 // Factor adjacent selectors with identical structure and specificity. Only
 // single type, class or link-state tokens can vary. A common terminal
-// pseudo-element stays outside :is(). Attribute values and functions
+// pseudo-element stays outside :is(). Other attribute values and functions
 // are deliberately excluded from this pass.
 function groupSiblingSelectors(css) {
   const tokenKind = value => /^\.[\w-]+$/.test(value) ? "class" :
     /^[a-z][a-z0-9-]*$/.test(value) ? "tag" :
     /^:(?:hover|active|focus|focus-visible|visited|link)$/.test(value) ? "state" : null;
-  return css.replace(/(?<=[{}])((?:[\w.> #,:*-]|\[lang=(?:en|vi)\])+)(?=\{)/g, rule => {
+  // Keep the common hover/focus pair intact. No other function or
+  // nested selector is admitted by this pass.
+  return css.replace(/(?<=[{}])((?:[\w.> #,:*-]|\[lang=(?:en|vi)\]|:is\(:hover,:focus-visible\))+)(?=\{)/g, rule => {
     if (!rule.includes(",")) return rule;
-    const selectors = rule.split(",");
+    const selectors = rule.split(/,(?!:focus-visible\))/);
     const suffix = rule.match(/::(?:before|after)$/)?.[0] ?? "";
     if (rule.includes("::") && (!suffix || selectors.some(s => !s.endsWith(suffix)))) return rule;
     const rows = selectors.map(s => s.slice(0, s.length - suffix.length).split(/([ >]|:[\w-]+)/));
