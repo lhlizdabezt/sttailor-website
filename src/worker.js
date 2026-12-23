@@ -129,6 +129,10 @@ function securityHeaders(response, pathname = "/", { markdownRoute, widgetScript
       headers.set("Cache-Control", revalidate);
     } else if (immutableAssets.some((pattern) => pattern.test(pathname))) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    } else if (pathname.startsWith("/media/_responsive/")) {
+      // The browser requested a stable alias, even when ASSETS read a hashed file.
+      // Match the one-day lifetime of aliases served directly by Static Assets.
+      headers.set("Cache-Control", "public, max-age=86400");
     } else if (pathname.startsWith("/styles/") || pathname.startsWith("/scripts/") || pathname.startsWith("/fonts/")) {
       headers.set("Cache-Control", revalidate);
     } else if (pathname.startsWith("/media/") || pathname.startsWith("/icons/")) {

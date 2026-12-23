@@ -693,8 +693,8 @@ test("only fingerprinted asset paths are immutable and errors cannot enter the b
     ["/media/_responsive/2026/09/logo-sttailor-1000x1024-160-123456789abc.webp", 304, immutable],
     ["/media/_responsive/2026/06/background-hero-trang-lien-he-sttailor-portrait-860-123456789abc.avif", 304, immutable],
     ["/media/_responsive/2026/09/st-tailor-gallery-brocade-dinner-jacket-672-q68-123456789abc.webp", 200, immutable],
-    ["/media/_responsive/2026/06/background-hero-trang-lien-he-sttailor-portrait-860.avif", 200, "public, max-age=604800"],
-    ["/media/_responsive/2026/09/logo-sttailor-160.webp", 200, "public, max-age=604800"],
+    ["/media/_responsive/2026/06/background-hero-trang-lien-he-sttailor-portrait-860.avif", 200, "public, max-age=86400"],
+    ["/media/_responsive/2026/09/logo-sttailor-160.webp", 304, "public, max-age=86400"],
     ["/media/archive.webp", 200, "public, max-age=604800"],
     ["/media/missing.webp", 404, "no-store"],
     ["/scripts/site-ffffffffffff.js", 404, "no-store"],
@@ -810,8 +810,15 @@ test("unversioned WebP and AVIF URLs reuse only their own verified image without
       assert.equal(response.headers.get("Content-Type"), type);
       assert.equal(response.status, 206);
       assert.equal(await response.text(), method === "HEAD" ? "" : "ab");
-      assert.doesNotMatch(response.headers.get("Cache-Control"), /immutable/);
+      assert.equal(response.headers.get("Cache-Control"), "public, max-age=86400", alias);
     }
+    const cached = await worker.fetch(new Request("https://sttailor.com" + alias), {
+      ASSETS: { fetch: async () => new Response(null, {
+        headers: { "Cache-Control": "public, max-age=31536000, immutable", "Content-Type": type }
+      }) }
+    });
+    assert.equal(cached.status, 200);
+    assert.equal(cached.headers.get("Cache-Control"), "public, max-age=86400", alias);
   }
 });
 
