@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { recoveryAvifRoutes, recoveryRedirects, retiredDirectoryPatterns, retiredFilePatterns } from "./recovery-redirects.mjs";
+import { recoveryImageRoutes, recoveryRedirects, retiredDirectoryPatterns, retiredFilePatterns } from "./recovery-redirects.mjs";
 import { formatDirectoryLinks, pageMarkdown } from "./page-markdown.mjs";
 import worker from "../src/worker.js";
 import wwwWorker from "../src/www-redirect.js";
@@ -786,25 +786,28 @@ test("retired social preview URLs resolve to the current JPEGs for those photogr
   }
 });
 
-test("unversioned AVIF URLs reuse only their own verified image without an extra upload", async () => {
-  const aliases = Object.entries(JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url))));
+test("unversioned WebP and AVIF URLs reuse only their own verified image without an extra upload", async () => {
+  const aliases = Object.entries(JSON.parse(readFileSync(new URL("../artifacts/responsive-aliases.json", import.meta.url))));
   assert.ok(aliases.length);
   const images = JSON.parse(readFileSync(new URL("../dist/image-manifest.json", import.meta.url)));
-  const urls = new Set(Object.values(images).flatMap(image => image.responsive_avif?.map(item => item.src) ?? []));
+  const urls = new Set(Object.values(images).flatMap(image => [...image.responsive, ...(image.responsive_avif ?? [])].map(item => item.src)));
   for (const [alias, src] of aliases) {
     assert.ok(urls.has(src));
-    assert.equal(alias, src.replace(/-[a-f0-9]{12}\.avif$/, ".avif"));
+    assert.equal(alias, src.replace(/-[a-f0-9]{12}(?=\.(?:avif|webp)$)/, ""));
     assert.ok(!existsSync(new URL("../dist" + alias, import.meta.url)));
   }
-  for (const [alias, src] of [aliases[0], aliases.at(-1)]) {
+  for (const suffix of ["360.webp", "480.webp", ".avif"]) {
+    const [alias, src] = aliases.find(([name]) => name.endsWith(suffix));
+    const type = suffix.endsWith("webp") ? "image/webp" : "image/avif";
     for (const method of ["GET", "HEAD"]) {
       const request = new Request("https://sttailor.com" + alias + "?ref=gallery", { method, headers: { Range: "bytes=0-1" } });
       const response = await worker.fetch(request, { ASSETS: { fetch: async asset => {
         assert.equal(asset.url, "https://sttailor.com" + src + "?ref=gallery");
         assert.equal(asset.method, method);
         assert.equal(asset.headers.get("Range"), "bytes=0-1");
-        return new Response(method === "HEAD" ? null : "ab", { status: 206, headers: { "Content-Type": "image/avif" } });
+        return new Response(method === "HEAD" ? null : "ab", { status: 206, headers: { "Content-Type": type } });
       } } });
+      assert.equal(response.headers.get("Content-Type"), type);
       assert.equal(response.status, 206);
       assert.equal(await response.text(), method === "HEAD" ? "" : "ab");
       assert.doesNotMatch(response.headers.get("Cache-Control"), /immutable/);
@@ -827,8 +830,8 @@ test("the static release fits the redirect budget without wildcard redirects for
   const paths = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
     .map(path => path.replaceAll("\\", "/"));
   const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
-  const aliases = JSON.parse(readFileSync(new URL("../artifacts/avif-aliases.json", import.meta.url)));
-  const patterns = recoveryAvifRoutes(aliases);
+  const aliases = JSON.parse(readFileSync(new URL("../artifacts/responsive-aliases.json", import.meta.url)));
+  const patterns = recoveryImageRoutes(aliases);
   assert.equal(redirects.get("/product"), "/san-pham/");
   assert.equal(redirects.has("/product/"), false);
   assert.equal(redirects.get("/en"), "/");
@@ -876,7 +879,10 @@ test("the static release fits the redirect budget without wildcard redirects for
     assert.ok(matches(alias));
     assert.ok(!matches(target));
   }
-  assert.throws(() => recoveryAvifRoutes({ "/other/file-360.avif": "/media/photo.avif" }), /Unexpected/);
+  assert.throws(() => recoveryImageRoutes({ "/other/file-360.avif": "/media/photo.avif" }), /Unexpected/);
+  assert.throws(() => recoveryImageRoutes({
+    "/media/_responsive/2026/12/suit-360.webp": "/media/_responsive/2026/12/suit-360-123456789abc.avif"
+  }), /Unexpected/);
   assert.ok(redirects.size <= 2000);
   assert.ok(uploadRoutes.length + 7 <= 100);
   assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/09/*"));

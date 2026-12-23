@@ -1104,7 +1104,7 @@ if (!/-360-[a-f0-9]{12}\.webp 360w/.test(galleryCover) || !/-736-[a-f0-9]{12}\.w
 const coverAlt = galleryCover.match(/\salt="([^"]+)"/)?.[1];
 const coverShareAlt = gallery.match(/<meta property="og:image:alt" content="([^"]+)"/i)?.[1];
 if (!coverAlt || coverAlt !== coverShareAlt) failures.push("The Gallery cover and share preview must use the same bilingual description.");
-const avifAliases = JSON.parse(readFileSync(path.join(root, "artifacts", "avif-aliases.json"), "utf8"));
+const responsiveAliases = JSON.parse(readFileSync(path.join(root, "artifacts", "responsive-aliases.json"), "utf8"));
 const modernImagePaths = new Set();
 for (const image of Object.values(imageManifest)) {
   for (const { src } of [...(image.portrait_avif ?? []), ...(image.portrait ?? []), ...(image.mobile_avif ?? []), ...(image.responsive_avif ?? [])]) {
@@ -1115,8 +1115,8 @@ for (const image of Object.values(imageManifest)) {
 for (const src of modernImagePaths) {
   const file = path.join(dist, src.slice(1));
   const alias = file.replace(/-[a-f0-9]{12}(?=\.(?:avif|webp)$)/, "");
-  const aliasPath = src.replace(/-[a-f0-9]{12}\.avif$/, ".avif");
-  const virtual = avifAliases[aliasPath] === src && aliasPath !== src;
+  const aliasPath = src.replace(/-[a-f0-9]{12}(?=\.(?:avif|webp)$)/, "");
+  const virtual = responsiveAliases[aliasPath] === src && aliasPath !== src;
   if (file === alias || !existsSync(file) || existsSync(alias) === virtual) {
     failures.push(`Responsive asset must have a fingerprint and a stable alias: ${src}`);
     continue;

@@ -1,5 +1,34 @@
 const studies = [
   {
+    route: "/du-an/buoi-thu-suit-xam-nhat/tu-vong-nach-den-dau-tay-ao/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: ["From the open armhole to the finished sleeve", "Từ vòng nách đến đầu tay áo"],
+    title: "Grey Jacket Fitting, from Armhole to Sleeve | S.T Tailor",
+    description: "See how a pale grey jacket sits at the shoulder before the sleeves go in. Compare it with the curve of a finished sleeve at S.T Tailor in Ho Chi Minh City.",
+    summary: ["The peach shirt shows exactly where the grey cloth ends at the shoulder. In the second photograph, the top of the sleeve rounds the shoulder. A few soft folds run across the upper arm.", "Tay áo thun màu đào giúp bạn thấy rõ mép vải xám dừng ở đâu trên vai. Trong ảnh thứ hai, đầu tay áo ôm theo đường cong của vai. Vài nếp vải mềm nằm ngang bắp tay."],
+    details: [
+      ["With the armhole still open",
+        "Khi chưa tra tay áo",
+        "The client brings both hands to his lapels. As his elbows move forward, the tailor can see how the cloth follows the shoulder. At your fitting, try the same movement, then let your arms hang. Tell the tailor if the edge presses against the front of either arm.",
+        "Khách đưa hai tay lên giữ ve áo. Khi khuỷu tay hướng ra trước, thợ may có thể quan sát phần vải trên vai dịch chuyển ra sao. Lúc thử áo, bạn hãy làm động tác ấy rồi buông lỏng hai tay. Nếu mép vòng nách cấn vào phía trước bắp tay, hãy chỉ cho thợ vị trí đó."],
+      ["A side view of the sleeve head",
+        "Nhìn nghiêng đầu tay áo",
+        "The sleeve head is the curved top of the sleeve that joins the jacket at the armhole. In profile, you can follow the seam from the shoulder towards the chest. With the jacket on, reach forward as you would to shake hands. Does the collar settle back against your shirt when you lower your arm?",
+        "Đầu tay áo là phần cong trên cùng của tay áo, được ráp vào vòng nách. Nhìn nghiêng, bạn có thể lần theo đường may từ vai về phía ngực. Khi mặc áo, thử đưa tay ra như lúc bắt tay. Khi bạn hạ tay xuống, cổ áo khoác có trở lại sát cổ sơ mi không?"]
+    ],
+    related: ["/du-an/buoi-thu-suit-xam-nhat/", "/du-an/buoi-thu-suit-xam-nhat/dat-vai-ao-truoc-khi-tra-tay/", "/du-an/suit-ba-manh-xam-bac/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["The silver-grey sleeve in profile", "Tay áo xám bạc nhìn nghiêng"],
+    photos: [
+      ["/media/2026/12/st-tailor-checking-the-grey-jacket-before-sleeves-are-attached.webp",
+        "A client holds the lapels of a pale grey jacket before the sleeves go in, with a peach shirt visible at the armholes.",
+        "Khách giữ hai ve áo khoác xám nhạt trước khi tra tay. Tay áo thun màu đào lộ ra ở hai vòng nách."],
+      ["/media/2026/12/st-tailor-silver-grey-jacket-in-profile-beneath-a-straw-hat.webp",
+        "Side view of the sleeve curving over the shoulder of a silver-grey jacket, with a flap pocket below.",
+        "Nhìn nghiêng chiếc áo khoác xám bạc, có thể thấy đầu tay ôm lấy vai và nắp túi nằm phía dưới."]
+    ]
+  },
+  {
     route: "/san-pham/ao-khoac-toi-mau-hai-khuy/",
     section: "suits-and-jackets",
     album: "suits",

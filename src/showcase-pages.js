@@ -87,6 +87,103 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/suit-xanh-la-dam-ca-ro-min/",
+    section: "suits-and-jackets",
+    labels: ["A fine check in deep green", "Bộ suit xanh lá đậm kẻ ô nhỏ"],
+    title: "Deep Green Suit with a Fine Check | S.T Tailor",
+    description: "Look closely at the faint check on a deep green suit. See how the pattern follows the sleeve and compare the jacket at arm’s length and across a room.",
+    summary: [
+      "At first glance this suit looks almost plain. Come closer and a fine grid appears across the shoulder. A narrow pocket without a flap leaves the pattern in view at the hip.",
+      "Thoạt nhìn, bộ suit xanh lá đậm này gần như trơn một màu. Lại gần, bạn sẽ thấy những đường kẻ mảnh đan thành ô nhỏ trên vai. Ở ngang hông, miệng túi viền nhỏ không nắp để lộ rõ mặt vải."
+    ],
+    views: [
+      ["tu-the-tay-va-vat-ao", "/media/2026/12/st-tailor-fine-checks-at-the-shoulder-of-a-deep-green-jacket.webp", "/media/2026/12/st-tailor-green-suit-sleeve-at-rest.webp"],
+      ["nhin-nghieng-khi-bo-tay-vao-tui", "/media/2026/12/st-tailor-green-jacket-profile-at-elbow.webp"]
+    ],
+    details: [
+      ["Where the lines change direction", "Nơi đường kẻ đổi hướng",
+        "Look just below the notch in the lapel. The fine lines run straight down the chest. On the other side of the armhole seam they curve around the upper arm. The light catches a few squares on the sleeve even when the rest of the jacket looks dark.",
+        "Hãy nhìn ngay dưới góc chữ K trên ve áo. Những đường kẻ mảnh chạy thẳng xuống ngực. Phía bên kia đường ráp vòng nách, ô kẻ uốn theo bắp tay. Ánh sáng làm nổi vài ô trên tay áo dù phần thân vẫn sẫm màu."],
+      ["How much pattern will show?", "Nhìn từ xa còn thấy rõ ô kẻ không?",
+        "If you like the depth of this green, put a checked swatch beside a plain one over the shoulder of a jacket. Look in the mirror, then step back to the distance between two people across a meeting table. Choose the cloth whose colour you prefer from there, then come closer to compare the weaves.",
+        "Nếu thích sắc xanh đậm này, bạn có thể đặt mẫu kẻ ô cạnh mẫu trơn trên vai áo khoác. Soi gương rồi lùi lại một khoảng bằng tầm nhìn giữa hai người ngồi đối diện qua bàn họp. Hãy chọn màu bạn thích ở khoảng cách ấy, sau đó lại gần để so vân dệt."]
+    ],
+    related: ["/du-an/thu-suit-xanh-la-dam/", "/du-an/chon-vai-cung-khach/", "/chon-vai-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-ao-so-mi-dang-dai/thu-co-ao-khi-bui-toc/",
+    section: "fittings",
+    labels: ["A wide collar with hair pinned up", "Thử cổ áo bản rộng khi búi tóc"],
+    title: "Fitting a Wide Shirt Collar with Hair Up | S.T Tailor",
+    description: "See an ivory shirt collar from the side and back. Bring your usual hair clip to a fitting and check the space above the collar as you look up and turn.",
+    summary: [
+      "A pale clip holds the client’s hair above the broad collar of her ivory shirt. From behind, you can see the curve of the collar across her shoulders. In profile, the space between the clip and the cloth is easier to judge.",
+      "Khách dùng kẹp màu sáng búi tóc lên trên cổ áo sơ mi màu ngà. Từ phía sau, bạn thấy rõ đường cong của lá cổ trải ngang vai. Nhìn nghiêng sẽ dễ ước lượng khoảng cách giữa chiếc kẹp và mép cổ hơn."
+    ],
+    views: [
+      ["thu-ao-so-mi-dang-dai", "/media/2026/12/st-tailor-ivory-shirt-collar-folded-down-at-the-mirror.webp"],
+      ["ao-so-mi-nu-dang-dai-mau-nga", "/media/2026/12/st-tailor-ivory-shirt-collar-and-cuffs-in-profile.webp"],
+      ["nang-va-tha-vai-ao", "/media/2026/12/st-tailor-ivory-shirt-shoulder-after-release.webp"]
+    ],
+    details: [
+      ["Check the nape in profile", "Nhìn nghiêng phần gáy",
+        "Wear the clip or comb you plan to use. Look straight ahead, then lift your chin as if looking up at a speaker. If a tooth of the clip touches the collar, hold that position for a moment. A second mirror helps you see which edge meets it first.",
+        "Hãy dùng đúng chiếc kẹp hoặc lược cài tóc bạn định mang. Nhìn thẳng rồi ngẩng lên như khi nhìn người đang phát biểu trên bục. Nếu răng kẹp chạm cổ áo, hãy giữ yên một lát. Dùng thêm một chiếc gương để xem mép nào chạm trước."],
+      ["Try the collar with your hair down", "Thả tóc để thử lại cổ áo",
+        "If you usually take the clip out after work, do that at the fitting too. Lift your hair clear of the collar and let it fall over the back. If the points turn up when you turn your head, show the tailor where the fold begins before deciding how wide to cut the collar.",
+        "Nếu thường tháo kẹp sau giờ làm, bạn cũng nên thử như vậy tại nhà may. Vén tóc ra khỏi cổ áo rồi thả xuống lưng. Nếu đầu lá cổ vểnh lên khi bạn quay đầu, hãy chỉ cho thợ chỗ vải bắt đầu gập trước khi quyết định độ rộng bản cổ."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/thu-khan-voi-co-ao-ban-rong/", "/quy-trinh-thu-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-do-tham-hoa-tiet/hoa-van-tu-vai-den-mang-set/",
+    section: "shirts-and-trousers",
+    labels: ["Swirls on a crimson shirt sleeve", "Họa tiết xoáy trên tay sơ mi đỏ thẫm"],
+    title: "Crimson Shirt with Patterned Sleeves and Cuffs | S.T Tailor",
+    description: "Follow the dark swirls on a crimson shirt from the shoulder seam to the broad cuff. Compare the pattern up close and on the wearer with light shorts.",
+    summary: [
+      "Dark rings and fine ripples run across a crimson shirt. One large oval sits just inside the shoulder seam. At the wrist, a smaller section of the pattern fills the broad cuff.",
+      "Những vòng sẫm màu xen lẫn đường lượn mảnh trên nền sơ mi đỏ thẫm. Một hình bầu dục lớn nằm sát đường ráp vai về phía thân áo. Ở cổ tay, một phần nhỏ hơn của họa tiết nằm gọn trên bản măng sét."
+    ],
+    views: [
+      ["co-ao-mang-set-va-hoa-tiet-do-tham", "/media/2026/12/st-tailor-crimson-shoulder-pattern.webp", "/media/2026/12/st-tailor-crimson-cuff-and-hem.webp"],
+      ["so-mi-do-tham-va-xanh-co-vit-khi-mac", "/media/2026/12/st-tailor-crimson-shirt-on-body.webp"]
+    ],
+    details: [
+      ["Choosing the part of the pattern to keep", "Chọn phần hoa văn muốn giữ",
+        "At the shoulder, a line of tiny dots curves towards the seam and stops. The sleeve begins with another swirl. When we lay out a patterned shirt, we can move the paper pattern over the cloth and see where the seam will cut through a ring.",
+        "Trên vai áo, một dải chấm nhỏ uốn cong rồi dừng ở đường may. Sang đầu tay áo lại là một nét xoáy khác. Khi đặt rập giấy lên vải, thợ có thể dịch rập để xem đường ráp sẽ cắt qua vòng họa tiết ở đâu."],
+      ["A cuff against a light background", "Măng sét trên nền quần sáng màu",
+        "On the stand, the cuff hangs beside the curved red hem. On the wearer, the light shorts bring out its outline. To compare two possible cuffs, fold a strip of cloth to the finished width and turn it around your wrist. Look at the outside with your arm down and again as you reach across a table.",
+        "Trên ma-nơ-canh, măng sét buông cạnh đường lai cong cùng sắc đỏ. Khi khách mặc áo, nền quần lửng sáng màu làm nổi đường nét cửa tay. Để so hai cách đặt họa tiết, hãy gấp vải theo bề rộng măng sét rồi xoay quanh cổ tay. Nhìn mặt ngoài khi buông tay và khi đưa tay qua bàn."]
+    ],
+    related: ["/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-do-tham-hoa-tiet/nep-khuy-va-van-xoay/", "/du-an/chi-tiet-so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/thu-tay-ao-voi-but-trinh-chieu/",
+    section: "client-work",
+    labels: ["Trying a speaker’s jacket with a slide remote", "Thử áo khoác với bút trình chiếu"],
+    title: "A Conference Jacket Fitting with a Slide Remote | S.T Tailor",
+    description: "Check the jacket sleeve when you point to a slide, turn towards the screen and put down the remote. Use two silver suit fitting photos as a guide.",
+    summary: [
+      "For a talk with slides, bring your presentation remote to the fitting. These two showroom photographs show what the tailor looks at on a silver-grey suit, from the folds inside a bent elbow to the cuff at rest.",
+      "Nếu sẽ thuyết trình với màn chiếu, bạn hãy mang theo bút trình chiếu khi thử áo. Hai ảnh thử suit xám bạc tại nhà may cho thấy những chỗ thợ cần xem, từ nếp vải khi co khuỷu tay đến vị trí cửa tay khi buông lỏng."
+    ],
+    views: [
+      ["nep-vai-o-khuyu-tay", "/media/2026/12/st-tailor-silver-grey-suit-sleeve-bent-above-a-pocket.webp"],
+      ["cua-tay-ao-va-day-dong-ho", "/media/2026/12/st-tailor-silver-suit-sleeve-at-rest.webp"]
+    ],
+    details: [
+      ["Turn towards the screen", "Xoay người về phía màn chiếu",
+        "Hold the remote in your usual hand and choose a point high on the wall to one side. Turn towards it and gesture as you would during the talk. Tell the tailor where you first feel resistance. A tight cuff feels different from a pull across the upper back.",
+        "Cầm bút bằng tay quen dùng và chọn một điểm cao trên tường ở bên cạnh. Xoay người về phía đó rồi đưa tay chỉ như lúc thuyết trình. Hãy cho thợ biết bạn thấy vướng đầu tiên ở đâu. Cảm giác bó ở cửa tay khác với cảm giác căng ngang lưng trên."],
+      ["Put the remote down", "Đặt bút xuống bàn",
+        "Rest the remote on a table and turn back towards the audience. Let your arm drop without straightening the jacket by hand. If the shirt cuff disappears into the sleeve, repeat the gesture more slowly so the tailor can see where the two layers catch.",
+        "Đặt bút xuống bàn rồi quay lại phía người nghe. Buông tay tự nhiên, chưa vội kéo áo cho ngay ngắn. Nếu măng sét sơ mi lọt vào trong tay áo khoác, hãy lặp lại động tác chậm hơn để thợ xem hai lớp vải mắc vào nhau ở đâu."]
+    ],
+    related: ["/du-an/trang-phuc-hoi-nghi/chuan-bi-trang-phuc-cho-doan/thu-ao-cho-nguoi-phat-bieu/", "/cham-soc-khach-hang/dat-may-theo-nhom/thu-ao-voi-micro-cai-ve/", "/du-an/trang-phuc-hoi-nghi/thu-hoa-tiet-truoc-ong-kinh/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/suit-navy-hai-hang-khuy/so-mi-soc-hong-va-khan-vang/",
     section: "suits-and-jackets",
     labels: ["Pink stripes and a yellow square with a navy suit", "Suit navy phối sơ mi sọc hồng và khăn vàng"],

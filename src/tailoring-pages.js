@@ -3,6 +3,16 @@ export const paymentNetworkMarks = ["payments/visa-brand-mark.webp", "payments/m
 
 export const tailoringPages = [
   {
+    route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/lot-tui-ghi-le-bi-lo/",
+    source: "GuideWaistcoatPocket.html",
+    labels: ["When a waistcoat pocket lining shows", "Khi lót túi áo ghi lê bị lộ"],
+    title: "When a Waistcoat Pocket Lining Shows | S.T Tailor",
+    description: "Check an empty waistcoat pocket on and off the body. See which details help a tailor assess a visible lining or an opening that pulls at the corners.",
+    descriptionVi: "Kiểm tra túi áo ghi lê khi mặc và khi đặt áo nằm phẳng. Xem nên chụp chi tiết nào để thợ nhận ra chỗ lộ vải lót hoặc góc túi bị kéo căng.",
+    image: "/media/2026/12/st-tailor-stone-waistcoat-pocket-interior.webp",
+    imageAlt: "A hand opens the pocket of a stone waistcoat to show the light fabric folded beneath the edge. | Bàn tay mở miệng túi áo ghi lê màu đá, để lộ nếp vải sáng màu gấp dưới mép túi."
+  },
+  {
     route: "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/khuy-tay-ao-khoac-bi-long/",
     source: "GuideSleeveButton.html",
     labels: ["A loose jacket sleeve button", "Khuy tay áo khoác bị lỏng"],

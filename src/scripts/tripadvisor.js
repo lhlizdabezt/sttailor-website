@@ -39,10 +39,13 @@ function reviewWords(text) {
 // Keep provider order for ties. Show the same best match for Enter, the
 // first touch result and keyboard type-ahead. A committed Vietnamese word
 // with tone marks takes precedence over its unaccented spelling.
-function rankReviewTitles(choices, text) {
+function rankReviewTitles(choices, text, allowReordering = false) {
   const words = reviewWords(text).exact;
   if (!words.length) return [];
   const fields = words.map(word => word === foldReviewWord(word) ? "folded" : "exact");
+  const termOrder = allowReordering ? [...words.keys()].sort((a, b) =>
+    Number(fields[b] === "exact") - Number(fields[a] === "exact")
+  ) : [];
   const results = [];
   for (const link of choices) {
     const terms = reviewTerms.get(link);
@@ -68,6 +71,19 @@ function rankReviewTitles(choices, text) {
         if (at(i, positions.length).startsWith(words[positions.length])) positions.push(i);
       }
       if (positions.length === words.length) match = { link, rank: 6, positions };
+    }
+    // Visitors may remember two words in the opposite order. In the
+    // search box only, accept complete words in any order as a last
+    // choice. Never count the same word twice or broaden type-ahead.
+    if (!match && allowReordering && words.length > 1 && words.length <= terms.exact.length) {
+      const used = new Set();
+      // Resolve accent-sensitive words first, e.g. “vai vải”.
+      for (const i of termOrder) {
+        const index = terms[fields[i]].findIndex((term, j) => !used.has(j) && term === words[i]);
+        if (index < 0) break;
+        used.add(index);
+      }
+      if (used.size === words.length) match = { link, rank: 7, positions: [...used] };
     }
     if (match) results.push(match);
   }
@@ -130,7 +146,7 @@ function showTitleOptions() {
   if (composingTitle) return;
   const query = titleQuery.value.trim();
   resetTitle.hidden = !titleQuery.value;
-  const matches = query ? rankReviewTitles(availableReviewLinks(), query) : [];
+  const matches = query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
   const choices = matches.map(match => match.link);
   if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
@@ -189,7 +205,7 @@ widget.querySelector("[data-review-start]").addEventListener("click", () => {
 function jumpToTitle() {
   const query = titleQuery.value.trim();
   if (!query) return titleQuery.focus();
-  const match = findPhrase(availableReviewLinks(), query);
+  const match = rankReviewTitles(availableReviewLinks(), query, true)[0]?.link;
   if (match) return focusReviewTitle(match);
   noReviewMatch();
 }
@@ -275,6 +291,14 @@ reviewSnippets.addEventListener("keydown", event => {
   const links = availableReviewLinks();
   const index = links.indexOf(event.target);
   if (index < 0) return;
+  if (event.key === "/" && links.length > 1) {
+    event.preventDefault();
+    finishReading();
+    titleQuery.closest("details").open = true;
+    titleQuery.focus();
+    titleQuery.select();
+    return;
+  }
   const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1,
     PageUp: 0, PageDown: links.length - 1 }[event.key];
   let link = links[next];
@@ -656,7 +680,7 @@ function updateWidget() {
   });
   reviewLinks = titles.map(({ link }) => link).filter(Boolean);
   for (const link of reviewLinks) {
-    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight Home End PageUp PageDown");
+    if (reviewLinks.length > 1) link.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight Home End PageUp PageDown /");
     else link.removeAttribute("aria-keyshortcuts");
   }
   const hadReviews = hasReviews;

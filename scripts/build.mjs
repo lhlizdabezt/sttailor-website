@@ -57,7 +57,7 @@ const buildRevision = /^[0-9a-f]{40}$/i.test(process.env.STTAILOR_BUILD_REVISION
   : "local";
 let scriptHref = "/scripts/site.js";
 let imageManifest = {};
-const themeColor = "#f9ecc6";
+const themeColor = "#f7e9c4";
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
 const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
@@ -2219,21 +2219,27 @@ function buildImageManifest() {
   const sharedWidths = new Set([...frequencies]
     .sort(([a, countA], [b, countB]) => countB - countA || a - b)
     .slice(0, 64).map(([width]) => width));
+  // Two common WebP widths free over 2,000 duplicate storage slots for
+  // two additional routing rules. The HTML still uses immutable assets.
   const aliases = new Map();
   for (const image of Object.values(imageManifest)) {
-    for (const { src, width } of image.responsive_avif ?? []) {
-      if (!sharedWidths.has(width) || !/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-\d+-[a-f0-9]{12}\.avif$/.test(src)) continue;
-      const alias = src.replace(/-[a-f0-9]{12}\.avif$/, ".avif");
+    const shared = [
+      ...(image.responsive_avif ?? []).filter(item => sharedWidths.has(item.width)),
+      ...image.responsive.filter(item => item.width === 360 || item.width === 480)
+    ];
+    for (const { src } of shared) {
+      if (!/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-\d{1,5}-[a-f0-9]{12}\.(?:avif|webp)$/.test(src)) continue;
+      const alias = src.replace(/-[a-f0-9]{12}(?=\.(?:webp|avif)$)/, "");
       const file = path.join(dist, alias.slice(1));
       if (aliases.has(alias) || !readFileSync(file).equals(readFileSync(path.join(dist, src.slice(1))))) {
-        throw new Error(`Conflicting AVIF alias: ${alias}`);
+        throw new Error(`Conflicting responsive image alias: ${alias}`);
       }
       aliases.set(alias, src);
       rmSync(file);
     }
   }
   mkdirSync(path.join(root, "artifacts"), { recursive: true });
-  writeFileSync(path.join(root, "artifacts", "avif-aliases.json"), JSON.stringify(Object.fromEntries(aliases)));
+  writeFileSync(path.join(root, "artifacts", "responsive-aliases.json"), JSON.stringify(Object.fromEntries(aliases)));
   return Object.keys(imageManifest).length;
 }
 

@@ -1,5 +1,5 @@
 import buildManifest from "../dist/build-manifest.json" with { type: "json" };
-import avifAliases from "../artifacts/avif-aliases.json" with { type: "json" };
+import responsiveAliases from "../artifacts/responsive-aliases.json" with { type: "json" };
 import { pagePreloads } from "./critical-assets.js";
 import { indexNowKeyFile } from "./indexnow.js";
 import { contentSecurityPolicy, strictTransportSecurity, tripadvisorEmbedPath } from "./security-policy.js";
@@ -192,8 +192,8 @@ export default {
     if (renamedPhoto) return Response.redirect(new URL(`${renamedPhoto}${url.search}`, url), 301);
     // Static Assets already served direct, fingerprinted requests. A historical
     // unversioned URL can reuse the same bytes without a second uploaded file.
-    if (Object.hasOwn(avifAliases, pathname)) {
-      const target = new URL(avifAliases[pathname], url);
+    if (Object.hasOwn(responsiveAliases, pathname)) {
+      const target = new URL(responsiveAliases[pathname], url);
       target.search = url.search;
       return securityHeaders(await env.ASSETS.fetch(new Request(target, request)), pathname);
     }

@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../src/scripts/site.js", import.meta.url), "utf8");
 
-function navigation(mobile) {
+function navigation(mobile, opacity = "0") {
   const listeners = {};
   const classes = new Set();
   const header = new Map();
@@ -43,6 +43,7 @@ function navigation(mobile) {
     document,
     window: {
       matchMedia: () => viewport, location: { pathname: "/" },
+      getComputedStyle: () => ({ opacity }),
       addEventListener(type, handler) { listeners[`window:${type}`] = handler; }
     },
     Element: class Element {}
@@ -100,6 +101,18 @@ test("touch dismissal survives a compatibility click without a usable pointer ID
     assert.equal(menu.nav.inert, true);
     menu.open({ detail: 0, pointerId: -1 });
     assert.equal(menu.nav.inert, false);
+  }
+});
+
+test("a touch on a fading X remains a dismissal without animation or pointer IDs", () => {
+  const tap = { detail: 0, pointerId: -1, pointerType: "touch" };
+  for (const opacity of ["0.4", "0"]) {
+    const menu = navigation(true, opacity);
+    menu.press();
+    menu.open(tap);
+    assert.equal(menu.nav.inert, opacity === "0.4");
+    menu.open({ detail: 0, pointerId: -1, pointerType: "" });
+    assert.equal(menu.nav.inert, opacity === "0");
   }
 });
 

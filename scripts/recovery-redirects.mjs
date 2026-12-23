@@ -24,16 +24,16 @@ const retiredDirectory = path => retiredDirectoryPatterns.some(pattern => path.s
 // With 404-page handling, a missing static file can be answered before the
 // Worker sees it. Match only the old numeric width suffix, never the current
 // fingerprinted URL. The Worker still checks the complete path in its map.
-export function recoveryAvifRoutes(aliases) {
-  const widths = new Set();
+export function recoveryImageRoutes(aliases) {
+  const suffixes = new Set();
   for (const [alias, target] of Object.entries(aliases)) {
-    const width = alias.match(/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-(\d{1,5})\.avif$/)?.[1];
-    if (!width || target === alias || target.replace(/-[a-f0-9]{12}\.avif$/, ".avif") !== alias) {
+    const suffix = alias.match(/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-(\d{1,5}\.(?:avif|webp))$/)?.[1];
+    if (!suffix || target === alias || target.replace(/-[a-f0-9]{12}(?=\.(?:avif|webp)$)/, "") !== alias) {
       throw new Error("Unexpected responsive image alias: " + alias);
     }
-    widths.add(width);
+    suffixes.add(suffix);
   }
-  return [...widths].sort((a, b) => Number(a) - Number(b)).map(width => "/media/_responsive/*-" + width + ".avif");
+  return [...suffixes].sort().map(suffix => "/media/_responsive/*-" + suffix);
 }
 
 export function recoveryRedirects(routes, mediaPaths) {

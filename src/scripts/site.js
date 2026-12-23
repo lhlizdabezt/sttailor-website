@@ -45,6 +45,7 @@ if (showroomMap) {
     function syncMapSize() {
       const active = document.fullscreenElement === mapPanel || mapPanel.hasAttribute("data-enlarged");
       button.setAttribute("aria-expanded", String(active));
+      button.title = active ? "Return to directions · Thu nhỏ bản đồ" : "Enlarge map · Phóng to bản đồ";
       vi.textContent = active ? "Thu nhỏ bản đồ" : "Phóng to bản đồ";
       button.replaceChildren(active ? "Return to directions" : "Enlarge map", vi);
       if (expanded !== active) button.focus({ preventScroll: true });
@@ -104,6 +105,14 @@ if (showroomMap) {
     syncMapSize();
     showroomMap.after(button);
     document.addEventListener("fullscreenchange", syncMapSize);
+    // A restored page should show the directions again without replacing
+    // the Google frame or scrolling the visitor back to the map.
+    window.addEventListener("pagehide", () => {
+      if (!mapPanel.hasAttribute("data-enlarged")) return;
+      mapPanel.removeAttribute("data-enlarged");
+      expanded = false;
+      syncMapSize();
+    });
   }
   function mapConnection() {
     clearTimeout(reconnect);
@@ -523,9 +532,12 @@ if (toggle && nav) {
     // A quick second tap can land on the X while it is still fading.
     // Only treat a visible exit transition as part of that dismissal.
     // A new tap after the panel disappears works without a timer.
-    const fading = mobile.matches && nav.getAnimations?.().some(
-      animation => animation.transitionProperty === "opacity" &&
-        (animation.pending || animation.playState === "running")
+    // Some WebKit versions expose the fade without a CSSTransition.
+    // Check the rendered layer only on a tap, never on scroll or resize.
+    const fading = mobile.matches && !isOpen() && (
+      nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
+        (animation.pending || animation.playState === "running")) ||
+      Number(window.getComputedStyle?.(nav).opacity) > 0
     );
     closingPointer = isOpen() || fading ? event.pointerId : undefined;
   });
@@ -538,7 +550,7 @@ if (toggle && nav) {
     // devices also report zero clicks, but supply the matching touch.
     const close = closingPointer !== undefined && (
       event?.pointerId === closingPointer ||
-      (event?.detail > 0 && (event.pointerId == null || event.pointerId <= 0))
+      ((event?.detail > 0 || event?.pointerType === "touch") && (event.pointerId == null || event.pointerId <= 0))
     );
     closingPointer = undefined;
     setOpen(!close && !isOpen(), nav.contains(document.activeElement));

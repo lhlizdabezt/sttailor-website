@@ -12386,10 +12386,10 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #efe0bb, #fff6db 19%, #f9ecc6 43%, #fff4d4 77%, #efe0bb);
-  background: var(--st-silk) #f9ecc6;
-  border-block-end: 1px solid #a17c49;
-  box-shadow: inset 0 1px #fff9e8, inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 4px 14px #3510210e;
+  --st-silk: linear-gradient(106deg, #eeddb9, #fcf2d7 26%, #f7e9c4 60%, #fbf0d1 88%, #eeddb9);
+  background: var(--st-silk) #f7e9c4;
+  border-block-end: 1px solid #997444;
+  box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
 }
 .st-site-header__bar { display: flex; width: min(1280px, calc(100% - 56px)); min-height: 78px; margin: 0 auto; align-items: center; justify-content: space-between; gap: 16px; }
 .st-site-brand {
@@ -12445,13 +12445,13 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-nav a:is(:hover, :focus-visible, [aria-current="page"], [data-section-current]) > span:first-child::after { transform: scaleX(1); }
 .st-site-nav a[aria-current="page"] > span:first-child::after { border-width: 2px; }
 @media (min-width: 981px) {
-  .st-site-nav { width: max(638px, 62%); padding-bottom: 4px; }
+  .st-site-nav { width: max(638px, 64%); padding-bottom: 4px; }
   .st-site-nav a:is([aria-current="page"], [data-section-current])::after {
     content: "";
     position: absolute;
     inset: auto 12% -6px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #995f35 22%, currentColor 50%, #995f35 78%, transparent);
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
   }
   .st-site-nav a:is([aria-current="page"], [data-section-current]) > span[lang="vi"] {
     color: inherit;
@@ -13764,7 +13764,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     width: 48px;
     height: 48px;
     padding: 0;
-    background: #fff4d7;
+    background: #fff5db;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     /* Keep the strokes dark through every frame of the morph. */
@@ -13798,7 +13798,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: var(--st-silk) #f9ecc6;
+    background: var(--st-silk) #f7e9c4;
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -13855,7 +13855,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   }
   .st-site-nav.is-phone a:is([aria-current="page"], [data-section-current]) {
     color: #751933;
-    background: linear-gradient(90deg, #b6843421, transparent 85%);
+    background: linear-gradient(90deg, transparent, #ba8d3930, transparent);
   }
   .st-site-nav.is-phone a:is([aria-current="page"], [data-section-current]) > span[lang="vi"] {
     color: inherit;
@@ -13870,7 +13870,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     position: absolute;
     inset: -5px 14px auto;
     height: 1px;
-    background: linear-gradient(90deg, #a17c4999, #a17c4936 70%, transparent);
+    background: linear-gradient(90deg, transparent, #a17c49ad, transparent);
   }
   .st-site-nav a, .st-site-nav a:visited { width: min(calc(100% - 32px), 720px); min-height: 58px; margin: 4px auto; padding: 10px 14px; align-items: flex-start; color: #411e21; text-align: left; }
   .st-site-nav.is-phone a:is(:active,:focus-visible) { color: #751933; background-color: #f2e1b6; }
@@ -15123,11 +15123,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .22vw, 1.25rem);
-  --st-payment-ink: #601831;
-  --st-payment-gold: #865831;
-  --st-payment-paper: #fffbf2;
-  --st-payment-highlight: #f6e5bc;
-  --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #b4884954;
+  --st-payment-ink: #561529;
+  --st-payment-gold: #80542d;
+  --st-payment-paper: #fff9ec;
+  --st-payment-highlight: #f3dfae;
+  --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #a6763d6b;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
@@ -15594,9 +15594,9 @@ html body #main-content .st-payment-library__links a > span:last-child {
 }
 html body #main-content .st-payment-library__links a [lang="vi"] {
   display: block;
-  margin-block-start: .3em;
+  margin-block-start: .4em;
   text-wrap: balance;
-  color: #563522 !important;
+  color: #53311f !important;
   font: 500 .94em/1.45 var(--st-vietnamese) !important;
 }
 html body #main-content .st-payment-library__links a:is(:hover, :focus-visible) {
@@ -15641,7 +15641,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible) {
-  --st-payment-ink: #37101b;
+  --st-payment-ink: #35111c;
   outline: 1px solid var(--st-payment-gold);
   outline-offset: 3px;
 }
