@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { vietnameseFont } from "../src/critical-assets.js";
+import { renamedMedia } from "../src/legacy-media.js";
 import { publicSkills, skillIndexPath } from "../src/agent-skills.js";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -2221,6 +2222,7 @@ function buildImageManifest() {
     .slice(0, 64).map(([width]) => width));
   // Two common WebP widths free over 2,000 duplicate storage slots for
   // two additional routing rules. The HTML still uses immutable assets.
+  const redirectTargets = new Set(renamedMedia.values());
   const aliases = new Map();
   for (const image of Object.values(imageManifest)) {
     const shared = [
@@ -2230,6 +2232,8 @@ function buildImageManifest() {
     for (const { src } of shared) {
       if (!/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-\d{1,5}-[a-f0-9]{12}\.(?:avif|webp)$/.test(src)) continue;
       const alias = src.replace(/-[a-f0-9]{12}(?=\.(?:webp|avif)$)/, "");
+      // A retired address should still land directly on a static file.
+      if (redirectTargets.has(alias)) continue;
       const file = path.join(dist, alias.slice(1));
       if (aliases.has(alias) || !readFileSync(file).equals(readFileSync(path.join(dist, src.slice(1))))) {
         throw new Error(`Conflicting responsive image alias: ${alias}`);
