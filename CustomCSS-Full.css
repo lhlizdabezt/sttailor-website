@@ -12386,7 +12386,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #f0dfb5, #fff5d9 24%, #f8ebc6 56%, #fff3d6 84%, #f0dfb5);
+  --st-silk: linear-gradient(112deg, #efdbac, #fff6dc 26%, #f8ebc6 57%, #fff3d6 83%, #f1deb2);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -12451,7 +12451,7 @@ main { display: block; width: 100%; overflow: hidden; }
     position: absolute;
     inset: auto 12% -6px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    background: linear-gradient(90deg, #a87f43, currentColor 28% 72%, #a87f43);
   }
   .st-site-nav a:is([aria-current="page"], [data-section-current]) > span[lang="vi"] {
     color: inherit;
@@ -12483,9 +12483,9 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-nav a span[lang="vi"] { color: #624023; font: 500 var(--st-control-translation-size)/1.35 var(--st-vietnamese); text-transform: none; letter-spacing: 0; }
 .st-site-frame .st-site-header :is(.st-site-brand, .st-nav-toggle, .st-site-nav a):focus-visible { outline: 2px solid #731b32 !important; outline-offset: 2px !important; }
 .st-site-frame .st-site-header a.st-site-brand:focus-visible { outline-offset: -4px !important; }
-.st-nav-toggle { display: none; width: 44px; height: 44px; padding: 11px 10px; border: 1px solid #80572f; border-radius: 0; background: transparent; color: #481826; cursor: pointer; }
+.st-nav-toggle { display: none; border: 1px solid #80572f; border-radius: 0; color: #481826; cursor: pointer; }
 .st-nav-toggle i { display: block; width: 22px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
-.st-nav-toggle[aria-expanded="true"] { background: #f1dfb7; border-color: #481826; }
+
 .st-nav-toggle[aria-expanded="true"] i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .st-nav-toggle[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
 .st-nav-toggle[aria-expanded="true"] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
@@ -13769,6 +13769,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     -webkit-tap-highlight-color: transparent;
     /* Keep the strokes dark through every frame of the morph. */
     transition: background-color var(--st-menu-duration) ease, box-shadow var(--st-menu-duration) ease;
+
     box-shadow: inset 0 0 0 3px #f8ebc7, inset 0 0 0 4px #97653854;
   }
   .st-nav-toggle i {
@@ -13780,7 +13781,11 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   /* Keep the middle stroke clear of the two diagonals as the X closes. */
   .st-nav-toggle[aria-expanded="true"] i:nth-child(2) { transform: scaleX(0); }
   .st-nav-toggle:active { background-color: #f1dfb7; }
-  .st-nav-toggle[aria-expanded="true"] { box-shadow: inset 0 0 0 3px #f1dfb7, inset 0 0 0 4px #895734; }
+  .st-nav-toggle[aria-expanded="true"] {
+    background-color: #f6dfb1;
+    border-color: #683047;
+    box-shadow: inset 0 0 0 3px #f6dfb1, inset 0 0 0 4px #966338;
+  }
   .st-site-nav {
     position: absolute !important;
     top: 100% !important;
@@ -15123,11 +15128,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .22vw, 1.25rem);
-  --st-payment-ink: #611b34;
-  --st-payment-gold: #774e25;
-  --st-payment-paper: #fffaef;
-  --st-payment-highlight: #f6e4b9;
-  --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653170;
+  --st-payment-ink: #571833;
+  --st-payment-gold: #835a2c;
+  --st-payment-paper: #fffaf0;
+  --st-payment-highlight: #f7e6bf;
+  --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653180;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
   font-family: var(--st-vietnamese);
@@ -15251,7 +15256,7 @@ html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .
   margin: 0 !important;
   font-weight: 500 !important;
   line-height: 1.45 !important;
-  color: #563522 !important;
+  color: #503329 !important;
   -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .st-payment-topics) a:is(:hover, :focus-visible) {
@@ -15392,7 +15397,7 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   border: 1px solid var(--st-payment-gold) !important;
   background: var(--st-payment-paper);
   -webkit-text-fill-color: currentColor !important;
-  text-decoration: underline solid var(--st-payment-gold) .075em !important;
+  text-decoration: underline solid currentColor .065em !important;
   text-underline-offset: .21em;
   padding-inline: .21em;
   -webkit-box-decoration-break: clone;
@@ -15402,7 +15407,8 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:is(:hover,:focus-visible,:active) {
   background: var(--st-payment-highlight) !important;
   border-color: var(--st-payment-ink) !important;
-  color: #401424 !important;
+  color: #381020 !important;
+  text-decoration-thickness: .1em !important;
   -webkit-text-fill-color: currentColor !important;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:focus-visible {
@@ -15641,7 +15647,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible) {
-  --st-payment-ink: #35111c;
+  --st-payment-ink: #351021;
   outline: 1px solid var(--st-payment-gold);
   outline-offset: 3px;
 }
