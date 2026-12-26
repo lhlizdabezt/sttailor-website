@@ -70,6 +70,7 @@ export const legacyRoutes = new Map([
   ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
   ["/product-category/shirt/page/2/", "/dich-vu/so-mi-may-do/"],
   ["/san-pham/blazer-xanh-duong/", "/san-pham/ao-khoac-xanh-da-troi/"],
+  ["/san-pham/blazer-xanh-duong-may-do-cao-cap-danh-cho-quy-ong-thanh-lich/", "/san-pham/ao-khoac-xanh-da-troi/"],
   ["/san-pham/blazer-xanh-navy-2/", "/san-pham/blazer-xanh-hai-hang-khuy/"],
   ["/danh-muc/blog/", "/cam-nang-may-do/"],
   ["/tag-san-pham/thoitrangnam/", "/dich-vu/trang-phuc-nam/"],

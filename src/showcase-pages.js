@@ -87,6 +87,130 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/phoi-so-mi-tron-va-ke-soc/",
+    section: "suits-and-jackets",
+    labels: ["Plain or striped shirting with a grey check jacket", "Phối sơ mi trơn hay sọc với áo khoác ca rô xám"],
+    title: "Choosing a Shirt for a Grey Check Jacket | S.T Tailor",
+    description: "Compare a white shirt and a fine pink stripe with the small checks of a grey jacket. See how to judge the scale of the two patterns at a fitting.",
+    summary: [
+      "A small grey check almost disappears on the curve of this sleeve. Two shirts from the showroom offer different ways to wear that much pattern. One has an open white collar. The other has pink stripes finer than the edge of a button.",
+      "Những ô ca rô xám nhỏ gần như chìm vào đường cong tay áo. Bạn có thể chọn một trong hai kiểu sơ mi tại nhà may để phối cùng. Một mẫu có cổ mở màu trắng, mẫu kia có sọc hồng mảnh hơn cả vành khuy."
+    ],
+    views: [
+      ["ao-khoac-xam-ca-ro-ve-chu-k", "/media/2026/12/st-tailor-fine-grey-checks-on-the-curve-of-a-jacket-sleeve.webp", "/media/2026/12/st-tailor-grey-checked-jacket-sleeve-and-notch-lapel.webp"],
+      ["co-mo-va-nep-so-mi-duoi-ao-xam", "/media/2026/12/st-tailor-open-white-collar-on-grey-jacket.webp"],
+      ["nep-khuy-va-soc-doc", "/media/2026/12/st-tailor-pale-button-on-fine-pink-stripes.webp"]
+    ],
+    details: [
+      ["Begin with the white collar", "Thử trước với cổ sơ mi trắng",
+        "The open white collar in the second series lies over the lapels of a lighter grey jacket. To try this combination with the checked cloth, fold the swatch into a lapel beside your own shirt. Open the neck button and see how much white shows on either side. A plain shirt leaves the check as the clearest pattern near your face.",
+        "Trong bộ ảnh thứ hai, cổ sơ mi trắng mở ra trên ve áo khoác xám nhạt hơn. Để thử cách phối này với vải ca rô, hãy gấp mẫu vải thành dáng ve áo cạnh cổ sơ mi của bạn. Mở khuy cổ rồi xem mỗi bên lộ ra bao nhiêu vải trắng. Với sơ mi trơn, ô ca rô sẽ là họa tiết nổi bật nhất gần khuôn mặt."],
+      ["Compare the spacing on the chest", "So khoảng cách giữa các đường kẻ ở ngực",
+        "On the pink shirt, several stripes fit across a single button. Place the shirting next to the jacket cloth with both grains upright. Step away from the mirror. If the two patterns begin to run together, try a wider stripe or a plain pink shirt. Add your usual tie only after you have chosen the pair you like.",
+        "Trên sơ mi hồng, bề ngang một chiếc khuy đã bằng vài sọc vải. Hãy đặt mẫu vải sơ mi cạnh vải áo khoác, giữ cả hai theo đúng chiều khi may rồi lùi xa gương. Nếu các đường kẻ trông như hòa vào nhau, bạn có thể thử sọc thưa hơn hoặc sơ mi hồng trơn. Khi đã chọn được hai mẫu ưng ý, hãy thử thêm chiếc cà vạt thường dùng."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/", "/san-pham/so-mi-hong-nhat-soc-min/", "/dich-vu/so-mi-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/chon-quan-cho-so-mi-dang-dai/",
+    section: "womenswear",
+    labels: ["Trousers under a long ivory shirt", "Chọn quần mặc cùng sơ mi dáng dài màu ngà"],
+    title: "Trousers to Wear with a Long Ivory Shirt | S.T Tailor",
+    description: "See how the hem of a long ivory shirt moves at a fitting. Try pale and dark trousers underneath to compare the outline of the pockets and the leg width.",
+    summary: [
+      "Light comes through the lower half of this ivory shirt. In profile, you can trace the line of the layer underneath. That makes the colour of your trousers as important as the width of the leg.",
+      "Ánh sáng xuyên qua nửa dưới chiếc sơ mi màu ngà. Nhìn nghiêng, bạn có thể thấy đường viền của lớp đồ bên trong. Khi chọn quần mặc cùng, màu vải cũng quan trọng như độ rộng ống."
+    ],
+    views: [
+      ["lai-ao-khi-buoc-ngang", "/media/2026/12/st-tailor-ivory-shirt-hem-in-profile.webp"],
+      ["ao-so-mi-nu-dang-dai-mau-nga", "/media/2026/12/st-tailor-long-ivory-shirt-full-length-in-the-fitting-room.webp"],
+      ["suit-nga-quan-ong-rong", "ivory-suit-wide-trousers-full-length"],
+      ["phoi-ren-voi-quan-ong-rong", "/media/2026/12/st-tailor-ivory-lace-over-wide-leg-trousers-from-behind.webp"]
+    ],
+    details: [
+      ["Daylight at the hip", "Xem phần hông dưới ánh sáng tự nhiên",
+        "Try the shirt over a pale pair of trousers first. Stand near a window and turn slowly to one side. Check whether the waistband or the outline of a pocket shows through. Repeat with a dark pair. If you like the contrast but the pockets draw your eye, ask to see a sample of the trouser cloth with the pocket lining underneath.",
+        "Hãy mặc thử sơ mi với quần sáng màu trước. Đứng gần cửa sổ rồi từ từ xoay nghiêng để xem cạp hay đường viền túi quần có hiện qua áo không. Thử lại với quần tối màu. Nếu thích hai màu tương phản nhưng thấy túi quá nổi, bạn có thể nhờ thợ đặt vải lót túi dưới mẫu vải quần để so."],
+      ["Two ways to judge the width", "Hai cách xem độ rộng ống quần",
+        "The ivory trouser suit shows a wide leg nearly the same colour as the jacket. In a separate fitting, a lace edge cuts diagonally across dark wide-leg trousers. Take both looks as starting points for your shirt. Walk a few steps in the shoes you plan to wear. If the shirt catches on the trousers, check where the two layers meet before changing the length.",
+        "Bộ suit màu ngà có quần ống rộng gần như cùng màu với áo khoác. Trong một buổi thử khác, đường viền ren chạy chéo trên nền quần ống rộng tối màu. Bạn có thể tham khảo cả hai cách phối khi thử sơ mi. Hãy mang đôi giày dự định đi và bước vài bước. Nếu vạt áo mắc vào quần, hãy cùng thợ xem hai lớp vải vướng nhau ở đâu trước khi sửa chiều dài."]
+    ],
+    related: ["/san-pham/ao-so-mi-nu-dang-dai-mau-nga/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-khoac-than-chi-phoi-so-mi-hong/ca-vat-navy-va-ca-vat-hoa-tiet/",
+    section: "suits-and-jackets",
+    labels: ["A navy or patterned tie with charcoal", "Phối áo xám than với cà vạt navy hoặc cà vạt họa tiết"],
+    title: "Two Shirt and Tie Pairings for Charcoal | S.T Tailor",
+    description: "Compare a geometric tie over a pink shirt with a navy tie over white. See the neckline of a charcoal jacket on a form and a charcoal suit worn by a client.",
+    summary: [
+      "On the showroom form, small patches of orange and blue fill the space between charcoal lapels. In a client portrait, a navy tie runs down a white shirt. The jacket and suit are close in colour, yet the shirts frame the ties quite differently.",
+      "Trên ma-nơ-canh, những mảng cam và xanh nhỏ nằm giữa hai ve áo màu than chì. Trong ảnh khách mặc suit, cà vạt navy chạy dọc nền sơ mi trắng. Hai chiếc áo khoác gần màu nhau nhưng mỗi màu sơ mi lại làm nổi cà vạt theo một cách riêng."
+    ],
+    views: [
+      ["ao-khoac-than-chi-so-mi-hong-ca-vat", "charcoal-jacket-pink-shirt-patterned-tie-angle", "charcoal-jacket-pink-shirt-patterned-tie-front"],
+      ["suit-xam-than-ca-vat-navy", "/media/2026/12/st-tailor-charcoal-lapels-and-dark-tie-on-white-shirt.webp"]
+    ],
+    details: [
+      ["For a large geometric pattern", "Khi cà vạt có họa tiết hình học lớn",
+        "On the pink shirt, the coloured shapes reach right up to the knot. Try tying the same tie twice, starting a little higher the second time. A different part of the pattern will sit just under your chin. Fasten the jacket and check which colours remain above the button.",
+        "Trên nền sơ mi hồng, các mảng màu nối nhau đến tận nút thắt. Bạn hãy thắt cùng một chiếc cà vạt hai lần, lần sau bắt đầu cao hơn một chút. Phần họa tiết ngay dưới cằm sẽ thay đổi. Cài khuy áo khoác rồi xem những màu nào còn hiện phía trên khuy."],
+      ["For a dark tie on white", "Khi phối cà vạt sẫm màu với sơ mi trắng",
+        "The client’s white collar leaves a clear gap between the navy tie and the charcoal lapels. When ordering a shirt to go with a suit you own, bring the jacket and tie. Look straight ahead and sit down as you would for a portrait. Check that both collar points stay under the lapels as you turn towards the camera.",
+        "Cổ sơ mi trắng của khách tạo một khoảng sáng rõ giữa cà vạt navy và ve áo xám than. Khi đặt may sơ mi cho bộ suit đã có, hãy mang theo áo khoác và cà vạt. Ngồi thẳng, mắt nhìn về trước như khi chụp chân dung. Lúc xoay người về phía máy ảnh, bạn hãy xem hai đầu lá cổ còn nằm dưới ve áo không."]
+    ],
+    related: ["/du-an/phoi-ca-vat-hoa-tiet/", "/du-an/trang-phuc-may-do-len-anh/thu-suit-chup-anh-ho-so/", "/dich-vu/suit-may-do/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/buoi-thu-suit-lot-vang/phoi-so-mi-voi-lop-lot-vang/",
+    section: "client-work",
+    labels: ["A yellow shirt with a gold-lined suit", "Sơ mi vàng đi cùng suit lót vàng"],
+    title: "Yellow Shirt and Gold Suit Lining at a Fitting | S.T Tailor",
+    description: "See a client’s yellow shirt and pocket square beside a gold jacket lining. Compare the effect with a pale shirt under a navy jacket on a dress form.",
+    summary: [
+      "The first yellow you see is the shirt, followed by a small fold of cloth at the breast pocket. Only when the client opens the jacket wide does a third shade appear across the lining.",
+      "Sắc vàng đầu tiên đến từ chiếc sơ mi, kế đến là một nếp khăn nhỏ ở túi ngực. Chỉ khi khách mở rộng hai vạt áo khoác, sắc vàng thứ ba mới hiện ra trên lớp lót."
+    ],
+    views: [
+      ["hai-vat-ao-truoc-va-sau-khi-cai-khuy", "/media/2026/12/st-tailor-open-dark-jacket-under-a-gold-pocket-square.webp", "/media/2026/12/st-tailor-smile-in-a-buttoned-dark-suit-and-yellow-shirt.webp"],
+      ["trang-phuc-khi-mac", "dark-jacket-opening-to-show-gold-lining"],
+      ["lot-vang-tu-tren-phom", "navy-two-button-jacket-pale-shirt-on-form"]
+    ],
+    details: [
+      ["What the fastening changes", "Khi cài khuy áo khoác",
+        "With the waist button fastened, the shirt forms a narrow triangle between the lapels. The square sits to one side, separated from the shirt by dark cloth. In the open view the yellow runs down to the waistband. The small pattern on the shirt is easier to see beside the larger area of gold.",
+        "Khi cài khuy eo, phần sơ mi lộ ra giữa hai ve áo thành một tam giác hẹp. Khăn túi ngực nằm lệch sang một bên, cách sơ mi một khoảng vải sẫm màu. Khi mở áo, sắc vàng trải dài đến cạp quần. Bên cạnh mảng lót vàng rộng, họa tiết nhỏ trên sơ mi hiện rõ hơn."],
+      ["A quieter choice for the same wardrobe", "Một cách phối dịu hơn",
+        "A second jacket on the showroom form pairs navy with a pale shirt. If you plan to wear a gold-lined jacket for both work and a celebration, try your everyday shirt first. Then add a yellow pocket square. You can see how much colour the square brings on its own before you decide whether to order a shirt in a similar shade.",
+        "Chiếc áo khoác navy trên ma-nơ-canh được phối cùng sơ mi sáng màu. Nếu định mặc áo khoác lót vàng cả khi đi làm lẫn dự tiệc, hãy thử với sơ mi thường ngày trước, sau đó thêm khăn túi ngực màu vàng. Bạn sẽ thấy riêng chiếc khăn tạo điểm nhấn ra sao trước khi quyết định có may thêm sơ mi cùng tông hay không."]
+    ],
+    related: ["/du-an/buoi-thu-suit-lot-vang/", "/du-an/phoi-khan-tui-nguc/", "/cam-nang-may-do/chon-lot-ao-khoac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/thu-ao-cho-buoi-phong-van/",
+    section: "fittings",
+    labels: ["A jacket fitting for a job interview", "Thử áo khoác cho buổi phỏng vấn"],
+    title: "Fitting an Interview Jacket, Standing and Seated | S.T Tailor",
+    description: "Practise taking a seat and reaching across a table in an interview jacket. See how a tailor checks the front of a plum blazer and how two jackets sit.",
+    summary: [
+      "At a fitting, a tailor brings the front of a plum blazer together at the waist. For an interview, it helps to try your jacket in a chair as well. These showroom photographs show two positions worth trying before you leave.",
+      "Trong buổi thử, thợ may chỉnh hai vạt blazer màu mận ở eo. Nếu chuẩn bị đi phỏng vấn, bạn nên thử cả lúc ngồi. Hai tư thế trong ảnh tại nhà may sẽ giúp bạn kiểm tra áo trước khi nhận."
+    ],
+    views: [
+      ["ao-khoac-tu-dung-den-ngoi", "plum-jacket-front-pin-adjustment", "plum-blazer-side-view-in-showroom-chair", "navy-blazer-seated-with-cloth-at-table"]
+    ],
+    photoCollectionHeading: ["Against the chair and leaning towards the table", "Tựa lưng vào ghế và nghiêng người về phía bàn"],
+    details: [
+      ["Settle into the chair", "Ngồi tựa lưng vào ghế",
+        "First, fasten the jacket while standing. Notice where the button sits in relation to your waistband. Undo it and sit back in a chair with arms. Let the fronts fall to either side. If one catches under your hip or folds against the armrest, show the tailor exactly where the cloth turns up.",
+        "Trước hết, hãy đứng cài khuy áo khoác để xem khuy nằm ở đâu so với cạp quần. Mở khuy rồi ngồi tựa lưng vào ghế có tay vịn. Để hai vạt áo buông tự nhiên sang hai bên. Nếu một vạt bị kẹt dưới hông hay gập vào tay vịn, hãy chỉ cho thợ chỗ vải bị đẩy lên."],
+      ["Slide a folder across the table", "Đưa tập hồ sơ qua bàn",
+        "In the navy blazer photograph, the wearer leans over a cloth book. Try that reach with a folder the size of your portfolio. Rest your forearms on the table, then sit upright. Ask the tailor to watch the back of the collar and the shirt cuffs. Tell us where you feel resistance, even if the jacket looks smooth again when you stand.",
+        "Trong ảnh thử blazer navy, khách nghiêng người xem sổ mẫu vải. Bạn hãy thử đưa một tập hồ sơ cỡ thường mang theo qua bàn. Đặt hai cẳng tay lên bàn rồi ngồi thẳng lại. Nhờ thợ để ý phần cổ áo sau gáy và hai măng sét sơ mi. Nếu có chỗ nào vướng, hãy nói với thợ dù khi đứng lên áo đã phẳng trở lại."]
+    ],
+    related: ["/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/chon-vai-suit-di-phong-van/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/", "/quy-trinh-thu-do/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/suit-xanh-la-dam-ca-ro-min/",
     section: "suits-and-jackets",
     labels: ["A fine check in deep green", "Bộ suit xanh lá đậm kẻ ô nhỏ"],
@@ -5672,6 +5796,7 @@ const thumbnailSpacing = 6;
 const navyFormalPortrait = "/media/2026/09/st-tailor-gallery-navy-formal-front.jpg";
 const doubleBreastedLook = "/media/2026/09/st-tailor-gallery-beige-double-breasted-suit.png";
 const similarThumbnailKeys = new Map([
+  ["/media/2026/12/st-tailor-plum-stand-collar-shirt-front.webp", "/media/2026/12/st-tailor-copper-stand-collar-shirt-front.webp"],
   ["/media/2026/12/st-tailor-charcoal-suit-and-tie-behind-the-camera.webp", "/media/2026/12/st-tailor-two-friends-smile-for-a-seated-suit-portrait.webp"],
   ["/media/2026/12/st-tailor-white-garment-on-stand.webp", "/media/2026/12/st-tailor-navy-jacket-beside-ivory-outfit.webp"],
   ["/media/2026/09/st-tailor-archive-navy-formal-profile.jpg", navyFormalPortrait],

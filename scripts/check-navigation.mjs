@@ -116,6 +116,20 @@ test("a touch on a fading X remains a dismissal without animation or pointer IDs
   }
 });
 
+test("a remapped touch click on the fading close icon cannot open a second panel", () => {
+  for (const click of [
+    { pointerType: "touch", pointerId: 21, detail: 0 },
+    { pointerType: "mouse", pointerId: 1, detail: 1, sourceCapabilities: { firesTouchEvents: true } }
+  ]) {
+    const menu = navigation(true, "0.35");
+    menu.press();
+    menu.open(click);
+    assert.equal(menu.nav.inert, true);
+    menu.open({ detail: 0, pointerId: -1 });
+    assert.equal(menu.nav.inert, false);
+  }
+});
+
 test("an interrupted second touch cannot reverse the primary close tap", () => {
   const menu = navigation(true);
   menu.open();

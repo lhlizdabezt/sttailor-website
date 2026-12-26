@@ -27,6 +27,10 @@ if (showroomMap) {
     // Keep native navigation and the original iframe with scripts disabled.
     for (const jump of document.querySelectorAll('a[href^="#st-showroom-"]')) {
       if (!mapPanel.contains(document.getElementById(jump.hash.slice(1)))) continue;
+      // Give the existing map a head start when a visitor chooses the
+      // address by touch or keyboard. A passive press never traps scrolling.
+      jump.addEventListener("pointerdown", loadPin, { once: true, passive: true });
+      jump.addEventListener("focus", loadPin, { once: true });
       jump.addEventListener("click", loadPin, { once: true });
     }
     // Keyboard traversal and restored history entries can arrive at the
@@ -548,12 +552,15 @@ if (toggle && nav) {
   toggle.addEventListener("click", event => {
     // A compatibility click may omit the original touch ID. Some
     // devices also report zero clicks, but supply the matching touch.
+    // A browser may deliver a compatibility mouse click after touch
+    // with a new pointer ID. A keyboard activation remains independent.
     const close = closingPointer !== undefined && (
       event?.pointerId === closingPointer ||
-      ((event?.detail > 0 || event?.pointerType === "touch") && (event.pointerId == null || event.pointerId <= 0))
+      event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents ||
+      (event?.detail > 0 && (event.pointerId == null || event.pointerId <= 0))
     );
     closingPointer = undefined;
-    setOpen(!close && !isOpen(), nav.contains(document.activeElement));
+    if (!close || isOpen()) setOpen(!isOpen(), nav.contains(document.activeElement));
   });
   // Collapse before the browser freezes a history entry. A pageshow-only
   // reset lets the old expanded panel paint briefly on a swipe back.

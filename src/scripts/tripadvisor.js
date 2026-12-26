@@ -36,6 +36,27 @@ function reviewWords(text) {
   return { exact, folded: exact.map(foldReviewWord) };
 }
 
+// A visitor can remember the last word first and still be typing the
+// next one. Give each query word a distinct position. If a short prefix
+// claimed the only match for a longer word, move it to another position.
+function unorderedPositions(terms, words, fields, order, partial) {
+  const owners = new Map();
+  function assign(i, seen) {
+    const candidates = terms[fields[i]];
+    for (let j = 0; j < candidates.length; j++) {
+      if (seen.has(j)) continue;
+      if (partial ? !candidates[j].startsWith(words[i]) : candidates[j] !== words[i]) continue;
+      seen.add(j);
+      if (!owners.has(j) || assign(owners.get(j), seen)) {
+        owners.set(j, i);
+        return true;
+      }
+    }
+    return false;
+  }
+  return order.every(i => assign(i, new Set())) ? [...owners.keys()] : null;
+}
+
 // Keep provider order for ties. Show the same best match for Enter, the
 // first touch result and keyboard type-ahead. A committed Vietnamese word
 // with tone marks takes precedence over its unaccented spelling.
@@ -72,18 +93,16 @@ function rankReviewTitles(choices, text, allowReordering = false) {
       }
       if (positions.length === words.length) match = { link, rank: 6, positions };
     }
-    // Visitors may remember two words in the opposite order. In the
-    // search box only, accept complete words in any order as a last
-    // choice. Never count the same word twice or broaden type-ahead.
+    // Rank a complete match ahead of a prefix in the search box.
+    // Direct type-ahead on a title keeps its original ordered behaviour.
     if (!match && allowReordering && words.length > 1 && words.length <= terms.exact.length) {
-      const used = new Set();
-      // Resolve accent-sensitive words first, e.g. “vai vải”.
-      for (const i of termOrder) {
-        const index = terms[fields[i]].findIndex((term, j) => !used.has(j) && term === words[i]);
-        if (index < 0) break;
-        used.add(index);
+      for (const partial of [false, true]) {
+        const positions = unorderedPositions(terms, words, fields, termOrder, partial);
+        if (positions) {
+          match = { link, rank: partial ? 8 : 7, positions };
+          break;
+        }
       }
-      if (used.size === words.length) match = { link, rank: 7, positions: [...used] };
     }
     if (match) results.push(match);
   }

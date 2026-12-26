@@ -1,5 +1,95 @@
 const studies = [
   {
+    route: "/san-pham/so-mi-mau-dong-co-dung/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["Copper stand-collar shirt", "Sơ mi cổ đứng màu đồng"],
+    title: "Copper Short-Sleeve Shirt with a Stand Collar | S.T Tailor",
+    description: "See a copper short-sleeve shirt made by S.T Tailor in Ho Chi Minh City. Close views show the stand collar, burgundy buttons and rounded chest pocket.",
+    summary: [
+      "Fine pale streaks run across the copper cloth. At the neck, the same streaks turn upwards on a narrow stand collar. A single burgundy button on the breast pocket matches the row down the front.",
+      "Những vệt sáng mảnh chạy ngang nền vải màu đồng. Đến phần cổ đứng bản nhỏ, các vệt ấy lại hướng lên trên. Chiếc khuy đỏ rượu vang ở túi ngực cùng màu với hàng khuy dọc thân trước."
+    ],
+    details: [
+      ["How the collar closes", "Hai đầu cổ áo",
+        "The ends of the collar meet in a shallow V above the placket. The first visible button sits a little lower on the chest. When you try a collar like this, look down as if reading a menu, then turn to the side. Tell the tailor if either corner touches your chin. We can try a lower band at the front while keeping the height at the back.",
+        "Hai đầu cổ áo gặp nhau thành hình chữ V nông ngay trên nẹp. Chiếc khuy đầu tiên nhìn thấy được nằm thấp hơn một chút ở ngực. Khi thử kiểu cổ này, bạn hãy cúi đầu như lúc đọc thực đơn rồi quay sang một bên. Nếu đầu cổ chạm cằm, hãy chỉ cho thợ để thử hạ phần cổ phía trước mà vẫn giữ độ cao sau gáy."],
+      ["A pocket cut from the same cloth", "Túi ngực cùng vải với thân áo",
+        "Follow the horizontal grain across the shirt and onto the patch pocket. The top edge runs straight across, while the stitching rounds each lower corner. If you carry a pair of reading glasses, bring them to the fitting. Slip them into the pocket and sit down to see where the frame rests against your chest.",
+        "Vân ngang trên thân áo tiếp tục chạy ngang mặt túi đắp. Miệng túi thẳng, còn đường chỉ ở hai góc dưới lượn tròn. Nếu thường mang kính đọc sách, bạn có thể đem kính đến buổi thử. Hãy cho kính vào túi rồi ngồi xuống để xem gọng kính có cấn vào ngực không."],
+      ["The sleeve seen from the side", "Cửa tay nhìn từ bên hông",
+        "A slim dark edge shows inside the short sleeve. For a shirt you plan to wear untucked, bring your usual trousers. With your arms by your sides, check the space between the sleeve and your upper arm. Reach for a trouser pocket and see where the shirt hem falls when you let go.",
+        "Nhìn nghiêng, bạn sẽ thấy một đường viền sẫm màu bên trong cửa tay ngắn. Nếu định mặc sơ mi thả ngoài, hãy mang theo chiếc quần bạn thường mặc. Buông tay tự nhiên để xem khoảng hở giữa cửa tay và bắp tay. Thử đưa tay vào túi quần rồi rút ra, quan sát xem lai áo buông xuống đến đâu."]
+    ],
+    related: ["/san-pham/so-mi-mau-man-dam-co-dung/", "/san-pham/so-mi-trang-co-dung/", "/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/chon-vai-may-do/chon-vai-may-so-mi/"],
+    photoCollectionHeading: ["The collar, sleeve and buttoned pocket", "Cổ đứng, tay ngắn và túi ngực cài khuy"],
+    photos: [
+      ["/media/2026/12/st-tailor-copper-stand-collar-shirt-front.webp",
+        "Front view of a copper short-sleeve shirt with a stand collar, dark burgundy buttons and a patch pocket.",
+        "Mặt trước sơ mi tay ngắn màu đồng với cổ đứng, hàng khuy đỏ rượu vang và túi đắp ở ngực."],
+      ["/media/2026/12/st-tailor-copper-shirt-collar-and-dark-button.webp",
+        "The ends of the copper stand collar meet above the first visible dark button on the placket.",
+        "Hai đầu cổ đứng màu đồng gặp nhau phía trên chiếc khuy sẫm màu đầu tiên lộ ra trên nẹp áo."],
+      ["/media/2026/12/st-tailor-copper-shirt-shoulder-seam.webp",
+        "Close view of the curved seam joining the short sleeve to the shoulder of the copper shirt.",
+        "Cận cảnh đường may cong nối tay ngắn với vai áo sơ mi màu đồng."],
+      ["/media/2026/12/st-tailor-dark-buttons-on-copper-shirt-placket.webp",
+        "Dark buttons follow the vertical placket against fine horizontal streaks in the copper cloth.",
+        "Hàng khuy sẫm màu chạy dọc nẹp áo trên nền vải màu đồng có vân ngang mảnh."],
+      ["/media/2026/12/st-tailor-copper-shirt-buttoned-patch-pocket.webp",
+        "A burgundy button sits near the straight opening of the copper shirt’s chest pocket.",
+        "Khuy đỏ rượu vang nằm sát miệng túi ngực cắt thẳng trên sơ mi màu đồng."],
+      ["/media/2026/12/st-tailor-copper-short-sleeve-shirt-in-profile.webp",
+        "Side view of the copper shirt showing a short sleeve with a dark inner edge and the hem below.",
+        "Nhìn nghiêng sơ mi màu đồng, thấy viền sẫm bên trong cửa tay ngắn và đường lai áo phía dưới."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-mau-man-dam-co-dung/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["Deep plum stand-collar shirt", "Sơ mi cổ đứng màu mận đậm"],
+    title: "Deep Plum Stand-Collar Shirt with Short Sleeves | S.T Tailor",
+    description: "Look inside the short sleeve of a deep plum S.T Tailor shirt. Copper trim echoes the pale orange buttons below the stand collar and on the chest pocket.",
+    summary: [
+      "From the front, the brightest points on this deep plum shirt are the buttons. Turn the shirt sideways and a little copper cloth comes into view just inside the sleeve.",
+      "Nhìn chính diện, hàng khuy là điểm sáng nhất trên chiếc sơ mi màu mận đậm. Khi nhìn nghiêng, bạn sẽ thấy một dải vải màu đồng thấp thoáng bên trong cửa tay."
+    ],
+    details: [
+      ["A few stitches of orange thread", "Vài mũi chỉ màu cam",
+        "Look closely at the button below the stand collar. Two short lines of thread cross at its centre. The same warm colour picks out the pocket against the dark cloth. To choose buttons for your own shirt, set one on a folded swatch and look at it from across the table. A darker button lets the grain of the cloth show more clearly.",
+        "Nhìn gần chiếc khuy bên dưới cổ đứng, bạn sẽ thấy hai đường chỉ bắt chéo ở giữa. Sắc cam ấm ấy cũng làm nổi bật túi ngực trên nền vải sẫm. Khi chọn khuy cho sơ mi, hãy đặt một chiếc lên mẫu vải gấp đôi rồi nhìn từ phía bên kia bàn. Nếu muốn làm nổi vân vải, bạn có thể thử khuy sẫm màu hơn."],
+      ["Where the grain changes direction", "Chỗ vân vải đổi hướng",
+        "The back yoke is the panel across the shoulders just below the collar. Here its fine streaks run down to a seam, then turn across the back on the panel below. At the fitting, bring both hands forward. Notice whether the shirt draws tight between your shoulder blades or moves freely with you.",
+        "Cầu vai là mảnh vải nằm ngang hai vai ngay dưới cổ áo. Trên mẫu này, những vệt mảnh chạy dọc cầu vai đến đường ráp, còn ở thân sau phía dưới, vân vải lại chạy ngang. Lúc thử áo, hãy đưa cả hai tay ra trước để xem phần vải giữa hai bả vai có căng hay vẫn đủ rộng để cử động."],
+      ["How much copper to show", "Để lộ bao nhiêu viền màu đồng",
+        "The copper facing sits inside the sleeve opening. It is easiest to see when you lift your arm. Try the shirt with your forearm resting on a table, then raise your hand. If you want the edge to show even at rest, ask the tailor to fold back the sleeve a little so you can judge the width before finishing.",
+        "Phần đáp màu đồng nằm bên trong cửa tay, hiện rõ nhất khi bạn nhấc tay lên. Thử đặt cẳng tay lên bàn rồi giơ tay. Nếu muốn thấy viền màu đồng cả khi buông tay, hãy nhờ thợ gấp nhẹ mép tay áo ra ngoài để chọn độ rộng trước khi may hoàn thiện."]
+    ],
+    related: ["/san-pham/so-mi-mau-dong-co-dung/", "/san-pham/so-mi-trang-vien-ca-ro/", "/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["Button thread, back yoke and copper facing", "Chỉ đính khuy, cầu vai và đáp tay màu đồng"],
+    photos: [
+      ["/media/2026/12/st-tailor-plum-stand-collar-shirt-front.webp",
+        "Deep plum short-sleeve shirt on a dress form with a stand collar, pale orange buttons and a chest pocket.",
+        "Sơ mi tay ngắn màu mận đậm trên ma-nơ-canh với cổ đứng, khuy cam nhạt và túi ngực."],
+      ["/media/2026/12/st-tailor-plum-shirt-collar-and-cross-stitch.webp",
+        "Two strands of orange thread cross on a light button below the plum stand collar.",
+        "Hai đường chỉ cam bắt chéo trên chiếc khuy sáng màu dưới cổ đứng màu mận."],
+      ["/media/2026/12/st-tailor-plum-shirt-buttoned-patch-pocket.webp",
+        "A pale orange button marks the top of the patch pocket against the textured plum shirt.",
+        "Khuy cam nhạt nổi bật ở miệng túi đắp trên nền sơ mi màu mận có vân."],
+      ["/media/2026/12/st-tailor-plum-shirt-back-yoke.webp",
+        "Fine lines change direction at the seam joining the shoulder yoke to the back of the plum shirt.",
+        "Vân vải mảnh đổi hướng ở đường ráp cầu vai với thân sau sơ mi màu mận."],
+      ["/media/2026/12/st-tailor-copper-facing-inside-plum-sleeve.webp",
+        "Copper-coloured cloth shows inside the opening of the deep plum short sleeve.",
+        "Vải màu đồng lộ ra bên trong cửa tay ngắn màu mận đậm."],
+      ["/media/2026/12/st-tailor-plum-short-sleeve-shirt-in-profile.webp",
+        "Side view of the plum shirt from its stand collar to the hem, with copper trim inside the sleeve.",
+        "Góc nghiêng sơ mi màu mận từ cổ đứng đến lai áo, có viền màu đồng bên trong cửa tay."]
+    ]
+  },
+  {
     route: "/du-an/buoi-thu-suit-xam-nhat/tu-vong-nach-den-dau-tay-ao/",
     section: "fittings",
     album: "fit-in-motion",

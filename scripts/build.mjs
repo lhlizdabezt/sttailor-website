@@ -58,7 +58,7 @@ const buildRevision = /^[0-9a-f]{40}$/i.test(process.env.STTAILOR_BUILD_REVISION
   : "local";
 let scriptHref = "/scripts/site.js";
 let imageManifest = {};
-const themeColor = "#f7e9c4";
+const themeColor = "#f8ebc6";
 const homeHeroImage = "/media/2026/06/background-hero-trang-lien-he-sttailor.webp";
 const galleryHeroImage = "/media/2026/09/st-tailor-made-to-measure-stories-gallery.jpg";
 const galleryHeroAlt = "A man in a white shirt beside a navy jacket on a dress form at S.T Tailor | Người đàn ông mặc sơ mi trắng bên cạnh áo khoác xanh navy trên ma-nơ-canh tại S.T Tailor";
@@ -2188,7 +2188,12 @@ function copyIcons() {
 }
 
 function buildImageManifest() {
-  const shareImages = [...new Set(routes.map(([, , , , image]) => image.slice("/media/".length)))];
+  // Previously shared links still request this portrait even though the
+  // article has a different cover. Keep its fingerprinted JPEG available.
+  const shareImages = [...new Set([
+    ...routes.map(([, , , , image]) => image.slice("/media/".length)),
+    "2026/11/st-tailor-silver-grey-waistcoat-client-arms-bent.webp"
+  ])];
   const silkPhoto = pureSilkCollection.photos[0][0].slice("/media/".length);
   const sharePreviews = {
     [silkPhoto]: path.join(root, "source", "social", "st-tailor-100-percent-silk-collection.jpg")
