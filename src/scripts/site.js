@@ -557,7 +557,10 @@ if (toggle && nav) {
     const close = closingPointer !== undefined && (
       event?.pointerId === closingPointer ||
       event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents ||
-      (event?.detail > 0 && (event.pointerId == null || event.pointerId <= 0))
+      // A touch translated to a mouse click can have a positive mouse ID
+      // and no sourceCapabilities. Every fresh primary press above resets
+      // the intent, so only a pending close can consume that click.
+      event?.detail > 0
     );
     closingPointer = undefined;
     if (!close || isOpen()) setOpen(!isOpen(), nav.contains(document.activeElement));

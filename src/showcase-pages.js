@@ -87,6 +87,148 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/so-mi-mau-dong-co-dung/chon-tui-nguc-co-khuy/",
+    section: "shirts-and-trousers",
+    labels: ["A buttoned pocket on a copper shirt", "Túi ngực cài khuy trên sơ mi màu đồng"],
+    title: "Choosing a Chest Pocket for a Copper Shirt | S.T Tailor",
+    description: "Compare a buttoned patch pocket with a plain shirt front. See how to choose the height, width and fastening of a pocket on a short-sleeve shirt.",
+    summary: [
+      "The burgundy button is easier to spot than the pocket itself. Look below it and you can trace a line of copper stitching around two rounded corners. The same dark buttons run down the front of the shirt.",
+      "Trên nền vải màu đồng, bạn dễ nhận ra chiếc khuy đỏ rượu vang trước khi thấy đường viền túi. Nhìn xuống một chút sẽ thấy đường chỉ cùng màu vải lượn qua hai góc túi. Dọc nẹp áo là hàng khuy cùng màu với khuy túi."
+    ],
+    views: [
+      ["so-mi-mau-dong-co-dung", "/media/2026/12/st-tailor-copper-shirt-buttoned-patch-pocket.webp", "/media/2026/12/st-tailor-copper-stand-collar-shirt-front.webp", "/media/2026/12/st-tailor-dark-buttons-on-copper-shirt-placket.webp"]
+    ],
+    details: [
+      ["Try the outline first", "Ướm dáng túi lên thân áo",
+        "A paper pattern gives you a good idea of how much of the chest the pocket will cover. Try it on the shirt with the front buttoned. Leave one arm relaxed while the tailor moves the pattern towards the sleeve. Stop where you can still see the outer edge of the pocket from the front.",
+        "Bạn có thể ướm rập giấy lên áo để hình dung chiếc túi sẽ chiếm bao nhiêu diện tích trên ngực. Hãy cài khuy áo rồi buông lỏng tay để thợ dịch rập dần về phía tay áo. Nhìn thẳng vào gương và chọn vị trí mà bạn vẫn thấy được cạnh ngoài của túi."],
+      ["Where a pen clip will sit", "Chừa chỗ cho kẹp bút",
+        "If you carry a pen, bring it with you. Clip it to the sample beside the centre button and check whether the tip reaches the curved base. A deeper pocket can keep the clip close to the top edge. An open pocket leaves the whole width free if you often change sides. You can also leave the chest plain and keep the dark buttons along the placket alone.",
+        "Nếu thường mang bút, bạn hãy đem theo cây bút hay dùng. Kẹp bút vào miệng túi mẫu cạnh chiếc khuy ở giữa và xem đầu bút có chạm đáy túi không. May túi sâu hơn một chút có thể giúp kẹp bút nằm sát miệng túi. Nếu hay đổi vị trí kẹp, bạn có thể chọn túi không khuy. Với áo không túi, chỉ còn hàng khuy sẫm màu dọc nẹp áo."]
+    ],
+    related: ["/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/du-an/thu-tui-trong-ao-khoac/vi-tri-tui-dung-but/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/so-mi-mau-man-dam-co-dung/phoi-quan-mau-cat-hay-xanh-navy/",
+    section: "shirts-and-trousers",
+    labels: ["Sand or navy trousers with a plum shirt", "Phối sơ mi màu mận với quần màu cát hay xanh navy"],
+    title: "Sand or Navy Trousers with a Plum Shirt | S.T Tailor",
+    description: "See the copper facing of a plum shirt beside sand and navy trouser swatches. Compare the two colours at the hem and again with the shirt tucked in.",
+    summary: [
+      "Inside the short sleeve of this plum shirt is a band of copper. It catches the eye when the wearer lifts an arm. The Pontex book shows two trouser colours worth trying with that small flash of warmth, sand and deep navy.",
+      "Bên trong cửa tay ngắn của chiếc sơ mi màu mận có một dải vải đáp màu đồng. Khi người mặc nhấc tay, dải màu ấm ấy mới hiện rõ. Trong sổ Pontex có hai màu vải quần đáng thử cùng chiếc áo này là màu cát và xanh navy đậm."
+    ],
+    views: [
+      ["so-mi-mau-man-dam-co-dung", "/media/2026/12/st-tailor-copper-facing-inside-plum-sleeve.webp", "/media/2026/12/st-tailor-plum-short-sleeve-shirt-in-profile.webp", "/media/2026/12/st-tailor-plum-stand-collar-shirt-front.webp"],
+      ["so-sanh-lanh-va-cotton", "/media/2026/12/st-tailor-pontex-sand-navy-and-olive-swatches.webp"]
+    ],
+    details: [
+      ["Sand under a loose hem", "Quần màu cát khi thả áo ngoài",
+        "Hold the sand swatch under the side seam of the shirt. The pale cloth makes it easy to see exactly where the shirt ends. If you like that clear line, try the shirt over your own light trousers and turn sideways. Check how much of the pocket opening the hem covers when you reach for it.",
+        "Đặt mẫu màu cát ngay dưới đường sườn sơ mi. Nền quần sáng làm nổi rõ đường lai áo. Nếu thích cách phối này, bạn hãy mặc thử sơ mi thả ngoài chiếc quần sáng màu của mình rồi đứng nghiêng. Khi đưa tay vào túi quần, hãy xem lai áo che bao nhiêu phần miệng túi."],
+      ["Navy at the waist", "Sắc xanh navy ở cạp quần",
+        "Bring the navy sample up to the lowest button that will show when you tuck the shirt in. From across the room, the two dark cloths may look almost continuous. If you plan to wear a belt, lay it across the join. A light brown belt picks up the copper inside the sleeve, while a dark belt keeps the waist less conspicuous.",
+        "Đưa mẫu xanh navy lên sát chiếc khuy thấp nhất còn lộ ra khi sơ vin. Nhìn từ xa, hai mảng vải sẫm màu có thể gần như liền nhau. Nếu định đeo thắt lưng, bạn hãy đặt thử ngang chỗ hai mẫu vải tiếp giáp. Thắt lưng nâu nhạt gợi lại sắc đồng bên trong tay áo, còn thắt lưng sẫm giúp phần eo ít nổi bật hơn."]
+    ],
+    related: ["/cam-nang-may-do/chon-lai-ao-so-mi/", "/san-pham/quan-tay-toi-mau/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/ao-ghi-le-den-hoa-tiet-nho/chon-mau-lot-ghi-le/",
+    section: "suits-and-jackets",
+    labels: ["Dark and ivory waistcoat linings", "Lót ghi lê màu tối và màu ngà"],
+    title: "Choosing a Lining for a Bespoke Waistcoat | S.T Tailor",
+    description: "Look inside a black waistcoat and a silver-grey one. See where the lining meets the hem and how to judge a pale pattern against the outer cloth.",
+    summary: [
+      "Two rows of dark stitches end at the turned hem of our black waistcoat. On a silver-grey waistcoat, small ivory fans stand out beside the woven label. The photographs show how different the inside of a waistcoat can look when you take it off.",
+      "Hai đường chỉ sẫm màu chạy xuống nếp gập lai của chiếc ghi lê đen. Bên trong chiếc ghi lê xám bạc, họa tiết hình quạt màu ngà nổi rõ cạnh nhãn dệt. Khi cởi áo, bạn sẽ thấy hai cách chọn vải lót tạo nên sự khác biệt ở mặt trong."
+    ],
+    views: [
+      ["dai-chinh-lung-va-lai-ao", "/media/2026/12/st-tailor-dark-waistcoat-back-lining-hem.webp", "/media/2026/12/st-tailor-small-back-buckle-on-black-waistcoat.webp"],
+      ["lot-ghi-le-va-ao-khoac-xam", "/media/2026/12/st-tailor-silver-waistcoat-ivory-lining-with-label.webp"]
+    ],
+    details: [
+      ["Choose the two sides separately", "Chọn riêng vải lưng và vải lót",
+        "The photograph with the small buckle shows the side of the back that other guests see when you remove your jacket. The close view of the hem shows the inside. At the cloth table, ask to see the front, back and lining samples together. You might like a dark back for dinner and a lighter pattern against your shirt.",
+        "Ảnh có khóa nhỏ cho thấy mặt lưng mà người khác sẽ nhìn thấy khi bạn cởi áo khoác. Ảnh cận lai áo chụp từ bên trong. Tại bàn tư vấn, bạn có thể xem cùng lúc vải thân trước, vải lưng và vải lót. Với ghi lê mặc dự tiệc tối, bạn có thể chọn lưng áo sẫm màu và lót hoa văn sáng ở mặt tiếp xúc với sơ mi."],
+      ["Look along the armhole", "Nhìn dọc vòng nách",
+        "Fold the outer cloth over one edge of the lining sample, leaving a narrow strip of the pattern visible. That gives you a sense of the contrast at a turned edge. At the fitting, wear your lightest shirt, raise an arm and lower it again. Ask the tailor to check any spot where the lining rolls to the outside.",
+        "Gấp vải chính lên một mép vải lót, chừa một dải hoa văn nhỏ để xem hai màu tương phản thế nào ở chỗ lộn mép. Khi thử ghi lê, bạn hãy mặc chiếc sơ mi sáng màu nhất của mình, nhấc tay rồi hạ xuống. Nếu thấy lót trồi ra ngoài ở đoạn nào trên vòng nách, hãy nhờ thợ kiểm tra ngay chỗ đó."]
+    ],
+    related: ["/san-pham/ao-ghi-le-den-hoa-tiet-nho/", "/san-pham/ao-ghi-le-xam-bac/vong-nach-khi-mac-cung-so-mi/", "/cam-nang-may-do/thu-ao-ghi-le/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-so-mi-trang-va-quan-toi-mau/thu-so-mi-khi-ngoi-lam-viec/",
+    section: "fittings",
+    labels: ["A white shirt for a day at the desk", "Thử sơ mi trắng khi ngồi làm việc"],
+    title: "Fitting a White Shirt for Desk Work | S.T Tailor",
+    description: "Use a white shirt fitting at S.T Tailor to see how to check the back, cuffs and tucked hem with your hands at a keyboard and one arm reaching forward.",
+    summary: [
+      "A little fabric sits above the waistband in this client’s white shirt. The side view shows what happens to it as his arms reach forward. If you spend much of the day at a keyboard, try the same movement from a chair before deciding how closely to cut the waist.",
+      "Trong buổi thử sơ mi trắng, một phần vải buông nhẹ trên cạp quần của khách. Nhìn nghiêng sẽ thấy phần vải này dịch chuyển khi anh đưa hai tay ra trước. Nếu thường ngồi làm việc với máy tính, bạn hãy thử động tác ấy trên ghế trước khi quyết định may áo ôm eo đến đâu."
+    ],
+    views: [
+      ["do-cu-dong-than-sau", "/media/2026/12/st-tailor-white-shirt-reach-and-dark-trouser-waistband.webp", "/media/2026/12/st-tailor-white-shirt-yoke-and-back-over-dark-trousers.webp", "/media/2026/12/st-tailor-white-shirt-sleeve-with-hands-at-collar.webp"]
+    ],
+    details: [
+      ["Put your hands where you type", "Đặt hai tay như khi gõ phím",
+        "Tuck the shirt into your usual work trousers and sit at a table. Rest your forearms where they would be at a keyboard. Move one hand out to the side as if reaching for a mouse. If the cuff slides up, hold that position and show the tailor where you first feel a pull, at the wrist, under the arm or across the shoulder blades.",
+        "Sơ vin với chiếc quần bạn thường mặc đi làm rồi ngồi vào bàn. Đặt hai cẳng tay như khi gõ phím và đưa một tay sang bên như lúc dùng chuột. Nếu măng sét bị kéo lên, bạn hãy giữ nguyên tư thế và chỉ cho thợ nơi bắt đầu thấy căng ở cổ tay, dưới nách hay ngang hai bả vai."],
+      ["Stand up before smoothing the shirt", "Đứng lên và để nguyên áo",
+        "Reach across the table for a notebook, then stand up without tucking the shirt in again. A small fold above the trousers and a shirt tail that has slipped out call for different changes. Show where the hem came free so the tailor can check its length at that point before taking fabric out of the back.",
+        "Hãy với lấy cuốn sổ ở phía bên kia bàn rồi đứng dậy, khoan chỉnh lại áo. Một nếp vải nhỏ trên cạp quần và một đoạn vạt áo tuột hẳn ra ngoài cần hai cách chỉnh khác nhau. Bạn hãy chỉ chỗ vạt áo tuột để thợ kiểm tra chiều dài ngay tại đó trước khi quyết định có thu bớt thân sau hay không."]
+    ],
+    related: ["/du-an/thu-so-mi-trang-va-quan-toi-mau/", "/cam-nang-may-do/kiem-tra-phom-so-mi/", "/cam-nang-may-do/chon-lai-ao-so-mi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-suit-toi-mau-voi-so-mi-trang/thu-mang-set-don-va-kep/",
+    section: "fittings",
+    labels: ["One suit with two styles of shirt cuff", "Thử cùng một bộ suit với măng sét đơn và kép"],
+    title: "Single and Double Cuffs Under a Dark Suit | S.T Tailor",
+    description: "Try a button cuff and a folded French cuff under the same suit jacket. Check the room for a cufflink and how both shirt cuffs sit when you lower your arm.",
+    summary: [
+      "A sliver of white shows below the dark sleeve as the client bends his elbow. You might want that same glimpse of shirt at work and at a wedding. If you switch from a buttoned cuff to a double cuff for the occasion, bring both shirts to the jacket fitting.",
+      "Khi khách co khuỷu tay, một dải sơ mi trắng lộ dưới tay áo khoác sẫm màu. Bạn có thể muốn để lộ chừng ấy măng sét cả khi đi làm lẫn lúc dự tiệc cưới. Nếu đổi từ măng sét đơn cài khuy sang măng sét kép dùng khuy rời, hãy mang cả hai sơ mi đến buổi thử áo khoác."
+    ],
+    views: [
+      ["thu-suit-toi-mau-voi-so-mi-trang", "/media/2026/12/st-tailor-side-view-of-a-dark-sleeve-and-white-cuff.webp", "/media/2026/12/st-tailor-white-shirt-between-dark-lapels-at-a-fitting.webp"],
+      ["co-tay-va-nep-gap-so-mi", "shirt-collar-and-cuff-samples"]
+    ],
+    details: [
+      ["Start in shirt sleeves", "Thử riêng hai chiếc sơ mi",
+        "Fasten the first shirt on the button you normally use. With your arm relaxed, note where the cuff ends in relation to your wrist bone. Change shirts, fold the double cuff back and put in your cufflinks. If the two cuffs already end at different heights, point this out before the tailor marks the jacket.",
+        "Cài măng sét chiếc sơ mi đầu tiên ở nấc khuy bạn thường dùng. Buông tay và xem mép măng sét nằm ở đâu so với xương cổ tay. Đổi sang sơ mi thứ hai, gập măng sét kép rồi cài khuy rời. Nếu hai măng sét đã dài ngắn khác nhau, hãy cho thợ biết trước khi đánh dấu tay áo khoác."],
+      ["Make room for the link", "Chừa chỗ cho khuy rời",
+        "Put the jacket on over the double cuff. Bend your arm to reach the lapel and then let it fall. If the cuff catches, show the tailor whether the folded corner or the head of the link touches the sleeve lining. You can try a little more width at the sleeve opening and repeat the movement in your everyday shirt.",
+        "Mặc áo khoác ngoài sơ mi măng sét kép. Co tay chạm vào ve áo rồi thả lỏng. Nếu măng sét mắc lại, hãy chỉ cho thợ xem góc gập hay mặt khuy rời vướng vào lót tay áo. Bạn có thể thử nới cửa tay áo khoác một chút rồi làm lại động tác ấy với chiếc sơ mi mặc hằng ngày."]
+    ],
+    related: ["/cam-nang-may-do/chon-mang-set-so-mi/", "/du-an/chi-tiet-so-mi-may-do/thu-mang-set-voi-khuy-roi/", "/du-an/thu-mang-set-voi-tay-ao-khoac/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-ao-so-mi-dang-dai/kiem-tra-vat-ao-khi-ngoi/",
+    section: "fittings",
+    labels: ["Sitting down in a long ivory shirt", "Thử ngồi với sơ mi dáng dài màu ngà"],
+    title: "Fitting a Long Ivory Shirt for Sitting | S.T Tailor",
+    description: "Follow the long ivory hem through a turn at S.T Tailor, then try a chair to check the last button, the back pleat and the ease across your lap.",
+    summary: [
+      "At rest the ivory shirt falls almost to the ankle. A short step lifts the back edge clear of the calf. For a shirt this long, the position of the last button also matters when you sit down, especially if you like to cross your knees.",
+      "Khi khách đứng yên, lai sơ mi màu ngà buông gần đến mắt cá chân. Chỉ một bước ngắn đã khiến vạt sau rời khỏi bắp chân. Với dáng áo dài như vậy, vị trí khuy cuối còn ảnh hưởng đến độ thoải mái khi ngồi, nhất là nếu bạn có thói quen bắt chéo chân."
+    ],
+    views: [
+      ["vat-ao-khi-xoay-nguoi", "/media/2026/12/st-tailor-front-edges-of-the-long-ivory-shirt-at-rest.webp", "/media/2026/12/st-tailor-ivory-shirt-hem-during-a-short-step.webp"],
+      ["cau-vai-va-ly-lung", "/media/2026/12/st-tailor-centre-pleat-at-the-ivory-shirt-yoke.webp", "/media/2026/12/st-tailor-ivory-shirt-back-pleat-as-the-wearer-turns.webp"]
+    ],
+    details: [
+      ["Try two positions for the last button", "Thử hai vị trí khuy cuối",
+        "Wear the trousers you plan to pair with the shirt. Sit down with both feet on the floor, then cross one knee over the other if that is comfortable for you. If the placket pulls across your lap, undo the lowest button. Show the tailor where you would like the two fronts to part and how much of the trousers you want to see.",
+        "Hãy mặc chiếc quần bạn định phối cùng áo. Ngồi xuống, đặt hai bàn chân trên sàn rồi thử bắt chéo chân nếu thấy thoải mái. Nếu nẹp áo căng ngang đùi, bạn hãy mở chiếc khuy dưới cùng. Chỉ cho thợ vị trí bạn muốn hai vạt bắt đầu tách ra và khoảng quần bạn muốn để lộ."],
+      ["Free the back hem", "Để vạt sau buông tự nhiên",
+        "If the collar draws back as you lean forward, lift yourself slightly and release any cloth caught beneath you. Lean forward again. Tell the tailor whether the pull has gone. The answer helps us decide where to look next, along the lower side seams or higher up where the centre pleat opens below the yoke.",
+        "Nếu cổ áo bị kéo về sau khi bạn cúi người, hãy nhổm lên một chút để gỡ phần vạt áo đang bị đè rồi cúi thử lần nữa. Bạn hãy cho thợ biết cổ áo còn bị kéo hay không. Từ đó, thợ sẽ xem nên kiểm tra phần dưới đường sườn hay đoạn cao hơn, nơi ly giữa lưng mở ra ngay dưới cầu vai."]
+    ],
+    related: ["/du-an/thu-ao-so-mi-dang-dai/", "/du-an/thu-ao-so-mi-dang-dai/chon-do-cao-duong-xe-suon/", "/san-pham/ao-so-mi-nu-dang-dai-mau-nga/chon-quan-cho-so-mi-dang-dai/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/ao-khoac-xam-ca-ro-ve-chu-k/phoi-so-mi-tron-va-ke-soc/",
     section: "suits-and-jackets",
     labels: ["Plain or striped shirting with a grey check jacket", "Phối sơ mi trơn hay sọc với áo khoác ca rô xám"],

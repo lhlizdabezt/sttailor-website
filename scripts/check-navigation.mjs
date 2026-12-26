@@ -130,6 +130,18 @@ test("a remapped touch click on the fading close icon cannot open a second panel
   }
 });
 
+test("a remapped mouse click without device capabilities still closes once", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press();
+  menu.focus({});
+  menu.open({ pointerType: "mouse", pointerId: 1, detail: 1 });
+  assert.equal(menu.nav.inert, true);
+  menu.press();
+  menu.open({ pointerType: "mouse", pointerId: 1, detail: 1 });
+  assert.equal(menu.nav.inert, false);
+});
+
 test("an interrupted second touch cannot reverse the primary close tap", () => {
   const menu = navigation(true);
   menu.open();

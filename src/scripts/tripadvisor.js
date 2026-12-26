@@ -70,8 +70,16 @@ function rankReviewTitles(choices, text, allowReordering = false) {
   const results = [];
   for (const link of choices) {
     const terms = reviewTerms.get(link);
-    if (!terms) continue;
+    if (!terms || words.length > terms.exact.length) continue;
     const at = (index, word) => terms[fields[word]][index];
+    // In the search field, prefer an exact title, then complete words,
+    // then prefixes. A query such as “fit suit” should find “The fit of
+    // a suit” ahead of “Fitting suits”. Preserve type-ahead behaviour.
+    if (allowReordering && words.length === terms.exact.length &&
+        words.every((word, i) => at(i, i) === word)) {
+      results.push({ link, rank: -1, positions: [...words.keys()] });
+      continue;
+    }
     let match;
     // Prefer a complete phrase, then allow unfinished words. For example,
     // "fit" in "Checking the fit" should precede "Fitting a jacket".
@@ -80,7 +88,7 @@ function rankReviewTitles(choices, text, allowReordering = false) {
         i >= partialFrom ? at(offset + i, i)?.startsWith(word) : at(offset + i, i) === word
       ));
       if (start < 0) continue;
-      const rank = partialFrom === words.length ? 0 : partialFrom === words.length - 1 ? 2 : 4;
+      const rank = partialFrom === words.length ? 0 : partialFrom === words.length - 1 ? 3 : 5;
       match = { link, rank: rank + (start ? 1 : 0), positions: words.map((_, i) => start + i) };
       break;
     }
@@ -91,17 +99,15 @@ function rankReviewTitles(choices, text, allowReordering = false) {
       for (let i = 0; i < terms.exact.length && positions.length < words.length; i++) {
         if (at(i, positions.length).startsWith(words[positions.length])) positions.push(i);
       }
-      if (positions.length === words.length) match = { link, rank: 6, positions };
+      if (positions.length === words.length) match = { link, rank: 7, positions };
     }
-    // Rank a complete match ahead of a prefix in the search box.
-    // Direct type-ahead on a title keeps its original ordered behaviour.
-    if (!match && allowReordering && words.length > 1 && words.length <= terms.exact.length) {
-      for (const partial of [false, true]) {
-        const positions = unorderedPositions(terms, words, fields, termOrder, partial);
-        if (positions) {
-          match = { link, rank: partial ? 8 : 7, positions };
-          break;
-        }
+    if (allowReordering && words.length > 1 && (!match || match.rank >= 2)) {
+      const whole = unorderedPositions(terms, words, fields, termOrder, false);
+      if (whole) {
+        match = { link, rank: 2, positions: whole };
+      } else if (!match) {
+        const partial = unorderedPositions(terms, words, fields, termOrder, true);
+        if (partial) match = { link, rank: 8, positions: partial };
       }
     }
     if (match) results.push(match);
