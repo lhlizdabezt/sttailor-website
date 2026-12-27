@@ -2438,7 +2438,13 @@ if (leanCss.length < productionCss.length) productionCss = leanCss;
 // Share only complete, static declaration values. Keep the original cascade,
 // including !important, and leave the editable WordPress export untouched.
 // Route bundles and the error page use the same private variable names.
+const sharedDeclarations = [];
 for (const [property, name, value] of [
+  ["-webkit-text-fill-color", "--st-fill-ink", "currentColor"],
+  ["display", "--st-inline-flex", "inline-flex"],
+  ["display", "--st-inline-block", "inline-block"],
+  ["box-sizing", "--st-box", "border-box"],
+  ["justify-content", "--st-distribute", "space-between"],
   ["font-family", "--st-legacy-serif", "Cormorant Garamond,Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,serif"],
   ["font-family", "--st-legacy-copy", "Segoe UI Variable Text,Segoe UI Variable,Segoe UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Noto Sans,Liberation Sans,Arial,sans-serif"],
   ["font-family", "--st-book-face", "Georgia,Times New Roman,serif"],
@@ -2461,8 +2467,12 @@ for (const [property, name, value] of [
   // The next pass assigns compact names to private tokens. Account for
   // that saving when comparing short values such as a single grid track.
   const references = factored.split(name).length - 1;
-  if (shared.length - (references + 1) * Math.max(0, name.length - 5) < productionCss.length) productionCss = shared;
+  if (shared.length - (references + 1) * Math.max(0, name.length - 5) < productionCss.length) {
+    productionCss = factored;
+    sharedDeclarations.push(name + ":" + value);
+  }
 }
+if (sharedDeclarations.length) productionCss += ":root{" + sharedDeclarations.join(";") + "}";
 // Shorten private CSS variables once, before splitting by route. Keep the
 // original names in the editable export and for all runtime consumers.
 const reservedVariables = new Set([...productionCss.matchAll(/--[\w-]+/g)].map(m => m[0]));
