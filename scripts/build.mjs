@@ -2529,8 +2529,13 @@ function pageStyles(tokens) {
   const css = trimmed.toString();
   const unusedAnimations = Array.from(css.matchAll(/@keyframes (st[\w-]+)\{/g), ([, name]) => name)
     .filter(name => css.indexOf(name) === css.lastIndexOf(name) && !siteScript.includes(name));
-  const bundle = unusedAnimations.length ? minifyCss({
-    filename: "site.css", code: trimmed, minify: true, unusedSymbols: unusedAnimations
+  // The shared root still defines colours, grid tracks and type scales for
+  // other routes. Only the private aliases can be pruned here. A property
+  // used by markup or scripts never receives one of these names.
+  const usedAliases = new Set(Array.from(css.matchAll(/var\(\s*(--[\w-]+)/g), match => match[1]));
+  const unusedAliases = [...privateVariables.values()].filter(name => !usedAliases.has(name));
+  const bundle = unusedAnimations.length || unusedAliases.length ? minifyCss({
+    filename: "site.css", code: trimmed, minify: true, unusedSymbols: [...unusedAnimations, ...unusedAliases]
   }).code : trimmed;
   const grouped = Buffer.from(groupSiblingSelectors(bundle.toString()));
   pageBundles.set(cacheKey, grouped);

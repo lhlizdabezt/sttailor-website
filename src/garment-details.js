@@ -1,5 +1,101 @@
 const studies = [
   {
+    route: "/san-pham/suit-navy-hai-hang-khuy/khoang-mo-chu-v-truoc-nguc/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["The V of a double-breasted jacket", "Độ mở chữ V của áo hai hàng khuy"],
+    title: "How a Double-Breasted Jacket Frames a Shirt | S.T Tailor",
+    description: "See how the lapels and button position on a navy double-breasted jacket frame a pink shirt. Compare the opening with and without a tie at your fitting.",
+    summary: [
+      "A narrow V of pink stripes shows above the overlap of this navy jacket. From the side, you can see how the nearer lapel rolls over the other front. That fold sets the lower edge of the opening.",
+      "Giữa hai ve áo khoác navy, phần sơ mi sọc hồng lộ ra thành hình chữ V hẹp. Nhìn chếch từ bên hông, bạn sẽ thấy một bên ve cuộn qua vạt đối diện. Nếp cuộn ấy tạo nên điểm thấp nhất của chữ V."
+    ],
+    details: [
+      ["Choose the shirt first",
+        "Chọn sơ mi trước khi thử áo",
+        "Wear the shirt you expect to use most often. Fasten the inside button and then the outer one. Look at the line of shirt buttons in the mirror. On this jacket, part of the striped front remains visible below the collar points. A fuller tie knot would occupy some of that space.",
+        "Hãy mặc chiếc sơ mi bạn thường phối với suit. Cài khuy trong rồi đến khuy ngoài và nhìn hàng khuy sơ mi trong gương. Trên mẫu áo này, bên dưới hai đầu lá cổ vẫn lộ một phần nẹp sọc hồng. Nút thắt cà vạt bản lớn sẽ che bớt phần ấy."],
+      ["Compare the opening at the fitting",
+        "So độ mở khi thử áo",
+        "Before the buttonholes are cut, ask the tailor to pin the fronts together at two different heights in turn. Take a few steps back each time. You can see what happens to the space below the knot and whether the fabric still lies smooth from the fastening to the hip.",
+        "Trước khi thùa khuyết, bạn có thể nhờ thợ ghim thử hai vạt ở hai độ cao khác nhau. Mỗi lần ghim, hãy lùi vài bước để xem khoảng trống dưới nút cà vạt thay đổi ra sao và vải từ chỗ cài khuy xuống hông có còn phẳng không."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/san-pham/suit-navy-hai-hang-khuy/hai-than-truoc-khi-mo-khuy/", "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/vi-tri-cai-khuy/", "/du-an/phoi-co-so-mi-voi-ve-ao/"],
+    photoCollectionHeading: ["Pink stripes between navy lapels", "Sọc hồng giữa hai ve áo navy"],
+    photos: [
+      ["/media/2026/12/st-tailor-double-breasted-navy-jacket-pink-shirt-opening.webp",
+        "Fine pink stripes appear between the navy peak lapels above two rows of dark buttons and beside a gold pocket square.",
+        "Sọc hồng mảnh hiện giữa hai ve nhọn màu navy, phía trên hai hàng khuy sẫm và cạnh khăn túi ngực màu vàng."],
+      ["/media/2026/12/st-tailor-navy-double-breasted-jacket-three-quarter-overlap.webp",
+        "Angled view of the navy jacket showing the overlapping fronts, hip pocket and a narrow strip of pink shirt cuff.",
+        "Góc nhìn chếch cho thấy hai vạt áo khoác navy chồng lên nhau, túi hông và một đoạn măng sét sơ mi hồng."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-den-lot-do/co-so-mi-trang-khi-khong-that-ca-vat/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["A white collar without a tie", "Cổ sơ mi trắng khi không thắt cà vạt"],
+    title: "A Black Jacket and an Open White Shirt Collar | S.T Tailor",
+    description: "See how a white shirt collar sits beneath the lapels of a black jacket. Check the collar points and first button when wearing a tailored shirt without a tie.",
+    summary: [
+      "A tiny blue check shows along the inside of this white collar. With the top button open, the tips sit just inside the black lapels. The first button left fastened keeps the shirt fronts together.",
+      "Một dải ca rô xanh nhỏ lộ ra ở mặt trong cổ sơ mi trắng. Khi mở khuy trên cùng, hai đầu lá cổ nằm ngay bên trong ve áo đen. Chiếc khuy kế tiếp giữ cho hai thân sơ mi khép lại."
+    ],
+    details: [
+      ["Watch the collar as you turn",
+        "Quan sát cổ áo khi quay đầu",
+        "At the fitting, leave the top button open and settle the jacket on your shoulders. Turn towards someone sitting beside you, then look ahead. If one collar tip comes out over the lapel, show the tailor before tucking it back in. Try a sample with a slightly longer point.",
+        "Khi thử đồ, hãy để mở khuy cổ và chỉnh áo khoác ngay ngắn trên vai. Quay sang người ngồi cạnh rồi nhìn thẳng. Nếu một đầu lá cổ bật ra ngoài ve áo, hãy chỉ cho thợ xem trước khi chỉnh lại. Bạn có thể thử mẫu cổ có đầu lá dài hơn một chút."],
+      ["Mark the next button while seated",
+        "Đánh dấu vị trí khuy khi ngồi",
+        "The distance from the collar band to the next button determines how far the shirt can open. Sit down with the jacket unfastened and lean forward. If the opening feels too deep, ask to try a temporary fastening a little higher before the shirt is finished.",
+        "Khoảng cách từ chân cổ đến khuy tiếp theo quyết định độ mở của sơ mi. Hãy ngồi xuống, mở khuy áo khoác rồi hơi nghiêng người về trước. Nếu cổ áo mở quá sâu, bạn có thể nhờ thợ đính thử khuy cao hơn một chút trước khi hoàn thiện áo."]
+    ],
+    related: ["/san-pham/ao-khoac-den-lot-do/", "/san-pham/ao-khoac-den-lot-do/nhan-vai-vitale-barberis-canonico/", "/du-an/phoi-co-so-mi-voi-ve-ao/co-mo-va-nep-so-mi-duoi-ao-xam/", "/san-pham/so-mi-mau-nga-co-nhon/thanh-nep-roi-cho-la-co/"],
+    photoCollectionHeading: ["The lapels and the inside of the collar", "Ve áo khoác và mặt trong cổ sơ mi"],
+    photos: [
+      ["/media/2026/12/st-tailor-black-jacket-open-white-collar-three-quarter.webp",
+        "Notched black lapels frame an open white shirt collar in a three-quarter view of the jacket on a stand.",
+        "Ve chữ K màu đen ôm quanh cổ sơ mi trắng mở khuy trong góc nhìn chếch của áo khoác trên ma-nơ-canh."],
+      ["/media/2026/12/st-tailor-white-shirt-collar-checked-edge-black-lapels.webp",
+        "A fine checked edge is visible inside the open white shirt collar, above the first fastened shirt button.",
+        "Viền ca rô mảnh lộ bên trong cổ sơ mi trắng mở khuy, ngay phía trên chiếc khuy đầu tiên được cài."]
+    ]
+  },
+  {
+    route: "/du-an/phom-ao-khoac/khoang-ho-giua-tay-ao-va-tui-hong/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Where the sleeve meets the hip pocket", "Vị trí tay áo so với túi hông"],
+    title: "Jacket Sleeve Position at the Hip Pocket | S.T Tailor",
+    description: "Use the hip pocket and side vent as reference points when checking a jacket sleeve at a fitting. See the front and rear angles of a navy jacket in Ho Chi Minh City.",
+    summary: [
+      "From the front, the sleeve of this navy jacket just covers the end of the hip pocket. From behind, a sliver of the side vent shows next to the cuff. The two views give us a useful starting point when a client asks about the way a sleeve hangs.",
+      "Nhìn từ trước, tay áo khoác navy vừa che đầu ngoài của miệng túi hông. Từ phía sau, một phần đường xẻ bên hiện ra cạnh cửa tay. Hai góc nhìn này giúp thợ giải thích cho khách cách tay áo buông theo dáng người."
+    ],
+    details: [
+      ["Let both arms settle",
+        "Để hai tay buông tự nhiên",
+        "Stand as you would while waiting for a lift. The sleeve may cover more of the pocket on one side than on the other. A tailor looks at the angle of each arm and any folds at the elbow before deciding whether to rotate a sleeve in its armhole.",
+        "Hãy đứng tự nhiên như khi chờ thang máy. Một bên tay áo có thể che miệng túi nhiều hơn bên kia. Thợ sẽ xem độ xuôi của từng cánh tay và nếp vải ở khuỷu tay trước khi quyết định có cần xoay tay áo trong vòng nách hay không."],
+      ["Check the vent after using the pocket",
+        "Xem lại đường xẻ sau khi dùng túi",
+        "Slip a hand into the pocket and take it out again. Leave the jacket alone for a moment. With a second mirror, check whether the vent has fallen closed. If it catches on the back of the sleeve, repeat the movement while the tailor watches from the side.",
+        "Đưa tay vào túi rồi rút ra, chờ một chút và để nguyên vạt áo. Dùng thêm một chiếc gương để xem đường xẻ đã khép lại chưa. Nếu vạt xẻ vướng vào mặt sau tay áo, hãy làm lại động tác để thợ quan sát từ bên hông."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/phom-ao-khoac/goc-tra-tay-ao-theo-tu-the-dung/", "/cam-nang-may-do/chon-duong-xe-ao-khoac/", "/cham-soc-khach-hang/sua-chua-sau-khi-nhan-do/kiem-tra-duong-xe-ao-khoac/"],
+    photoCollectionHeading: ["The end of the pocket and the side vent", "Đầu miệng túi và đường xẻ bên"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-sleeve-hip-pocket-front-angle.webp",
+        "A straight navy sleeve falls beside a narrow hip pocket below a folded yellow pocket square.",
+        "Tay áo navy buông thẳng cạnh miệng túi hông hẹp, phía dưới chiếc khăn vàng gấp trong túi ngực."],
+      ["/media/2026/12/st-tailor-navy-jacket-sleeve-back-line-and-vent.webp",
+        "The back edge of the navy sleeve runs past the side vent to a row of dark cuff buttons.",
+        "Mép sau tay áo navy chạy dọc đường xẻ bên của thân áo rồi xuống đến hàng khuy sẫm ở cửa tay."]
+    ]
+  },
+  {
     route: "/san-pham/jumpsuit-mau-nga-tui-dap/duong-eo-va-ong-quan/",
     section: "womenswear",
     album: "womenswear",

@@ -147,6 +147,19 @@ test("a second compatibility click during dismissal cannot reopen the menu", () 
   assert.equal(menu.nav.inert, false);
 });
 
+test("a compatibility mouse click with no second pointerdown cannot reverse a visible dismissal", () => {
+  const menu = navigation(true);
+  const click = { detail: 1, pointerType: "mouse" };
+  menu.open();
+  menu.press();
+  menu.open(click);
+  menu.nav.getAnimations = () => [{ transitionProperty: "opacity", playState: "running" }];
+  menu.open(click);
+  assert.equal(menu.nav.inert, true);
+  menu.open({ detail: 0 });
+  assert.equal(menu.nav.inert, false);
+});
+
 test("a remapped mouse click without device capabilities still closes once", () => {
   const menu = navigation(true);
   menu.open();

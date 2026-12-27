@@ -573,8 +573,8 @@ if (toggle && nav) {
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
     // on a fresh activation or an assistive keyboard click.
-    const touch = event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents;
-    if ((close && !isOpen()) || (touch && fadingOut())) return;
+    const pointer = event?.detail > 0 || event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents;
+    if ((close && !isOpen()) || (pointer && fadingOut())) return;
     setOpen(!isOpen(), nav.contains(document.activeElement));
   });
   // Collapse before the browser freezes a history entry. A pageshow-only

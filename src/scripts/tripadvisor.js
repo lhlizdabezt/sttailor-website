@@ -36,16 +36,27 @@ function reviewWords(text) {
   return { exact, folded: exact.map(foldReviewWord) };
 }
 
+// Compare complete clothing terms only after checking the visitor's own
+// spelling. Keep the original title and word offsets for highlighting.
+function reviewSubject(word) {
+  return word.replace(/^colou?rs?$/, "color")
+    .replace(/^(alteration|blazer|fitting|jacket|shirt|suit|trouser|waistcoat)s$/, "$1")
+    .replace(/^dresses$/, "dress")
+    .replace(/^pants$/, "trouser");
+}
+
 // A visitor can remember the last word first and still be typing the
 // next one. Give each query word a distinct position. If a short prefix
 // claimed the only match for a longer word, move it to another position.
-function unorderedPositions(terms, words, fields, order, partial) {
+function unorderedPositions(terms, words, fields, order, mode) {
   const owners = new Map();
   function assign(i, seen) {
     const candidates = terms[fields[i]];
     for (let j = 0; j < candidates.length; j++) {
       if (seen.has(j)) continue;
-      if (partial ? !candidates[j].startsWith(words[i]) : candidates[j] !== words[i]) continue;
+      if (mode === "subject") {
+        if (reviewSubject(candidates[j]) !== reviewSubject(words[i])) continue;
+      } else if (mode === "prefix" ? !candidates[j].startsWith(words[i]) : candidates[j] !== words[i]) continue;
       seen.add(j);
       if (!owners.has(j) || assign(owners.get(j), seen)) {
         owners.set(j, i);
@@ -102,13 +113,17 @@ function rankReviewTitles(choices, text, allowReordering = false) {
       if (positions.length === words.length) match = { link, rank: 7, positions };
     }
     if (allowReordering && words.length > 1 && (!match || match.rank >= 2)) {
-      const whole = unorderedPositions(terms, words, fields, termOrder, false);
+      const whole = unorderedPositions(terms, words, fields, termOrder, "whole");
       if (whole) {
         match = { link, rank: 2, positions: whole };
       } else if (!match) {
-        const partial = unorderedPositions(terms, words, fields, termOrder, true);
+        const partial = unorderedPositions(terms, words, fields, termOrder, "prefix");
         if (partial) match = { link, rank: 8, positions: partial };
       }
+    }
+    if (!match && allowReordering) {
+      const positions = unorderedPositions(terms, words, fields, termOrder, "subject");
+      if (positions) match = { link, rank: 9, positions };
     }
     if (match) results.push(match);
   }
@@ -281,6 +296,12 @@ titleQuery.addEventListener("keydown", event => {
 });
 titleOptions.addEventListener("keydown", event => {
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "/") {
+    event.preventDefault();
+    titleQuery.focus();
+    titleQuery.select();
+    return;
+  }
   if (event.key === "Home" || event.key === "End") {
     event.preventDefault();
     (event.key === "Home" ? titleOptions.firstElementChild : titleOptions.lastElementChild)?.focus();
