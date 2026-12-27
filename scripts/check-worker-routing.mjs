@@ -14,6 +14,7 @@ import { showcasePages } from "../src/showcase-pages.js";
 import { fittingFilm } from "../src/fitting-film.js";
 import { publicPhotoArchives } from "../src/public-photo-archives.js";
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
+import { legacyRoutes } from "../src/legacy-routes.js";
 import { agentApiCatalogLink, agentApiCatalogPath, agentPageDirectoryPath, agentPageIndexPath, agentPhotoIndexPath, agentSearchDescriptionPath, agentSearchMetadata, ardPath, contentSignal, crawlerDirectoryLinks, discoveryGuideLink, inspectAgentSearchMetadata, markdownAssetPath, markdownPublicPath, poppyPath, publicAgentFiles } from "../src/agent-discovery.js";
 
 const env = {
@@ -842,6 +843,20 @@ test("the static release fits the redirect budget without wildcard redirects for
   assert.equal(redirects.get("/product"), "/san-pham/");
   assert.equal(redirects.has("/product/"), false);
   assert.equal(redirects.get("/en"), "/");
+  for (const name of ["about", "services", "shop", "payment", "payment-methods"]) {
+    const root = "/" + name;
+    const target = legacyRoutes.get(root + "/");
+    assert.ok(target && routes.includes(target));
+    assert.equal(redirects.get(root), target);
+    for (const suffix of ["/", "/index.html", "/index.md"]) {
+      assert.ok(retiredDirectoryPatterns.includes(root + "/*"));
+      assert.equal(redirects.has(root + suffix), false);
+      const response = await worker.fetch(new Request("https://sttailor.com" + root + suffix + "?ref=guide"), env);
+      assert.equal(response.status, 301);
+      const file = suffix.endsWith(".md") ? "index.md" : "";
+      assert.equal(response.headers.get("Location"), "https://sttailor.com" + target + file + "?ref=guide");
+    }
+  }
   for (const alias of ["/en/", "/en/lien-he/index.md", "/danh-muc/blog/", "/category/blog/feed/"]) {
     assert.ok(retiredDirectoryPatterns.some(pattern => alias.startsWith(pattern.slice(0, -1))));
     assert.equal(redirects.has(alias), false);

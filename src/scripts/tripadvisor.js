@@ -40,7 +40,9 @@ function reviewWords(text) {
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
   return word.replace(/^colou?rs?$/, "color")
-    .replace(/^(alteration|blazer|fitting|jacket|shirt|suit|trouser|waistcoat)s$/, "$1")
+    .replace(/^(alteration|blazer|coat|fitting|jacket|lapel|shirt|skirt|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
+    .replace(/^tux(es)?$/, "tuxedo")
+    .replace(/^vests?$/, "waistcoat")
     .replace(/^dresses$/, "dress")
     .replace(/^pants$/, "trouser");
 }
@@ -300,6 +302,18 @@ titleOptions.addEventListener("keydown", event => {
     event.preventDefault();
     titleQuery.focus();
     titleQuery.select();
+    return;
+  }
+  // A visitor can revise a query while moving through the matches.
+  // Keep native text editing and IME composition in the search field.
+  if (event.key === "Backspace" && titleQuery.value) {
+    event.preventDefault();
+    titleQuery.focus();
+    const characters = graphemes
+      ? [...graphemes.segment(titleQuery.value)].map(part => part.segment)
+      : [...titleQuery.value.normalize("NFC")];
+    titleQuery.value = characters.slice(0, -1).join("");
+    showTitleOptions();
     return;
   }
   if (event.key === "Home" || event.key === "End") {

@@ -130,6 +130,17 @@ test("a remapped touch click on the fading close icon cannot open a second panel
   }
 });
 
+test("a remapped pointer with zero click count retains the close intent after focus leaves", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press();
+  menu.focus({});
+  menu.open({ detail: 0, pointerType: "mouse", pointerId: 52 });
+  assert.equal(menu.nav.inert, true);
+  menu.open({ detail: 0 });
+  assert.equal(menu.nav.inert, false);
+});
+
 test("a second compatibility click during dismissal cannot reopen the menu", () => {
   const menu = navigation(true);
   menu.open();

@@ -17,7 +17,10 @@ export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/"];
 // without spending a new static rule for each historical spelling.
 export const retiredDirectoryPatterns = [
   "/product-category/*", "/tag-san-pham/*", "/product/*",
-  "/en/*", "/category/*", "/danh-muc/*", "/danh-muc-san-pham/*", "/thuong-hieu/*"
+  "/en/*", "/category/*", "/danh-muc/*", "/danh-muc-san-pham/*", "/thuong-hieu/*",
+  // Former English landing pages and their index files share the exact
+  // legacy map. Keep bare names static and unknown descendants at 404.
+  "/about/*", "/services/*", "/shop/*", "/payment/*", "/payment-methods/*"
 ];
 const retiredDirectory = path => retiredDirectoryPatterns.some(pattern => path.startsWith(pattern.slice(0, -1)));
 

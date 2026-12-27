@@ -1,5 +1,133 @@
 const studies = [
   {
+    route: "/san-pham/so-mi-mau-dong-co-dung/vien-trong-cua-tay-ngan/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["A contrast facing inside a short sleeve", "Nẹp phối màu bên trong tay ngắn"],
+    title: "Short Shirt Sleeves with Contrast Facings | S.T Tailor",
+    description: "Compare copper and plum short-sleeve shirts at S.T Tailor. See the fabric inside each sleeve and how to choose the depth of a contrasting turn-up.",
+    summary: [
+      "The two shirts trade colours. A dark strip lines the copper sleeve. Inside the plum sleeve, a copper facing catches the light just below the corner of the chest pocket.",
+      "Hai chiếc sơ mi đổi màu cho nhau ở cửa tay. Tay áo màu đồng có nẹp sẫm bên trong. Trên áo màu mận, nẹp màu đồng bắt sáng ngay bên dưới góc túi ngực."
+    ],
+    details: [
+      ["A glimpse as you reach",
+        "Một thoáng màu khi đưa tay",
+        "With your arm at your side, very little of the facing shows. Reach across a table for a glass and the underside of the sleeve comes into view. Try this in front of a mirror with a swatch tucked inside the sleeve before choosing the second colour.",
+        "Khi bạn buông tay, chỉ một phần nhỏ của nẹp lộ ra. Thử với lấy ly nước bên kia bàn, bạn sẽ thấy mặt trong tay áo. Trước khi chọn màu phối, hãy nhờ thợ ghim một mảnh vải mẫu vào trong cửa tay rồi thử động tác này trước gương."],
+      ["If you like to turn the sleeve up",
+        "Nếu bạn thường xắn tay áo",
+        "Fold the sleeve once to the depth you like. The tailor can mark that fold and check the width around your upper arm. A narrow turn leaves the pocket button as the main accent. A deeper one brings a band of colour alongside the pocket.",
+        "Hãy xắn tay áo một nếp theo ý thích để thợ đánh dấu và kiểm tra độ rộng quanh bắp tay. Khi nếp xắn nhỏ, chiếc khuy túi vẫn là điểm nhấn. Xắn cao hơn một chút sẽ để lộ một dải màu cạnh túi ngực."]
+    ],
+    related: ["/san-pham/so-mi-mau-dong-co-dung/", "/san-pham/so-mi-mau-man-dam-co-dung/", "/san-pham/so-mi-xanh-nhat-tay-ngan/cua-tay-va-do-ru/", "/dich-vu/so-mi-may-do/so-mi-tay-ngan/"],
+    photoCollectionHeading: ["Inside the copper and plum sleeves", "Mặt trong tay áo màu đồng và màu mận"],
+    photos: [
+      ["/media/2026/12/st-tailor-copper-shirt-short-sleeve-dark-facing.webp",
+        "A dark facing shows inside the short sleeve of a copper shirt, beside a patch pocket with a burgundy button.",
+        "Nẹp sẫm màu lộ bên trong cửa tay ngắn của sơ mi màu đồng, cạnh túi đắp có khuy đỏ rượu vang."],
+      ["/media/2026/12/st-tailor-plum-shirt-copper-facing-and-pocket-edge.webp",
+        "Copper fabric peeks out below the plum sleeve, next to the side seam and below the rounded pocket corner.",
+        "Vải màu đồng lộ dưới cửa tay áo màu mận, ngay cạnh đường sườn và thấp hơn góc túi bo tròn."]
+    ]
+  },
+  {
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/nep-vai-khi-nang-tay/",
+    section: "client-work",
+    album: "fit-in-motion",
+    labels: ["Two jackets with arms raised", "Nếp áo khi hai người bạn nâng tay"],
+    title: "Shoulder and Sleeve Movement at a Suit Fitting | S.T Tailor",
+    description: "Two friends try on ivory and charcoal suits in Ho Chi Minh City. See how a raised arm changes a sleeve and how the back of a jacket moves when taking a photo.",
+    summary: [
+      "One friend gives a thumbs-up. The other leans sideways to take his picture. At this fitting, we could see both the inside of a bent elbow and the way a jacket moves across the shoulder blades.",
+      "Một người giơ ngón tay cái, người kia nghiêng mình để chụp ảnh cho bạn. Trong buổi thử này, chúng tôi có dịp quan sát cả nếp vải trong khuỷu tay lẫn cách thân sau dịch chuyển theo hai bả vai."
+    ],
+    details: [
+      ["A wristwatch comes into view",
+        "Khi đồng hồ lộ ra",
+        "On the ivory jacket, a few small folds gather inside the left elbow and the cuff draws back from the watch. Wear your own watch to a fitting. Lower your arm slowly and notice whether the sleeve clears the case or catches on it.",
+        "Khi khách co tay trái, tay áo màu ngà tạo vài nếp nhỏ ở khuỷu và cửa tay lùi lên, để lộ đồng hồ. Bạn hãy đeo chiếc đồng hồ thường dùng khi thử suit. Từ từ hạ tay để xem cửa tay áo có trượt qua mặt đồng hồ hay vướng lại."],
+      ["Both hands on the phone",
+        "Khi cầm điện thoại bằng hai tay",
+        "On the charcoal jacket, folds run across the back as the shoulders come forward. Put the phone down and let your arms hang. If the folds stay in place, show the tailor where they sit and describe any pull you felt while framing the picture.",
+        "Trên áo xám than, những nếp ngang xuất hiện ở lưng khi hai vai đưa ra trước. Hãy đặt điện thoại xuống và buông lỏng hai tay. Nếu nếp vải vẫn còn, bạn có thể chỉ cho thợ vị trí ấy và nói rõ chỗ nào bị căng khi căn khung hình."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/buoi-thu-suit-navy/tay-ao-khi-co-khuyu/", "/cam-nang-may-do/kiem-tra-phom-suit/"],
+    photoCollectionHeading: ["The portrait and the photographer", "Người trong ảnh và người cầm máy"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-jacket-one-arm-raised-at-fitting.webp",
+        "A smiling client raises his left arm in an ivory jacket worn open over a pale blue shirt, with the other arm relaxed.",
+        "Khách mỉm cười và nâng tay trái, tay phải buông tự nhiên. Áo khoác màu ngà để mở, bên trong là sơ mi xanh nhạt."],
+      ["/media/2026/12/st-tailor-charcoal-jacket-shoulder-folds-taking-photo.webp",
+        "Horizontal folds form across the back of a charcoal jacket as the wearer leans to one side with a phone in both hands.",
+        "Những nếp ngang hiện trên lưng áo khoác xám than khi người mặc nghiêng sang một bên, hai tay cầm điện thoại."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-xam-ve-chu-k/do-nghieng-cua-tui-nguc/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["The slope of a grey breast pocket", "Độ nghiêng của túi ngực áo khoác xám"],
+    title: "The Curved Breast Pocket on a Grey Jacket | S.T Tailor",
+    description: "Follow the curve of a grey jacket’s breast pocket from lapel to sleeve. Compare it with the hip pocket and try a pocket square before choosing the slope.",
+    summary: [
+      "The grey lapel covers the inner end of the breast pocket. The exposed edge dips slightly in the middle, then rises towards the sleeve. The hip pocket below follows a much flatter line.",
+      "Ve áo xám che đầu trong của túi ngực. Phần miệng túi lộ ra hơi võng ở giữa rồi chếch lên phía tay áo. Bên dưới, miệng túi hông gần như nằm ngang."
+    ],
+    details: [
+      ["Look at the pocket without a square",
+        "Quan sát túi khi chưa cài khăn",
+        "The strip of cloth that finishes this pocket is called a welt. Here it is cut from the same grey cloth as the jacket. In the close view, a fine line of light along its upper edge makes the curve easy to follow.",
+        "Phần vải viền miệng túi được may bằng chính vải xám của thân áo. Ở góc nhìn gần, một đường sáng mảnh chạy dọc mép trên của viền túi, giúp bạn thấy rõ độ cong của đường cắt."],
+      ["Try a straight fold",
+        "Thử gấp khăn thành đường thẳng",
+        "Slide a neatly folded white handkerchief into the pocket. With the top edge level, more white may show near the centre than at the outer corner. At a fitting, a strip of folded cloth pinned to the chest lets you compare two slopes before the tailor cuts the opening.",
+        "Đặt khăn trắng gấp phẳng vào túi. Nếu mép khăn nằm ngang, phần trắng lộ ra ở giữa có thể rộng hơn ở góc ngoài. Khi thử áo, thợ có thể ghim một dải vải gấp lên ngực để bạn so sánh hai độ nghiêng trước khi rạch miệng túi."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-ve-chu-k/", "/san-pham/ao-khoac-xam-ve-chu-k/tui-hong-va-khuy-ao/", "/du-an/phoi-khan-tui-nguc/hai-dau-mieng-tui-nguc/", "/cam-nang-may-do/chon-tui-ao-khoac/"],
+    photoCollectionHeading: ["From the lapel to the outer pocket corner", "Từ ve áo đến góc ngoài miệng túi"],
+    photos: [
+      ["/media/2026/12/st-tailor-grey-jacket-breast-welt-and-hip-pocket.webp",
+        "The breast pocket rises towards the sleeve above a nearly horizontal hip pocket on a grey jacket with notch lapels.",
+        "Túi ngực chếch lên phía tay áo, bên dưới là miệng túi hông gần như nằm ngang trên áo khoác xám ve chữ K."],
+      ["/media/2026/12/st-tailor-grey-breast-pocket-curved-top-and-notch.webp",
+        "Close view of the gently curved upper edge of a grey breast pocket below the lapel buttonhole and white collar.",
+        "Cận cảnh mép trên hơi cong của túi ngực màu xám, phía dưới khuyết ve áo và cổ sơ mi trắng."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-do-tham-hoa-tiet/van-vai-duoi-anh-sang-nghieng/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["Crimson swirls in side light", "Vân xoáy đỏ thẫm dưới ánh sáng xiên"],
+    title: "A Crimson Patterned Shirt in Side Light | S.T Tailor",
+    description: "See how the dark rings on a crimson dress shirt change in side light. Use the sleeve and shirt front to judge a patterned fabric for an evening event.",
+    summary: [
+      "The same dark rings look quite different on the sleeve and the chest of this crimson shirt. A narrow strip of light runs down the sleeve. Across the wider front, several rings come into view together.",
+      "Cùng là những vòng vân sẫm màu nhưng hoa văn trên tay và thân trước của chiếc sơ mi đỏ thẫm hiện lên khác nhau. Một vệt sáng hẹp chạy dọc tay áo. Trên mảng ngực rộng hơn, bạn thấy rõ nhiều vòng vân cùng lúc."
+    ],
+    details: [
+      ["Drape the cloth over your arm",
+        "Vắt thử vải lên cánh tay",
+        "To judge a large pattern, ask to see enough cloth for a complete repeat. Let part of it hang straight and drape the rest over your forearm. Turn towards a window. You can see which lines remain distinct as the fabric curves away from the light.",
+        "Với hoa văn lớn, hãy xem một đoạn vải đủ rộng để thấy trọn một lần lặp của họa tiết. Thả thẳng một phần, vắt phần còn lại lên cẳng tay rồi xoay về phía cửa sổ. Bạn sẽ thấy những đường vân nào vẫn rõ khi mặt vải cong dần về phía khuất sáng."],
+      ["Try it under evening light",
+        "Xem màu dưới đèn buổi tối",
+        "If you plan to wear the shirt to dinner, look at the sample under a warm lamp with your jacket beside it. Hold the lapels over the cloth. The small area left visible between them may show only a single swirl, while the sleeve reveals a longer stretch of the pattern when you take the jacket off.",
+        "Nếu định mặc sơ mi đi tiệc tối, hãy đặt mẫu vải cạnh áo khoác dưới ánh đèn vàng. Khép hai ve áo lên trên mẫu. Khoảng hở giữa hai ve có thể chỉ để lộ một vòng xoáy. Khi cởi áo khoác, bạn sẽ thấy cả dải hoa văn chạy dọc tay sơ mi."]
+    ],
+    related: ["/san-pham/so-mi-do-tham-hoa-tiet/", "/san-pham/so-mi-do-tham-hoa-tiet/nep-khuy-va-van-xoay/", "/san-pham/so-mi-do-tham-hoa-tiet/hoa-van-tu-vai-den-mang-set/", "/du-an/so-mi-do-tham-va-xanh-co-vit-khi-mac/vi-tri-mang-hoa-tiet-tren-than-ao/"],
+    photoCollectionHeading: ["A narrow highlight and a wider pattern", "Vệt sáng trên tay và mảng vân trên thân áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-crimson-shirt-sidelight-sleeve-and-front.webp",
+        "Light falls along a crimson shirt sleeve and picks out dark rings across the front, down to the uneven folds at the hem.",
+        "Ánh sáng chạy dọc tay sơ mi đỏ thẫm, làm nổi những vòng sẫm màu từ thân trước xuống các nếp rủ ở lai áo."],
+      ["/media/2026/12/st-tailor-crimson-shirt-dark-rings-beside-placket.webp",
+        "Dark concentric lines run beside a red button and widen across a brighter fold in the front of the shirt.",
+        "Những đường đồng tâm sẫm màu chạy bên cạnh khuy đỏ, mở rộng trên nếp vải bắt sáng ở thân trước sơ mi."]
+    ]
+  },
+  {
     route: "/san-pham/suit-navy-hai-hang-khuy/khoang-mo-chu-v-truoc-nguc/",
     section: "suits-and-jackets",
     album: "suits",

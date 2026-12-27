@@ -567,7 +567,7 @@ if (toggle && nav) {
       // A touch translated to a mouse click can have a positive mouse ID
       // and no sourceCapabilities. Every fresh primary press above resets
       // the intent, so only a pending close can consume that click.
-      event?.detail > 0
+        event?.detail > 0 || event?.pointerType === "mouse"
     );
     closingPointer = undefined;
     // Some mobile browsers send an extra compatibility click with no
