@@ -87,6 +87,101 @@ const listingThumbnails = new Map([
 
 export const showcaseEntries = [
   illustratedStudy({
+    route: "/san-pham/ao-khoac-mau-o-liu/chon-khuy-cung-mau-hay-tuong-phan/",
+    section: "suits-and-jackets",
+    labels: ["Buttons for a pale olive jacket", "Chọn khuy cho áo khoác xanh ô liu nhạt"],
+    title: "Matching or Contrasting Buttons on an Olive Jacket | S.T Tailor",
+    description: "Compare a tonal fastening with a darker button on pale olive cloth. See the finished jacket close up and decide how much contrast to carry to the cuffs.",
+    summary: [
+      "On this pale olive jacket the button almost disappears into the front. The eye goes first to the dotted tie, then to the curved ends of the pocket flaps. A dark button would draw attention down towards the waist.",
+      "Chiếc khuy gần như hòa vào thân áo khoác xanh ô liu nhạt. Nhìn từ trước, bạn dễ chú ý đến cà vạt chấm bi rồi mới thấy hai góc bo tròn trên nắp túi. Nếu đổi sang khuy sẫm, điểm nhấn sẽ chuyển xuống eo."
+    ],
+    views: [
+      ["khuy-va-nap-tui", "/media/2026/12/st-tailor-pale-olive-button-and-pocket.webp", "/media/2026/12/st-tailor-pale-olive-shoulder-and-dotted-tie.webp"],
+      ["ao-khoac-mau-o-liu", "pale-olive-jacket-on-showroom-form"]
+    ],
+    details: [
+      ["Pin two samples at the waist", "Ướm hai mẫu khuy ở eo",
+        "At the showroom, ask to see one button close to the cloth colour and one in dark brown. Hold each in turn over the fastening and step away from the mirror. A polished rim can catch more light than the centre, so turn slightly before choosing.",
+        "Tại nhà may, bạn có thể chọn thử một chiếc khuy gần màu vải và một chiếc nâu đậm. Lần lượt đặt từng chiếc vào vị trí cài áo rồi lùi ra xa gương. Viền khuy bóng có thể bắt sáng hơn lòng khuy, nên hãy xoay người một chút để xem cả hai góc."],
+      ["Compare a row at the wrist", "Xem cả hàng khuy ở cổ tay",
+        "A single dark button at the waist can look discreet. Several together on a pale sleeve read as a stripe. Lay the smaller buttons side by side on the swatch and place your shirt cuff beside them. If you like the colour but find the reflections distracting, try a matt finish.",
+        "Một chiếc khuy sẫm ở eo có thể trông khá nhẹ nhàng. Khi xếp liền nhau trên tay áo sáng màu, cả hàng khuy lại tạo thành một vệt đậm. Hãy đặt các khuy nhỏ lên mẫu vải, cạnh măng sét sơ mi. Nếu ưng màu nhưng thấy khuy quá bóng, bạn có thể thử loại có bề mặt mờ."]
+    ],
+    related: ["/cam-nang-may-do/chon-khuy-ao-khoac/", "/san-pham/ao-khoac-mau-o-liu/phoi-so-mi-va-ca-vat/"]
+  }),
+  illustratedStudy({
+    route: "/san-pham/dam-quan-mau-vang-kem/do-chong-vat-khi-buoc-len-bac/",
+    section: "womenswear",
+    labels: ["Walking up steps in a wrap dress", "Thử độ chồng vạt đầm khi lên bậc"],
+    title: "Checking the Overlap of a Champagne Wrap Dress | S.T Tailor",
+    description: "See the crossing fronts on a champagne wrap dress and learn how to check the skirt overlap on a step, in a chair and with your preferred shoes.",
+    summary: [
+      "The long diagonal on this champagne dress starts at the neckline and ends at a knot just off centre. Below the knot, one panel of the skirt lies over the other. A step up shows how much of that overlap stays in place.",
+      "Trên chiếc đầm màu vàng kem, đường chéo chạy từ cổ áo đến nút buộc hơi lệch giữa eo. Bên dưới nút buộc, vạt ngoài phủ lên vạt trong. Khi bước lên một bậc, bạn sẽ thấy hai vạt còn chồng lên nhau bao nhiêu."
+    ],
+    views: [
+      ["dam-quan-mau-vang-kem", "/media/2026/12/st-tailor-champagne-wrap-dress.webp"]
+    ],
+    details: [
+      ["Try both legs", "Thử bước lên bằng từng chân",
+        "Tie the waist where you find it comfortable. In the shoes you plan to wear, take a normal step up and pause. Try again with the other foot leading. The leg nearer the free edge can lift the outer panel a little higher. Show us where you would like the edge to fall.",
+        "Buộc đai ở vị trí bạn thấy thoải mái. Mang đôi giày định đi cùng đầm, bước lên một bậc như thường ngày rồi dừng lại. Đổi chân và thử lần nữa. Chân gần mép vạt rời có thể nâng vạt ngoài lên cao hơn một chút. Bạn hãy chỉ cho thợ vị trí mình muốn mép vạt dừng lại."],
+      ["Leave room to sit", "Chừa độ rộng khi ngồi",
+        "Sit down without holding the skirt closed. If you keep reaching for the hem, ask the tailor to pin a deeper overlap for comparison. Check the neckline again before settling on the tie position. Pulling the knot tighter can change both the neckline and the way the skirt hangs.",
+        "Ngồi xuống và để hai vạt rơi tự nhiên. Nếu cứ phải đưa tay giữ lai đầm, bạn hãy nhờ thợ ghim thử cho hai vạt chồng sâu hơn. Trước khi chốt vị trí dây buộc, hãy xem lại phần cổ. Thắt dây chặt hơn có thể làm thay đổi cả độ mở cổ lẫn dáng rủ của chân đầm."]
+    ],
+    related: ["/cam-nang-may-do/thu-dam-va-chan-vay/", "/dich-vu/trang-phuc-nu/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/thu-suit-xanh-la-dam/thu-tui-quan-voi-chum-chia-khoa/",
+    section: "fittings",
+    labels: ["A trouser pocket for everyday keys", "Thử túi quần với chùm chìa khóa"],
+    title: "Trouser Pocket Depth at a Green Suit Fitting | S.T Tailor",
+    description: "Follow the crease of a deep green suit from hip to knee. Try your keys in a side pocket and check the opening, depth and position when seated.",
+    summary: [
+      "In the side view of this deep green suit, the jacket opens just enough to let a hand reach the trouser pocket. For a pocket you use every day, bring the things that will go inside it. Even a small key ring can change the line of the leg.",
+      "Nhìn nghiêng, vạt áo suit xanh lá đậm mở vừa đủ để khách đưa tay vào túi quần. Khi thử quần, bạn có thể mang theo những vật thường để trong túi. Chỉ một chùm chìa khóa nhỏ cũng có thể làm thay đổi đường nét của ống quần."
+    ],
+    views: [
+      ["nhin-nghieng-khi-bo-tay-vao-tui", "/media/2026/12/st-tailor-green-jacket-open-at-hip.webp"],
+      ["tu-tui-quan-den-dau-goi", "/media/2026/12/st-tailor-green-trouser-crease-at-side.webp", "/media/2026/12/st-tailor-deep-green-trousers-from-pocket-to-knee.webp"]
+    ],
+    details: [
+      ["Follow the crease from the front", "Nhìn đường ly từ phía trước",
+        "Start with an empty pocket and let the leg hang freely. Put your keys on the side you normally use and walk a few paces. If the ring swings across the crease, show the tailor where it settles. Moving the bottom of the pocket bag a little towards the side seam can help keep the weight off the front.",
+        "Để túi trống và đứng thả lỏng. Bỏ chìa khóa vào bên túi bạn hay dùng rồi đi vài bước. Nếu khoen chìa khóa đung đưa qua đường ly, hãy chỉ cho thợ xem nó dừng ở đâu. Đưa đáy lót túi về phía đường sườn một chút có thể giúp chìa khóa bớt kéo căng thân trước."],
+      ["Reach in from a chair", "Lấy chìa khóa khi đang ngồi",
+        "Sit down, take out the keys and put them back. If the opening catches your knuckles, check its angle with the tailor. If the keys press into your thigh, try a different depth. These are two separate adjustments, so it helps to say which part of the movement feels awkward.",
+        "Ngồi xuống, lấy chìa khóa ra rồi bỏ lại vào túi. Nếu các khớp ngón tay vướng vào miệng túi, hãy cùng thợ xem lại độ xéo. Nếu chìa khóa cấn vào đùi, hãy thử thay đổi độ sâu của túi. Đây là hai vị trí chỉnh khác nhau nên bạn cứ nói rõ mình thấy vướng ở động tác nào."]
+    ],
+    related: ["/dich-vu/quan-tay-may-do/", "/cham-soc-khach-hang/thu-do-khi-ngoi/"]
+  }),
+  illustratedStudy({
+    route: "/du-an/so-mi-xanh-o-liu-khi-mac/lop-lot-tui-quan-mau-nga/",
+    section: "client-work",
+    labels: ["Pocket linings under ivory trousers", "Lót túi cho quần màu ngà"],
+    title: "Choosing a Pocket Lining for Ivory Trousers | S.T Tailor",
+    description: "See ivory trousers worn with an olive shirt. Compare lining samples in daylight and check where the pocket edges show through light trouser cloth.",
+    summary: [
+      "A dark belt separates the olive shirt from the ivory trousers in this outdoor portrait. Below the belt, a second, subtler line can appear on pale trousers where the pocket lining ends. You can check for it while the cloth is still on the table.",
+      "Trong ảnh chụp ngoài trời, chiếc thắt lưng sẫm màu nằm giữa sơ mi xanh ô liu và quần màu ngà. Với vải quần sáng màu, đôi khi còn thấy một đường mờ ở chỗ kết thúc lớp lót túi. Bạn có thể kiểm tra ngay từ lúc chọn vải."
+    ],
+    views: [
+      ["so-mi-xanh-o-liu-khi-mac", "olive-shirt-ivory-trousers-front", "olive-shirt-yoke-and-back-drape"],
+      ["dia-quan-va-mieng-tui-xeo", "/media/2026/12/st-tailor-side-pocket-and-back-welt-on-silver-grey-trousers.webp"]
+    ],
+    details: [
+      ["Use one layer of trouser cloth", "Thử dưới một lớp vải quần",
+        "Lay a white lining and a warmer shade under a single layer of the ivory cloth. Leave a strip of cloth uncovered between them and hold the samples against your leg near a window. The least visible sample may surprise you. Try the same comparison under the lights where you usually dress.",
+        "Đặt hai mẫu lót, một trắng và một có sắc ấm hơn, dưới một lớp vải màu ngà. Chừa một khoảng không lót ở giữa rồi áp vải lên đùi gần cửa sổ. Mẫu ít lộ nhất có thể khác với màu bạn nghĩ lúc đầu. Hãy so lại dưới ánh đèn quen thuộc khi thay đồ."],
+      ["Check the edge as well as the colour", "Xem cả đường viền lẫn màu lót",
+        "The silver-grey trousers in the close view show how near the side pocket sits to the back welt. At your own fitting, turn sideways and sit. A narrow ridge along the bottom of the pocket may come from the folded seam. Ask to feel the edge before changing the colour of the lining.",
+        "Ảnh cận chiếc quần xám bạc cho thấy miệng túi bên nằm gần viền túi sau đến đâu. Khi thử quần, bạn hãy xoay nghiêng rồi ngồi xuống. Nếu thấy một gờ nhỏ chạy theo đáy túi, nguyên nhân có thể là mép đường may gập lại. Hãy sờ thử mép túi trước khi quyết định đổi màu lót."]
+    ],
+    related: ["/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/quan-tay-may-do/"]
+  }),
+  illustratedStudy({
     route: "/san-pham/so-mi-mau-dong-co-dung/chon-tui-nguc-co-khuy/",
     section: "shirts-and-trousers",
     labels: ["A buttoned pocket on a copper shirt", "Túi ngực cài khuy trên sơ mi màu đồng"],

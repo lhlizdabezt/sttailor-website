@@ -19,6 +19,18 @@ if (showroomMap) {
   // page and the directions links remain independent of fullscreen support.
   const mapPanel = showroomMap.closest("#st-showroom-map");
   if (mapPanel) {
+    // Have the street sign ready as visitors read the map. Leave later
+    // frames lazy, and keep the native fallback for pages without JS.
+    const sign = document.querySelector(".st-showcase--visit img");
+    if (sign && "IntersectionObserver" in window && !navigator.connection?.saveData) {
+      const nearDirections = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        nearDirections.disconnect();
+        sign.fetchPriority = "auto";
+        sign.loading = "eager";
+      }, { rootMargin: "0px 0px 240px" });
+      nearDirections.observe(mapPanel);
+    }
     const revealPin = () => {
       // During the first parse Edge may not have resolved :target yet.
       if (location.hash && mapPanel.contains(document.getElementById(location.hash.slice(1)))) loadPin();
@@ -531,19 +543,14 @@ if (toggle && nav) {
   // Pressing the X expresses a close action. If a focus or viewport
   // change dismisses the panel before pointerup, don't reopen it on click.
   let closingPointer;
+  const fadingOut = () => mobile.matches && !isOpen() && (
+    nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
+      (animation.pending || animation.playState === "running")) ||
+    Number(window.getComputedStyle?.(nav).opacity) > 0
+  );
   toggle.addEventListener("pointerdown", event => {
     if (!event.isPrimary || (event.button != null && event.button !== 0)) return;
-    // A quick second tap can land on the X while it is still fading.
-    // Only treat a visible exit transition as part of that dismissal.
-    // A new tap after the panel disappears works without a timer.
-    // Some WebKit versions expose the fade without a CSSTransition.
-    // Check the rendered layer only on a tap, never on scroll or resize.
-    const fading = mobile.matches && !isOpen() && (
-      nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
-        (animation.pending || animation.playState === "running")) ||
-      Number(window.getComputedStyle?.(nav).opacity) > 0
-    );
-    closingPointer = isOpen() || fading ? event.pointerId : undefined;
+    closingPointer = isOpen() || fadingOut() ? event.pointerId : undefined;
   });
   // Cancelling a second touch must not change the first finger's intent.
   toggle.addEventListener("pointercancel", event => {
@@ -563,7 +570,12 @@ if (toggle && nav) {
       event?.detail > 0
     );
     closingPointer = undefined;
-    if (!close || isOpen()) setOpen(!isOpen(), nav.contains(document.activeElement));
+    // Some mobile browsers send an extra compatibility click with no
+    // second pointerdown. Guard only the visible exit, with no timeout
+    // on a fresh activation or an assistive keyboard click.
+    const touch = event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents;
+    if ((close && !isOpen()) || (touch && fadingOut())) return;
+    setOpen(!isOpen(), nav.contains(document.activeElement));
   });
   // Collapse before the browser freezes a history entry. A pageshow-only
   // reset lets the old expanded panel paint briefly on a swipe back.

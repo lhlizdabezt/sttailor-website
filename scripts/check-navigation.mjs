@@ -130,6 +130,23 @@ test("a remapped touch click on the fading close icon cannot open a second panel
   }
 });
 
+test("a second compatibility click during dismissal cannot reopen the menu", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press();
+  menu.open({ pointerType: "touch", pointerId: 4 });
+  menu.nav.getAnimations = () => [{ transitionProperty: "opacity", playState: "running" }];
+  menu.open({ detail: 1, sourceCapabilities: { firesTouchEvents: true } });
+  menu.open({ detail: 0, pointerType: "touch" });
+  assert.equal(menu.nav.inert, true);
+  menu.open({ detail: 0 });
+  assert.equal(menu.nav.inert, false);
+  menu.open();
+  menu.nav.getAnimations = () => [];
+  menu.open({ detail: 1, pointerType: "touch" });
+  assert.equal(menu.nav.inert, false);
+});
+
 test("a remapped mouse click without device capabilities still closes once", () => {
   const menu = navigation(true);
   menu.open();

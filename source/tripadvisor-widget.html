@@ -598,7 +598,8 @@
         <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options" aria-describedby="st-review-local">
         <p id="st-review-local">Type a few letters of each word in any order, with or without accents. Your search stays on this device.<span lang="vi">Bạn có thể gõ vài chữ cái đầu của mỗi từ theo thứ tự bất kỳ, có dấu hoặc không dấu. Từ khóa chỉ được xử lý trên thiết bị của bạn.</span></p>
         <div class="st-review-lookup__actions">
-          <button type="button" data-review-find>Show first match<span lang="vi">Đến kết quả đầu tiên</span></button>
+          <button type="button" data-review-browse aria-controls="st-review-options" aria-expanded="false">Browse all titles<span lang="vi">Xem tất cả tiêu đề</span></button>
+          <button type="button" data-review-find hidden>Show first match<span lang="vi">Đến kết quả đầu tiên</span></button>
           <button type="button" data-review-reset hidden>Clear search<span lang="vi">Xóa từ khóa</span></button>
         </div>
         <p role="status" aria-atomic="true"></p>

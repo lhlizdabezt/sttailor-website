@@ -158,6 +158,9 @@ const titleQuery = widget.querySelector("#st-review-query");
 const titleFeedback = widget.querySelector(".st-review-lookup [role=status]");
 const titleOptions = widget.querySelector("[data-review-options]");
 const resetTitle = widget.querySelector("[data-review-reset]");
+const browseTitles = widget.querySelector("[data-review-browse]");
+const firstMatch = widget.querySelector("[data-review-find]");
+let browsingTitles = false;
 let choicesShown = [];
 function noReviewMatch() {
   titleFeedback.textContent = "No matching title in this preview. Try a shorter phrase.";
@@ -170,8 +173,14 @@ let composingTitle = false;
 function showTitleOptions() {
   if (composingTitle) return;
   const query = titleQuery.value.trim();
+  if (query) browsingTitles = false;
+  browseTitles.hidden = Boolean(query);
+  browseTitles.setAttribute("aria-expanded", String(browsingTitles));
+  firstMatch.hidden = !query;
   resetTitle.hidden = !titleQuery.value;
-  const matches = query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
+  const matches = browsingTitles
+    ? availableReviewLinks().map(link => ({ link, positions: [] }))
+    : query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
   const choices = matches.map(match => match.link);
   if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
@@ -201,7 +210,10 @@ function showTitleOptions() {
     return button;
   }));
   titleFeedback.replaceChildren();
-  if (choices.length === 1) {
+  if (browsingTitles) {
+    titleFeedback.textContent = "Choose a title to see the review above.";
+    addVietnameseLabel(titleFeedback, "Chọn một tiêu đề để xem bài đánh giá ở phía trên.");
+  } else if (choices.length === 1) {
     titleFeedback.textContent = "Select the matching title to see it above.";
     addVietnameseLabel(titleFeedback, "Chọn tiêu đề bên dưới để xem bài tương ứng ở phía trên.");
   } else if (choices.length) {
@@ -234,8 +246,13 @@ function jumpToTitle() {
   if (match) return focusReviewTitle(match);
   noReviewMatch();
 }
-widget.querySelector("[data-review-find]").addEventListener("click", jumpToTitle);
+firstMatch.addEventListener("click", jumpToTitle);
+browseTitles.addEventListener("click", () => {
+  browsingTitles = !browsingTitles;
+  showTitleOptions();
+});
 resetTitle.addEventListener("click", () => {
+  browsingTitles = false;
   titleQuery.value = "";
   titleFeedback.replaceChildren();
   showTitleOptions();
@@ -757,7 +774,7 @@ function updateWidget() {
     else reviewList.removeAttribute("aria-describedby");
   }
   widget.toggleAttribute("data-review-shortcuts", reviewLinks.length > 1);
-  if (titleQuery.value) showTitleOptions();
+  if (titleQuery.value || browsingTitles) showTitleOptions();
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");
   if (listingSummary) {

@@ -1,5 +1,72 @@
 const studies = [
   {
+    route: "/san-pham/jumpsuit-mau-nga-tui-dap/duong-eo-va-ong-quan/",
+    section: "womenswear",
+    album: "womenswear",
+    labels: ["The waist and hem of an ivory jumpsuit", "Đường eo và gấu quần của jumpsuit màu ngà"],
+    title: "Fitting the Waist and Hem of an Ivory Jumpsuit | S.T Tailor",
+    description: "See the waist tabs and long legs of an ivory jumpsuit at S.T Tailor. Try the waist sitting and standing before choosing a hem length with your shoes.",
+    summary: [
+      "A small metal ring hangs from the waist of this ivory jumpsuit. Just below it, the pocket lies flat against the leg. The full-length view shows how far the cloth falls from that pocket to the hem.",
+      "Một chiếc khoen kim loại nhỏ rủ xuống từ đường eo của bộ jumpsuit màu ngà. Ngay dưới khoen là túi đắp nằm phẳng trên ống quần. Trong ảnh toàn thân, bạn có thể nhìn theo nếp vải từ mép túi xuống tận gấu quần."
+    ],
+    details: [
+      ["Settle the waist before pinning the hem",
+        "Chỉnh eo trước khi ghim gấu quần",
+        "At the fitting, let the side tabs hang loose. Sit on a chair, then stand without pulling the trouser legs down. If the waist stays higher on one side, show the tailor where the pocket now sits. A small change at the waist can lift the hem on the same side.",
+        "Khi thử đồ, hãy để hai dải vải bên eo buông tự nhiên. Ngồi xuống ghế rồi đứng dậy, giữ nguyên hai ống quần. Nếu một bên eo vẫn cao hơn, hãy chỉ cho thợ may vị trí túi bên đó. Chỉ cần đường eo nhích lên một chút, gấu quần cùng bên cũng có thể bị kéo cao."],
+      ["Try the length on a step",
+        "Thử bước lên một bậc thềm",
+        "Put on the shoes you will wear with the jumpsuit. Have the tailor pin both hems and walk a few paces. Step up once, then back down. Look at the front of the shoe as you lift your foot and the back of the heel when you set it down.",
+        "Hãy mang đôi giày bạn định phối với jumpsuit. Sau khi thợ may ghim hai bên gấu quần, bạn đi vài bước rồi bước lên và xuống một bậc thềm. Quan sát mép ống phía trước khi nhấc chân và phần gấu sau khi đặt gót xuống."]
+    ],
+    related: ["/san-pham/jumpsuit-mau-nga-tui-dap/", "/san-pham/jumpsuit-mau-nga-tui-dap/chon-kich-thuoc-tui-nguc/", "/du-an/thu-quan-ong-rong-nu/", "/dich-vu/quan-tay-may-do/quan-tay-nu/"],
+    photoCollectionHeading: ["From the waist tab to the hem", "Từ dải vải bên eo đến gấu quần"],
+    photos: [
+      ["/media/2026/12/st-tailor-ivory-jumpsuit-from-collar-to-hem.webp",
+        "An ivory jumpsuit on a dress form with the sleeves tied at the chest and long trouser legs falling to the base.",
+        "Toàn cảnh bộ jumpsuit màu ngà trên ma-nơ-canh, hai tay áo buộc trước ngực, hai ống quần dài buông thẳng."],
+      ["/media/2026/12/st-tailor-ivory-jumpsuit-waist-and-side-tab.webp",
+        "A narrow tab with a metal ring hangs from the waist of the ivory jumpsuit over a hip pocket.",
+        "Dải vải hẹp đính khoen kim loại rủ từ đường eo bộ jumpsuit màu ngà phủ lên túi hông."]
+    ]
+  },
+  {
+    route: "/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/van-ve-ao-va-nhan-vai/",
+    section: "suits-and-jackets",
+    album: "jacket-linings",
+    labels: ["Reading a cloth label inside a navy jacket", "Đọc nhãn vải bên trong áo khoác navy"],
+    title: "A Navy Jacket, Its Lapel Weave and Cloth Label | S.T Tailor",
+    description: "Look inside a navy jacket at S.T Tailor in Ho Chi Minh City. Compare the fine lapel weave with the lining and use the cloth label to begin a swatch search.",
+    summary: [
+      "The navy cloth looks almost plain beside a geometric tie. At the breast pocket, tiny rows of thread come into focus. Inside the jacket, an ivory label marked DRAPE sits against the dark, swirling pattern of the lining.",
+      "Đặt cạnh cà vạt họa tiết hình học, vải áo navy trông gần như trơn. Nhìn gần túi ngực, bạn sẽ thấy từng hàng sợi nhỏ trên ve áo. Bên trong, nhãn màu ngà có chữ DRAPE nổi bật trên nền lót dệt vân xoáy sẫm màu."
+    ],
+    details: [
+      ["Bring two photographs to the cloth table",
+        "Hai tấm ảnh để chọn vải",
+        "If you like the cloth of a jacket you already own, photograph the label straight on. Take a second picture of the lapel in daylight, close enough to see the weave. The label gives us a name to look for. The lapel shows the surface you want to match.",
+        "Nếu thích chất vải của một chiếc áo đang mặc, bạn hãy chụp thẳng vào nhãn vải. Chụp thêm ve áo dưới ánh sáng ban ngày, đủ gần để thấy vân dệt. Tên trên nhãn giúp nhà may tra sổ mẫu. Ảnh ve áo cho thấy bề mặt vải bạn muốn tìm."],
+      ["Compare the swatch on a fold",
+        "So mẫu vải khi gấp lại",
+        "Lay the swatch across the jacket front. Fold back one corner at the angle of the lapel and turn towards the window. Compare the colour on the flat part first, then the sheen on the fold. For fibre content and weight, check the reference for that particular swatch.",
+        "Đặt mẫu vải lên thân trước áo khoác. Gấp một góc mẫu theo độ nghiêng của ve áo rồi xoay về phía cửa sổ. So màu trên phần trải phẳng trước, sau đó nhìn độ bóng ở nếp gấp. Để biết thành phần sợi và định lượng, hãy đối chiếu thông số theo đúng mã mẫu."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/", "/san-pham/ao-khoac-navy-tui-trong-vien-hoa-van/duong-vien-va-van-xoay/", "/chon-vai-may-do/doc-thong-tin-mau-vai/", "/du-an/chon-vai-cung-khach/ghi-lai-ma-hai-mau-vai/"],
+    photoCollectionHeading: ["The jacket front, lapel and woven label", "Thân trước, ve áo và nhãn dệt"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-with-pink-stripes-and-geometric-tie.webp",
+        "A navy lapel borders fine pink shirt stripes and a tie patterned with small blue, orange and gold blocks.",
+        "Bên ve áo navy là nền sơ mi sọc hồng mảnh và cà vạt có những ô nhỏ màu xanh, cam và vàng."],
+      ["/media/2026/12/st-tailor-navy-lapel-weave-and-gold-pocket-square.webp",
+        "A fingertip rests on the fine navy lapel weave alongside the welt and a point of the gold pocket square.",
+        "Đầu ngón tay đặt trên mặt ve áo navy dệt mịn, cạnh viền túi ngực và một góc khăn màu vàng."],
+      ["/media/2026/12/st-tailor-drape-cloth-label-on-dark-swirled-lining.webp",
+        "An ivory cloth label marked DRAPE is stitched to dark swirls inside the navy jacket beside a pink striped shirt.",
+        "Nhãn vải màu ngà có chữ DRAPE được may trên nền lót vân xoáy sẫm màu, cạnh sơ mi sọc hồng."]
+    ]
+  },
+  {
     route: "/san-pham/so-mi-mau-dong-co-dung/",
     section: "shirts-and-trousers",
     album: "shirts-trousers",
