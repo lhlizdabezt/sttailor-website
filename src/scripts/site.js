@@ -522,6 +522,7 @@ if (toggle && nav) {
   const mobile = window.matchMedia("(max-width: 980px)");
   const editable = (target) => target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
   const isOpen = () => nav.classList.contains("is-open");
+  const needsTabGuard = !("inert" in nav);
   let lastLayout;
 
   const setOpen = (open, returnFocus = false) => {
@@ -531,6 +532,11 @@ if (toggle && nav) {
     // Keep the CSS state on older WebKit even when HTMLElement.inert
     // isn't implemented. Never revert to desktop labels during fade-out.
     nav.toggleAttribute("inert", mobile.matches && !open);
+    // Older WebKit can still tab into links while visibility fades out.
+    // Restore tab order before moving focus on open or resize.
+    if (needsTabGuard) {
+      for (const link of links) link.tabIndex = mobile.matches && !open ? -1 : 0;
+    }
     // A short landscape panel may have been scrolled to its last link.
     // Reset only on entry, keeping the outgoing frame still on close.
     if (open && mobile.matches) nav.scrollTop = 0;

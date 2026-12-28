@@ -5,6 +5,19 @@ import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../src/scripts/site.js", import.meta.url), "utf8");
 
+test("without native inert, closing removes phone links from the tab order until reopening or resizing", () => {
+  const menu = navigation(true);
+  const order = () => [menu.link.tabIndex, menu.other.tabIndex];
+  assert.deepEqual(order(), [-1, -1]);
+  menu.open();
+  assert.deepEqual(order(), [0, 0]);
+  menu.press();
+  menu.open({ detail: 1 });
+  assert.deepEqual(order(), [-1, -1]);
+  menu.resize(false);
+  assert.deepEqual(order(), [0, 0]);
+});
+
 function navigation(mobile, opacity = "0") {
   const listeners = {};
   const classes = new Set();

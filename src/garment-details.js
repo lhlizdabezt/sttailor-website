@@ -1,5 +1,69 @@
 const studies = [
   {
+    route: "/du-an/phoi-khan-tui-nguc/do-tuong-phan-cua-khan-va-khuy-ao/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Contrast at the pocket and cuff", "Độ tương phản của khăn túi ngực và khuy tay áo"],
+    title: "Pocket Squares and Cuff Buttons on Suit Jackets | S.T Tailor",
+    description: "Compare a gold pocket square on dark cloth with four dark buttons on a mauve sleeve. See how to judge contrast at a suit fitting in Ho Chi Minh City.",
+    summary: [
+      "From across the room, the gold folds above the pocket catch the eye first. Up close, you can pick out the pattern in the square and the grain of the jacket. The same change in distance helps when choosing cuff buttons.",
+      "Từ phía bên kia phòng, bạn dễ nhận ra những nếp khăn vàng nhô lên khỏi túi ngực. Lại gần, bạn mới thấy rõ hoa văn trên khăn và vân dệt của áo khoác. Khi chọn khuy tay áo, bạn cũng có thể thử nhìn từ hai khoảng cách này."
+    ],
+    details: [
+      ["Two points above a curved pocket",
+        "Hai nếp khăn trên miệng túi cong",
+        "The left fold lies almost flat. The narrower fold beside it turns towards the light, bringing out the pattern. Try turning just one corner of your square and check the reflection in a mirror at arm’s length.",
+        "Nếp khăn bên trái gần như phẳng. Nếp hẹp hơn bên cạnh hơi nghiêng về phía ánh sáng nên hoa văn hiện rõ. Bạn thử xoay nhẹ một góc khăn rồi soi gương ở khoảng cách một sải tay."],
+      ["Four buttons against mauve",
+        "Bốn chiếc khuy trên nền tím hồng",
+        "On the navy sleeve, the dark buttons almost disappear. On the mauve sleeve, you can count all four at a glance. Ask to see a row of buttons laid on your cloth before choosing a colour. A single sample can make the contrast seem slight.",
+        "Trên tay áo xanh navy, hàng khuy sẫm gần như hòa vào nền vải. Trên tay áo tím hồng, bạn có thể đếm ngay đủ bốn chiếc. Hãy nhờ thợ xếp cả hàng khuy lên vải trước khi chọn màu. Nếu chỉ đặt một chiếc, độ tương phản có thể trông nhẹ hơn."]
+    ],
+    related: ["/du-an/phoi-khan-tui-nguc/", "/du-an/phoi-khan-tui-nguc/chinh-do-cao-cua-khan-vang/", "/cam-nang-may-do/phu-kien-cho-suit/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["Gold on dark cloth and dark buttons on mauve", "Khăn vàng trên vải sẫm và khuy tối màu trên vải tím hồng"],
+    photos: [
+      ["/media/2026/12/st-tailor-gold-pocket-square-two-points-over-woven-welt.webp",
+        "Two pointed folds of a gold pocket square rise above the curved welt of a dark jacket with a pronounced weave.",
+        "Hai nếp gấp nhọn của khăn vàng nhô lên trên đường viền cong của túi ngực áo khoác sẫm màu, nổi rõ vân dệt."],
+      ["/media/2026/12/st-tailor-dark-cuff-buttons-on-mauve-and-navy-sleeves.webp",
+        "A row of dark buttons stands out on a mauve sleeve beside grey checked and navy jacket cuffs.",
+        "Hàng khuy sẫm màu nổi bật trên tay áo tím hồng, cạnh hai tay áo khoác màu xám kẻ ô và xanh navy."]
+    ]
+  },
+  {
+    route: "/du-an/phoi-giay-voi-suit/chi-tiet-tren-mu-giay/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Metal details on loafers", "Chi tiết kim loại trên mu giày lười"],
+    title: "Fitting Suit Trousers with Metal-Trim Loafers | S.T Tailor",
+    description: "Compare two styles of loafers in the S.T Tailor showroom and see how to check where the front of a trouser hem falls over a metal bar as you walk.",
+    summary: [
+      "A wide gold bar spans each brown loafer. On the black pair, a slim bar sits between two small loops. At a trouser fitting, both details give you a clear point of reference for the front hem.",
+      "Trên đôi giày lười nâu, thanh kim loại màu vàng bản rộng nằm ngang mu giày. Ở đôi màu đen, một thanh mảnh nối hai vòng nhỏ. Khi thử quần tây, bạn có thể dựa vào những chi tiết này để xem lai quần phía trước rơi đến đâu."
+    ],
+    details: [
+      ["How much of the bar shows?",
+        "Bạn muốn để lộ bao nhiêu phần thanh ngang?",
+        "With the trousers pinned, look down at the brown shoes, then check the full-length mirror. The angle changes how much of the gold you see. Ask the tailor to pin one leg a little shorter so you can compare both lengths in the mirror.",
+        "Sau khi thợ ghim lai quần, bạn hãy nhìn xuống đôi giày nâu rồi nhìn vào gương toàn thân. Ở mỗi góc nhìn, phần kim loại màu vàng lộ ra nhiều ít khác nhau. Hãy nhờ thợ ghim một bên ống ngắn hơn một chút để so sánh hai độ dài trong gương."],
+      ["A few steps in the fitting room",
+        "Đi vài bước trong phòng thử",
+        "On the black pair, watch the ends of the bar as you walk. If the hem catches on a loop, show the tailor where the cloth gathers. Try a wider opening as well as a shorter hem before deciding which line you prefer.",
+        "Với đôi giày đen, hãy để ý hai đầu thanh ngang khi bước đi. Nếu lai quần mắc vào vòng kim loại, bạn chỉ cho thợ chỗ vải bị dồn lại. Thử nới rộng cửa ống rồi thử rút ngắn lai để xem bạn thích dáng nào hơn."]
+    ],
+    related: ["/du-an/phoi-giay-voi-suit/", "/du-an/phoi-giay-voi-suit/mu-giay-va-lai-quan/", "/du-an/phoi-giay-voi-suit/chon-do-rong-ong-quan-theo-dang-giay/", "/du-an/thu-lai-quan-voi-giay/"],
+    photoCollectionHeading: ["Two widths of metal trim", "Hai kiểu thanh ngang trên mu giày"],
+    photos: [
+      ["/media/2026/12/st-tailor-gold-tone-bars-and-stitching-on-brown-loafers.webp",
+        "Wide gold-tone fittings span the insteps of dark brown loafers with stitching around the toes.",
+        "Hai thanh kim loại màu vàng bản rộng vắt ngang mu giày lười nâu sẫm, với đường chỉ chạy quanh mũi giày."],
+      ["/media/2026/12/st-tailor-black-loafers-slim-metal-bars-beside-brown-lace-ups.webp",
+        "Black loafers with narrow silver-tone bars sit beside a pair of brown lace-ups on a pale showroom plinth.",
+        "Đôi giày lười đen có thanh kim loại mảnh màu bạc trên mu giày, đặt cạnh đôi giày nâu buộc dây trên bệ sáng màu."]
+    ]
+  },
+  {
     route: "/du-an/phom-ao-khoac/duong-may-giua-lung-va-duong-chiet-than-truoc/",
     section: "craft-and-style",
     album: "jacket-craft",
