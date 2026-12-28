@@ -36,6 +36,32 @@ function reviewWords(text) {
   return { exact, folded: exact.map(foldReviewWord) };
 }
 
+// Search common tailoring terms across the two languages. Only a whole
+// query can request a translation, and marked syllables must match exactly.
+// Keep the provider's spelling and highlight its words in the original title.
+const reviewTranslations = [
+  ["shirt", "sơ mi"], ["jacket", "áo khoác"], ["dress", "đầm"],
+  ["skirt", "chân váy"], ["trouser", "quần tây"], ["fitting", "thử đồ"],
+  ["alteration", "sửa đồ"], ["silk", "lụa"], ["tailor", "nhà may"]
+];
+
+function translatedTitleTerms(words) {
+  for (const [english, vietnamese] of reviewTranslations) {
+    const phrase = vietnamese.split(" ");
+    if (words.length === 1 && reviewSubject(words[0]) === english) return phrase;
+    if (words.length === phrase.length && words.every((word, i) =>
+      word === phrase[i] || word === foldReviewWord(phrase[i]))) return [english];
+  }
+}
+
+// Limit translations to complete, consecutive words. In particular, “shirt”
+// must not be suggested for “sơ” alone, or “đậm” for “đầm”.
+function translatedPositions(terms, translated) {
+  const start = terms.exact.findIndex((_, i) => translated.every((word, j) =>
+    word === terms.exact[i + j] || word === reviewSubject(terms.exact[i + j] ?? "")));
+  return start < 0 ? null : translated.map((_, i) => start + i);
+}
+
 // Compare complete clothing terms only after checking the visitor's own
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
@@ -80,10 +106,13 @@ function rankReviewTitles(choices, text, allowReordering = false) {
   const termOrder = allowReordering ? [...words.keys()].sort((a, b) =>
     Number(fields[b] === "exact") - Number(fields[a] === "exact")
   ) : [];
+  const translated = allowReordering && translatedTitleTerms(words);
   const results = [];
   for (const link of choices) {
     const terms = reviewTerms.get(link);
-    if (!terms || words.length > terms.exact.length) continue;
+    if (!terms) continue;
+    // A two-word Vietnamese query can refer to a one-word English title.
+    if (!translated && words.length > terms.exact.length) continue;
     const at = (index, word) => terms[fields[word]][index];
     // In the search field, prefer an exact title, then complete words,
     // then prefixes. A query such as “fit suit” should find “The fit of
@@ -126,6 +155,10 @@ function rankReviewTitles(choices, text, allowReordering = false) {
     if (!match && allowReordering) {
       const positions = unorderedPositions(terms, words, fields, termOrder, "subject");
       if (positions) match = { link, rank: 9, positions };
+    }
+    if (!match && translated) {
+      const positions = translatedPositions(terms, translated);
+      if (positions) match = { link, rank: 10, positions };
     }
     if (match) results.push(match);
   }

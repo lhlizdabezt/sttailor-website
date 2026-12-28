@@ -1,5 +1,69 @@
 const studies = [
   {
+    route: "/du-an/phom-ao-khoac/duong-may-giua-lung-va-duong-chiet-than-truoc/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["A back seam and a front dart", "Đường may giữa lưng và đường chiết thân trước"],
+    title: "Centre Back Seam and Front Dart on a Suit Jacket | S.T Tailor",
+    description: "See how a centre seam joins the back of a suit jacket and a dart shapes the front above the pocket. Compare the two at a fitting in Ho Chi Minh City.",
+    summary: [
+      "Two fine lines in dark cloth do different jobs. Below the collar, a seam joins the two halves of the back. At the hip pocket, a dart takes up a little cloth from the front so the jacket can follow the waist.",
+      "Hai đường may mảnh trên nền vải sẫm màu có tác dụng khác nhau. Dưới chân cổ áo, đường may giữa lưng nối hai nửa thân sau. Phía trên túi hông, đường chiết thu bớt vải ở thân trước để áo ôm theo eo."
+    ],
+    details: [
+      ["Where the collar meets the back",
+        "Chỗ chân cổ áo gặp đường giữa lưng",
+        "Look at the junction just below the collar. The horizontal seam curves around the neck. The vertical one gives the tailor a place to adjust the shape of the back. At a fitting, let your shoulders settle before looking in the rear mirror.",
+        "Ngay dưới cổ áo, đường may ngang uốn theo vòng cổ. Dọc đường may giữa lưng, thợ may có thể gia giảm độ ôm của thân sau. Khi thử áo, bạn hãy thả lỏng vai rồi quan sát lưng áo qua gương phía sau."],
+      ["Why the dart fades into the chest",
+        "Vì sao đường chiết mờ dần về phía ngực",
+        "Start at the pocket and follow the line upwards. The amount of cloth taken in decreases towards the tip of the dart, leaving room across the chest. To see how much shape you like, ask to compare two waist settings with the jacket buttoned.",
+        "Từ miệng túi nhìn lên, phần vải được thu vào hẹp dần đến đầu đường chiết, chừa độ rộng cho ngực áo. Bạn có thể nhờ thợ ghim thử hai mức ôm eo rồi cài khuy áo để so sánh."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/phom-ao-khoac/duong-may-o-eo-lung-ao/", "/du-an/duong-cat-va-chi-tiet-may/duong-chiet-va-tui-vien-doi/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["Two lines in dark cloth", "Hai đường may trên nền vải sẫm màu"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-centre-seam-meeting-collar-band.webp",
+        "The centre seam of a dark jacket meets the curved lower edge of the collar and runs down the back beside the right shoulder.",
+        "Đường may giữa lưng áo khoác sẫm màu bắt đầu ở chân cổ áo, bên phải là phần vai cong nhẹ."],
+      ["/media/2026/12/st-tailor-dark-jacket-front-dart-to-slanting-pocket-edge.webp",
+        "A long dart tapers towards the chest and widens at the sloping pocket edge beside a dark jacket sleeve.",
+        "Bên cạnh tay áo khoác sẫm màu, đường chiết thân trước thu nhỏ dần từ miệng túi nghiêng lên phía ngực."]
+    ]
+  },
+  {
+    route: "/du-an/khong-gian-trung-bay-le-thanh-ton/tu-moc-ao-den-ma-no-canh/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["From hanger to dress form", "Từ móc áo đến ma-nơ-canh"],
+    title: "Comparing Clothes on Hangers and Dress Forms | S.T Tailor",
+    description: "Compare an embroidered dress and a pleated shirt on the showroom rail, then see how a dress form helps you judge the position of a motif before a fitting.",
+    summary: [
+      "On the rail at S.T Tailor, the brass post separates a peach dress from a white evening shirt. The lines of the pleats are easy to follow. The leaves on the dress are harder to see because a fold hides part of the embroidery.",
+      "Trên giá treo tại S.T Tailor, một trụ đồng ngăn giữa chiếc đầm màu đào và sơ mi lễ phục trắng. Từng nếp ly trên sơ mi hiện rõ, còn trên đầm, một nếp vải che khuất một phần cành lá thêu."
+    ],
+    details: [
+      ["A fold on the hanger",
+        "Nếp vải khi treo trên móc",
+        "A hanger supports the shoulders and lets the cloth fall freely below them. If a detail catches your eye, ask to see the front spread out. A small leaf near the sleeve may belong to a branch that reaches much further across the bodice.",
+        "Móc áo đỡ hai vai, để phần vải bên dưới buông tự nhiên. Nếu thích một chi tiết trên đầm, bạn hãy nhờ trải thân trước ra xem. Chiếc lá nhỏ gần tay áo có thể nằm trên một cành thêu trải rộng qua phần ngực."],
+      ["Placing a motif on a curve",
+        "Đặt họa tiết theo đường cong thân áo",
+        "A dress form supports the cloth at the bust and hip as well as the shoulder. Try laying a paper outline of the motif against the form and look from the side. At your fitting, let your arm rest at your side and see how much of the pattern it covers.",
+        "Ma-nơ-canh đỡ vải ở cả vai, ngực và hông. Hãy thử đặt mẫu họa tiết cắt bằng giấy lên ma-nơ-canh rồi nhìn nghiêng. Khi thử đầm, bạn buông tay dọc thân người để xem cánh tay che đi bao nhiêu phần họa tiết."]
+    ],
+    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/", "/san-pham/dam-mau-dao-theu-la/", "/san-pham/so-mi-le-phuc-xep-ly/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["A showroom rail and a dress form", "Giá treo và ma-nơ-canh trong phòng trưng bày"],
+    photos: [
+      ["/media/2026/12/st-tailor-peach-dress-sleeve-beside-pleated-shirt-on-hangers.webp",
+        "A brass upright divides the short sleeve of an embroidered peach dress from a white evening shirt with a pleated front.",
+        "Thanh đứng bằng đồng nằm giữa tay ngắn của chiếc đầm thêu màu đào và thân trước xếp ly của chiếc sơ mi lễ phục trắng."],
+      ["/media/2026/12/st-tailor-white-dress-form-shoulders-waist-and-hips.webp",
+        "An uncovered white dress form stands against a speckled wall, with a shadow tracing the shoulder, waist and hip.",
+        "Bóng ma-nơ-canh trắng in lên bức tường lấm tấm phía sau, hiện rõ đường cong từ vai qua eo xuống hông."]
+    ]
+  },
+  {
     route: "/san-pham/suit-xanh-la-dam-ca-ro-min/duong-ke-ngang-o-tui-va-ghi-le/",
     section: "suits-and-jackets",
     album: "fitting",

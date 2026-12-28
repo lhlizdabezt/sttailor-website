@@ -2696,7 +2696,11 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 
 [Public access without sign-in / Truy cập không cần đăng nhập](https://sttailor.com/auth.md)
 
-[Showroom, photograph and Client Care guides / Hướng dẫn đến nhà may, tìm ảnh và tra cứu dịch vụ chăm sóc khách hàng](https://sttailor.com${skillIndexPath})
+[Showroom, photographs, cloth and Client Care / Đường đến nhà may, hình ảnh, chất liệu và chăm sóc khách hàng](https://sttailor.com${skillIndexPath})
+
+For a fitting, check [how to visit](https://sttailor.com/lien-he/) and [starting prices](https://sttailor.com/bang-gia/). Compare [finished garments](https://sttailor.com/san-pham/) with [client fittings and projects](https://sttailor.com/du-an/). A photograph shows the cut and finish. Check the swatch reference for fibre content and origin.
+
+Trước buổi thử đồ, bạn có thể xem [đường đến nhà may](https://sttailor.com/lien-he/) và [bảng giá tham khảo](https://sttailor.com/bang-gia/). Hãy đối chiếu [trang phục đã hoàn thiện](https://sttailor.com/san-pham/) với [hình ảnh thử đồ và các dự án](https://sttailor.com/du-an/) để chọn phom dáng. Khi cần biết thành phần sợi và xuất xứ, hãy tra theo mã mẫu vải.
 
 [Guide and API directory / Danh mục hướng dẫn và API](https://sttailor.com${ardPath}) · [Website access for personal agents / Quyền truy cập trang web dành cho trợ lý cá nhân](https://sttailor.com${poppyPath})
 

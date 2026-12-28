@@ -29,6 +29,18 @@ test("each catalogue preserves its sections and separates matching covers across
   }
 });
 
+test("the Gallery recognises tailoring terms without merging different lapel shapes", async () => {
+  const captions = ["Notched lapels on a dinner jacket", "Peak lapel on a pinstriped waistcoat"];
+  const tool = setup(async () => ({ ok: true, json: async () => ({
+    photos: captions.map((en, i) => ({ url: url.replace(/f$/, String(i)), caption: { en, vi: "Ve áo" } }))
+  }) }));
+  for (const [query, index] of [["notch lapel tux", 0], ["peaked lapels", 1], ["pin stripe gilet", 1]]) {
+    const { photos } = await tool.execute({ query });
+    assert.equal(photos.length, 1);
+    assert.equal(photos[0].url, url.replace(/f$/, String(index)));
+  }
+});
+
 test("photo lookup associates an approved local original and dimensions with its caption", async () => {
   const image = "https://sttailor.com/media/2026/12/navy-sleeve.webp";
   for (const [src, width, accepted] of [[image, 1200, true], [image, -1, false],

@@ -12386,7 +12386,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #f0dfb4, #fff6d9 24%, #f8ebc6 50%, #fdf3d9 80%, #f0dfb4);
+  --st-silk: linear-gradient(108deg, #efdeb2, #fff7df 22%, #f8ebc6 52%, #fcf3d6 82%, #efdeb2);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -12484,7 +12484,7 @@ main { display: block; width: 100%; overflow: hidden; }
 .st-site-frame .st-site-header :is(.st-site-brand, .st-nav-toggle, .st-site-nav a):focus-visible { outline: 2px solid #731b32 !important; outline-offset: 2px !important; }
 .st-site-frame .st-site-header a.st-site-brand:focus-visible { outline-offset: -4px !important; }
 .st-nav-toggle { display: none; border: 1px solid #80572f; border-radius: 0; color: #481826; cursor: pointer; }
-.st-nav-toggle i { display: block; width: 22px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+.st-nav-toggle i { display: block; width: 22px; height: 2px; margin: 4px auto; background: currentColor; }
 
 .st-nav-toggle[aria-expanded="true"] i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .st-nav-toggle[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
@@ -13782,11 +13782,10 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   .st-nav-toggle i:nth-child(2) { transform: scaleX(.72); }
   /* Keep the middle stroke clear of the two diagonals as the X closes. */
   .st-nav-toggle[aria-expanded="true"] i:nth-child(2) { transform: scaleX(0); }
-  .st-nav-toggle:active { background-color: #f1dfb7; }
-  .st-nav-toggle[aria-expanded="true"] {
-    background-color: #f6dfb1;
-    border-color: #683047;
-    box-shadow: inset 0 0 0 3px #f6dfb1, inset 0 0 0 4px #966338;
+  .st-nav-toggle:is(:active, [aria-expanded="true"]) {
+    background-color: #f3dfb7;
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 3px #f3dfb7, inset 0 0 0 4px #966338;
   }
   .st-site-nav {
     position: absolute !important;
@@ -13805,7 +13804,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(166deg, #fff6d9, #f8ebc6 70%, #f0dfb4);
+    background: linear-gradient(160deg, #fff7df, #f8ebc6 72%, #efdeb2);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -15130,10 +15129,10 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .22vw, 1.25rem);
-  --st-payment-ink: #601c34;
-  --st-payment-gold: #794f22;
-  --st-payment-paper: #fff9ec;
-  --st-payment-highlight: #f5e1b4;
+  --st-payment-ink: #661832;
+  --st-payment-gold: #855b2e;
+  --st-payment-paper: #fffaf0;
+  --st-payment-highlight: #f8e8bd;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653180;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
@@ -15235,9 +15234,6 @@ html body #main-content .st-payment-topics a.st-showcase__action {
    row, including when one translation needs another line. */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 531px) {
-    html body #main-content :is(.st-payment-help__links, .st-payment-topics ul) {
-      grid-auto-rows: auto;
-    }
     html body #main-content .st-payment-topics li,
     html body #main-content .st-payment-topics a.st-showcase__action,
     html body #main-content .st-payment-help__links a {
@@ -15391,6 +15387,7 @@ html body #main-content .st-payment-page--focused [lang="vi"] {
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   display: inline-block;
+  min-height: 24px;
   max-inline-size: calc(100% - .6em);
   font: inherit !important;
   font-weight: 600 !important;
@@ -15401,10 +15398,8 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   -webkit-text-fill-color: currentColor !important;
   text-decoration: underline solid currentColor .065em !important;
   text-underline-offset: .21em;
-  padding-inline: .21em;
-  -webkit-box-decoration-break: clone;
+  padding-inline: .3em;
   text-decoration-skip-ink: auto;
-  box-decoration-break: clone;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:is(:hover,:focus-visible,:active) {
   background: var(--st-payment-highlight) !important;
@@ -15620,7 +15615,7 @@ html body #main-content .st-payment-library__links a:is(:hover, :focus-visible):
   color: var(--st-payment-ink);
 }
 html body #main-content .st-payment-library__links a:active { transition: none; }
-html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid #622436 !important; outline-offset: 3px; }
+html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid var(--st-payment-ink) !important; outline-offset: 3px; }
 
 html body #main-content .st-payment-methods__action {
   background: var(--st-payment-ink) !important;
@@ -15648,7 +15643,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible) {
-  --st-payment-ink: #411429;
+  --st-payment-ink: #461226;
   outline: 1px solid var(--st-payment-gold);
   outline-offset: 3px;
 }
@@ -16764,7 +16759,7 @@ html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview figcaption .st-f
   height: 100%;
   text-wrap: balance;
 }
-html body #main-content :is(#st-showroom-arrival, .st-payment-page--focused [id]) {
+html body #main-content :is(#st-showroom-arrival, .st-lux-provenance__record-item[id], .st-payment-page--focused [id]) {
   scroll-margin-block-start: 120px;
 }
 html body .st-footer-v7.st-footer-v8 .st-footer-v7__map-preview .st-footer-v7__map [lang="vi"] {
@@ -16880,6 +16875,7 @@ html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lu
 html body #main-content .st-lux-page.st-lux-about .st-about-hero__details .st-lux-actions {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: 1fr;
   gap: 10px !important;
   align-items: stretch !important;
   margin-block-start: 22px !important;
