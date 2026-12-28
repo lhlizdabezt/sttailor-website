@@ -498,6 +498,20 @@ test("the directory finds packing, storage and refund guidance by need", () => {
   }
 });
 
+test("a delayed tap on the X after rotation leaves the desktop bar closed and usable", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press();
+  menu.resize(false);
+  menu.open({ detail: 1, pointerType: "touch", pointerId: 4 });
+  assert.equal(menu.classes.has("is-open"), false);
+  assert.equal(menu.nav.inert, false);
+  menu.resize(true);
+  assert.equal(menu.nav.inert, true);
+  menu.open();
+  assert.equal(menu.classes.has("is-open"), true);
+});
+
 test("horizontal navigation follows the five-link bar without intercepting vertical scrolling", () => {
   for (const mobile of [false, true]) {
     const menu = navigation(mobile);

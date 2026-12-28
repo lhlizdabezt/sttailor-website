@@ -1,5 +1,37 @@
 const studies = [
   {
+    route: "/san-pham/suit-navy-hai-hang-khuy/tu-nap-tui-den-gau-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Jacket length below the hip pocket", "Chiều dài áo từ nắp túi đến gấu"],
+    title: "Navy Suit Jacket Length from Pocket to Hem | S.T Tailor",
+    description: "Compare the pocket flap, sleeve and hem of a navy double-breasted jacket. See how to judge a shorter length at a fitting in Ho Chi Minh City.",
+    summary: [
+      "On this navy double-breasted jacket, the rounded corner of the pocket flap sits well above the hem. Shorten the jacket and the pocket looks lower, even though it stays in exactly the same place.",
+      "Trên chiếc áo khoác navy hai hàng khuy này, từ góc bo tròn của nắp túi đến gấu áo còn một khoảng vải khá rộng. Nếu lên gấu, bạn sẽ thấy túi có vẻ thấp hơn dù vị trí may túi vẫn như cũ."
+    ],
+    details: [
+      ["Try a shorter hem in the mirror",
+        "Thử chiều dài mới trước gương",
+        "At your fitting, ask the tailor to turn up one side of the hem and pin it. Fasten the jacket at the waist and look straight ahead. Compare the space beneath each pocket, then check how much of the trouser leg you can see on each side.",
+        "Khi thử áo, bạn hãy nhờ thợ gấp gấu một bên lên rồi ghim lại. Cài khuy ngang eo và nhìn thẳng vào gương. So sánh khoảng vải dưới hai nắp túi và xem phần ống quần lộ ra ở hai bên chênh nhau bao nhiêu."],
+      ["Check the sleeve separately",
+        "Xem riêng chiều dài tay áo",
+        "The pink shirt cuff at the wrist makes the end of the navy sleeve easy to find. Keep your arms relaxed while the tailor unpins the hem. The shirt cuff still shows by the same amount, but the sleeve now looks shorter against the longer front.",
+        "Phần măng sét sọc hồng nhạt giúp bạn dễ nhận ra điểm cuối của tay áo navy. Hãy thả lỏng hai tay khi thợ tháo ghim ở gấu áo. Độ lộ của măng sét không đổi, nhưng khi vạt trước dài trở lại, tay áo trông ngắn hơn."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/san-pham/suit-navy-hai-hang-khuy/mat-duoi-nap-tui/", "/du-an/phom-ao-khoac/khoang-ho-giua-tay-ao-va-tui-hong/", "/cam-nang-may-do/chon-tui-ao-khoac/"],
+    photoCollectionHeading: ["Two views of the same pocket flap", "Cùng một nắp túi qua hai góc nhìn"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-flap-to-hem-beside-pink-shirt-cuff.webp",
+        "A pink striped shirt cuff shows beside the navy jacket hem, below a curved pocket flap and a horizontal buttonhole.",
+        "Măng sét sơ mi sọc hồng lộ bên gấu áo khoác navy, phía dưới nắp túi bo góc và khuyết áo nằm ngang."],
+      ["/media/2026/12/st-tailor-navy-jacket-from-shoulder-to-pocket-flap.webp",
+        "A narrow gap separates the hanging sleeve from the shaped waist of a navy jacket above the hip pocket.",
+        "Một khoảng hở nhỏ giữa tay áo buông thẳng và phần eo ôm nhẹ của áo khoác navy, ngay trên túi hông."]
+    ]
+  },
+  {
     route: "/du-an/phoi-khan-tui-nguc/do-tuong-phan-cua-khan-va-khuy-ao/",
     section: "craft-and-style",
     album: "jacket-craft",

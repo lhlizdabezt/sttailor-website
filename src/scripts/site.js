@@ -568,6 +568,12 @@ if (toggle && nav) {
     // A browser may deliver a compatibility mouse click after touch
     // with a new pointer ID. A keyboard activation remains independent.
     const pointer = event?.detail > 0 || Boolean(event?.pointerType) || event?.sourceCapabilities?.firesTouchEvents;
+    // A tap can finish after rotation, before the media query callback.
+    // Do not apply phone state to the desktop bar.
+    if (pointer && !mobile.matches) {
+      closingPointer = undefined;
+      return;
+    }
     const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
     closingPointer = undefined;
     // Some mobile browsers send an extra compatibility click with no
