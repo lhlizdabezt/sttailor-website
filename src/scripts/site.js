@@ -561,19 +561,12 @@ if (toggle && nav) {
     // devices also report zero clicks, but supply the matching touch.
     // A browser may deliver a compatibility mouse click after touch
     // with a new pointer ID. A keyboard activation remains independent.
-    const close = closingPointer !== undefined && (
-      event?.pointerId === closingPointer ||
-      event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents ||
-      // A touch translated to a mouse click can have a positive mouse ID
-      // and no sourceCapabilities. Every fresh primary press above resets
-      // the intent, so only a pending close can consume that click.
-        event?.detail > 0 || event?.pointerType === "mouse"
-    );
+    const pointer = event?.detail > 0 || Boolean(event?.pointerType) || event?.sourceCapabilities?.firesTouchEvents;
+    const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
     closingPointer = undefined;
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
     // on a fresh activation or an assistive keyboard click.
-    const pointer = event?.detail > 0 || event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents;
     if ((close && !isOpen()) || (pointer && fadingOut())) return;
     setOpen(!isOpen(), nav.contains(document.activeElement));
   });

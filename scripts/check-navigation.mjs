@@ -171,6 +171,20 @@ test("a compatibility mouse click with no second pointerdown cannot reverse a vi
   assert.equal(menu.nav.inert, false);
 });
 
+test("a zero-count pen or mouse click during the exit cannot reopen the phone menu", () => {
+  for (const pointerType of ["mouse", "pen"]) {
+    const menu = navigation(true);
+    menu.open();
+    menu.press();
+    menu.open({ pointerType, detail: 1 });
+    menu.nav.getAnimations = () => [{ transitionProperty: "opacity", pending: true }];
+    menu.open({ pointerType, detail: 0 });
+    assert.equal(menu.nav.inert, true);
+    menu.open({ pointerType: "", detail: 0 });
+    assert.equal(menu.nav.inert, false);
+  }
+});
+
 test("a remapped mouse click without device capabilities still closes once", () => {
   const menu = navigation(true);
   menu.open();

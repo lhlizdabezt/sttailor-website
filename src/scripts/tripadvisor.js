@@ -297,7 +297,8 @@ titleQuery.addEventListener("keydown", event => {
   jumpToTitle();
 });
 titleOptions.addEventListener("keydown", event => {
-  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (composingTitle || event.isComposing || event.altKey || event.metaKey || event.shiftKey ||
+      (event.ctrlKey && event.key !== "Backspace")) return;
   if (event.key === "/") {
     event.preventDefault();
     titleQuery.focus();
@@ -312,13 +313,16 @@ titleOptions.addEventListener("keydown", event => {
     const characters = graphemes
       ? [...graphemes.segment(titleQuery.value)].map(part => part.segment)
       : [...titleQuery.value.normalize("NFC")];
-    titleQuery.value = characters.slice(0, -1).join("");
+    titleQuery.value = event.ctrlKey
+      ? titleQuery.value.trimEnd().replace(/\S+$/u, "")
+      : characters.slice(0, -1).join("");
     showTitleOptions();
     return;
   }
-  if (event.key === "Home" || event.key === "End") {
+  if (["Home", "End", "PageUp", "PageDown"].includes(event.key)) {
     event.preventDefault();
-    (event.key === "Home" ? titleOptions.firstElementChild : titleOptions.lastElementChild)?.focus();
+    const first = event.key === "Home" || event.key === "PageUp";
+    (first ? titleOptions.firstElementChild : titleOptions.lastElementChild)?.focus();
     return;
   }
   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;

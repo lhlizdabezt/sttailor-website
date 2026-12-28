@@ -1,5 +1,133 @@
 const studies = [
   {
+    route: "/san-pham/suit-xanh-la-dam-ca-ro-min/duong-ke-ngang-o-tui-va-ghi-le/",
+    section: "suits-and-jackets",
+    album: "fitting",
+    labels: ["Fine checks at the pocket and waistcoat", "Đường kẻ ngang ở túi áo và ghi lê"],
+    title: "Fine Checks on a Green Three-Piece Suit | S.T Tailor",
+    description: "See how fine checks curve at the waist on a deep green three-piece suit, from the dart above the pocket to the buttons on the waistcoat.",
+    summary: [
+      "From across the room this suit looks almost plain. At the waist, fine pale lines cross the deep green cloth. The pocket gives the eye a longer line to follow, while the waistcoat buttons divide the checks into shorter sections.",
+      "Nhìn từ xa, bộ suit này trông gần như trơn màu. Đến gần, bạn sẽ thấy những đường kẻ mảnh, nhạt màu chạy ngang eo trên nền xanh lá đậm. Miệng túi tạo một đường dài, còn hàng khuy ghi lê ngắt các ô kẻ thành từng đoạn ngắn."
+    ],
+    details: [
+      ["Follow a line down to the pocket",
+        "Nhìn theo đường chiết xuống miệng túi",
+        "Look for the narrow dart above the jacket pocket. The tailor takes in a little cloth along this line to shape the waist. A horizontal check can change direction here. Put your arms at your sides and look at how the cloth lies between the pocket and the button.",
+        "Ngay trên miệng túi áo khoác có một đường chiết nhỏ. Thợ may thu bớt vải dọc theo đường này để tạo dáng eo nên đường kẻ ngang có thể hơi đổi hướng. Khi thử áo, bạn hãy buông hai tay rồi nhìn xem phần vải giữa túi và khuy áo có nằm êm không."],
+      ["Judge the scale against a button",
+        "So kích thước ô kẻ với chiếc khuy",
+        "Lay two or three waistcoat buttons on a swatch, spaced as you would wear them. A small check may all but disappear between dark buttons. Try a lighter rim, then step back to see whether your eye follows the buttons or the cloth.",
+        "Hãy đặt hai hoặc ba chiếc khuy ghi lê lên mẫu vải, cách nhau như trên áo. Với hàng khuy sẫm màu, ô kẻ nhỏ có thể gần như khuất hẳn. Thử đổi sang khuy có viền sáng rồi lùi lại xem bạn chú ý đến hàng khuy hay vân vải trước."]
+    ],
+    related: ["/san-pham/suit-xanh-la-dam-ca-ro-min/", "/du-an/thu-suit-xanh-la-dam/", "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/chon-ca-ro-cho-ghi-le/", "/cam-nang-may-do/thu-ao-ghi-le/"],
+    photoCollectionHeading: ["The hip pocket and the lower waistcoat buttons", "Túi hông và những chiếc khuy cuối trên ghi lê"],
+    photos: [
+      ["/media/2026/12/st-tailor-green-check-suit-pocket-below-waist-button.webp",
+        "The fine checks of a green jacket curve towards a fastened button above a narrow hip pocket and a bent sleeve.",
+        "Kẻ ô mảnh trên áo khoác xanh lá hơi cong về phía khuy đã cài, bên dưới là túi hông hẹp cạnh tay áo đang gập."],
+      ["/media/2026/12/st-tailor-green-waistcoat-checks-and-two-lower-points.webp",
+        "The two rows of jacket and waistcoat buttons sit beside pale checks above the pointed ends of the green waistcoat.",
+        "Hai hàng khuy áo khoác và ghi lê nằm cạnh những đường kẻ nhạt màu phía trên hai đầu vạt ghi lê xanh lá."]
+    ]
+  },
+  {
+    route: "/du-an/khong-gian-trung-bay-le-thanh-ton/tu-ban-thu-vai-den-gia-so-mi/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["From the cloth table to the shirt rail", "Từ bàn xem vải đến giá sơ mi"],
+    title: "Inside the S.T Tailor Showroom on Le Thanh Ton",
+    description: "Visit S.T Tailor on the first floor at 258 Le Thanh Ton, Ho Chi Minh City. See where to compare cloth, shirts and shoes before a fitting.",
+    summary: [
+      "At the round table, a client can lay out a favourite shirt, a tie and two or three lengths of cloth. The display opposite puts the same choice in perspective. Even a pale pink shirt looks stronger when you see the whole sleeve beside white.",
+      "Tại bàn tròn, khách có thể trải chiếc sơ mi yêu thích, một chiếc cà vạt và vài đoạn vải để so màu. Nhìn sang giá áo đối diện, bạn sẽ dễ hình dung hơn khi mặc. Ngay cả màu hồng phấn cũng rõ hơn khi thấy cả tay áo bên cạnh sơ mi trắng."
+    ],
+    details: [
+      ["Start with a shirt you already wear",
+        "Bắt đầu từ chiếc sơ mi bạn vẫn mặc",
+        "If you have a shirt that works well with your jackets, bring it to the showroom. Turn back one cuff and set it against the cloth samples. A cuff lets you compare the two fabrics in much the same proportion as they will appear at the wrist.",
+        "Nếu có chiếc sơ mi thường phối với áo khoác, bạn hãy mang theo khi đến nhà may. Lật một bên măng sét rồi đặt cạnh từng mẫu vải. Như vậy, bạn có thể so hai màu theo tỷ lệ gần với phần vải sẽ lộ ở cổ tay."],
+      ["Take in the whole outfit",
+        "Nhìn tổng thể bộ đồ",
+        "On the lower rail, a pink shirt hangs next to a pleated white one. The brown loafers on the stand bring a third colour into view. If you are choosing trousers, hold the cloth vertically beside your shoes until it reaches the instep.",
+        "Trên giá dưới, sơ mi hồng treo cạnh sơ mi trắng xếp ly. Đôi giày lười nâu trên bục thêm một sắc màu để bạn cân nhắc. Khi chọn vải may quần, hãy thả dọc một đoạn vải bên đôi giày của mình cho tới ngang mu bàn chân."]
+    ],
+    related: ["/du-an/khong-gian-trung-bay-le-thanh-ton/", "/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/", "/du-an/phoi-giay-voi-suit/", "/lien-he/loi-vao-nha-may/"],
+    photoCollectionHeading: ["A seat by the cloth books and a view of the lower rail", "Chỗ ngồi cạnh kệ mẫu vải và góc nhìn xuống giá sơ mi"],
+    photos: [
+      ["/media/2026/12/st-tailor-showroom-consultation-chairs-opposite-shirt-rail.webp",
+        "A round table and green chairs face the shirt and jacket rails across the first-floor showroom at S.T Tailor.",
+        "Bàn tròn và ghế xanh lá đối diện các giá sơ mi và áo khoác trong phòng trưng bày trên lầu một của S.T Tailor."],
+      ["/media/2026/12/st-tailor-pink-and-pleated-white-shirts-beside-tan-loafers.webp",
+        "A pale pink shirt and a pleated white shirt hang next to a sand jacket, with brown loafers on a low stand to the right.",
+        "Sơ mi hồng nhạt và sơ mi trắng xếp ly treo cạnh áo khoác màu cát. Bên phải là đôi giày lười nâu trên bục thấp."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-le-phuc-xep-ly/chon-than-truoc-xep-ly-hay-tron/",
+    section: "shirts-and-trousers",
+    album: "tuxedo",
+    labels: ["Pleats or a plain shirt front?", "Chọn thân trước xếp ly hay để trơn?"],
+    title: "Pleated or Plain White Evening Shirt | S.T Tailor",
+    description: "Compare the shadow of narrow pleats with a plain white shirt under black lapels. Choose the shirt front and buttons for your next evening fitting.",
+    summary: [
+      "The pleated shirt catches light in narrow bands on either side of the opening. On the plain shirt, three pale buttons catch the light instead. Once a jacket frames the shirt, you see only part of either design.",
+      "Trên sơ mi xếp ly, ánh sáng tạo thành những dải hẹp hai bên nẹp áo. Với sơ mi trơn, ba chiếc khuy sáng màu bắt ánh đèn. Khi khoác áo ngoài, bạn chỉ còn thấy một phần thân trước giữa hai ve áo."
+    ],
+    details: [
+      ["Mark the width between the lapels",
+        "Đo khoảng mở giữa hai ve áo",
+        "Try your evening jacket over a white shirt. At chest height, ask the tailor to mark where each lapel falls. Lay a sample of the pleating across that opening. You can count how many folds would show on each side of the buttons.",
+        "Hãy thử áo khoác dự tiệc bên ngoài sơ mi trắng. Nhờ thợ đánh dấu vị trí hai mép ve ngang ngực rồi đặt mẫu vải xếp ly vào khoảng giữa. Bạn có thể đếm số nếp sẽ lộ ra ở mỗi bên hàng khuy."],
+      ["Check the buttons under a lamp",
+        "Xem khuy áo dưới ánh đèn",
+        "For a plain front, compare a glossy button with a matt one of the same colour. Turn slightly under a lamp. On an otherwise smooth shirt the small reflection can be quite distinct, especially against black lapels.",
+        "Với thân áo trơn, hãy đặt cạnh nhau một khuy bóng và một khuy mờ cùng màu. Xoay nhẹ dưới ánh đèn để so sánh. Trên nền sơ mi phẳng, một đốm sáng nhỏ ở mặt khuy cũng dễ thấy, nhất là giữa hai ve áo đen."]
+    ],
+    related: ["/san-pham/so-mi-le-phuc-xep-ly/", "/san-pham/so-mi-le-phuc-xep-ly/khuy-roi-tren-nep-so-mi/", "/san-pham/so-mi-trang-va-ao-le-phuc-den/", "/san-pham/tuxedo-den-ve-sam/"],
+    photoCollectionHeading: ["Pleats in side light and buttons between the lapels", "Nếp ly dưới ánh sáng xiên và hàng khuy giữa hai ve áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-white-evening-shirt-pleats-against-plain-sleeve.webp",
+        "Narrow pleats run down the white evening shirt beside the smooth sleeve, below a crisp collar point.",
+        "Những nếp ly hẹp chạy dọc sơ mi lễ phục trắng, dưới đầu lá cổ sắc nét và bên cạnh phần tay áo để trơn."],
+      ["/media/2026/12/st-tailor-plain-white-shirt-buttons-framed-by-black-lapels.webp",
+        "Pale buttons run down the plain white shirt front between the tapering black lapels of a suit jacket.",
+        "Hàng khuy sáng màu chạy dọc thân trước sơ mi trắng trơn, giữa hai ve áo khoác đen hẹp dần về phía eo."]
+    ]
+  },
+  {
+    route: "/du-an/thu-vien-vai/so-sac-do-ruou-va-xanh-navy/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["Burgundy beside navy and gold", "Màu đỏ rượu vang bên xanh navy và vàng kim"],
+    title: "Burgundy, Navy and Gold in Formal Tailoring | S.T Tailor",
+    description: "Compare burgundy with navy and patterned gold cloth in the S.T Tailor showroom. Plan a small accent or a wider panel for a formal jacket.",
+    summary: [
+      "The first photograph shows two sleeves in deep shades of red and blue. In the second, a strip of gold draws the eye to the red pattern woven across it. The width of that strip matters as much as the colour.",
+      "Ảnh đầu cho thấy hai tay áo màu đỏ rượu vang và xanh navy. Ở ảnh sau, dải vải vàng kim làm nổi bật những đường hoa văn đỏ trên bề mặt. Độ rộng của dải vải cũng ảnh hưởng đến tổng thể như chính màu sắc của nó."
+    ],
+    details: [
+      ["Compare the shoulders first",
+        "So màu ở đầu vai",
+        "Lay a burgundy swatch over one shoulder and a navy swatch over the other. Turn towards a window. The curve over the upper arm lets you see the colour in light and shade at once. Swap sides before settling on one.",
+        "Đặt mẫu đỏ rượu vang lên một bên vai, mẫu xanh navy lên vai còn lại rồi xoay về phía cửa sổ. Trên đường cong đầu vai, bạn sẽ thấy đồng thời phần bắt sáng và phần khuất sáng. Hãy đổi bên hai mẫu trước khi chọn."],
+      ["How much of the pattern should show?",
+        "Nên để lộ bao nhiêu hoa văn?",
+        "Fold the gold sample to the width of the trim you have in mind. A narrow fold may show a single red curve. Open it a little at a time until you can recognise the motif. Pin that width in place and look again from a few steps away.",
+        "Gấp mẫu vàng kim theo bề rộng đường viền bạn dự tính. Nếu gấp hẹp, có khi chỉ thấy một nét cong màu đỏ. Mở rộng từng chút cho đến khi nhận ra họa tiết, nhờ thợ ghim lại rồi lùi vài bước để xem tổng thể."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-rong-tren-nep-truoc/", "/san-pham/ao-le-phuc-do-ruou-co-dung/hoa-tiet-o-cua-tay/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/"],
+    photoCollectionHeading: ["Two sleeves and a strip of gold", "Hai tay áo và một dải vải vàng kim"],
+    photos: [
+      ["/media/2026/12/st-tailor-burgundy-and-navy-jacket-shoulders-on-brass-rail.webp",
+        "A burgundy sleeve with a textured weave hangs beside a navy sleeve with a faint check.",
+        "Tay áo đỏ rượu vang dệt nổi treo bên tay áo xanh navy kẻ ô mờ."],
+      ["/media/2026/12/st-tailor-burgundy-weave-against-gold-and-charcoal-patterns.webp",
+        "A band of gold cloth with red motifs separates a small red weave from a charcoal pattern.",
+        "Dải vải vàng kim có họa tiết đỏ nằm giữa nền vải đỏ dệt ô nhỏ và mảng hoa văn xám than."]
+    ]
+  },
+  {
     route: "/san-pham/so-mi-mau-dong-co-dung/vien-trong-cua-tay-ngan/",
     section: "shirts-and-trousers",
     album: "shirts-trousers",
