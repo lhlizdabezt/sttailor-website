@@ -97,7 +97,7 @@ function navigation(mobile, opacity = "0") {
     get activeElement() { return document.activeElement; },
     focus: (target) => listeners.focusin.forEach((handler) => handler({ target })),
     open: event => listeners["toggle:click"](event),
-    press: (button = 0) => listeners["toggle:pointerdown"]({ isPrimary: true, pointerId: 4, button }),
+    press: (button = 0, pointerType) => listeners["toggle:pointerdown"]({ isPrimary: true, pointerId: 4, button, pointerType }),
     cancel: (pointerId = 4) => listeners["toggle:pointercancel"]({ pointerId }),
     leave: () => listeners["window:pagehide"](),
     restore: (persisted) => listeners["window:pageshow"]({ persisted }),
@@ -199,6 +199,18 @@ test("a second compatibility click during dismissal cannot reopen the menu", () 
   menu.open();
   menu.nav.getAnimations = () => [];
   menu.open({ detail: 1, pointerType: "touch" });
+  assert.equal(menu.nav.inert, false);
+});
+
+test("a touch press followed by two legacy mouse clicks closes only once", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press(0, "touch");
+  menu.open({ detail: 1 });
+  menu.open({ detail: 1 });
+  assert.equal(menu.nav.inert, true);
+  menu.press(0, "mouse");
+  menu.open({ detail: 1 });
   assert.equal(menu.nav.inert, false);
 });
 

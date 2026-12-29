@@ -549,6 +549,7 @@ if (toggle && nav) {
   // Pressing the X expresses a close action. If a focus or viewport
   // change dismisses the panel before pointerup, don't reopen it on click.
   let closingPointer;
+  let touchPress = false;
   let dismissedByTouch = false;
   const fadingOut = () => mobile.matches && !isOpen() && (
     nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
@@ -558,11 +559,15 @@ if (toggle && nav) {
   toggle.addEventListener("pointerdown", event => {
     if (!event.isPrimary || (event.button != null && event.button !== 0)) return;
     dismissedByTouch = false;
+    touchPress = event.pointerType === "touch";
     closingPointer = isOpen() || fadingOut() ? event.pointerId : undefined;
   });
   // Cancelling a second touch must not change the first finger's intent.
   toggle.addEventListener("pointercancel", event => {
-    if (event.pointerId === closingPointer) closingPointer = undefined;
+    if (event.pointerId === closingPointer) {
+      closingPointer = undefined;
+      touchPress = false;
+    }
   });
   toggle.addEventListener("click", event => {
     // A compatibility click may omit the original touch ID. Some
@@ -581,7 +586,10 @@ if (toggle && nav) {
     // Legacy compatibility MouseEvents can carry only a click count.
     // A new pointerdown resets the guard. Keyboard activation has no count.
     if (dismissedByTouch && !isOpen() && pointer) return;
-    dismissedByTouch = (isOpen() || close) && (event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
+    // Older touch devices can report the first click as a plain MouseEvent.
+    // Remember the press that actually closed the panel in that case.
+    dismissedByTouch = (isOpen() || close) && ((close && touchPress) || event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
+    touchPress = false;
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
     // on a fresh activation or an assistive keyboard click.

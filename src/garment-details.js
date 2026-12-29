@@ -1,5 +1,28 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-xanh-tren-ma-no-canh/tui-nguc-va-nap-tui-hong/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Two pockets on a blue jacket", "Túi ngực và túi hông trên áo khoác xanh"],
+    title: "Breast and Flap Pockets on a Blue Jacket | S.T Tailor",
+    description: "See how the breast pocket and curved flap sit on a blue tailored jacket. Compare their position and try a seated fitting at S.T Tailor in Ho Chi Minh City.",
+    summary: [
+      "The yellow pocket square draws the eye to a shallow curve across the chest. Lower down, the hip pocket has a flap with rounded corners. On the same blue cloth, the two openings catch the light quite differently.",
+      "Chiếc khăn vàng làm nổi bật đường cong nhẹ của miệng túi ngực. Thấp hơn một chút là túi hông có nắp bo góc. Cùng trên nền vải xanh, hai miệng túi bắt sáng theo hai cách khác nhau."
+    ],
+    details: [
+      ["Follow the lower edge of the lapel", "Nhìn dọc mép dưới của ve áo", "Slip the square out for a moment. Look at the short stretch of blue between the lapel and the inner end of the pocket. At a fitting, we can mark both ends with thread so you can judge the space before we cut the opening.", "Bạn hãy rút khăn ra và nhìn khoảng vải xanh giữa ve áo và đầu trong của miệng túi. Khi thử áo, thợ có thể dùng chỉ lược đánh dấu hai đầu túi để bạn xem khoảng cách trước khi rạch vải."],
+      ["Try the flap while seated", "Ngồi thử để xem nắp túi", "Unbutton the jacket and sit down. Rest your hand on your thigh, then reach into the pocket. If your wrist catches on the flap, show us where it happens. We can try a different angle while the position is still marked in thread.", "Bạn hãy mở khuy áo, ngồi xuống, đặt tay lên đùi rồi thử đưa tay vào túi. Nếu cổ tay vướng nắp túi, hãy chỉ cho thợ đúng chỗ vướng. Khi miệng túi còn là đường chỉ lược, thợ có thể đổi độ nghiêng để bạn thử lại."]
+    ],
+    related: ["/san-pham/ao-khoac-xanh-tren-ma-no-canh/", "/cam-nang-may-do/chon-tui-ao-khoac/", "/du-an/phoi-khan-tui-nguc/nep-khan-vang-va-mieng-tui/", "/lien-he/"],
+    photoCollectionHeading: ["From the breast pocket to the hem", "Từ túi ngực đến gấu áo"],
+    photos: [
+      ["/media/2026/12/st-tailor-yellow-folds-above-blue-breast-pocket.webp", "A yellow pocket square rises above the curved breast pocket of a blue jacket beside the peak lapel.", "Khăn vàng nhô lên khỏi miệng túi ngực hơi cong, ngay bên ve nhọn của áo khoác xanh."],
+      ["/media/2026/12/st-tailor-blue-jacket-side-seam-and-curved-pocket-flap.webp", "A vertical seam meets the narrow welt above a blue hip pocket with a rounded flap.", "Đường may dọc chạm đường viền hẹp phía trên nắp túi hông bo góc của áo khoác xanh."],
+      ["/media/2026/12/st-tailor-blue-hem-pale-cuffs-brown-loafers.webp", "Pale shirt cuffs appear below blue sleeves on a dress form with brown loafers at its base.", "Măng sét sơ mi sáng màu lộ dưới tay áo khoác xanh trên ma-nơ-canh. Đôi giày lười nâu đặt trên bục."]
+    ]
+  },
+  {
     route: "/du-an/thu-vien-vai/chon-sac-xanh-tu-so-mau-den-kho-vai/",
     section: "craft-and-style",
     album: "cloth",
