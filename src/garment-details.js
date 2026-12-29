@@ -1,5 +1,28 @@
 const studies = [
   {
+    route: "/du-an/phom-ao-khoac/so-mi-ca-vat-va-giay-khi-thu-com-le/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["What to wear to a suit fitting", "Nên mặc gì khi đi thử com lê?"],
+    title: "What to Wear to a Suit Fitting in Ho Chi Minh City | S.T Tailor",
+    description: "Bring your shirt, tie and shoes to S.T Tailor. See how we check the collar, sleeve length and trouser break before marking the hems at your suit fitting.",
+    summary: [
+      "A different pair of shoes can change where your trousers fold. A looser shirt cuff can slip over your wrist and make a jacket sleeve look short. Bring the pieces you plan to wear together so we can see which one needs adjusting.",
+      "Đổi đôi giày, nếp gấp ở gấu quần cũng có thể thay đổi. Măng sét sơ mi rộng dễ trượt qua cổ tay, khiến tay áo khoác trông ngắn đi. Bạn hãy mang theo những món định mặc cùng nhau để thợ xem cần chỉnh ở đâu."
+    ],
+    details: [
+      ["Start with the shirt and tie", "Thử sơ mi và cà vạt trước", "Tie your usual knot and turn your head. Check that the collar feels comfortable. Then fasten the cuffs, put on your watch and let your arms hang naturally. We compare the two wrists before pinning either sleeve.", "Bạn hãy thắt cà vạt như thường ngày rồi quay đầu sang hai bên xem cổ áo có thoải mái không. Sau đó, cài khuy măng sét, đeo đồng hồ và buông tay tự nhiên. Thợ sẽ so hai bên cổ tay trước khi ghim thử độ dài tay áo."],
+      ["Take a few steps in your shoes", "Đi thử vài bước với đôi giày đã chọn", "Set the waistband where you normally wear it. Look at the fold just above the laces, then walk a few steps and let the cloth settle. If you also wear loafers, try them with one leg pinned so you can compare the two lengths.", "Đặt lưng quần ở vị trí bạn thường mặc. Hãy nhìn nếp gấp ngay trên dây giày, đi vài bước rồi đợi ống quần buông xuống. Nếu bạn còn hay đi giày lười, hãy đổi giày khi thợ mới ghim một bên gấu để so sánh hai độ dài."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/phom-ao-khoac/ba-cach-mac-co-so-mi-duoi-ve-ao/", "/cam-nang-may-do/buoi-tu-van-dau-tien/", "/lien-he/"],
+    photoCollectionHeading: ["From the knot to the laces", "Từ nút thắt cà vạt đến dây giày"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-side-and-patterned-tie.webp", "A side view of a navy jacket shows a patterned tie beside the lapel and the curve of the sleeve.", "Nhìn nghiêng, cà vạt họa tiết nằm sát ve áo khoác xanh navy, bên cạnh đường cong của tay áo."],
+      ["/media/2026/12/st-tailor-striped-shirt-cuff-inside-blue-sleeve.webp", "A hand lifts the blue jacket sleeve to show the opening of a pale pink striped shirt cuff.", "Bàn tay nâng tay áo khoác xanh để lộ mặt trong măng sét sơ mi sọc hồng nhạt."],
+      ["/media/2026/12/st-tailor-black-lace-ups-for-trouser-fitting.webp", "Black lace-up dress shoes seen from above on a pale stone display at S.T Tailor.", "Đôi giày đen buộc dây trên bệ đá sáng màu tại S.T Tailor nhìn từ trên xuống."]
+    ]
+  },
+  {
     route: "/du-an/phom-ao-khoac/ba-cach-mac-co-so-mi-duoi-ve-ao/",
     section: "craft-and-style",
     album: "jacket-craft",

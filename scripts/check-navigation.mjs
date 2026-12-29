@@ -13,6 +13,9 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
     const reviewTerms = new Map(choices.map(title => [title, reviewWords(title)]));
     return rankReviewTitles(choices, query, true);
   }`);
+  assert.equal(search("dress shoes", ["Giày tây"]).length, 1);
+  assert.equal(search("shirt cuffs", ["Măng sét sơ mi"]).length, 1);
+  assert.equal(search("thu com le", ["Suit fitting"]).length, 1);
   const dresses = ["Our wedding dresses", "May đầm cưới", "Váy cưới", "Đầm màu đậm", "Wedding guest dress"];
   assert.deepEqual(Array.from(search("vay cuoi", dresses), item => item.link), [dresses[2], dresses[0], dresses[1]]);
   assert.deepEqual([...search("đầm cưới".normalize("NFD"), dresses)[1].positions], [1, 2]);
@@ -294,6 +297,19 @@ test("a remapped mouse click without device capabilities still closes once", () 
   assert.equal(menu.nav.inert, true);
   menu.press();
   menu.open({ pointerType: "mouse", pointerId: 1, detail: 1 });
+  assert.equal(menu.nav.inert, false);
+});
+
+test("cancelling a close touch after focus moved suppresses the trailing click", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press(0, "touch");
+  menu.focus({});
+  menu.cancel();
+  menu.open({ detail: 1 });
+  assert.equal(menu.nav.inert, true);
+  menu.press(0, "touch");
+  menu.open({ detail: 1 });
   assert.equal(menu.nav.inert, false);
 });
 

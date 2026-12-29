@@ -43,10 +43,11 @@ const reviewTranslations = [
   ["áo dài", "traditional vietnamese long dress"],
   ["evening dress", "evening gown", "đầm dạ hội", "váy dạ hội"],
   ["tuxedo", "áo tuxedo"], ["wedding gown", "áo cưới"],
+  ["dress shoe", "giày tây"], ["shirt cuff", "măng sét sơ mi"],
   ["silk tie", "cà vạt lụa"], ["linen trouser", "quần vải lanh"],
   ["shirt", "sơ mi", "áo sơ mi"], ["jacket", "áo khoác"], ["dress", "đầm"],
   ["wedding dress", "váy cưới", "đầm cưới"], ["wedding suit", "vest cưới", "suit cưới"],
-  ["suit fitting", "thử vest", "thử suit"], ["silk shirt", "sơ mi lụa", "áo sơ mi lụa"],
+  ["suit fitting", "thử vest", "thử suit", "thử com lê"], ["silk shirt", "sơ mi lụa", "áo sơ mi lụa"],
   ["custom shirt", "bespoke shirt", "sơ mi may đo"], ["custom suit", "bespoke suit", "vest may đo", "suit may đo"],
   ["suit alteration", "sửa vest", "sửa suit"], ["dress alteration", "sửa đầm", "sửa váy"],
   ["trouser hem", "gấu quần", "lai quần"], ["shirt fitting", "thử sơ mi", "thử áo sơ mi"],
@@ -109,7 +110,7 @@ function translatedPositions(terms, translated) {
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
   return word.replace(/^colou?rs?$/, "color")
-    .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|gown|jacket|lapel|lining|pocket|shirt|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
+    .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|gown|jacket|lapel|lining|pocket|shirt|shoe|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
     .replace(/^deliveries$/, "delivery")
     .replace(/^tux(es)?$/, "tuxedo")
     .replace(/^vests?$/, "waistcoat")

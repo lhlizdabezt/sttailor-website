@@ -12386,7 +12386,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(108deg, #eedeb9, #fff5d6 26%, #f8ebc6 50%, #fff5d6 74%, #eedeb9);
+  --st-silk: linear-gradient(108deg, #ecdbb2, #fff4d5 24%, #f8ebc6 50%, #fff4d5 76%, #ecdbb2);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -13804,7 +13804,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(158deg, #fff5d6, #f8ebc6 68%, #eedeb9);
+    background: linear-gradient(158deg, #fff4d5, #f8ebc6 68%, #ecdbb2);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -15130,11 +15130,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .25vw, 1.25rem);
-  --st-payment-ink: #50152a;
-  --st-payment-gold: #67401e;
+  --st-payment-ink: #49182d;
+  --st-payment-gold: #63411e;
   --st-payment-secondary: #473024;
   --st-payment-paper: #fffbf3;
-  --st-payment-highlight: #f4e4bf;
+  --st-payment-highlight: #f5e6c6;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653194;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
