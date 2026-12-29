@@ -21,6 +21,10 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
   assert.equal(search("sơ", ["Our silk shirts"]).length, 0);
   assert.equal(search("ao so mi lua", ["Our silk shirts"]).length, 1);
   assert.equal(search("suit fittings", ["Thử vest"]).length, 1);
+  assert.equal(search("khan tui nguc", ["A silk pocket square"]).length, 1);
+  assert.equal(search("shirt collars", ["Cổ áo sơ mi"]).length, 1);
+  assert.equal(search("cuffs", ["Măng sét"]).length, 1);
+  assert.equal(search("bow tie", ["Nơ cổ"]).length, 1);
   assert.equal(search("thử đồ", ["Fittings"]).length, 1);
 });
 
@@ -197,6 +201,9 @@ test("a delayed touch-generated mouse click after an instant close requires a ne
   menu.open();
   menu.press();
   menu.open(touch);
+  // An instant dismissal can receive another touch click without a press.
+  menu.open(touch);
+  assert.equal(menu.nav.inert, true);
   menu.open(mouse);
   assert.equal(menu.nav.inert, true);
   menu.press();

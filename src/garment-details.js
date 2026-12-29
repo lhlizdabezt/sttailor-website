@@ -1,5 +1,49 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-xam-dang-dai/ve-ao-va-duong-vai/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["Grey lapels and blue lining", "Ve áo xám và lớp lót xanh"],
+    title: "Grey Jacket Lapels and Blue Lining | S.T Tailor",
+    description: "Look closely at a pale grey jacket at S.T Tailor in Ho Chi Minh City. Compare the notch at the collar, the curve of the shoulder and the blue patterned lining.",
+    summary: [
+      "On the rail, the pale grey lapels frame a triangle of blue. The small pattern sits inside the jacket, so you see less of it as the fronts come together.",
+      "Khi áo còn trên giá, hai ve xám nhạt tạo thành khung tam giác quanh lớp lót xanh. Họa tiết nhỏ nằm bên trong nên khi hai thân trước khép lại, phần hoa văn lộ ra cũng thu hẹp dần."
+    ],
+    details: [
+      ["Where the collar meets the lapel", "Chỗ tiếp giáp giữa cổ và ve áo", "Follow the outside edge of the lapel up to the notch. From here the collar turns towards the neck. At a fitting, look at both notches in the mirror with your arms relaxed, then turn your head to see if the collar stays close.", "Nhìn dọc theo mép ngoài của ve áo đến góc khuyết, bạn sẽ thấy cổ áo ôm vòng về phía gáy. Khi thử, hãy thả lỏng hai tay, nhìn hai góc ve trong gương rồi quay đầu để xem cổ áo có còn ôm sát gáy không."],
+      ["The curve at the shoulder", "Đường cong ở đầu vai", "Just beyond the notch, the seam curves down the sleeve head. The hanger supports the jacket in this photograph. To judge the fit, put it on over the layer you usually wear and check the same curve from the side.", "Ngay bên cạnh góc ve là đường ráp cong theo đầu tay áo. Trong ảnh, móc treo đỡ phần vai. Muốn biết áo vừa đến đâu, bạn hãy mặc cùng lớp áo trong thường ngày rồi nhìn nghiêng để xem lại đường cong này."]
+    ],
+    related: ["/san-pham/ao-khoac-xam-dang-dai/", "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-trong-lop-lot/", "/quy-trinh-thu-do/", "/lien-he/"],
+    photoCollectionHeading: ["The open front and the shoulder seam", "Thân trước khi mở áo và đường ráp vai"],
+    photos: [
+      ["/media/2026/12/st-tailor-pale-grey-jacket-open-front-blue-patterned-lining.webp", "A pale grey jacket hangs open to reveal blue patterned lining between the notched lapels.", "Áo khoác xám nhạt treo mở phía trước, để lộ lớp lót xanh có hoa văn giữa hai ve chữ K."],
+      ["/media/2026/12/st-tailor-grey-jacket-lapel-notch-and-shoulder-seam.webp", "Close view of the notch in the grey lapel and the curved seam where the sleeve joins the shoulder.", "Cận cảnh góc khuyết trên ve áo xám và đường may cong nối đầu tay với vai áo."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/bien-hieu-va-so-nha-258/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["Finding number 258 in daylight", "Tìm số nhà 258 vào ban ngày"],
+    title: "Finding S.T Tailor at 258 Le Thanh Ton | Ho Chi Minh City",
+    description: "See the jacket sign above the silk shop and number 258 beside the door on Le Thanh Ton. Find S.T Tailor on the first floor in Tan Dinh Ward, Ho Chi Minh City.",
+    summary: [
+      "Look up for the dark jacket outlined in gold above the silk shop. At street level the number 258 is on the right as you face the entrance.",
+      "Từ ngoài đường, hãy nhìn lên phía trên tiệm lụa để tìm hình áo vest sẫm màu viền vàng. Khi đứng đối diện cửa ra vào, bạn sẽ thấy số 258 ở bên phải."
+    ],
+    details: [
+      ["From across Le Thanh Ton", "Nhìn từ phía đối diện đường Lê Thánh Tôn", "The tree can hide part of the lettering. The jacket emblem sits to the left of the upstairs windows, on a row of vertical slats. The yellow silk shop sign runs below it.", "Tán cây có thể che một phần chữ trên biển hiệu. Biểu tượng áo vest nằm trên dãy thanh dọc bên trái cửa sổ lầu 1. Ngay bên dưới là biển hiệu màu vàng của tiệm lụa."],
+      ["At the door", "Khi đến cửa", "Beside the shop window, a smaller jacket below the street number marks the first floor. Come upstairs for your fitting. We welcome visitors daily from 9 am to 8 pm at 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City.", "Cạnh tủ kính, ngay dưới số nhà có hình áo vest nhỏ và dòng chữ chỉ lầu 1. Mời bạn lên lầu để thử đồ. Nhà may đón khách hằng ngày từ 9 giờ đến 20 giờ tại 258 Lê Thánh Tôn, phường Tân Định, Thành phố Hồ Chí Minh."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/lien-he/loi-vao-nha-may/", "/du-an/chi-tiet-khong-gian-nha-may/tu-gia-treo-den-phong-thu/", "/lien-he/"],
+    photoCollectionHeading: ["Two signs to look for on Le Thanh Ton", "Hai dấu hiệu nhận biết trên đường Lê Thánh Tôn"],
+    photos: [
+      ["/media/2026/12/st-tailor-daylight-tailor-sign-above-silk-shop-le-thanh-ton.webp", "The S.T Tailor jacket emblem on vertical slats above the gold silk shop sign on Le Thanh Ton, seen in daylight.", "Biểu tượng áo vest của S.T Tailor trên các thanh dọc phía trên biển hiệu tiệm lụa màu vàng ở đường Lê Thánh Tôn vào ban ngày."],
+      ["/media/2026/12/st-tailor-number-258-beside-silk-shop-door-street-level.webp", "Number 258 on the right of the street entrance, beside the mannequins in the silk shop window.", "Số 258 bên phải cửa ra vào ở tầng trệt, cạnh các ma nơ canh trong tủ kính của tiệm lụa."]
+    ]
+  },
+  {
     route: "/san-pham/suit-navy-hai-hang-khuy/giay-nau-va-sac-xanh-navy/",
     section: "suits-and-jackets",
     album: "suits",

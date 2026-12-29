@@ -22,7 +22,7 @@ export const retiredDirectoryPatterns = [
   // legacy map. Keep bare names static and unknown descendants at 404.
   "/about/*", "/services/*", "/shop/*", "/payment/*", "/payment-methods/*",
   "/pricing/*", "/fabric-guide/*", "/fitting-process/*", "/garment-care/*",
-  "/alterations/*", "/our-services/*"
+  "/alterations/*", "/our-services/*", "/contact/*", "/tailoring-guide/*"
 ];
 const retiredDirectory = path => retiredDirectoryPatterns.some(pattern => path.startsWith(pattern.slice(0, -1)));
 

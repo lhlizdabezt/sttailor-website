@@ -580,7 +580,8 @@ if (toggle && nav) {
     closingPointer = undefined;
     // Reduced motion can finish the entire dismissal before a touch
     // generates its compatibility mouse click. A new press always wins.
-    if (dismissedByTouch && !isOpen() && event?.sourceCapabilities?.firesTouchEvents) return;
+    if (dismissedByTouch && !isOpen() &&
+        (event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents)) return;
     dismissedByTouch = (isOpen() || close) && (event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout

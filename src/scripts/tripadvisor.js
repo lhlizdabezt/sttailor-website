@@ -47,7 +47,8 @@ const reviewTranslations = [
   ["skirt", "chân váy"], ["trouser", "quần tây"], ["fitting", "thử đồ"],
   ["alteration", "sửa đồ"], ["silk", "lụa"], ["tailor", "nhà may"],
   ["lapel", "ve áo"], ["waistcoat", "áo ghi lê"], ["coat", "áo choàng"],
-  ["tie", "cà vạt"], ["lining", "vải lót"], ["pocket", "túi áo"],
+  ["tie", "cà vạt", "caravat"], ["bow tie", "nơ cổ"], ["pocket square", "khăn túi ngực"],
+  ["shirt collar", "cổ sơ mi", "cổ áo sơ mi"], ["cuff", "măng sét", "cổ tay áo"], ["lining", "vải lót"], ["pocket", "túi áo"],
   ["sleeve", "tay áo"], ["button", "khuy áo"], ["collar", "cổ áo"],
   ["suit", "bộ vest"], ["wedding", "đám cưới"], ["fabric", "vải"],
   ["service", "dịch vụ"], ["quality", "chất lượng"], ["price", "giá"],
@@ -77,7 +78,7 @@ function translatedPositions(terms, translated) {
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
   return word.replace(/^colou?rs?$/, "color")
-    .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|fitting|jacket|lapel|lining|pocket|shirt|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
+    .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|jacket|lapel|lining|pocket|shirt|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
     .replace(/^deliveries$/, "delivery")
     .replace(/^tux(es)?$/, "tuxedo")
     .replace(/^vests?$/, "waistcoat")
@@ -238,11 +239,14 @@ function showTitleOptions() {
   if (query) browsingTitles = false;
   browseTitles.hidden = Boolean(query);
   browseTitles.setAttribute("aria-expanded", String(browsingTitles));
-  firstMatch.hidden = !query;
   resetTitle.hidden = !titleQuery.value;
   const matches = browsingTitles
     ? availableReviewLinks().map(link => ({ link, positions: [] }))
     : query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
+  // A provider refresh can remove the last result while the shortcut
+  // has focus. Return to the query so the visitor can refine it.
+  if (!matches.length && document.activeElement === firstMatch) titleQuery.focus({ preventScroll: true });
+  firstMatch.hidden = !query || !matches.length;
   const choices = matches.map(match => match.link);
   if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
@@ -307,6 +311,7 @@ function jumpToTitle() {
   const match = rankReviewTitles(availableReviewLinks(), query, true)[0]?.link;
   if (match) return focusReviewTitle(match);
   noReviewMatch();
+  titleQuery.focus();
 }
 firstMatch.addEventListener("click", jumpToTitle);
 browseTitles.addEventListener("click", () => {
