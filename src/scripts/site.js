@@ -578,12 +578,9 @@ if (toggle && nav) {
     }
     const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
     closingPointer = undefined;
-    // A synthetic mouse click after touch can arrive with no device
-    // capabilities. A real mouse press resets the guard in pointerdown.
-    // Keyboard and assistive clicks without a pointer stay independent.
-    if (dismissedByTouch && !isOpen() &&
-        (event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents ||
-         (event?.detail > 0 && event.pointerType === "mouse"))) return;
+    // Legacy compatibility MouseEvents can carry only a click count.
+    // A new pointerdown resets the guard. Keyboard activation has no count.
+    if (dismissedByTouch && !isOpen() && pointer) return;
     dismissedByTouch = (isOpen() || close) && (event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout

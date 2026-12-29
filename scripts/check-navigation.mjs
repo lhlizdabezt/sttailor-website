@@ -26,6 +26,14 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
   assert.equal(search("cuffs", ["Măng sét"]).length, 1);
   assert.equal(search("bow tie", ["Nơ cổ"]).length, 1);
   assert.equal(search("thử đồ", ["Fittings"]).length, 1);
+  assert.deepEqual([...search("bespoke suits", ["Bo vest may do"])[0].positions], [1, 2, 3]);
+  assert.equal(search("wedding dress", ["Dam cuoi dep"]).length, 0);
+  assert.equal(search("dam cuoi", ["Wedding dress", "Wedding"]).length, 0);
+  assert.equal(search("đầm cưới", ["Wedding dress", "Wedding"]).length, 1);
+  assert.equal(search("shirt fitting", ["Thu ao so mi"]).length, 1);
+  assert.equal(search("shirt fitting", ["Thư áo sơ mi"]).length, 0);
+  assert.equal(search("thu quan tay", ["Trouser fittings"]).length, 1);
+  assert.equal(search("sua ao so mi", ["Shirt alterations"]).length, 1);
 });
 
 test("without native inert, closing removes phone links from the tab order until reopening or resizing", () => {
@@ -207,6 +215,9 @@ test("a delayed touch-generated mouse click after an instant close requires a ne
   menu.open(mouse);
   assert.equal(menu.nav.inert, true);
   menu.open({ detail: 1, pointerType: "mouse" });
+  assert.equal(menu.nav.inert, true);
+  // A compatibility MouseEvent may have only a click count.
+  menu.open({ detail: 1 });
   assert.equal(menu.nav.inert, true);
   menu.press();
   menu.open({ detail: 1, pointerType: "mouse" });

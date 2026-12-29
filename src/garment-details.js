@@ -1,5 +1,28 @@
 const studies = [
   {
+    route: "/du-an/thu-vien-vai/chon-sac-xanh-tu-so-mau-den-kho-vai/",
+    section: "craft-and-style",
+    album: "cloth",
+    labels: ["Choosing a blue for your jacket", "Chọn sắc xanh cho áo khoác"],
+    title: "Choosing Blue Jacket Cloth in Ho Chi Minh City | S.T Tailor",
+    description: "Compare a blue swatch with a full length of cobalt cloth at S.T Tailor in Ho Chi Minh City. See how light changes the colour along the fold of a lapel.",
+    summary: [
+      "A small square of blue can look quiet among the reds and browns of a sample book. On the shelf, the same depth of blue fills a much larger space. Look at the cobalt cloth in the next two photographs and follow the light along its fold.",
+      "Một ô vải xanh nhỏ giữa những mẫu đỏ và nâu trong sổ trông khá dịu mắt. Khi nhìn cả xấp vải trên kệ, bạn sẽ thấy sắc xanh ấy nổi bật hơn. Trong hai ảnh tiếp theo, hãy nhìn dọc theo nếp gấp của tấm vải xanh cô ban để thấy chỗ sáng, chỗ sẫm."
+    ],
+    details: [
+      ["Take the shirt you plan to wear", "Mang theo chiếc sơ mi bạn định mặc", "Place the edge of your shirt collar against the blue. A warm ivory collar can pick up the yellow of the showroom lights. Take both fabrics closer to a window and compare them again before choosing the shade.", "Đặt mép cổ sơ mi sát mẫu vải xanh. Dưới ánh đèn trong nhà may, cổ áo màu ngà có thể trông vàng hơn. Bạn hãy mang cả hai ra gần cửa sổ, so lại màu rồi chọn sắc xanh ưng ý."],
+      ["Turn the cloth back at the chest", "Gấp thử ve áo trước ngực", "Hold the cloth at shoulder height and turn one edge back to the width of your lapel. The rounded edge catches a fine line of light. Step back from the mirror to see how much of that line you notice beside the shirt.", "Đưa tấm vải lên ngang vai rồi gấp một mép lại bằng bề rộng ve áo. Một vệt sáng mảnh hiện lên ở chỗ vải uốn cong. Lùi vài bước trước gương để xem đường ve nổi bật đến đâu bên cạnh cổ sơ mi."]
+    ],
+    related: ["/du-an/thu-vien-vai/", "/du-an/thu-vien-vai/so-mau-vai-khi-gap-va-trai-phang/", "/chon-vai-may-do/so-sanh-vai-duoi-anh-sang/", "/lien-he/"],
+    photoCollectionHeading: ["The sample books and the cobalt fold", "Sổ mẫu và nếp gấp trên vải xanh cô ban"],
+    photos: [
+      ["/media/2026/12/st-tailor-cloth-books-in-two-curved-showroom-shelves.webp", "Red cloth books on the upper shelf, with burgundy and blue sample books tucked into the curved recess below.", "Sổ mẫu vải bìa đỏ đặt ở ngăn trên, còn những cuốn bìa đỏ rượu vang và xanh nằm trong hốc kệ bo tròn phía dưới."],
+      ["/media/2026/12/st-tailor-folded-cobalt-cloth-beside-brass-rail.webp", "Overhead view of folded cobalt blue cloth at the corner of a wooden shelf beside a brass rail.", "Nhìn từ trên xuống, xấp vải xanh cô ban nằm ở góc kệ gỗ cạnh thanh treo màu đồng."],
+      ["/media/2026/12/st-tailor-light-on-the-fold-of-cobalt-blue-cloth.webp", "Light catches the long fold of cobalt cloth beside a narrow pink line at the cut edge.", "Ánh sáng hắt lên nếp gấp dài của tấm vải xanh cô ban, cạnh đường hồng mảnh ở mép cắt."]
+    ]
+  },
+  {
     route: "/san-pham/ao-khoac-navy-ve-chu-k/so-mi-hong-voi-navy-va-do-ruou/",
     section: "suits-and-jackets",
     album: "suits",

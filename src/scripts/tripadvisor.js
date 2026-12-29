@@ -46,6 +46,7 @@ const reviewTranslations = [
   ["custom shirt", "bespoke shirt", "sơ mi may đo"], ["custom suit", "bespoke suit", "vest may đo", "suit may đo"],
   ["suit alteration", "sửa vest", "sửa suit"], ["dress alteration", "sửa đầm", "sửa váy"],
   ["trouser hem", "gấu quần", "lai quần"], ["shirt fitting", "thử sơ mi", "thử áo sơ mi"],
+  ["trouser fitting", "thử quần tây"], ["shirt alteration", "sửa sơ mi", "sửa áo sơ mi"],
   ["skirt", "chân váy"], ["trouser", "quần tây"], ["fitting", "thử đồ"],
   ["alteration", "sửa đồ"], ["silk", "lụa"], ["tailor", "nhà may"],
   ["lapel", "ve áo"], ["waistcoat", "áo ghi lê"], ["coat", "áo choàng"],
@@ -57,7 +58,23 @@ const reviewTranslations = [
   ["measurement", "số đo"], ["delivery", "giao hàng"], ["recommendation", "lời khuyên"]
 ].map(group => group.map(phrase => phrase.split(" ")));
 
+// Reviews written on a keyboard without tone marks may omit every
+// accent. Accept only complete phrases with one meaning in our glossary.
+// For instance “dam cuoi” could mean “đám cưới” or “đầm cưới”.
+const uniqueSpellings = new Map();
+for (const group of reviewTranslations) {
+  for (const phrase of group) {
+    if (phrase.length < 2) continue;
+    const spelling = phrase.map(foldReviewWord).join(" ");
+    uniqueSpellings.set(spelling, uniqueSpellings.has(spelling) ? null : group);
+  }
+}
+for (const [spelling, group] of uniqueSpellings) {
+  if (group && !group.some(phrase => phrase.join(" ") === spelling)) group.push(spelling.split(" "));
+}
+
 function translatedTitleTerms(words) {
+  if (uniqueSpellings.get(words.join(" ")) === null) return;
   for (const group of reviewTranslations) {
     const source = group.find(phrase => words.length === phrase.length && words.every((word, i) =>
       word === phrase[i] || word === foldReviewWord(phrase[i]) || reviewSubject(word) === phrase[i]));

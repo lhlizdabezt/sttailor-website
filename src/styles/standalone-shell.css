@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #efdeb5, #fff6d8 19%, #f8ebc6 51%, #fff6d8 82%, #efdeb5);
+  --st-silk: linear-gradient(112deg, #f2e2bf, #fff7df 22%, #f8ebc6 50%, #fff7df 78%, #f2e2bf);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -1612,13 +1612,13 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     flex: none;
     appearance: none;
     -webkit-appearance: none;
-    background: #fff6d8;
+    background: #fff7df;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     /* Keep the strokes dark through every frame of the morph. */
     transition: background-color var(--st-menu-duration) ease;
 
-    box-shadow: inset 0 0 0 3px #fff6d8, inset 0 0 0 4px #97653880;
+    box-shadow: inset 0 0 0 3px #fff7df, inset 0 0 0 4px #97653880;
   }
   .st-nav-toggle i {
     transition: transform var(--st-menu-duration) var(--st-control-easing), opacity var(--st-menu-duration) ease;
@@ -1649,7 +1649,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(158deg, #fff6d8, #f8ebc6 68%, #efdeb5);
+    background: linear-gradient(158deg, #fff7df, #f8ebc6 68%, #f2e2bf);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -1730,6 +1730,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   }
   @media (max-height: 510px) and (min-width: 610px) {
     .st-site-nav.is-phone { display: grid !important; grid-template-columns: 1fr 1fr; }
+    .st-site-nav.is-phone a, .st-site-nav.is-phone a > span[lang="vi"] { column-gap: 10px; }
     .st-site-nav.is-phone a:nth-child(2)::before { display: none; }
     .st-site-nav.is-phone a:last-child { grid-column: 1 / -1; }
   }
@@ -2974,11 +2975,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .25vw, 1.25rem);
-  --st-payment-ink: #4b1427;
-  --st-payment-gold: #714620;
-  --st-payment-secondary: #51321e;
+  --st-payment-ink: #59162d;
+  --st-payment-gold: #754822;
+  --st-payment-secondary: #513526;
   --st-payment-paper: #fffbf3;
-  --st-payment-highlight: #f7e5b7;
+  --st-payment-highlight: #f9eac7;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653194;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
@@ -3102,19 +3103,17 @@ html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .
   color: var(--st-payment-secondary) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-html body #main-content .st-payment-page--focused :is(.st-payment-help__links, .st-payment-topics) a:is(:hover, :focus-visible, :active) {
+html body #main-content .st-payment-page--focused :is(.st-payment-networks, .st-payment-library__links, .st-payment-help__links, .st-payment-topics) a:is(:hover, :focus-visible, :active) {
   background: var(--st-payment-highlight) !important;
   color: var(--st-payment-ink) !important;
   border-color: var(--st-payment-ink);
+  box-shadow: inset 0 0 0 3px var(--st-payment-highlight), inset 0 0 0 4px #a07644;
 }
 html body #main-content .st-payment-page--focused .st-payment-topics a[aria-current="location"] {
   background: var(--st-payment-ink) !important;
   border-color: var(--st-payment-ink);
   box-shadow: inset 0 0 0 3px var(--st-payment-ink), inset 0 0 0 4px #d8b87d;
   color: #fff9eb !important;
-}
-html body #main-content .st-payment-page--focused :is(.st-payment-networks, .st-payment-library__links, .st-payment-topics, .st-payment-help__links) a:not([aria-current]):is(:hover, :focus-visible, :active) {
-  box-shadow: inset 0 0 0 3px var(--st-payment-highlight), inset 0 0 0 4px #a07644;
 }
 html body #main-content .st-payment-page--focused .st-payment-topics a[aria-current="location"] > [lang] {
   color: inherit !important;
@@ -3349,9 +3348,7 @@ html body .st-payment-networks a:any-link {
   text-decoration: none;
 }
 html body .st-payment-networks a:any-link:is(:hover, :focus-visible, :active) {
-  background: var(--st-payment-highlight);
   -webkit-text-fill-color: currentColor !important;
-  border-color: var(--st-payment-ink);
   text-decoration: underline;
   text-underline-offset: .22em;
 }
@@ -3451,13 +3448,8 @@ html body #main-content .st-payment-library__links a [lang="vi"] {
   color: var(--st-payment-secondary) !important;
   font: 500 .94em/1.45 var(--st-vietnamese) !important;
 }
-html body #main-content .st-payment-library__links a:is(:hover, :focus-visible, :active) {
-  background: var(--st-payment-highlight);
-  border-color: var(--st-payment-ink);
-}
 html body #main-content .st-payment-library__links a:is(:hover, :focus-visible)::after {
-  border-width: 2px 2px 0 0;
-  color: var(--st-payment-ink);
+  transform: translateX(2px) rotate(45deg);
 }
 html body #main-content .st-payment-library__links a:active { transition: none; }
 html body #main-content .st-payment-library__links a:focus-visible { outline: 2px solid var(--st-payment-ink) !important; outline-offset: 3px; }
@@ -3488,7 +3480,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible,:active) {
-  --st-payment-ink: #6b1c36;
+  --st-payment-ink: #75233d;
   outline: 1px solid var(--st-payment-gold);
   outline-offset: 3px;
 }
