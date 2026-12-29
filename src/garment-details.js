@@ -26,7 +26,7 @@ const studies = [
     section: "craft-and-style",
     album: "showroom",
     labels: ["From the rail to the fitting room", "Từ giá treo đến phòng thử"],
-    title: "Choosing a Shirt for a Jacket Fitting in Ho Chi Minh City | S.T Tailor",
+    title: "What Shirt to Bring to a Jacket Fitting | S.T Tailor",
     description: "Follow the rail to the fitting room at S.T Tailor on Le Thanh Ton. Compare a white shirt with a dark jacket and check the collar and cuffs as you move.",
     summary: [
       "A white shirt makes a useful starting point when trying on a dark jacket. On the rail, you can compare the two colours. In the fitting room, the same contrast helps you see where the collar and sleeves sit.",
