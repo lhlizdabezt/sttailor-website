@@ -34,6 +34,12 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
   assert.equal(search("shirt fitting", ["Thư áo sơ mi"]).length, 0);
   assert.equal(search("thu quan tay", ["Trouser fittings"]).length, 1);
   assert.equal(search("sua ao so mi", ["Shirt alterations"]).length, 1);
+  assert.deepEqual([...search("shirt fittings", ["Buổi thử ao sơ mi"])[0].positions], [1, 2, 3, 4]);
+  assert.equal(search("shirt fitting", ["Thư ao sơ mi"]).length, 0);
+  assert.equal(search("dam cuoi", ["Wedding dress"]).length, 0);
+  assert.equal(search("tuxedos", ["May áo tuxedo"]).length, 1);
+  assert.equal(search("ao dai", ["Traditional Vietnamese long dress"]).length, 1);
+  assert.equal(search("đầm dạ hội", ["Evening dresses"]).length, 1);
 });
 
 test("without native inert, closing removes phone links from the tab order until reopening or resizing", () => {
@@ -47,6 +53,18 @@ test("without native inert, closing removes phone links from the tab order until
   assert.deepEqual(order(), [-1, -1]);
   menu.resize(false);
   assert.deepEqual(order(), [0, 0]);
+});
+
+test("a delayed keyboard click after rotation leaves the desktop navigation visible", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.resize(false);
+  menu.open({ detail: 0, pointerType: "" });
+  assert.equal(menu.classes.has("is-open"), false);
+  assert.equal(menu.nav.inert, false);
+  menu.resize(true);
+  menu.open();
+  assert.equal(menu.nav.inert, false);
 });
 
 function navigation(mobile, opacity = "0") {
@@ -439,9 +457,11 @@ test("Alt+M focuses the first mobile link and returns focus to the toggle when c
 
 test("focus movement does not close desktop navigation", () => {
   const menu = navigation(false);
-  menu.open();
+  menu.focus(menu.link);
   menu.focus({});
-  assert.equal(menu.classes.has("is-open"), true);
+  assert.equal(menu.nav.inert, false);
+  assert.equal(menu.classes.has("is-phone"), false);
+  assert.equal(menu.classes.has("is-open"), false);
 });
 
 test("a delayed breakpoint event preserves a menu opened at the new width", () => {

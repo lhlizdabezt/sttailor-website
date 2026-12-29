@@ -1,5 +1,28 @@
 const studies = [
   {
+    route: "/du-an/phom-ao-khoac/ba-cach-mac-co-so-mi-duoi-ve-ao/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: ["Three shirt collars under a jacket", "Ba cách mặc sơ mi dưới ve áo khoác"],
+    title: "Shirt Collars With and Without a Tie | S.T Tailor",
+    description: "Compare an open collar, a buttoned pink shirt and a patterned tie under dark lapels. See what to try at a shirt fitting in Ho Chi Minh City.",
+    summary: [
+      "The white collar opens into a second V inside the lapels. On the pink shirt, the top button draws the points closer together. Add a tie and the width of the knot determines how much of the collar band you see.",
+      "Cổ sơ mi trắng mở thành hình chữ V nhỏ giữa hai ve áo. Trên chiếc sơ mi hồng, khuy cài trên cùng kéo hai đầu cổ lại gần nhau. Khi thắt cà vạt, độ rộng của nút thắt quyết định phần chân cổ còn lộ ra."
+    ],
+    details: [
+      ["Try the shirt open first", "Thử mở khuy cổ trước", "Put on the jacket and turn your head to each side. If one collar point slips over the lapel, show us which side moves. We can pin a sample collar with a slightly longer point and try the same movement again.", "Bạn hãy mặc áo khoác rồi quay đầu sang hai bên. Nếu một đầu cổ sơ mi trượt ra ngoài ve áo, hãy chỉ cho thợ bên nào bị lệch. Thợ có thể ghim thử mẫu cổ có đầu dài hơn một chút để bạn quay đầu thử lại."],
+      ["Bring the tie you wear most", "Mang theo chiếc cà vạt bạn hay dùng", "Fasten the top button and tie your usual knot. Look just above it. If the ends of the band show, try a fuller knot before changing the collar spread. A thick tie and a light one can give quite different results on the same shirt.", "Cài khuy cổ rồi thắt cà vạt như thường ngày. Nếu hai đầu chân cổ lộ ra phía trên nút thắt, hãy thử kiểu thắt đầy hơn trước khi đổi độ mở của cổ áo. Với cùng một chiếc sơ mi, cà vạt dày và cà vạt mỏng có thể cho hai dáng nút khác nhau."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/phoi-ca-vat-hoa-tiet/nut-that-va-khuy-co-so-mi/", "/dich-vu/so-mi-may-do/", "/lien-he/"],
+    photoCollectionHeading: ["Open, buttoned and tied", "Mở cổ, cài khuy và thắt cà vạt"],
+    photos: [
+      ["/media/2026/12/st-tailor-white-open-neck-and-dark-notch-lapels.webp", "An open white shirt collar sits between the dark notched lapels of a jacket on a dress form.", "Cổ sơ mi trắng mở khuy nằm giữa hai ve chữ K của áo khoác sẫm màu trên ma-nơ-canh."],
+      ["/media/2026/12/st-tailor-pink-stripe-buttoned-neck-and-blue-lapel.webp", "The top button closes a pink striped shirt beside the textured blue lapel and a glimpse of yellow.", "Sơ mi sọc hồng cài khuy trên cùng, bên cạnh ve áo xanh dệt nổi và một góc khăn vàng."],
+      ["/media/2026/12/st-tailor-coloured-knot-under-pale-shirt-points.webp", "A blue, yellow and orange tie knot fills the space between two pale collar points above dark lapels.", "Nút thắt cà vạt xanh, vàng và cam nằm giữa hai đầu cổ sơ mi sáng màu, ngay trên ve áo sẫm."]
+    ]
+  },
+  {
     route: "/san-pham/ao-khoac-xanh-tren-ma-no-canh/tui-nguc-va-nap-tui-hong/",
     section: "suits-and-jackets",
     album: "jacket-craft",

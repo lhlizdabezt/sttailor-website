@@ -577,8 +577,9 @@ if (toggle && nav) {
     const pointer = event?.detail > 0 || Boolean(event?.pointerType) || event?.sourceCapabilities?.firesTouchEvents;
     // A tap can finish after rotation, before the media query callback.
     // Do not apply phone state to the desktop bar.
-    if (pointer && !mobile.matches) {
+    if (!mobile.matches) {
       closingPointer = undefined;
+      touchPress = false;
       return;
     }
     const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
@@ -603,6 +604,7 @@ if (toggle && nav) {
     // visible frame must not survive a swipe back from the next page.
     closingPointer = undefined;
     dismissedByTouch = false;
+    touchPress = false;
     if (mobile.matches) header.setAttribute("data-restoring", "");
     if (isOpen()) setOpen(false, nav.contains(document.activeElement));
   });

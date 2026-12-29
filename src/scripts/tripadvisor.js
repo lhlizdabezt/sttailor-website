@@ -40,6 +40,10 @@ function reviewWords(text) {
 // query can request a translation, and marked syllables must match exactly.
 // Keep the provider's spelling and highlight its words in the original title.
 const reviewTranslations = [
+  ["áo dài", "traditional vietnamese long dress"],
+  ["evening dress", "evening gown", "đầm dạ hội", "váy dạ hội"],
+  ["tuxedo", "áo tuxedo"], ["wedding gown", "áo cưới"],
+  ["silk tie", "cà vạt lụa"], ["linen trouser", "quần vải lanh"],
   ["shirt", "sơ mi", "áo sơ mi"], ["jacket", "áo khoác"], ["dress", "đầm"],
   ["wedding dress", "váy cưới", "đầm cưới"], ["wedding suit", "vest cưới", "suit cưới"],
   ["suit fitting", "thử vest", "thử suit"], ["silk shirt", "sơ mi lụa", "áo sơ mi lụa"],
@@ -90,8 +94,12 @@ function translatedTitleTerms(words) {
 // must not be suggested for “sơ” alone, or “đậm” for “đầm”.
 function translatedPositions(terms, translated) {
   for (const phrase of translated) {
+    const unambiguous = phrase.length > 1 && uniqueSpellings.get(phrase.map(foldReviewWord).join(" "));
     const start = terms.exact.findIndex((_, i) => phrase.every((word, j) =>
-      word === terms.exact[i + j] || word === reviewSubject(terms.exact[i + j] ?? "")));
+      word === terms.exact[i + j] || word === reviewSubject(terms.exact[i + j] ?? "") ||
+      // A reviewer may omit accents on just one word. Never discard
+      // an explicit tone or infer the meaning of an ambiguous phrase.
+      (unambiguous && foldReviewWord(word) === terms.exact[i + j])));
     if (start >= 0) return phrase.map((_, i) => start + i);
   }
   return null;
@@ -101,7 +109,7 @@ function translatedPositions(terms, translated) {
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
   return word.replace(/^colou?rs?$/, "color")
-    .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|jacket|lapel|lining|pocket|shirt|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
+    .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|gown|jacket|lapel|lining|pocket|shirt|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
     .replace(/^deliveries$/, "delivery")
     .replace(/^tux(es)?$/, "tuxedo")
     .replace(/^vests?$/, "waistcoat")
