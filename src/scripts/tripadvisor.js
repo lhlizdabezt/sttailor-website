@@ -40,7 +40,10 @@ function reviewWords(text) {
 // query can request a translation, and marked syllables must match exactly.
 // Keep the provider's spelling and highlight its words in the original title.
 const reviewTranslations = [
-  ["shirt", "sơ mi"], ["jacket", "áo khoác"], ["dress", "đầm"],
+  ["shirt", "sơ mi", "áo sơ mi"], ["jacket", "áo khoác"], ["dress", "đầm"],
+  ["wedding dress", "váy cưới", "đầm cưới"], ["wedding suit", "vest cưới", "suit cưới"],
+  ["suit fitting", "thử vest", "thử suit"], ["silk shirt", "sơ mi lụa", "áo sơ mi lụa"],
+  ["custom shirt", "sơ mi may đo"], ["custom suit", "vest may đo", "suit may đo"],
   ["skirt", "chân váy"], ["trouser", "quần tây"], ["fitting", "thử đồ"],
   ["alteration", "sửa đồ"], ["silk", "lụa"], ["tailor", "nhà may"],
   ["lapel", "ve áo"], ["waistcoat", "áo ghi lê"], ["coat", "áo choàng"],
@@ -49,23 +52,25 @@ const reviewTranslations = [
   ["suit", "bộ vest"], ["wedding", "đám cưới"], ["fabric", "vải"],
   ["service", "dịch vụ"], ["quality", "chất lượng"], ["price", "giá"],
   ["measurement", "số đo"], ["delivery", "giao hàng"], ["recommendation", "lời khuyên"]
-];
+].map(group => group.map(phrase => phrase.split(" ")));
 
 function translatedTitleTerms(words) {
-  for (const [english, vietnamese] of reviewTranslations) {
-    const phrase = vietnamese.split(" ");
-    if (words.length === 1 && reviewSubject(words[0]) === english) return phrase;
-    if (words.length === phrase.length && words.every((word, i) =>
-      word === phrase[i] || word === foldReviewWord(phrase[i]))) return [english];
+  for (const group of reviewTranslations) {
+    const source = group.find(phrase => words.length === phrase.length && words.every((word, i) =>
+      word === phrase[i] || word === foldReviewWord(phrase[i]) || reviewSubject(word) === phrase[i]));
+    if (source) return group.filter(phrase => phrase !== source);
   }
 }
 
 // Limit translations to complete, consecutive words. In particular, “shirt”
 // must not be suggested for “sơ” alone, or “đậm” for “đầm”.
 function translatedPositions(terms, translated) {
-  const start = terms.exact.findIndex((_, i) => translated.every((word, j) =>
-    word === terms.exact[i + j] || word === reviewSubject(terms.exact[i + j] ?? "")));
-  return start < 0 ? null : translated.map((_, i) => start + i);
+  for (const phrase of translated) {
+    const start = terms.exact.findIndex((_, i) => phrase.every((word, j) =>
+      word === terms.exact[i + j] || word === reviewSubject(terms.exact[i + j] ?? "")));
+    if (start >= 0) return phrase.map((_, i) => start + i);
+  }
+  return null;
 }
 
 // Compare complete clothing terms only after checking the visitor's own

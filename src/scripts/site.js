@@ -549,6 +549,7 @@ if (toggle && nav) {
   // Pressing the X expresses a close action. If a focus or viewport
   // change dismisses the panel before pointerup, don't reopen it on click.
   let closingPointer;
+  let dismissedByTouch = false;
   const fadingOut = () => mobile.matches && !isOpen() && (
     nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
       (animation.pending || animation.playState === "running")) ||
@@ -556,6 +557,7 @@ if (toggle && nav) {
   );
   toggle.addEventListener("pointerdown", event => {
     if (!event.isPrimary || (event.button != null && event.button !== 0)) return;
+    dismissedByTouch = false;
     closingPointer = isOpen() || fadingOut() ? event.pointerId : undefined;
   });
   // Cancelling a second touch must not change the first finger's intent.
@@ -576,6 +578,10 @@ if (toggle && nav) {
     }
     const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
     closingPointer = undefined;
+    // Reduced motion can finish the entire dismissal before a touch
+    // generates its compatibility mouse click. A new press always wins.
+    if (dismissedByTouch && !isOpen() && event?.sourceCapabilities?.firesTouchEvents) return;
+    dismissedByTouch = (isOpen() || close) && (event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
     // on a fresh activation or an assistive keyboard click.
@@ -588,6 +594,7 @@ if (toggle && nav) {
     // Cancel a fade already running on a closed panel, too. Its last
     // visible frame must not survive a swipe back from the next page.
     closingPointer = undefined;
+    dismissedByTouch = false;
     if (mobile.matches) header.setAttribute("data-restoring", "");
     if (isOpen()) setOpen(false, nav.contains(document.activeElement));
   });

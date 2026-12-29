@@ -843,7 +843,7 @@ test("the static release fits the redirect budget without wildcard redirects for
   assert.equal(redirects.get("/product"), "/san-pham/");
   assert.equal(redirects.has("/product/"), false);
   assert.equal(redirects.get("/en"), "/");
-  for (const name of ["about", "services", "shop", "payment", "payment-methods"]) {
+  for (const name of ["about", "services", "shop", "payment", "payment-methods", "alterations", "our-services"]) {
     const root = "/" + name;
     const target = legacyRoutes.get(root + "/");
     assert.ok(target && routes.includes(target));

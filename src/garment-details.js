@@ -1,5 +1,49 @@
 const studies = [
   {
+    route: "/san-pham/suit-navy-hai-hang-khuy/giay-nau-va-sac-xanh-navy/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["Brown shoes with a navy suit", "Giày nâu và suit xanh navy"],
+    title: "Brown Loafers with a Double-Breasted Navy Suit | S.T Tailor",
+    description: "See chestnut loafers beside a double-breasted navy jacket at S.T Tailor in Ho Chi Minh City. Compare the colour and check where the trouser hem meets the shoe.",
+    summary: [
+      "The chestnut leather looks lighter against navy than it does on its own. In this showroom pairing, a yellow pocket square picks up the warmth of the shoes, with a pale pink shirt between the lapels.",
+      "Khi đặt cạnh vải xanh navy, da giày nâu hạt dẻ trông sáng hơn. Với bộ đồ trưng bày tại nhà may, chiếc khăn túi vàng cùng tông ấm với đôi giày, còn giữa hai ve áo là sắc hồng nhạt của sơ mi."
+    ],
+    details: [
+      ["Compare the shoes at floor level", "Đặt giày dưới chân để so màu", "Hold a length of navy cloth at your waist and let it fall to the top of the loafer. From a few steps away, the dark heel almost disappears. The curved seam around the toe still catches the light.", "Ướm vải xanh navy từ thắt lưng xuống đến mu giày. Lùi vài bước để nhìn trong gương, bạn sẽ thấy phần gót sẫm màu gần như khuất đi, còn đường may cong quanh mũi giày vẫn bắt sáng."],
+      ["Try a second hem length", "Thử thêm một độ dài ống quần", "Wear the loafers to your fitting. Ask the tailor to pin one leg just clear of the shoe and let the other rest lightly on it. Walk a few steps, then look at how much brown leather shows when the cloth settles.", "Hãy mang đôi giày lười đến buổi thử. Nhờ thợ ghim một bên lai quần vừa khỏi mu giày, bên còn lại chạm nhẹ vào giày. Đi vài bước rồi dừng lại, đợi ống quần buông thẳng và so phần da giày lộ ra ở hai bên."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/du-an/phoi-giay-voi-suit/giay-den-va-giay-nau/", "/du-an/phoi-giay-voi-suit/mu-giay-va-lai-quan/", "/cam-nang-may-do/chon-do-dai-lai-quan-tay/"],
+    photoCollectionHeading: ["The full pairing and the loafer in profile", "Tổng thể bộ đồ và góc nghiêng của giày"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-double-breasted-jacket-and-chestnut-loafers.webp", "A navy double-breasted jacket, pale pink shirt and yellow pocket square are displayed above a pair of chestnut loafers.", "Áo khoác navy hai hàng khuy phối cùng sơ mi hồng nhạt và khăn túi màu vàng, bên dưới là đôi giày lười nâu hạt dẻ."],
+      ["/media/2026/12/st-tailor-brown-loafers-in-profile-on-cream-plinth.webp", "Side view of the brown loafers on a cream plinth, showing the raised seams and dark heels.", "Nhìn nghiêng đôi giày lười nâu trên bục màu kem, có thể thấy rõ đường may nổi và gót giày sẫm màu."]
+    ]
+  },
+  {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/tu-gia-treo-den-phong-thu/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["From the rail to the fitting room", "Từ giá treo đến phòng thử"],
+    title: "Choosing a Shirt for a Jacket Fitting in Ho Chi Minh City | S.T Tailor",
+    description: "Follow the rail to the fitting room at S.T Tailor on Le Thanh Ton. Compare a white shirt with a dark jacket and check the collar and cuffs as you move.",
+    summary: [
+      "A white shirt makes a useful starting point when trying on a dark jacket. On the rail, you can compare the two colours. In the fitting room, the same contrast helps you see where the collar and sleeves sit.",
+      "Sơ mi trắng rất tiện khi thử áo khoác sẫm màu. Lúc hai áo còn trên giá, bạn có thể so màu vải. Khi mặc vào, độ tương phản ấy giúp bạn nhìn rõ vị trí cổ áo và cửa tay."
+    ],
+    details: [
+      ["Bring the shirt you plan to wear", "Mang theo chiếc sơ mi bạn định mặc", "Take the collar you like as a reference. Button the shirt as you would for the occasion, then put on the jacket. Ask for a side view so you can see the strip of white above the jacket collar as you turn your head.", "Chọn chiếc sơ mi có dáng cổ bạn thích. Cài khuy như khi đi dự tiệc hoặc đi làm rồi mặc áo khoác bên ngoài. Hãy nhìn nghiêng trong gương và thử quay đầu để xem dải cổ sơ mi trắng phía trên cổ áo khoác."],
+      ["Let the cuffs settle", "Để tay áo buông tự nhiên", "Reach forward as if taking a seat at a table, then let both arms drop. Check each wrist separately. If you wear a watch, keep it on so the tailor can see whether the cuff catches on its case.", "Đưa hai tay về phía trước như khi ngồi vào bàn rồi buông tay xuống. Quan sát từng cổ tay. Nếu thường đeo đồng hồ, bạn nên đeo khi thử để thợ xem măng sét có vướng vào mặt đồng hồ hay không."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/du-an/chi-tiet-khong-gian-nha-may/chon-vai-tai-ban-tu-van/", "/quy-trinh-thu-do/", "/lien-he/"],
+    photoCollectionHeading: ["A white shirt on the rail and the way to the fitting room", "Sơ mi trắng trên giá và lối vào phòng thử"],
+    photos: [
+      ["/media/2026/12/st-tailor-white-shirt-and-dark-jacket-on-brass-rail.webp", "A white shirt and dark jacket hang side by side on a brass-coloured rail at S.T Tailor.", "Sơ mi trắng và áo khoác sẫm màu treo cạnh nhau trên thanh treo màu đồng tại S.T Tailor."],
+      ["/media/2026/12/st-tailor-garment-rail-and-view-towards-fitting-room-curtain.webp", "The aisle runs past a rail of pale garments and a row of shoes towards the grey curtains at the back of the shop.", "Lối đi dọc theo giá treo trang phục sáng màu và dãy giày dẫn về phía rèm xám ở cuối nhà may."]
+    ]
+  },
+  {
     route: "/san-pham/suit-navy-hai-hang-khuy/tu-nap-tui-den-gau-ao/",
     section: "suits-and-jackets",
     album: "jacket-craft",

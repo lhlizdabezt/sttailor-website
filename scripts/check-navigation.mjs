@@ -5,6 +5,25 @@ import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../src/scripts/site.js", import.meta.url), "utf8");
 
+test("Tripadvisor searches full tailoring phrases in either language and highlights only the matching words", () => {
+  const script = readFileSync(new URL("../src/scripts/tripadvisor.js", import.meta.url), "utf8");
+  const ranking = script.slice(script.indexOf("function foldReviewWord"), script.indexOf("function resultLabel"));
+  const search = runInNewContext(`(query, choices) => {
+    ${ranking}
+    const reviewTerms = new Map(choices.map(title => [title, reviewWords(title)]));
+    return rankReviewTitles(choices, query, true);
+  }`);
+  const dresses = ["Our wedding dresses", "May đầm cưới", "Váy cưới", "Đầm màu đậm", "Wedding guest dress"];
+  assert.deepEqual(Array.from(search("vay cuoi", dresses), item => item.link), [dresses[2], dresses[0], dresses[1]]);
+  assert.deepEqual([...search("đầm cưới".normalize("NFD"), dresses)[1].positions], [1, 2]);
+  assert.deepEqual([...search("wedding dress", ["May váy cưới đẹp"])[0].positions], [1, 2]);
+  assert.equal(search("đậm cưới", dresses).length, 0);
+  assert.equal(search("sơ", ["Our silk shirts"]).length, 0);
+  assert.equal(search("ao so mi lua", ["Our silk shirts"]).length, 1);
+  assert.equal(search("suit fittings", ["Thử vest"]).length, 1);
+  assert.equal(search("thử đồ", ["Fittings"]).length, 1);
+});
+
 test("without native inert, closing removes phone links from the tab order until reopening or resizing", () => {
   const menu = navigation(true);
   const order = () => [menu.link.tabIndex, menu.other.tabIndex];
@@ -168,6 +187,24 @@ test("a second compatibility click during dismissal cannot reopen the menu", () 
   menu.open();
   menu.nav.getAnimations = () => [];
   menu.open({ detail: 1, pointerType: "touch" });
+  assert.equal(menu.nav.inert, false);
+});
+
+test("a delayed touch-generated mouse click after an instant close requires a new press", () => {
+  const menu = navigation(true);
+  const touch = { detail: 1, pointerType: "touch", pointerId: 4 };
+  const mouse = { detail: 1, pointerType: "mouse", sourceCapabilities: { firesTouchEvents: true } };
+  menu.open();
+  menu.press();
+  menu.open(touch);
+  menu.open(mouse);
+  assert.equal(menu.nav.inert, true);
+  menu.press();
+  menu.open(mouse);
+  assert.equal(menu.nav.inert, false);
+  menu.press();
+  menu.open(touch);
+  menu.open({ detail: 0 });
   assert.equal(menu.nav.inert, false);
 });
 
