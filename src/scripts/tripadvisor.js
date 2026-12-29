@@ -43,7 +43,9 @@ const reviewTranslations = [
   ["shirt", "sơ mi", "áo sơ mi"], ["jacket", "áo khoác"], ["dress", "đầm"],
   ["wedding dress", "váy cưới", "đầm cưới"], ["wedding suit", "vest cưới", "suit cưới"],
   ["suit fitting", "thử vest", "thử suit"], ["silk shirt", "sơ mi lụa", "áo sơ mi lụa"],
-  ["custom shirt", "sơ mi may đo"], ["custom suit", "vest may đo", "suit may đo"],
+  ["custom shirt", "bespoke shirt", "sơ mi may đo"], ["custom suit", "bespoke suit", "vest may đo", "suit may đo"],
+  ["suit alteration", "sửa vest", "sửa suit"], ["dress alteration", "sửa đầm", "sửa váy"],
+  ["trouser hem", "gấu quần", "lai quần"], ["shirt fitting", "thử sơ mi", "thử áo sơ mi"],
   ["skirt", "chân váy"], ["trouser", "quần tây"], ["fitting", "thử đồ"],
   ["alteration", "sửa đồ"], ["silk", "lụa"], ["tailor", "nhà may"],
   ["lapel", "ve áo"], ["waistcoat", "áo ghi lê"], ["coat", "áo choàng"],
@@ -226,8 +228,8 @@ const firstMatch = widget.querySelector("[data-review-find]");
 let browsingTitles = false;
 let choicesShown = [];
 function noReviewMatch() {
-  titleFeedback.textContent = "No matching title in this preview. Try a shorter phrase.";
-  addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy thử một cụm từ ngắn hơn.");
+  titleFeedback.textContent = "No matching title in this preview. Try fewer words or browse all titles.";
+  addVietnameseLabel(titleFeedback, "Chưa có tiêu đề phù hợp trong phần xem trước. Hãy rút gọn từ khóa hoặc xem tất cả tiêu đề.");
 }
 // Keep the same action for one or several matches. The visitor can tap
 // the title directly, even when a phone keyboard obscures the review list.
@@ -237,7 +239,6 @@ function showTitleOptions() {
   if (composingTitle) return;
   const query = titleQuery.value.trim();
   if (query) browsingTitles = false;
-  browseTitles.hidden = Boolean(query);
   browseTitles.setAttribute("aria-expanded", String(browsingTitles));
   resetTitle.hidden = !titleQuery.value;
   const matches = browsingTitles
@@ -245,8 +246,10 @@ function showTitleOptions() {
     : query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
   // A provider refresh can remove the last result while the shortcut
   // has focus. Return to the query so the visitor can refine it.
-  if (!matches.length && document.activeElement === firstMatch) titleQuery.focus({ preventScroll: true });
-  firstMatch.hidden = !query || !matches.length;
+  const showFirst = Boolean(query) && matches.length > 0;
+  if (document.activeElement === (showFirst ? browseTitles : firstMatch)) titleQuery.focus({ preventScroll: true });
+  browseTitles.hidden = showFirst;
+  firstMatch.hidden = !showFirst;
   const choices = matches.map(match => match.link);
   if (query === lastTitleQuery && choices.length === choicesShown.length &&
       choices.every((link, i) => link === choicesShown[i] &&
@@ -315,6 +318,7 @@ function jumpToTitle() {
 }
 firstMatch.addEventListener("click", jumpToTitle);
 browseTitles.addEventListener("click", () => {
+  titleQuery.value = "";
   browsingTitles = !browsingTitles;
   showTitleOptions();
 });

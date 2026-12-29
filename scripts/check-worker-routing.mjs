@@ -907,16 +907,17 @@ test("the static release fits the redirect budget without wildcard redirects for
   }), /Unexpected/);
   assert.ok(redirects.size <= 2000);
   assert.ok(uploadRoutes.length + 7 <= 100);
-  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/09/*"));
-  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/11/*"));
-  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/12/*"));
-  assert.ok(uploadRoutes.every(pattern => /^\/wp-content\/uploads\/\d{4}\/\d\d\/\*$/.test(pattern)));
+  assert.ok(uploadRoutes.includes("/wp-content/uploads/2026/*"));
+  assert.ok(uploadRoutes.every(pattern => /^\/wp-content\/uploads\/\d{4}\/\*$/.test(pattern)));
+  assert.deepEqual(recoveryRedirects([], [
+    "2026/06/shop.webp", "2026/12/suit.jpg", "2027/01/coat.webp", "2028/13/bad.jpg", "2029/04/data.txt"
+  ]).uploadRoutes, ["/wp-content/uploads/2026/*", "/wp-content/uploads/2027/*"]);
   assert.ok([...redirects.keys()].every(from => !from.includes("*")));
   for (const route of routes) {
     assert.equal(redirects.get(route + "index.html"), route);
     if (route !== "/") assert.equal(redirects.get(route.slice(0, -1)), route);
   }
-  assert.equal(redirects.get("/wp-content/uploads/2026/06/store-sttailor-1.webp"), "/media/2026/06/store-sttailor-1.webp");
+  assert.equal(redirects.has("/wp-content/uploads/2026/06/store-sttailor-1.webp"), false);
   assert.throws(() => recoveryRedirects(Array.from({ length: 1001 }, (_, i) => `/test-${i}/`), []), /2000/);
 });
 

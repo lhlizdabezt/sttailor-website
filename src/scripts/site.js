@@ -578,10 +578,12 @@ if (toggle && nav) {
     }
     const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
     closingPointer = undefined;
-    // Reduced motion can finish the entire dismissal before a touch
-    // generates its compatibility mouse click. A new press always wins.
+    // A synthetic mouse click after touch can arrive with no device
+    // capabilities. A real mouse press resets the guard in pointerdown.
+    // Keyboard and assistive clicks without a pointer stay independent.
     if (dismissedByTouch && !isOpen() &&
-        (event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents)) return;
+        (event?.pointerType === "touch" || event?.sourceCapabilities?.firesTouchEvents ||
+         (event?.detail > 0 && event.pointerType === "mouse"))) return;
     dismissedByTouch = (isOpen() || close) && (event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout

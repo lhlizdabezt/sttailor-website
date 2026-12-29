@@ -1,11 +1,6 @@
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 
-// Reserve exact rules for page aliases and renamed media. The existing Worker
-// verifies individual uploads in larger months before redirecting them. Only
-// retired /wp-content/ paths take this route. All real photos stay static.
-const firstCheckedMonth = "2026/09";
-
 // Only malformed former file URLs with an extra final slash need the Worker.
 // Ordinary pages and their direct index.html and index.md links stay static.
 export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/"];
@@ -69,11 +64,11 @@ export function recoveryRedirects(routes, mediaPaths) {
   }
   for (const mediaPath of mediaPaths) {
     const from = legacyUploadsPrefix + mediaPath;
-    const to = legacyUploadTarget(from);
-    if (!to || redirects.has(from)) continue;
-    const month = mediaPath.slice(0, 7);
-    if (month >= firstCheckedMonth) workerPrefixes.add(legacyUploadsPrefix + month + "/*");
-    else add(from, to);
+    if (!legacyUploadTarget(from) || redirects.has(from)) continue;
+    // One Worker route per upload year. The Worker still checks the month,
+    // filename, asset status and image type before redirecting. The public
+    // /media/ paths remain static, including the original photographs.
+    workerPrefixes.add(legacyUploadsPrefix + mediaPath.slice(0, 4) + "/*");
   }
   if (redirects.size > 2000) throw new Error(`Static release needs ${redirects.size} redirects. Limit is 2000.`);
   return { aliases, redirects, uploadRoutes: [...workerPrefixes].sort() };

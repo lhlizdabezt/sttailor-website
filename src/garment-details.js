@@ -1,5 +1,46 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-navy-ve-chu-k/so-mi-hong-voi-navy-va-do-ruou/",
+    section: "suits-and-jackets",
+    album: "suits",
+    labels: ["A pink shirt with navy and burgundy jackets", "Sơ mi hồng với áo khoác navy và đỏ rượu vang"],
+    title: "Navy or Burgundy with a Pink Shirt? | S.T Tailor",
+    description: "Compare navy and burgundy jackets with a pale pink striped shirt at S.T Tailor in Ho Chi Minh City. See the lapels, button position and sleeve details.",
+    summary: ["The fine pink stripe looks almost white against navy. Next to burgundy, it picks up the red in the jacket. The two front views also show how much shirt is visible when you leave the jacket open.", "Đặt cạnh màu xanh navy, sọc hồng mảnh trên sơ mi trông gần như trắng. Bên ve áo đỏ rượu vang, sắc hồng hiện rõ hơn. Hai góc nhìn chính diện còn cho thấy phần sơ mi lộ ra khi để mở khuy áo khoác."],
+    details: [
+      ["The line of the lapel", "Đường ve áo", "On the navy jacket, the two lapels meet at the upper button. Follow the shirt stripe down to that point. If you plan to wear a tie, try it here to see how much of its pattern will show.", "Trên áo khoác navy, hai ve áo gặp nhau ở chiếc khuy trên. Hãy nhìn dọc sọc áo sơ mi đến điểm này. Nếu định thắt cà vạt, bạn có thể thử ngay để xem phần họa tiết nào sẽ lộ ra."],
+      ["The view from the side", "Góc nhìn từ bên hông", "Four dark buttons sit just above the end of the burgundy sleeve. Behind them, the vent opens a little over the curve of the dress form. At your fitting, turn sideways with your arms down to check how the vent rests over your hip.", "Bốn chiếc khuy sẫm màu nằm sát mép cửa tay áo đỏ rượu vang. Phía sau, đường xẻ hé nhẹ theo đường cong của ma nơ canh. Khi thử áo, bạn hãy đứng nghiêng và buông tay tự nhiên để xem hai mép đường xẻ nằm thế nào trên hông."]
+    ],
+    related: ["/san-pham/ao-khoac-navy-ve-chu-k/", "/du-an/thu-ao-khoac-tu-dung-den-ngoi/thu-suit-do-ruou-voi-ao-co-tron/", "/san-pham/so-mi-hong-nhat-soc-min/", "/lien-he/"],
+    photoCollectionHeading: ["Two colours over a pink stripe", "Hai màu áo khoác phối cùng sơ mi sọc hồng"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-jacket-pink-shirt-top-button-fastened.webp", "A navy jacket buttoned at the waist over a pale pink shirt, with a narrow pocket on each side.", "Áo khoác xanh navy cài khuy ngang eo, phối cùng sơ mi hồng nhạt, hai bên thân áo có miệng túi hẹp."],
+      ["/media/2026/12/st-tailor-burgundy-jacket-pale-pink-shirt-open-front.webp", "A burgundy jacket worn open on a dress form, with a strip of pale pink shirt showing between the two buttons and the hem.", "Áo khoác đỏ rượu vang để mở trên ma nơ canh, lộ một dải sơ mi hồng nhạt từ hàng khuy xuống gấu áo."],
+      ["/media/2026/12/st-tailor-navy-jacket-pink-collar-three-quarter-view.webp", "Three-quarter view of the navy jacket showing the notch in the lapel beside the pale pink collar.", "Góc nhìn chếch cho thấy góc khuyết trên ve áo khoác xanh navy cạnh cổ sơ mi hồng nhạt."],
+      ["/media/2026/12/st-tailor-burgundy-sleeve-buttons-and-open-vent.webp", "Side view of the burgundy jacket showing four dark sleeve buttons and the vent behind the cuff.", "Nhìn nghiêng thấy bốn khuy sẫm màu ở cửa tay và đường xẻ phía sau tay áo khoác đỏ rượu vang."]
+    ]
+  },
+  {
+    route: "/du-an/thu-ao-khoac-tu-dung-den-ngoi/thu-suit-do-ruou-voi-ao-co-tron/",
+    section: "fittings",
+    album: "fitting",
+    labels: ["A burgundy suit with a dark crew neck", "Thử suit đỏ rượu vang với áo cổ tròn sẫm màu"],
+    title: "Burgundy Suit Fitting in Ho Chi Minh City | S.T Tailor",
+    description: "See a burgundy jacket with dark trousers and a matching pair at S.T Tailor in Ho Chi Minh City. Follow the lapels from a round neckline to the waist.",
+    summary: ["Our client tried a burgundy jacket over a dark crew neck. With dark trousers, the jacket ends in a clear line at the hip. With trousers in the same burgundy, the eye follows the colour down to the hem.", "Khách thử áo khoác đỏ rượu vang bên ngoài áo cổ tròn sẫm màu. Khi phối với quần tối màu, đường gấu áo nổi rõ ngang hông. Khi đổi sang quần cùng màu áo khoác, sắc đỏ rượu vang liền mạch đến tận gấu quần."],
+    details: [
+      ["Bringing the fronts together", "Khi khép hai vạt áo", "In the close view, the client holds the jacket near the waist. After fastening the top button, release both fronts and let your hands fall. This is when we check whether the cloth pulls across the button.", "Trong ảnh cận cảnh, khách giữ hai vạt áo ở gần eo. Sau khi cài khuy trên, bạn hãy buông hai vạt và thả lỏng tay. Lúc này, thợ may có thể kiểm tra xem vải có bị kéo căng ngang khuy hay không."],
+      ["A round neck between the lapels", "Cổ tròn giữa hai ve áo", "The dark shirt leaves a small arc of skin visible above the neckline. A shirt collar would occupy that space. If you wear both styles, bring one of each so we can check where the back of the jacket collar sits.", "Phần cổ tròn của áo trong để lộ một khoảng nhỏ ở chân cổ. Cổ sơ mi sẽ che khoảng này. Nếu thường mặc cả hai kiểu, bạn hãy mang theo mỗi kiểu một chiếc để thợ may kiểm tra độ ôm của cổ áo khoác phía sau gáy."]
+    ],
+    related: ["/du-an/thu-ao-khoac-tu-dung-den-ngoi/", "/san-pham/ao-khoac-navy-ve-chu-k/so-mi-hong-voi-navy-va-do-ruou/", "/cham-soc-khach-hang/thu-do-khi-ngoi/", "/quy-trinh-thu-do/"],
+    photoCollectionHeading: ["Matching trousers and a closer look at the jacket", "Quần cùng màu và chi tiết áo khoác"],
+    photos: [
+      ["/media/2026/12/st-tailor-burgundy-suit-and-dark-crew-neck-at-fitting.webp", "A client turns slightly in a burgundy suit and dark crew-neck shirt at S.T Tailor in Ho Chi Minh City.", "Khách xoay nhẹ người khi thử suit đỏ rượu vang cùng áo cổ tròn sẫm màu tại S.T Tailor ở Thành phố Hồ Chí Minh."],
+      ["/media/2026/12/st-tailor-burgundy-jacket-fronts-over-dark-trousers.webp", "A client brings the fronts of a burgundy jacket together over a dark shirt, with the cuff buttons in view.", "Khi khách khép hai vạt áo khoác đỏ rượu vang, hàng khuy ở cửa tay áo hiện rõ."],
+      ["/media/2026/12/st-tailor-burgundy-lapels-over-dark-round-neck.webp", "Front view of the burgundy lapels framing a dark round neckline, with both arms relaxed.", "Nhìn từ phía trước, hai ve áo đỏ rượu vang ôm quanh cổ áo tròn sẫm màu khi khách thả lỏng hai tay."]
+    ]
+  },
+  {
     route: "/san-pham/ao-khoac-xam-dang-dai/ve-ao-va-duong-vai/",
     section: "suits-and-jackets",
     album: "suits",

@@ -206,8 +206,10 @@ test("a delayed touch-generated mouse click after an instant close requires a ne
   assert.equal(menu.nav.inert, true);
   menu.open(mouse);
   assert.equal(menu.nav.inert, true);
+  menu.open({ detail: 1, pointerType: "mouse" });
+  assert.equal(menu.nav.inert, true);
   menu.press();
-  menu.open(mouse);
+  menu.open({ detail: 1, pointerType: "mouse" });
   assert.equal(menu.nav.inert, false);
   menu.press();
   menu.open(touch);
