@@ -300,17 +300,25 @@ test("a remapped mouse click without device capabilities still closes once", () 
   assert.equal(menu.nav.inert, false);
 });
 
-test("cancelling a close touch after focus moved suppresses the trailing click", () => {
-  const menu = navigation(true);
-  menu.open();
-  menu.press(0, "touch");
-  menu.focus({});
-  menu.cancel();
-  menu.open({ detail: 1 });
-  assert.equal(menu.nav.inert, true);
-  menu.press(0, "touch");
-  menu.open({ detail: 1 });
-  assert.equal(menu.nav.inert, false);
+test("a compatibility click cannot reopen a menu dismissed by touch or stylus", () => {
+  for (const pointerType of ["touch", "pen"]) {
+    for (const cancelled of [true, false]) {
+      const menu = navigation(true);
+      menu.open();
+      menu.press(0, pointerType);
+      if (cancelled) {
+        menu.focus({});
+        menu.cancel();
+      } else {
+        menu.open({ pointerType, detail: 1 });
+      }
+      menu.open({ detail: 1 });
+      assert.equal(menu.nav.inert, true);
+      menu.press(0, pointerType);
+      menu.open({ detail: 1 });
+      assert.equal(menu.nav.inert, false);
+    }
+  }
 });
 
 test("an interrupted second touch cannot reverse the primary close tap", () => {

@@ -549,8 +549,8 @@ if (toggle && nav) {
   // Pressing the X expresses a close action. If a focus or viewport
   // change dismisses the panel before pointerup, don't reopen it on click.
   let closingPointer;
-  let touchPress = false;
-  let dismissedByTouch = false;
+  let directPress = false;
+  let dismissedByContact = false;
   const fadingOut = () => mobile.matches && !isOpen() && (
     nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
       (animation.pending || animation.playState === "running")) ||
@@ -558,8 +558,8 @@ if (toggle && nav) {
   );
   toggle.addEventListener("pointerdown", event => {
     if (!event.isPrimary || (event.button != null && event.button !== 0)) return;
-    dismissedByTouch = false;
-    touchPress = event.pointerType === "touch";
+    dismissedByContact = false;
+    directPress = event.pointerType === "touch" || event.pointerType === "pen";
     closingPointer = isOpen() || fadingOut() ? event.pointerId : undefined;
   });
   // Cancelling a second touch must not change the first finger's intent.
@@ -567,9 +567,9 @@ if (toggle && nav) {
     if (event.pointerId === closingPointer) {
       // A system gesture may cancel the touch after focus already closed
       // the panel. Ignore its compatibility click until the next press.
-      if (touchPress && !isOpen()) dismissedByTouch = true;
+      if (directPress && !isOpen()) dismissedByContact = true;
       closingPointer = undefined;
-      touchPress = false;
+      directPress = false;
     }
   });
   toggle.addEventListener("click", event => {
@@ -582,18 +582,18 @@ if (toggle && nav) {
     // Do not apply phone state to the desktop bar.
     if (!mobile.matches) {
       closingPointer = undefined;
-      touchPress = false;
+      directPress = false;
       return;
     }
     const close = closingPointer !== undefined && (event?.pointerId === closingPointer || pointer);
     closingPointer = undefined;
     // Legacy compatibility MouseEvents can carry only a click count.
     // A new pointerdown resets the guard. Keyboard activation has no count.
-    if (dismissedByTouch && !isOpen() && pointer) return;
+    if (dismissedByContact && !isOpen() && pointer) return;
     // Older touch devices can report the first click as a plain MouseEvent.
     // Remember the press that actually closed the panel in that case.
-    dismissedByTouch = (isOpen() || close) && ((close && touchPress) || event?.pointerType === "touch" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
-    touchPress = false;
+    dismissedByContact = (isOpen() || close) && ((close && directPress) || event?.pointerType === "touch" || event?.pointerType === "pen" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
+    directPress = false;
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
     // on a fresh activation or an assistive keyboard click.
@@ -606,8 +606,8 @@ if (toggle && nav) {
     // Cancel a fade already running on a closed panel, too. Its last
     // visible frame must not survive a swipe back from the next page.
     closingPointer = undefined;
-    dismissedByTouch = false;
-    touchPress = false;
+    dismissedByContact = false;
+    directPress = false;
     if (mobile.matches) header.setAttribute("data-restoring", "");
     if (isOpen()) setOpen(false, nav.contains(document.activeElement));
   });

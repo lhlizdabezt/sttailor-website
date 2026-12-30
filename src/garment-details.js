@@ -1,5 +1,28 @@
 const studies = [
   {
+    route: "/san-pham/suit-navy-hai-hang-khuy/tu-ve-nhon-den-dau-tay-ao/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["From the peak lapel to the sleeve head", "Từ ve nhọn đến đầu tay áo"],
+    title: "Peak Lapels on a Navy Double-Breasted Suit | S.T Tailor",
+    description: "See where the peak lapel points on a navy double-breasted jacket and how we compare lapel width with the shoulder line at a fitting in Ho Chi Minh City.",
+    summary: [
+      "Follow the edge of the lapel up from the fastened button. The point turns towards the shoulder, leaving a narrow stretch of plain navy cloth before the sleeve begins. We use that space to judge how wide the lapel looks on you.",
+      "Từ chiếc khuy đang cài, hãy nhìn dọc theo mép ve áo lên phía vai. Giữa đầu ve nhọn và đường ráp tay áo còn một khoảng vải xanh navy. Khi thử áo, thợ dựa vào khoảng này để xem bản ve có cân đối với vai bạn không."
+    ],
+    details: [
+      ["Compare two lapel widths", "So hai độ rộng của bản ve", "At the fitting, stand a few steps back from the mirror and relax your shoulders. We can fold the edge of the unfinished lapel in slightly on one side. Compare the two points against the sleeve seams before choosing the width.", "Khi thử áo, bạn hãy đứng cách gương vài bước và thả lỏng vai. Lúc ve áo chưa may hoàn chỉnh, thợ có thể gấp nhẹ mép ve một bên vào trong. Hãy so khoảng cách từ đầu ve đến đường ráp tay áo ở hai bên trước khi chọn độ rộng."],
+      ["Fold the pocket square last", "Gấp khăn túi ngực sau cùng", "In the front view, three small yellow peaks sit just below the navy lapel. Try a lower fold, then raise one corner. A small change in height can bring the fold close to the lapel or leave a strip of navy between them.", "Nhìn từ phía trước, ba chóp khăn màu vàng nằm ngay dưới ve áo xanh navy. Bạn thử hạ khăn xuống rồi nâng một góc khăn lên. Chỉ cần chỉnh đôi chút là góc khăn có thể nằm sát mép ve hoặc cách mép ve một khoảng nhỏ, để lộ nền vải xanh."]
+    ],
+    related: ["/san-pham/suit-navy-hai-hang-khuy/", "/san-pham/suit-navy-hai-hang-khuy/khoang-mo-chu-v-truoc-nguc/", "/du-an/phoi-khan-tui-nguc/", "/lien-he/"],
+    photoCollectionHeading: ["The sleeve seam, jacket front and lapel edge", "Đường ráp tay áo, thân trước và mép ve"],
+    photos: [
+      ["/media/2026/12/st-tailor-navy-peak-lapel-and-curved-sleeve-seam.webp", "The tip of a navy lapel points towards the shoulder, where the seam curves around the top of the sleeve.", "Đầu ve nhọn của áo khoác xanh navy hướng về phía vai, nơi đường may lượn quanh đầu tay áo."],
+      ["/media/2026/12/st-tailor-navy-jacket-shoulder-above-yellow-pocket-square.webp", "A yellow pocket square sits below the shoulder of a navy double-breasted jacket with dark buttons.", "Khăn túi ngực màu vàng nằm dưới đường vai áo khoác xanh navy hai hàng khuy sẫm màu."],
+      ["/media/2026/12/st-tailor-diagonal-ribs-on-navy-lapel-beside-pink-stripes.webp", "Fine ridges cross the navy lapel beside a pale pink striped shirt and the folded edge of a yellow pocket square.", "Đường gân mảnh trên ve áo xanh navy nằm cạnh sơ mi sọc hồng nhạt và mép gấp của khăn túi ngực màu vàng."]
+    ]
+  },
+  {
     route: "/du-an/phom-ao-khoac/so-mi-ca-vat-va-giay-khi-thu-com-le/",
     section: "craft-and-style",
     album: "jacket-craft",
