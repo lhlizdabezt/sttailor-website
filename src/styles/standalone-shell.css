@@ -4012,14 +4012,14 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   .st-showcase__group,
   .st-showcase__group > .st-showcase__index {
     --st-catalogue-row-count: var(--st-catalogue-rows-2);
-    --st-catalogue-row-height: max(940px, 540px + 48vw);
+    --st-catalogue-row-height: max(937px, 583px + 44vw);
   }
 }
 @media screen and (max-width: 600px) {
   .st-showcase__group,
   .st-showcase__group > .st-showcase__index {
     --st-catalogue-row-count: var(--st-catalogue-rows-1);
-    --st-catalogue-row-height: max(912px, 610px + 77vw);
+    --st-catalogue-row-height: max(912px, 606px + 77vw);
   }
 }
 .st-showcase__group > h2 { margin-bottom: clamp(14px, 2vw, 24px); padding-top: 16px; border-top: 1px solid var(--showcase-rule); scroll-margin-block-start: 128px; }
