@@ -1068,7 +1068,10 @@ test("retired tailoring pages redirect to related content and preserve campaign 
 test("retired site, collection and article feeds lead to the bilingual Atom feed in both serving modes", async () => {
   const article = "10-cach-bao-quan-vest-nam-luon-nhu-moi-bi-quyet-giu-phom-chuan-theo-thoi-gian/";
   const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
-  const { redirects } = recoveryRedirects(routes, []);
+  // Match the release router. The Worker handles old image widths, so
+  // omitting the alias manifest charges those paths to the static budget.
+  const responsive = JSON.parse(readFileSync(new URL("../artifacts/responsive-aliases.json", import.meta.url)));
+  const { redirects } = recoveryRedirects(routes, [], responsive);
   assert.match(readFileSync(new URL("../dist/updates.xml", import.meta.url), "utf8"), /<feed\b/);
   const prefixes = [
     "/", "/en/", "/" + article, "/en/" + article,
