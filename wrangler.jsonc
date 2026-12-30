@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/", "/index.html", "/index.md",
-      "/bang-gia", "/bang-gia/*",
+      "/bang-gia", "/bang-gia/*", "/pricing", "/pricing/*", "/en/bang-gia", "/en/bang-gia/*",
       "/bao-quan-giat-la", "/bao-quan-giat-la/*",
       "/cam-nang-may-do", "/cam-nang-may-do/*",
       "/cham-soc-khach-hang", "/cham-soc-khach-hang/*",
@@ -27,6 +27,7 @@
       "/phuong-thuc-thanh-toan", "/phuong-thuc-thanh-toan/*",
       "/quy-trinh-thu-do", "/quy-trinh-thu-do/*",
       "/san-pham", "/san-pham/*",
+      "/trang-phuc", "/trang-phuc/*",
       "/robots.txt", "/sitemap.xml", "/updates.xml", "/llms.txt", "/security.txt",
       "/build-manifest.json", "/image-manifest.json", "/site.webmanifest",
       "/healthz", "/search.openapi.json", "/search-index.json", "/photo-index.json",

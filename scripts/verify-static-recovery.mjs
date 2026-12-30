@@ -194,7 +194,7 @@ if (origin === canonical) {
   }
   for (const [from, to] of [
     ["/contact/", "/lien-he/index.md"],
-    ["/en/bang-gia/", "/bang-gia/index.md"],
+    ...["/bang-gia/", "/pricing/", "/en/bang-gia/"].map(path => [path, "/trang-phuc/index.md"]),
     ["/product-category/shirt/", "/dich-vu/so-mi-may-do/index.md"]
   ]) {
     const response = await request(`${from}?source=smoke`, 301, headers);
@@ -224,9 +224,12 @@ await legacy.body?.cancel();
 const canonicalAliases = [
   ["/index.html", "/"],
   ["/contact/index.html", "/lien-he/"],
-  ["/en/bang-gia/", "/bang-gia/"],
-  ["/en/bang-gia/index.html", "/bang-gia/"],
-  ["/en/bang-gia/index.md", "/bang-gia/index.md"],
+  ...["/bang-gia", "/pricing", "/en/bang-gia"].flatMap(root => [
+    [root, "/trang-phuc/"],
+    [root + "/", "/trang-phuc/"],
+    [root + "/index.html", "/trang-phuc/"],
+    [root + "/index.md", "/trang-phuc/index.md"]
+  ]),
   ["/shop/", "/san-pham/"],
   ["/shop/index.html", "/san-pham/"],
   ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],

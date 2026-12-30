@@ -446,6 +446,26 @@ test("conditions for a missing URL cannot strip the 404 page body", async () => 
   assert.equal(await response.text(), "Page not found");
 });
 
+test("former pricing links reach the wardrobe guide in one hop and preserve the requested format", async () => {
+  const query = "?utm_source=guide&ref=navy%20suit";
+  for (const root of ["/bang-gia", "/pricing", "/en/bang-gia"]) {
+    for (const suffix of ["", "/", "/index.html", "/index.md", "/index.html/", "/index.md/"]) {
+      const url = "https://sttailor.com" + root + suffix + query;
+      const target = "https://sttailor.com/trang-phuc/" + (suffix.includes(".md") ? "index.md" : "") + query;
+      for (const method of ["GET", "HEAD"]) {
+        const response = await worker.fetch(new Request(url, { method }), env);
+        assert.equal(response.status, 301, url);
+        assert.equal(response.headers.get("Location"), target, url);
+      }
+    }
+  }
+  for (const path of ["/trang-phuc/", "/trang-phuc/index.md"]) {
+    const page = await worker.fetch(new Request("https://sttailor.com" + path + query), env);
+    assert.equal(page.status, 200, path);
+    assert.equal(page.headers.get("Location"), null);
+  }
+});
+
 test("campaign parameters remain on published pages and legacy redirects", async () => {
   const page = await worker.fetch(new Request("https://sttailor.com/?utm_source=facebook&utm_medium=social&fbclid=test"), env);
   assert.equal(page.status, 200);
@@ -458,16 +478,12 @@ test("campaign parameters remain on published pages and legacy redirects", async
     ["/services/index.html/", "/dich-vu/"],
     ["/shop/index.html", "/san-pham/"],
     ["/en/thuong-hieu/s-t-tailor/index.html", "/gioi-thieu/"],
-    ["/en/thuong-hieu/s-t-tailor/index.md", "/gioi-thieu/index.md"],
-    ["/en/bang-gia/index.html", "/bang-gia/"]
+    ["/en/thuong-hieu/s-t-tailor/index.md", "/gioi-thieu/index.md"]
   ]) {
     const index = await worker.fetch(new Request(`https://sttailor.com${alias}?utm_source=legacy`, { method: "HEAD" }), env);
     assert.equal(index.status, 301, alias);
     assert.equal(index.headers.get("Location"), `https://sttailor.com${destination}?utm_source=legacy`, alias);
   }
-  const oldPriceMarkdown = await worker.fetch(new Request("https://sttailor.com/en/bang-gia/index.md?utm_source=google", { method: "HEAD" }), env);
-  assert.equal(oldPriceMarkdown.status, 301);
-  assert.equal(oldPriceMarkdown.headers.get("Location"), "https://sttailor.com/bang-gia/index.md?utm_source=google");
   const oldSitemap = await worker.fetch(new Request("https://sttailor.com/wp-sitemap.xml"), env);
   assert.equal(oldSitemap.status, 301);
   assert.equal(oldSitemap.headers.get("Location"), "https://sttailor.com/sitemap.xml");
@@ -843,7 +859,7 @@ test("the static release fits the redirect budget without wildcard redirects for
   assert.equal(redirects.get("/product"), "/san-pham/");
   assert.equal(redirects.has("/product/"), false);
   assert.equal(redirects.get("/en"), "/");
-  for (const name of ["about", "services", "shop", "payment", "payment-methods", "alterations", "our-services", "contact", "tailoring-guide"]) {
+  for (const name of ["about", "services", "shop", "gallery-page", "bang-gia", "pricing", "payment", "payment-methods", "alterations", "our-services", "contact", "tailoring-guide"]) {
     const root = "/" + name;
     const target = legacyRoutes.get(root + "/");
     assert.ok(target && routes.includes(target));

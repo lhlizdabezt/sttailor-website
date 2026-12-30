@@ -16,7 +16,7 @@ export const retiredDirectoryPatterns = [
   // Former English landing pages and their index files share the exact
   // legacy map. Keep bare names static and unknown descendants at 404.
   "/about/*", "/services/*", "/shop/*", "/payment/*", "/payment-methods/*",
-  "/pricing/*", "/fabric-guide/*", "/fitting-process/*", "/garment-care/*",
+  "/bang-gia/*", "/gallery-page/*", "/pricing/*", "/fabric-guide/*", "/fitting-process/*", "/garment-care/*",
   "/alterations/*", "/our-services/*", "/contact/*", "/tailoring-guide/*"
 ];
 const retiredDirectory = path => retiredDirectoryPatterns.some(pattern => path.startsWith(pattern.slice(0, -1)));

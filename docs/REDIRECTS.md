@@ -38,7 +38,7 @@
 | `/trai-nghiem-san-pham-cua-khach-hang/` | `/gallery/chan-dung-khach-hang/` | 301 | Clients wearing their finished garments |
 | `/quy-trinh-may-do-vest-cao-cap-tai-s-t-tailor-dien-ra-nhu-the-nao/` | `/quy-trinh-thu-do/` | 301 | Consultation, measuring, fitting and collection |
 | `/product-category/trouser/trouser-women/` | `/dich-vu/quan-tay-may-do/quan-tay-nu/` | 301 | Made-to-measure trousers for women |
-| `/pricing/` | `/bang-gia/` | 301 | Legacy English slug |
+| `/bang-gia/`, `/pricing/`, `/en/bang-gia/` | `/trang-phuc/` | 301 | Wardrobe guide. All three former paths go directly to the guide. Their `index.md` links go directly to `/trang-phuc/index.md`. |
 | `/payment/`, `/payment-methods/` | `/phuong-thuc-thanh-toan/` | 301 | Retained payment destinations |
 | `/contact/` | `/lien-he/` | 301 | Legacy English slug |
 | `/tailoring-guide/` | `/cam-nang-may-do/` | 301 | Current tailoring guide |

@@ -27,7 +27,7 @@ const dist = path.join(root, "dist");
 const manifest = JSON.parse(readFileSync(path.join(dist, "build-manifest.json"), "utf8"));
 const imageManifest = JSON.parse(readFileSync(path.join(dist, "image-manifest.json"), "utf8"));
 const failures = [];
-const expectedRoutes = ["/", "/gioi-thieu/", "/dich-vu/", galleryRoute, "/phim-thu-do/", "/bang-gia/", "/phuong-thuc-thanh-toan/", "/lien-he/", "/cam-nang-may-do/", "/chon-vai-may-do/", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/", "/bao-quan-giat-la/", clientCareHubRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/", ...[...tailoringPages, ...showcasePages, ...galleryAlbums].map(({ route }) => route)];
+const expectedRoutes = ["/", "/gioi-thieu/", "/dich-vu/", galleryRoute, "/phim-thu-do/", "/trang-phuc/", "/phuong-thuc-thanh-toan/", "/lien-he/", "/cam-nang-may-do/", "/chon-vai-may-do/", "/quy-trinh-thu-do/", "/chinh-sua-trang-phuc/", "/bao-quan-giat-la/", clientCareHubRoute, "/doi-tra-hoan-tien/", "/chinh-sach-van-chuyen/", "/dieu-khoan-dieu-kien/", "/chinh-sach-bao-mat/", ...[...tailoringPages, ...showcasePages, ...galleryAlbums].map(({ route }) => route)];
 const contextualLinks = new Map(expectedRoutes.map((route) => [route, new Set()]));
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const pageTitles = new Set();
@@ -368,6 +368,9 @@ for (const route of expectedRoutes) {
   if (["AboutPage", "ContactPage"].includes(pageSchema?.["@type"]) && pageSchema?.mainEntity?.["@id"] !== businessSchema?.["@id"]) {
     failures.push(`The About or Contact page schema must identify the showroom: ${route}`);
   }
+  if (/"(?:price|priceRange|priceSpecification|lowPrice|highPrice|minPrice|maxPrice)"\s*:|\/(?:pricing|bang-gia)\/|(?:starting prices?|giá khởi điểm|bảng giá)|\d[\d.,]*(?:\s*(?:VND|₫|triệu đồng))\b|US\$\d/i.test(html)) {
+    failures.push("Retired price reference or published amount on " + route);
+  }
   const catalog = businessSchema?.hasOfferCatalog;
   if (["/", "/gioi-thieu/", "/dich-vu/", "/lien-he/"].includes(route)) {
     const catalogItems = catalog?.itemListElement ?? [];
@@ -431,7 +434,7 @@ for (const route of expectedRoutes) {
   for (const failure of businessProfileFailures(footer, schemaGraph)) failures.push(`${failure}: ${route}`);
   const primaryNav = html.match(/<nav id="primary-navigation"[\s\S]*?<\/nav>/)?.[0] ?? "";
   const primaryLinks = [...primaryNav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-  if (JSON.stringify(primaryLinks) !== JSON.stringify(["/gioi-thieu/", "/dich-vu/", "/gallery/", "/bang-gia/", "/lien-he/"])) failures.push(`Header must keep its five main destinations: ${route}`);
+  if (JSON.stringify(primaryLinks) !== JSON.stringify(["/gioi-thieu/", "/dich-vu/", "/gallery/", "/trang-phuc/", "/lien-he/"])) failures.push(`Header must keep its five main destinations: ${route}`);
   const contextualMarkup = mainContent.replace(breadcrumbHtml ?? "", "") + (route === "/" ? primaryNav : "");
   for (const [, href] of contextualMarkup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const target = new URL(href, `https://sttailor.com${route}`);
@@ -511,7 +514,7 @@ if (!missingPage.includes('<meta name="robots" content="noindex, follow">') || !
 }
 
 for (const [route, markers] of Object.entries({
-  "/bang-gia/": ['<h2>Bespoke suit', '<h2>Wedding and formal suit', '<h2>Alterations and fitting'],
+  "/trang-phuc/": ['<h2>Day dresses', '<h2>Tailored skirts', '<h2>Tuxedos and black tie'],
   "/lien-he/": ['<h1 id="st-contact-details-title">', '<h2 id="st-contact-channel-title"', '<h3>Telephone <span lang="vi">Điện thoại</span></h3>'],
   "/dich-vu/": ['<h1 id="st-service-commission-map-title">', '<h2>Suits and vests', '<h2 id="st-bespoke-process-title">', '<h3>Private consultation']
 })) {
@@ -714,7 +717,7 @@ for (const [, content] of homeCards) {
     failures.push(`Home card needs a bilingual description and a lazy image: ${descriptionId}`);
   }
 }
-for (const visualDestination of ["/gioi-thieu/", "/dich-vu/", "/gallery/", "/bang-gia/", "/lien-he/", "st-tailor-client-private-consultation.jpg"]) {
+for (const visualDestination of ["/gioi-thieu/", "/dich-vu/", "/gallery/", "/trang-phuc/", "/lien-he/", "st-tailor-client-private-consultation.jpg"]) {
   if (!home.includes(visualDestination)) failures.push(`Home visual destination is missing: ${visualDestination}`);
 }
 if (!home.includes('/media/2026/09/st-tailor-client-fitted-suit.jpg') || home.includes('/media/2026/09/st-tailor-client-shoulder-fitting.jpg')) failures.push("Home FIT card does not use the approved fitted-suit image.");
@@ -825,18 +828,12 @@ if (!services.includes("st-tailor-client-fabric-consultation.jpg")) failures.pus
 if (services.includes("st-tailor-client-shoulder-fitting.jpg")) failures.push("Services still exposes the retired shoulder-fitting thumbnail.");
 if (!services.includes('og:image" content="https://sttailor.com/media/_responsive/2026/09/st-tailor-client-fabric-consultation-share-')) failures.push("Services social thumbnail does not use the approved fabric-consultation image.");
 
-const pricing = readFileSync(path.join(dist, "bang-gia", "index.html"), "utf8");
-for (const removedPricingHero of ["stpr-hero", "BESPOKE PRICING", "BẢNG GIÁ MAY ĐO", "Clear starting prices", "Giá khởi điểm rõ ràng"]) {
-  if (pricing.includes(removedPricingHero)) failures.push(`Removed Pricing hero content remains: ${removedPricingHero}`);
+const wardrobe = readFileSync(path.join(dist, "trang-phuc", "index.html"), "utf8");
+const wardrobeFeatures = ["Day dresses", "Tailored skirts", "Women’s áo dài", "Evening gowns", "Tuxedos and black tie", "Wedding and formal suits", "Message us directly", "nhận báo giá hiện tại", "/lien-he/", "https://wa.me/84909556258", "https://zalo.me/0909556258"];
+for (const feature of wardrobeFeatures) {
+  if (!wardrobe.includes(feature)) failures.push("Wardrobe is missing " + feature);
 }
-if ((pricing.match(/<h1\b/g) ?? []).length !== 1) failures.push("Pricing must contain exactly one primary H1 heading.");
-if (/\bVND<small\b/.test(pricing)) failures.push("Pricing needs a space between VND amounts and USD estimates for readable search snippets.");
-if (!/<a\b[^>]*href="\/lien-he\/"[^>]*>\s*BOOK A CONSULTATION\b/.test(pricing)) {
-  failures.push("Pricing’s consultation CTA must link to Contact.");
-}
-for (const pricingGalleryFeature of ["st-pricing-gallery-suite", 'href="/gallery/"', "st-tailor-gallery-canonico-cloth-books.jpg", "st-tailor-gallery-shoulder-lapel-detail.jpg", "VIEW THE GALLERY"]) {
-  if (!pricing.includes(pricingGalleryFeature)) failures.push(`Pricing visual Gallery route is missing: ${pricingGalleryFeature}`);
-}
+if ((wardrobe.match(/<h1\b/g) ?? []).length !== 1) failures.push("Wardrobe needs one H1.");
 
 const payment = readFileSync(path.join(dist, "phuong-thuc-thanh-toan", "index.html"), "utf8");
 failures.push(...clientCareFailures(payment, true).map((issue) => `Payment: ${issue}`));
@@ -1342,14 +1339,11 @@ const guideMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath
 if (!/\[[^\r\n]*First tailoring consultation \/ Buổi tư vấn may đo đầu tiên[^\r\n]*\]\(<https:\/\/sttailor\.com\/cam-nang-may-do\/buoi-tu-van-dau-tien\/>\)/.test(guideMarkdown)) {
   failures.push("A bilingual guide card must remain one Markdown link with labeled languages.");
 }
-const pricingMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/bang-gia/").slice(1))));
-const pricingListNumbers = [...pricingMarkdown.matchAll(/^- {3}(0[1-6]) \/ [A-Z]+\n\n {4}## .+ \/ .+$/gm)]
-  .map(([, number]) => number);
-if (pricingListNumbers.join(" ") !== "01 02 03 04 05 06" ||
-    (pricingMarkdown.match(/^ {4}From [\d,]+ VND\n\n {4}Approx\. US\$\d+$/gm) ?? []).length !== 5 ||
-    !/^ {4}Quoted individually\n\n {4}Báo giá riêng theo hạng mục$/m.test(pricingMarkdown) || /VNDApprox\.|individuallyBáo/.test(pricingMarkdown)) {
-  failures.push("Pricing Markdown must preserve all six bilingual list headings and separate the VND amounts, reference conversions and alterations quote.");
+const wardrobeMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/trang-phuc/").slice(1))));
+for (const feature of wardrobeFeatures) {
+  if (!wardrobeMarkdown.includes(feature)) failures.push("Wardrobe Markdown is missing " + feature);
 }
+
 const aboutMarkdown = utf8.decode(readFileSync(path.join(dist, markdownAssetPath("/gioi-thieu/").slice(1))));
 if (/Skip to directions|Opens in a new tab/.test(contactMarkdown) ||
     /Skip to full reviews|Reload review preview|Opens in a new tab/.test(aboutMarkdown) ||

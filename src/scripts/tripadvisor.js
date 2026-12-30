@@ -821,7 +821,7 @@ function updateWidget() {
       // A refreshed row can change language. Never override a provider label.
       const labelled = quote.querySelector("[lang]") ?? quote.parentElement.closest("[lang]");
       const vi = (!labelled || labelled === document.documentElement) &&
-        /[Ạ-ỹĂăĐđƠơƯư]/u.test(title);
+        /[Ạ-ỹĂăĐđƠơƯư]/u.test(title.normalize("NFC"));
       if (vi && !quote.lang) {
         quote.lang = "vi";
         quote.setAttribute("data-guessed-vi", "");

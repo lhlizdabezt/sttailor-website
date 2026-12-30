@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(108deg, #eddfba, #fff6db 24%, #f8ebc6 50%, #fff6db 76%, #eddfba);
+  --st-silk: linear-gradient(112deg, #f0dfb5, #fff5d9 24%, #f8ebc6 50%, #fff5d9 76%, #f0dfb5);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -1649,7 +1649,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(158deg, #fff6db, #f8ebc6 68%, #eddfba);
+    background: linear-gradient(155deg, #fff5d9, #f8ebc6 68%, #f0dfb5);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -2975,10 +2975,10 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .25vw, 1.25rem);
-  --st-payment-ink: #511832;
+  --st-payment-ink: #48142c;
   --st-payment-gold: #604019;
-  --st-payment-secondary: #473024;
-  --st-payment-paper: #fffbf3;
+  --st-payment-secondary: #43291d;
+  --st-payment-paper: #fff9ed;
   --st-payment-highlight: #f7e9c9;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653194;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
@@ -3480,7 +3480,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible,:active) {
-  --st-payment-ink: #6d2039;
+  --st-payment-ink: #641832;
   outline: 2px solid var(--st-payment-gold);
   outline-offset: 3px;
 }
@@ -4348,8 +4348,8 @@ html body :is(#nina-campos-chan-dung-ao-khoac-sang, #ghi-le-do-bo-hoa-ben-bo-nuo
 html body .st-gallery-series__grid figcaption {
   padding: clamp(9px, 1.45vw, 16px);
   background-color: #fffdf9;
-  color: #473024;
-  -webkit-text-fill-color: #473024;
+  color: #43291d;
+  -webkit-text-fill-color: #43291d;
   font: 400 16px/1.6 var(--st-vietnamese);
   overflow-wrap: anywhere;
 }
@@ -5384,3 +5384,48 @@ html body #main-content .st-contact-details-actions {
 
 @media (max-width: 820px) { nav.st-footer-directory__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { nav.st-footer-directory__groups { grid-template-columns: minmax(0, 1fr); } }
+
+/* Wardrobe guide */
+html body #main-content .st-wardrobe {
+  width:min(1216px,calc(100% - clamp(32px,7vw,96px)));
+  margin:auto;
+  padding-block:clamp(28px,4vw,62px);
+  color:#361d18;
+}
+html body #main-content .st-wardrobe :is(h1,h2,p) {margin:0;max-width:none;overflow-wrap:anywhere}
+html body #main-content .st-wardrobe :is(h1,h2) {font:500 clamp(31px,2.6vw,39px)/1.13 var(--st-wordmark);text-wrap:balance;color:#441825}
+html body #main-content .st-wardrobe h1 {font-size:clamp(40px,5vw,70px);margin-top:14px}
+html body #main-content .st-wardrobe :is(h1,h2) span {display:block;margin-top:8px;font:500 clamp(18px,1.5vw,22px)/1.4 var(--st-vietnamese);color:#794025}
+html body #main-content .st-wardrobe h1 span {font-size:clamp(24px,2.4vw,36px)}
+html body #main-content .st-wardrobe p {margin-top:15px;font:400 18px/1.6 var(--st-vietnamese);color:#39211b;text-wrap:pretty}
+html body #main-content .st-wardrobe p[lang] {margin-top:9px;color:#674130;font-size:16px}
+html body #main-content .st-wardrobe .st-wardrobe__kicker {margin:0;color:#713817;text-transform:uppercase;letter-spacing:.08em;font:600 19px/1.45 var(--st-vietnamese)}
+.st-wardrobe__kicker span {display:inline-block;font-size:16px;letter-spacing:.04em}
+.st-wardrobe__kicker span::before {content:"◇";margin-inline:8px 14px}
+.st-wardrobe__looks,.st-wardrobe__actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.st-wardrobe__looks {gap:clamp(18px,2vw,30px);margin-block:clamp(28px,4vw,58px)}
+.st-wardrobe__looks article {display:flex;flex-direction:column;min-width:0;background:#fffbf4;border:1px solid #b7956c;padding:clamp(14px,1.5vw,24px)}
+.st-wardrobe__looks :is(picture,img) {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#f4e9d7}
+.st-wardrobe__looks article> :is(picture,img) {margin-bottom:22px}
+.st-wardrobe__looks article p[lang] {padding-bottom:24px}
+html body #main-content .st-wardrobe a {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:#48142c!important;background:#fff8e8!important;padding:13px 10px!important;text-align:center;
+  font:600 17px/1.35 var(--st-vietnamese);text-decoration:none!important;border:1px solid #79502c!important;
+  box-shadow:inset 0 0 0 3px #fff8e8,inset 0 0 0 4px #c39e6a;scroll-margin-top:112px
+}
+html body #main-content .st-wardrobe a span {font-size:15px;font-weight:500;color:inherit!important}
+html body #main-content .st-wardrobe a:is(:hover,:focus-visible),
+html body #main-content .st-wardrobe header a:first-child {
+  color:#fff8e8!important;background:#48142c!important;box-shadow:inset 0 0 0 3px #48142c,inset 0 0 0 4px #e3c289
+}
+html body #main-content .st-wardrobe a:focus-visible {outline:3px solid #73391d;outline-offset:3px}
+.st-wardrobe__looks article>a {margin-top:auto}
+.st-wardrobe__daily {border-top:1px solid #ab8255;padding-top:32px}
+@media(max-width:960px){.st-wardrobe__looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .st-wardrobe__looks,.st-wardrobe__actions{grid-template-columns:minmax(0,1fr)}
+  .st-wardrobe__actions{gap:10px}
+  .st-wardrobe__kicker span{display:block}
+  .st-wardrobe__kicker span::before{content:none}
+}

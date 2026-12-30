@@ -174,7 +174,10 @@ const studies = [
     photoCollectionHeading: ["The open front and the shoulder seam", "Thân trước khi mở áo và đường ráp vai"],
     photos: [
       ["/media/2026/12/st-tailor-pale-grey-jacket-open-front-blue-patterned-lining.webp", "A pale grey jacket hangs open to reveal blue patterned lining between the notched lapels.", "Áo khoác xám nhạt treo mở phía trước, để lộ lớp lót xanh có hoa văn giữa hai ve chữ K."],
-      ["/media/2026/12/st-tailor-grey-jacket-lapel-notch-and-shoulder-seam.webp", "Close view of the notch in the grey lapel and the curved seam where the sleeve joins the shoulder.", "Cận cảnh góc khuyết trên ve áo xám và đường may cong nối đầu tay với vai áo."]
+      ["/media/2026/12/st-tailor-grey-jacket-lapel-notch-and-shoulder-seam.webp", "Close view of the notch in the grey lapel and the curved seam where the sleeve joins the shoulder.", "Cận cảnh góc khuyết trên ve áo xám và đường may cong nối đầu tay với vai áo."],
+      ["/media/2026/12/st-tailor-long-grey-jacket-front-button-and-piped-edge.webp",
+        "A narrow raised edge follows the grey lapel down past a pale button set below the patterned blue lining.",
+        "Gờ viền mảnh chạy dọc ve áo xám qua chiếc khuy sáng màu bên dưới lớp lót xanh có hoa văn."]
     ]
   },
   {
@@ -2491,7 +2494,10 @@ const studies = [
         "Bàn tay giữ lai áo khoác navy dưới túi hông, bên cạnh tay áo và mũi cà vạt họa tiết."],
       ["/media/2026/12/st-tailor-navy-jacket-back-hem-and-shirt-tail.webp",
         "A curved edge of pink striped shirt appears below the navy jacket hem and side vent, seen from behind.",
-        "Nhìn từ sau, vạt sơ mi sọc hồng cong nhẹ lộ ra bên dưới lai áo khoác navy và đường xẻ bên."]
+        "Nhìn từ sau, vạt sơ mi sọc hồng cong nhẹ lộ ra bên dưới lai áo khoác navy và đường xẻ bên."],
+      ["/media/2026/12/st-tailor-navy-sleeve-head-in-profile-below-white-collar.webp",
+        "In profile, the navy sleeve curves over the shoulder below a white shirt collar. The tip of a yellow pocket square peeks out in front.",
+        "Nhìn nghiêng, đầu tay áo navy lượn tròn theo vai dưới cổ sơ mi trắng. Phía trước thấp thoáng một góc khăn vàng."]
     ]
   },
   {
@@ -3205,7 +3211,13 @@ const studies = [
         "Áo khoác đen phối sơ mi trắng và áo khoác navy phối cà vạt họa tiết được trưng bày cạnh ma-nơ-canh màu ngà."],
       ["/media/2026/12/st-tailor-plain-ivory-dress-form-in-raking-light.webp",
         "Side lighting traces the shoulders and waist of an ivory dress form against the textured showroom wall.",
-        "Ánh sáng chiếu nghiêng làm nổi đường vai và eo của ma-nơ-canh màu ngà trên nền tường nhám của nhà may."]
+        "Ánh sáng chiếu nghiêng làm nổi đường vai và eo của ma-nơ-canh màu ngà trên nền tường nhám của nhà may."],
+      ["/media/2026/12/st-tailor-navy-jacket-yellow-fold-and-jetted-hip-pocket.webp",
+        "A yellow pocket square sits above the jetted hip pocket on a navy jacket worn with a geometric tie.",
+        "Khăn vàng nhô lên khỏi túi ngực, phía dưới là túi hông hai viền trên áo khoác navy phối cà vạt họa tiết hình học."],
+      ["/media/2026/12/st-tailor-black-jacket-open-front-curved-hem-and-white-shirt.webp",
+        "A white shirt shows between the open fronts of a black jacket and again between the rounded corners of the hem.",
+        "Sơ mi trắng lộ giữa hai vạt áo khoác đen để mở và ở khoảng trống giữa hai góc gấu áo bo tròn."]
     ]
   },
   {

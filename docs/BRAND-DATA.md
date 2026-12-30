@@ -40,8 +40,9 @@ The Contact page has six direct channels: telephone, email, Messenger, Zalo, Ins
 
 ## Content and payment contract
 
-- The five primary header links (About, Services, Gallery, Pricing and Contact) have no resting boxes on desktop or mobile. Use an underline for the current page and a visible indicator for keyboard focus. Buttons and calls to action, including footer actions, have visible borders. The footer directory links to every canonical page. Retain all ten FOLLOW links, telephone, email, Client Care policies, showroom details and map.
+- The five primary header links (About, Services, Gallery, Wardrobe and Contact) have no resting boxes on desktop or mobile. Use an underline for the current page and a visible indicator for keyboard focus. Buttons and calls to action, including footer actions, have visible borders. The footer directory links to every canonical page. Retain all ten FOLLOW links, telephone, email, Client Care policies, showroom details and map.
 - Preserve Vietnamese diacritics, UTF-8 encoding and language attributes. Check both Chromium and WebKit layouts; WebKit emulation does not establish physical iPhone or iPad compatibility.
+- Direct quotation requests to the showroom. Seasonal amounts and price ranges do not belong in page copy, metadata, search guides or schema.
 - Website content remains Vietnamese and English. WhatsApp business copy is English.
 - Preserve original logo colors. Use Tailor or Tailoring in brand copy.
 - Describe European cloth, including Vitale Barberis Canonico, and Vietnamese silk from a producer with more than 35 years of mulberry silk experience. Discuss fibre content, origin and finishes for the selected cloth using its available documentation. Attribute origin, environmental or safety certifications only to the cloths covered by the specific supporting record.

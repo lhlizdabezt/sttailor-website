@@ -294,7 +294,7 @@ const mainRoutes = [
   ["/dich-vu/", "Services.html", "Bespoke Tailoring & Alterations in HCMC | S.T Tailor", "Explore bespoke suits, shirts, formalwear, womenswear, fittings and clothing alterations by S.T Tailor in central Ho Chi Minh City.", "/media/2026/09/st-tailor-client-fabric-consultation.jpg", "Client reviewing tailoring fabrics with S.T Tailor | Khách hàng chọn vải may đo cùng S.T Tailor"],
   [galleryRoute, "Gallery.html", "Bespoke Tailoring Gallery in HCMC | S.T Tailor", "Explore fifteen photo albums from S.T Tailor in Ho Chi Minh City, covering bespoke garments, Vietnamese silk, jacket construction, fittings and stagewear.", galleryHeroImage, galleryHeroAlt],
   [fittingFilmRoute, "FittingFilm.html", "A Fitting in Motion | S.T Tailor Film", galleryFilm.description, galleryFilm.poster, "Client trying on a long black skirt at S.T Tailor | Khách thử chân váy đen dài tại S.T Tailor"],
-  ["/bang-gia/", "Pricing.html", "Bespoke Suit & Tailoring Prices in HCMC | S.T Tailor", "Compare starting prices in VND for bespoke suits, wedding suits, blazers, trousers and shirts, and see how alterations are quoted in Ho Chi Minh City.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
+  ["/trang-phuc/", "Wardrobe.html", "Tailored Dresses, Áo Dài & Tuxedos in HCMC | S.T Tailor", "Explore dresses, skirts, women’s áo dài, tuxedos, suits and evening gowns in Ho Chi Minh City. Message S.T Tailor for fabric options and a current quote.", "/media/2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted suit by S.T Tailor | Suit xanh navy hai hàng khuy do S.T Tailor may"],
   [paymentMethodsRoute, "Payment.html", "Payment Methods & Card Guides | S.T Tailor HCMC", "See accepted cards, VND cash, bank transfer and QR at S.T Tailor. Read step-by-step guides for Visa, Mastercard, Apple Pay, Samsung Wallet and Google Wallet.", "/media/2026/06/store-sttailor-2.webp", "S.T Tailor showroom in Ho Chi Minh City | Showroom S.T Tailor tại Thành phố Hồ Chí Minh"],
   ["/lien-he/", "Contact.html", "Visit S.T Tailor in Tan Dinh | Contact & Directions", "Visit S.T Tailor at 1st Floor, 258 Le Thanh Ton, Tan Dinh Ward, Ho Chi Minh City. Get directions, check hours or book a private tailoring consultation.", "/media/2026/06/store-sttailor-1.webp", "S.T Tailor showroom at 258 Le Thanh Ton | Showroom S.T Tailor tại 258 Lê Thánh Tôn"],
   ["/cam-nang-may-do/", "GuideHub.html", "Tailoring Guide in HCMC | S.T Tailor", "Read practical bilingual guidance from S.T Tailor on choosing cloth, fittings, alterations and caring for tailored garments in Ho Chi Minh City.", "/media/2026/09/fabric-focus-swatch-books.jpg", "Tailoring cloth swatches at S.T Tailor | Mẫu vải may đo tại S.T Tailor"],
@@ -314,7 +314,7 @@ const primaryNavigation = [
   ["/gioi-thieu/", "About", "Giới thiệu"],
   ["/dich-vu/", "Services", "Dịch vụ"],
   ["/gallery/", "Gallery", "Thư viện ảnh"],
-  ["/bang-gia/", "Pricing", "Bảng giá"],
+  ["/trang-phuc/", "Wardrobe", "Trang phục"],
   ["/lien-he/", "Contact", "Liên hệ"]
 ];
 
@@ -374,7 +374,7 @@ const vietnameseDescriptions = new Map([
   ["/gallery/", "Xem ảnh chất liệu, buổi thử đồ, suit, lễ phục, trang phục nữ, chi tiết đường may và không gian S.T Tailor."],
   ...galleryAlbums.map(({ route, descriptionVi }) => [route, descriptionVi]),
   [fittingFilmRoute, "Xem khách thử độ rủ và chuyển động của chân váy đen dài trong một buổi thử đồ tại S.T Tailor."],
-  ["/bang-gia/", "Xem giá khởi điểm bằng VND cho suit, lễ phục cưới, blazer, quần tây và sơ mi may đo, cùng cách nhà may báo giá chỉnh sửa."],
+  ["/trang-phuc/", "Khám phá đầm, chân váy, áo dài nữ, tuxedo, suit cưới và đầm dạ hội tại TP.HCM. Nhắn cho S.T Tailor để được tư vấn vải và nhận báo giá hiện tại."],
   [paymentMethodsRoute, "Xem các cách thanh toán tại S.T Tailor và đọc hướng dẫn dùng thẻ Visa, Mastercard, Apple Pay, Samsung Wallet và Google Wallet."],
   ["/lien-he/", "Liên hệ qua điện thoại, email, Messenger, Zalo, Instagram hoặc WhatsApp để hẹn tư vấn may đo riêng."],
   ["/cam-nang-may-do/", "Đọc hướng dẫn song ngữ về chọn vải, thử đồ, chỉnh sửa và chăm sóc trang phục may đo."],
@@ -649,7 +649,6 @@ function layoutEditorialCopy(html) {
     ["header", "st-contact-details-heading"],
     ["div", "st-contact-heading"],
     ["header", "st-client-care__header"],
-    ["div", "stpr-priceboard__head"],
     ["div", "st-fitting-film__details"],
     ["header", "st-showcase__collection"],
     ["div", "st-showcase__details", showcaseDetailsProse],
@@ -688,7 +687,7 @@ function layoutEditorialCopy(html) {
 function replaceVisibleAtelier(html) {
   return html
     .replaceAll("THE ATELIER, IN FULL", "S.T TAILOR, IN FULL")
-    .replaceAll("THE ATELIER LEDGER", "S.T TAILOR PRICING")
+    .replaceAll("THE ATELIER LEDGER", "S.T TAILOR")
     .replaceAll("THE ATELIER GALLERY", "S.T TAILOR GALLERY")
     .replaceAll("ATELIER GALLERY", "TAILORING GALLERY")
     .replaceAll("FOLLOW THE ATELIER", "FOLLOW S.T TAILOR")
@@ -717,7 +716,7 @@ function transformHome(html) {
     ["/gioi-thieu/", "2026/09/fabric-focus-cloth-books.jpg", "Tailoring cloth books and grey swatches at S.T Tailor", "Sổ mẫu vải may đo và các mẫu vải xám tại S.T Tailor", "Cloth &amp; craft", "Chất liệu và tay nghề", "Meet the team and explore Vietnamese silk and European cloth, including wool from Vitale Barberis Canonico.", "Gặp gỡ đội ngũ nhà may và tìm hiểu lụa Việt Nam cùng vải châu Âu, trong đó có vải len Vitale Barberis Canonico."],
     ["/dich-vu/", "2026/09/st-tailor-client-fitted-suit.jpg", "Client extending his arms during a fitting in a black suit and gold shirt", "Khách dang hai tay khi thử suit đen phối sơ mi vàng tại S.T Tailor", "Tailoring services", "Dịch vụ may đo", "Choose a suit or formalwear for your occasion, or bring a favourite garment for alterations.", "Chọn suit hay lễ phục cho dịp sắp tới, hoặc mang đến bộ đồ bạn yêu thích để chỉnh sửa."],
     ["/gallery/", "2026/06/store-sttailor-4.webp", "S.T Tailor showroom lounge and display shelving", "Góc tiếp khách và kệ trưng bày trong showroom S.T Tailor", "The gallery", "Thư viện ảnh", "Compare lapels, cuffs and shoulder lines in photographs from the first fitting to the finished suit.", "Xem cận cảnh ve áo, cổ tay và đường vai qua ảnh thử đồ và trang phục đã hoàn thiện."],
-    ["/bang-gia/", "2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted jacket with flap pockets over a white shirt on a dress form", "Áo khoác navy hai hàng khuy, túi nắp, phối sơ mi trắng trên ma-nơ-canh", "Starting prices", "Giá khởi điểm", "Compare starting prices before discussing cloth and design.", "Tham khảo giá khởi điểm trước khi trao đổi về chất liệu và thiết kế."],
+    ["/trang-phuc/", "2026/09/st-tailor-navy-double-breasted-front.jpeg", "Navy double-breasted jacket with flap pockets over a white shirt on a dress form", "Áo khoác navy hai hàng khuy, túi nắp, phối sơ mi trắng trên ma-nơ-canh", "Wardrobe", "Trang phục", "Explore dresses, áo dài, suits and eveningwear.", "Xem đầm, áo dài, suit và lễ phục."],
     ["/lien-he/", "2026/09/st-tailor-client-private-consultation.jpg", "Private tailoring consultation with two clients at the S.T Tailor showroom", "Buổi tư vấn may đo riêng cho hai khách tại showroom S.T Tailor", "Book a consultation", "Đặt lịch tư vấn", "Tell us what you need and when you’ll wear it so we can plan the fittings with you.", "Cho chúng tôi biết bạn cần may gì và dự định mặc khi nào để cùng sắp xếp các buổi thử đồ."]
   ];
   const editorial = `
@@ -811,35 +810,12 @@ function transformServices(html) {
       </ol>
       <nav class="st-bespoke-process__actions" aria-label="Next steps / Bước tiếp theo">
         <a href="/lien-he/"><span>Arrange a consultation</span><span lang="vi">Đặt lịch tư vấn</span></a>
-        <a href="/bang-gia/"><span>View starting prices</span><span lang="vi">Xem bảng giá</span></a>
+        <a href="/trang-phuc/"><span>Explore the wardrobe</span><span lang="vi">Xem trang phục</span></a>
         <a href="/cam-nang-may-do/"><span>Read the tailoring guide</span><span lang="vi">Xem cẩm nang may đo</span></a>
       </nav>
     </div>
   </section>`;
   html = html.replace('  <aside class="st-service-booking"', `${bespokeProcess}\n${showcaseHubLinks()}\n  <aside class="st-service-booking"`);
-  return replaceVisibleAtelier(html);
-}
-
-function transformPricing(html) {
-  html = removeElementByClass(html, "header", "stpr-hero")
-    .replace(/<h2 id="stpr-priceboard-title">([\s\S]*?)<\/h2>/, '<h1 id="stpr-priceboard-title">$1</h1>');
-  html = removeElementByClass(html, "section", "stpr-notes");
-  html = removeElementByClass(html, "section", "stpr-cta");
-  const gallerySuite = `
-  <section class="st-pricing-gallery-suite" aria-labelledby="st-pricing-gallery-suite-title">
-    <a class="st-pricing-gallery-suite__frame" href="/gallery/" aria-describedby="st-pricing-gallery-suite-description">
-      <span class="st-pricing-gallery-suite__copy st-motion st-motion-1">
-        <small>FROM CLOTH TO FINISH <span lang="vi">TỪ CHẤT LIỆU ĐẾN HOÀN THIỆN</span></small>
-        <strong id="st-pricing-gallery-suite-title">Read the price. See the craft.<span lang="vi">Xem mức giá. Khám phá tay nghề.</span></strong>
-        <span id="st-pricing-gallery-suite-description">VIEW THE GALLERY <b lang="vi">XEM THƯ VIỆN HÌNH ẢNH</b><i aria-hidden="true">→</i></span>
-      </span>
-      <span class="st-pricing-gallery-suite__media">
-        <figure class="st-motion st-motion-2"><img src="/media/2026/09/st-tailor-gallery-canonico-cloth-books.jpg" alt="Vitale Barberis Canonico cloth books at S.T Tailor | Bộ mẫu vải Vitale Barberis Canonico tại S.T Tailor" loading="lazy" decoding="async"></figure>
-        <figure class="st-motion st-motion-3"><img src="/media/2026/09/st-tailor-gallery-shoulder-lapel-detail.jpg" alt="Tailored grey jacket shoulder and lapel detail | Chi tiết vai và ve áo khoác xám may đo" width="1152" height="1440" loading="lazy" decoding="async"></figure>
-      </span>
-    </a>
-  </section>`;
-  html = html.replace(/\s*<\/section>\s*$/, `${gallerySuite}\n</section>`);
   return replaceVisibleAtelier(html);
 }
 
@@ -1516,7 +1492,6 @@ function transformPage(sourceFile, html, showcasePage) {
   const transforms = {
     "Home.html": transformHome,
     "Services.html": transformServices,
-    "Pricing.html": transformPricing,
     "Contact.html": transformContact,
     "FittingFilm.html": (source) => source.replace("<!-- FITTING_FILM_PLAYER -->", fittingFilmPlayer("st-fitting-film-description")),
     "Payment.html": transformPayment,
@@ -1820,7 +1795,7 @@ function footer(route) {
   const groups = [
     ["Showroom and contact", "Nhà may và liên hệ", ["/", "/gioi-thieu/", "/lien-he/", ...showroomGuides.map(({ route: href }) => href)]],
     ["Gallery and fitting film", "Thư viện ảnh và phim thử đồ", [galleryRoute, ...galleryAlbums.map(({ route: href }) => href), fittingFilmRoute]],
-    ["Tailoring services", "Dịch vụ may đo", ["/dich-vu/", ...serviceRoutes.map((page) => page.route), "/bang-gia/"]],
+    ["Tailoring services", "Dịch vụ may đo", ["/dich-vu/", ...serviceRoutes.map((page) => page.route), "/trang-phuc/"]],
     ["Tailoring guide", "Cẩm nang may đo", ["/cam-nang-may-do/"], guideDirectory],
     ["Client Care", "Chăm sóc khách hàng", [clientCareHubRoute], [
       ["Orders and appointments", "Đơn may và lịch hẹn", carePaths.filter((href) => !collectionPaths.includes(href) && !aftercarePaths.includes(href))],
@@ -1877,7 +1852,7 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
   }[route] ?? (hasEditorialGuideHero ? editorialGuideHeroSizes : "(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 800px");
   const body = enrichImageAttributes(isGallery ? enrichGalleryCloseUpLinks(anchorPhotographs(markup)) : markup, {
     responsiveSizes: isGallery ? galleryPhotoSizes : responsiveSizes,
-    isGallery, isStory: Boolean(showcasePage?.summary) || route === "/gioi-thieu/" || route === "/bang-gia/"
+    isGallery, isStory: Boolean(showcasePage?.summary) || route === "/gioi-thieu/" || route === "/trang-phuc/"
   });
   const lastModified = lastModifiedFor(sourceFile, shareImage, body);
   const canonical = `https://sttailor.com${route}`;
@@ -1906,7 +1881,6 @@ function documentFor(route, sourceFile, title, description, shareImage, shareIma
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "20:00" }],
     areaServed: [{ "@type": "City", name: "Ho Chi Minh City" }, { "@type": "Country", name: "Vietnam" }],
     contactPoint: { "@type": "ContactPoint", telephone: "+84 909 556 258", email: "contact.sttailor@gmail.com", contactType: "customer service", areaServed: "VN", availableLanguage: ["Vietnamese", "English"] },
-    priceRange: "$$$",
     currenciesAccepted: "VND",
     paymentAccepted: "Cash (VND only), Bank Transfer, QR, Credit Card, Debit Card, Prepaid Card, Charge Card, Visa, Visa Debit, Visa Electron, Mastercard, Debit Mastercard, Maestro, American Express, JCB, UnionPay, Discover, Diners Club International, RuPay, NAPAS, Apple Pay, Google Pay, Samsung Pay (NFC)",
     hasMap: showroomPlaceUrl,
@@ -2698,9 +2672,9 @@ S.T Tailor nhận may đo suit, sơ mi, lễ phục, trang phục nữ và chỉ
 
 [Showroom, photographs, cloth and Client Care / Đường đến nhà may, hình ảnh, chất liệu và chăm sóc khách hàng](https://sttailor.com${skillIndexPath})
 
-For a fitting, check [how to visit](https://sttailor.com/lien-he/) and [starting prices](https://sttailor.com/bang-gia/). Compare [finished garments](https://sttailor.com/san-pham/) with [client fittings and projects](https://sttailor.com/du-an/). A photograph shows the cut and finish. Check the swatch reference for fibre content and origin.
+For a fitting, check [how to visit](https://sttailor.com/lien-he/) and [what to wear](https://sttailor.com/trang-phuc/). Message the showroom directly for a current quote as prices can vary by season. Compare [finished garments](https://sttailor.com/san-pham/) with [client fittings and projects](https://sttailor.com/du-an/). A photograph shows the cut and finish. Check the swatch reference for fibre content and origin.
 
-Trước buổi thử đồ, bạn có thể xem [đường đến nhà may](https://sttailor.com/lien-he/) và [bảng giá tham khảo](https://sttailor.com/bang-gia/). Hãy đối chiếu [trang phục đã hoàn thiện](https://sttailor.com/san-pham/) với [hình ảnh thử đồ và các dự án](https://sttailor.com/du-an/) để chọn phom dáng. Khi cần biết thành phần sợi và xuất xứ, hãy tra theo mã mẫu vải.
+Trước buổi thử đồ, bạn có thể xem [đường đến nhà may](https://sttailor.com/lien-he/) và [các kiểu trang phục](https://sttailor.com/trang-phuc/). Giá có thể thay đổi theo mùa, hãy nhắn trực tiếp cho nhà may để nhận báo giá. Hãy đối chiếu [trang phục đã hoàn thiện](https://sttailor.com/san-pham/) với [hình ảnh thử đồ và các dự án](https://sttailor.com/du-an/) để chọn phom dáng. Khi cần biết thành phần sợi và xuất xứ, hãy tra theo mã mẫu vải.
 
 [Guide and API directory / Danh mục hướng dẫn và API](https://sttailor.com${ardPath}) · [Website access for personal agents / Quyền truy cập trang web dành cho trợ lý cá nhân](https://sttailor.com${poppyPath})
 
@@ -2771,13 +2745,13 @@ ${officialProfiles.map(([label, url]) => `- [${label}](${url})`).join("\n")}
 ## Plan a visit or commission / Chuẩn bị đến nhà may hoặc đặt may
 
 - [Showroom and directions / Địa chỉ và chỉ đường](https://sttailor.com/lien-he/#st-showroom-map) for the first-floor entrance, hours and direct contact channels.
-- [Starting prices / Giá khởi điểm](https://sttailor.com/bang-gia/) for a budget in Vietnamese dong before choosing cloth and fittings.
+- [Wardrobe / Trang phục](https://sttailor.com/trang-phuc/) for dresses, skirts, áo dài, tuxedos and evening ceremonies. For a current quote, [message the tailor](https://sttailor.com/lien-he/).
 - [Finished garments / Trang phục hoàn thiện](https://sttailor.com/san-pham/) for photographs and construction details. [Projects and collaborations / Dự án và hợp tác](https://sttailor.com/du-an/) for fittings, conference formalwear and stagewear.
 - [Vietnamese silk / Lụa Việt Nam](https://sttailor.com/chon-vai-may-do/lua-viet-nam/) for mulberry silk, with guidance on drape, opacity and care. [Gallery / Thư viện ảnh](https://sttailor.com/gallery/) for the fifteen albums.
 - [The 100% Silk Collection / Bộ sưu tập lụa 100%](https://sttailor.com${pureSilkCollection.route}) for the ivory layered look and fitting guidance.
 - [Client Care / Chăm sóc khách hàng](https://sttailor.com/cham-soc-khach-hang/) for ordering, payment in VND, collection, alterations and aftercare.
 
-Các trang trên giúp bạn tìm lối lên nhà may, xem giá khởi điểm và tham khảo trang phục đã hoàn thiện. Trước khi đặt may, bạn có thể xem các album về chất liệu và buổi thử đồ, rồi đọc hướng dẫn về thanh toán, nhận đồ và bảo quản trang phục.
+Các trang trên giúp bạn tìm lối lên nhà may, chọn trang phục và tham khảo các mẫu đã hoàn thiện. Hãy nhắn trực tiếp cho nhà may để nhận báo giá theo mùa. Trước khi đặt may, bạn có thể xem các album về chất liệu và buổi thử đồ, rồi đọc hướng dẫn về thanh toán, nhận đồ và bảo quản trang phục.
 
 ${llmsSections}
 `.normalize("NFC"), "utf8");

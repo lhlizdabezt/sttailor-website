@@ -231,7 +231,7 @@ expect(
 for (const removedHomeRouteText of ["Five ways into the atelier", "Five ways to begin with S.T Tailor", "Năm lối để bước vào không gian atelier", "Năm lối để bắt đầu cùng S.T Tailor", "st-home-v6__routes"]) {
   expect(!home.includes(removedHomeRouteText), `Removed home route strip remains: ${removedHomeRouteText}`);
 }
-for (const visualDestination of ["/gioi-thieu/", "/dich-vu/", "/gallery/", "/bang-gia/", "/lien-he/", "st-tailor-client-private-consultation.jpg"]) {
+for (const visualDestination of ["/gioi-thieu/", "/dich-vu/", "/gallery/", "/trang-phuc/", "/lien-he/", "st-tailor-client-private-consultation.jpg"]) {
   expect(home.includes(visualDestination), `Home visual destination is missing: ${visualDestination}`);
 }
 expect(home.includes("/media/2026/09/st-tailor-client-fitted-suit.jpg") && !home.includes("/media/2026/09/st-tailor-client-shoulder-fitting.jpg"), "Home FIT card is using the wrong image");
@@ -652,7 +652,12 @@ const restoredBlazer = await fetchWithRetry(`${origin}/san-pham/blazer-mau-be/`,
 expect(restoredBlazer.status === 200, "The original beige blazer URL does not serve its dedicated showcase");
 for (const [retired, destination] of [
   ["/contact/", "/lien-he/"],
-  ["/en/bang-gia/", "/bang-gia/"],
+  ...["/bang-gia", "/pricing", "/en/bang-gia"].flatMap(root => [
+    [root, "/trang-phuc/"],
+    [root + "/", "/trang-phuc/"],
+    [root + "/index.html?source=smoke", "/trang-phuc/?source=smoke"],
+    [root + "/index.md?source=smoke", "/trang-phuc/index.md?source=smoke"]
+  ]),
   ["/product-category/blazer/", "/dich-vu/ao-khoac-may-do/"],
   ["/product-category/shirt/", "/dich-vu/so-mi-may-do/"],
   ["/product/mens-formal-blazer-jacket/", "/dich-vu/ao-khoac-may-do/"],
