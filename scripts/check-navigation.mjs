@@ -644,3 +644,16 @@ test("horizontal navigation follows the five-link bar without intercepting verti
     assert.equal(menu.activeElement, menu.link);
   }
 });
+
+test("phone menu fades only after opening in the current narrow layout", () => {
+  const menu = navigation(false);
+  menu.resize(true);
+  assert.equal(menu.classes.has("has-opened"), false);
+  menu.open();
+  menu.open();
+  assert.equal(menu.nav.inert, true);
+  assert.equal(menu.classes.has("has-opened"), true);
+  menu.resize(false);
+  menu.resize(true);
+  assert.equal(menu.classes.has("has-opened"), false);
+});

@@ -11576,7 +11576,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #f0dfb5, #fff5d9 24%, #f8ebc6 50%, #fff5d9 76%, #f0dfb5);
+  --st-silk: linear-gradient(112deg, #ecdaaf, #fff6dc 24%, #f8ebc6 50%, #fff6dc 76%, #ecdaaf);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -12994,7 +12994,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(155deg, #fff5d9, #f8ebc6 68%, #f0dfb5);
+    background: linear-gradient(155deg, #fff6dc, #f8ebc6 68%, #ecdaaf);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -13006,6 +13006,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     transition: opacity var(--st-menu-duration) var(--st-control-easing),
       visibility 0s linear var(--st-menu-duration);
   }
+  .st-site-nav:not(.has-opened) { transition: none; }
   .st-site-nav.is-open {
     opacity: 1;
     visibility: visible;
@@ -14320,11 +14321,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .25vw, 1.25rem);
-  --st-payment-ink: #48142c;
-  --st-payment-gold: #604019;
+  --st-payment-ink: #50132a;
+  --st-payment-gold: #704621;
   --st-payment-secondary: #43291d;
   --st-payment-paper: #fff9ed;
-  --st-payment-highlight: #f7e9c9;
+  --st-payment-highlight: #f6e4ba;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653194;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
@@ -14825,7 +14826,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible,:active) {
-  --st-payment-ink: #641832;
+  --st-payment-ink: #712342;
   outline: 2px solid var(--st-payment-gold);
   outline-offset: 3px;
 }
@@ -16761,17 +16762,41 @@ html body #main-content .st-wardrobe a {
 }
 html body #main-content .st-wardrobe a span {font-size:15px;font-weight:500;color:inherit!important}
 html body #main-content .st-wardrobe a:is(:hover,:focus-visible),
-html body #main-content .st-wardrobe header a:first-child {
+html body #main-content .st-wardrobe a[href^="https://wa.me/"] {
   color:#fff8e8!important;background:#48142c!important;box-shadow:inset 0 0 0 3px #48142c,inset 0 0 0 4px #e3c289
 }
 html body #main-content .st-wardrobe a:focus-visible {outline:3px solid #73391d;outline-offset:3px}
-.st-wardrobe__looks article>a {margin-top:auto}
+.st-wardrobe__chapter,.st-wardrobe__daily {margin-top:clamp(32px,4vw,56px)}
+.st-wardrobe__chapter>.st-wardrobe__kicker {display:flex;align-items:center;gap:8px}
+.st-wardrobe__chapter>.st-wardrobe__kicker::after {content:"";height:1px;background:#ac895e;flex:1;margin-left:12px}
+.st-wardrobe :is(.st-wardrobe__kicker,h2)[id] {scroll-margin-top:125px}
+.st-wardrobe__pair {display:grid;gap:10px;margin-top:auto}
+.st-wardrobe header .st-wardrobe__actions+div {margin-top:14px}
+html body #main-content .st-wardrobe header nav {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.2vw,14px)}
+html body #main-content .st-wardrobe header nav a {padding:7px 7px 12px!important;font-size:clamp(17px,1.7vw,24px)}
+.st-wardrobe header nav :is(picture,img) {display:block;width:100%;height:clamp(120px,23vw,274px);object-fit:contain;background:#f4e9d7}
+.st-wardrobe header nav a>:is(picture,img) {margin-bottom:6px}
+html body #main-content .st-wardrobe :is(h1,h2) {font-family:var(--st-wordmark)!important;font-weight:500!important}
+html body #main-content .st-wardrobe a [lang=vi] {font-weight:500!important}
+@media(max-width:360px){
+  html body #main-content .st-wardrobe header nav a {font-size:16px;letter-spacing:0}
+  html body #main-content .st-wardrobe header nav a span {font-size:14px;letter-spacing:0}
+}
+@media(min-width:681px){
+  .st-wardrobe__looks article {display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0}
+  .st-wardrobe__pair a+a {margin-top:10px}
+  .st-wardrobe__pair {grid-template-rows:subgrid;grid-row:span 2;margin-top:0;row-gap:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  html body #main-content .st-wardrobe a {transition:background-color .2s,color .2s,box-shadow .2s}
+}
 .st-wardrobe__daily {border-top:1px solid #ab8255;padding-top:32px}
-@media(max-width:960px){.st-wardrobe__looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media(max-width:680px){
   .st-wardrobe__looks,.st-wardrobe__actions{grid-template-columns:minmax(0,1fr)}
   .st-wardrobe__actions{gap:10px}
-  .st-wardrobe__kicker span{display:block}
+  .st-wardrobe__chapter>.st-wardrobe__kicker,.st-wardrobe__kicker span{display:block}
+  .st-wardrobe__chapter>.st-wardrobe__kicker {padding-top:20px;border-top:1px solid #ac895e}
   .st-wardrobe__kicker span::before{content:none}
 }
 

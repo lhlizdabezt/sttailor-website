@@ -829,10 +829,15 @@ if (services.includes("st-tailor-client-shoulder-fitting.jpg")) failures.push("S
 if (!services.includes('og:image" content="https://sttailor.com/media/_responsive/2026/09/st-tailor-client-fabric-consultation-share-')) failures.push("Services social thumbnail does not use the approved fabric-consultation image.");
 
 const wardrobe = readFileSync(path.join(dist, "trang-phuc", "index.html"), "utf8");
-const wardrobeFeatures = ["Day dresses", "Tailored skirts", "Women’s áo dài", "Evening gowns", "Tuxedos and black tie", "Wedding and formal suits", "Message us directly", "nhận báo giá hiện tại", "/lien-he/", "https://wa.me/84909556258", "https://zalo.me/0909556258"];
+const wardrobeFeatures = ["Business suits", "Women’s tailoring", "Shirts under a jacket", "/san-pham/", "/dich-vu/", "Day dresses", "Tailored skirts", "Women’s áo dài", "Evening gowns", "Tuxedos and black tie", "Wedding and formal suits", "Message us directly", "nhận báo giá hiện tại", "/lien-he/", "https://wa.me/84909556258", "https://zalo.me/0909556258"];
 for (const feature of wardrobeFeatures) {
   if (!wardrobe.includes(feature)) failures.push("Wardrobe is missing " + feature);
 }
+const looks = [...wardrobe.matchAll(/<div class="st-wardrobe__pair">([\s\S]*?)<\/div>/g)];
+if (looks.length !== 9 || looks.some(([, body]) =>
+  !body.includes('href="/san-pham/') || (body.match(/<a /g) ?? []).length !== 2 ||
+  (body.match(/lang="vi"/g) ?? []).length !== 2
+)) failures.push("Each of the nine Wardrobe examples needs a garment and a second bilingual link.");
 if ((wardrobe.match(/<h1\b/g) ?? []).length !== 1) failures.push("Wardrobe needs one H1.");
 
 const payment = readFileSync(path.join(dist, "phuong-thuc-thanh-toan", "index.html"), "utf8");

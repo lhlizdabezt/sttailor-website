@@ -1,5 +1,31 @@
 const studies = [
   {
+    route: "/san-pham/so-mi-mau-dong-co-dung/vong-nach-va-cau-vai/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["The armhole and the back yoke", "Vòng nách và cầu vai sau"],
+    title: "Shirt Armholes and Back Yokes at a Fitting | S.T Tailor",
+    description: "Compare two stand-collar shirts in copper and plum. See how S.T Tailor checks the sleeve opening and the room across your shoulders in Ho Chi Minh City.",
+    summary: [
+      "On the copper shirt, fine lines in the weave turn where the sleeve meets the body. On the plum shirt, follow the seam across the back just below the collar. These are two places to check when a shirt feels tight as you reach forward.",
+      "Trên chiếc sơ mi màu đồng, vân vải đổi hướng ở đường ráp tay vào thân áo. Với chiếc sơ mi màu mận, hãy nhìn đường may ngang lưng ngay dưới cổ áo. Đây là hai vị trí thợ sẽ kiểm tra nếu bạn thấy áo căng khi đưa tay về phía trước."
+    ],
+    details: [
+      ["Room around the upper arm", "Độ rộng ở bắp tay", "Bend one elbow as if lifting a glass. If the sleeve edge catches on your upper arm, let the tailor know where it grips. Then lift your arm a little higher and watch how far the side of the shirt rises.", "Bạn hãy co khuỷu tay như khi nâng ly. Nếu cửa tay áo bó vào bắp tay, hãy chỉ cho thợ vị trí bị vướng. Sau đó, nhấc cánh tay cao hơn một chút để xem vạt áo bên sườn bị kéo lên bao nhiêu."],
+      ["Across the shoulder blades", "Khoảng cử động ở hai bả vai", "The yoke is the panel between the collar and the upper back. Sit as you would at a desk and reach for the keyboard with both hands. Tell us if the cloth pulls across your back or the collar presses against your neck. We check again with your arms relaxed.", "Cầu vai là mảnh vải nối chân cổ với phần thân sau. Bạn hãy ngồi như khi làm việc và đưa hai tay về phía bàn phím. Nếu vải căng ngang lưng hoặc cổ áo tì vào gáy, hãy cho thợ biết. Thợ sẽ kiểm tra lại khi bạn buông lỏng hai tay."]
+    ],
+    related: ["/san-pham/so-mi-mau-dong-co-dung/", "/san-pham/so-mi-mau-man-dam-co-dung/", "/dich-vu/so-mi-may-do/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["A copper sleeve and a plum collar", "Tay áo màu đồng và cổ áo màu mận"],
+    photos: [
+      ["/media/2026/12/st-tailor-copper-shirt-short-sleeve-hem-and-armhole.webp",
+        "Fine lines cross a copper shirt sleeve above the stitched hem, changing direction at the armhole.",
+        "Vân vải mảnh chạy ngang phía trên đường may lai tay sơ mi màu đồng rồi đổi hướng ở vòng nách."],
+      ["/media/2026/12/st-tailor-plum-stand-collar-and-shoulder-yoke-from-behind.webp",
+        "Fine streaks run up the back of a plum stand collar and across the shoulder yoke below it.",
+        "Vân vải chạy dọc sau cổ đứng và trải ngang cầu vai áo sơ mi màu mận."]
+    ]
+  },
+  {
     route: "/san-pham/suit-navy-hai-hang-khuy/tu-ve-nhon-den-dau-tay-ao/",
     section: "suits-and-jackets",
     album: "jacket-craft",
@@ -111,7 +137,10 @@ const studies = [
     photos: [
       ["/media/2026/12/st-tailor-cloth-books-in-two-curved-showroom-shelves.webp", "Red cloth books on the upper shelf, with burgundy and blue sample books tucked into the curved recess below.", "Sổ mẫu vải bìa đỏ đặt ở ngăn trên, còn những cuốn bìa đỏ rượu vang và xanh nằm trong hốc kệ bo tròn phía dưới."],
       ["/media/2026/12/st-tailor-folded-cobalt-cloth-beside-brass-rail.webp", "Overhead view of folded cobalt blue cloth at the corner of a wooden shelf beside a brass rail.", "Nhìn từ trên xuống, xấp vải xanh cô ban nằm ở góc kệ gỗ cạnh thanh treo màu đồng."],
-      ["/media/2026/12/st-tailor-light-on-the-fold-of-cobalt-blue-cloth.webp", "Light catches the long fold of cobalt cloth beside a narrow pink line at the cut edge.", "Ánh sáng hắt lên nếp gấp dài của tấm vải xanh cô ban, cạnh đường hồng mảnh ở mép cắt."]
+      ["/media/2026/12/st-tailor-light-on-the-fold-of-cobalt-blue-cloth.webp", "Light catches the long fold of cobalt cloth beside a narrow pink line at the cut edge.", "Ánh sáng hắt lên nếp gấp dài của tấm vải xanh cô ban, cạnh đường hồng mảnh ở mép cắt."],
+      ["/media/2026/12/st-tailor-folded-slate-blue-cloth-on-wooden-shelf.webp",
+        "Light picks out the rounded folds of slate-blue cloth at the edge of a wooden shelf.",
+        "Ánh sáng làm rõ từng nếp gấp tròn của tấm vải xanh xám bên mép kệ gỗ."]
     ]
   },
   {
@@ -847,7 +876,7 @@ const studies = [
         "A slim dark edge shows inside the short sleeve. For a shirt you plan to wear untucked, bring your usual trousers. With your arms by your sides, check the space between the sleeve and your upper arm. Reach for a trouser pocket and see where the shirt hem falls when you let go.",
         "Nhìn nghiêng, bạn sẽ thấy một đường viền sẫm màu bên trong cửa tay ngắn. Nếu định mặc sơ mi thả ngoài, hãy mang theo chiếc quần bạn thường mặc. Buông tay tự nhiên để xem khoảng hở giữa cửa tay và bắp tay. Thử đưa tay vào túi quần rồi rút ra, quan sát xem lai áo buông xuống đến đâu."]
     ],
-    related: ["/san-pham/so-mi-mau-man-dam-co-dung/", "/san-pham/so-mi-trang-co-dung/", "/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/chon-vai-may-do/chon-vai-may-so-mi/"],
+    related: ["/san-pham/so-mi-mau-dong-co-dung/vong-nach-va-cau-vai/", "/san-pham/so-mi-mau-man-dam-co-dung/", "/san-pham/so-mi-trang-co-dung/", "/dich-vu/so-mi-may-do/so-mi-tay-ngan/", "/chon-vai-may-do/chon-vai-may-so-mi/"],
     photoCollectionHeading: ["The collar, sleeve and buttoned pocket", "Cổ đứng, tay ngắn và túi ngực cài khuy"],
     photos: [
       ["/media/2026/12/st-tailor-copper-stand-collar-shirt-front.webp",
@@ -1655,7 +1684,10 @@ const studies = [
         "Một dải măng sét sơ mi trắng lộ dưới cửa tay áo khoác sẫm màu, cạnh đường xẻ bên."],
       ["/media/2026/12/st-tailor-white-shirt-cuff-below-four-dark-buttons-on-grey.webp",
         "A white shirt cuff peeks below a light grey sleeve with four dark buttons along its outer edge.",
-        "Măng sét sơ mi trắng lộ dưới cửa tay áo khoác xám nhạt có bốn khuy sẫm màu dọc mép ngoài."]
+        "Măng sét sơ mi trắng lộ dưới cửa tay áo khoác xám nhạt có bốn khuy sẫm màu dọc mép ngoài."],
+      ["/media/2026/12/st-tailor-four-dark-cuff-buttons-beside-grey-jacket-vent.webp",
+        "Four dark cuff buttons sit beside pale buttonholes on a grey jacket, with the side vent visible behind the sleeve.",
+        "Bốn khuy sẫm màu nằm cạnh hàng khuyết thùa chỉ sáng trên tay áo khoác xám. Phía sau là đường xẻ bên."]
     ]
   },
   {
@@ -1893,7 +1925,10 @@ const studies = [
         "Những đường gân ngang mảnh uốn nhẹ theo nếp vải trên chiếc áo khoác dài màu xám nhạt."],
       ["/media/2026/12/st-tailor-silver-grey-ribs-over-the-curve-of-a-shoulder.webp",
         "Fine horizontal ribs follow the rounded sleeve head of a silver-grey jacket.",
-        "Những đường gân ngang mảnh chạy theo phần đầu tay bo tròn của áo khoác xám bạc."]
+        "Những đường gân ngang mảnh chạy theo phần đầu tay bo tròn của áo khoác xám bạc."],
+      ["/media/2026/12/st-tailor-navy-jacket-vertical-seam-and-weave.webp",
+        "A seam runs down the navy jacket where the light picks out the small repeating weave.",
+        "Ánh sáng làm nổi những mắt dệt nhỏ đều nhau bên đường may dọc thân áo khoác xanh navy."]
     ]
   },
   {
@@ -2372,7 +2407,10 @@ const studies = [
         "Nhìn từ sau, khách nhấc hai bên vai áo sơ mi dài màu ngà, măng sét bên phải mở rộng cạnh đồng hồ."],
       ["/media/2026/12/st-tailor-ivory-shirt-shoulder-after-release.webp",
         "The ivory sleeve falls from the right shoulder as the client lowers her arm, with the broad collar resting above the back yoke.",
-        "Tay áo màu ngà buông từ vai phải khi khách hạ tay, lá cổ bản rộng nằm trên cầu vai sau."]
+        "Tay áo màu ngà buông từ vai phải khi khách hạ tay, lá cổ bản rộng nằm trên cầu vai sau."],
+      ["/media/2026/12/st-tailor-raised-ivory-sleeves-and-wide-cuffs-at-a-fitting.webp",
+        "The wide cuffs of an ivory shirt frame the client’s wrists as she raises both hands at a fitting.",
+        "Khi khách nâng hai tay lúc thử sơ mi màu ngà, hai măng sét bản rộng ôm quanh cổ tay."]
     ]
   },
   {
@@ -3592,7 +3630,10 @@ const studies = [
         "Vải navy tạo nếp ngang bắp tay áo khi khách đưa cả hai khuỷu tay về sau."],
       ["/media/2026/12/st-tailor-navy-suit-shoulder-after-the-arm-drops.webp",
         "Side view of the relaxed navy sleeve beside a notched lapel, breast pocket and hip pocket flap.",
-        "Nhìn nghiêng tay áo navy khi khách buông tay, bên cạnh ve chữ K, túi ngực và nắp túi hông."]
+        "Nhìn nghiêng tay áo navy khi khách buông tay, bên cạnh ve chữ K, túi ngực và nắp túi hông."],
+      ["/media/2026/12/st-tailor-navy-suit-elbow-back-at-hem-fitting.webp",
+        "As the client draws his elbow back, the tailor holds the hem of the navy jacket below the pocket flap.",
+        "Khi khách đưa khuỷu tay ra sau, thợ giữ gấu áo khoác xanh navy ngay dưới nắp túi hông."]
     ]
   },
   {
@@ -4631,7 +4672,10 @@ const studies = [
         "Đầu nẹp xẻ tay nhọn có một hàng chỉ ngang ngắn phía trên đường xẻ của sơ mi xanh xám."],
       ["/media/2026/12/st-tailor-sage-shirt-stitching-below-armhole.webp",
         "A slim line of stitching below the armhole catches the light beside the hanging sleeve of a sage-green shirt.",
-        "Một đường chỉ mảnh dưới nách áo bắt sáng bên cạnh tay áo buông thẳng của chiếc sơ mi xanh xám."]
+        "Một đường chỉ mảnh dưới nách áo bắt sáng bên cạnh tay áo buông thẳng của chiếc sơ mi xanh xám."],
+      ["/media/2026/12/st-tailor-sage-shirt-collar-and-dropped-shoulder-in-profile.webp",
+        "Seen from the side, light falls across the collar and shoulder seam of a sage-green shirt.",
+        "Nhìn nghiêng, ánh sáng trải từ cổ áo xuống đường ráp vai của chiếc sơ mi xanh xám."]
     ]
   },
   {

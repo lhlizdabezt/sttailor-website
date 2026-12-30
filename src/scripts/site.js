@@ -330,7 +330,7 @@ if (directoryFinder) {
     "/du-an/thu-vien-vai/vitale-barberis-canonico-perennial/": "vbc perennial italian suiting wool len Ý vải Ý",
     "/lien-he/": "opening hours open today showroom address phone walking directions bus transit public transport map appointment whatsapp zalo email giờ mở cửa địa chỉ số điện thoại đặt lịch bản đồ xe buýt 258 Lê Thánh Tôn Tân Định",
     "/lien-he/loi-vao-nha-may/": "entrance street front door stairs loi vao cau thang",
-    "/trang-phuc/": "wardrobe dresses skirts áo dài tuxedo gown evening ceremony wedding price quote how much bao nhieu gia may báo giá trang phục",
+    "/trang-phuc/": "wardrobe office shirts work suits cong so so mi dam du tiec dresses skirts áo dài tuxedo gown evening ceremony wedding price quote how much bao nhieu gia may báo giá trang phục",
     "/phuong-thuc-thanh-toan/": "cash vnd credit card debit cards prepaid charge cards visa electron mastercard maestro american express amex jcb unionpay napas discover diners club international rupay qr tien mat the tin dung ghi no tra truoc chuyen khoan",
     "/chinh-sua-trang-phuc/": "tailor repairs resize shorten sleeves sửa đồ sửa quần áo lên lai cắt ngắn tay áo",
     "/cham-soc-khach-hang/doi-chieu-thanh-toan/hoan-tien-mot-phan-don-may/": "partial refund balance credit hoàn tiền một phần số dư",
@@ -526,6 +526,9 @@ if (toggle && nav) {
   let lastLayout;
 
   const setOpen = (open, returnFocus = false) => {
+    // The first switch from desktop to phone must hide the links immediately.
+    // Enable the fade only after an actual open in this phone layout.
+    if (open || !mobile.matches) nav.classList.toggle("has-opened", open && mobile.matches);
     lastLayout = mobile.matches;
     nav.classList.toggle("is-phone", mobile.matches);
     nav.classList.toggle("is-open", open);
