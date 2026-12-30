@@ -853,8 +853,8 @@ test("the static release fits the redirect budget without wildcard redirects for
   const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
   const paths = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
     .map(path => path.replaceAll("\\", "/"));
-  const { redirects, uploadRoutes } = recoveryRedirects(routes, paths);
   const aliases = JSON.parse(readFileSync(new URL("../artifacts/responsive-aliases.json", import.meta.url)));
+  const { redirects, uploadRoutes } = recoveryRedirects(routes, paths, aliases);
   const patterns = recoveryImageRoutes(aliases);
   assert.equal(redirects.get("/product"), "/san-pham/");
   assert.equal(redirects.has("/product/"), false);
@@ -884,7 +884,7 @@ test("the static release fits the redirect budget without wildcard redirects for
     const res = await worker.fetch(new Request("https://sttailor.com" + missing), env);
     assert.equal(res.status, 404, missing);
   }
-  for (const [from, to] of recoveryRedirects(routes, paths).aliases) {
+  for (const [from, to] of recoveryRedirects(routes, paths, aliases).aliases) {
     if (retiredDirectoryPatterns.some(pattern => from.startsWith(pattern.slice(0, -1)))) {
       for (const alias of [from, from.slice(0, -1)]) {
         // Reproduce directory prefix matching at the edge, before worker.fetch.
@@ -941,7 +941,8 @@ test("every dated photo retains its static or checked Worker alias in recovery",
   const { routes } = JSON.parse(readFileSync(new URL("../dist/build-manifest.json", import.meta.url)));
   const photos = readdirSync(new URL("../dist/media/", import.meta.url), { recursive: true })
     .map(path => path.replaceAll("\\", "/")).filter(path => legacyUploadTarget(legacyUploadsPrefix + path));
-  const { redirects, uploadRoutes } = recoveryRedirects(routes, photos);
+  const responsive = JSON.parse(readFileSync(new URL("../artifacts/responsive-aliases.json", import.meta.url)));
+  const { redirects, uploadRoutes } = recoveryRedirects(routes, photos, responsive);
   const available = new Set(photos.map(path => "/media/" + path));
   const photoEnv = { ASSETS: { fetch: async request => {
     assert.equal(request.method, "HEAD");
@@ -960,7 +961,24 @@ test("every dated photo retains its static or checked Worker alias in recovery",
       assert.equal(redirects.get(alias), target, alias);
     }
   }
-  for (const [from, to] of renamedMedia) assert.equal(redirects.get(from), to, from);
+  const workerRoutes = [...uploadRoutes, ...recoveryImageRoutes(responsive)];
+  for (const [from, to] of renamedMedia) {
+    const routed = workerRoutes.some(pattern => {
+      const [start, end] = pattern.split("*");
+      return from.startsWith(start) && from.endsWith(end);
+    });
+    if (!routed) {
+      assert.equal(redirects.get(from), to, from);
+      continue;
+    }
+    assert.equal(redirects.has(from), false, from);
+    for (const method of ["GET", "HEAD"]) {
+      const request = new Request("https://sttailor.com" + from + "?ref=archive", { method });
+      const response = await worker.fetch(request, photoEnv);
+      assert.equal(response.status, 301, from);
+      assert.equal(response.headers.get("Location"), "https://sttailor.com" + to + "?ref=archive", from);
+    }
+  }
 });
 
 test("legacy uploads redirect only to an existing original image", async () => {

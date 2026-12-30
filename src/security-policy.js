@@ -3,6 +3,9 @@
 // GTM hashes keep older HTML functional during the cache transition.
 // The build and live checks reject executable inline scripts outside this list.
 export const inlineScriptHashes = [
+  // Current gateway bootstrap only queues the timestamp. The site checks
+  // for that entry before initializing the single GA4 configuration.
+  "90ksYemlFvFJpYKBsZxwIGxFbyBQe949S8GhQ8herQI=",
   "NV7SUYP+/8iBgd8ZJXTKiyZl3gpiJhkR51N9Qotw9q8=",
   "6/WvFkca1WTgjk9S3ZEeO7vUZpGJ7Ne8sgyUzUY5jkg=",
   "hZdH2j/X1hcImk7veFLzk+RFUpLl1yWkIdyQ89HIIVk=",

@@ -231,7 +231,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(112deg, #ecdaaf, #fff6dc 24%, #f8ebc6 50%, #fff6dc 76%, #ecdaaf);
+  --st-silk: linear-gradient(108deg, #efdfb8, #fff5d9 27%, #f8ebc6 56%, #fff4d5 84%, #f1e1b9);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -1616,8 +1616,8 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     /* Keep the strokes dark through every frame of the morph. */
-    transition: background-color var(--st-menu-duration) ease;
-
+    transition: background-color var(--st-menu-duration) ease, box-shadow var(--st-menu-duration) ease,
+      border-color var(--st-menu-duration) ease;
     box-shadow: inset 0 0 0 3px #fff7df, inset 0 0 0 4px #97653880;
   }
   .st-nav-toggle i {
@@ -1627,7 +1627,8 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
   .st-nav-toggle i:nth-child(2) { transform: scaleX(.72); }
   /* Keep the middle stroke clear of the two diagonals as the X closes. */
   .st-nav-toggle[aria-expanded="true"] i:nth-child(2) { transform: scaleX(0); }
-  .st-nav-toggle:is(:active, [aria-expanded="true"]) {
+  /* A trailing :active on touch must not repaint the open button after close. */
+  .st-nav-toggle[aria-expanded="true"] {
     background-color: #f3dfb7;
     border-color: currentColor;
     box-shadow: inset 0 0 0 3px #f3dfb7, inset 0 0 0 4px #966338;
@@ -1649,7 +1650,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     scroll-padding-block: 8px;
     gap: 0 !important;
     padding: 12px 0 16px !important;
-    background: linear-gradient(155deg, #fff6dc, #f8ebc6 68%, #ecdaaf);
+    background: linear-gradient(155deg, #fff5d9, #f8ebc6 68%, #efdfb8);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -2976,11 +2977,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .25vw, 1.25rem);
-  --st-payment-ink: #50132a;
-  --st-payment-gold: #704621;
-  --st-payment-secondary: #43291d;
-  --st-payment-paper: #fff9ed;
-  --st-payment-highlight: #f6e4ba;
+  --st-payment-ink: #461429;
+  --st-payment-gold: #724919;
+  --st-payment-secondary: #43281e;
+  --st-payment-paper: #fffbf1;
+  --st-payment-highlight: #f9eac7;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #96653194;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
@@ -3246,6 +3247,8 @@ html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a {
   padding: .09em .3em;
   border-radius: 2px;
   text-decoration-skip-ink: auto;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 html body #main-content .st-payment-page--focused .st-prose-pair > [lang] a:is(:hover,:focus-visible,:active) {
   background: var(--st-payment-highlight) !important;
@@ -3481,7 +3484,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible,:active) {
-  --st-payment-ink: #712342;
+  --st-payment-ink: #631c35;
   outline: 2px solid var(--st-payment-gold);
   outline-offset: 3px;
 }

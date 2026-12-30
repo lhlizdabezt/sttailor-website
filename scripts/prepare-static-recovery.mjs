@@ -48,7 +48,8 @@ const mediaRoot = join(assets, "media");
 const mediaPaths = (await readdir(mediaRoot, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile())
   .map(entry => relative(mediaRoot, join(entry.parentPath, entry.name)).split(sep).join("/"));
-const { aliases, redirects, uploadRoutes } = recoveryRedirects(manifest.routes, mediaPaths);
+const responsiveAliases = JSON.parse(await readFile(join(root, "artifacts", "responsive-aliases.json"), "utf8"));
+const { aliases, redirects, uploadRoutes } = recoveryRedirects(manifest.routes, mediaPaths, responsiveAliases);
 const publishedRoutes = new Set(manifest.routes);
 // The zone rewrites exact Markdown requests before the Static Assets redirect lookup.
 for (const [from, to] of aliases) {
@@ -226,7 +227,6 @@ config.main = join(root, config.main);
 config.assets.directory = assets;
 // The original video stays available from Static Assets during Worker quota exhaustion.
 // Direct requests for the error document must retain the same 404 status as missing routes.
-const responsiveAliases = JSON.parse(await readFile(join(root, "artifacts", "responsive-aliases.json"), "utf8"));
 config.assets.run_worker_first = [
   "/__markdown", "/__markdown/*", "/not-found", "/not-found.html", "/404", "/404.html", fittingFilm.playback,
   ...uploadRoutes, ...retiredFilePatterns, ...retiredDirectoryPatterns, ...recoveryImageRoutes(responsiveAliases)

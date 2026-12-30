@@ -13,6 +13,10 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
     const reviewTerms = new Map(choices.map(title => [title, reviewWords(title)]));
     return rankReviewTitles(choices, query, true);
   }`);
+  assert.deepEqual([...search("duong rap vai", ["A shoulder seam"])[0].positions], [1, 2]);
+  assert.deepEqual([...search("shirt pockets", ["Túi áo sơ mi"])[0].positions], [0, 1, 2, 3]);
+  assert.equal(search("vải lót lụa".normalize("NFD"), ["Silk lining"]).length, 1);
+  assert.equal(search("jacket collars", ["Cổ áo khoác"]).length, 1);
   assert.equal(search("dress shoes", ["Giày tây"]).length, 1);
   assert.equal(search("shirt cuffs", ["Măng sét sơ mi"]).length, 1);
   assert.equal(search("thu com le", ["Suit fitting"]).length, 1);
