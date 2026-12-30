@@ -3988,12 +3988,14 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
 .st-showcase--projects .st-showcase__sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .st-showcase__group { margin-top: clamp(20px, 3vw, 38px); }
 .st-showcase__group > .st-showcase__index + .st-showcase__index { margin-block-start: var(--st-catalogue-gap); }
-/* Reserve space for later rows. Let a fragment jump use measured positions. */
+/* Estimate one card row including its gap. Narrow columns wrap both languages,
+   so a two-column row can be as tall as a three-column row. Fragment jumps
+   use measured positions. */
 @media screen {
   .st-showcase__group,
   .st-showcase__group > .st-showcase__index {
     --st-catalogue-row-count: var(--st-catalogue-rows-3);
-    --st-catalogue-row-height: calc(min(485px, 41vw) + 215px);
+    --st-catalogue-row-height: min(1068px, 750px + 22vw);
   }
   :is(.st-showcase--garments, .st-showcase--projects) .st-showcase__group ~ .st-showcase__group {
     contain-intrinsic-block-size: auto calc(145px + var(--st-catalogue-row-count) * var(--st-catalogue-row-height));
@@ -4010,14 +4012,14 @@ html body #main-content .st-gallery-page--albums .st-album-grid__item figcaption
   .st-showcase__group,
   .st-showcase__group > .st-showcase__index {
     --st-catalogue-row-count: var(--st-catalogue-rows-2);
-    --st-catalogue-row-height: calc(min(645px, 61vw) + 215px);
+    --st-catalogue-row-height: max(940px, 540px + 48vw);
   }
 }
 @media screen and (max-width: 600px) {
   .st-showcase__group,
   .st-showcase__group > .st-showcase__index {
     --st-catalogue-row-count: var(--st-catalogue-rows-1);
-    --st-catalogue-row-height: calc(113vw + 455px);
+    --st-catalogue-row-height: max(912px, 610px + 77vw);
   }
 }
 .st-showcase__group > h2 { margin-bottom: clamp(14px, 2vw, 24px); padding-top: 16px; border-top: 1px solid var(--showcase-rule); scroll-margin-block-start: 128px; }
