@@ -1,5 +1,68 @@
 const studies = [
   {
+    route: "/du-an/hai-nguoi-ban-hai-bo-suit/ao-khoac-khi-ngoi-chup-anh/",
+    section: "client-work",
+    album: "client-portraits",
+    labels: ["Two jackets for a seated portrait", "Hai chiếc áo khoác khi ngồi chụp ảnh"],
+    title: "A Seated Portrait in Charcoal and Ivory Suits | S.T Tailor",
+    description: "Two friends take turns on the showroom bench in Ho Chi Minh City. See how the jacket fronts and sleeves fall when each man sits for a photograph.",
+    summary: [
+      "The friend in charcoal sits down to look at his phone. A few moments later, the friend in ivory takes the same seat. Watch the line from each shoulder to the wrist. Much of the difference comes from where the men rest their hands.",
+      "Vị khách mặc suit xám than ngồi xuống xem điện thoại. Lát sau, người bạn mặc suit màu ngà cũng ngồi vào chỗ ấy. Nhìn dọc từ vai xuống cổ tay, bạn sẽ thấy cách đặt tay làm thay đổi dáng tay áo của mỗi người."
+    ],
+    details: [
+      ["Holding a phone", "Khi cầm điện thoại",
+        "As the man in charcoal brings his phone forward, his upper arm moves away from his side. The sleeve folds at the elbow. If you often work from a phone or a tablet, show us how you hold it so we can check the room across your back in that position.",
+        "Khi anh khách mặc suit xám than đưa điện thoại ra trước, cánh tay hơi tách khỏi thân người và tay áo gấp nếp ở khuỷu. Nếu thường làm việc trên điện thoại hoặc máy tính bảng, bạn hãy cầm máy như mọi ngày để thợ xem phần lưng áo có đủ rộng khi bạn ngồi hay không."],
+      ["Settling into the picture", "Khi ngồi vào khung hình",
+        "The man in ivory keeps his elbow close to his waist. This leaves the curve of the jacket front in view. For a seated portrait, try letting your hand settle on your thigh, then ask for a second photograph from the side. You can see whether the jacket hem catches on the seat.",
+        "Ở bộ suit màu ngà, khuỷu tay nằm sát eo nên vẫn thấy rõ đường cong của vạt trước. Khi ngồi chụp ảnh, bạn hãy thả lỏng bàn tay trên đùi rồi nhờ người chụp thêm một tấm từ bên hông. Góc này cho thấy gấu áo có mắc vào mặt ghế hay không."]
+    ],
+    related: ["/du-an/hai-nguoi-ban-hai-bo-suit/", "/du-an/hai-nguoi-ban-hai-bo-suit/lai-quan-va-giay-luoi/", "/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/kiem-tra-phom-ao-khoac-khi-ngoi/"],
+    photoCollectionHeading: ["A closer look at the ivory jacket", "Nhìn gần hơn chiếc áo khoác màu ngà"],
+    photos: [
+      ["/media/2026/12/st-tailor-seated-charcoal-suit-checking-the-portrait.webp",
+        "A seated client in charcoal checks his phone beside a friend in an ivory suit at S.T Tailor.",
+        "Khách mặc suit xám than ngồi xem điện thoại cạnh người bạn mặc suit màu ngà tại S.T Tailor."],
+      ["/media/2026/12/st-tailor-ivory-jacket-front-as-the-client-sits-upright.webp",
+        "A client sits upright with his elbow bent and his hand at the front of his ivory jacket.",
+        "Khách ngồi thẳng lưng, co khuỷu tay và đặt bàn tay ở vạt trước áo khoác màu ngà."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-va-nep-cai-khuy/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["A short open placket and a buttoned shirt front", "Nẹp mở ngắn và nẹp sơ mi cài khuy"],
+    title: "Open and Buttoned Shirt Plackets Compared | S.T Tailor",
+    description: "Compare a short open placket on a sage shirt with white and copper button fronts. Choose the depth of the opening and how much contrast to give the buttons.",
+    summary: [
+      "On the sage shirt the opening ends in a small rectangle of stitching. The cloth below falls in one piece. A row of buttons draws the eye further down the other two shirts, especially where the dark buttons stand out against copper.",
+      "Ở sơ mi xanh xám, đường may hình chữ nhật nhỏ khép lại phần nẹp mở. Bên dưới là một mảnh vải liền. Trên hai chiếc sơ mi còn lại, mắt nhìn theo hàng khuy xuống thân áo, nhất là khi khuy sẫm màu nổi bật trên nền vải màu đồng."
+    ],
+    details: [
+      ["Where the opening ends", "Nẹp mở sâu đến đâu?",
+        "For a pullover shirt, we can mark the bottom of the opening on the fitting sample. Try slipping the shirt over your head, then lean forward as if reaching across a table. Tell us how much of the neckline you would like to keep open when you sit back.",
+        "Với sơ mi mặc chui đầu, thợ có thể đánh dấu chân nẹp trên áo thử. Bạn hãy mặc áo qua đầu rồi hơi nghiêng người về trước như khi với tay qua bàn. Khi ngồi thẳng lại, bạn hãy chỉ cho thợ độ mở cổ áo mà mình thấy vừa ý."],
+      ["Two ways to show the buttons", "Hai cách phối màu khuy",
+        "Under the grey lapel, the pale button almost blends into the white shirt. On the copper shirt, you can follow the dark buttons at a glance. Lay two or three sample buttons along a folded strip of cloth to judge the effect of a whole row.",
+        "Dưới ve áo xám, chiếc khuy sáng màu gần như chìm vào nền sơ mi trắng. Trên sơ mi màu đồng, bạn dễ dàng nhận ra cả hàng khuy sẫm màu. Hãy đặt thử hai hoặc ba chiếc khuy dọc theo dải vải đã gấp nẹp để hình dung cả hàng khuy khi may xong."]
+    ],
+    related: ["/san-pham/so-mi-xanh-xam-nep-mo/", "/san-pham/so-mi-xanh-xam-nep-mo/nep-mo-ngan/", "/san-pham/so-mi-mau-dong-co-dung/", "/du-an/phoi-co-so-mi-voi-ve-ao/co-mo-va-nep-so-mi-duoi-ao-xam/"],
+    photoCollectionHeading: ["White and copper shirt fronts", "Thân trước sơ mi trắng và sơ mi màu đồng"],
+    photos: [
+      ["/media/2026/12/st-tailor-sage-shirt-squared-end-of-the-open-placket.webp",
+        "Two narrow bands of sage fabric meet at the squared end of a short shirt opening.",
+        "Hai dải vải xanh xám hẹp gặp nhau ở chân nẹp vuông trên thân trước sơ mi."],
+      ["/media/2026/12/st-tailor-white-shirt-button-and-overlapping-collar-point.webp",
+        "A white collar point rests on a grey lapel above a small pale button on the shirt front.",
+        "Lá cổ sơ mi trắng nằm trên ve áo khoác xám, phía trên chiếc khuy nhỏ sáng màu ở thân trước."],
+      ["/media/2026/12/st-tailor-dark-buttons-on-stitched-copper-shirt-placket.webp",
+        "Burgundy buttons sit between two vertical rows of stitching on a copper shirt placket.",
+        "Khuy đỏ rượu vang nằm giữa hai đường may dọc nẹp sơ mi màu đồng."]
+    ]
+  },
+  {
     route: "/san-pham/so-mi-mau-man-dam-co-dung/khuy-tui-nguc-va-nep-ao/",
     section: "shirts-and-trousers",
     album: "shirts-trousers",
@@ -2386,7 +2449,10 @@ const studies = [
         "Nhìn từ bên hông, khách mặc suit xanh lá đậm, khuỷu tay hơi co và hàng khuy tay áo nằm ngay trên miệng túi quần."],
       ["/media/2026/12/st-tailor-green-welt-and-folds-below-the-elbow.webp",
         "A fold rises towards the outer end of a narrow double-welt pocket on a deep green jacket.",
-        "Một nếp vải xếp chéo lên phía đầu ngoài của miệng túi hai viền hẹp trên áo khoác xanh lá đậm."]
+        "Một nếp vải xếp chéo lên phía đầu ngoài của miệng túi hai viền hẹp trên áo khoác xanh lá đậm."],
+      ["/media/2026/12/st-tailor-green-suit-and-cream-cap-at-a-fitting.webp",
+        "A client in a pale cap stands with his hands in his pockets, his green jacket open over a matching waistcoat.",
+        "Khách đội mũ lưỡi trai sáng màu, đứng đút tay vào túi quần, để mở áo khoác xanh lá trên ghi lê cùng tông."]
     ]
   },
   {
@@ -4564,7 +4630,10 @@ const studies = [
         "Thợ may chỉnh hai ve áo navy trên nền áo thun cổ tròn sẫm màu khi khách buông tay."],
       ["/media/2026/12/st-tailor-client-lifts-navy-lapel-with-watch.webp",
         "The client bends his left elbow and lifts the navy lapel, bringing the four cuff buttons close to his watch.",
-        "Khách co khuỷu tay trái và nhấc ve áo navy lên. Bốn khuy ở cửa tay áo nằm ngay cạnh đồng hồ."]
+        "Khách co khuỷu tay trái và nhấc ve áo navy lên. Bốn khuy ở cửa tay áo nằm ngay cạnh đồng hồ."],
+      ["/media/2026/12/st-tailor-navy-lapels-and-crew-neck-as-shoulders-relax.webp",
+        "A client turns his head while the navy lapels lie flat over a dark crew-neck T-shirt.",
+        "Khách quay đầu sang một bên, hai ve áo khoác navy nằm phẳng trên nền áo thun cổ tròn sẫm màu."]
     ]
   },
   {
@@ -5402,7 +5471,10 @@ const studies = [
         "Mảng họa tiết vàng trên áo đỏ rượu vang nằm cạnh lớp lót vàng và khuyết khuy nổi bật trên ve áo khoác navy."],
       ["/media/2026/12/st-tailor-gold-brocade-cuff-and-shirt-rail.webp",
         "A broad gold cuff and matching front panel on the burgundy jacket stand out above a brass clothes rail.",
-        "Cửa tay bản rộng và mảng thân trước cùng họa tiết vàng trên áo đỏ rượu vang nổi bật phía trên thanh treo bằng đồng."]
+        "Cửa tay bản rộng và mảng thân trước cùng họa tiết vàng trên áo đỏ rượu vang nổi bật phía trên thanh treo bằng đồng."],
+      ["/media/2026/12/st-tailor-burgundy-brocade-cuff-beside-navy-sleeve-buttons.webp",
+        "A gold patterned cuff on a burgundy jacket hangs beside four dark sleeve buttons on a navy jacket.",
+        "Cửa tay dệt hoa văn vàng của áo đỏ rượu vang nằm cạnh hàng bốn khuy sẫm màu trên tay áo khoác navy."]
     ]
   }
 ];

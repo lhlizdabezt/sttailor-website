@@ -600,7 +600,9 @@ if (toggle && nav) {
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
     // on a fresh activation or an assistive keyboard click.
-    if ((close && !isOpen()) || (pointer && fadingOut())) return;
+    // With reduced motion there is no fade to absorb the second half of
+    // a mouse double-click on X. Keep a completed dismissal closed.
+    if (!isOpen() && (close || event?.detail > 1 || (pointer && fadingOut()))) return;
     setOpen(!isOpen(), nav.contains(document.activeElement));
   });
   // Collapse before the browser freezes a history entry. A pageshow-only
@@ -636,7 +638,8 @@ if (toggle && nav) {
       event.preventDefault();
       return;
     }
-    if (event.altKey && event.key.toLowerCase() === "m" && mobile.matches && !editable(event.target)) {
+    if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+        event.key.toLowerCase() === "m" && mobile.matches && !editable(event.target)) {
       event.preventDefault();
       if (event.repeat) return;
       const opening = !isOpen();

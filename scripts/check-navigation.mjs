@@ -47,6 +47,25 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
   assert.equal(search("tuxedos", ["May áo tuxedo"]).length, 1);
   assert.equal(search("ao dai", ["Traditional Vietnamese long dress"]).length, 1);
   assert.equal(search("đầm dạ hội", ["Evening dresses"]).length, 1);
+  assert.deepEqual([...search("nep ao so mi", ["Two shirt plackets"])[0].positions], [1, 2]);
+  assert.equal(search("vietnamese silk", ["Lụa Việt Nam".normalize("NFD")]).length, 1);
+  assert.equal(search("vest ba manh", ["A three-piece suit"]).length, 1);
+  assert.equal(search("three-piece suit", ["Suit ba mảnh"]).length, 1);
+  assert.equal(search("lụa tơ tằm", ["A mulberry silk dress"]).length, 1);
+  assert.equal(search("lụa tơ tắm", ["A mulberry silk dress"]).length, 0);
+});
+
+test("a double-click on the phone close button stays closed without an opacity transition", () => {
+  const menu = navigation(true);
+  menu.open();
+  for (const detail of [1, 2]) {
+    menu.press(0, "mouse");
+    menu.open({ detail, pointerType: "mouse", pointerId: 4 });
+    assert.equal(menu.classes.has("is-open"), false);
+  }
+  menu.press(0, "mouse");
+  menu.open({ detail: 1, pointerType: "mouse", pointerId: 4 });
+  assert.equal(menu.classes.has("is-open"), true);
 });
 
 test("without native inert, closing removes phone links from the tab order until reopening or resizing", () => {
