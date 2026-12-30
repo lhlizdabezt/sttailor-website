@@ -602,7 +602,10 @@ if (toggle && nav) {
     // on a fresh activation or an assistive keyboard click.
     // With reduced motion there is no fade to absorb the second half of
     // a mouse double-click on X. Keep a completed dismissal closed.
-    if (!isOpen() && (close || event?.detail > 1 || (pointer && fadingOut()))) return;
+    // Edge counts quick taps as a double-click even with a fresh touch ID.
+    const mouseDoubleClick = event?.pointerType === "mouse" && event.detail > 1 &&
+      !event.sourceCapabilities?.firesTouchEvents;
+    if (!isOpen() && (close || mouseDoubleClick || (pointer && fadingOut()))) return;
     setOpen(!isOpen(), nav.contains(document.activeElement));
   });
   // Collapse before the browser freezes a history entry. A pageshow-only

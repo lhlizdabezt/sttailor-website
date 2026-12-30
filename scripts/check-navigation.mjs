@@ -68,6 +68,18 @@ test("a double-click on the phone close button stays closed without an opacity t
   assert.equal(menu.classes.has("is-open"), true);
 });
 
+test("a new touch after the close animation can reopen a scrolled landscape menu", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.nav.scrollTop = 5;
+  for (const detail of [1, 2]) {
+    menu.press(0, "touch");
+    menu.open({ detail, pointerType: "touch", pointerId: 4 });
+    assert.equal(menu.classes.has("is-open"), detail === 2);
+  }
+  assert.equal(menu.nav.scrollTop, 0);
+});
+
 test("without native inert, closing removes phone links from the tab order until reopening or resizing", () => {
   const menu = navigation(true);
   const order = () => [menu.link.tabIndex, menu.other.tabIndex];
