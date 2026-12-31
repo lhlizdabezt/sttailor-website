@@ -258,6 +258,19 @@ test("a second compatibility click during dismissal cannot reopen the menu", () 
   assert.equal(menu.nav.inert, false);
 });
 
+test("a legacy mouse double click stays closed but a new touch can reopen the menu", () => {
+  const menu = navigation(true);
+  menu.open();
+  menu.press(0, "mouse");
+  menu.open({ detail: 1 });
+  menu.press(0, "mouse");
+  menu.open({ detail: 2 });
+  assert.equal(menu.nav.inert, true);
+  menu.press(0, "touch");
+  menu.open({ detail: 2 });
+  assert.equal(menu.nav.inert, false);
+});
+
 test("a touch press followed by two legacy mouse clicks closes only once", () => {
   const menu = navigation(true);
   menu.open();

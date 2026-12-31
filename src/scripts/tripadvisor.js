@@ -264,6 +264,7 @@ const resetTitle = widget.querySelector("[data-review-reset]");
 const browseTitles = widget.querySelector("[data-review-browse]");
 const firstMatch = widget.querySelector("[data-review-find]");
 let browsingTitles = false;
+let previousQuery = "";
 let choicesShown = [];
 function noReviewMatch() {
   titleFeedback.textContent = "No matching title in this preview. Try fewer words or browse all titles.";
@@ -276,8 +277,18 @@ let composingTitle = false;
 function showTitleOptions() {
   if (composingTitle) return;
   const query = titleQuery.value.trim();
-  if (query) browsingTitles = false;
+  if (query) {
+    browsingTitles = false;
+    previousQuery = "";
+  }
   browseTitles.setAttribute("aria-expanded", String(browsingTitles));
+  const action = browsingTitles
+    ? previousQuery ? ["Back to search", "Trở lại tìm kiếm"] : ["Hide titles", "Ẩn danh sách"]
+    : ["Browse all titles", "Xem tất cả tiêu đề"];
+  if (browseTitles.firstChild.nodeValue !== action[0]) {
+    browseTitles.firstChild.nodeValue = action[0];
+    browseTitles.querySelector("[lang=vi]").textContent = action[1];
+  }
   resetTitle.hidden = !titleQuery.value;
   const matches = browsingTitles
     ? availableReviewLinks().map(link => ({ link, positions: [] }))
@@ -318,8 +329,8 @@ function showTitleOptions() {
   }));
   titleFeedback.replaceChildren();
   if (browsingTitles) {
-    titleFeedback.textContent = "Choose a title to see the review above.";
-    addVietnameseLabel(titleFeedback, "Chọn một tiêu đề để xem bài đánh giá ở phía trên.");
+    titleFeedback.textContent = "Choose a title to go to its link above.";
+    addVietnameseLabel(titleFeedback, "Chọn tiêu đề để đến liên kết tương ứng ở phía trên.");
   } else if (choices.length === 1) {
     titleFeedback.textContent = "Select the matching title to see it above.";
     addVietnameseLabel(titleFeedback, "Chọn tiêu đề bên dưới để xem bài tương ứng ở phía trên.");
@@ -356,12 +367,20 @@ function jumpToTitle() {
 }
 firstMatch.addEventListener("click", jumpToTitle);
 browseTitles.addEventListener("click", () => {
-  titleQuery.value = "";
+  // Visitors can look through the provider's titles for spelling clues
+  // without losing an unsuccessful search or its Vietnamese accents.
+  if (!browsingTitles) previousQuery = titleQuery.value.trim() ? titleQuery.value : "";
   browsingTitles = !browsingTitles;
+  titleQuery.value = browsingTitles ? "" : previousQuery;
   showTitleOptions();
+  if (!browsingTitles && titleQuery.value) {
+    titleQuery.focus();
+    titleQuery.select();
+  }
 });
 resetTitle.addEventListener("click", () => {
   browsingTitles = false;
+  previousQuery = "";
   titleQuery.value = "";
   titleFeedback.replaceChildren();
   showTitleOptions();

@@ -1,5 +1,68 @@
 const studies = [
   {
+    route: "/du-an/phom-ao-khoac/tu-the-dung-nhin-nghieng-khi-thu-ao/",
+    section: "fittings",
+    album: "client-portraits",
+    labels: ["A side view at three suit fittings", "Góc nhìn nghiêng trong ba buổi thử suit"],
+    title: "How to Stand for a Suit Fitting in Ho Chi Minh City | S.T Tailor",
+    description: "Three clients try on green, navy and silver-grey suit jackets at S.T Tailor. See how a turn of the shoulder changes the line of the sleeve and lapel.",
+    summary: [
+      "It is tempting to pull your shoulders back when you step up to the mirror. At our fittings in Ho Chi Minh City, we ask you to take a few steps and stop as you normally would. These three portraits show what we can see from the side.",
+      "Đứng trước gương, nhiều người có thói quen ưỡn ngực và kéo vai ra sau. Khi thử suit tại S.T Tailor ở Thành phố Hồ Chí Minh, bạn hãy đi vài bước rồi dừng lại thật tự nhiên. Ba bức chân dung dưới đây cho thấy những chi tiết thợ may quan sát được từ bên hông."
+    ],
+    details: [
+      ["Where your elbow rests", "Vị trí khuỷu tay khi đứng",
+        "In the green suit, the client draws his elbow back. A small gap opens between his sleeve and his waist. In the navy suit, the client brings his arm forward and short folds form across the upper sleeve. We ask you to let your arm hang again before deciding whether the sleeve needs to turn in the armhole.",
+        "Vị khách mặc suit xanh lá đậm đưa khuỷu tay ra sau, để lộ một khoảng nhỏ giữa tay áo và eo. Khi vị khách mặc suit navy đưa tay về trước, phần bắp tay áo xuất hiện vài nếp gấp ngắn. Thợ sẽ mời bạn buông tay lần nữa để xem có cần xoay tay áo trong vòng nách hay không."],
+      ["Keeping the collar in view", "Quan sát cổ áo khi nhìn thẳng",
+        "Above the silver-grey lapel, a sliver of blue shirt collar is visible below the brim of the hat. If you look down to check the buttons, the back of your neck moves too. Look straight ahead while the tailor checks how the jacket collar sits against your shirt.",
+        "Dưới vành mũ, một phần cổ sơ mi xanh nhạt lộ ra trên ve áo xám bạc. Khi bạn cúi xuống nhìn hàng khuy, phần gáy cũng thay đổi theo. Hãy nhìn thẳng để thợ xem cổ áo khoác có ôm sát cổ sơ mi ở phía sau hay không."]
+    ],
+    related: ["/du-an/phom-ao-khoac/", "/du-an/thu-suit-xanh-la-dam/", "/du-an/buoi-thu-suit-navy/", "/du-an/suit-ba-manh-xam-bac/"],
+    photoCollectionHeading: ["The navy sleeve and the silver-grey collar", "Tay áo navy và cổ áo xám bạc"],
+    photos: [
+      ["/media/2026/12/st-tailor-green-suit-and-waistcoat-seen-in-profile.webp",
+        "In profile, a client wears a deep green jacket open over a matching waistcoat and a white crew-neck shirt.",
+        "Nhìn nghiêng, khách mặc áo khoác xanh lá đậm để mở, bên trong là ghi lê cùng màu và áo thun cổ tròn trắng."],
+      ["/media/2026/12/st-tailor-navy-suit-sleeve-seen-from-behind-the-shoulder.webp",
+        "Seen from behind, a client in a navy suit bends his arm slightly as the tailor checks the jacket front.",
+        "Nhìn từ phía sau, khách mặc suit navy hơi co tay khi thợ may kiểm tra thân trước áo khoác."],
+      ["/media/2026/12/st-tailor-silver-grey-jacket-in-profile-with-arms-relaxed.webp",
+        "The pale blue shirt collar and matching waistcoat show between the silver-grey lapels of a client in a straw hat.",
+        "Giữa hai ve áo khoác xám bạc của vị khách đội mũ cói là cổ sơ mi xanh nhạt và ghi lê xám cùng tông."]
+    ]
+  },
+  {
+    route: "/san-pham/so-mi-trang-co-dung/duong-cong-lai-ao-o-suon/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["A curved shirt hem and a side slit", "Lai sơ mi cong và đường xẻ bên sườn"],
+    title: "Curved Hems and Side Slits on Tailored Shirts | S.T Tailor",
+    description: "Compare a plum shirt with a small side slit and a white shirt with a curved front. See how we mark the hem for a shirt you plan to wear untucked.",
+    summary: [
+      "Follow the side seam of the plum shirt down from the copper trim inside the sleeve. A short slit separates the front and back at the hem. On the white shirt, the curve is easiest to see between the last button and the cuff.",
+      "Từ nẹp màu đồng bên trong cửa tay áo màu mận, bạn hãy nhìn dọc đường may sườn xuống lai áo. Một đường xẻ ngắn tách thân trước và thân sau. Ở sơ mi trắng, đường cong của lai áo hiện rõ nhất từ chiếc khuy cuối đến cạnh măng sét."
+    ],
+    details: [
+      ["Reaching into a pocket", "Khi đưa tay vào túi quần",
+        "On the plum shirt, the two edges of the slit can move independently. At the fitting, slip a hand into your trouser pocket and take it out again. Watch whether the front of the shirt drops back into place or catches on the pocket opening.",
+        "Trên sơ mi màu mận, hai mép xẻ có thể dịch chuyển riêng khi bạn cử động. Lúc thử áo, hãy đưa tay vào túi quần rồi rút ra. Bạn sẽ thấy vạt trước tự buông xuống hay còn mắc ở miệng túi."],
+      ["Marking the curve", "Lấy dấu đường cong của lai áo",
+        "For a white shirt worn loose over trousers, we start by marking the length beside the placket. Then we pin the highest point of the curve at the side. Sit on a chair before you choose the final height. A little extra length at the hip can keep the waistband covered when you lean forward.",
+        "Với sơ mi trắng mặc ngoài quần, thợ lấy dấu chiều dài ở cạnh nẹp khuy rồi ghim điểm cao nhất của đường cong bên sườn. Bạn hãy ngồi thử trước khi chọn độ cao của lai áo. Chỉ cần chừa thêm một chút chiều dài ở hông là áo có thể che được cạp quần khi bạn nghiêng người về trước."]
+    ],
+    related: ["/san-pham/so-mi-trang-co-dung/", "/san-pham/so-mi-mau-man-dam-co-dung/", "/san-pham/so-mi-trang-co-dung/co-nep-khuy-va-lai-ao/", "/cam-nang-may-do/kiem-tra-phom-so-mi/"],
+    photoCollectionHeading: ["The curve below the last button", "Đường cong dưới chiếc khuy cuối"],
+    photos: [
+      ["/media/2026/12/st-tailor-plum-shirt-side-seam-below-copper-sleeve-facing.webp",
+        "A small slit opens at the foot of the side seam below the copper trim on a short plum sleeve.",
+        "Đường xẻ ngắn ở chân sườn áo sơ mi màu mận nằm bên dưới nẹp màu đồng ở cửa tay ngắn."],
+      ["/media/2026/12/st-tailor-white-shirt-hem-between-the-cuff-and-placket.webp",
+        "A white shirt hem curves between the end of the button placket and the long sleeve.",
+        "Lai sơ mi trắng uốn thành một đường cong từ chân nẹp khuy đến bên tay áo dài."]
+    ]
+  },
+  {
     route: "/du-an/hai-nguoi-ban-hai-bo-suit/ao-khoac-khi-ngoi-chup-anh/",
     section: "client-work",
     album: "client-portraits",
@@ -2388,7 +2451,10 @@ const studies = [
         "Thợ may chỉnh vạt áo phía trước khi khách buông tay, để tay áo xám bạc phủ qua cổ tay."],
       ["/media/2026/12/st-tailor-four-cuff-buttons-beside-the-silver-grey-jacket-vent.webp",
         "Four dark cuff buttons face the camera as the client lowers his wrist beside the vent of a silver-grey jacket.",
-        "Khi khách hạ cổ tay bên đường xẻ áo khoác xám bạc, hàng bốn khuy sẫm màu ở cửa tay hướng về phía ống kính."]
+        "Khi khách hạ cổ tay bên đường xẻ áo khoác xám bạc, hàng bốn khuy sẫm màu ở cửa tay hướng về phía ống kính."],
+      ["/media/2026/12/st-tailor-silver-grey-sleeve-and-ring-at-a-fitting.webp",
+        "As the tailor checks the jacket waist, four silver-grey cuff buttons sit above a ring on the client’s hand.",
+        "Khi thợ may kiểm tra eo áo, có thể thấy bốn khuy ở cửa tay áo xám bạc và chiếc nhẫn trên tay khách."]
     ]
   },
   {
@@ -2522,7 +2588,7 @@ const studies = [
     album: "fit-in-motion",
     labels: ["Letting the shoulders of an ivory shirt settle", "Khi buông tay khỏi vai áo sơ mi màu ngà"],
     title: "Checking the Shoulders of a Long Ivory Shirt | S.T Tailor",
-    description: "See how a long ivory shirt falls when the client lets go of the shoulders. Compare the top of the sleeve and the back of the collar in two fitting photographs.",
+    description: "See how a long ivory shirt falls when the client lets go of the shoulders. Compare the top of the sleeve and the back of the collar in the fitting photographs.",
     summary: ["At the mirror, the client takes a little cloth in each hand and lifts it away from her shoulders. A moment later, her right arm swings down. Look at the line from the collar to the sleeve in the second photograph.", "Trước gương, khách dùng hai tay nhấc nhẹ phần vải ở hai bên vai áo. Ngay sau đó, cánh tay phải buông xuống. Trong ảnh thứ hai, bạn có thể nhìn theo đường vai từ chân cổ đến đầu tay áo."],
     details: [
       ["From the shoulder to the elbow",
@@ -2545,7 +2611,10 @@ const studies = [
         "Tay áo màu ngà buông từ vai phải khi khách hạ tay, lá cổ bản rộng nằm trên cầu vai sau."],
       ["/media/2026/12/st-tailor-raised-ivory-sleeves-and-wide-cuffs-at-a-fitting.webp",
         "The wide cuffs of an ivory shirt frame the client’s wrists as she raises both hands at a fitting.",
-        "Khi khách nâng hai tay lúc thử sơ mi màu ngà, hai măng sét bản rộng ôm quanh cổ tay."]
+        "Khi khách nâng hai tay lúc thử sơ mi màu ngà, hai măng sét bản rộng ôm quanh cổ tay."],
+      ["/media/2026/12/st-tailor-ivory-shirt-collar-as-the-client-looks-left.webp",
+        "The broad ivory collar rests across both shoulders as the client looks to her left.",
+        "Cổ sơ mi màu ngà bản rộng nằm trên hai vai khi khách quay đầu sang trái."]
     ]
   },
   {
@@ -4244,7 +4313,10 @@ const studies = [
         "Thợ may vuốt phẳng thân áo khoác đen cạnh khuy eo đã cài, ngay dưới phần sơ mi trắng lộ giữa hai ve áo."],
       ["/media/2026/12/st-tailor-setting-the-fronts-of-a-navy-jacket-over-pink-stripes.webp",
         "The tailor lines up the navy lapels beside a geometric tie with a gold pocket square already in place.",
-        "Thợ may cân hai ve áo xanh navy theo cà vạt họa tiết hình học sau khi đã cài khăn vàng vào túi ngực."]
+        "Thợ may cân hai ve áo xanh navy theo cà vạt họa tiết hình học sau khi đã cài khăn vàng vào túi ngực."],
+      ["/media/2026/12/st-tailor-navy-lapels-held-against-a-geometric-tie.webp",
+        "Hands draw two navy lapels towards a geometric tie beside a yellow pocket square.",
+        "Đôi tay kéo hai ve áo navy về phía cà vạt họa tiết hình học, cạnh chiếc khăn túi ngực màu vàng."]
     ]
   },
   {

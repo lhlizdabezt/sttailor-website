@@ -596,6 +596,7 @@ if (toggle && nav) {
     // Older touch devices can report the first click as a plain MouseEvent.
     // Remember the press that actually closed the panel in that case.
     dismissedByContact = (isOpen() || close) && ((close && directPress) || event?.pointerType === "touch" || event?.pointerType === "pen" || Boolean(event?.sourceCapabilities?.firesTouchEvents));
+    const directActivation = directPress || event?.sourceCapabilities?.firesTouchEvents;
     directPress = false;
     // Some mobile browsers send an extra compatibility click with no
     // second pointerdown. Guard only the visible exit, with no timeout
@@ -603,8 +604,10 @@ if (toggle && nav) {
     // With reduced motion there is no fade to absorb the second half of
     // a mouse double-click on X. Keep a completed dismissal closed.
     // Edge counts quick taps as a double-click even with a fresh touch ID.
-    const mouseDoubleClick = event?.pointerType === "mouse" && event.detail > 1 &&
-      !event.sourceCapabilities?.firesTouchEvents;
+    // Legacy MouseEvents can omit pointerType. A fresh contact still
+    // identifies a deliberate tap when its click count exceeds one.
+    const mouseDoubleClick = !directActivation && event?.detail > 1 &&
+      (!event.pointerType || event.pointerType === "mouse");
     if (!isOpen() && (close || mouseDoubleClick || (pointer && fadingOut()))) return;
     setOpen(!isOpen(), nav.contains(document.activeElement));
   });
