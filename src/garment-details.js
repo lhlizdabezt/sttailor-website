@@ -4,7 +4,7 @@ const studies = [
     section: "fittings",
     album: "appointments",
     labels: ["Bringing a friend to a suit fitting", "Đi thử suit cùng người thân"],
-    title: "Bringing a Friend to a Suit Fitting in Ho Chi Minh City | S.T Tailor",
+    title: "A Suit Fitting with a Friend in Ho Chi Minh City | S.T Tailor",
     description: "At three suit fittings in Ho Chi Minh City, see how a companion can help you check the back of a jacket and compare two sleeve lengths without turning around.",
     summary: [
       "A friend can see the back of your jacket while you face the mirror. At S.T Tailor in Ho Chi Minh City, a good place for your companion to stand is a few steps behind you and slightly to one side.",
