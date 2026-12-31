@@ -1,5 +1,35 @@
 const studies = [
   {
+    route: "/du-an/khach-hang-quoc-te/don-nam-moi-o-hong-kong/",
+    section: "client-work",
+    album: "client-portraits",
+    labels: ["New Year’s Eve in Hong Kong", "Đón năm mới ở Hồng Kông"],
+    title: "A Blue Floral Jacket for New Year’s Eve in Hong Kong | S.T Tailor",
+    description: "A client pairs a blue floral jacket with a black T-shirt and light trousers in Hong Kong. See how the lapels frame the neckline and the pattern catches the light.",
+    summary: [
+      "In this New Year’s Eve portrait from Hong Kong, our client has found three shades of blue. One is in his jacket, another in his sunglasses and the brightest of all is in his glass.",
+      "Trong bức ảnh đón năm mới ở Hồng Kông, vị khách của S.T Tailor có đến ba sắc xanh. Một trên chiếc áo khoác, một trên cặp kính mát và sắc xanh tươi nhất nằm trong ly nước ông đang cầm."
+    ],
+    details: [
+      ["Where the light falls", "Khi nắng chiếu lên tay áo",
+        "Look at the flowers on the bent sleeve. In the sunlight they turn almost silver. On the other sleeve, in the shade of the doorway, the same pattern is just a little lighter than the blue beneath it.",
+        "Trên tay áo đang gập lại, những bông hoa dưới nắng ánh lên sắc bạc. Ở tay áo bên kia, trong bóng râm của khung cửa, cùng họa tiết ấy chỉ sáng hơn nền vải xanh đôi chút."],
+      ["A plain neckline", "Cổ áo trơn",
+        "The black T-shirt picks up the dark edge of the lapel. Its round neck leaves a small curve of black between the two lapels, with no shirt collar to interrupt the line. Below the open jacket, pale trousers bring the light back into the picture.",
+        "Màu đen của áo thun tiệp với dải màu sẫm trên ve áo khoác. Đường cổ tròn tạo một nét cong nhỏ giữa hai ve áo. Bên dưới hai vạt áo để mở, chiếc quần sáng màu đón nắng."],
+      ["What to bring to a fitting", "Nên mang gì khi đi thử áo",
+        "If you plan to wear a patterned jacket this way, bring your favourite T-shirt to the fitting in Ho Chi Minh City. Try it with the jacket open, then take a few steps towards the door to see how much of the pattern shows in daylight.",
+        "Nếu thích cách phối này, bạn hãy mang theo chiếc áo thun mình hay mặc khi đến thử áo tại nhà may ở Thành phố Hồ Chí Minh. Cứ để mở khuy áo khoác rồi bước ra gần cửa để xem họa tiết hiện lên thế nào dưới ánh sáng tự nhiên."]
+    ],
+    related: ["/du-an/khach-hang-quoc-te/", "/san-pham/ao-khoac-jacquard-hoa/", "/dich-vu/ao-khoac-may-do/", "/gallery/chan-dung-khach-hang/"],
+    photoCollectionHeading: ["A holiday portrait in blue", "Sắc xanh trong ngày nghỉ lễ"],
+    photos: [
+      ["/media/2027/01/st-tailor-blue-floral-jacket-hong-kong-new-year.webp",
+        "A client in Hong Kong wears a blue floral jacket with dark lapels, a black T-shirt and light trousers, holding a blue drink.",
+        "Vị khách ở Hồng Kông mặc áo khoác xanh họa tiết hoa, ve áo sẫm màu, phối cùng áo thun đen và quần sáng màu. Trên tay ông là ly nước màu xanh."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-khong-gian-nha-may/chon-quan-xam-cho-hai-mau-ao/",
     section: "craft-and-style",
     album: "showroom",
