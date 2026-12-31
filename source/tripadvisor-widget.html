@@ -226,6 +226,21 @@
       }
       #st-tripadvisor-navigation .st-review-lookup [data-review-reset]:is(:hover,:focus-visible) { background: #f5e5bf; }
       #st-tripadvisor-navigation .st-review-lookup button { text-wrap: balance; }
+      #st-review-topics:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        grid-auto-rows: 1fr;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      #st-tripadvisor-navigation #st-review-topics button {
+        margin: 0;
+        padding: 8px;
+        color: var(--review-ink);
+        background: #fff6e6;
+        border-color: #815c40;
+      }
+      #st-tripadvisor-navigation #st-review-topics button:is(:hover,:focus-visible) { background: #f5e5bf; }
       #st-tripadvisor-navigation .st-review-lookup p:empty { margin: 0; }
       #st-tripadvisor-navigation [data-review-options] button {
         text-align: start;
@@ -597,6 +612,7 @@
         <label id="st-review-label" for="st-review-query">Words in the titles above<span lang="vi">Từ khóa trong các tiêu đề phía trên</span></label>
         <input id="st-review-query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-controls="st-review-options" aria-describedby="st-review-local">
         <p id="st-review-local">Try “wedding dress” to find “váy cưới” and “đầm cưới”. You can shorten words or leave out accents. Use ↑ or ↓ to browse matches and / to edit. Searches stay on this device.<span lang="vi">Gõ “váy cưới” để tìm cả “đầm cưới” và “wedding dress”. Có thể gõ vài chữ cái đầu hoặc bỏ dấu. Nhấn ↑ hoặc ↓ để xem kết quả, nhấn / để sửa từ khóa. Từ khóa chỉ được xử lý trên thiết bị này.</span></p>
+        <div id="st-review-topics" role="group" aria-label="Topics in these titles / Chủ đề trong các tiêu đề" hidden></div>
         <div class="st-review-lookup__actions">
           <button type="button" data-review-browse aria-controls="st-review-options" aria-expanded="false">Browse all titles<span lang="vi">Xem tất cả tiêu đề</span></button>
           <button type="button" data-review-find hidden>Show first match<span lang="vi">Đến kết quả đầu tiên</span></button>

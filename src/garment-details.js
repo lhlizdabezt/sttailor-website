@@ -1,5 +1,89 @@
 const studies = [
   {
+    route: "/du-an/chi-tiet-may-do-va-buoi-thu/di-thu-suit-cung-nguoi-than/",
+    section: "fittings",
+    album: "appointments",
+    labels: ["Bringing a friend to a suit fitting", "Đi thử suit cùng người thân"],
+    title: "Bringing a Friend to a Suit Fitting in Ho Chi Minh City | S.T Tailor",
+    description: "At three suit fittings in Ho Chi Minh City, see how a companion can help you check the back of a jacket and compare two sleeve lengths without turning around.",
+    summary: [
+      "A friend can see the back of your jacket while you face the mirror. At S.T Tailor in Ho Chi Minh City, a good place for your companion to stand is a few steps behind you and slightly to one side.",
+      "Khi bạn đứng nhìn thẳng vào gương, người đi cùng có thể quan sát lưng áo. Tại phòng thử của S.T Tailor ở Thành phố Hồ Chí Minh, người thân chỉ cần lùi vài bước và đứng chếch sang một bên."
+    ],
+    details: [
+      ["When the front lifts", "Khi một vạt áo nhấc lên",
+        "Watch the navy jacket as the client slips his hand into his trouser pocket. The front lifts on that side. Ask your friend to watch the hem again when you take your hand out. If one side still sits higher, keep looking ahead and let the tailor see where it catches.",
+        "Khi vị khách mặc suit navy cho tay vào túi quần, vạt áo bên đó nhấc lên. Hãy nhờ người đi cùng nhìn lại gấu áo khi bạn rút tay ra. Nếu một bên vẫn cao hơn, bạn cứ nhìn thẳng để thợ kiểm tra xem áo vướng ở đâu."],
+      ["Two views of the same sleeve", "Hai góc nhìn khi thử chiều dài tay áo",
+        "To compare two proposed lengths, wear the same shirt and let both arms rest. Ask your companion to take a picture from the side each time the tailor turns up the cuff. Include the hand and the hip pocket in both pictures so you can compare the amount of shirt cuff on show.",
+        "Để so hai độ dài tay áo, bạn hãy mặc cùng một chiếc sơ mi và buông lỏng hai tay. Mỗi lần thợ gấp thử cửa tay áo khoác, nhờ người đi cùng chụp từ bên hông. Giữ cả bàn tay và túi hông trong khung hình để dễ so phần măng sét sơ mi lộ ra."],
+      ["A photograph for the occasion", "Một tấm ảnh cho dịp sắp tới",
+        "In the portrait of the two friends, the man in ivory raises his hand and smiles. After the fitting check, try the gesture you expect to make on the day. A photograph of a greeting can tell you more about the sleeve than another minute at the mirror.",
+        "Trong bức ảnh của hai người bạn, vị khách mặc suit màu ngà giơ tay và mỉm cười. Sau khi kiểm tra phom, hãy thử một động tác quen thuộc trong buổi tiệc. Nhìn lại tấm ảnh lúc bạn đưa tay chào, bạn sẽ thấy rõ tay áo dịch lên bao nhiêu."]
+    ],
+    related: ["/du-an/chi-tiet-may-do-va-buoi-thu/", "/du-an/buoi-thu-suit-navy/", "/du-an/hai-nguoi-ban-hai-bo-suit/chup-anh-cho-ban/", "/du-an/thu-mang-set-voi-tay-ao-khoac/"],
+    photoCollectionHeading: ["A fitting seen from the side and the back", "Buổi thử áo nhìn từ bên hông và phía sau"],
+    photos: [
+      ["/media/2026/12/st-tailor-companion-and-tailor-at-a-silver-grey-suit-fitting.webp",
+        "A companion watches as the tailor adjusts the front of a silver-grey jacket for a client in a straw hat.",
+        "Người đi cùng quan sát thợ chỉnh thân trước áo khoác xám bạc cho vị khách đội mũ cói."],
+      ["/media/2026/12/st-tailor-pointing-to-the-front-of-a-pale-grey-fitting-jacket.webp",
+        "A hand points to the front of a pale grey fitting jacket worn over a peach polo shirt before the sleeves are set.",
+        "Áo khoác xám nhạt chưa tra tay được mặc thử bên ngoài áo polo màu đào. Một bàn tay chỉ vào thân trước áo khoác."],
+      ["/media/2026/12/st-tailor-navy-suit-pocket-and-side-view-in-the-fitting-room.webp",
+        "A client slips a hand into his trouser pocket, lifting one side of his navy jacket in front of a man in a blue shirt.",
+        "Khách cho tay vào túi quần làm vạt áo khoác navy nhấc lên trước người đàn ông mặc sơ mi xanh."],
+      ["/media/2026/12/st-tailor-two-friends-ivory-and-charcoal-suits-for-a-portrait.webp",
+        "A smiling client in an ivory suit gives a thumbs-up as his friend in charcoal holds up a phone for a portrait.",
+        "Khách mặc suit màu ngà mỉm cười và giơ ngón tay cái khi người bạn mặc suit xám than đưa điện thoại lên chụp."],
+      ["/media/2026/12/st-tailor-silver-grey-jacket-back-as-the-client-moves-his-arm.webp",
+        "From behind, a client moves his left arm away from his side as the silver-grey jacket settles across his back.",
+        "Nhìn từ phía sau, khách đưa tay trái ra xa thân mình khi áo khoác xám bạc vừa vào phom trên lưng."]
+    ]
+  },
+  {
+    route: "/san-pham/suit-den-ve-chu-k/khuy-toi-mau-tren-ao-den-va-ao-xam/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: ["Dark buttons on black and grey jackets", "Khuy sẫm màu trên áo khoác đen và xám"],
+    title: "How Dark Buttons Look on Black and Grey Suits | S.T Tailor",
+    description: "Compare dark buttons on a black suit, a light grey jacket and a ribbed silver-grey waistcoat at S.T Tailor. See how the shirt changes the contrast at the waist.",
+    summary: [
+      "On the black jacket, a narrow ring of light picks out the waist button. On the pale grey jacket, you can count the buttons from across the room. The white shirt gives us a point of comparison in both photographs.",
+      "Trên áo khoác đen, một vệt sáng mảnh làm nổi vành khuy ngang eo. Với áo xám nhạt, đứng từ xa vẫn đếm được từng chiếc khuy. Chiếc sơ mi trắng trong cả hai bức ảnh giúp bạn dễ so độ tương phản."
+    ],
+    details: [
+      ["Buttoned for the ceremony", "Khi cài áo trong buổi lễ",
+        "With the black jacket fastened, the eye follows the white shirt down to the waist. If you want that line to continue to the button, hold a dark sample against the cloth and tilt it towards the light. A polished rim can draw a fine circle even when the centre is almost the colour of the cloth.",
+        "Khi cài áo khoác đen, mắt người nhìn sẽ theo mảng sơ mi trắng xuống eo. Nếu muốn nhấn nhẹ ở điểm cuối, hãy đặt một chiếc khuy sẫm lên vải rồi nghiêng về phía sáng. Vành khuy bóng sẽ hiện thành một đường tròn mảnh dù phần giữa gần như cùng màu với vải áo."],
+      ["Open at the table", "Khi mở áo lúc ngồi vào bàn",
+        "Look at the open jacket. The shirt buttons now form a second row beside the jacket buttons. On light grey cloth, a very dark button draws attention to one side. A smoke-grey sample gives a quieter outline. Try both against the jacket front with the shirt you will wear.",
+        "Khi mở áo, hàng khuy sơ mi hiện ra bên cạnh hàng khuy áo khoác. Trên nền xám nhạt, khuy thật sẫm dễ thu hút ánh nhìn về một bên. Khuy xám khói cho đường viền dịu hơn. Bạn hãy thử cả hai mẫu trên thân áo cùng chiếc sơ mi định mặc."],
+      ["With a waistcoat underneath", "Khi mặc thêm ghi lê",
+        "The fine ribs in the silver-grey cloth catch the light between the buttons. Lay the smaller waistcoat button beside the jacket button before choosing a finish. Then step back to see which row stands out when the jacket is open.",
+        "Những đường gân mảnh trên vải xám bạc bắt sáng giữa các khuy. Trước khi chọn độ bóng, hãy đặt chiếc khuy nhỏ của ghi lê cạnh khuy áo khoác. Sau đó lùi lại vài bước để xem hàng khuy nào nổi bật hơn khi mở áo."]
+    ],
+    related: ["/san-pham/suit-den-ve-chu-k/", "/san-pham/ao-khoac-xam-ve-chu-k/", "/san-pham/ao-ghi-le-xam-bac/", "/cam-nang-may-do/chon-khuy-ao-khoac/"],
+    photoCollectionHeading: ["Buttons against a white shirt and ribbed cloth", "Khuy áo bên sơ mi trắng và nền vải dệt gân"],
+    photos: [
+      ["/media/2026/12/st-tailor-dark-jacket-button-where-the-black-lapels-meet.webp",
+        "A dark button fastens the black jacket below the white shirt front and just above the two narrow hip pockets.",
+        "Khuy sẫm màu cài hai vạt áo khoác đen ngay dưới phần sơ mi trắng và phía trên hai túi hông viền mảnh."],
+      ["/media/2026/12/st-tailor-grey-jacket-buttons-beside-the-curved-front.webp",
+        "Two dark buttons stand out on a light grey jacket between the lapel and the curved lower front.",
+        "Hai khuy sẫm màu nổi bật trên nền áo xám nhạt, từ chân ve đến đường cong ở vạt áo phía dưới."],
+      ["/media/2026/12/st-tailor-open-black-jacket-front-and-white-shirt-placket.webp",
+        "The open black jacket shows the two dark buttons on one front and a row of white shirt buttons between the lapels.",
+        "Hai khuy sẫm nằm trên một vạt áo khoác đen để mở. Hàng khuy sơ mi trắng hiện rõ giữa hai ve áo."],
+      ["/media/2026/12/st-tailor-silver-grey-ribbed-jacket-and-dark-waist-button.webp",
+        "A button at the waist sits against the fine horizontal ribs of a silver-grey jacket worn with a white shirt.",
+        "Khuy ngang eo nằm trên nền vải xám bạc có gân ngang mảnh của áo khoác phối cùng sơ mi trắng."],
+      ["/media/2026/12/st-tailor-two-dark-buttons-on-a-silver-grey-waistcoat.webp",
+        "Two dark buttons follow the stitched edge of a silver-grey waistcoat below a glimpse of patterned ivory lining.",
+        "Hai khuy sẫm màu nằm dọc đường chỉ viền ghi lê xám bạc, bên dưới lớp lót màu ngà dệt hoa văn."]
+    ]
+  },
+  {
     route: "/du-an/phom-ao-khoac/tu-the-dung-nhin-nghieng-khi-thu-ao/",
     section: "fittings",
     album: "client-portraits",

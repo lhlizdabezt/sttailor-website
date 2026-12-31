@@ -42,6 +42,11 @@ function reviewWords(text) {
 const reviewTranslations = [
   ["áo dài", "traditional vietnamese long dress"],
   ["evening dress", "evening gown", "đầm dạ hội", "váy dạ hội"],
+  ["wedding jacket", "áo vest cưới"], ["suit jacket", "áo vest", "áo com lê"],
+  ["shirt cufflinks", "khuy măng sét", "khuy măng sét sơ mi"],
+  ["silk blouse", "áo kiểu lụa"], ["blouse", "áo kiểu"],
+  ["bridal fitting", "thử váy cưới", "thử đầm cưới"],
+  ["trouser pleat", "ly quần", "li quần"], ["trouser crease", "đường ly quần", "đường li quần"],
   ["tuxedo", "áo tuxedo"], ["wedding gown", "áo cưới"],
   ["dress shoe", "giày tây"], ["shirt cuff", "măng sét sơ mi"],
   ["silk tie", "cà vạt lụa"], ["linen trouser", "quần vải lanh"],
@@ -118,6 +123,7 @@ function translatedPositions(terms, translated) {
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
   return word.replace(/^colou?rs?$/, "color")
+    .replace(/^(blouse|pleat|crease)s$/, "$1")
     .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|gown|jacket|lapel|lining|placket|vent|pocket|shirt|shoe|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
     .replace(/^deliveries$/, "delivery")
     .replace(/^tux(es)?$/, "tuxedo")
@@ -263,6 +269,40 @@ const titleOptions = widget.querySelector("[data-review-options]");
 const resetTitle = widget.querySelector("[data-review-reset]");
 const browseTitles = widget.querySelector("[data-review-browse]");
 const firstMatch = widget.querySelector("[data-review-find]");
+const titleTopics = widget.querySelector("#st-review-topics");
+const topics = [
+  ["Suit", "Bộ vest"], ["Dress", "Đầm"], ["Shirt", "Sơ mi"], ["Jacket", "Áo khoác"],
+  ["Fitting", "Thử đồ"], ["Alterations", "Sửa đồ"], ["Silk", "Lụa"],
+  ["Wedding", "Đám cưới"], ["Service", "Dịch vụ"], ["Quality", "Chất lượng"]
+];
+// Offer only words found in the current titles. A prefix such as "suit"
+// in "suitcase" is useful while typing but is not a garment suggestion.
+function updateTopics() {
+  const links = availableReviewLinks();
+  const available = topics.filter(([word]) =>
+    rankReviewTitles(links, word, true).some(({rank}) => rank <= 1 || rank >= 9)
+  ).slice(0, 3);
+  const key = available.map(([word]) => word).join(" ");
+  if (titleTopics.dataset.topics === key) return;
+  const focused = titleTopics.contains(document.activeElement) && document.activeElement.value;
+  titleTopics.dataset.topics = key;
+  titleTopics.replaceChildren(...available.map(([word, vi]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.value = word;
+    button.textContent = word;
+    button.setAttribute("aria-controls", "st-review-options");
+    addVietnameseLabel(button, vi);
+    button.addEventListener("click", () => {
+      titleQuery.value = word;
+      showTitleOptions();
+      (titleOptions.firstElementChild ?? titleQuery).focus();
+    });
+    return button;
+  }));
+  titleTopics.hidden = !available.length || !!titleQuery.value || browsingTitles;
+  if (focused) ([...titleTopics.children].find(button => button.value === focused) ?? titleQuery).focus({ preventScroll: true });
+}
 let browsingTitles = false;
 let previousQuery = "";
 let choicesShown = [];
@@ -290,6 +330,7 @@ function showTitleOptions() {
     browseTitles.querySelector("[lang=vi]").textContent = action[1];
   }
   resetTitle.hidden = !titleQuery.value;
+  titleTopics.hidden = !titleTopics.childElementCount || !!titleQuery.value || browsingTitles;
   const matches = browsingTitles
     ? availableReviewLinks().map(link => ({ link, positions: [] }))
     : query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
@@ -924,6 +965,7 @@ function updateWidget() {
     else reviewList.removeAttribute("aria-describedby");
   }
   widget.toggleAttribute("data-review-shortcuts", reviewLinks.length > 1);
+  updateTopics();
   if (titleQuery.value || browsingTitles) showTitleOptions();
   // Keep the visible bilingual name available to speech input and screen readers.
   const listingSummary = reviewSnippets.querySelector(".widSSPSummary a[href]");

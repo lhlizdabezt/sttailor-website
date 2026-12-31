@@ -902,7 +902,13 @@ test("the static release fits the redirect budget without wildcard redirects for
       continue;
     }
     if (!/\/index\.(html|md)\/$/.test(from)) continue;
-    assert.equal(redirects.get(from.slice(0, -1)), to);
+    const bare = from.slice(0, -1);
+    if (bare.endsWith("/index.html")) {
+      assert.equal(redirects.has(bare), false);
+      const alias = await worker.fetch(new Request("https://sttailor.com" + bare + "?via=file"), env);
+      assert.equal(alias.status, 301);
+      assert.equal(alias.headers.get("Location"), "https://sttailor.com" + to + "?via=file");
+    } else assert.equal(redirects.get(bare), to);
     assert.ok(retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2))));
     assert.equal(redirects.has(from), false);
     const res = await worker.fetch(new Request("https://sttailor.com" + from + "?ref=old"), env);
@@ -929,12 +935,18 @@ test("the static release fits the redirect budget without wildcard redirects for
     "2026/06/shop.webp", "2026/12/suit.jpg", "2027/01/coat.webp", "2028/13/bad.jpg", "2029/04/data.txt"
   ]).uploadRoutes, ["/wp-content/uploads/2026/*", "/wp-content/uploads/2027/*"]);
   assert.ok([...redirects.keys()].every(from => !from.includes("*")));
+  assert.ok(retiredFilePatterns.includes("/*/index.html"));
+  assert.equal(redirects.get("/index.html"), "/");
   for (const route of routes) {
-    assert.equal(redirects.get(route + "index.html"), route);
-    if (route !== "/") assert.equal(redirects.get(route.slice(0, -1)), route);
+    if (route === "/") continue;
+    assert.equal(redirects.has(route + "index.html"), false);
+    assert.equal(redirects.get(route.slice(0, -1)), route);
+    const alias = await worker.fetch(new Request("https://sttailor.com" + route + "index.html?via=file", {method: "HEAD"}), env);
+    assert.equal(alias.status, 301);
+    assert.equal(alias.headers.get("Location"), "https://sttailor.com" + route + "?via=file");
   }
   assert.equal(redirects.has("/wp-content/uploads/2026/06/store-sttailor-1.webp"), false);
-  assert.throws(() => recoveryRedirects(Array.from({ length: 1001 }, (_, i) => `/test-${i}/`), []), /2000/);
+  assert.throws(() => recoveryRedirects(Array.from({ length: 2001 }, (_, i) => `/test-${i}/`), []), /2000/);
 });
 
 test("every dated photo retains its static or checked Worker alias in recovery", async () => {

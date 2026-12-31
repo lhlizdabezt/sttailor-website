@@ -1,9 +1,10 @@
 import { legacyUploadsPrefix, legacyUploadTarget, renamedMedia } from "../src/legacy-media.js";
 import { legacyIndexRedirects, legacyRoutes } from "../src/legacy-routes.js";
 
-// Only malformed former file URLs with an extra final slash need the Worker.
-// Ordinary pages and their direct index.html and index.md links stay static.
-export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/"];
+// The Worker resolves index.html against the exact published and historical
+// path maps. One suffix rule replaces a static redirect for each nested page.
+// Normal pages and their direct index.md documents remain static.
+export const retiredFilePatterns = ["/*/index.html/", "/*/index.md/", "/*/index.html"];
 
 // The Worker checks exact historical paths under these retired WordPress
 // directories. Leave unknown products at 404 and keep live pages static.
@@ -63,13 +64,13 @@ export function recoveryRedirects(routes, mediaPaths, responsiveAliases = {}) {
     // "/product/*" covers "/product/" but cannot match bare "/product".
     // Classify the two URL forms independently before using a static rule.
     const bare = from.slice(0, -1);
-    if (!retiredDirectory(bare)) add(bare, to);
+    if (!retiredDirectory(bare) && !bare.endsWith("/index.html")) add(bare, to);
     if (retiredDirectory(from)) continue;
     if (!retiredFilePatterns.some(pattern => from.endsWith(pattern.slice(2)))) add(from, to);
   }
   for (const route of routes) {
-    if (route !== "/") add(route.slice(0, -1), route);
-    add(`${route}index.html`, route);
+    if (route === "/") add("/index.html", route);
+    else add(route.slice(0, -1), route);
   }
   for (const mediaPath of mediaPaths) {
     const from = legacyUploadsPrefix + mediaPath;
