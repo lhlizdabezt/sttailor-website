@@ -1,5 +1,47 @@
 const studies = [
   {
+    route: "/du-an/chi-tiet-khong-gian-nha-may/chon-quan-xam-cho-hai-mau-ao/",
+    section: "craft-and-style",
+    album: "showroom",
+    labels: ["One pair of grey trousers for two jackets", "Chọn một chiếc quần xám cho hai áo khoác"],
+    title: "Grey Trousers with Dark and Cream Jackets | S.T Tailor",
+    description: "Compare light grey, mid-grey and charcoal trousers with a dark jacket and a cream one on the rail at S.T Tailor in Ho Chi Minh City.",
+    summary: [
+      "Which grey would you pack for a trip with two jackets? On our showroom rail, a cream sleeve hangs beside a dark one. A few hangers along, a pale grey waistband stands out between two shades of blue.",
+      "Nếu mang theo hai áo khoác và một chiếc quần cho chuyến đi, bạn sẽ chọn quần màu xám nào? Trên giá tại nhà may, tay áo màu kem nằm cạnh tay áo sẫm. Cách đó vài móc treo, cạp quần xám nhạt nổi bật giữa hai sắc xanh."
+    ],
+    details: [
+      ["Start with the darker jacket", "Thử với áo sẫm màu trước",
+        "Hold the light grey trousers at your waist and let the jacket fall over the waistband. Look at the line across the hips where the jacket ends. If the contrast draws your eye away from the collar, try the middle shade of grey.",
+        "Ướm quần xám nhạt ngang eo rồi để vạt áo khoác buông tự nhiên xuống quá cạp quần. Hãy nhìn đường gấu áo ngang hông. Nếu hai màu tương phản mạnh đến mức bạn chú ý đến gấu áo trước cả cổ áo, hãy thử chiếc quần xám đậm hơn một tông."],
+      ["Keep the same shirt", "Giữ nguyên chiếc sơ mi",
+        "Change into the cream jacket with the same white shirt. The pale grey that stood out under the dark jacket now sits much closer to the colour of the sleeve. Let your arm rest beside the trouser leg to see the two fabrics in the same light.",
+        "Đổi sang áo khoác màu kem và vẫn mặc chiếc sơ mi trắng lúc nãy. Sắc xám nhạt vốn nổi bật dưới áo sẫm nay lại khá gần với màu tay áo. Bạn hãy buông tay dọc ống quần để so hai mặt vải dưới cùng một nguồn sáng."],
+      ["When the check fades from view", "Khi đường ca rô mờ dần",
+        "The pointing hand marks a faint check in the charcoal cloth. Step back from the mirror until the lines begin to blend. If the charcoal and your dark jacket look almost identical at that distance, try the mid-grey again with both jackets before you decide.",
+        "Trong ảnh, đầu ngón tay chỉ vào ô ca rô mờ trên nền xám than. Hãy lùi dần khỏi gương đến khi các đường kẻ gần như hòa vào nền vải. Nếu lúc ấy quần xám than trông gần như cùng màu với áo khoác sẫm, bạn hãy thử lại chiếc quần xám có độ đậm vừa phải với cả hai áo trước khi chọn."]
+    ],
+    related: ["/du-an/chi-tiet-khong-gian-nha-may/", "/san-pham/quan-tay-ca-ro-xam/", "/du-an/phoi-blazer-xanh-navy/chon-mau-quan-khi-chup-anh-ngoi/", "/dich-vu/quan-tay-may-do/"],
+    photoCollectionHeading: ["From the jacket sleeves to the trouser rail", "Từ tay áo khoác đến dãy quần trên giá"],
+    photos: [
+      ["/media/2026/12/st-tailor-cream-jacket-and-grey-trousers-on-the-brass-rail.webp",
+        "A cream jacket separates a dark sleeve from grey and navy trousers on the brass rail at S.T Tailor.",
+        "Trên thanh treo bằng đồng tại S.T Tailor, áo khoác màu kem nằm giữa tay áo sẫm màu và dãy quần xám, xanh navy."],
+      ["/media/2026/12/st-tailor-light-grey-trouser-waistband-between-blue-and-navy.webp",
+        "Pale grey trousers hang between brighter blue and navy pairs, with a belt loop visible at the waist.",
+        "Quần xám nhạt nằm giữa hai chiếc quần xanh dương và xanh navy. Trên cạp quần xám lộ rõ một đỉa quần."],
+      ["/media/2026/12/st-tailor-dark-jacket-sleeve-between-white-and-sand.webp",
+        "Light falls across a dark jacket sleeve between a white shirt and the lapel of a sand jacket.",
+        "Ánh sáng hắt lên tay áo khoác sẫm màu giữa sơ mi trắng và ve áo khoác màu cát."],
+      ["/media/2026/12/st-tailor-comparing-a-charcoal-check-with-mid-grey-trousers.webp",
+        "A hand points to the faint check on charcoal trousers next to a mid-grey pair with a visible belt loop.",
+        "Một bàn tay chỉ vào ô ca rô mờ trên quần xám than. Bên cạnh là chiếc quần xám sáng hơn, để lộ đỉa quần."],
+      ["/media/2026/12/st-tailor-white-shirt-dark-jacket-and-blue-trousers-on-hangers.webp",
+        "A white shirt hangs beside two jackets, with blue and grey trousers at the far end of the rail.",
+        "Sơ mi trắng treo cạnh hai áo khoác. Phía cuối giá là những chiếc quần xanh và xám."]
+    ]
+  },
+  {
     route: "/du-an/chi-tiet-may-do-va-buoi-thu/di-thu-suit-cung-nguoi-than/",
     section: "fittings",
     album: "appointments",

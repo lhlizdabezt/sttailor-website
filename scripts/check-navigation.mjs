@@ -356,11 +356,14 @@ test("a remapped mouse click without device capabilities still closes once", () 
 
 test("a compatibility click cannot reopen a menu dismissed by touch or stylus", () => {
   for (const pointerType of ["touch", "pen"]) {
-    for (const cancelled of [true, false]) {
+    for (const cancelled of ["before", "after", false]) {
       const menu = navigation(true);
       menu.open();
       menu.press(0, pointerType);
-      if (cancelled) {
+      if (cancelled === "before") {
+        menu.cancel();
+        menu.focus({});
+      } else if (cancelled) {
         menu.focus({});
         menu.cancel();
       } else {

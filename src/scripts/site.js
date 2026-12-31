@@ -568,9 +568,10 @@ if (toggle && nav) {
   // Cancelling a second touch must not change the first finger's intent.
   toggle.addEventListener("pointercancel", event => {
     if (event.pointerId === closingPointer) {
-      // A system gesture may cancel the touch after focus already closed
-      // the panel. Ignore its compatibility click until the next press.
-      if (directPress && !isOpen()) dismissedByContact = true;
+      // Focus may move before or after a system gesture cancels the X.
+      // Ignore a trailing click if the panel has since closed. A new
+      // pointerdown or keyboard activation still works immediately.
+      if (directPress) dismissedByContact = true;
       closingPointer = undefined;
       directPress = false;
     }

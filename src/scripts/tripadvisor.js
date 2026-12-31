@@ -277,11 +277,26 @@ const topics = [
 ];
 // Offer only words found in the current titles. A prefix such as "suit"
 // in "suitcase" is useful while typing but is not a garment suggestion.
+let selectedTopic = "";
+function topicMatches(links, word) {
+  // Keep inflections and translations. A prefix match on “suits”
+  // otherwise masks the complete garment term, just like “suitcase”.
+  const subject = reviewSubject(word.toLowerCase());
+  return rankReviewTitles(links, word, true).filter(({ link, rank, positions }) =>
+    rank === 10 || positions.some(i => reviewSubject(reviewTerms.get(link).exact[i]) === subject)
+  );
+}
+
+function titleMatches(query) {
+  const links = availableReviewLinks();
+  return selectedTopic && selectedTopic === query
+    ? topicMatches(links, query)
+    : rankReviewTitles(links, query, true);
+}
+
 function updateTopics() {
   const links = availableReviewLinks();
-  const available = topics.filter(([word]) =>
-    rankReviewTitles(links, word, true).some(({rank}) => rank <= 1 || rank >= 9)
-  ).slice(0, 3);
+  const available = topics.filter(([word]) => topicMatches(links, word).length).slice(0, 3);
   const key = available.map(([word]) => word).join(" ");
   if (titleTopics.dataset.topics === key) return;
   const focused = titleTopics.contains(document.activeElement) && document.activeElement.value;
@@ -294,6 +309,7 @@ function updateTopics() {
     button.setAttribute("aria-controls", "st-review-options");
     addVietnameseLabel(button, vi);
     button.addEventListener("click", () => {
+      selectedTopic = word;
       titleQuery.value = word;
       showTitleOptions();
       (titleOptions.firstElementChild ?? titleQuery).focus();
@@ -333,7 +349,7 @@ function showTitleOptions() {
   titleTopics.hidden = !titleTopics.childElementCount || !!titleQuery.value || browsingTitles;
   const matches = browsingTitles
     ? availableReviewLinks().map(link => ({ link, positions: [] }))
-    : query ? rankReviewTitles(availableReviewLinks(), query, true) : [];
+    : query ? titleMatches(query) : [];
   // A provider refresh can remove the last result while the shortcut
   // has focus. Return to the query so the visitor can refine it.
   const showFirst = Boolean(query) && matches.length > 0;
@@ -401,7 +417,7 @@ widget.querySelector("[data-review-start]").addEventListener("click", () => {
 function jumpToTitle() {
   const query = titleQuery.value.trim();
   if (!query) return titleQuery.focus();
-  const match = rankReviewTitles(availableReviewLinks(), query, true)[0]?.link;
+  const match = titleMatches(query)[0]?.link;
   if (match) return focusReviewTitle(match);
   noReviewMatch();
   titleQuery.focus();
@@ -420,6 +436,7 @@ browseTitles.addEventListener("click", () => {
   }
 });
 resetTitle.addEventListener("click", () => {
+  selectedTopic = "";
   browsingTitles = false;
   previousQuery = "";
   titleQuery.value = "";
@@ -428,6 +445,7 @@ resetTitle.addEventListener("click", () => {
   titleQuery.focus();
 });
 titleQuery.addEventListener("input", event => {
+  selectedTopic = "";
   if (event.isComposing) return;
   showTitleOptions();
 });
@@ -460,6 +478,7 @@ titleOptions.addEventListener("keydown", event => {
   // A visitor can revise a query while moving through the matches.
   // Keep native text editing and IME composition in the search field.
   if (event.key === "Backspace" && titleQuery.value) {
+    selectedTopic = "";
     event.preventDefault();
     titleQuery.focus();
     const characters = graphemes
