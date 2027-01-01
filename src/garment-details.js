@@ -1,5 +1,42 @@
 const studies = [
   {
+    route: "/san-pham/so-mi-mau-dong-co-dung/tu-khuy-cuoi-den-lai-ao/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["From the last button to the shirt hem", "Từ khuy cuối đến lai áo sơ mi"],
+    title: "Where Should the Last Shirt Button Sit? | S.T Tailor",
+    description: "See the bottom button and hem of two stand-collar shirts. At a fitting in Ho Chi Minh City, check how the shirt opens when you sit and falls when you stand.",
+    summary: [
+      "The dark button on the copper shirt echoes the plum cloth beside it. Look below the buttons and you can see a second difference. On the dress forms, one placket hangs a little lower than the opposite edge. The other two edges meet almost level.",
+      "Chiếc khuy sẫm trên sơ mi màu đồng gợi sắc mận của chiếc áo bên cạnh. Nhìn xuống dưới hàng khuy, bạn sẽ thấy thêm một điểm khác. Khi mặc trên ma-nơ-canh, nẹp áo màu đồng buông thấp hơn vạt bên kia một chút. Hai vạt áo màu mận gần như bằng nhau."
+    ],
+    details: [
+      ["Where the front opens", "Chỗ hai vạt áo bắt đầu tách nhau",
+        "A small opening below the last button gives the two fronts room to move over the lap as you sit. Try the shirt over the trousers you plan to wear. If the edges part above the waistband, show us where you would like them to meet.",
+        "Khoảng hở dưới khuy cuối giúp hai vạt áo trượt nhẹ trên đùi khi bạn ngồi xuống. Hãy thử sơ mi cùng chiếc quần định mặc. Nếu hai vạt tách nhau từ phía trên cạp quần, bạn hãy chỉ cho thợ vị trí muốn hai vạt khép lại."],
+      ["Let the hem settle", "Để lai áo buông tự nhiên",
+        "Stand up without pulling the shirt down. If one side stays high, check whether the cloth has caught on a belt buckle or a pocket opening. We can then see how the hem sits on you before marking a new length.",
+        "Khi đứng lên, bạn cứ để áo buông tự nhiên. Nếu một vạt vẫn cao hơn, hãy xem vải có mắc vào mặt thắt lưng hay miệng túi quần không. Lúc đó thợ mới nhìn rõ lai áo trên người bạn để đánh dấu chiều dài cần chỉnh."],
+      ["Try a second button position", "Thử thêm một vị trí khuy",
+        "Before making the buttonhole, we can hold the fronts together at a second point. Sit again and compare the two positions. A lower fastening gives more coverage, but it can also pull across the hips. A little extra width here can keep the placket straight.",
+        "Trước khi thùa khuyết, thợ có thể giữ hai vạt áo ở một vị trí khác để bạn ngồi thử lần nữa. Đặt khuy thấp hơn giúp vạt áo kín hơn nhưng đôi khi lại làm căng ngang hông. Nới thêm một chút ở phần hông có thể giúp nẹp áo nằm thẳng."]
+    ],
+    related: ["/san-pham/so-mi-mau-dong-co-dung/", "/san-pham/so-mi-mau-man-dam-co-dung/", "/cam-nang-may-do/chon-lai-ao-so-mi/", "/dich-vu/so-mi-may-do/"],
+    photoCollectionHeading: ["Two shirt fronts below the last button", "Hai vạt sơ mi nhìn từ khuy cuối xuống lai"],
+    photos: [
+      [
+        "/media/2027/01/st-tailor-copper-shirt-last-button-and-stepped-front-hem.webp",
+        "Beneath the last dark button, the copper shirt’s placket extends just below the opposite edge of the hem.",
+        "Dưới chiếc khuy sẫm màu cuối cùng, nẹp sơ mi màu đồng thấp hơn một chút so với lai áo bên kia."
+      ],
+      [
+        "/media/2027/01/st-tailor-plum-shirt-pale-button-above-the-front-hem.webp",
+        "A pale button sits above the narrow opening where the two front edges of a plum shirt meet at the hem.",
+        "Chiếc khuy sáng màu nằm phía trên khe hở nhỏ nơi hai vạt sơ mi màu mận gặp nhau ở lai áo."
+      ]
+    ]
+  },
+  {
     route: "/san-pham/so-mi-trang-co-dung/chon-ao-mac-trong-so-mi-trang/",
     section: "shirts-and-trousers",
     album: "shirts-trousers",

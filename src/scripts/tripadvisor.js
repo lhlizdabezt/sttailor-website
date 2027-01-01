@@ -192,7 +192,7 @@ function rankReviewTitles(choices, text, allowReordering = false) {
         i >= partialFrom ? at(offset + i, i)?.startsWith(word) : at(offset + i, i) === word
       ));
       if (start < 0) continue;
-      const rank = partialFrom === words.length ? 0 : partialFrom === words.length - 1 ? 3 : 5;
+      const rank = partialFrom === words.length ? 0 : partialFrom === words.length - 1 ? 4 : 6;
       match = { link, rank: rank + (start ? 1 : 0), positions: words.map((_, i) => start + i) };
       break;
     }
@@ -203,7 +203,7 @@ function rankReviewTitles(choices, text, allowReordering = false) {
       for (let i = 0; i < terms.exact.length && positions.length < words.length; i++) {
         if (at(i, positions.length).startsWith(words[positions.length])) positions.push(i);
       }
-      if (positions.length === words.length) match = { link, rank: 7, positions };
+      if (positions.length === words.length) match = { link, rank: 8, positions };
     }
     if (allowReordering && words.length > 1 && (!match || match.rank >= 2)) {
       const whole = unorderedPositions(terms, words, fields, termOrder, "whole");
@@ -211,12 +211,14 @@ function rankReviewTitles(choices, text, allowReordering = false) {
         match = { link, rank: 2, positions: whole };
       } else if (!match) {
         const partial = unorderedPositions(terms, words, fields, termOrder, "prefix");
-        if (partial) match = { link, rank: 8, positions: partial };
+        if (partial) match = { link, rank: 9, positions: partial };
       }
     }
-    if (!match && allowReordering) {
+    // A complete clothing term such as “suits” precedes a prefix like
+    // “suitcase”. Keep literal words first and type-ahead order unchanged.
+    if (allowReordering && (!match || match.rank > 2)) {
       const positions = unorderedPositions(terms, words, fields, termOrder, "subject");
-      if (positions) match = { link, rank: 9, positions };
+      if (positions) match = { link, rank: 3, positions };
     }
     if (!match && translated) {
       const positions = translatedPositions(terms, translated);

@@ -30,6 +30,11 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
   assert.equal(search("khoa keo ben suon", ["Side zippers"]).length, 1);
   assert.equal(search("chiều dài tay áo".normalize("NFD"), ["Sleeve length"]).length, 1);
   assert.equal(search("túi trống", ["Inside pocket"]).length, 0);
+  const cases = ["Suitcase advice", "Two suits", "Our suit", "Suit"];
+  assert.deepEqual(Array.from(search("suit", cases), item => item.link), [cases[3], cases[2], cases[1], cases[0]]);
+  assert.deepEqual([...search("dress", ["Dressmakers", "Two dresses"])[0].positions], [1]);
+  assert.equal(search("silk shirts", ["Silk shirtsleeves", "Silk shirt"])[0].link, "Silk shirt");
+  assert.equal(search("sui", ["Suitcase advice", "A suit"])[0].link, "Suitcase advice");
   const dresses = ["Our wedding dresses", "May đầm cưới", "Váy cưới", "Đầm màu đậm", "Wedding guest dress"];
   assert.deepEqual(Array.from(search("vay cuoi", dresses), item => item.link), [dresses[2], dresses[0], dresses[1]]);
   assert.deepEqual([...search("đầm cưới".normalize("NFD"), dresses)[1].positions], [1, 2]);
@@ -165,6 +170,11 @@ function navigation(mobile, opacity = "0") {
     open: event => listeners["toggle:click"](event),
     press: (button = 0, pointerType) => listeners["toggle:pointerdown"]({ isPrimary: true, pointerId: 4, button, pointerType }),
     cancel: (pointerId = 4) => listeners["toggle:pointercancel"]({ pointerId }),
+    space(type, repeat = false) {
+      let prevented = false;
+      listeners[`toggle:${type}`]?.({ key: " ", repeat, preventDefault() { prevented = true; } });
+      return prevented;
+    },
     leave: () => listeners["window:pagehide"](),
     restore: (persisted) => listeners["window:pageshow"]({ persisted }),
     arrow: (key) => listeners.keydown.forEach((handler) => handler({ key, preventDefault() {} })),
@@ -435,6 +445,64 @@ test("holding a navigation key cannot reverse a phone menu dismissal", () => {
   assert.equal(menu.nav.inert, true);
   assert.equal(menu.holdEnter(), true);
   assert.equal(navigation(false).holdEnter(), false);
+});
+
+test("releasing Space on the phone X after Escape does not reopen the panel", () => {
+  const menu = navigation(true);
+  menu.toggle.focus();
+  menu.open();
+  menu.space("keydown");
+  menu.arrow("Escape");
+  menu.space("keydown", true);
+  assert.equal(menu.space("keyup"), true);
+  assert.equal(menu.nav.inert, true);
+  // Both a fresh press to open and an uninterrupted press to close stay native.
+  menu.space("keydown");
+  assert.equal(menu.space("keyup"), false);
+  menu.open();
+  menu.space("keydown");
+  assert.equal(menu.space("keyup"), false);
+});
+
+test("leaving the enlarged map by keyboard returns to directions without moving focus", () => {
+  const listeners = {};
+  const children = new Set();
+  let large = false;
+  let focusCalls = 0;
+  const panel = {
+    hasAttribute: () => large,
+    toggleAttribute: (_, value) => { large = value; },
+    removeAttribute: () => { large = false; },
+    contains: node => children.has(node),
+    addEventListener() {}, querySelector: () => null
+  };
+  const frame = { closest: () => panel, after() {}, loading: "lazy" };
+  children.add(frame);
+  const document = {
+    querySelector: selector => selector.startsWith(".st-contact-map > iframe") ? frame : null,
+    querySelectorAll: () => [],
+    createElement() {
+      const element = {
+        setAttribute() {}, replaceChildren() {}, scrollIntoView() {},
+        focus() { focusCalls++; },
+        addEventListener(type, handler) { listeners[type] = handler; }
+      };
+      children.add(element);
+      return element;
+    },
+    addEventListener(type, handler) { if (type === "focusin") listeners[type] = handler; }
+  };
+  runInNewContext(source, {
+    document, navigator: { onLine: true }, location: { hash: "" }, clearTimeout,
+    window: { addEventListener() {} }
+  });
+  listeners.click();
+  assert.ok(large);
+  listeners.focusin?.({ target: frame, relatedTarget: null });
+  assert.ok(large);
+  listeners.focusin?.({ target: {}, relatedTarget: null });
+  assert.equal(large, false);
+  assert.equal(focusCalls, 1);
 });
 
 test("leaving during a phone menu fade suppresses transitions until restoration", () => {

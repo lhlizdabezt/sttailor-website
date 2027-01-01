@@ -73,14 +73,15 @@ if (showroomMap) {
       // The iframe keeps its pan and zoom. Keep the return button visible.
       button.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
-    // On devices without fullscreen, skip the expanded map in a single
-    // action. Let the browser take focus directly to the directions.
-    mapPanel.querySelector(".st-contact-map__skip")?.addEventListener("click", () => {
+    // Leave the frame and its zoom intact. The destination, rather than
+    // the resize button, should retain focus when leaving directions.
+    function collapseMap() {
       if (!mapPanel.hasAttribute("data-enlarged")) return;
       mapPanel.removeAttribute("data-enlarged");
       expanded = false;
       syncMapSize();
-    });
+    }
+    mapPanel.querySelector(".st-contact-map__skip")?.addEventListener("click", collapseMap);
     let resizing = false;
     button.addEventListener("click", async () => {
       // A second tap while the native fullscreen prompt settles must
@@ -108,9 +109,7 @@ if (showroomMap) {
       if (!mapPanel.hasAttribute("data-enlarged")) return;
       const target = document.getElementById(location.hash.slice(1));
       if (target && mapPanel.contains(target)) return;
-      mapPanel.removeAttribute("data-enlarged");
-      expanded = false;
-      syncMapSize();
+      collapseMap();
       target?.scrollIntoView({ block: "start" });
     });
     mapPanel.addEventListener("keydown", event => {
@@ -121,22 +120,12 @@ if (showroomMap) {
     syncMapSize();
     showroomMap.after(button);
     document.addEventListener("fullscreenchange", syncMapSize);
-    // Tabbing past an enlarged in-page map should not leave the next
-    // control behind it. Keep focus on the destination and preserve zoom.
-    mapPanel.addEventListener("focusout", event => {
-      if (!event.relatedTarget || mapPanel.contains(event.relatedTarget) || !mapPanel.hasAttribute("data-enlarged")) return;
-      mapPanel.removeAttribute("data-enlarged");
-      expanded = false;
-      syncMapSize();
+    // Focus leaving a cross-origin frame can have no relatedTarget.
+    // Observe its destination so the map stays open while exploring it.
+    document.addEventListener("focusin", event => {
+      if (expanded && !mapPanel.contains(event.target)) collapseMap();
     });
-    // A restored page should show the directions again without replacing
-    // the Google frame or scrolling the visitor back to the map.
-    window.addEventListener("pagehide", () => {
-      if (!mapPanel.hasAttribute("data-enlarged")) return;
-      mapPanel.removeAttribute("data-enlarged");
-      expanded = false;
-      syncMapSize();
-    });
+    window.addEventListener("pagehide", collapseMap);
   }
   function mapConnection() {
     clearTimeout(reconnect);
@@ -562,6 +551,17 @@ if (toggle && nav) {
   let closingPointer;
   let directPress = false;
   let dismissedByContact = false;
+  // Space activates a native button on release. If Escape dismissed
+  // the X while Space was held, its trailing click must not reopen it.
+  let closingSpace = false;
+  toggle.addEventListener("keydown", event => {
+    if (event.key === " " && !event.repeat) closingSpace = isOpen();
+  });
+  toggle.addEventListener("keyup", event => {
+    if (event.key !== " ") return;
+    if (closingSpace && !isOpen()) event.preventDefault();
+    closingSpace = false;
+  });
   const fadingOut = () => mobile.matches && !isOpen() && (
     nav.getAnimations?.().some(animation => animation.transitionProperty === "opacity" &&
       (animation.pending || animation.playState === "running")) ||
