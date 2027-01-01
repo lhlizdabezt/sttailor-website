@@ -1,5 +1,113 @@
 const studies = [
   {
+    route: "/du-an/thu-tui-trong-ao-khoac/vi-dung-the-trong-ao-hay-tui-quan/",
+    section: "fittings",
+    album: "fit-in-motion",
+    labels: [
+      "Which pocket for a card case?",
+      "Nên để ví đựng thẻ ở túi nào?"
+    ],
+    title: "Jacket or Trouser Pocket for a Card Case? | S.T Tailor",
+    description: "Compare an inside jacket pocket with a side trouser pocket at two S.T Tailor fittings in Ho Chi Minh City. Try your own card case while seated and standing.",
+    summary: [
+      "You reach for a business card while greeting a guest and for a payment card while seated at lunch. A pocket that suits one gesture can be awkward for the other. At the fitting, try both movements with your own card case.",
+      "Khi đón khách, bạn thường đứng để trao danh thiếp. Đến lúc thanh toán sau bữa trưa, có thể bạn vẫn đang ngồi. Chiếc túi tiện dùng khi đứng đôi khi lại khó với tới lúc ngồi. Khi thử đồ, bạn hãy thử cả hai động tác với chiếc ví đựng thẻ của mình."
+    ],
+    details: [
+      [
+        "Inside the burgundy jacket",
+        "Bên trong áo khoác đỏ rượu vang",
+        "A pale edge marks the pocket on the copper lining. Try slipping your usual card case inside, then close the jacket and look at the lapel. If it lifts over a corner of the case, we can try the pocket a little lower before settling on its position.",
+        "Đường viền sáng màu giúp bạn nhận ra miệng túi trên nền lót màu đồng. Hãy đặt chiếc ví đựng thẻ thường dùng vào túi, cài khuy áo rồi nhìn phần ve. Nếu góc ví làm ve áo nhô lên, thợ may có thể thử hạ miệng túi xuống một chút để bạn thử lại."
+      ],
+      [
+        "At the hip of the green suit",
+        "Bên hông bộ suit xanh lá",
+        "Four buttons follow the bend of the wrist as the hand goes into the trouser pocket. Try the same movement sitting down. If you have to lift your hip to take out the case, show us where your fingers meet the pocket opening.",
+        "Hàng bốn khuy ở cửa tay nghiêng theo cổ tay khi khách cho tay vào túi quần. Khi ngồi, bạn hãy thử rút ví bằng một tay. Nếu phải nhấc hông mới rút được ví, hãy chỉ cho thợ nơi các ngón tay chạm vào miệng túi."
+      ],
+      [
+        "When you take off the jacket",
+        "Khi cởi áo khoác",
+        "If you usually leave your jacket on the back of a chair, try carrying the case in your trousers for a few minutes at the fitting. Walk, sit and stand again. Check whether the pocket lies flat once you take your hand away.",
+        "Nếu thường vắt áo khoác lên lưng ghế, bạn có thể để ví trong túi quần vài phút khi thử đồ. Hãy đi vài bước, ngồi xuống rồi đứng lên. Sau khi rút tay ra, bạn xem miệng túi có nằm phẳng trở lại không."
+      ]
+    ],
+    related: [
+      "/du-an/thu-tui-trong-ao-khoac/",
+      "/du-an/thu-ao-khoac-tu-dung-den-ngoi/thu-suit-do-ruou-voi-ao-co-tron/",
+      "/du-an/thu-suit-xanh-la-dam/thu-tui-quan-voi-chum-chia-khoa/",
+      "/quy-trinh-thu-do/"
+    ],
+    photoCollectionHeading: [
+      "Two ways to reach a pocket",
+      "Hai cách đưa tay vào túi"
+    ],
+    photos: [
+      [
+        "/media/2027/01/st-tailor-burgundy-jacket-open-to-show-copper-lining-and-inside-pocket.webp",
+        "A client opens a burgundy jacket to show the pale edge of an inside pocket against copper-coloured lining.",
+        "Khách mở vạt áo khoác đỏ rượu vang, để lộ viền túi trong sáng màu trên nền lót màu đồng."
+      ],
+      [
+        "/media/2027/01/st-tailor-green-suit-four-cuff-buttons-above-the-trouser-pocket.webp",
+        "Four mottled buttons on a green jacket cuff sit just above the trouser pocket as the client slips a hand inside.",
+        "Khi khách cho tay vào túi quần, bốn chiếc khuy có vân trên cửa tay áo khoác xanh lá nằm ngay phía trên miệng túi."
+      ]
+    ]
+  },
+  {
+    route: "/san-pham/suit-navy-hai-hang-khuy/nep-khan-vang-nhin-nghieng/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: [
+      "A gold pocket square in profile",
+      "Khăn túi ngực màu vàng nhìn từ bên hông"
+    ],
+    title: "Gold Pocket Square on a Navy Suit in Profile | S.T Tailor",
+    description: "Compare a gold pocket square from the side and close up on a navy double-breasted suit. See how the pocket curves and the folds sit against the lapel.",
+    summary: [
+      "Three folds of gold show above the breast pocket. Turn towards the sleeve and the folds overlap, leaving a small patch of colour beside the peak lapel. We use both views when dressing a navy suit for a photograph.",
+      "Ba nếp khăn vàng nhô lên khỏi miệng túi ngực. Nhìn từ phía tay áo, các nếp khăn che khuất nhau một phần, chỉ còn một mảng vàng nhỏ cạnh ve nhọn. Khi chỉnh trang bộ suit xanh navy để chụp ảnh, thợ may thường xem cả hai góc này."
+    ],
+    details: [
+      [
+        "Follow the curve of the pocket",
+        "Nhìn theo đường cong miệng túi",
+        "The outer end of the pocket curves upwards towards the sleeve. The rightmost fold barely clears this edge. If you like a little more colour here, lift just that corner and leave the centre fold in place.",
+        "Đầu ngoài của miệng túi cong nhẹ lên về phía tay áo. Nếp khăn ngoài cùng bên phải chỉ vừa nhô qua mép túi. Nếu muốn thấy thêm một chút sắc vàng, bạn hãy nhấc riêng góc khăn này và giữ nguyên nếp giữa."
+      ],
+      [
+        "Turn towards the camera",
+        "Xoay người về phía máy ảnh",
+        "Button the jacket and let your arms hang naturally. Turn one shoulder towards the mirror, as you might for a portrait. If the lapel hides a fold, shift the base of the square a little towards the sleeve and look again from the front.",
+        "Hãy cài khuy áo khoác, buông tay tự nhiên rồi xoay một bên vai về phía gương như khi chụp chân dung. Nếu ve áo che mất một nếp khăn, bạn có thể dịch nhẹ phần khăn nằm trong túi về phía tay áo rồi nhìn lại từ chính diện."
+      ]
+    ],
+    related: [
+      "/san-pham/suit-navy-hai-hang-khuy/",
+      "/du-an/phoi-khan-tui-nguc/chinh-do-cao-cua-khan-vang/",
+      "/san-pham/suit-navy-hai-hang-khuy/tu-ve-nhon-den-dau-tay-ao/",
+      "/du-an/trang-phuc-may-do-len-anh/"
+    ],
+    photoCollectionHeading: [
+      "The pocket in profile and up close",
+      "Túi ngực nhìn nghiêng và nhìn gần"
+    ],
+    photos: [
+      [
+        "/media/2027/01/st-tailor-navy-double-breasted-jacket-gold-pocket-square-in-profile.webp",
+        "Side view of a navy double-breasted jacket with a gold pocket square between the peak lapel and the sleeve.",
+        "Nhìn từ bên hông, khăn túi ngực màu vàng nằm giữa ve nhọn và tay áo khoác xanh navy hai hàng khuy."
+      ],
+      [
+        "/media/2027/01/st-tailor-gold-folds-above-the-curved-navy-breast-pocket.webp",
+        "Three folds of patterned gold cloth rise above the curved edge of a navy breast pocket.",
+        "Ba nếp khăn màu vàng có hoa văn nhô lên trên đường cong của miệng túi ngực áo khoác xanh navy."
+      ]
+    ]
+  },
+  {
     route: "/san-pham/so-mi-mau-dong-co-dung/tu-khuy-cuoi-den-lai-ao/",
     section: "shirts-and-trousers",
     album: "shirts-trousers",

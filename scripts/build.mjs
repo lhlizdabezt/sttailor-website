@@ -2199,14 +2199,14 @@ function buildImageManifest() {
   const sharedWidths = new Set([...frequencies]
     .sort(([a, countA], [b, countB]) => countB - countA || a - b)
     .slice(0, 64).map(([width]) => width));
-  // Two common WebP widths free over 2,000 duplicate storage slots for
-  // two additional routing rules. The HTML still uses immutable assets.
+  // Three common WebP widths free over 3,000 duplicate storage slots for
+  // three additional routing rules. The HTML still uses immutable assets.
   const redirectTargets = new Set(renamedMedia.values());
   const aliases = new Map();
   for (const image of Object.values(imageManifest)) {
     const shared = [
       ...(image.responsive_avif ?? []).filter(item => sharedWidths.has(item.width)),
-      ...image.responsive.filter(item => item.width === 360 || item.width === 480)
+      ...image.responsive.filter(item => [360, 480, 608].includes(item.width))
     ];
     for (const { src } of shared) {
       if (!/^\/media\/_responsive\/\d{4}\/\d{2}\/[\w.-]+-\d{1,5}-[a-f0-9]{12}\.(?:avif|webp)$/.test(src)) continue;

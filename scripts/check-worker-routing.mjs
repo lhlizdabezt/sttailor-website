@@ -813,7 +813,7 @@ test("unversioned WebP and AVIF URLs reuse only their own verified image without
     assert.equal(alias, src.replace(/-[a-f0-9]{12}(?=\.(?:avif|webp)$)/, ""));
     assert.ok(!existsSync(new URL("../dist" + alias, import.meta.url)));
   }
-  for (const suffix of ["360.webp", "480.webp", ".avif"]) {
+  for (const suffix of ["360.webp", "480.webp", "608.webp", ".avif"]) {
     const [alias, src] = aliases.find(([name]) => name.endsWith(suffix));
     const type = suffix.endsWith("webp") ? "image/webp" : "image/avif";
     for (const method of ["GET", "HEAD"]) {

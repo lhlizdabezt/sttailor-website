@@ -283,7 +283,14 @@ const commissionMapRule = [...servicesCss.matchAll(/\.st-service-page\s+\.st-ser
   .find((rule) => rule.includes("margin-top:0!important"));
 expect(navigationLinkRule?.includes("border:0") && navigationLinkRule.includes("background:0 0"), "Primary navigation links are missing the transparent, borderless treatment");
 expect(mobileNavigationRule?.includes("flex-direction:column!important"), "Mobile navigation is not a vertical list");
-expect(css.includes(".st-site-header{") && css.includes("background:linear-gradient(110deg,#f4e2c5,#e8cfab 52%,#f6e7cf)"), "Opaque tan header treatment is missing");
+// The production minifier renames custom properties separately in each page bundle.
+for (const [href, sheet] of stylesheets) {
+  const skin = [...sheet.matchAll(/\.st-site-header\{([^}]+)\}/g)]
+    .map(([, rule]) => rule.replace(/\s+/g, ""))
+    .find(rule => rule.includes("linear-gradient(")) ?? "";
+  const variable = skin.match(/(--[\w-]+):linear-gradient\(110deg,#f1e2bc,#fff7de24%,#f8ebc650%,#fff7de76%,#f1e2bc\)/)?.[1];
+  expect(variable && skin.includes(`background:var(${variable})#f8ebc6`), `Pale silk header or opaque fallback is missing in ${href}`);
+}
 expect(Boolean(commissionMapRule), "Services spacing fix is missing");
 
 const contact = pages.get("/lien-he/");

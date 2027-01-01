@@ -635,10 +635,12 @@ if (toggle && nav) {
     if (event.persisted && isOpen()) setOpen(false, nav.contains(document.activeElement));
     if (event.persisted) header.removeAttribute("data-restoring");
   });
-  links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
-
+  // A link can open in a background tab. Keep this page's focus out
+  // of the now-inert panel, without disturbing a new focus destination.
+  const dismissMenu = () => setOpen(false, mobile.matches && nav.contains(document.activeElement));
+  links.forEach(link => link.addEventListener("click", dismissMenu));
   document.addEventListener("click", (event) => {
-    if (isOpen() && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    if (isOpen() && !nav.contains(event.target) && !toggle.contains(event.target)) dismissMenu();
   });
 
   document.addEventListener("focusin", (event) => {
