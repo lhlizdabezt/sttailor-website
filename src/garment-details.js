@@ -1,5 +1,41 @@
 const studies = [
   {
+    route: "/san-pham/so-mi-trang-co-dung/chon-ao-mac-trong-so-mi-trang/",
+    section: "shirts-and-trousers",
+    album: "shirts-trousers",
+    labels: ["What to wear under a white shirt", "Chọn áo mặc trong sơ mi trắng"],
+    title: "What to Wear Under a White Shirt | S.T Tailor",
+    description: "Compare two white shirts at S.T Tailor in Ho Chi Minh City. See how to choose an undershirt neckline, test the colour in daylight and check the sleeve edge.",
+    summary: [
+      "Beside the navy jacket, the white shirt opens into a V. The second shirt has just a small gap between the ends of the stand collar. The same undershirt can disappear under one and show at the neck of the other.",
+      "Bên cạnh áo khoác xanh navy là chiếc sơ mi trắng mở cổ hình chữ V. Trên chiếc thứ hai, hai đầu cổ đứng chỉ chừa một khe nhỏ ngay trên nẹp khuy. Cùng một chiếc áo mặc trong có thể nằm gọn dưới cổ áo này nhưng lại lộ viền khi bạn đổi sang áo kia."
+    ],
+    details: [
+      ["Start with the neckline", "Chọn độ sâu của cổ áo trong",
+        "Fasten the shirt as you plan to wear it. For the open collar, try a V-neck undershirt and sit down. Lean forward as you would across a table. If the edge peeks out, try a deeper V before moving the first button on the shirt.",
+        "Bạn hãy cài khuy sơ mi như vẫn mặc hằng ngày. Với sơ mi cổ mở, hãy thử áo thun cổ chữ V bên trong, ngồi xuống rồi hơi nghiêng người về phía trước như khi trò chuyện qua bàn. Nếu viền áo thun lộ ra, bạn có thể thử kiểu cổ sâu hơn trước khi quyết định dời khuy sơ mi."],
+      ["Compare two colours in daylight", "So hai màu áo dưới ánh sáng tự nhiên",
+        "Hold a single layer of the shirting over your forearm. Slip a piece of white fabric under one half, then try a shade close to your skin tone. Look at the line where each piece ends. The softer that line looks, the less likely the undershirt is to show.",
+        "Đặt một lớp vải sơ mi lên cẳng tay. Lót một mảnh vải trắng dưới một nửa lớp vải ấy, rồi thay bằng mảnh vải có màu gần với màu da của bạn. Hãy nhìn chỗ tiếp giáp giữa phần có lót và phần không lót. Ranh giới càng mờ thì áo mặc trong càng ít lộ."],
+      ["Look at the upper arm", "Kiểm tra phần bắp tay",
+        "The close view of the shoulder shows how the light changes across a single seam. At the fitting, turn sideways to the window and bend your elbow. If you see a line across the upper arm, compare a finer sleeve hem with the one you usually wear.",
+        "Trong ảnh chụp cận vai áo, ánh sáng thay đổi ngay hai bên đường may. Khi thử áo, hãy đứng nghiêng bên cửa sổ và gập khuỷu tay. Nếu thấy một đường ngang ở bắp tay, bạn thử đổi sang áo thun có lai tay mỏng hơn để so với chiếc thường mặc."]
+    ],
+    related: ["/san-pham/so-mi-trang-co-dung/", "/san-pham/so-mi-trang-co-mo-rong/", "/chon-vai-may-do/kiem-tra-do-xuyen-sang-cua-vai/", "/dich-vu/so-mi-may-do/"],
+    photoCollectionHeading: ["Two necklines and a shoulder seam", "Hai kiểu cổ áo và đường ráp vai"],
+    photos: [
+      ["/media/2027/01/st-tailor-open-white-shirt-beside-a-navy-jacket.webp",
+        "An open white shirt on a form beside a navy jacket and a patterned tie. Side light reveals the curve of the armhole.",
+        "Sơ mi trắng mở cổ trên ma-nơ-canh bên cạnh áo khoác xanh navy và cà vạt họa tiết. Ánh sáng chiếu ngang làm nổi đường cong vòng nách."],
+      ["/media/2027/01/st-tailor-white-stand-collar-shirt-in-side-light.webp",
+        "Side light picks out the white shirt’s raised collar, pale buttons and curved hem, with the sleeve hanging beside the front.",
+        "Ánh sáng từ bên hông làm nổi cổ đứng, hàng khuy nhạt màu và lai cong trên chiếc sơ mi trắng. Tay áo buông dọc thân trước."],
+      ["/media/2027/01/st-tailor-white-shirt-weave-across-the-shoulder.webp",
+        "The fine weave catches the light on either side of a diagonal shoulder seam below a white stand collar.",
+        "Ánh sáng làm nổi những sợi vải mảnh hai bên đường ráp vai chạy chéo dưới cổ đứng của chiếc sơ mi trắng."]
+    ]
+  },
+  {
     route: "/du-an/khach-hang-quoc-te/don-nam-moi-o-hong-kong/",
     section: "client-work",
     album: "client-portraits",

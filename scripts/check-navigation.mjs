@@ -26,6 +26,10 @@ test("Tripadvisor searches full tailoring phrases in either language and highlig
   assert.equal(search("duong li quan", ["Trouser creases"]).length, 1);
   assert.equal(search("khuy măng sét", ["Shirt cufflinks"]).length, 1);
   assert.equal(search("thu com le", ["Suit fitting"]).length, 1);
+  assert.deepEqual([...search("inside pockets", ["Hai túi trong"])[0].positions], [1, 2]);
+  assert.equal(search("khoa keo ben suon", ["Side zippers"]).length, 1);
+  assert.equal(search("chiều dài tay áo".normalize("NFD"), ["Sleeve length"]).length, 1);
+  assert.equal(search("túi trống", ["Inside pocket"]).length, 0);
   const dresses = ["Our wedding dresses", "May đầm cưới", "Váy cưới", "Đầm màu đậm", "Wedding guest dress"];
   assert.deepEqual(Array.from(search("vay cuoi", dresses), item => item.link), [dresses[2], dresses[0], dresses[1]]);
   assert.deepEqual([...search("đầm cưới".normalize("NFD"), dresses)[1].positions], [1, 2]);

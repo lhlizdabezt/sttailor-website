@@ -62,6 +62,9 @@ const reviewTranslations = [
   ["double breasted suit", "suit hai hàng khuy", "vest hai hàng nút"],
   ["three piece suit", "suit ba mảnh", "vest ba mảnh"],
   ["vietnamese silk", "lụa việt nam"], ["mulberry silk", "lụa tơ tằm"],
+  ["inside pocket", "inner pocket", "túi trong"], ["jacket button", "khuy áo khoác", "nút áo khoác"],
+  ["jacket lapel", "ve áo khoác"], ["side zip", "side zipper", "khóa kéo bên sườn", "dây kéo bên hông"],
+  ["sleeve length", "chiều dài tay áo"], ["trouser length", "chiều dài quần"],
   ["shirt pocket", "túi áo sơ mi"], ["breast pocket", "túi ngực"], ["shirt button", "khuy sơ mi", "nút sơ mi"],
   ["shoulder seam", "đường may vai", "đường ráp vai"], ["silk lining", "lót lụa", "vải lót lụa"],
   ["jacket fitting", "thử áo khoác"], ["jacket alteration", "sửa áo khoác"],
@@ -123,7 +126,7 @@ function translatedPositions(terms, translated) {
 // spelling. Keep the original title and word offsets for highlighting.
 function reviewSubject(word) {
   return word.replace(/^colou?rs?$/, "color")
-    .replace(/^(blouse|pleat|crease)s$/, "$1")
+    .replace(/^(blouse|pleat|crease|zip|zipper|length)s$/, "$1")
     .replace(/^(fabric|measurement|price|recommendation|service|wedding|alteration|blazer|button|coat|collar|cuff|square|fitting|gown|jacket|lapel|lining|placket|vent|pocket|shirt|shoe|skirt|sleeve|suit|tailor|tie|trouser|tuxedo|waistcoat)s$/, "$1")
     .replace(/^deliveries$/, "delivery")
     .replace(/^tux(es)?$/, "tuxedo")

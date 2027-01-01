@@ -121,6 +121,14 @@ if (showroomMap) {
     syncMapSize();
     showroomMap.after(button);
     document.addEventListener("fullscreenchange", syncMapSize);
+    // Tabbing past an enlarged in-page map should not leave the next
+    // control behind it. Keep focus on the destination and preserve zoom.
+    mapPanel.addEventListener("focusout", event => {
+      if (!event.relatedTarget || mapPanel.contains(event.relatedTarget) || !mapPanel.hasAttribute("data-enlarged")) return;
+      mapPanel.removeAttribute("data-enlarged");
+      expanded = false;
+      syncMapSize();
+    });
     // A restored page should show the directions again without replacing
     // the Google frame or scrolling the visitor back to the map.
     window.addEventListener("pagehide", () => {
