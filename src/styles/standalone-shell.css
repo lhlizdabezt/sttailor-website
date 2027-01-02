@@ -237,7 +237,7 @@ main { display: block; width: 100%; overflow: hidden; }
   z-index: 30;
   width: 100%;
   color: #411e21;
-  --st-silk: linear-gradient(110deg, #f1e2bc, #fff7de 24%, #f8ebc6 50%, #fff7de 76%, #f1e2bc);
+  --st-silk: linear-gradient(112deg, #efdfb8, #fff8e1 22%, #f8ebc6 50%, #fff8e1 78%, #efdfb8);
   background: var(--st-silk) #f8ebc6;
   border-block-end: 1px solid #997444;
   box-shadow: inset 0 -3px #fff6dd, inset 0 -4px #a17c4987, 0 3px 12px #3510210e;
@@ -1641,6 +1641,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     box-shadow: inset 0 0 0 3px #fff7df, inset 0 0 0 4px #97653880;
   }
   .st-nav-toggle i {
+    transform-origin: center;
     transition: transform var(--st-menu-duration) var(--st-control-easing), opacity var(--st-menu-duration) ease;
     pointer-events: none;
   }
@@ -1671,7 +1672,7 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
     padding-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
     gap: 0 !important;
     padding-block: 12px 16px !important;
-    background: linear-gradient(168deg, #fff7de, #f8ebc6 58%, #f1e2bc);
+    background: linear-gradient(168deg, #fff8e1, #f8ebc6 58%, #efdfb8);
     border-bottom: 1px solid #a17c49;
     box-shadow: inset 0 -5px #f8eac5, inset 0 -6px #a17c4973, 0 18px 32px #210f0938;
     opacity: 0;
@@ -1684,6 +1685,9 @@ html body .st-home-editorial__frame:is(:hover, :focus-within) { background: #4b2
       visibility 0s linear var(--st-menu-duration);
   }
   .st-site-nav:not(.has-opened) { transition: none; }
+  /* Long phone menus must not pass a flick through to the next page. */
+  .st-site-nav.is-phone { overscroll-behavior-y: none; }
+  .st-site-nav.is-phone a { touch-action: manipulation; }
   .st-site-nav.is-open {
     opacity: 1;
     visibility: visible;
@@ -2999,11 +3003,11 @@ html body .st-gallery-page--albums .st-gallery-film__media figcaption span[lang=
    each linked card and wallet guide. Display headings retain the site serif. */
 html body :is(.st-payment-page--focused, .st-payment-guide-page) {
   --st-payment-link-size: clamp(1.125rem, 1.05rem + .25vw, 1.25rem);
-  --st-payment-ink: var(--st-garnet);
-  --st-payment-gold: #71471c;
-  --st-payment-secondary: #472a20;
-  --st-payment-paper: #fff9ec;
-  --st-payment-highlight: #f8ebc6;
+  --st-payment-ink: #57182a;
+  --st-payment-gold: #69411a;
+  --st-payment-secondary: #39261e;
+  --st-payment-paper: #fffbf1;
+  --st-payment-highlight: #f9edd0;
   --st-payment-frame: inset 0 0 0 3px var(--st-payment-paper), inset 0 0 0 4px #b08c578a;
   --st-payment-title-size: clamp(2.25rem, min(10vw, 1.6rem + 3.6vw), 4.375rem);
   --st-payment-subtitle-size: clamp(1.875rem, 3vw, 2.625rem);
@@ -3499,6 +3503,40 @@ html body #main-content .st-payment-library__links a:is(:hover, :focus-visible):
 }
 html body #main-content .st-payment-library__links a:active { transition: none; }
 
+html body #main-content .st-payment-help .st-payment-return {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+html body #main-content .st-payment-return a {
+  display: grid;
+  row-gap: .25em;
+  text-align: center;
+  padding: .7em 1.4em;
+  font: 600 var(--st-payment-link-size)/1.45 var(--st-vietnamese) !important;
+  background: var(--st-payment-paper);
+  box-shadow: var(--st-payment-frame);
+  color: var(--st-payment-ink) !important;
+  border: 1px solid var(--st-payment-gold);
+  text-decoration: none !important;
+}
+html body #main-content .st-payment-return a [lang="vi"] {
+  font-size: .94em !important;
+  font-weight: 500;
+  color: var(--st-payment-secondary) !important;
+}
+html body #main-content .st-payment-return a:is(:hover,:focus-visible,:active) {
+  background: var(--st-payment-highlight);
+  outline: 2px solid var(--st-payment-ink);
+  outline-offset: 3px;
+}
+html body #main-content .st-payment-topics {
+  scroll-margin-block-start: 7rem;
+}
+html body #main-content .st-payment-topics:focus-visible {
+  outline: 2px solid var(--st-payment-ink);
+  outline-offset: 4px;
+}
 html body #main-content .st-payment-methods__action {
   background: var(--st-payment-ink) !important;
   color: #fff7e4 !important;
@@ -3525,7 +3563,7 @@ html body #main-content .st-payment-methods__action:focus-visible {
   outline-offset: 4px !important;
 }
 html body #main-content .st-payment-methods__action:is(:hover,:focus-visible,:active) {
-  --st-payment-ink: var(--st-garnet-hover);
+  --st-payment-ink: #3e101e;
   outline: 2px solid var(--st-payment-gold);
   outline-offset: 3px;
 }

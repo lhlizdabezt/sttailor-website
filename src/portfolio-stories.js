@@ -365,7 +365,7 @@ export const portfolioStories = [
       ["Waist placement and length", "Vị trí eo và độ dài áo", "Shaped seams guide the eye through the waist down to the long hem. Pale buttons keep the line through the front in the same tonal range. At a fitting, bring the layer you intend to wear underneath and check that fastening the jacket leaves room to sit.", "Đường chiết dẫn mắt qua eo xuống lai dài. Khuy sáng giúp thân trước đồng nhất về sắc độ. Khi thử, hãy mang lớp áo định mặc bên trong và kiểm tra khi cài khuy vẫn có đủ độ thoải mái để ngồi."],
       ["Inside the jacket", "Bên trong áo khoác", "The blue lining carries a woven-looking motif and a zipped opening. The close view shows how the pattern sits inside the pale outer cloth. Try reaching the inside zip with the jacket on to judge its position and ease of use.", "Lớp lót xanh có họa tiết và một đường khóa kéo. Ảnh cận cho thấy cách họa tiết nằm bên trong nền vải ngoài sáng màu. Hãy thử với tay đến khóa khi đang mặc áo để xem vị trí có thuận tiện không."]
     ],
-    related: [`${longline}thu-duong-eo-va-lai-ao/`, `${longline}khoa-keo-trong-lop-lot/`, jacketLine, "/du-an/duong-luoc-tren-ao-khoac/", liningGuide, "/san-pham/suit-nu-trang/"]
+    related: [`${longline}khoa-keo-ben-tay-va-duong-eo/`, `${longline}thu-duong-eo-va-lai-ao/`, `${longline}khoa-keo-trong-lop-lot/`, jacketLine, "/du-an/duong-luoc-tren-ao-khoac/", liningGuide, "/san-pham/suit-nu-trang/"]
   },
   {
     route: goldLining, section: "suits-and-jackets",
@@ -414,7 +414,7 @@ export const portfolioStories = [
       ["Button stance and lapel", "Vị trí khuy và đường ve", "Set the solid blue jacket beside the checked double-breasted jacket. The two rows of buttons establish the front, while the checks draw attention to how the cloth sits around the closure. The tan jacket gives a quieter view of the lapel and flap pocket.", "Đặt áo xanh trơn cạnh áo ca rô hai hàng khuy. Hai hàng khuy tạo bố cục thân trước, còn ô ca rô làm rõ cách vải nằm quanh điểm cài. Áo màu nâu vàng cho thấy ve và túi nắp trên nền vải ít họa tiết hơn."],
       ["Compare sleeve details with the full jacket", "Xem chi tiết tay áo trong tổng thể", "The grey cuff shows how the button row is spaced along the sleeve. Use the complete jacket view to compare cuff position with the shoulder, jacket length and front pockets. Bring a shirt to the fitting if you want a particular amount of cuff to show.", "Cổ tay áo xám cho thấy khoảng cách giữa các khuy dọc ống tay. Từ ảnh toàn áo, hãy so vị trí cổ tay với vai, chiều dài áo và túi trước. Mang theo sơ mi đến buổi thử nếu muốn phần cổ tay áo lộ ra ở một mức nhất định."]
     ],
-    related: ["/san-pham/blazer-xanh-hai-hang-khuy/", "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/", "/san-pham/ao-khoac-xam-dang-dai/", fitGuide]
+    related: [`${jacketLine}duong-lai-ao-nhin-tu-truoc-va-ben-hong/`, "/san-pham/blazer-xanh-hai-hang-khuy/", "/san-pham/ao-khoac-xam-ca-ro-hai-hang-khuy/", "/san-pham/ao-khoac-xam-dang-dai/", fitGuide]
   },
   {
     route: silverJacket, section: "client-work",

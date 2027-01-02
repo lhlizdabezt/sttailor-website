@@ -540,8 +540,9 @@ reviewSnippets.addEventListener("compositionend", event => {
 // Keep the normal Tab order. A guest using a keyboard can also move through
 // the live titles without leaving the frame or opening a review.
 reviewSnippets.addEventListener("keydown", event => {
-  const eraseWord = event.ctrlKey && event.key === "Backspace";
-  if (event.defaultPrevented || event.isComposing || event.altKey || (event.ctrlKey && !eraseWord) ||
+  // Option–Backspace edits one word on a Mac or an iPad keyboard.
+  const eraseWord = event.key === "Backspace" && (event.ctrlKey !== event.altKey);
+  if (event.defaultPrevented || event.isComposing || ((event.altKey || event.ctrlKey) && !eraseWord) ||
       event.metaKey || (event.shiftKey && !/^\p{L}\p{M}*$/u.test(event.key))) return;
   // A refreshed list can remain on screen while the provider retires a
   // row. Do not hand focus back to a disabled or hidden review.

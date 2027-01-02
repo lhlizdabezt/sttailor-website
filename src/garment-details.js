@@ -1,5 +1,107 @@
 const studies = [
   {
+    route: "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-ben-tay-va-duong-eo/",
+    section: "suits-and-jackets",
+    album: "jacket-craft",
+    labels: [
+      "Gold details on a long grey jacket",
+      "Chi tiết màu vàng trên áo khoác xám dáng dài"
+    ],
+    title: "Gold Zip Details on a Long Grey Jacket | S.T Tailor",
+    description: "Look beside the sleeve and along the waist of a long grey jacket at S.T Tailor in Ho Chi Minh City. See how folds of cloth conceal gold-coloured fittings.",
+    summary: [
+      "Turn the grey jacket sideways and a narrow line of gold appears beside the sleeve. Lower down, a fold across the waist hides all but two small tips. The photographs show where to look when you try on the jacket.",
+      "Nhìn nghiêng chiếc áo khoác xám, bạn sẽ thấy một đường màu vàng mảnh bên cạnh tay áo. Ở ngang eo, nếp vải che gần hết phần phụ kiện, chỉ để lộ hai đầu nhỏ. Hai ảnh cận cảnh giúp bạn nhận ra những chi tiết này khi thử áo."
+    ],
+    details: [
+      [
+        "Beside the sleeve",
+        "Bên cạnh tay áo",
+        "The pull tab rests against the ribbed grey cloth. Try the jacket over a shirt with the sleeve width you normally wear. Reach forward as if to take something from a shelf, then lower your arm. Let the tailor know if you feel the pull tab through the shirt.",
+        "Tay kéo nằm sát mặt vải xám có gân nhỏ. Hãy mặc thử áo khoác ngoài chiếc sơ mi có ống tay rộng như bạn thường mặc. Đưa tay ra trước như khi lấy đồ trên kệ rồi hạ tay xuống. Nếu thấy tay kéo cộm qua lớp sơ mi, bạn hãy chỉ cho thợ may vị trí đó."
+      ],
+      [
+        "At the waist",
+        "Ở đường eo",
+        "Follow the vertical seam to the fold across the back. One gold-coloured tip sits on either side of the seam. Sit back in a chair, then stand without smoothing the jacket. A glance in the side mirror will show whether the fold settles back into place.",
+        "Nhìn dọc theo đường ráp ở lưng đến nếp vải ngang eo, bạn sẽ thấy hai đầu màu vàng nằm hai bên đường ráp. Hãy ngồi tựa lưng vào ghế rồi đứng dậy mà không vuốt áo. Nhìn vào gương bên cạnh để xem nếp vải có nằm phẳng trở lại không."
+      ]
+    ],
+    related: [
+      "/san-pham/ao-khoac-xam-dang-dai/",
+      "/san-pham/ao-khoac-xam-dang-dai/khuy-ben-trong-co-ao/",
+      "/san-pham/ao-khoac-xam-dang-dai/khoa-keo-trong-lop-lot/",
+      "/san-pham/ao-khoac-xam-dang-dai/thu-duong-eo-va-lai-ao/"
+    ],
+    photoCollectionHeading: [
+      "Where the grey cloth overlaps",
+      "Những chỗ vải xám chồng lên nhau"
+    ],
+    photos: [
+      [
+        "/media/2027/01/st-tailor-gold-zip-beside-the-sleeve-of-a-grey-jacket.webp",
+        "A fold beside the sleeve of a long grey jacket reveals gold-coloured zip teeth and a pull tab.",
+        "Nếp vải cạnh tay áo khoác xám dáng dài hé lộ hàng răng khóa và tay kéo màu vàng."
+      ],
+      [
+        "/media/2027/01/st-tailor-twin-gold-tips-below-the-grey-jacket-waist.webp",
+        "Two small gold-coloured tips show below the waist fold, one on each side of a vertical seam in the grey jacket.",
+        "Hai chi tiết màu vàng lộ ra dưới nếp vải ngang eo, mỗi chi tiết ở một bên đường ráp dọc thân áo khoác xám."
+      ]
+    ]
+  },
+  {
+    route: "/du-an/phom-ao-khoac/duong-lai-ao-nhin-tu-truoc-va-ben-hong/",
+    section: "craft-and-style",
+    album: "jacket-craft",
+    labels: [
+      "Two views of a jacket hem",
+      "Hai góc nhìn về đường lai áo khoác"
+    ],
+    title: "Jacket Hems from the Front and Side | S.T Tailor",
+    description: "Compare the stitched curve of a grey jacket front with the hem below a navy hip pocket. See which angles help a tailor check jacket length at a fitting.",
+    summary: [
+      "The front view of the grey jacket shows how the two corners curve away from each other. Turn to the side of the navy jacket and the hip pocket is a useful guide to the length of cloth below it.",
+      "Nhìn từ trước, hai góc vạt áo khoác xám cong dần về hai phía. Nhìn bên hông chiếc áo navy, bạn có thể lấy miệng túi làm mốc để ước lượng độ dài phần thân áo bên dưới."
+    ],
+    details: [
+      [
+        "The curve of the grey fronts",
+        "Đường cong trên hai vạt áo xám",
+        "A row of stitches runs down each front and turns along the hem. A sliver of pink shirt shows between the two curves. If you wear a waistcoat, bring it to the fitting to see how much of its lower edge shows through this opening.",
+        "Hàng chỉ chạy dọc mép từng vạt rồi lượn theo đường lai. Giữa hai vạt lộ ra một phần nhỏ của chiếc sơ mi hồng. Nếu thường mặc ghi-lê, bạn hãy mang theo khi thử áo để xem phần gấu ghi-lê lộ ra bao nhiêu ở khoảng hở này."
+      ],
+      [
+        "The line below the navy pocket",
+        "Từ miệng túi đến lai áo navy",
+        "Two narrow strips of cloth frame the pocket above the hem. The sleeve ends close by, with a pale cuff just visible. At a fitting, let your arms hang naturally while the tailor pins the proposed length. Look at the space below the pocket before deciding how much to shorten the jacket.",
+        "Hai viền vải hẹp tạo thành miệng túi phía trên lai áo. Ngay bên cạnh, măng sét sơ mi màu nhạt hé ra dưới cửa tay áo khoác. Khi thợ ghim thử chiều dài mới, bạn hãy thả lỏng hai tay dọc thân người. Trước khi quyết định lên lai bao nhiêu, hãy nhìn lại khoảng cách từ miệng túi đến lai áo."
+      ]
+    ],
+    related: [
+      "/du-an/phom-ao-khoac/",
+      "/du-an/phom-ao-khoac/hai-vat-ao-xam-va-xanh-navy/",
+      "/du-an/duong-cat-va-chi-tiet-may/duong-chiet-va-tui-vien-doi/",
+      "/cam-nang-may-do/chon-tui-ao-khoac/"
+    ],
+    photoCollectionHeading: [
+      "A stitched curve and a jetted pocket",
+      "Vạt áo bo tròn và túi hai viền"
+    ],
+    photos: [
+      [
+        "/media/2027/01/st-tailor-curved-grey-jacket-fronts-with-edge-stitching.webp",
+        "A line of stitching follows the rounded lower edges of a grey jacket, with a narrow triangle of pink shirt between the fronts.",
+        "Đường chỉ may chạy theo hai góc vạt bo tròn của áo khoác xám. Một mảng sơ mi hồng hình tam giác lộ ra giữa hai vạt."
+      ],
+      [
+        "/media/2027/01/st-tailor-navy-jacket-hem-beside-four-sleeve-buttons.webp",
+        "Side view of the navy jacket hem below a jetted pocket, beside four sleeve buttons and a pale shirt cuff.",
+        "Nhìn từ bên hông, lai áo khoác navy nằm dưới túi hai viền, cạnh bốn khuy tay áo và măng sét sơ mi màu nhạt."
+      ]
+    ]
+  },
+  {
     route: "/du-an/thu-tui-trong-ao-khoac/vi-dung-the-trong-ao-hay-tui-quan/",
     section: "fittings",
     album: "fit-in-motion",

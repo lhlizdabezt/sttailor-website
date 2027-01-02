@@ -288,7 +288,7 @@ for (const [href, sheet] of stylesheets) {
   const skin = [...sheet.matchAll(/\.st-site-header\{([^}]+)\}/g)]
     .map(([, rule]) => rule.replace(/\s+/g, ""))
     .find(rule => rule.includes("linear-gradient(")) ?? "";
-  const variable = skin.match(/(--[\w-]+):linear-gradient\(110deg,#f1e2bc,#fff7de24%,#f8ebc650%,#fff7de76%,#f1e2bc\)/)?.[1];
+  const variable = skin.match(/(--[\w-]+):linear-gradient\(112deg,#efdfb8,#fff8e122%,#f8ebc650%,#fff8e178%,#efdfb8\)/)?.[1];
   expect(variable && skin.includes(`background:var(${variable})#f8ebc6`), `Pale silk header or opaque fallback is missing in ${href}`);
 }
 expect(Boolean(commissionMapRule), "Services spacing fix is missing");
